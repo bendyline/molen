@@ -445,7 +445,11 @@ export interface WorldgenStats {
   footprintKinds: Record<string, number>;
   roofs: Record<string, number>;
   capFailures: number;
-  /** Buildings using vertex colors to satisfy geometry or material budgets. */
+  /**
+   * Buildings with a textured surface drawn in its vertex color instead, to satisfy geometry or
+   * material budgets: all of them at a small `maxMaterialGroups`, otherwise only the surfaces
+   * whose material group the batch has no room for.
+   */
   materialsCollapsed: number;
 }
 

@@ -10,6 +10,7 @@ import {
   createComponentRegistry,
   type DeclaredComponent,
 } from './components';
+import type { ControllerDescriptor, InputSettings } from './controllers';
 import { inputProfileIssues, inputProfileSchema, inputProfileShape } from './input';
 import {
   blockingIssues,
@@ -1502,6 +1503,8 @@ export interface SchemaKindMap {
   'pack-index': PackIndex;
   soundbank: SoundbankDoc;
   'sound-profiles': SoundProfilesDoc;
+  controller: ControllerDescriptor;
+  'input-settings': InputSettings;
 }
 
 export type SchemaKind = keyof SchemaKindMap;

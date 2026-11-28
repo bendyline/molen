@@ -187,8 +187,12 @@ function radial(parent, side, m) {
       m.dark,
       [0, 0, 1],
     );
-  d.add(new T.CircleGeometry(0.55, 32), m.dark, [0, 0, -0.17]);
+  // The baffle behind the cylinders fills the cowl at its widest ring (the same 32 sides): it
+  // was a smaller disc hanging in the cowl 11 cm clear all round.
+  d.add(new T.CircleGeometry(0.665, 32), m.dark, [0, 0, -0.2]);
   ellipsoid(d, [0, 0, 0.12], [0.21, 0.21, 0.17], m.metal, 20);
+  // Propeller shaft from the nose case into the hub, which stood 5 cm ahead of the engine.
+  d.rod([0, 0, 0.24], [0, 0, 0.45], 0.06, m.metal);
   for (let j = 0; j < 9; j++) {
     const g = group(engine, `Beech18-cylinder-${side}-${j}`);
     g.rotation.z = (j * 2 * Math.PI) / 9;
@@ -599,12 +603,19 @@ export function buildBeech18(s) {
       ],
       m.white,
     );
-    // Split flaps sit under the original trailing edge, as on the D18S.
+    // Split flaps sit under the original trailing edge, as on the D18S. The aileron hinges in the
+    // wing's own chord plane, its nose in the fixed trailing edge: set 3 cm low like the flaps, it
+    // left a slot along the hinge line with sky through it from ahead and behind. The flap ends a
+    // finger short of the aileron (it stopped 6 cm short).
     for (const [kind, a, b] of [
-      ['flap', 0.74, 3.42],
+      ['flap', 0.74, 3.47],
       ['aileron', 3.48, 6.93],
     ]) {
-      const g = group(body, `Beech18-${kind}-${side}`, [side * a, wy(a) - 0.03, trail(a) + 0.42]),
+      const g = group(body, `Beech18-${kind}-${side}`, [
+          side * a,
+          wy(a) - (kind === 'flap' ? 0.03 : 0),
+          trail(a) + 0.42,
+        ]),
         cd = detailKit(g, g.name);
       wing(
         cd,
@@ -694,9 +705,13 @@ export function buildBeech18(s) {
       ],
     });
     // Rounded twin fins, outboard rudders and full-span horizontal stabilizer.
+    // The stabilizer runs on along its own leading edge to the centreline, through the tail cone,
+    // and each elevator to within half a centimetre of it. Both stopped 7 cm out, which left a
+    // 14 cm slot open between the elevators behind the tail cone's tip.
     wing(
       d,
       [
+        [0, 2.6, -3.427, -4.56, 0.0808],
         [side * 0.07, 2.6, -3.43, -4.56, 0.08],
         [side * 1.9, 2.6, -3.51, -4.56, 0.06],
         [side * 2.286, 2.6, -3.77, -4.56, 0.03],
@@ -708,6 +723,7 @@ export function buildBeech18(s) {
     wing(
       ed,
       [
+        [-side * 0.065, 0, 0, -0.645, 0.025],
         [0, 0, 0, -0.645, 0.025],
         [side * 1.83, 0, 0, -0.6, 0.025],
         [side * 2.216, 0, 0, -0.41, 0.015],
@@ -840,10 +856,19 @@ export function buildBeech18(s) {
   d.rod([0, 3.1, 2.75], [0, 3.1, 2.3], 0.008, m.dark);
   d.rod([0, 2.76, -0.9], [0, 2.98, -1], 0.01, m.metal);
   d.rod([0, 2.98, -1], [0, 2.52, -4.1], 0.0018, m.dark);
+  // Wiper arm and blade at wiper scale (1 cm); at 1.6-1.8 cm they read as frame bars from the seat.
+  // Each lies on its flat windscreen pane (rings 3 to 4, roof line to the corner), the arm from a
+  // pivot at the pane's foot over the blade. They hung 3 to 8 cm above the glass, the blade's
+  // outer end beyond the pane, so the wiper is parked a little more upright to stay on it.
+  const paneRun = Math.hypot(rings[3].z - rings[4].z, stations[4][3] - stations[3][3]),
+    onPane = (x, z, lift) => [
+      x,
+      sample(z, 3) + (lift * (rings[3].z - rings[4].z)) / paneRun,
+      z + (lift * (stations[4][3] - stations[3][3])) / paneRun,
+    ];
   for (const side of [-1, 1]) {
-    // Wiper arm and blade at wiper scale (1 cm); at 1.6-1.8 cm they read as frame bars from the seat.
-    d.rod([side * 0.03, 2.46, 3.86], [side * 0.4, 2.67, 3.51], 0.005, m.dark);
-    d.rod([side * 0.3, 2.61, 3.62], [side * 0.54, 2.73, 3.35], 0.0055, m.dark);
+    d.rod(onPane(side * 0.03, 3.86, 0.004), onPane(side * 0.3, 3.444, 0.012), 0.005, m.dark);
+    d.rod(onPane(side * 0.203, 3.593, 0.0045), onPane(side * 0.397, 3.295, 0.0045), 0.0055, m.dark);
   }
   d.finish();
   // The cockpit group sits 0.55 m up and forward (below); its cabin reads the skin in its frame.

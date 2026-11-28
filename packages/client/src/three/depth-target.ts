@@ -1,0 +1,369 @@
+// A frame target with a floating-point depth buffer, for WebGL contexts whose canvas has none.
+//
+// Reversed depth needs a float depth buffer to keep its precision at range (canvas-depth.ts), and
+// a page cannot ask for one on the canvas: Direct3D, OpenGL and Vulkan on desktop GPUs give 24-bit
+// fixed point. A framebuffer of the page's own can have one. So the frame is drawn into this
+// target, with 32-bit float depth and the same multisampling the canvas would have had, and its
+// color is copied to the canvas when the frame ends.
+//
+// What it replaces there is logarithmic depth, where every fragment writes its own depth. The GPU
+// then cannot reject a hidden fragment before shading it: low over downtown Bellevue at High, a
+// frame took 9.4 to 10.0 ms of GPU time with it and 6.1 to 7.5 ms drawn into this target
+// (2026-11-27, NVIDIA, Direct3D 11, two pairs of runs turn about). It also needed its depth taken
+// at a pixel's centroid on some edges (log-depth.ts), and left polygon offset without effect.
+//
+// The target is three's as far as three knows: a render target whose framebuffer the caller
+// supplies (`setRenderTargetFramebuffer`, as WebXR layers do), marked as an output target so that
+// materials tone-map and encode color into it exactly as they do into the canvas. Programs built
+// for the canvas are the ones drawn with, so warm-ups compiled between frames still count. Three
+// resolves nothing itself: several renders (the sky, then the world over it) add up in the
+// multisampled buffers, and `present` resolves them once. A render target three manages would
+// resolve after every render and discard its samples, losing the sky under the world.
+//
+// The copy to the canvas goes through three's state cache where three caches (framebuffers,
+// program, textures, masks and tests), so three's next draw finds the state it believes in.
+//
+// What it costs: the frame's buffers a second time (the canvas keeps its own, unused: about
+// 45 MB more at 1440 x 900 with four samples), a resolve and a copy each frame, and one thing
+// three does differently for any render target: line widths are not scaled by the pixel ratio
+// (`getTargetPixelRatio`), so on a platform that draws wide lines at all, a line is one device
+// pixel wide here.
+//
+// Related: renderer.ts (`createWebGlRenderer` decides, `Renderer.render` begins and presents),
+// canvas-depth.ts (which canvases need this), docs-src/guide/terrain.md.
+
+import * as THREE from 'three';
+
+const COPY_VERTEX = `#version 300 es
+void main() {
+  // One triangle over the whole canvas, from the vertex index alone. Depth 0.5 is inside the clip
+  // volume whichever depth range clip control has set.
+  vec2 corner = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  gl_Position = vec4(corner * 2.0 - 1.0, 0.5, 1.0);
+}`;
+
+// Texel for texel: the frame is already tone-mapped and encoded. Alpha is written as 1: materials
+// that write coverage as alpha (alpha to coverage) would otherwise leave the canvas translucent.
+const COPY_FRAGMENT = `#version 300 es
+precision highp float;
+uniform sampler2D frame;
+out vec4 color;
+void main() {
+  color = vec4(texelFetch(frame, ivec2(gl_FragCoord.xy), 0).rgb, 1.0);
+}`;
+
+/** The samples asked for when the frame is antialiased, as three asks of its own targets. */
+const SAMPLES = 4;
+
+const size = new THREE.Vector2();
+
+/** A render target three treats as the screen; see the file comment. */
+type OutputTarget = THREE.WebGLRenderTarget & { isXRRenderTarget?: boolean };
+
+/** Three r184–r186: how WebXR hands three a framebuffer it did not make (untyped upstream). */
+type ExternalFramebuffers = THREE.WebGLRenderer & {
+  setRenderTargetFramebuffer(target: THREE.WebGLRenderTarget, framebuffer: WebGLFramebuffer): void;
+};
+
+export class FloatDepthTarget {
+  private sampleCount = 0;
+  private readonly target: OutputTarget;
+  private readonly program: WebGLProgram;
+  private readonly vertexArray: WebGLVertexArrayObject;
+  /** What the frame is drawn into: multisampled renderbuffers, or the color texture itself. */
+  private framebuffer: WebGLFramebuffer | null = null;
+  private colorBuffer: WebGLRenderbuffer | null = null;
+  private depthBuffer: WebGLRenderbuffer | null = null;
+  /** The frame's color at one sample a pixel, which the copy reads. */
+  private colorTexture: WebGLTexture | null = null;
+  /** Where the samples resolve to; undefined when the frame is drawn into the texture directly. */
+  private resolveFramebuffer: WebGLFramebuffer | null = null;
+  private width = 0;
+  private height = 0;
+  private drawing = false;
+  private disposed = false;
+  private readonly onRestored = (): void => {
+    // Every object of the lost context is gone with it: forget them and build again.
+    this.framebuffer = null;
+    this.colorBuffer = null;
+    this.depthBuffer = null;
+    this.colorTexture = null;
+    this.resolveFramebuffer = null;
+    this.width = 0;
+    this.height = 0;
+  };
+
+  /**
+   * A target for `renderer`'s frames, or `undefined` where the context cannot build one (the
+   * caller then draws with logarithmic depth). `antialias` asks for multisampled buffers.
+   */
+  static create(renderer: THREE.WebGLRenderer, antialias: boolean): FloatDepthTarget | undefined {
+    const gl = renderer.getContext() as WebGL2RenderingContext;
+    if (typeof gl.renderbufferStorageMultisample !== 'function') return undefined;
+    try {
+      const program = copyProgram(gl);
+      const vertexArray = gl.createVertexArray();
+      if (program === undefined || vertexArray === null) return undefined;
+      const most = Number(gl.getParameter(gl.MAX_SAMPLES)) || 0;
+      const target = new FloatDepthTarget(renderer, program, vertexArray);
+      renderer.getDrawingBufferSize(size);
+      // Multisampled as asked, or failing that without: either has the depth buffer.
+      for (const samples of antialias && most > 1 ? [Math.min(SAMPLES, most), 0] : [0]) {
+        target.sampleCount = samples;
+        if (target.allocate(Math.max(1, size.x), Math.max(1, size.y))) return target;
+      }
+      target.dispose();
+    } catch {
+      // A lost context, or a context that is not WebGL 2: no target.
+    }
+    return undefined;
+  }
+
+  private constructor(
+    private readonly renderer: THREE.WebGLRenderer,
+    program: WebGLProgram,
+    vertexArray: WebGLVertexArrayObject,
+  ) {
+    this.program = program;
+    this.vertexArray = vertexArray;
+    // Three allocates nothing for it: the framebuffer is supplied in `allocate`.
+    this.target = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: true, stencilBuffer: false });
+    this.target.texture.name = 'molen:float-depth-frame';
+    this.target.isXRRenderTarget = true;
+    renderer.domElement.addEventListener?.('webglcontextrestored', this.onRestored);
+  }
+
+  /** Samples per pixel of the buffers the frame is drawn into; 0 without antialiasing. */
+  get samples(): number {
+    return this.sampleCount;
+  }
+
+  /**
+   * Make the target what three draws into, at the canvas's drawing size. False when it cannot be
+   * (a lost context): the frame then goes to the canvas as before, and `present` does nothing.
+   */
+  begin(): boolean {
+    if (this.disposed) return false;
+    const renderer = this.renderer;
+    const gl = renderer.getContext() as WebGL2RenderingContext;
+    this.drawing = false;
+    if (gl.isContextLost()) return false;
+    renderer.getDrawingBufferSize(size);
+    const width = Math.max(1, size.x);
+    const height = Math.max(1, size.y);
+    if (
+      (this.framebuffer === null || width !== this.width || height !== this.height) &&
+      !this.allocate(width, height)
+    )
+      return false;
+    // Materials encode for the target's color space: the canvas's, as a host may have set it.
+    this.target.texture.colorSpace = renderer.outputColorSpace;
+    renderer.setRenderTarget(this.target);
+    this.drawing = true;
+    return true;
+  }
+
+  /**
+   * Resolve the frame and copy it to the canvas, which is three's render target again after.
+   * False when no frame was begun, and nothing was drawn.
+   */
+  present(): boolean {
+    const colorTexture = this.colorTexture;
+    if (!this.drawing || colorTexture === null) return false;
+    this.drawing = false;
+    const renderer = this.renderer;
+    const gl = renderer.getContext() as WebGL2RenderingContext;
+    const state = renderer.state;
+    // A blit is cut by the scissor box like any draw.
+    state.setScissorTest(false);
+    if (this.resolveFramebuffer !== null) {
+      state.bindFramebuffer(gl.READ_FRAMEBUFFER, this.framebuffer);
+      state.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.resolveFramebuffer);
+      gl.blitFramebuffer(
+        0,
+        0,
+        this.width,
+        this.height,
+        0,
+        0,
+        this.width,
+        this.height,
+        gl.COLOR_BUFFER_BIT,
+        gl.NEAREST,
+      );
+      // The samples are spent: a tiling GPU need not write them back to memory.
+      gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_ATTACHMENT]);
+      // As three leaves them after a resolve of its own, so its cache and the context agree.
+      state.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
+      state.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+    }
+    // The canvas, with its viewport: through three, which then knows where it is drawing.
+    renderer.setRenderTarget(null);
+    state.setScissorTest(false);
+    state.buffers.depth.setTest(false);
+    state.buffers.depth.setMask(false);
+    state.buffers.stencil.setTest(false);
+    state.buffers.color.setMask(true);
+    state.setBlending(THREE.NoBlending);
+    state.setCullFace(THREE.CullFaceNone);
+    state.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+    state.useProgram(this.program);
+    state.bindTexture(gl.TEXTURE_2D, colorTexture, gl.TEXTURE0);
+    gl.bindVertexArray(this.vertexArray);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // Three keeps the default vertex array bound between its renders.
+    gl.bindVertexArray(null);
+    return true;
+  }
+
+  /** Leave a frame that will not be presented: three draws into the canvas again. */
+  cancel(): void {
+    if (!this.drawing) return;
+    this.drawing = false;
+    if (this.renderer.getRenderTarget() === this.target) this.renderer.setRenderTarget(null);
+  }
+
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.drawing = false;
+    const renderer = this.renderer;
+    renderer.domElement.removeEventListener?.('webglcontextrestored', this.onRestored);
+    if (renderer.getRenderTarget() === this.target) renderer.setRenderTarget(null);
+    this.release();
+    try {
+      const gl = renderer.getContext() as WebGL2RenderingContext;
+      gl.deleteProgram(this.program);
+      gl.deleteVertexArray(this.vertexArray);
+    } catch {
+      // A lost context: nothing to release.
+    }
+    this.target.dispose();
+  }
+
+  /** Build the buffers at a size. False, with nothing kept, where the context refuses them. */
+  private allocate(width: number, height: number): boolean {
+    this.release();
+    const renderer = this.renderer;
+    const gl = renderer.getContext() as WebGL2RenderingContext;
+    const state = renderer.state;
+    const framebuffer = gl.createFramebuffer();
+    const depthBuffer = gl.createRenderbuffer();
+    const colorTexture = gl.createTexture();
+    this.framebuffer = framebuffer;
+    this.depthBuffer = depthBuffer;
+    this.colorTexture = colorTexture;
+    if (framebuffer === null || depthBuffer === null || colorTexture === null) {
+      this.release();
+      return false;
+    }
+    const samples = this.sampleCount;
+    const storage = (buffer: WebGLRenderbuffer, format: number): void => {
+      gl.bindRenderbuffer(gl.RENDERBUFFER, buffer);
+      if (samples > 0)
+        gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, format, width, height);
+      else gl.renderbufferStorage(gl.RENDERBUFFER, format, width, height);
+    };
+    storage(depthBuffer, gl.DEPTH_COMPONENT32F);
+    state.bindTexture(gl.TEXTURE_2D, colorTexture);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, width, height);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    state.unbindTexture();
+    let complete = true;
+    const attachTexture = (target: WebGLFramebuffer): void => {
+      state.bindFramebuffer(gl.FRAMEBUFFER, target);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, colorTexture, 0);
+      complete &&= gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    };
+    if (samples > 0) {
+      const colorBuffer = gl.createRenderbuffer();
+      const resolveFramebuffer = gl.createFramebuffer();
+      this.colorBuffer = colorBuffer;
+      this.resolveFramebuffer = resolveFramebuffer;
+      if (colorBuffer === null || resolveFramebuffer === null) {
+        gl.bindRenderbuffer(gl.RENDERBUFFER, null);
+        this.release();
+        return false;
+      }
+      // The texture's format: a resolve cannot convert between formats.
+      storage(colorBuffer, gl.RGBA8);
+      attachTexture(resolveFramebuffer);
+      state.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.framebufferRenderbuffer(
+        gl.FRAMEBUFFER,
+        gl.COLOR_ATTACHMENT0,
+        gl.RENDERBUFFER,
+        colorBuffer,
+      );
+    } else {
+      attachTexture(framebuffer);
+    }
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depthBuffer);
+    complete &&= gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    gl.bindRenderbuffer(gl.RENDERBUFFER, null);
+    // Back to whatever three is drawing into, as three has it.
+    const current = renderer.getRenderTarget();
+    renderer.setRenderTarget(current === this.target ? null : current);
+    if (!complete) {
+      this.release();
+      return false;
+    }
+    this.width = width;
+    this.height = height;
+    this.target.setSize(width, height);
+    (renderer as ExternalFramebuffers).setRenderTargetFramebuffer(this.target, framebuffer);
+    return true;
+  }
+
+  private release(): void {
+    try {
+      const gl = this.renderer.getContext() as WebGL2RenderingContext;
+      if (this.framebuffer !== null) gl.deleteFramebuffer(this.framebuffer);
+      if (this.resolveFramebuffer !== null) gl.deleteFramebuffer(this.resolveFramebuffer);
+      if (this.colorBuffer !== null) gl.deleteRenderbuffer(this.colorBuffer);
+      if (this.depthBuffer !== null) gl.deleteRenderbuffer(this.depthBuffer);
+      if (this.colorTexture !== null) gl.deleteTexture(this.colorTexture);
+    } catch {
+      // A lost context: nothing to release.
+    }
+    this.framebuffer = null;
+    this.resolveFramebuffer = null;
+    this.colorBuffer = null;
+    this.depthBuffer = null;
+    this.colorTexture = null;
+    this.width = 0;
+    this.height = 0;
+  }
+}
+
+/** The program that copies the frame to the canvas, or `undefined` where it does not build. */
+function copyProgram(gl: WebGL2RenderingContext): WebGLProgram | undefined {
+  const program = gl.createProgram();
+  if (program === null) return undefined;
+  const shaders: WebGLShader[] = [];
+  try {
+    for (const [type, source] of [
+      [gl.VERTEX_SHADER, COPY_VERTEX],
+      [gl.FRAGMENT_SHADER, COPY_FRAGMENT],
+    ] as const) {
+      const shader = gl.createShader(type);
+      if (shader === null) throw new Error('no shader');
+      shaders.push(shader);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('no program');
+    // The sampler reads unit 0, a program's default: nothing to set, so nothing to bind here.
+    return program;
+  } catch {
+    gl.deleteProgram(program);
+    return undefined;
+  } finally {
+    for (const shader of shaders) gl.deleteShader(shader);
+  }
+}

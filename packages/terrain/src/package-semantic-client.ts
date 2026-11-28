@@ -9,6 +9,7 @@
 import type { SceneAdmission } from '@bendyline/molen-client';
 import { createAgricultureTileEnricher } from './agriculture-client';
 import { withoutTerrainBridgeOutlines } from './bridge-outlines';
+import { withPlausibleTerrainBuildingHeights } from './building-heights';
 import { createBuiltUpTileEnricher } from './built-up-client';
 import { createProtomapsTerrainMvtDecoder } from './mvt-semantic-decoder';
 import {
@@ -43,6 +44,7 @@ import { createOverzoomTerrainSemanticSource } from './semantic-overzoom';
 import { composeTerrainSemanticTile } from './semantic-packet';
 import { createRoadDetailTerrainSemanticSource } from './semantic-road-detail';
 import type { TerrainSemanticTile } from './semantic-types';
+import { withTerrainStreetsFittedSliced } from './street-fit';
 import { withTerrainTunnels } from './tunnels';
 import { withTerrainUnderpasses } from './underpasses';
 
@@ -108,6 +110,14 @@ export interface CreateTerrainPackageSemanticLayersOptions
    * semantic-road-detail.ts.
    */
   roadDetail?: boolean;
+  /**
+   * Fit streets the map gives no width to between the footprints that line them, cutting back
+   * the odd footprint still standing in one (default true; see street-fit.ts). A basemap without
+   * widths draws every street of a class alike, and a town of narrower streets (Singaraja, Bali:
+   * a trunk road between walls 13 m apart drawn 12 m wide with sidewalks) then had its houses
+   * standing in the road. `false` draws every street at its class width, footprints as mapped.
+   */
+  streetFit?: boolean;
   /** Carry broad landcover and bounded building massing into distant terrain tiles.
    * Custom renderers must bound their work at these coarser levels. Default false. */
   distantCoverage?: boolean;
@@ -138,6 +148,26 @@ export type CreateProfiledTerrainPackageSemanticLayersOptions = Omit<
   decoderWorker?: TerrainSemanticDecoderWorker;
 };
 
+/**
+ * Fit each tile's streets between the footprints that line them (street-fit.ts) before
+ * `renderer` draws it, in slices that leave the page its frames. `tileSize` gives a level's tile
+ * edge in world units.
+ */
+function withTerrainStreetFit(
+  renderer: TerrainSemanticTileRenderer,
+  tileSize: (level: number) => number,
+): TerrainSemanticTileRenderer {
+  return {
+    createEmptyTile: (context) => renderer.createEmptyTile?.(context),
+    async createTile(tile, context) {
+      const size = tileSize(context.address.level);
+      const fitted = await withTerrainStreetsFittedSliced(tile, size, { signal: context.signal });
+      return renderer.createTile(fitted, context);
+    },
+    disposeTile: (object) => renderer.disposeTile?.(object),
+  };
+}
+
 function defaultMinimumLevel(minLevel: number, maxLevel: number, detailLevels: number): number {
   return Math.max(minLevel, maxLevel - detailLevels + 1);
 }
@@ -166,6 +196,7 @@ export async function createTerrainPackageSemanticLayers(
     overzoom = true,
     buildingDetail,
     roadDetail = true,
+    streetFit = true,
     admission,
     distantCoverage = false,
     ...unadmitted
@@ -308,19 +339,21 @@ export async function createTerrainPackageSemanticLayers(
       : (source: TerrainPackageSemanticSource) => source;
   // A bridge's mapped outline arrives as paved land (Protomaps files `man_made=bridge` as a
   // pedestrian area) and was paved on the ground under the deck. Dropped from the joined tiles
-  // both visual layers read, so land colors, paved areas and scatter all go without it.
+  // both visual layers read, so land colors, paved areas and scatter all go without it. A
+  // building height nothing built could have (a house near Pecatu mapped with 211 storeys) is
+  // set aside on the same tiles, so the building is drawn as tall as an unmeasured one.
   const tilePyramid = terrainPyramidDescriptorFromPackage(pkg);
   const enrich = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
     enrichBuiltUp(
       enrichAgriculture({
         load: async (address, signal) => {
           const tile = await source.load(address, signal);
-          return tile === undefined
-            ? undefined
-            : withoutTerrainBridgeOutlines(
-                tile,
-                terrainPyramidTileSize(tilePyramid, address.level),
-              );
+          if (tile === undefined) return undefined;
+          const size = terrainPyramidTileSize(tilePyramid, address.level);
+          return withPlausibleTerrainBuildingHeights(
+            withoutTerrainBridgeOutlines(tile, size),
+            size,
+          );
         },
       }),
     );
@@ -453,12 +486,20 @@ export async function createTerrainPackageSemanticLayers(
           grading ? { portals: grading } : {},
         )
       : inner;
+    // Streets with no mapped width are fitted between the footprints that line them
+    // (street-fit.ts), so a trunk road through a town of narrow streets is not drawn through its
+    // front rooms. Fitted after grading, which keeps solving the plain road tiles it caches and
+    // blends between neighbours (it grades a tile of other roads on its own), so the bores, the
+    // painter, traffic and worldgen all read the fitted streets.
+    const fitted = streetFit
+      ? withTerrainStreetFit(bored, (level) => terrainPyramidTileSize(tilePyramid, level))
+      : bored;
     layers.push(
       createTerrainSemanticPyramidLayer({
         id: style.id ?? 'human-features',
         category: 'human-feature',
         source: enrich(surfaceSource),
-        renderer: grading ? withTerrainRoadGrading(bored, grading) : bored,
+        renderer: grading ? withTerrainRoadGrading(fitted, grading) : fitted,
         visible: style.visible ?? false,
         minLevel: style.minLevel ?? (distantCoverage ? semantics.features.minLevel : detailLevel),
         maxLevel: style.maxLevel ?? reach(semantics.features.maxLevel),

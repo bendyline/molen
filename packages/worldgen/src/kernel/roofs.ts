@@ -31,7 +31,42 @@ export interface RoofSurfaces {
   wall: RoofSurface;
 }
 
-export type WingRoofKind = 'gable' | 'hip' | 'pyramid' | 'shed' | 'mansard' | 'gambrel';
+export type WingRoofKind =
+  | 'gable'
+  | 'hip'
+  | 'half-hip'
+  | 'gablet'
+  | 'pyramid'
+  | 'shed'
+  | 'mansard'
+  | 'gambrel';
+
+/** Share of a half-hip's height its gable wall keeps; the rest is clipped back to a small hip. */
+const HALF_HIP_WALL = 0.62;
+/** Share of a gablet roof's height its hipped ends reach, under the little gable. */
+const GABLET_HIP = 0.58;
+
+/**
+ * How far in from each end of a wing its ridge stops, for a wing `length` long and `half` deep
+ * to its ridge, or undefined when the form has no ridge there (a hip on a near-square plan is a
+ * pyramid).
+ */
+export function ridgeInset(kind: WingRoofKind, length: number, half: number): number | undefined {
+  switch (kind) {
+    case 'gable':
+      return 0;
+    case 'half-hip': {
+      const clip = (1 - HALF_HIP_WALL) * half;
+      return length > 2 * clip + 1 ? clip : 0;
+    }
+    case 'hip':
+      return length <= 2 * half * 1.15 ? undefined : half;
+    case 'gablet':
+      return length <= 2 * half * 1.15 ? undefined : GABLET_HIP * half;
+    default:
+      return undefined;
+  }
+}
 
 export interface WingRoofInput {
   wing: Wing;
@@ -289,6 +324,192 @@ function buildHip(input: WingRoofInput, out: MeshBufferBuilder): void {
   );
   for (const side of ['b0', 'b1', 'a0', 'a1'] as const) {
     addEaveTrim(space, side, input.eave, o, input.rise, input, out);
+  }
+}
+
+/** A planar roof face from its corners in wing space, each with its texture coordinate. */
+function addFace(
+  space: WingSpace,
+  corners: ReadonlyArray<readonly [a: number, b: number, y: number, u: number, v: number]>,
+  normal: Vec3,
+  surface: RoofSurface,
+  out: MeshBufferBuilder,
+): void {
+  const points = corners.map(([a, b, y]) => space.point(a, b, y));
+  out.addConvexPolygon(
+    surface.slot,
+    surface.ref,
+    points,
+    normal,
+    (point) => {
+      const corner = corners[points.indexOf(point)];
+      return corner === undefined ? [0, 0] : [corner[3], corner[4]];
+    },
+    surface.color,
+  );
+}
+
+/**
+ * A gable roof whose peak is clipped at each end by a small hip (a jerkinhead): the gable wall
+ * rises `HALF_HIP_WALL` of the way and the ridge stops short above it. An end that meets another
+ * wing stays a plain gable end, which that wing's roof covers.
+ */
+function buildHalfHip(input: WingRoofInput, out: MeshBufferBuilder): void {
+  const space = wingSpace(input.wing, input.frame);
+  const { a0, a1, b0, b1 } = space;
+  const hd = (b1 - b0) / 2;
+  const clip = ridgeInset('half-hip', a1 - a0, hd);
+  if (clip === undefined || clip === 0) {
+    buildGable(input, out);
+    return;
+  }
+  const roof = input.surfaces.roof;
+  const wall = input.surfaces.wall;
+  const o = input.tier >= 2 ? 0 : input.overhang;
+  const bc = (b0 + b1) / 2;
+  const rise = input.rise;
+  const yR = input.eave + hd * rise;
+  const yE = input.eave - o * rise;
+  const yH = input.eave + (hd - clip) * rise;
+  const c0 = input.wing.endOnOutline[0] ? clip : 0;
+  const c1 = input.wing.endOnOutline[1] ? clip : 0;
+  for (const side of [-1, 1] as const) {
+    const bE = side < 0 ? b0 - o : b1 + o;
+    const bH = bc + side * clip;
+    addFace(
+      space,
+      [
+        [a0, bE, yE, a0, hd + o],
+        [a1, bE, yE, a1, hd + o],
+        ...(c1 > 0 ? ([[a1, bH, yH, a1, clip]] as const) : []),
+        [a1 - c1, bc, yR, a1 - c1, 0],
+        [a0 + c0, bc, yR, a0 + c0, 0],
+        ...(c0 > 0 ? ([[a0, bH, yH, a0, clip]] as const) : []),
+      ],
+      space.normal(0, side * rise, 1),
+      roof,
+      out,
+    );
+  }
+  for (const [end, a, sign, c] of [
+    [0, a0, -1, c0],
+    [1, a1, 1, c1],
+  ] as const) {
+    if (!input.wing.endOnOutline[end]) continue;
+    // The gable wall up to the clip, then the small hip from there to the ridge.
+    addFace(
+      space,
+      [
+        [a, b0, input.eave, 0, 0],
+        [a, b1, input.eave, b1 - b0, 0],
+        [a, bc + c, yH, hd + c, (hd - c) * rise],
+        [a, bc - c, yH, hd - c, (hd - c) * rise],
+      ],
+      space.normal(sign, 0, 0),
+      wall,
+      out,
+    );
+    out.addTriangle(
+      roof.slot,
+      roof.ref,
+      [space.point(a, bc - c, yH), space.point(a, bc + c, yH), space.point(a - sign * c, bc, yR)],
+      space.normal(sign * rise, 0, 1),
+      [metersUv(bc - c, c), metersUv(bc + c, c), metersUv(bc, 0)],
+      roof.color,
+    );
+  }
+  addEaveTrim(space, 'b0', input.eave, o, rise, input, out);
+  addEaveTrim(space, 'b1', input.eave, o, rise, input, out);
+}
+
+/**
+ * A hip roof with a small gable under each end of its ridge (a Dutch gable, the hip-and-gable of
+ * East Asia): the hipped ends rise `GABLET_HIP` of the way, and a triangle of wall closes the
+ * roof above them. A near-square plan is a pyramid, as a hip's is.
+ */
+function buildGablet(input: WingRoofInput, out: MeshBufferBuilder): void {
+  const space = wingSpace(input.wing, input.frame);
+  const { a0, a1, b0, b1 } = space;
+  const hd = (b1 - b0) / 2;
+  const g = ridgeInset('gablet', a1 - a0, hd);
+  if (g === undefined) {
+    buildPyramid(input, out);
+    return;
+  }
+  const roof = input.surfaces.roof;
+  const wall = input.surfaces.wall;
+  const o = input.tier >= 2 ? 0 : input.overhang;
+  const bc = (b0 + b1) / 2;
+  const rise = input.rise;
+  const yR = input.eave + hd * rise;
+  const yE = input.eave - o * rise;
+  const yG = input.eave + g * rise;
+  const r0 = a0 + g;
+  const r1 = a1 - g;
+  // Half the gablet's width: the slopes have this far still to run to the ridge.
+  const w = hd - g;
+  for (const side of [-1, 1] as const) {
+    const bE = side < 0 ? b0 - o : b1 + o;
+    const bG = bc + side * w;
+    // One plane in two convex pieces: the hipped part up to the gablets' feet, where the slope
+    // narrows, and the strip between the gablets above it (the outline is concave where they meet).
+    const normal = space.normal(0, side * rise, 1);
+    addFace(
+      space,
+      [
+        [a0 - o, bE, yE, a0 - o, hd + o],
+        [a1 + o, bE, yE, a1 + o, hd + o],
+        [r1, bG, yG, r1, w],
+        [r0, bG, yG, r0, w],
+      ],
+      normal,
+      roof,
+      out,
+    );
+    addFace(
+      space,
+      [
+        [r0, bG, yG, r0, w],
+        [r1, bG, yG, r1, w],
+        [r1, bc, yR, r1, 0],
+        [r0, bc, yR, r0, 0],
+      ],
+      normal,
+      roof,
+      out,
+    );
+  }
+  for (const [aE, aG, sign] of [
+    [a0 - o, r0, -1],
+    [a1 + o, r1, 1],
+  ] as const) {
+    addFace(
+      space,
+      [
+        [aE, b0 - o, yE, b0 - o, g + o],
+        [aE, b1 + o, yE, b1 + o, g + o],
+        [aG, bc + w, yG, bc + w, 0],
+        [aG, bc - w, yG, bc - w, 0],
+      ],
+      space.normal(sign * rise, 0, 1),
+      roof,
+      out,
+    );
+    out.addTriangle(
+      wall.slot,
+      wall.ref,
+      [space.point(aG, bc - w, yG), space.point(aG, bc + w, yG), space.point(aG, bc, yR)],
+      space.normal(sign, 0, 0),
+      [
+        [0, 0],
+        [2 * w, 0],
+        [w, w * rise],
+      ],
+      wall.color,
+    );
+  }
+  for (const side of ['b0', 'b1', 'a0', 'a1'] as const) {
+    addEaveTrim(space, side, input.eave, o, rise, input, out);
   }
 }
 
@@ -591,6 +812,8 @@ const BUILDERS: Readonly<
 > = {
   gable: buildGable,
   hip: buildHip,
+  'half-hip': buildHalfHip,
+  gablet: buildGablet,
   pyramid: buildPyramid,
   shed: buildShed,
   mansard: buildMansard,

@@ -13,7 +13,6 @@ import {
   cameraForward,
   cameraPlanarForward,
   cameraRight,
-  createNavigationControls,
   NavigationInputSource,
   viewNeedsImmediateUpdate,
   WALK_EYE_HEIGHT,
@@ -54,6 +53,7 @@ import {
   EarthWildlife,
   type EarthWorldgen,
   earthAdmission,
+  earthDetailPackage,
   earthInitialQualityLevel,
   earthMemoryBudget,
   earthNightFactor,
@@ -129,10 +129,12 @@ import { autopilotOptions, autopilotPose } from './autopilot.js';
 import {
   selectedAmbientOcclusion,
   selectedAntialias,
+  selectedLogarithmicDepth,
   selectedRendererBackend,
 } from './backend-options.js';
 import { type ExplorerWorldgenContent, loadExplorerContent } from './content.js';
 import { createExplorerDioramas, DIORAMA_SITES, selectedDiorama } from './dioramas.js';
+import { createExplorerControls } from './explorer-controls.js';
 import { createExplorerFigure } from './explorer-figure.js';
 import { createFlightInstrumentPanel } from './flight-instrument-panel.js';
 import { drawFrameGraph, FrameMeter, frameRateHealth } from './frame-meter.js';
@@ -708,8 +710,12 @@ async function loadPackage(): Promise<{
   if (!response.ok) throw new Error(`terrain package failed: HTTP ${response.status}`);
   const parsed = validateByKind('terrain-package', await response.json());
   if (!parsed.ok) throw new Error(parsed.formatted);
+  // Streamed down to the package's building detail level, as the Earth view does: a world package
+  // that ends at zoom 13 is built in zoom-15 tiles near the camera. `?detailLevels=0` keeps the
+  // package's own finest level, to compare the two.
+  const descriptor = parsed.value as TerrainPackageDescriptor;
   return {
-    descriptor: parsed.value as TerrainPackageDescriptor,
+    descriptor: params.get('detailLevels') === '0' ? descriptor : earthDetailPackage(descriptor),
     baseUrl: new URL('.', manifestUrl).href,
     label: `${(parsed.value as TerrainPackageDescriptor).name} · PMTiles elevation`,
     synthetic: false,
@@ -959,6 +965,9 @@ async function main(): Promise<void> {
     optimizeWebGpu: params.get('gpuOptimizations') !== '0',
     // `?cull=0` walks every tile on show every frame, in view or not, for comparison (WebGL).
     cullRenderGroups: params.get('cull') !== '0',
+    // `?drawLists=0` has three walk every tile in view every frame, instead of drawing settled
+    // ones from the draws it last made of them, for comparison (WebGL).
+    listRenderGroups: params.get('drawLists') !== '0',
     // `?shadowHold=0` draws the sun's shadow map every frame, however coarse or dark (WebGL).
     holdShadows: params.get('shadowHold') !== '0',
     // Keep silhouette and surface-marking edges smooth when adaptive quality renders below the
@@ -970,7 +979,10 @@ async function main(): Promise<void> {
     clearColor: '#9fc4df',
     cameraNear: 1,
     cameraFar: 500_000,
-    reverseDepthBuffer: true,
+    // `?depth=log` draws with logarithmic depth instead, for comparison.
+    ...(selectedLogarithmicDepth(params)
+      ? { logarithmicDepthBuffer: true }
+      : { reverseDepthBuffer: true }),
     powerPreference: 'high-performance',
     preserveDrawingBuffer: false,
     onDeviceLost: (reason) => {
@@ -1208,6 +1220,8 @@ async function main(): Promise<void> {
               },
             }
           : {}),
+        // Streets fitted between the buildings along them; ?streetFit=0 draws class widths.
+        ...(params.get('streetFit') === '0' ? { streetFit: false } : {}),
         ...(loaded.baseUrl !== undefined ? { baseUrl: loaded.baseUrl } : {}),
         waterLayer: {
           visible: true,
@@ -1774,10 +1788,14 @@ async function main(): Promise<void> {
       ? createVehicleConsole(document.body, { input: input.map, focusTarget: canvas })
       : undefined;
   if (touchConsole) document.body.dataset.console = '';
-  const controllerControls = createNavigationControls(input, {
+  // Keys and controllers per mode, saved in this browser; the screen opens from "Controls".
+  const controllerControls = createExplorerControls(input, {
     container: document.getElementById('navigation') as HTMLElement,
     focusTarget: canvas,
-    storageKey: 'molen:navigation-controls:v1',
+    mode: () => {
+      const profile = inputProfile();
+      return profile === 'fly' ? 'camera' : profile;
+    },
   });
   if (selectedDiorama(params.get('diorama')) !== undefined || params.get('mode') === 'human')
     setMode('human');
@@ -2849,12 +2867,16 @@ async function main(): Promise<void> {
     );
     const shadowTexel = ownShadow ? undefined : viewer.renderer.shadowTexelSize;
     vehicles.shadowTexel = shadowTexel;
+    // A mapped brake pedal brakes as hard as it is pressed; the brake key brakes fully.
+    const brakePedal = frameInput.brakePedal ?? 0;
+    const fullBrake = frameInput.jump || document.hidden || !document.hasFocus();
     vehicles.update(
       dt,
       {
         throttle: frameInput.move.forward,
         steering: frameInput.move.right,
-        brake: frameInput.jump || document.hidden || !document.hasFocus(),
+        brake: fullBrake || brakePedal > 0.02,
+        ...(!fullBrake && brakePedal > 0.02 ? { brakePedal } : {}),
         handbrake: frameInput.sprint,
       },
       frameInput.lean,
@@ -3321,6 +3343,8 @@ async function main(): Promise<void> {
         !flyby &&
         (!!flight.mountedKind || (!!vehicles.mountedId && !vehicles.isBoat(vehicles.mountedId))),
       ...(audioVehicle !== undefined ? { vehicle: audioVehicle } : {}),
+      // The flyby camera waits by the path: hear the vehicle come and go, not held at the ear.
+      ...(flyby ? { detached: true } : {}),
       ...(frameInput.horn ? { horn: true } : {}),
       ...(audioInTunnel ? { reverb: 'tunnel' as const } : {}),
       ...(navigation === 'walk' && !vehicleCamera ? { grounded: walker.grounded } : {}),

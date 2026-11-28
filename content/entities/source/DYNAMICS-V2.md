@@ -665,6 +665,62 @@ Probes: `.artifacts/suspension/` (`car-bumps.mjs`, `ride.mjs`, `ramp.mjs`, `hill
 `travel-survey.mjs`, `gear-travel.mjs`, `gear-legs.mjs`, `flat-ab.mjs`, `gear-ab.mjs`;
 `bundle.mjs` builds the kernel from source for them without touching `dist`).
 
+### How fast speed bleeds off: jet idle and spool-down (2026-11-27)
+
+Asked after an F-16 landing roll at idle with the speed brake out lost only about 1 kt/s. The
+airframe drag was already close to physics (the F-16's polar matches the Stevens and Lewis trim
+at Mach 0.45, the 737's idle deceleration matches the airline "10 kt per mile" rule), and 1 to
+1.6 kt/s is what drag and rolling resistance give a fighter at 87 kt without wheel brakes. Two
+things about jets were wrong:
+
+- **No idle thrust.** A closed lever gave every jet exactly zero thrust at every speed. A real
+  jet idles at a push when slow and is a brake when fast: Stevens and Lewis's F100 tables (from
+  NASA TP-1538) give 1,060 lbf static at sea level, about 60 lbf at Mach 0.4 and -2,700 lbf at
+  Mach 0.8. `jetIdleThrust` (`flight-aerodynamics.ts`): 7% of `dryThrust` × σ^0.25 less the same
+  share × q / 12,700 Pa, divided by 1 + 0.2 × bypass ratio (a 737's is about 3.5% static and near
+  zero at cruise, as its 3:1 idle descent has it). Half the push on the ground (ground idle; an
+  estimate). The lever runs from idle to dry thrust, so full-power thrust is unchanged.
+- **Instant spool-down.** Thrust followed the throttle down at once (only the RPM readout
+  lagged). A jet's thrust now follows its spool both ways, winding down 1.75 times faster than
+  up (`JET_SPOOL_DOWN`): about a second of military thrust after a chop, as Stevens and Lewis's
+  1 s deceleration lag gives.
+
+Measured with `.artifacts/speed-bleed/decel.mjs` (idle, holding altitude at 1,000 m, kt/s):
+
+| Case | Before | After |
+| --- | --- | --- |
+| F-16 rolling at 87 kt, speed brake out, no wheel brakes | 1.6 | 1.3 |
+| F-16 rolling at 130 kt, stick back (aerodynamic braking) | 4.5 | 4.3 |
+| F-16 rolling at 87 kt, wheel brakes | 8.5 | 8.1 |
+| F-16 450 kt clean / speed brake | 2.9 / 11.6 | 3.9 / 12.1 |
+| F-16 250 kt clean | 1.9 | 1.65 |
+| F-15C 400 kt clean | 2.85 | 3.5 |
+| 737-800 200 kt clean / speed brake | 1.05 / 2.65 | 0.9 / 2.5 |
+| F-16 standing at idle, brakes off, 30 s | stands | creeps to 1 kt |
+
+The cruise anchors of the eleven airliners, transports and business jets are flown at 85-90%
+throttle, so their fitted `densityExponent` moved by 0.1-0.6%. Fighter anchors are at full
+throttle and did not move. The glide card for a jet is now flown with its engines shut down (it
+is the airframe's lift over drag); propellers still glide at idle. Trials 363/403 (360 before):
+the MiG-29A, C-5M and 737 phugoid-damping cards now pass, because thrust that falls as speed
+rises damps the phugoid. Keyboard-pilot landings on wheel brakes (`player-landing.mjs`) stop
+4-7% further: F-16 520 m (488 before), 737-800 643 m (617), CJ4 355 m (339).
+
+Left as found, each the owner's call:
+
+- **Speed brake drag is one guess, `speedBrakeDrag` 0.08, for every type** (set in
+  `aircraft-articulation.mjs`, a generator input). For a fighter it is the right order (an F-16
+  with boards out at 450 kt loses about 12 kt/s). For an airliner's flight spoilers it is likely
+  three to five times too much: it more than triples the 737's deceleration, where pilots quote
+  something like a third more. One actuator stands for both flight spoilers and ground
+  spoilers.
+- **No ground spoilers (lift dump), thrust reversers or autobrakes** on the airliners: a landing
+  roll stops only on the pilot's wheel brakes.
+- **Turboprop flight-idle drag** is the generic `windmillDrag` 0.04 wherever no glide ratio was
+  published to fit it.
+- The idle line is the F100's for every engine without a bypass ratio, and its quadratic drag
+  overshoots the table past Mach 0.8 (-24 kN against -16 kN at Mach 1).
+
 ## Where v1 stood
 
 ### Flight, measured

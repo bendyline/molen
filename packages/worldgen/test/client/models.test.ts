@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { createInstancedPlacements, unitBoxGeometry } from '../../src/client/instanced-box';
 import { createInstancedPlacementLod } from '../../src/client/instanced-lod';
 import { ModelLibrary, mergeSceneGeometry } from '../../src/client/instanced-models';
+import type { PlantPreset } from '../../src/kernel/plant-types';
 import { PLACEMENT_STRIDE, type PlacementSet } from '../../src/kernel/types';
 
 const FIR = new URL(
@@ -300,6 +301,58 @@ describe('procedural vegetation', () => {
           await library.prepare(ref, 'distant'),
         ]).children,
       ).toHaveLength(0);
+    }
+    library.dispose();
+  });
+
+  it('marks shrubs, hedges and saplings soft for vehicles, and leaves trees solid', async () => {
+    const plant = (id: string, family: PlantPreset['family'], height: number, stem: number) => ({
+      id: `test.plant.${id}`,
+      version: 1,
+      title: id,
+      family,
+      form: 'round' as const,
+      height,
+      width: 2,
+      crownBase: 0.1,
+      stemRadius: stem,
+      lean: 0,
+      foliage: '#557744',
+      bark: '#554433',
+    });
+    const plants = Object.fromEntries(
+      [
+        plant('hedge', 'hedge', 1.4, 0.06),
+        plant('sapling', 'broadleaf', 3.4, 0.055),
+        plant('oak', 'broadleaf', 14, 0.35),
+      ].map((preset) => [preset.id, preset]),
+    );
+    const library = new ModelLibrary(undefined, {}, false, plants);
+    const data = new Float32Array(PLACEMENT_STRIDE);
+    data.set([0, 0, 0, 0, 1, 1, 1, 1, 1, 1], 0);
+    const meshesOf = async (ref: string): Promise<THREE.InstancedMesh[]> => {
+      const lod = createInstancedPlacementLod({ setId: ref, modelRef: ref, count: 1, data }, [
+        await library.prepare(ref),
+        await library.prepare(ref, true),
+        await library.prepare(ref, 'distant'),
+      ]);
+      const meshes: THREE.InstancedMesh[] = [];
+      lod.traverse((object) => {
+        if ((object as THREE.InstancedMesh).isInstancedMesh)
+          meshes.push(object as THREE.InstancedMesh);
+      });
+      return meshes;
+    };
+    for (const ref of ['test.plant.hedge', 'test.plant.sapling', 'builtin:shrub']) {
+      expect((await library.prepare(ref)).soft).toBe(true);
+      const meshes = await meshesOf(ref);
+      expect(meshes.length).toBeGreaterThan(0);
+      // Every level: a car meets whichever one is drawn.
+      for (const mesh of meshes) expect(mesh.userData.walkSoft).toBe(true);
+    }
+    for (const ref of ['test.plant.oak', 'builtin:tree.deciduous.oak']) {
+      expect((await library.prepare(ref)).soft).toBeUndefined();
+      for (const mesh of await meshesOf(ref)) expect(mesh.userData.walkSoft).toBeUndefined();
     }
     library.dispose();
   });

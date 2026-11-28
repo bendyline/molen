@@ -417,6 +417,10 @@ export function buildFA18C(s) {
       lining,
       [0, 0, -1],
     );
+    // The liner's mouth is closed onto the end of the collar, ahead of the petal hinges. Liner
+    // and end plate used to hang in the middle of the nozzle with an open ring 0.11 m wide
+    // around them.
+    loft(nd, [ring(0.47, -5.05, 2.11), ring(0.36, -5.03, 2.11)], lining, { caps: false });
     nd.finish();
     // Fixed trapezoid wing: separate leading flaps, inboard trailing flap and outer aileron.
     const stations = [
@@ -653,9 +657,11 @@ export function buildFA18C(s) {
   nd.rod([0, -0.76, 0.06], [0, -1.06, 0.42], 0.03, metal);
   const noseDoor = group(ng, 'FA18-nose-door'),
     noseDoorKit = detailKit(noseDoor, noseDoor.name);
-  // The forward bay door hangs ahead of the leg, with a long low strip door behind it.
-  noseDoorKit.box([0.03, 0.34, 0.86], [0.26, -0.26, 1.48], paint);
-  noseDoorKit.box([0.03, 0.14, 1], [0.26, -0.16, 0.5], paint);
+  // The forward bay door hangs ahead of the leg, with a long low strip door behind it. Both
+  // hang from the belly, their upper edges 3 cm inside it; 0.1 m lower they hung in the air
+  // with sky showing over them.
+  noseDoorKit.box([0.03, 0.34, 0.86], [0.26, -0.155, 1.48], paint);
+  noseDoorKit.box([0.03, 0.14, 1], [0.26, -0.055, 0.5], paint);
   noseDoorKit.finish();
   bindings.push({
     node: noseDoor.name,
@@ -691,6 +697,9 @@ export function buildFA18C(s) {
   hd.rod([0, 0, 0], [0, -0.32, -2.1], 0.029, metal);
   hd.rod([0, -0.32, -2.1], [0, -0.28, -2.3], 0.045, metal);
   hd.finish();
+  // Fixed trunnion lug from the keel down to the hook's pivot; the hook's root used to end
+  // 9 cm under the keel.
+  d.rod([0, 1.76, -3.2], [0, 1.59, -3.2], 0.04, metal);
   // Spine antennae, access seams and selected maintenance marks. The speed brake is its own
   // panel laid on the spine (aircraft-articulation.mjs); its lip draws the seam.
   for (const z of [3.2, 1.4])

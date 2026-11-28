@@ -90,6 +90,8 @@ export function resolveSignal(path: string, ctx: SignalContext): SignalValue {
           return l.space ?? (l.indoors ? 'building' : 'open');
         case 'vehicle':
           return l.vehicle;
+        case 'detached':
+          return l.detached ?? false;
         default:
           return undefined;
       }

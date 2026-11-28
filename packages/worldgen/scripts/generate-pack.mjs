@@ -1377,6 +1377,198 @@ for (const [name, graph] of Object.entries(bridgePatternGraphs))
   };
 MATERIALS.metal_rosette_screen = { ...rosettePatternGraph(), doc: rosettePatternDescription };
 
+// ------------------------------------------------------------------ building-only materials
+// Graphs the regional building styles draw and no authored model binds; their metadata is in
+// building-materials.mjs, apart from the shared library's (see that file for why).
+
+/** Stops repeated `count` times along an input that runs 0..1 (see `profile`). */
+function repeatStops(count, stops) {
+  const repeated = [];
+  for (let repeat = 0; repeat < count; repeat++)
+    for (const [t, color] of stops) repeated.push([(repeat + t) / count, color]);
+  return repeated;
+}
+
+/**
+ * A roof of single tiles, `cols` across the slope and `rows` down it: each tile's rounded
+ * profile across (`rib`, dark in the channel between two tiles), the shade under the tile lapped
+ * over it (`lap`, from the top of a course to its butt), and its own tone, since fired clay
+ * never comes out of the kiln one color. Roof UVs run V down the slope.
+ */
+function tiledRoof(cols, rows, rib, lap, vary, roughness) {
+  return finishSurface(
+    [
+      ...profile('rib', cols, 0, rib),
+      bricks('course', rows, 1, 0, 0, 'row'),
+      ramp('lap', 'course', lap),
+      bricks('each', rows, cols, 0, 0, 'random'),
+      levels('tone', 'each', vary, 1),
+      multiply('ribbed', 'rib', 'lap'),
+      multiply('out', 'ribbed', 'tone'),
+    ],
+    roughness,
+    'rib',
+  );
+}
+
+/**
+ * A window in its frame: the surround, then `rows` by `cols` panes between glazing bars. The
+ * shared `glass` helper draws bars and surround at one width, which leaves a many-paned window
+ * a hairline frame; here the surround has its own.
+ */
+const framedGlass = (surround, rows, cols, bar, frame, pane, roughness = 0.07) => ({
+  nodes: [
+    bricks('surround', 1, 1, surround, 0),
+    bricks('bars', rows, cols, bar, 0),
+    multiply('frame', 'surround', 'bars'),
+    twoTone('panes', 'frame', frame, pane),
+    { id: 'sheen', type: 'gradient', params: { kind: 'linear', angleDeg: 55 } },
+    levels('sheen-soft', 'sheen', 0.9, 1),
+    multiply('out', 'panes', 'sheen-soft'),
+    { id: 'rough', type: 'levels', input: 'frame', params: { outMin: 0.62, outMax: roughness } },
+  ],
+  outputs: { baseColor: 'out', roughness: 'rough' },
+});
+
+Object.assign(MATERIALS, {
+  masonry_rubble: {
+    doc: 'Coursed rubble: squared stones of two lengths in level courses, flush pale mortar, each stone its own tone.',
+    seed: 201,
+    ...finishSurface(
+      [
+        // Long stones and short ones in alternate courses, at bonds that never line up: no
+        // course reads as brickwork.
+        bricks('long', 8, 3, 0.03, 0.37),
+        bricks('short', 8, 5, 0.03, 0.61),
+        bricks('long-tone', 8, 3, 0.03, 0.37, 'random'),
+        bricks('short-tone', 8, 5, 0.03, 0.61, 'random'),
+        ...profile('pair', 4, 90, [
+          [0, '#000000'],
+          [0.5, '#000000'],
+          [0.5, '#ffffff'],
+          [1, '#ffffff'],
+        ]),
+        { id: 'pair-not', type: 'invert', input: 'pair' },
+        multiply('long-rows', 'long', 'pair'),
+        multiply('short-rows', 'short', 'pair-not'),
+        blend('bond', 'long-rows', 'short-rows', 'add'),
+        multiply('long-tones', 'long-tone', 'pair'),
+        multiply('short-tones', 'short-tone', 'pair-not'),
+        blend('each', 'long-tones', 'short-tones', 'add'),
+        // Mortar a step darker than the stone and no more: joints read as texture, not a grid.
+        twoTone('faces', 'bond', '#d3ccbf', '#f4efe5'),
+        levels('tone', 'each', 0.86, 1),
+        multiply('stones', 'faces', 'tone'),
+        ...fibers(14, 14, 0.91),
+        multiply('out', 'stones', 'fiber'),
+      ],
+      0.95,
+      'bond',
+    ),
+  },
+  timber_frame: {
+    doc: 'Half-timbering: dark posts and rails round pale rendered panels, with a brace across about one panel in four.',
+    seed: 202,
+    ...finishSurface(
+      [
+        bricks('panels', 3, 4, 0.07, 0),
+        bricks('panel', 3, 4, 0.07, 0, 'random'),
+        // (4u + 3v) / 7 is whole along each panel's falling diagonal: a bar there is a brace
+        // (`u` and `v` are the fibers' own axes, below).
+        levels('u-part', 'u', 0, 4 / 7),
+        levels('v-part', 'v', 0, 3 / 7),
+        blend('diagonal', 'u-part', 'v-part', 'add'),
+        ramp(
+          'bar',
+          'diagonal',
+          repeatStops(7, [
+            [0, '#ffffff'],
+            [0.085, '#ffffff'],
+            [0.1, '#000000'],
+            [0.9, '#000000'],
+            [0.915, '#ffffff'],
+            [1, '#ffffff'],
+          ]),
+        ),
+        {
+          id: 'braced',
+          type: 'threshold',
+          input: 'panel',
+          params: { edge: 0.74, smoothness: 0.002 },
+        },
+        multiply('brace', 'bar', 'braced'),
+        { id: 'unbraced', type: 'invert', input: 'brace' },
+        multiply('infill', 'panels', 'unbraced'),
+        twoTone('faces', 'infill', '#66513f', '#f6f1e7'),
+        ...fibers(11, 11, 0.93),
+        multiply('out', 'faces', 'fiber'),
+      ],
+      0.9,
+      'infill',
+    ),
+  },
+  tile_barrel: {
+    doc: 'Barrel tile (coppi, mission tile): rounded covers over shaded channels, laid in long laps, tile by tile in its own tone.',
+    seed: 203,
+    ...tiledRoof(
+      10,
+      6,
+      [
+        [0, '#a8a49c'],
+        [0.13, '#cdc9c1'],
+        [0.5, '#ffffff'],
+        [0.87, '#d8d4cc'],
+        [1, '#a8a49c'],
+      ],
+      [
+        [0, '#b0aca4'],
+        [0.09, '#f3f0ea'],
+        [0.9, '#ffffff'],
+        [1, '#ffffff'],
+      ],
+      0.84,
+      0.86,
+    ),
+  },
+  tile_pantile: {
+    doc: 'Pantile: single-lap S-profile tiles, each rising to a roll over its neighbour, in short courses.',
+    seed: 204,
+    ...tiledRoof(
+      10,
+      6,
+      [
+        [0, '#98948d'],
+        [0.2, '#ffffff'],
+        [0.55, '#e6e2db'],
+        [0.82, '#c2beb6'],
+        [1, '#98948d'],
+      ],
+      [
+        [0, '#b6b2aa'],
+        [0.07, '#f4f1eb'],
+        [1, '#ffffff'],
+      ],
+      0.87,
+      0.8,
+    ),
+  },
+  window_sash: {
+    doc: 'A sash window: two sashes one over the other, two panes to each.',
+    seed: 205,
+    ...framedGlass(0.07, 2, 2, 0.035, '#eeece6', '#4a6175'),
+  },
+  window_casement: {
+    doc: 'A tall casement: two leaves of three panes, as on a French or Mediterranean front.',
+    seed: 206,
+    ...framedGlass(0.065, 3, 2, 0.04, '#e6e1d6', '#4b6276'),
+  },
+  window_louvre: {
+    doc: 'A louvre window: a bank of glass blades in a frame, as fitted across the tropics.',
+    seed: 207,
+    ...framedGlass(0.07, 9, 1, 0.1, '#d6d3cb', '#55697a'),
+  },
+});
+
 function materialDocument(entry) {
   // A physical response travels with the shared material instead of depending on a wall/roof slot.
   const roughness = entry.outputs.roughness === undefined;

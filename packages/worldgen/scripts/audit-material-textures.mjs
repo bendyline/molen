@@ -5,11 +5,13 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bakeMatGraph, registerMaterialSchemas } from '@bendyline/molen-materials';
 import { validateByKind } from '@bendyline/molen-schema';
+import { BUILDING_MATERIAL_REPEAT_METERS } from './building-materials.mjs';
 import { formatJson } from './format-json.mjs';
 import { auditBakedMaterialTextures } from './material-texture-audit.mjs';
-import { MATERIAL_REPEAT_METERS } from './standard-materials.mjs';
+import { MATERIAL_REPEAT_METERS as SHARED_REPEAT_METERS } from './standard-materials.mjs';
 import { writeIndex } from './structure-model-files.mjs';
 
+const MATERIAL_REPEAT_METERS = { ...SHARED_REPEAT_METERS, ...BUILDING_MATERIAL_REPEAT_METERS };
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const catalog = JSON.parse(
   await readFile(resolve(root, 'content/worldgen/source/material-library/catalog.json'), 'utf8'),

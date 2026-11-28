@@ -4462,25 +4462,6 @@
           ]
         },
         {
-          "name": "prop",
-          "sound": "aircraft.prop.buzz",
-          "gain": 0.4,
-          "pitchFrom": {
-            "signal": "aircraftState.rpm",
-            "curve": [[0.18, 0.55], [1, 1.25]]
-          },
-          "gainFrom": [
-            {
-              "signal": "aircraftState.rpm",
-              "curve": [[0.1, 0], [0.3, 0.4], [1, 1]]
-            },
-            {
-              "signal": "aircraftInput.power",
-              "curve": [[0, 0.4], [1, 1]]
-            }
-          ]
-        },
-        {
           "name": "cabin",
           "sound": "aircraft.piston.flat.cabin",
           "perspective": "interior",
@@ -4588,25 +4569,6 @@
           ]
         },
         {
-          "name": "prop",
-          "sound": "aircraft.prop.buzz",
-          "gain": 0.48,
-          "pitchFrom": {
-            "signal": "aircraftState.rpm",
-            "curve": [[0.18, 0.5775000000000001], [1, 1.3125]]
-          },
-          "gainFrom": [
-            {
-              "signal": "aircraftState.rpm",
-              "curve": [[0.1, 0], [0.3, 0.4], [1, 1]]
-            },
-            {
-              "signal": "aircraftInput.power",
-              "curve": [[0, 0.4], [1, 1]]
-            }
-          ]
-        },
-        {
           "name": "cabin",
           "sound": "aircraft.piston.flat.cabin",
           "perspective": "interior",
@@ -4696,25 +4658,6 @@
             "maxDistance": 9000,
             "rolloff": 0.15
           }
-        },
-        {
-          "name": "prop",
-          "sound": "aircraft.prop.buzz",
-          "gain": 0.575,
-          "pitchFrom": {
-            "signal": "aircraftState.rpm",
-            "curve": [[0.18, 0.5225], [1, 1.1875]]
-          },
-          "gainFrom": [
-            {
-              "signal": "aircraftState.rpm",
-              "curve": [[0.1, 0], [0.3, 0.4], [1, 1]]
-            },
-            {
-              "signal": "aircraftInput.power",
-              "curve": [[0, 0.4], [1, 1]]
-            }
-          ]
         },
         {
           "name": "cabin",
@@ -4808,25 +4751,6 @@
           }
         },
         {
-          "name": "prop",
-          "sound": "aircraft.prop.buzz",
-          "gain": 0.42,
-          "pitchFrom": {
-            "signal": "aircraftState.rpm",
-            "curve": [[0.18, 0.55], [1, 1.25]]
-          },
-          "gainFrom": [
-            {
-              "signal": "aircraftState.rpm",
-              "curve": [[0.1, 0], [0.3, 0.4], [1, 1]]
-            },
-            {
-              "signal": "aircraftInput.power",
-              "curve": [[0, 0.4], [1, 1]]
-            }
-          ]
-        },
-        {
           "name": "cabin",
           "sound": "aircraft.piston.flat.cabin",
           "perspective": "interior",
@@ -4880,7 +4804,7 @@
       ]
     },
     "aircraft.prop.turboprop": {
-      "description": "A PT6-class turboprop.",
+      "description": "A light turboprop, single or twin (a Twin Commander recording, Garrett TPE331, also stands in for PT6 aircraft).",
       "start": "aircraft.start.turbine",
       "maxDistance": 4000,
       "cabin": {
@@ -4916,45 +4840,6 @@
             "maxDistance": 9000,
             "rolloff": 0.15
           }
-        },
-        {
-          "name": "turbine",
-          "sound": "aircraft.turbine.small",
-          "perspective": "exterior",
-          "gain": 0.7,
-          "pitchFrom": {
-            "signal": "aircraftState.rpm",
-            "curve": [[0, 0.3], [0.2, 0.7], [1, 1.1]]
-          },
-          "gainFrom": [
-            {
-              "signal": "aircraftState.rpm",
-              "curve": [[0, 0], [0.1, 0.3], [1, 0.45]]
-            },
-            {
-              "signal": "self.listenerAngle",
-              "curve": [[0, 1.15], [90, 0.85], [180, 0.45]]
-            }
-          ]
-        },
-        {
-          "name": "prop",
-          "sound": "aircraft.prop.buzz",
-          "gain": 0.4,
-          "pitchFrom": {
-            "signal": "aircraftState.rpm",
-            "curve": [[0.18, 0.55], [1, 1.25]]
-          },
-          "gainFrom": [
-            {
-              "signal": "aircraftState.rpm",
-              "curve": [[0.1, 0], [0.3, 0.4], [1, 1]]
-            },
-            {
-              "signal": "aircraftInput.power",
-              "curve": [[0, 0.4], [1, 1]]
-            }
-          ]
         },
         {
           "name": "cabin",
@@ -5010,7 +4895,7 @@
       ]
     },
     "aircraft.prop.turboprop-large": {
-      "description": "A large turboprop transport or airliner.",
+      "description": "A large turboprop transport or airliner (an ATR 72 recording).",
       "start": "aircraft.start.turbine",
       "maxDistance": 6000,
       "cabin": {
@@ -5046,45 +4931,6 @@
             "maxDistance": 9000,
             "rolloff": 0.15
           }
-        },
-        {
-          "name": "turbine",
-          "sound": "aircraft.turbine.small",
-          "perspective": "exterior",
-          "gain": 0.875,
-          "pitchFrom": {
-            "signal": "aircraftState.rpm",
-            "curve": [[0, 0.27], [0.2, 0.63], [1, 0.9900000000000001]]
-          },
-          "gainFrom": [
-            {
-              "signal": "aircraftState.rpm",
-              "curve": [[0, 0], [0.1, 0.3], [1, 0.45]]
-            },
-            {
-              "signal": "self.listenerAngle",
-              "curve": [[0, 1.15], [90, 0.85], [180, 0.45]]
-            }
-          ]
-        },
-        {
-          "name": "prop",
-          "sound": "aircraft.prop.buzz",
-          "gain": 0.625,
-          "pitchFrom": {
-            "signal": "aircraftState.rpm",
-            "curve": [[0.18, 0.49500000000000005], [1, 1.125]]
-          },
-          "gainFrom": [
-            {
-              "signal": "aircraftState.rpm",
-              "curve": [[0.1, 0], [0.3, 0.4], [1, 1]]
-            },
-            {
-              "signal": "aircraftInput.power",
-              "curve": [[0, 0.4], [1, 1]]
-            }
-          ]
         },
         {
           "name": "cabin",
@@ -5194,25 +5040,6 @@
             {
               "signal": "self.listenerAngle",
               "curve": [[0, 1.15], [90, 0.85], [180, 0.45]]
-            }
-          ]
-        },
-        {
-          "name": "prop",
-          "sound": "aircraft.prop.buzz",
-          "gain": 0.9099999999999999,
-          "pitchFrom": {
-            "signal": "aircraftState.rpm",
-            "curve": [[0.18, 0.44000000000000006], [1, 1]]
-          },
-          "gainFrom": [
-            {
-              "signal": "aircraftState.rpm",
-              "curve": [[0.1, 0], [0.3, 0.4], [1, 1]]
-            },
-            {
-              "signal": "aircraftInput.power",
-              "curve": [[0, 0.4], [1, 1]]
             }
           ]
         },

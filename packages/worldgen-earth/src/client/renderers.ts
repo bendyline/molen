@@ -225,8 +225,34 @@ function tunnelGroundOpenings(
 const FOCUS_STEP = 36;
 /** A tile's buildings are chosen round the viewer while they stand within this of it, meters. */
 const FOCUS_REACH = 90;
-/** Faster than this (a car, an aircraft) and the viewer is passing through, m/s. */
-const FOCUS_MAX_SPEED = 10;
+/**
+ * Faster than this the viewer is not walking, m/s: the buildings are chosen for a driver, round a
+ * point ahead of them and at longer steps (see refocus).
+ */
+const FOCUS_WALK_SPEED = 10;
+/** Faster than this (a motorway, an aircraft low over the roofs) nothing is chosen at all, m/s. */
+const FOCUS_MAX_SPEED = 34;
+/**
+ * A driver's buildings are chosen round where they will be this many seconds on, so the detail
+ * lies along the street ahead rather than round a car that has left by the time it arrives. Held
+ * to `FOCUS_LEAD_MAX` meters: the focus radius is 140 m, and the driver stays inside it.
+ */
+const FOCUS_LEAD_SECONDS = 4;
+const FOCUS_LEAD_MAX = 100;
+/**
+ * Seconds of travel between a driver's choices: at 50 km/h a step of 85 m, which leaves 115 m of
+ * chosen street ahead when the next is made. Each choice builds the tiles at the focus again
+ * (0.8-3 s of a worker for a tile a kilometer across) and uploads them, so a driver's tiles are
+ * rebuilt every few seconds whatever the speed, not every 36 m. At five seconds, a drive at
+ * 15 m/s showed half as many frames again over 33 ms as one with nothing chosen.
+ */
+const FOCUS_STEP_SECONDS = 6;
+/**
+ * A driver's choice rebuilds only the tiles this near the focus, meters: the one it is in, and a
+ * neighbour once the focus is at its edge. A walker's reach is `FOCUS_REACH`; at a driver's pace
+ * a tile 90 m off is rebuilt for a handful of houses and replaced again a few seconds on.
+ */
+const FOCUS_DRIVE_REACH = 40;
 /**
  * Meters above the ground within which a viewer is down among the buildings: a walker's eye, a
  * third-person camera behind them, a drone at a house's height; not a camera above the roofs.
@@ -341,12 +367,12 @@ export interface WorldgenRendererOptions {
    */
   interiors?: boolean | Omit<InteriorStreamingOptions, 'catalog'>;
   /**
-   * Once the position passed to `updateInteriors` is down among the buildings (near the ground,
-   * or among registered interiors) and moving at a walk, regenerate the finest tiles round it
-   * with their buildings queued nearest first, so the ones a walker can reach are the detailed
-   * (with `interiors`, enterable) ones (default true). A tile is replaced some seconds after the
-   * viewer arrives: turn it off where a frame must not change under a still camera, as in a
-   * render test.
+   * Once the position passed to `updateInteriors` or `focusViewer` is down among the buildings
+   * (near the ground, or among registered interiors) and moving no faster than a car in town,
+   * regenerate the finest tiles round it with their buildings queued nearest first, so the ones
+   * a walker can reach, or a driver is coming to, are the detailed (with `interiors`, enterable)
+   * ones (default true). A tile is replaced some seconds after the viewer arrives: turn it off
+   * where a frame must not change under a still camera, as in a render test.
    */
   viewerFocus?: boolean;
   /** Shared screen-space policy for resident building and vegetation LODs. */
@@ -427,6 +453,12 @@ export interface WorldgenSemanticRenderers {
   setCacheBudget(maxBytes: number): void;
   /** Call before walking collision with the camera in metric world coordinates. */
   updateInteriors(position: readonly [number, number, number]): void;
+  /**
+   * Say where a viewer on the ground is without streaming interiors round them: a driver, whose
+   * car this is the position of. The buildings along the street ahead are then the detailed ones
+   * (see `viewerFocus`), as a walker's are through `updateInteriors`. Call it every frame.
+   */
+  focusViewer(position: readonly [number, number, number]): void;
   /** The lift a viewer at this position is standing in. */
   elevatorAt(position: readonly [number, number, number]): InteriorElevatorStop | undefined;
   /** Ask a tower for a storey; true once it is built and a viewer can be moved there. */
@@ -446,6 +478,15 @@ export interface WorldgenSemanticRenderers {
 
 function now(): number {
   return typeof performance !== 'undefined' ? performance.now() : Date.now();
+}
+
+/**
+ * Mark a soft plant's batch (`PreparedModel.soft`) for vehicles to drive through, as
+ * `createInstancedPlacementLod` marks its own.
+ */
+function softPlacements<T extends THREE.Object3D>(mesh: T, soft: boolean): T {
+  if (soft) mesh.userData.walkSoft = true;
+  return mesh;
 }
 
 /**
@@ -470,6 +511,15 @@ function cacheHash(value: unknown): string {
 
 /** Pixels below which a tile's street props and signs stop drawing (`vanishPixels`). */
 const PROP_VANISH_PIXELS = 1.5;
+
+/**
+ * Meters across the cells a plant batch chooses leaf-card detail in while the camera is near it
+ * (`detailCells`). A finest tile's quarter is 610 m across at the equator and a coarser tile is
+ * one batch of kilometers, shown close while its children stream in under an aircraft: at 160 m a
+ * quarter is 16 cells, and the crowns drawn with cards are those around the camera, not every one
+ * in the batches it stands near.
+ */
+const PLANT_DETAIL_CELL_METERS = 160;
 
 function geometryFor(context: TerrainPyramidTileLayerContext, metersPerUnit: number): TileGeometry {
   return {
@@ -557,6 +607,8 @@ export function createWorldgenSemanticRenderers(
   // X/Z, and the position and time they were last seen at (for their speed).
   let focus: readonly [number, number] | undefined;
   let focusSample: { x: number; z: number; at: number } | undefined;
+  let focusVelocity: readonly [number, number] = [0, 0];
+  let focusReach = FOCUS_REACH;
   // Each style's distant looks, worked out once for every coarse tile's shells.
   const distantLookSamples = new Map<string, (DistantLook | undefined)[]>();
   // Distant levels stand in for textured buildings, so they carry the textures' mean brightness.
@@ -797,16 +849,23 @@ export function createWorldgenSemanticRenderers(
                         cellSize: context.tileSize / 2,
                         cellGrid: { cellsPerAxis: 2 },
                       }),
+                  // A quarter is still hundreds of meters, and in closed forest thousands of
+                  // crowns: within reach of leaf cards a batch chooses by smaller cells, and is
+                  // one draw again beyond it.
+                  detailCells: { size: PLANT_DETAIL_CELL_METERS / metersPerUnit },
                   ...(options.lodPolicy ? { screenSpace: options.lodPolicy } : {}),
                   ...(vanishPixels !== undefined ? { vanishPixels } : {}),
                 },
                 `${name}:${set.setId}`,
               )
-            : createInstancedPlacements(
-                set,
-                prepared.geometry,
-                prepared.material,
-                `${name}:${set.setId}`,
+            : softPlacements(
+                createInstancedPlacements(
+                  set,
+                  prepared.geometry,
+                  prepared.material,
+                  `${name}:${set.setId}`,
+                ),
+                prepared.soft === true,
               );
         const built = context.admission
           ? context.admission.run(build, {
@@ -1592,7 +1651,7 @@ export function createWorldgenSemanticRenderers(
   ): readonly [number, number] | undefined {
     if (focus === undefined) return undefined;
     if (context.address.level < context.pyramid.maxLevel) return undefined;
-    const reach = FOCUS_REACH / metersPerUnit;
+    const reach = focusReach / metersPerUnit;
     const [x, z] = context.origin;
     return focus[0] < x - reach ||
       focus[0] > x + context.tileSize + reach ||
@@ -1610,6 +1669,11 @@ export function createWorldgenSemanticRenderers(
    * down among the buildings and moving at a walk, the tiles they stand in or beside are
    * regenerated with their buildings queued nearest first, and again each `FOCUS_STEP` they move.
    * The tile shown stays until its replacement is ready (see rebuildResidents).
+   *
+   * A driver gets the same, further apart: a street driven at 50 km/h was lined with budget
+   * facades and stand-ins however long the drive, since nothing was chosen above a walk. Their
+   * buildings are chosen round a point `FOCUS_LEAD_SECONDS` ahead along their travel, and again
+   * after `FOCUS_STEP_SECONDS` of it, up to `FOCUS_MAX_SPEED`.
    */
   function refocus(position: readonly [number, number, number]): void {
     if (options.viewerFocus === false || disposed) return;
@@ -1618,11 +1682,32 @@ export function createWorldgenSemanticRenderers(
     const last = focusSample;
     focusSample = { x: position[0], z: position[2], at };
     if (last === undefined || !(at > last.at)) return;
-    const moved = Math.hypot(position[0] - last.x, position[2] - last.z) * metersPerUnit;
-    if (moved / ((at - last.at) / 1000) > FOCUS_MAX_SPEED) return;
+    const seconds = (at - last.at) / 1000;
+    // World units a second; a frame's worth is noisy, so the speed is eased over about a second.
+    const vx = (position[0] - last.x) / seconds;
+    const vz = (position[2] - last.z) / seconds;
+    const blend = Math.min(1, seconds);
+    focusVelocity = [
+      focusVelocity[0] + (vx - focusVelocity[0]) * blend,
+      focusVelocity[1] + (vz - focusVelocity[1]) * blend,
+    ];
+    // A jump (a teleport, a re-anchor) is not travel: start again from here.
+    if (Math.hypot(vx, vz) * metersPerUnit > 4 * FOCUS_MAX_SPEED) {
+      focusVelocity = [0, 0];
+      return;
+    }
+    const speed = Math.hypot(focusVelocity[0], focusVelocity[1]) * metersPerUnit;
+    if (speed > FOCUS_MAX_SPEED) return;
+    const driving = speed > FOCUS_WALK_SPEED;
+    const lead = driving ? Math.min(FOCUS_LEAD_MAX, speed * FOCUS_LEAD_SECONDS) / speed : 0;
+    const aim: readonly [number, number] = [
+      position[0] + focusVelocity[0] * lead,
+      position[2] + focusVelocity[1] * lead,
+    ];
+    const step = driving ? Math.max(FOCUS_STEP, speed * FOCUS_STEP_SECONDS) : FOCUS_STEP;
     if (
       focus !== undefined &&
-      Math.hypot(position[0] - focus[0], position[2] - focus[1]) * metersPerUnit < FOCUS_STEP
+      Math.hypot(aim[0] - focus[0], aim[1] - focus[1]) * metersPerUnit < step
     )
       return;
     // Not from the air, and not from inside: the swap republishes the room a viewer stands in.
@@ -1630,7 +1715,8 @@ export function createWorldgenSemanticRenderers(
     // of the walker's houses, so there is no interior round them to be among.
     if (!(interiors?.among(position) === true || nearGround(position))) return;
     if (interiors?.occupied(position) === true) return;
-    focus = [position[0], position[2]];
+    focus = aim;
+    focusReach = driving ? FOCUS_DRIVE_REACH : FOCUS_REACH;
     let marked = false;
     for (const [root, resident] of residents) {
       if (resident.generalized || superseded.has(root)) continue;
@@ -2166,6 +2252,7 @@ export function createWorldgenSemanticRenderers(
       interiors?.update(position);
       refocus(position);
     },
+    focusViewer: refocus,
     elevatorAt: (position) => interiors?.elevatorAt(position),
     requestStorey: (identity, level) => interiors?.requestStorey(identity, level) ?? false,
     doorAt: (position, query) => interiors?.doorAt(position, query),

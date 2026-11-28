@@ -6,13 +6,14 @@
 
 import { hashBytes } from '@bendyline/molen-kernel/determinism';
 import type { GlyphAtlasSet } from '@bendyline/molen-materials/text';
+import type { ArchStyleDoc } from './archstyle-types';
 import { normalizeBudgets } from './budgets';
 import { type BoxPlacement, type BuildingResult, generateBuilding } from './building';
 import { analyzeFootprint, DEFAULT_FOOTPRINT_OPTIONS, type FootprintAnalysis } from './footprint';
 import { distancePointToRing, pointInRing } from './geometry2d';
-import { MeshBufferBuilder } from './mesh-buffers';
+import { MeshBufferBuilder, materialKey } from './mesh-buffers';
 import type { PropPlacement } from './props';
-import { buildingMetrics } from './recipe';
+import { buildingMetrics, resolveBuildingRecipe, WHITE_REF } from './recipe';
 import { type StyleRule, selectStyle } from './rules';
 import { type ScatterSampleInput, sampleScatterSteps } from './scatter';
 import { hashString } from './seed';
@@ -146,6 +147,35 @@ const FOCUS_DETAIL_SHARE = 0.5;
  * such a run now becomes a stand-in too.
  */
 const BUDGET_SPENT_AFTER = 48;
+
+/** A building held in reserve at a budget tier until the batch's detail is decided. */
+interface Baseline {
+  mesh: MeshBufferBuilder;
+  result: BuildingResult;
+  /** Drawn in its style's textures; otherwise some of its materials are vertex colors. */
+  textured?: boolean;
+}
+
+/** The parts of a recipe that are each one material group. */
+const RECIPE_SLOTS = ['wall', 'roof', 'trim', 'foundation', 'window'] as const;
+/** Those a budget tier draws: its trim is the flat door leaf, and it has no separate foundation. */
+const BUDGET_SLOTS = ['wall', 'roof', 'window'] as const;
+/**
+ * Fewest `maxMaterialGroups` for budget tiers to keep their textures: the flat groups, held in
+ * reserve, and the walls, roofs and windows of two kinds of building beside them.
+ */
+const TEXTURED_TIER_GROUPS = 12;
+/** A window group's weight beside its wall's: the glazed share of a facade, roughly. */
+const WINDOW_SURFACE_SHARE = 0.5;
+/** Height of the band of trim counted round a detailed building, meters. */
+const TRIM_SURFACE_HEIGHT = 0.5;
+/** How much more a surface counts on a building round a viewer on the ground. */
+const NEAR_SURFACE_WEIGHT = 8;
+
+/** The mesh groups a building's parts fall into once their materials collapse to vertex colors. */
+const FLAT_MATERIAL_KEYS: readonly string[] = (
+  ['wall', 'roof', 'trim', 'foundation', 'window', 'door'] as const
+).map((slot) => materialKey(slot, WHITE_REF));
 
 /** Every stand-in's box: the whole of a flat one, the walls of a pitched one. */
 export const BOX_PLACEMENT_SET_ID: string = 'buildings:box';
@@ -382,22 +412,33 @@ export function* generateWorldgenBatchSteps(
   const records: BuildingRecord[] = [];
   const props = new Map<string, PropPlacement[]>();
   // Reserve inexpensive architecture for the whole admitted batch before allowing large
-  // footprints to spend the remaining budget on textures, facade bands, and roof furniture:
+  // footprints to spend the remaining budget on facade bands, openings and roof furniture:
   // first walls and roof for every building (the style's coarsest tier, a box only when even
   // that does not fit), then a simplified facade for as many as fit, largest first. Interior
   // openings come with full detail: cut into every budget facade they would cost a crowded
   // neighbourhood its windows.
-  const baselines: Array<{ mesh: MeshBufferBuilder; result: BuildingResult } | undefined> = [];
+  const baselines: Array<Baseline | undefined> = [];
   const remainingMaterials = new Map<string, number>();
   let reservedVertices = 0;
   const total = queue.length * 3;
-  const reserve = (mesh: MeshBufferBuilder, sign: 1 | -1): void => {
-    reservedVertices += sign * mesh.vertexCount();
-    for (const key of mesh.materialKeys()) {
+  const hold = (keys: readonly string[], sign: 1 | -1): void => {
+    for (const key of keys) {
       const count = (remainingMaterials.get(key) ?? 0) + sign;
       if (count <= 0) remainingMaterials.delete(key);
       else remainingMaterials.set(key, count);
     }
+  };
+  const reserve = (baseline: Baseline, sign: 1 | -1): void => {
+    reservedVertices += sign * baseline.mesh.vertexCount();
+    hold(baseline.mesh.materialKeys(), sign);
+  };
+  /** The material groups reserved so far, without those only `remove` holds. */
+  const groupsWithout = (remove?: Baseline): Set<string> => {
+    const keys = new Set(remainingMaterials.keys());
+    if (remove !== undefined)
+      for (const key of remove.mesh.materialKeys())
+        if ((remainingMaterials.get(key) ?? 0) <= 1) keys.delete(key);
+    return keys;
   };
   // Kept from the buildings outside a focus while baselines and simplified facades are reserved.
   const focusReserve = queue.some((item) => item.near !== undefined)
@@ -407,16 +448,116 @@ export function* generateWorldgenBatchSteps(
     budgets.maxBuildingVertices - (item.near === undefined ? focusReserve : 0);
   const fitsWith = (
     add: MeshBufferBuilder,
-    remove?: MeshBufferBuilder,
+    remove?: Baseline,
     limit = budgets.maxBuildingVertices,
   ): boolean => {
-    if (reservedVertices - (remove?.vertexCount() ?? 0) + add.vertexCount() > limit) return false;
-    const keys = new Set(remainingMaterials.keys());
-    if (remove !== undefined)
-      for (const key of remove.materialKeys())
-        if ((remainingMaterials.get(key) ?? 0) <= 1) keys.delete(key);
+    if (reservedVertices - (remove?.mesh.vertexCount() ?? 0) + add.vertexCount() > limit)
+      return false;
+    const keys = groupsWithout(remove);
     for (const key of add.materialKeys()) keys.add(key);
     return keys.size <= budgets.maxMaterialGroups;
+  };
+  // A budget tier keeps its building's textures: they cost no vertex, and walls drawn in their
+  // flat palette color beside textured neighbours were a street of painted boxes (brighter than
+  // the neighbours too: a tint multiplies its texture's mean). Each textured surface is a mesh
+  // group, and the batch has `maxMaterialGroups` of them. Six stay for the flat colors (every
+  // palette surface, and whatever does not get a texture), and the rest go to the textured
+  // surfaces that cover the most of the batch: each building's walls and windows counted by its
+  // wall area and its roof by its plan (with the foundation and trim of the buildings that will
+  // be detailed, the first `detailedCount` of the queue), a building round a viewer on the
+  // ground counting several times over. A building draws each of its surfaces in its texture
+  // where that is one of the chosen groups and in its vertex color where it is not. So what goes
+  // flat in a crowded district is its rarest roof covering, and not, as when groups were handed
+  // out to whole buildings first come first served, every house after the first few kinds (a
+  // quarter of central Honolulu, two fifths of Los Angeles), nor every window once the shells'
+  // walls and roofs had taken the groups.
+  //
+  // A batch with too few groups for that (an economy tier's eight: the flat ones and two more)
+  // keeps the older order instead: every budget tier flat, and textures for the detailed
+  // buildings alone, first come first served.
+  const texturedTiers = budgets.maxMaterialGroups >= TEXTURED_TIER_GROUPS;
+  const groupsWith = (keys: Set<string>): boolean => keys.size <= budgets.maxMaterialGroups;
+  /** Each queued building's material group for each of `RECIPE_SLOTS` (textured batches). */
+  const surfaceKeys: Array<readonly string[] | undefined> = [];
+  /** The textured groups this batch draws; undefined for a batch that keeps the older order. */
+  let drawn: ReadonlySet<string> | undefined;
+  if (texturedTiers) {
+    const weights = new Map<string, number>();
+    const admitted = Math.min(queue.length, budgets.maxBuildings);
+    for (let index = 0; index < admitted; index++) {
+      const item = queue[index] as QueuedBuilding;
+      const style = pack.archstyles[item.styleId];
+      if (style === undefined) continue;
+      const recipe = resolveBuildingRecipe(style, identity, item.request, item.analysis, baseTier);
+      const keys = RECIPE_SLOTS.map((slot) => materialKey(slot, recipe.parts[slot].ref));
+      surfaceKeys[index] = keys;
+      const near = item.near !== undefined ? NEAR_SURFACE_WEIGHT : 1;
+      const walls = item.analysis.perimeter * recipe.totalHeight;
+      const detailed = index < budgets.detailedCount;
+      const areas = [
+        walls,
+        item.analysis.area,
+        detailed ? item.analysis.perimeter * TRIM_SURFACE_HEIGHT : 0,
+        detailed ? item.analysis.perimeter * recipe.foundationHeight : 0,
+        walls * WINDOW_SURFACE_SHARE,
+      ];
+      RECIPE_SLOTS.forEach((slot, at) => {
+        const area = areas[at] as number;
+        if (area <= 0 || recipe.parts[slot].ref === WHITE_REF) return;
+        const key = keys[at] as string;
+        weights.set(key, (weights.get(key) ?? 0) + area * near);
+      });
+    }
+    drawn = new Set(
+      [...weights]
+        .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+        .slice(0, budgets.maxMaterialGroups - FLAT_MATERIAL_KEYS.length)
+        .map(([key]) => key),
+    );
+  }
+  const flatKeys = new Set(FLAT_MATERIAL_KEYS);
+  /** Whether a building draws every one of `slots` as its recipe has it: none collapsed. */
+  const whollyTextured = (
+    index: number,
+    slots: readonly (typeof RECIPE_SLOTS)[number][],
+  ): boolean => {
+    const keys = surfaceKeys[index];
+    if (keys === undefined || drawn === undefined) return false;
+    return slots.every((slot) => {
+      const key = keys[RECIPE_SLOTS.indexOf(slot)] as string;
+      return flatKeys.has(key) || drawn?.has(key) === true;
+    });
+  };
+  /**
+   * One building at a budget tier, each surface in its texture where the batch draws that group
+   * and in its vertex color otherwise (in a batch with too few groups for textured tiers, every
+   * surface in its vertex color). The caller checks the result against the vertex budget.
+   */
+  const simplifiedBuilding = (
+    item: QueuedBuilding,
+    style: ArchStyleDoc,
+    tier: number,
+    index: number,
+  ): Baseline => {
+    const mesh = new MeshBufferBuilder();
+    const result = generateBuilding(
+      {
+        request: item.request,
+        style,
+        pack: identity,
+        ...named,
+        ground,
+        tier,
+        analysis: item.analysis,
+        simplified: true,
+        collapseMaterials: true,
+        ...(drawn !== undefined ? { keepMaterials: drawn } : {}),
+      },
+      mesh,
+    );
+    return whollyTextured(index, BUDGET_SLOTS)
+      ? { mesh, result, textured: true }
+      : { mesh, result };
   };
   const simplifiedTiers: number[] = [];
   // Stand-ins carry no mesh: they share one empty builder instead of allocating one each.
@@ -424,6 +565,22 @@ export function* generateWorldgenBatchSteps(
   const maxStandIns = budgets.maxStandIns ?? 0;
   let standIns = 0;
   let misses = 0;
+  const standIn = (item: QueuedBuilding, style: ArchStyleDoc): Baseline => {
+    const mesh = new MeshBufferBuilder();
+    const result = generateBuilding(
+      {
+        request: item.request,
+        style,
+        pack: identity,
+        ...named,
+        ground,
+        tier: 99,
+        analysis: item.analysis,
+      },
+      mesh,
+    );
+    return { mesh: mesh.isEmpty() ? noMesh : mesh, result };
+  };
   for (let index = 0; index < queue.length; index++) {
     const item = queue[index] as QueuedBuilding;
     const style = pack.archstyles[item.styleId];
@@ -434,61 +591,26 @@ export function* generateWorldgenBatchSteps(
       // A stand-in outright: past the count budget, or the vertex budget is spent.
       if (pastCount) standIns++;
       simplifiedTiers[index] = 99;
-      let mesh = new MeshBufferBuilder();
-      const result = generateBuilding(
-        {
-          request: item.request,
-          style,
-          pack: identity,
-          ...named,
-          ground,
-          tier: 99,
-          analysis: item.analysis,
-        },
-        mesh,
-      );
-      if (mesh.isEmpty()) mesh = noMesh;
-      reserve(mesh, 1);
-      baselines[index] = { mesh, result };
+      const baseline = standIn(item, style);
+      reserve(baseline, 1);
+      baselines[index] = baseline;
     } else {
       const structuralTier = Math.max(baseTier, style.lod.tiers.at(-1)?.minTier ?? 0);
       simplifiedTiers[index] = structuralTier;
-      let mesh = new MeshBufferBuilder();
-      let result = generateBuilding(
-        {
-          request: item.request,
-          style,
-          pack: identity,
-          ...named,
-          ground,
-          tier: structuralTier,
-          analysis: item.analysis,
-          simplified: true,
-        },
-        mesh,
-      );
-      if (result.skipped !== undefined) {
-        mesh = new MeshBufferBuilder();
-      } else if (result.box !== undefined || fitsWith(mesh, undefined, vertexLimit(item))) {
+      let baseline = simplifiedBuilding(item, style, structuralTier, index);
+      if (baseline.result.skipped !== undefined) {
+        baseline = { mesh: new MeshBufferBuilder(), result: baseline.result };
+      } else if (
+        baseline.result.box !== undefined ||
+        fitsWith(baseline.mesh, undefined, vertexLimit(item))
+      ) {
         misses = 0;
       } else {
         misses++;
-        mesh = new MeshBufferBuilder();
-        result = generateBuilding(
-          {
-            request: item.request,
-            style,
-            pack: identity,
-            ...named,
-            ground,
-            tier: 99,
-            analysis: item.analysis,
-          },
-          mesh,
-        );
+        baseline = standIn(item, style);
       }
-      reserve(mesh, 1);
-      baselines[index] = { mesh, result };
+      reserve(baseline, 1);
+      baselines[index] = baseline;
     }
     if ((index + 1) % step === 0) yield { done: index + 1, total };
   }
@@ -504,28 +626,15 @@ export function* generateWorldgenBatchSteps(
       baseline.result.skipped === undefined &&
       reservedVertices < vertexLimit(item)
     ) {
-      const mesh = new MeshBufferBuilder();
-      const result = generateBuilding(
-        {
-          request: item.request,
-          style,
-          pack: identity,
-          ...named,
-          ground,
-          tier: baseTier,
-          analysis: item.analysis,
-          simplified: true,
-        },
-        mesh,
-      );
+      const facade = simplifiedBuilding(item, style, baseTier, index);
       if (
-        result.skipped === undefined &&
-        result.box === undefined &&
-        fitsWith(mesh, baseline.mesh, vertexLimit(item))
+        facade.result.skipped === undefined &&
+        facade.result.box === undefined &&
+        fitsWith(facade.mesh, baseline, vertexLimit(item))
       ) {
-        reserve(baseline.mesh, -1);
-        reserve(mesh, 1);
-        baselines[index] = { mesh, result };
+        reserve(baseline, -1);
+        reserve(facade, 1);
+        baselines[index] = facade;
       }
     }
     if ((index + 1) % step === 0) yield { done: queue.length + index + 1, total };
@@ -535,14 +644,10 @@ export function* generateWorldgenBatchSteps(
     const baseline = baselines[index];
     const style = pack.archstyles[item.styleId];
     if (baseline === undefined || style === undefined) continue;
-    reservedVertices -= baseline.mesh.vertexCount();
-    for (const key of baseline.mesh.materialKeys()) {
-      const count = (remainingMaterials.get(key) ?? 1) - 1;
-      if (count === 0) remainingMaterials.delete(key);
-      else remainingMaterials.set(key, count);
-    }
+    reserve(baseline, -1);
     let { mesh, result } = baseline;
-    let collapsed = result.box === undefined && result.skipped === undefined;
+    let collapsed =
+      baseline.textured !== true && result.box === undefined && result.skipped === undefined;
     const availableVertices = budgets.maxBuildingVertices - out.vertexCount() - reservedVertices;
     // Avoid repeatedly generating and discarding elaborate facades once only crumbs remain.
     const detailHeadroom = availableVertices - mesh.vertexCount();
@@ -558,6 +663,7 @@ export function* generateWorldgenBatchSteps(
       const lastDetailTier = baseTier === 0 ? 1 : baseTier;
       for (let tier = baseTier; tier <= lastDetailTier; tier++) {
         let candidate = new MeshBufferBuilder();
+        // Its detailed form draws the batch's chosen groups like any other of its buildings.
         let detail = generateBuilding(
           {
             request: item.request,
@@ -567,15 +673,18 @@ export function* generateWorldgenBatchSteps(
             ground,
             tier,
             analysis: item.analysis,
+            ...(drawn !== undefined ? { collapseMaterials: true, keepMaterials: drawn } : {}),
             ...interiors,
           },
           candidate,
         );
         if (detail.skipped !== undefined || detail.box !== undefined) continue;
         if (candidate.vertexCount() > availableVertices) continue;
-        let collapse = false;
+        let collapse = drawn !== undefined && !whollyTextured(index, RECIPE_SLOTS);
+        // The older order: textured while its groups fit, first come first served.
         if (
-          new Set([...reservedKeys, ...candidate.materialKeys()]).size > budgets.maxMaterialGroups
+          drawn === undefined &&
+          !groupsWith(new Set([...reservedKeys, ...candidate.materialKeys()]))
         ) {
           candidate = new MeshBufferBuilder();
           detail = generateBuilding(
@@ -608,8 +717,10 @@ export function* generateWorldgenBatchSteps(
       }
     }
     // Textures do not need additional vertices. Even after geometric detail runs out, a
-    // simplified building can still use the shared material library if its groups fit.
+    // simplified building can still use the shared material library if its groups fit (in the
+    // older order; a textured batch's budget tiers have their textures already).
     if (
+      drawn === undefined &&
       collapsed &&
       mesh === baseline.mesh &&
       index < budgets.detailedCount &&
@@ -633,8 +744,13 @@ export function* generateWorldgenBatchSteps(
       );
       if (
         textured.vertexCount() <= availableVertices &&
-        new Set([...out.materialKeys(), ...remainingMaterials.keys(), ...textured.materialKeys()])
-          .size <= budgets.maxMaterialGroups
+        groupsWith(
+          new Set([
+            ...out.materialKeys(),
+            ...remainingMaterials.keys(),
+            ...textured.materialKeys(),
+          ]),
+        )
       ) {
         mesh = textured;
         result = texturedResult;

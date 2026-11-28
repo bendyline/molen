@@ -633,12 +633,15 @@ export function buildPC12(s) {
           ]
         : [[0.77, 2.2, 0.49, 0.68]];
     for (const [z, y, w, h] of doors) {
-      const corners = [
-        [z - w / 2, y - h / 2],
-        [z + w / 2, y - h / 2],
-        [z + w / 2, y + h / 2],
-        [z - w / 2, y + h / 2],
-      ];
+      // A door's lower seam stops on the belly's corner facet, 4 cm over the keel line (the
+      // airstair's ran 5 cm under the belly, where the skin sampler put it on the centreline).
+      const low = Math.max(y - h / 2, 1.06),
+        corners = [
+          [z - w / 2, low],
+          [z + w / 2, low],
+          [z + w / 2, y + h / 2],
+          [z - w / 2, y + h / 2],
+        ];
       // Seams are subdivided so they stay on the curved upper skin.
       const edge = corners.flatMap(([za, ya], n) => {
         const [zb, yb] = corners[(n + 1) % 4],
@@ -693,22 +696,45 @@ export function buildPC12(s) {
   // Low wing: forward edge nearly unswept, tapered trailing edge, upturned swept tips.
   for (const side of [-1, 1]) {
     // Root about 17 % thick (it was 12 %), deep enough to house the stowed main wheels.
-    const full = [
-      [0.7, 1.11, 0.91, -1.29, 0.23],
-      [2.265, 1.25, 0.83, -1.1, 0.19],
-      [5.75, 1.55, 0.65, -0.72, 0.105],
-      [7.55, 1.71, 0.57, -0.55, 0.07],
-      [7.7, 1.728, 0.555, -0.54, 0.055],
-    ];
+    // Stations are [x, y, leading edge, back, half thickness]. The fixed wing ends 12 mm inside
+    // the nose of what hangs behind it: the flap, whose leading edge runs straight from the
+    // root to its end rib at 5.7 m, then the aileron from 5.78 to 7.55 m, and outboard of that
+    // it runs to the trailing edge. It used to stop a flap or aileron chord ahead of each
+    // station's trailing edge, which left daylight along the whole flap (up to 3 cm), a wedge up
+    // to 19 cm wide ahead of the inboard aileron and a notch outboard of the aileron.
+    const flapLead = (x) => -0.86 + ((x - 0.86) * 0.55) / 4.84,
+      aileronLead = (x) => -0.48 + ((x - 5.78) * 0.17) / 1.77,
+      full = [
+        [0.7, 1.11, 0.91, flapLead(0.7) - 0.012, 0.23],
+        [2.265, 1.25, 0.83, flapLead(2.265) - 0.012, 0.19],
+        [5.71, 1.5466, 0.6521, flapLead(5.71) - 0.012, 0.106],
+        [5.77, 1.5518, 0.6491, aileronLead(5.77) - 0.012, 0.1046],
+        [7.55, 1.71, 0.57, aileronLead(7.55) - 0.012, 0.07],
+        [7.57, 1.7124, 0.568, -0.5487, 0.068],
+        [7.7, 1.728, 0.555, -0.54, 0.055],
+      ];
     wing(
       d,
-      full.map(([x, y, le, te, h]) => [side * x, y, le, te + (x < 5.76 ? 0.43 : 0.24), h]),
+      full.map(([x, y, le, back, h]) => [side * x, y, le, back, h]),
       paint,
     );
     wing(
       d,
       full.map(([x, y, le, , h]) => [side * x, y + 0.005, le + 0.005, le - 0.105, h * 0.31]),
       dark,
+    );
+    // Fixed trailing edge between the body and the flap's end rib, in the flap's section: the
+    // flap starts 16 cm out from the body side and nothing stood behind the wing root there.
+    wing(
+      d,
+      [0.55, 0.85].map((x) => [
+        side * x,
+        1.125 + ((x - 0.86) * 0.415) / 4.84,
+        flapLead(x),
+        flapLead(x) - 0.43,
+        0.035,
+      ]),
+      paint,
     );
     const fg = group(root, `PC12-flap-${side}`, [side * 0.86, 1.125, -0.86]),
       fd = detailKit(fg, fg.name);
@@ -743,6 +769,17 @@ export function buildPC12(s) {
       ],
       paint,
     );
+    // Static wicks trail from the aileron's trailing edge and move with it (they hung at one
+    // height beside it: 4 cm over the edge inboard, 6 cm under and 7 cm behind it outboard).
+    for (const x of [0.42, 1.52]) {
+      const t = x / 1.77;
+      ad.rod(
+        [side * x, 0.16 * t, -0.21 + 0.17 * t],
+        [side * x, 0.16 * t, -0.4 + 0.17 * t],
+        0.002,
+        dark,
+      );
+    }
     ad.finish();
     ailerons.push({ node: ag.name, axis: 'x', multiplier: -side * 0.35 });
     wing(
@@ -770,13 +807,32 @@ export function buildPC12(s) {
         te = -1.29 + (x - 0.7) * 0.106;
       d.add(new T.SphereGeometry(0.0025, 5, 3), metal, [side * x, y + 0.045, te + 0.5]);
     }
+    // Fuel filler rings lie in the upper skin, tilted to its facet (at a fixed height over the
+    // dihedral line the inboard one was buried 4 cm inside the thickened root and the outboard
+    // one hung 4 cm over the wing). The facet is one of the two triangles wing() builds between
+    // the 25 % and 75 % ridges of neighbouring stations.
     for (const x of [2.4, 6.1]) {
       const z = 0.2,
-        y = 1.11 + (x - 0.7) * 0.088 + 0.12;
-      d.ring(0.065, 0.002, [side * x, y, z], metal, 'y');
+        i = full.findIndex((s) => s[0] > x),
+        ridge = ([sx, sy, le, back, h], aft) => {
+          const quarter = (le - back) * 0.25;
+          return new T.Vector3(sx, sy + h * (aft ? 0.52 : 1), aft ? back + quarter : le - quarter);
+        },
+        a = ridge(full[i - 1], false),
+        c = ridge(full[i], true),
+        third =
+          z > a.z + ((c.z - a.z) * (x - a.x)) / (c.x - a.x)
+            ? ridge(full[i], false)
+            : ridge(full[i - 1], true),
+        normal = c.clone().sub(a).cross(third.sub(a)).normalize();
+      if (normal.y < 0) normal.negate();
+      const y = a.y - (normal.x * (x - a.x) + normal.z * (z - a.z)) / normal.y;
+      normal.x *= side;
+      d.ring(0.065, 0.002, [side * x, y + 0.001, z], metal).quaternion.setFromUnitVectors(
+        new T.Vector3(0, 0, 1),
+        normal,
+      );
     }
-    for (const x of [6.2, 7.3])
-      d.rod([side * x, 1.63, -0.64], [side * x, 1.63, -0.83], 0.002, dark);
     ellipsoid(d, [side * 7.7, 1.732, 0.58], [0.04, 0.04, 0.05], side === 1 ? d.red : d.green, 10);
     ellipsoid(d, [side * 1.54, 1.02, -0.45], [0.09, 0.045, 0.035], d.light, 12);
     // Swept T-tail with real elevator separation.
@@ -815,11 +871,13 @@ export function buildPC12(s) {
       axis: 'x',
       scale: 0.3,
     });
+    // Ventral strake: its whole root edge lies inside the tail cone (the aft end of the root sat
+    // at y 1.81, 11 cm under the rising belly, so the strake's aft half hung clear of the cone).
     sheet(
       d,
       [
         [side * 0.22, 1.55, -4.25],
-        [side * 0.13, 1.81, -6.8],
+        [side * 0.13, 1.93, -6.8],
         [side * 0.32, 1.43, -6.5],
       ],
       blue,

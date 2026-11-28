@@ -1,0 +1,59 @@
+{
+  "format": "molen/controller@1",
+  "id": "honeycomb-bravo",
+  "name": "Honeycomb Bravo Throttle Quadrant",
+  "maker": "Honeycomb",
+  "kind": "throttle",
+  "match": [
+    {
+      "vendor": "294b",
+      "product": "1901"
+    }
+  ],
+  "controls": [
+    {
+      "id": "lever-1",
+      "label": "Lever 1 (left)",
+      "type": "lever",
+      "usage": "y"
+    },
+    {
+      "id": "lever-2",
+      "label": "Lever 2",
+      "type": "lever",
+      "usage": "x"
+    },
+    {
+      "id": "lever-4",
+      "label": "Lever 4",
+      "type": "lever",
+      "usage": "ry"
+    },
+    {
+      "id": "lever-6",
+      "label": "Lever 6 (right)",
+      "type": "lever",
+      "usage": "z"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://linux-hardware.org/?id=usb:294b-1901",
+    "https://github.com/jcorbier/XHoneycombBravo/blob/HEAD/src/protocol.rs",
+    "https://github.com/AntiMicroX/antimicrox/issues/1359",
+    "https://github.com/SaeedGhazi/https-gitlab.com-ssqatc-fgdata/blob/HEAD/Input/HID/HoneycombAeronautical/Honeycomb-Aeronautical-Bravo-Throttle-Quadrant.xml",
+    "https://github.com/hamlet2k/sc-mapper/blob/HEAD/src/lib/deviceTemplates.ts",
+    "https://forums.flightsimulator.com/t/honeycomb-bravo-none-of-the-axis-work/387900",
+    "https://chromium.googlesource.com/chromium/src/+/main/device/gamepad/public/cpp/gamepad.h"
+  ],
+  "notes": "Id 294b:1901 confirmed by linux-hardware.org and an LED-plugin source; Bravo LITE is 294b:1909 (same plugin). SDL sees 6 axes, 48 buttons, no hat. Lever-to-usage mapping is contested: a third-party DirectInput map gives L1=Y, L2=X, L3=Rz, L4=Ry, L5=Rx, L6=Z (and an MSFS user found throttle 1 on 'L-Axis Y'), while FlightGear's HID file gives L1=X, L2=Y, L3=Rx, L4=Ry, L5=Rz, L6=Z. Both agree on L4=Ry and L6=Z. Levers are friction levers that stay where left; which end is the logical minimum is unconfirmed. Chrome caps a gamepad at 32 buttons (Gamepad::kButtonsLengthCap = 32), so HID buttons 33-48 (lever 6 reverse detent, all seven toggle switches, TOGA on handle 4) are invisible in Chrome; Firefox reportedly shows all 48. Chromium reports at most 32 buttons; buttons 33-48 are not available in a browser. Sources disagree on which HID usage each lever reports, and levers 3 and 5 are unconfirmed: check its controls once (or set it up) and send a controller report."
+}

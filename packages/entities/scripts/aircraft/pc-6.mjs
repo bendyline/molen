@@ -513,7 +513,22 @@ export function buildPorter(s) {
         0.0025,
         dark,
       );
-    d.rod(pix(836, 445, 0.018), pix(1060, 468, 0.018), 0.012, metal);
+    // The upper door rail climbs past the flat side on to the roof's corner radius, so it turns
+    // inboard with the skin there (straight at the flat side's width, its aft end stood 5 cm
+    // off the corner).
+    const railAft = pix(1060, 468),
+      railFront = pix(836, 445, 0.018),
+      railBend = sample(railAft[2], 3) - 0.15,
+      railTurn =
+        railFront[2] +
+        ((railAft[2] - railFront[2]) * (railBend - railFront[1])) / (railAft[1] - railFront[1]);
+    outline(
+      d,
+      [railFront, flat(railTurn, railBend, 0.018), pt(railAft[2], railAft[1], 0.018)],
+      0.012,
+      metal,
+      false,
+    );
     d.rod(pix(840, 556, 0.016), pix(1001, 585, 0.016), 0.012, metal);
     d.rod(pix(806, 508, 0.019), pix(816, 511, 0.019), 0.011, metal);
     // Lower red band in four strips that follow the rounded cowl; on the cabin it sits on the
@@ -545,10 +560,14 @@ export function buildPorter(s) {
       const b = sample(z, 2);
       d.add(new T.SphereGeometry(0.0028, 5, 3), metal, pt(z, b + 0.065, 0.005));
     }
+    // Boarding steps: each leg runs up its own line to the skin of the lower corner and ends
+    // on it, the tube's axis at the skin (the legs stopped 5 cm short, 4 cm clear of the corner).
+    // No deeper: the cabin's corner lining lies 17 mm inside the skin here.
+    const stepTop = (z) => [side * skinX(z, 0.658), 0.658, z];
     for (const z of [2.1, 0.83]) {
-      d.rod([side * 0.63, 0.62, z], [side * 0.85, 0.33, z], 0.022, metal);
+      d.rod(stepTop(z), [side * 0.85, 0.33, z], 0.022, metal);
       d.rod([side * 0.85, 0.33, z], [side * 0.85, 0.33, z - 0.4], 0.02, metal);
-      d.rod([side * 0.85, 0.33, z - 0.4], [side * 0.63, 0.62, z - 0.4], 0.022, metal);
+      d.rod([side * 0.85, 0.33, z - 0.4], stepTop(z - 0.4), 0.022, metal);
     }
     // Registrations, serials and titles are livery markings (scripts/liveries/aircraft/pc-6.mjs).
   }
@@ -638,6 +657,47 @@ export function buildPorter(s) {
     bd.finish();
   }
   pd.finish();
+  // The wing's centre section and its fixed trailing edge lie on the cabin roof between the
+  // root ribs and the flaps' end ribs: closed panels with the wing's and the flap's upper
+  // profile [z, top], their undersides 2 mm over the crown so nothing enters the cabin. The
+  // wing used to stop at each root rib, 4 to 13 cm over the roof's corner radius, and the flaps
+  // 7 cm out from it, so the sky showed between wing and cabin from the side.
+  for (const [half, profile] of [
+    [
+      0.62,
+      [
+        [2.12, 2.08],
+        [1.75, 2.225],
+        [1.01, 2.1554],
+        [0.64, 2.08],
+      ],
+    ],
+    [
+      0.64,
+      [
+        [0.64, 2.08],
+        [0.515, 2.106],
+        [0.265, 2.0935],
+        [0.14, 2.08],
+      ],
+    ],
+  ])
+    loft(
+      d,
+      profile.map(([z, top]) => {
+        const roof = sample(z, 3) + 0.002;
+        return {
+          z,
+          points: [
+            [-half, top],
+            [half, top],
+            [half, roof],
+            [-half, roof],
+          ],
+        };
+      }),
+      white,
+    );
   // 1.98m constant chord; four independent flap leaves and outer ailerons.
   for (const side of [-1, 1]) {
     wing(
@@ -698,10 +758,12 @@ export function buildPorter(s) {
     d.add(new T.CircleGeometry(0.07, 16), dark, [side * 6.78, 2.07, 2.126]);
     d.add(new T.CircleGeometry(0.05, 16), metal, [side * 6.78, 2.07, 2.128]);
     ellipsoid(d, [side * 7.89, 2.08, 1.65], [0.035, 0.04, 0.065], side > 0 ? d.red : d.green, 8);
+    // The stabilizer is one piece across the tail cone (each half used to start 0.1 m out,
+    // which left a trough of daylight between the two where the cone narrows under them).
     wing(
       d,
       [
-        [side * 0.1, 1.85, -4.03, -4.87, 0.086],
+        [0, 1.85, -4.03, -4.87, 0.086],
         [side * 2.4, 1.85, -4.03, -4.87, 0.086],
         [side * 2.56, 1.85, -4.03, -4.4, 0.055],
       ],
@@ -822,6 +884,14 @@ export function buildPorter(s) {
     tg = group(body, 'Porter-tailwheel'),
     td = detailKit(tg, tg.name);
   td.rod([0, 1.46, -4.85], [0, tail[1] + 0.22, tail[2] + 0.12], 0.03, metal);
+  // Fork crown: a cross tube joins the strut's foot to both fork legs (the legs hung beside the
+  // strut, 3 cm clear of it, and carried the wheel on nothing).
+  td.rod(
+    [-0.085, tail[1] + 0.2, tail[2] + 0.12],
+    [0.085, tail[1] + 0.2, tail[2] + 0.12],
+    0.028,
+    metal,
+  );
   for (const side of [-1, 1])
     td.rod(
       [side * 0.06, tail[1] + 0.18, tail[2] + 0.12],
@@ -831,8 +901,10 @@ export function buildPorter(s) {
     );
   wheel(td, tail, 0.165, 0.12, rubber, metal);
   td.finish();
-  d.rod([0, 2.12, 1.6], [0, 2.48, 1.62], 0.01, dark);
-  d.rod([0, 2.1, -0.25], [0, 2.38, -0.4], 0.012, dark);
+  // Wire mast and blade antenna rooted in the crown skin (their bases stood 5 cm over the roof),
+  // and no deeper: the headliner lies 12 mm under the skin.
+  d.rod([0, sample(1.6, 3) - 0.004, 1.6], [0, 2.48, 1.62], 0.01, dark);
+  d.rod([0, sample(-0.25, 3) - 0.002, -0.25], [0, 2.38, -0.4], 0.012, dark);
   d.rod([0, 2.48, 1.62], [0, 3.86, -4.3], 0.0018, dark);
   d.finish();
   const { stations: controlStations, ...interior } = porterCockpit(

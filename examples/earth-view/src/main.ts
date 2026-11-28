@@ -8,8 +8,11 @@
 // Space Needle for a place of the host's own and back (a map override); `?override=1` mounts
 // with it already in place.
 
+import {
+  migrateNavigationControlsV1,
+  navigationControlCatalog,
+} from '@bendyline/molen-client/controllers';
 import { composeMarkerImage } from '@bendyline/molen-client/markers';
-import { createNavigationControls } from '@bendyline/molen-client/navigation';
 import {
   type EarthOverride,
   type EarthView,
@@ -146,6 +149,32 @@ async function main(): Promise<void> {
 
   const view = await mountEarthView({
     canvas,
+    // The player's keys and controllers, kept in this browser (shared with the World explorer).
+    inputSettings: loadControlSettings(),
+    onInputSettingsChange: (settings) => {
+      try {
+        localStorage.setItem(CONTROL_SETTINGS_KEY, JSON.stringify(settings));
+      } catch {
+        // Storage full or blocked: the change still applies until the page closes.
+      }
+    },
+    // A host's own action, bindable on the controls screen like the engine's: `?` shows the help.
+    inputActions: [
+      {
+        id: 'page',
+        label: 'This page',
+        modes: 'all',
+        actions: [
+          {
+            id: 'page-help',
+            label: 'Show or hide the help',
+            kind: 'button',
+            action: 'page-help',
+            keys: ['Slash'],
+          },
+        ],
+      },
+    ],
     terrainSource: async ({ longitude }, signal) => {
       const region =
         fixedManifest !== undefined
@@ -378,17 +407,76 @@ async function main(): Promise<void> {
   message.hidden = true;
   if (startMode === 'walk' || startMode === 'drive' || startMode === 'fly') enter(startMode);
   controls.disabled = false;
-  const controllerControls = createNavigationControls(view.input, {
-    container: controls,
-    focusTarget: canvas,
-    storageKey: 'molen:navigation-controls:v1',
+  view.input.map.onPress('page-help', () => {
+    help.hidden = !help.hidden;
   });
+  const closeControls = addControlsButton(view, controls, canvas);
   window.addEventListener('pagehide', (event) => {
     if (event.persisted) return;
     clearTimeout(hideTimer);
-    controllerControls.dispose();
+    closeControls();
     view.dispose();
   });
+}
+
+const CONTROL_SETTINGS_KEY = 'molen:input-settings:v1';
+
+/** Stored controls, converting the retired controller dialog's save the first time. */
+function loadControlSettings(): unknown {
+  try {
+    const saved = localStorage.getItem(CONTROL_SETTINGS_KEY);
+    if (saved !== null) return JSON.parse(saved);
+    const old = localStorage.getItem('molen:navigation-controls:v1');
+    return old === null
+      ? undefined
+      : migrateNavigationControlsV1(JSON.parse(old), navigationControlCatalog());
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * A "Controls" button that opens the controls screen in a dialog. React and the screen load the
+ * first time it opens. Returns the function that removes them.
+ */
+function addControlsButton(
+  view: Awaited<ReturnType<typeof mountEarthView>>,
+  container: HTMLElement,
+  canvas: HTMLElement,
+): () => void {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Controls';
+  container.append(button);
+  const dialog = document.createElement('dialog');
+  dialog.setAttribute('aria-label', 'Controls');
+  dialog.style.cssText =
+    'box-sizing:border-box;width:min(1080px,calc(100vw - 24px));height:min(860px,calc(100dvh - 24px));padding:14px 16px;border:1px solid #607b8a;border-radius:12px;background:#0f1a22;color:#e8eef2;overflow:auto';
+  const host = document.createElement('div');
+  dialog.append(host);
+  document.body.append(dialog);
+  let unmount: (() => void) | undefined;
+  button.addEventListener('click', async () => {
+    if (dialog.open) return;
+    dialog.showModal();
+    const { mountControlsPanel } = await import('./controls-panel.js');
+    if (!dialog.open || unmount !== undefined) return;
+    unmount = mountControlsPanel(host, {
+      model: view.controls,
+      mode: view.mode === 'fly' ? 'pilot' : view.mode === 'orbit' ? 'camera' : view.mode,
+      onDone: () => dialog.close(),
+    });
+  });
+  dialog.addEventListener('close', () => {
+    unmount?.();
+    unmount = undefined;
+    canvas.focus();
+  });
+  return () => {
+    unmount?.();
+    dialog.remove();
+    button.remove();
+  };
 }
 
 /**

@@ -385,6 +385,9 @@ describe('invented streets follow the region', () => {
     ['library.mainland_southeast_asia', 'southeast_asian'],
     ['library.mexico', 'latin'],
     ['it.central', 'tuscan'],
+    ['it.siena', 'sienese'],
+    ['library.portugal', 'portuguese'],
+    ['library.germany', 'german'],
   ] as const)('builds rows in %s from the %s row house', (regionId, family) => {
     const town = invent(regionId);
     const rows = town.filter((b) => b.style?.includes(`.regional.${family}.attached`));

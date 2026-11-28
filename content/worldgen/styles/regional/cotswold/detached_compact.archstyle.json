@@ -52,7 +52,7 @@
         "min": 0.3,
         "max": 0.5
       },
-      "exposeOnSlope": true
+      "exposeOnSlope": false
     },
     "wings": {
       "split": "rectangles",
@@ -77,7 +77,7 @@
     "choices": [
       {
         "type": "gable",
-        "weight": 4.167,
+        "weight": 4.286,
         "pitchDeg": {
           "min": 42,
           "max": 52
@@ -88,7 +88,7 @@
       },
       {
         "type": "hip",
-        "weight": 0.833,
+        "weight": 0.714,
         "pitchDeg": {
           "min": 42,
           "max": 52
@@ -120,6 +120,16 @@
         "style": "gable",
         "when": {
           "areaMin": 110
+        }
+      },
+      "crossGable": {
+        "probability": 0.3,
+        "width": {
+          "min": 0.3,
+          "max": 0.45
+        },
+        "when": {
+          "areaMin": 70
         }
       }
     },
@@ -218,12 +228,12 @@
           ]
         },
         {
-          "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+          "ref": "matgraph:molen.worldgen.material.tile_pantile",
           "weight": 1,
-          "palette": "roof_tile_ceramic",
+          "palette": "roof_tile_pantile",
           "uvScale": [
             2.4,
-            2.4
+            2
           ]
         }
       ],
@@ -287,7 +297,7 @@
     "window": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.window_punched",
+          "ref": "matgraph:molen.worldgen.material.window_casement",
           "weight": 1
         }
       ],
@@ -557,7 +567,7 @@
         "lightness": 0.045
       }
     },
-    "roof_tile_ceramic": {
+    "roof_tile_pantile": {
       "entries": [
         {
           "color": "#6b5a52",

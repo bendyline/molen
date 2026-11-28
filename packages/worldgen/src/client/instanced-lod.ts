@@ -26,6 +26,18 @@ export interface InstancedPlacementLodOptions {
    * hydrants): from a few kilometers they are a pixel or less, yet each batch was still a draw.
    */
   vanishPixels?: number;
+  /**
+   * With `screenSpace`: cells this many meters across inside each batch, for a model whose near
+   * levels draw leaf cards. A batch shows one level for all of its plants, measured from its
+   * nearest point, so a camera at the edge of a batch a few hundred meters wide drew every crown
+   * in it with cards, and in closed forest that is thousands of them (see
+   * `DETAIL_CELLS_PER_AXIS`). With this, while the batch is at a level that draws cards its
+   * plants are drawn as one batch per cell, each cell choosing its own level; from the first
+   * level without cards outward it is the single batch again, so distant ground costs no more
+   * draws. A batch of fewer than `minInstances` plants (default 48) stays whole, as does one no
+   * wider than a cell.
+   */
+  detailCells?: { size: number; minInstances?: number };
 }
 
 const cardFree = new WeakMap<THREE.BufferGeometry, boolean>();
@@ -79,13 +91,75 @@ const HORIZON_ERROR = 2.5;
 /** Index of the horizon model in the models a placement LOD is built from. */
 const HORIZON_MODEL = 3;
 
+/**
+ * Detail cells (`InstancedPlacementLodOptions.detailCells`) per batch and axis, at most: a batch
+ * is up to 64 draws while the camera is within its card levels' reach.
+ *
+ * Measured over closed rainforest in batches 610 m across, at 2560 x 1330 on an NVIDIA laptop
+ * GPU, from 100 m above the ground: the three batches of the commonest crown in reach drew 2,100
+ * crowns with cards at near detail and four more drew 3,800 at medium, where a circle of the same
+ * reach holds about 200 and 1,600. Those crowns and their shadows were 26 ms of a 45 ms frame;
+ * every other plant in view, 60,000 of them without cards, was under 12 ms.
+ */
+const DETAIL_CELLS_PER_AXIS = 8;
+/** A batch of fewer plants than this is not worth dividing (`detailCells.minInstances`). */
+const DETAIL_CELL_MIN_INSTANCES = 48;
+
+/**
+ * Crown cover up to which a batch's card levels keep their whole reach: the area of its plants'
+ * crowns (each an ellipse over the near model's footprint) as a share of the ground the batch
+ * spans, a hectare at least, so a few street trees are never dense. Past it the reach shrinks in
+ * proportion, to `CARD_REACH_MIN` of it at least.
+ *
+ * What a card level costs is the screen its cards cover, layer on layer, in the view and again in
+ * the sun's shadow map: drawn with an unlit material the same crowns took the same time. In open
+ * ground (a park, a street, savanna) that is a few crowns, each seen whole against the ground,
+ * where cards are what make it a tree. In closed forest the crowns overlap (cover 0.9 to 2.3 by
+ * this measure in 40 hectares of rainforest), every pixel below the horizon is card upon card,
+ * and beyond the nearest trees a closed canopy reads the same drawn as solid crowns. In the view
+ * described at `DETAIL_CELLS_PER_AXIS`, with detail cells on, this took the GPU's frame from
+ * 28 ms to 18 ms; solid crowns throughout were 14 ms.
+ */
+const CARD_COVER = 0.5;
+const CARD_REACH_MIN = 0.3;
+/** Ground a batch's crown cover is measured over, at least, square meters. */
+const CARD_COVER_MIN_AREA = 10_000;
+
+/**
+ * The share of their reach a batch's card levels keep, from its crown cover (see `CARD_COVER`).
+ * `data` holds the batch's placements and `box` its bounds; `model` is the near model.
+ */
+function cardReach(
+  data: Float32Array,
+  count: number,
+  box: THREE.Box3,
+  model: THREE.BufferGeometry,
+): number {
+  if (model.boundingBox === null) model.computeBoundingBox();
+  const shape = model.boundingBox as THREE.Box3;
+  const footprint = (Math.PI * (shape.max.x - shape.min.x) * (shape.max.z - shape.min.z)) / 4;
+  let crowns = 0;
+  for (let i = 0; i < count; i++) {
+    const offset = i * PLACEMENT_STRIDE;
+    crowns += Math.abs((data[offset + 4] as number) * (data[offset + 6] as number));
+  }
+  const ground = Math.max(CARD_COVER_MIN_AREA, (box.max.x - box.min.x) * (box.max.z - box.min.z));
+  const cover = (crowns * footprint) / ground;
+  return cover > CARD_COVER ? Math.max(CARD_REACH_MIN, CARD_COVER / cover) : 1;
+}
+
+/** Whether a model's level is drawn with leaf cards: alpha tested, and sampling the leaf atlas. */
+function drawsCards(model: PreparedModel): boolean {
+  return (
+    (model.material.alphaTest > 0 || model.material.alphaToCoverage) &&
+    !withoutCards(model.geometry)
+  );
+}
+
 /** `previous`: the error the level before this one took over at (unit instance scale). */
 function handoverError(level: number, finer: PreparedModel, previous: number): number {
   if (level >= HORIZON_MODEL) return Math.max(HORIZON_ERROR, previous * 1.5);
-  const cards =
-    (finer.material.alphaTest > 0 || finer.material.alphaToCoverage) &&
-    !withoutCards(finer.geometry);
-  return (LEVEL_ERRORS[level - 1] ?? 2) * (cards ? CARD_HANDOVER : 1);
+  return (LEVEL_ERRORS[level - 1] ?? 2) * (drawsCards(finer) ? CARD_HANDOVER : 1);
 }
 
 /**
@@ -180,6 +254,12 @@ class InstancedDetailSwitch extends THREE.LOD {
   /** The distance that choice measured, and world meters of camera travel per unit of it. */
   private measured = 0;
   private stretch = 1;
+  /**
+   * The same plants as batches of their own in smaller cells, drawn in place of this batch while
+   * it shows a level below `partsBelow` (see `InstancedPlacementLodOptions.detailCells`).
+   */
+  private parts: THREE.Object3D | undefined;
+  private partsBelow = 0;
   constructor(
     readonly policy: ScreenSpaceLodPolicy,
     readonly bounds: THREE.Box3,
@@ -203,6 +283,22 @@ class InstancedDetailSwitch extends THREE.LOD {
 
   override getCurrentLevel(): number {
     return this.selected;
+  }
+
+  /**
+   * Draw `parts` (detail switches over the same plants, in this batch's frame) in place of this
+   * batch while it shows a level below `below`.
+   */
+  divide(parts: THREE.Object3D, below: number): void {
+    parts.visible = false;
+    this.parts = parts;
+    this.partsBelow = below;
+    this.add(parts);
+  }
+
+  /** Whether the latest choice draws anything: the batch itself or its parts. */
+  get draws(): boolean {
+    return this.mesh.visible || this.parts?.visible === true;
   }
 
   /**
@@ -343,7 +439,12 @@ class InstancedDetailSwitch extends THREE.LOD {
     // this switch did not set is the host's decision.
     if (this.mesh.castShadow !== this.appliedShadow) this.castsShadow = this.mesh.castShadow;
     const geometry = this.geometries[level];
-    this.mesh.visible = geometry !== undefined && !this.vanished;
+    const visible = geometry !== undefined && !this.vanished;
+    // At a level that draws leaf cards the parts stand in, each choosing its own level when three
+    // comes to it after this (a level of detail is updated before its children are visited).
+    const divided = this.parts !== undefined && level < this.partsBelow;
+    this.mesh.visible = visible && !divided;
+    if (this.parts !== undefined) this.parts.visible = visible && divided;
     if (geometry !== undefined && (this.mesh.sourceGeometry ?? this.mesh.geometry) !== geometry)
       this.mesh.geometry = geometry;
     const material = this.materials[level];
@@ -545,7 +646,7 @@ class InstancedSetSwitch extends THREE.LOD {
     // have had; and the set is hidden only if every one of them hid its mesh.
     for (const cell of this.cells) {
       cell.update(camera);
-      if (cell.mesh.visible) return;
+      if (cell.draws) return;
     }
     for (const cell of this.cells) {
       if (!cell.visible) continue;
@@ -610,10 +711,106 @@ const relativeChange = (a: number, b: number): number => Math.abs(a - b) / Math.
 const cameraPosition = new THREE.Vector3();
 const inverseWorld = new THREE.Matrix4();
 
+const partColor = new THREE.Color(1, 1, 1);
+const partCenter = new THREE.Vector3();
+
+/**
+ * A batch's instances again as one batch per cell of a grid over its bounds, cells `size` meters
+ * across and at most `DETAIL_CELLS_PER_AXIS` to an axis: the same matrices and colors, in the
+ * batch's frame. Undefined when the batch holds fewer than `minInstances` or is no wider than a
+ * cell. Each part has instance buffers of its own (76 bytes an instance), which a renderer
+ * uploads when it first draws the part.
+ */
+function detailParts(
+  batch: InstanceBatch,
+  size: number,
+  minInstances: number,
+): InstanceBatch[] | undefined {
+  const count = batch.count;
+  const box = batch.boundingBox;
+  if (!(size > 0) || count < Math.max(2, minInstances) || box === null) return undefined;
+  const across = (extent: number): number =>
+    Math.min(DETAIL_CELLS_PER_AXIS, Math.max(1, Math.ceil(extent / size)));
+  const columns = across(box.max.x - box.min.x),
+    rows = across(box.max.z - box.min.z);
+  if (columns * rows < 2) return undefined;
+  const matrices = batch.instanceMatrix.array as Float32Array;
+  const colors = batch.instanceColor?.array as Float32Array | undefined;
+  const width = (box.max.x - box.min.x) / columns,
+    depth = (box.max.z - box.min.z) / rows;
+  const cellOf = new Uint16Array(count);
+  const sizes = new Uint32Array(columns * rows);
+  for (let i = 0; i < count; i++) {
+    const column = Math.min(
+      columns - 1,
+      Math.max(0, Math.floor(((matrices[i * 16 + 12] as number) - box.min.x) / width)),
+    );
+    const row = Math.min(
+      rows - 1,
+      Math.max(0, Math.floor(((matrices[i * 16 + 14] as number) - box.min.z) / depth)),
+    );
+    const cell = row * columns + column;
+    cellOf[i] = cell;
+    sizes[cell] = (sizes[cell] as number) + 1;
+  }
+  const geometry = batch.sourceGeometry;
+  if (geometry.boundingSphere === null) geometry.computeBoundingSphere();
+  const model = geometry.boundingSphere as THREE.Sphere;
+  const parts: (InstanceBatch | undefined)[] = [];
+  const fill = new Uint32Array(columns * rows);
+  // Each part's widest plant, for its bounds.
+  const reach = new Float32Array(columns * rows);
+  for (let i = 0; i < count; i++) {
+    const cell = cellOf[i] as number;
+    let part = parts[cell];
+    if (part === undefined) {
+      part = new InstanceBatch(geometry, batch.material as THREE.Material, sizes[cell] as number);
+      // A batch drawn without colors keeps that build: give it colors before its first draw.
+      if (colors !== undefined) part.setColorAt(0, partColor);
+      part.boundingBox = new THREE.Box3();
+      part.castShadow = batch.castShadow;
+      part.receiveShadow = batch.receiveShadow;
+      parts[cell] = part;
+    }
+    const at = fill[cell] as number;
+    fill[cell] = at + 1;
+    const from = i * 16;
+    (part.instanceMatrix.array as Float32Array).set(matrices.subarray(from, from + 16), at * 16);
+    if (colors !== undefined)
+      (part.instanceColor?.array as Float32Array).set(colors.subarray(i * 3, i * 3 + 3), at * 3);
+    // Bounds from the model's sphere under each instance's matrix: a little wide of the batch's
+    // own box, which follows each plant's turn, and never short of it.
+    const m = (k: number): number => matrices[from + k] as number;
+    partCenter.set(
+      m(0) * model.center.x + m(4) * model.center.y + m(8) * model.center.z + m(12),
+      m(1) * model.center.x + m(5) * model.center.y + m(9) * model.center.z + m(13),
+      m(2) * model.center.x + m(6) * model.center.y + m(10) * model.center.z + m(14),
+    );
+    (part.boundingBox as THREE.Box3).expandByPoint(partCenter);
+    const scale = Math.max(
+      Math.hypot(m(0), m(1), m(2)),
+      Math.hypot(m(4), m(5), m(6)),
+      Math.hypot(m(8), m(9), m(10)),
+    );
+    reach[cell] = Math.max(reach[cell] as number, model.radius * scale);
+  }
+  const made: InstanceBatch[] = [];
+  parts.forEach((part, cell) => {
+    if (part === undefined) return;
+    const bounds = part.boundingBox as THREE.Box3;
+    bounds.expandByScalar(reach[cell] as number);
+    part.boundingSphere = bounds.getBoundingSphere(new THREE.Sphere());
+    made.push(part);
+  });
+  return made;
+}
+
 /**
  * No per-frame instance uploads: LOD switches shared models, with 15% transition hysteresis.
  * `models` are the near, medium and far models and, optionally, a horizon model: see
- * `ScreenSpaceLodPolicy.horizonPixelError`.
+ * `ScreenSpaceLodPolicy.horizonPixelError`. A near model that is near detail only (ground cover)
+ * leaves its batches out of collision (`userData.walkIgnore`); a soft one (`PreparedModel.soft`)
+ * marks them `userData.walkSoft`, which vehicle collision skips.
  */
 export function createInstancedPlacementLod(
   set: PlacementSet,
@@ -715,13 +912,30 @@ export function createInstancedPlacementLod(
       let distantFrom = -1,
         horizonLevel = -1,
         unit = 0;
+      // The first level from which none draws leaf cards (see `detailCells`).
+      let cardFreeFrom = drawsCards(models[0]) ? 1 : 0;
+      // A dense batch's card levels hand over sooner (see `CARD_COVER`).
+      let dense: number | undefined;
       for (let level = 1; level < models.length; level++) {
         const model = models[level] as PreparedModel;
-        if (model.geometry === models[level - 1]?.geometry) continue;
-        unit = handoverError(level, models[level - 1] as PreparedModel, unit);
+        const finer = models[level - 1] as PreparedModel;
+        if (model.geometry === finer.geometry) continue;
+        unit = handoverError(level, finer, unit);
+        if (drawn(model) && drawsCards(model)) cardFreeFrom = geometries.length + 1;
+        let reach = drawn(model) ? 1 : NEAR_ONLY_REACH;
+        if (level < HORIZON_MODEL && drawsCards(finer)) {
+          dense ??= cardReach(
+            data,
+            indices.length,
+            first.boundingBox as THREE.Box3,
+            models[0].geometry,
+          );
+          reach *= dense;
+        }
         geometries.push(drawn(model) ? model.geometry : undefined);
         materials.push(levelMaterial(model.material, model.geometry));
-        errors.push(unit * largestScale * (drawn(model) ? 1 : NEAR_ONLY_REACH));
+        // Never sooner than the level before it: a level's handover is past its finer one's.
+        errors.push(Math.max(unit * largestScale * reach, errors[errors.length - 1] as number));
         if (level >= 2 && distantFrom < 0) distantFrom = geometries.length - 1;
         if (level >= HORIZON_MODEL) horizonLevel = geometries.length - 1;
         if (!drawn(model)) break;
@@ -759,6 +973,36 @@ export function createInstancedPlacementLod(
       );
       lod.name = `${name}:${key}`;
       lod.position.copy(center);
+      const detail = options.detailCells;
+      const parts =
+        detail !== undefined && cardFreeFrom > 0 && cardFreeFrom < geometries.length
+          ? detailParts(first, detail.size, detail.minInstances ?? DETAIL_CELL_MIN_INSTANCES)
+          : undefined;
+      if (parts !== undefined) {
+        const holder = new THREE.Group();
+        holder.name = `${name}:${key}:parts`;
+        parts.forEach((part, index) => {
+          part.name = `${name}:${key}:${index}:near`;
+          part.material = materials[0] as THREE.Material;
+          Object.assign(part.userData, first.userData);
+          const cell = new InstancedDetailSwitch(
+            options.screenSpace as ScreenSpaceLodPolicy,
+            (part.boundingBox as THREE.Box3).clone(),
+            part,
+            geometries,
+            errors,
+            materials,
+            shadowFree,
+            2 * (model.boundingSphere?.radius ?? 0) * largestScale,
+            options.vanishPixels ?? 0,
+            distantFrom,
+            horizonLevel,
+          );
+          cell.name = `${name}:${key}:${index}`;
+          holder.add(cell);
+        });
+        lod.divide(holder, cardFreeFrom);
+      }
       if (switched !== undefined) switched.addCell(lod);
       else group.add(lod);
       lod.traverse((object) => {
@@ -817,5 +1061,11 @@ export function createInstancedPlacementLod(
       object.matrixAutoUpdate = false;
     });
   }
+  // Shrubs, hedges and saplings (`PreparedModel.soft`): a walker stops at them, but a car drove
+  // into a kerbside bush as into a wall. Collision that asks for it (`ignoreSoft`) skips them.
+  if (models[0].soft === true)
+    group.traverse((object) => {
+      if ((object as THREE.Mesh).isMesh) object.userData.walkSoft = true;
+    });
   return group;
 }

@@ -58,7 +58,13 @@ export type {
 } from './frame-admission';
 export { FrameAdmissionQueue } from './frame-admission';
 export type { InputBindings, InputGamepad, InputMapOptions } from './input';
-export { InputMap, normalizeInputAxis, resolveAction } from './input';
+export {
+  InputMap,
+  inputHatPoints,
+  inputHatPosition,
+  normalizeInputAxis,
+  resolveAction,
+} from './input';
 export type { InterpTransform } from './interpolation';
 export { InterpolationBuffer } from './interpolation';
 export { applyLivery, type LiveryVisual, liveryGraphicTexture } from './livery';
@@ -88,6 +94,7 @@ export { applyEnvironment, defaultEnvironment } from './three/environment';
 export type { FarShadowInfo } from './three/far-shadow';
 export type { GpuFrameTimer, GpuFrameTimerOptions } from './three/gpu-frame-timer';
 export { createGpuFrameTimer } from './three/gpu-frame-timer';
+export type { GroupDrawListInfo } from './three/group-draw-lists';
 export {
   INSTANCE_BATCH_COLOR,
   INSTANCE_BATCH_MATRIX_COLUMNS,

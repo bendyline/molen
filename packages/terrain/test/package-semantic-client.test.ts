@@ -554,4 +554,70 @@ describe('terrain package semantic layer wiring', () => {
       }),
     ).rejects.toThrow(/supported profile or an explicit decoder/);
   });
+  it('fits streets between their walls for the human features, unless told not to', async () => {
+    // Level 10 tiles are 256 m across: a trunk road through the middle, house fronts 4.5 m off
+    // its line on both sides.
+    const SIZE = 256;
+    const at = (east: number, south: number): [number, number] => [
+      0.5 + east / SIZE,
+      0.5 + south / SIZE,
+    ];
+    const decode = () => {
+      const tile = createEmptyTerrainSemanticTile();
+      tile.transportation.push({
+        class: 'major_road',
+        subclass: 'trunk',
+        lines: [[at(-120, 0), at(120, 0)]],
+      });
+      for (let x = -110; x + 8 <= 110; x += 9)
+        for (const [near, far] of [
+          [4.5, 14.5],
+          [-14.5, -4.5],
+        ] as const)
+          tile.buildings.push({
+            class: 'building',
+            polygons: [{ outer: [at(x, near), at(x + 8, near), at(x + 8, far), at(x, far)] }],
+          });
+      return tile;
+    };
+    const widths = async (streetFit: boolean | undefined) => {
+      let rendered: ReturnType<typeof createEmptyTerrainSemanticTile> | undefined;
+      const opened = await createTerrainPackageSemanticLayers(
+        {
+          ...descriptor(),
+          coordinateSpace: { kind: 'local', units: 'meters', bounds: [0, 0, 262144, 262144] },
+        },
+        {
+          decoder: { decode },
+          landcoverArchive: archive,
+          featuresArchive: {
+            async getHeader() {
+              return { minZoom: 2, maxZoom: 10, tileType: 1 };
+            },
+            async getZxy() {
+              return { data: new Uint8Array([1]).buffer };
+            },
+          },
+          ...(streetFit !== undefined ? { streetFit } : {}),
+          featuresLayer: {
+            renderer: {
+              createTile(tile) {
+                rendered = tile;
+                return undefined;
+              },
+            },
+          },
+        },
+      );
+      await opened.layers
+        .find((layer) => layer.category === 'human-feature')
+        ?.createTile({
+          address: { level: 10, x: 1, z: 0 },
+          signal: new AbortController().signal,
+        } as TerrainPyramidTileLayerContext);
+      return rendered?.transportation.map((feature) => [feature.subclass, feature.width]);
+    };
+    expect(await widths(undefined)).toEqual([['trunk', 7]]);
+    expect(await widths(false)).toEqual([['trunk', undefined]]);
+  });
 });

@@ -283,9 +283,11 @@ export function buildAW139(s) {
     );
     sd.box([0.23, 0.015, 0.56], [side * 0.12, -0.19, -0.07], trim);
     sd.finish();
-    d.rod([side * 1.18, 0.35, 0.4], [side * 1.44, 0.35, 0.4], 0.02, metal);
+    // The step's two arms rise to the rolled belly corner and end 3 cm inside the skin. They
+    // used to run level to where a flat cabin wall would be and stop in the air under the belly.
+    d.rod(q(0.4, 0.45, -0.03), [side * 1.44, 0.35, 0.4], 0.02, metal);
     d.rod([side * 1.44, 0.35, 0.4], [side * 1.44, 0.35, -0.9], 0.024, metal);
-    d.rod([side * 1.44, 0.35, -0.9], [side * 1.18, 0.35, -0.9], 0.02, metal);
+    d.rod([side * 1.44, 0.35, -0.9], q(-0.9, 0.45, -0.03), 0.02, metal);
     // Lifted clear of the skin: at 0.02 their inner faces showed inside the cabin roof.
     d.box([0.055, 0.055, 0.07], q(1.37, 2.05, 0.045), side < 0 ? d.green : d.red);
   }
@@ -492,8 +494,11 @@ export function buildAW139(s) {
   const mast = group(root, 'AW139-mast', [0, 3.57, 0]);
   mast.rotation.x = (4 * Math.PI) / 180;
   const md = detailKit(mast, 'mast');
-  md.rod([0, -0.42, 0], [0, 0.01, 0], 0.085, metal);
+  // The mast runs 6 cm down into the fairing crown (its foot used to rest 2 cm over it), and
+  // the swashplate is a plate on the mast: its rim alone hung round the mast as a loose ring.
+  md.rod([0, -0.5, 0], [0, 0.01, 0], 0.085, metal);
   md.ring(0.27, 0.03, [0, -0.22, 0], metal, 'y');
+  md.add(new T.CylinderGeometry(0.255, 0.255, 0.035, 20), metal, [0, -0.22, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, 'hub');
@@ -504,7 +509,12 @@ export function buildAW139(s) {
     g.rotation.y = (-(i * 72 + 16) * Math.PI) / 180;
     dd.rod([0.1, 0, 0], [0.86, 0, 0], 0.054, metal);
     dd.rod([0.2, -0.23, 0.1], [0.72, -0.02, 0.1], 0.019, metal);
+    // Pitch horn from the blade grip to the head of the pitch link, which stopped 3 cm short.
+    dd.rod([0.72, 0, 0], [0.72, -0.02, 0.1], 0.017, metal);
     dd.rod([0.25, 0.04, -0.13], [0.7, 0.02, -0.17], 0.028, trim);
+    // Lug pinning the lead-lag damper's outer end to the blade grip: the damper ran out from
+    // the hub and stopped in the air 8 cm short of the blade root.
+    dd.rod([0.7, 0, 0], [0.7, 0.02, -0.17], 0.02, metal);
     wing(
       dd,
       [

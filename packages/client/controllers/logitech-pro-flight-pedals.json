@@ -1,0 +1,56 @@
+{
+  "format": "molen/controller@1",
+  "id": "logitech-pro-flight-pedals",
+  "name": "Logitech G Saitek Pro Flight Rudder Pedals",
+  "maker": "Logitech",
+  "kind": "pedals",
+  "match": [
+    {
+      "vendor": "06a3",
+      "product": "0763"
+    }
+  ],
+  "controls": [
+    {
+      "id": "left-toe-brake",
+      "label": "Left toe brake",
+      "type": "pedal",
+      "usage": "x",
+      "role": "brake-left"
+    },
+    {
+      "id": "right-toe-brake",
+      "label": "Right toe brake",
+      "type": "pedal",
+      "usage": "y",
+      "role": "brake-right"
+    },
+    {
+      "id": "rudder-pedals",
+      "label": "Rudder pedals",
+      "type": "pedal",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/ivaradi/jsprog/blob/master/data/devices/usbV06a3P0763/type.xml",
+    "https://github.com/ivaradi/jsprog/blob/master/misc/joysticks.txt",
+    "https://gitlab.com/flightgear/fgdata/-/blob/next/Input/Joysticks/Saitek/Pro-Flight-Rudder-Pedals.xml",
+    "https://github.com/ankurkotwal/metarefcard/blob/main/resources-source/edrefcard/bindingsData.py",
+    "https://github.com/richardbuckle/EDRefCard/blob/dev/bindings/Defaults%203.3/DeviceMappings.xml",
+    "https://linux-hardware.org/?id=usb:06a3-0763"
+  ],
+  "notes": "Linux evdev ABS_X (left toe, 0-127), ABS_Y (right toe, 0-127), ABS_RZ (rudder, 0-511) per jsprog; matches Logitech's '9-bit rudder, 7-bit toe brake' description and EDRefCard's X = left pedal, Y = right pedal, RZ = rudder. Manufacturer 'Saitek', product 'Saitek Pro Flight Rudder Pedals' (linux-hardware dmesg); FlightGear also lists 'Mad Catz Pro Flight Rudder Pedals' style names, so later units may report a different string with the same id. In Chrome on Windows the axes land at 0, 1 and 5. Which end of toe-brake travel is the minimum is not confirmed. The Pro Flight Combat Rudder Pedals are a different id (06a3:0764, Elite Dangerous DeviceMappings)."
+}

@@ -43,7 +43,14 @@ export interface NavigationControls {
   dispose(): void;
 }
 
-/** Controller discovery and raw axis/button mapping for the built-in navigation profiles. */
+/**
+ * Controller discovery and raw axis/button mapping for the built-in navigation profiles.
+ *
+ * @deprecated Use `createControlsModel` from `@bendyline/molen-client/controllers` with
+ * `ControlSettings` from `@bendyline/molen-input-react`: keys and controllers per mode,
+ * recognized devices, guided setup and one settings document for the host to store.
+ * `migrateNavigationControlsV1` converts what this dialog saved.
+ */
 export function createNavigationControls(
   source: NavigationInputSource,
   options: NavigationControlsOptions,

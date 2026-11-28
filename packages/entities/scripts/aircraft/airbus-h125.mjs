@@ -372,6 +372,9 @@ export function buildH125(s) {
   const md = detailKit(mast, 'H125-mast');
   md.rod([0, -0.48, 0], [0, 0.02, 0], 0.055, metal);
   md.ring(0.16, 0.025, [0, -0.26, 0], metal, 'y');
+  // The swashplate is a plate on the mast with that ring as its rim; the bare ring hung round
+  // the mast without touching it.
+  md.add(new T.CylinderGeometry(0.148, 0.148, 0.03, 16), metal, [0, -0.26, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, 'H125-starflex');
@@ -402,6 +405,9 @@ export function buildH125(s) {
   const tr = group(root, 'tail-rotor', [-0.17, 1.93, -6.27]),
     td = detailKit(tr, 'H125-tail');
   td.rod([0.15, 0, 0], [-0.07, 0, 0], 0.034, metal);
+  // The blade pair's spar crosses the hub and carries both blade roots, which used to start
+  // 5 cm clear of the shaft with nothing between.
+  td.box([0.032, 0.21, 0.07], [-0.03, 0, 0], metal);
   for (const side of [-1, 1]) {
     td.box([0.022, 0.85, 0.16], [-0.03, side * 0.505, 0], trim);
     td.box([0.025, 0.12, 0.16], [-0.03, side * 0.87, 0], white);

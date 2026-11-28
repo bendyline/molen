@@ -184,24 +184,25 @@ export function buildBell407(s) {
       ],
     ];
     const holes = contours.map((a) => a.map(([z, y]) => q(z, y)));
+    // The glazed wall ends at the frame behind the last window and the tapering bay aft of it
+    // is its own flat panel. As one sheet, triangles ran from the window corners to the aft
+    // frame and cut up to 3 cm inside the taper, so the baggage hatch handle stood clear of it.
+    // It also ends at the beltline (0.82 m), with the strip the cream band covers as panels of
+    // their own: triangles running from the sill up to the window frames sat mostly behind the
+    // band, were taken as covered by it and left unlined, and showed wine red inside the cabin
+    // between the band and each window.
+    const sill = (i) => [p(i, k)[0], 0.82, p(i, k)[2]],
+      doorPost = [nose.rear[0], ...nose.post.slice(0, -1)].map(([x, y, z]) => [x * side, y, z]);
     sheet(
       d,
-      [
-        p(1, j),
-        p(2, j),
-        p(3, j),
-        p(4, j),
-        p(4, k),
-        p(3, k),
-        p(2, k),
-        p(1, k),
-        p(0, k),
-        ...[nose.rear[0], ...nose.post.slice(0, -1)].map(([x, y, z]) => [x * side, y, z]),
-      ],
+      [p(1, j), p(2, j), p(3, j), sill(3), sill(2), sill(1), ...doorPost],
       red,
       [side, 0, 0],
       holes,
     );
+    quad(d, sill(1), p(1, k), p(0, k), doorPost[0], red, [side, 0, 0]);
+    for (const i of [1, 2]) quad(d, sill(i), sill(i + 1), p(i + 1, k), p(i, k), red, [side, 0, 0]);
+    quad(d, p(3, j), p(4, j), p(4, k), p(3, k), red, [side, 0, 0]);
     for (const hole of holes) {
       sheet(d, hole, glass, [side, 0, 0]);
       outline(d, hole, 0.015, trim);
@@ -282,7 +283,13 @@ export function buildBell407(s) {
       [side * 0.72, 1.22, -0.91],
     ];
     outline(d, hatch, 0.005, trim);
-    d.rod([side * 0.725, 0.92, -1.0], [side * 0.725, 0.92, -1.1], 0.013, metal);
+    // The hatch handle lies along the tapering wall, standing on it as the door handles do.
+    d.rod(
+      [sx(-1.0) + side * 0.013, 0.92, -1.0],
+      [sx(-1.1) + side * 0.013, 0.92, -1.1],
+      0.013,
+      metal,
+    );
     // Titles and registrations are livery lettering (liveries/aircraft/bell-407.mjs).
   }
   // The doghouse crown is a rounded hump (407GX front photos), not a chamfered box.
@@ -328,7 +335,13 @@ export function buildBell407(s) {
     for (let i = 0; i < 6; i++)
       d.box([0.014, 0.15, 0.08], [side * 0.414, 2.08, -0.55 - i * 0.14], trim);
     d.rod([side * 0.25, 2.19, -0.82], [side * 0.25, 2.4, -0.92], 0.07, metal);
-    d.add(new T.CircleGeometry(0.056, 16).rotateX(-Math.PI / 2), trim, [side * 0.25, 2.44, -0.92]);
+    // The dark mouth lies in the stack's own raked end. Level, and 4 cm up, it hovered over it.
+    const rake = new T.Vector3(0, 0.21, -0.1).normalize();
+    d.add(new T.CircleGeometry(0.056, 16), trim, [
+      side * 0.25,
+      2.4 + rake.y * 0.003,
+      -0.92 + rake.z * 0.003,
+    ]).quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), rake);
     for (let i = 0; i < 29; i++)
       d.add(new T.SphereGeometry(0.0035, 5, 3), metal, [side * 0.754, 0.89, 1.6 - i * 0.078]);
   }
@@ -398,7 +411,8 @@ export function buildBell407(s) {
       b = fin[(i + 1) % fin.length];
     quad(d, a, b, [-b[0], b[1], b[2]], [-a[0], a[1], a[2]], red, [0, 1, 0]);
   }
-  d.rod([0, 1.04, -7.08], [0, 0.96, -7.29], 0.015, metal);
+  // Tail skid tube, rooted 10 cm up inside the lower fin tip; it used to start 3 cm below it.
+  d.rod([0, 1.08, -6.975], [0, 0.96, -7.29], 0.015, metal);
   d.box([0.045, 0.06, 0.055], [0, 3.13, -6.93], d.red);
   for (const side of [-1, 1]) {
     wing(
@@ -452,6 +466,9 @@ export function buildBell407(s) {
   const md = detailKit(mast, '407-mast');
   md.rod([0, -0.7, 0], [0, -0.02, 0], 0.042, metal);
   md.ring(0.19, 0.026, [0, -0.42, 0], metal, 'y');
+  // The swashplate is a plate on the mast with that ring as its rim; the bare ring hung round
+  // the mast without touching it.
+  md.add(new T.CylinderGeometry(0.178, 0.178, 0.03, 16), metal, [0, -0.42, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, '407-head');
@@ -482,6 +499,9 @@ export function buildBell407(s) {
   const tail = group(root, 'tail-rotor', [0.17, 1.88, -6.65]),
     td = detailKit(tail, '407-tail');
   td.rod([-0.13, 0, 0], [0.1, 0, 0], 0.037, metal);
+  // The yoke across the hub that both blade roots bolt to: the blades used to start 2 cm clear
+  // of the shaft with nothing between.
+  td.box([0.034, 0.16, 0.055], [0.02, 0, 0], metal);
   for (const side of [-1, 1]) {
     td.box([0.025, 0.76, 0.12], [0.02, side * 0.44, 0], trim);
     td.box([0.028, 0.08, 0.12], [0.02, side * 0.78, 0], white);

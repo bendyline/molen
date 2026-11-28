@@ -68,6 +68,97 @@ test('derivatives preserve masters, reflected winding, narrow extents and materi
   );
 });
 
+test('a skyline shows the master as drawn up close, not the colors of the vertices it kept', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'molen-lods-'));
+  const doc = new Document(),
+    buffer = doc.createBuffer();
+  // A 20 m facade of 2 m cells facing +Z: a quarter are dark glass, the rest pale shared stone
+  // whose texture (mean 0.69, 0.66, 0.6) the 0.9 tint multiplies at runtime. The glass comes
+  // first, so a welded corner shared by glass and stone took the glass color.
+  const glass = [0.1, 0.12, 0.15];
+  const panes = [],
+    stone = [];
+  for (let i = 0; i < 10; i++)
+    for (let j = 0; j < 10; j++) {
+      const [x0, y0, x1, y1] = [i * 2, j * 2, i * 2 + 2, j * 2 + 2];
+      ((i + j) % 4 === 0 ? panes : stone).push(
+        ...[x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y0, 0, x1, y1, 0, x0, y1, 0],
+      );
+    }
+  const accessor = (type, array) =>
+    doc.createAccessor().setType(type).setArray(array).setBuffer(buffer);
+  const mesh = doc
+    .createMesh()
+    .addPrimitive(
+      doc
+        .createPrimitive()
+        .setAttribute('POSITION', accessor('VEC3', new Float32Array(panes)))
+        .setMaterial(
+          doc
+            .createMaterial('window')
+            .setBaseColorFactor([...glass, 1])
+            .setMetallicFactor(0.25),
+        ),
+    )
+    .addPrimitive(
+      doc
+        .createPrimitive()
+        .setAttribute('POSITION', accessor('VEC3', new Float32Array(stone)))
+        .setAttribute('TEXCOORD_0', accessor('VEC2', new Float32Array((stone.length / 3) * 2)))
+        .setAttribute('COLOR_0', accessor('VEC3', new Float32Array(stone.length).fill(0.9)))
+        .setMaterial(
+          doc.createMaterial('stone').setExtras({
+            molenSurface: {
+              ref: 'matgraph:molen.worldgen.material.stone_ashlar',
+              slot: 'wall',
+              uv: 'repeats',
+            },
+          }),
+        ),
+    );
+  doc.createScene().addChild(doc.createNode().setMesh(mesh));
+  const bytes = await new NodeIO().writeBinary(doc);
+  await writeFile(join(directory, 'model.glb'), bytes);
+  await writeFile(
+    join(directory, 'asset.json'),
+    JSON.stringify({
+      id: 'facade',
+      hash: `sha256:${createHash('sha256').update(bytes).digest('hex')}`,
+      files: { main: 'model.glb' },
+      stats: {},
+      bounds: { aabb: { min: [0, 0, 0], max: [20, 20, 0] } },
+    }),
+  );
+  const lods = await buildLandmarkLods(join(directory, 'asset.json'));
+  const skyline = await new NodeIO().read(join(directory, lods.levels[0].file));
+  const [material] = skyline.getRoot().listMaterials();
+  // glTF's default metallic factor (1) drew every generated skyline as dark metal.
+  assert.equal(material.getMetallicFactor(), 0);
+  const primitive = skyline.getRoot().listMeshes()[0].listPrimitives()[0];
+  const position = primitive.getAttribute('POSITION');
+  const color = primitive.getAttribute('COLOR_0');
+  const ids = primitive.getIndices();
+  const count = ids ? ids.getCount() : position.getCount();
+  const sum = [0, 0, 0];
+  let area = 0;
+  for (let i = 0; i < count; i += 3) {
+    const corner = [0, 1, 2].map((k) => (ids ? ids.getScalar(i + k) : i + k));
+    const [a, b, c] = corner.map((index) => position.getElement(index, []));
+    const size = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2;
+    const tint = corner
+      .map((index) => color.getElement(index, []))
+      .reduce((s, v) => s.map((x, axis) => x + v[axis] / 3), [0, 0, 0]);
+    for (let axis = 0; axis < 3; axis++) sum[axis] += tint[axis] * size;
+    area += size;
+  }
+  const expected = [0.69, 0.66, 0.6].map((mean, axis) => 0.75 * 0.9 * mean + 0.25 * glass[axis]);
+  for (let axis = 0; axis < 3; axis++)
+    assert(
+      Math.abs(sum[axis] / area - expected[axis]) < 0.01,
+      `skyline mean ${sum.map((v) => (v / area).toFixed(3))} against ${expected.map((v) => v.toFixed(3))}`,
+    );
+});
+
 test('a dense open structure keeps its shape on the skyline instead of convex blobs', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'molen-lods-'));
   const doc = new Document(),

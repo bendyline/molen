@@ -426,6 +426,12 @@ source master. The four runtime files are independent downloads and use separate
 attribute streams to avoid duplicate Float32/Uint8 GPU uploads. Detailed levels retain the
 master's shared-material references; their portable embedded fallback images are omitted.
 The distant skyline uses vertex colors and shader-derived flat normals, requiring no textures.
+Each skyline face is colored from the master as it renders up close: rays cast inward from just
+outside the face average what they meet first, with shared surfaces at their tint times their
+graph's mean color (`SHARED_MATERIAL_MEANS`) and textured glass at its own tone. The vertices a
+simplification keeps are only a sample of the facade (a tower's window corners turned Smith
+Tower's shaft glass-dark), so their colors are not used. A skyline that a source-local or
+authored recipe replaces is not derived at all.
 
 The skyline recipe partitions source geometry into local convex pieces and simplifies their
 exterior. Small openings and thin details can disappear. The other levels weld coincident

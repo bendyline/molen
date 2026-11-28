@@ -228,7 +228,9 @@ export function buildH145(s) {
     for (const z of [1.41, -0.48]) {
       // Cross tubes leave the rolled belly corner (not the old flat wall line).
       d.rod([side * 0.55, 0.56, z], [side * 1.15, 0.06, z], 0.045, trim);
-      d.rod([side * 0.9, 0.45, z + 0.15], [side * 1.15, 0.08, z + 0.15], 0.02, metal);
+      // Brace from the skid up to the step's carrier tube (its top used to end in the air,
+      // 10 cm over where the tube now runs).
+      d.rod([side * 0.89, 0.35, z + 0.15], [side * 1.15, 0.08, z + 0.15], 0.02, metal);
     }
     outline(
       d,
@@ -243,6 +245,9 @@ export function buildH145(s) {
       false,
     );
     d.box([0.26, 0.04, 0.62], [side * 1.02, 0.38, 0.2], trim);
+    // The boarding step rides on a carrier tube slung between the two cross tubes (DRF photo),
+    // running on to the forward brace: the tread used to hang in the air 0.2 m from the gear.
+    d.rod([side * 0.89, 0.35, 1.58], [side * 0.89, 0.35, -0.48], 0.02, trim);
     for (const z of [1.7, 0.55, -1.2])
       for (let n = 0; n < 10; n++)
         d.add(new T.SphereGeometry(0.0035, 5, 3), metal, q(z, 0.99 + n * 0.1, 0.002));
@@ -492,11 +497,13 @@ export function buildH145(s) {
       -Math.cos((i * Math.PI) / 20),
     ]);
   for (const side of [-1, 1]) {
+    // The stabilizer runs out to its endplate (6 mm short, so its tip rib does not lie in the
+    // plate). It used to stop 8.5 cm inboard with only the leading-edge rod between them.
     wing(
       d,
       [
         [side * 0.15, 2.1, -5.18, -5.76],
-        [side * 1.27, 2.1, -5.18, -5.76],
+        [side * 1.349, 2.1, -5.18, -5.76],
       ],
       white,
       0.07,
@@ -531,6 +538,9 @@ export function buildH145(s) {
     md = detailKit(mast, 'mast');
   md.rod([0, -0.58, 0], [0, 0.03, 0], 0.055, metal);
   md.ring(0.18, 0.025, [0, -0.28, 0], metal, 'y');
+  // The swashplate is a plate on the mast with that ring as its rim; the bare ring hung round
+  // the mast without touching it.
+  md.add(new T.CylinderGeometry(0.168, 0.168, 0.03, 16), metal, [0, -0.28, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, 'H145-five-blade-head');
@@ -559,7 +569,8 @@ export function buildH145(s) {
   rd.finish();
   d.rod([0, 2.37, 1.5], [0, 2.73, 1.0], 0.008, trim);
   d.rod([0, 2.3, -3.6], [0, 2.8, -3.8], 0.008, trim);
-  d.box([0.055, 0.05, 0.055], [0, 4.025, -7.1], d.red);
+  // Beacon seated 1 cm into the fin cap (3.96 m here); it used to hover 4 cm over it.
+  d.box([0.055, 0.05, 0.055], [0, 3.975, -7.1], d.red);
   for (const side of [-1, 1]) {
     d.rod(onRoof(3.2, side * 0.2, 0.014), onRoof(2.65, side * 0.5, 0.014), 0.008, trim);
     d.rod(onRoof(2.65, side * 0.5, 0.014), onRoof(2.45, side * 0.68, 0.014), 0.006, trim);

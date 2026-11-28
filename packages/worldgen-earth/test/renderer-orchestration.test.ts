@@ -1504,6 +1504,41 @@ describe('worldgen human-feature tile orchestration', () => {
     }
   });
 
+  it('chooses a driver’s buildings ahead of the car, every few seconds of travel, and not at motorway speed', async () => {
+    const f = fixture();
+    f.roads.resolve(f.group);
+    f.buildings.resolve(output());
+    await f.start();
+    expect(f.buildingGenerate).toHaveBeenCalledTimes(1);
+    let time = 1000;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => time);
+    const drive = (x: number): void => {
+      time += 1000;
+      f.renderers.focusViewer([x, 1, 100]);
+    };
+    try {
+      // 15 m/s along the street: the buildings are chosen round a point four seconds ahead.
+      f.renderers.focusViewer([20, 1, 100]);
+      drive(35);
+      await vi.waitFor(() => expect(f.buildingGenerate).toHaveBeenCalledTimes(2));
+      expect(f.buildingGenerate.mock.calls[1]?.[0]).toMatchObject({ focus: [95, 100] });
+      // Not again until six seconds of travel have gone by: 90 m, where a walker's step is 36.
+      for (const x of [50, 65, 80, 95, 110]) drive(x);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(f.buildingGenerate).toHaveBeenCalledTimes(2);
+      drive(125);
+      await vi.waitFor(() => expect(f.buildingGenerate).toHaveBeenCalledTimes(3));
+      expect(f.buildingGenerate.mock.calls[2]?.[0]).toMatchObject({ focus: [185, 100] });
+      // At 40 m/s the car is passing through: nothing is chosen for it.
+      for (const x of [165, 199]) drive(x);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(f.buildingGenerate).toHaveBeenCalledTimes(3);
+    } finally {
+      clock.mockRestore();
+      f.dispose();
+    }
+  });
+
   it('starts building generation while the independent road job is still pending', async () => {
     const f = fixture();
     const done = vi.fn();

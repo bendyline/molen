@@ -17,6 +17,8 @@ export default defineConfig({
     'src/text.ts',
     'src/snow.ts',
     'src/console.ts',
+    'src/controllers.ts',
+    'src/controllers-database.ts',
   ],
   format: 'esm',
   dts: true,

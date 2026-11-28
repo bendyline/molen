@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { type InputGamepad, InputMap, normalizeInputAxis } from '../src/input';
+import {
+  type InputGamepad,
+  InputMap,
+  inputHatPoints,
+  inputHatPosition,
+  normalizeInputAxis,
+} from '../src/input';
 import { applyInputRules } from '../src/scene-bindings';
 
 function pad(index = 0, id = 'Flight stick'): InputGamepad {
@@ -320,5 +326,66 @@ describe('controller input profiles', () => {
     tick();
     expect(emitted.at(-1)).toBe('flaps');
     buttonOff();
+  });
+
+  it('reads hat switches and ignores readings far outside the calibrated range', () => {
+    // Chromium's hat reading: -1 up, clockwise in sevenths to 1 up-left; centred is out of range
+    // (1.29, or 1227133568 on the Honeycomb Echo, whose hat has no null value).
+    expect(inputHatPosition(-1)).toBe(0);
+    expect(inputHatPosition(-1 + 4 / 7)).toBe(2);
+    expect(inputHatPosition(1)).toBe(7);
+    expect(inputHatPosition(1.2857)).toBeUndefined();
+    expect(inputHatPosition(1227133568)).toBeUndefined();
+    expect(inputHatPoints(-1 + 2 / 7, 'up')).toBe(true);
+    expect(inputHatPoints(-1 + 2 / 7, 'right')).toBe(true);
+    expect(inputHatPoints(-1 + 2 / 7, 'down')).toBe(false);
+    expect(normalizeInputAxis(1227133568, { action: 'x', axis: 9 })).toBe(0);
+    expect(normalizeInputAxis(1.2857, { action: 'x', axis: 9, mode: 'unit' })).toBe(0);
+    expect(normalizeInputAxis(1.1, { action: 'x', axis: 0, deadZone: 0 })).toBe(1);
+    const stick = { ...pad(), axes: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1227133568] };
+    const map = new InputMap({
+      bindings: {},
+      axes: [
+        { axis: 9, action: 'look.up', hat: 'up' },
+        { axis: 9, action: 'look.left', hat: 'left' },
+      ],
+      getGamepads: () => [stick],
+    });
+    map.update();
+    expect(map.activeActions().size).toBe(0);
+    stick.axes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1];
+    map.update();
+    expect(map.activeActions()).toEqual(new Set(['look.up', 'look.left']));
+  });
+
+  it('drives a latched switch both ways but waits for a change after it first appears', () => {
+    const panel = pad();
+    panel.buttons = [{ pressed: true, value: 1 }];
+    let pads: InputGamepad[] = [panel];
+    const map = new InputMap({
+      bindings: {},
+      buttons: [{ button: 0, action: 'gear.down', release: 'gear.up' }],
+      getGamepads: () => pads,
+    });
+    const edges: string[] = [];
+    for (const action of ['gear.down', 'gear.up']) map.onPress(action, (a) => edges.push(a));
+    map.update();
+    expect(edges).toEqual([]);
+    press(panel, false);
+    map.update();
+    expect(edges).toEqual(['gear.up']);
+    press(panel, true);
+    map.update();
+    expect(edges).toEqual(['gear.up', 'gear.down']);
+    // Unplugged and plugged back in released: the released position waits for a change.
+    pads = [];
+    map.update();
+    press(panel, false);
+    pads = [panel];
+    map.update();
+    expect(map.activeActions().size).toBe(0);
+    press(panel, true);
+    map.update();
+    expect(edges.at(-1)).toBe('gear.down');
   });
 });

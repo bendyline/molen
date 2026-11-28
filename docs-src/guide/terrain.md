@@ -138,11 +138,30 @@ platform chooses: floating point on some (SwiftShader), 24-bit fixed point on ot
 OpenGL and Vulkan on desktop GPUs), with `DEPTH_BITS` reading 24 on both. Reversing fixed point
 gains nothing. A depth step there is about z² / near × 2⁻²⁴, 58 cm at 700 m behind a 5 cm near
 plane, so roads and their paint fought the ground in stripes. Molen therefore probes the canvas
-when it creates the renderer. It keeps reversed depth on a floating-point buffer and switches to
-logarithmic depth on a fixed-point one, which gives about a millimeter at a kilometer whatever
-the near plane. Logarithmic depth writes each fragment's depth, which gives up early depth
-rejection (hidden-surface removal on tile-based GPUs) and polygon offset. Overlays drawn on their
-surface's own triangles still pass the default less-or-equal test.
+when it creates the renderer. It keeps reversed depth on a floating-point canvas buffer. On a
+fixed-point one it still draws with reversed depth, into a frame target of its own that has a
+32-bit float depth buffer and the multisampling the canvas was asked for, and copies the finished
+frame to the canvas. Materials tone-map and encode into that target exactly as they do into the
+canvas, and nothing else about the viewer changes; `renderer.three.getRenderTarget()` is that
+target while a frame is being drawn. The frame's buffers exist twice there (the canvas keeps its
+own), about 45 MB more at 1440 × 900 with four samples.
+
+Only a context that can build neither (no `EXT_clip_control`, or no such target) draws with
+logarithmic depth, which gives about a millimeter at a kilometer whatever the near plane.
+`logarithmicDepthBuffer: true` asks for it outright (`?depth=log` in World Explorer, for
+comparison). It is the last resort because it writes each fragment's depth, which gives up early
+depth rejection (hidden-surface removal on tile-based GPUs) and polygon offset: low over downtown
+Bellevue at High a frame took 9.4 to 10 ms of GPU time with it and 6.1 to 7.5 ms drawn into the
+float target, on a laptop NVIDIA GPU. Overlays drawn on their
+surface's own triangles still pass the default less-or-equal test. A multisampled edge pixel takes
+its depth at the pixel center, even when the center lies outside the triangle. On a surface seen
+edge-on near eye height, that extrapolated depth can lie past the horizon, where it turns
+negative, or far nearer than the triangle. The fragment then won the depth test, and a faint line
+crossed everything on the horizon. Molen gives such a fragment the depth at the centroid of its
+covered samples instead: when the center depth is invalid, or more than 5% off the centroid's.
+Every other fragment keeps the depth at the pixel center, where surfaces millimeters apart, such
+as livery markings on a skin, are compared at the same point. Taken at the centroid everywhere,
+those depths came from points up to half a pixel apart, and the skin speckled through.
 
 The source interface returns decoded height tiles, so archive readers, procedural worlds, and tests
 do not change residency behavior. HTTP 404 is a stable missing tile; call `retryFailed()` only after
@@ -584,7 +603,11 @@ every clipped copy of a chosen footprint; `Infinity` keeps all) and carries the 
 of them as `buildingCoverage`, which `terrainBuildingCoverage` answers with, so its ground still
 paves over where the city is dense. Central Bogotá's 5 km tile went from 134,000 footprints to
 3,900 and from 10.6 s of generation to 0.8 s, with no visible change. One level coarser keeps
-every footprint. A composed tile of 4,000 footprints or more is packed once
+every footprint. Composing runs where the tile is asked for, on a page its main thread, so the
+source composes in steps (`composeTerrainBuildingDetailSteps`, a few hundred footprints each) and
+lets a frame through after every 4 ms of them: in one piece, a flight past Belém's dense housing
+held single frames for 100 to 390 ms each time a coarser tile of the city streamed in, and the
+longest frame of the flight went from 590-930 ms to about 270 ms. A composed tile of 4,000 footprints or more is packed once
 (`packTerrainSemanticTile`), so it crosses to workers and is kept by layers as a packet: cloning
 a 36,700-footprint tile whole took 200 ms of the page's thread for each worker it went to. Only the `building` and
 `poi` layers of detail tiles are decoded for building detail. When the features declare

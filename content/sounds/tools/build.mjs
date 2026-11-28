@@ -73,6 +73,14 @@ function shape(sound, clip) {
   if (clip.duration !== undefined) input.push('-t', String(clip.duration + x));
   const filters = [];
   if (clip.highpass !== undefined) filters.push(`highpass=f=${clip.highpass}`);
+  if (clip.evenLevel !== undefined) {
+    // A slow automatic gain (Gaussian over about `evenLevel` seconds) takes out a pass-by's rise
+    // or fall before the loop is joined, so it does not swell and drop back at every repeat.
+    // Pitch is untouched: pick a window that holds its pitch (tools/drift.mjs).
+    const frameMs = 200;
+    const gauss = 2 * Math.round((clip.evenLevel * 1000) / frameMs / 2) + 1;
+    filters.push(`dynaudnorm=f=${frameMs}:g=${gauss}:p=0.95:m=30:r=0.2:b=1`);
+  }
   if (sound.kind === 'loop' && x > 0) {
     filters.push(
       `asplit=2[s1][s2];[s1]atrim=start=${x},asetpts=PTS-STARTPTS[a];[s2]atrim=end=${x},asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=${x}:c1=qsin:c2=qsin`,
@@ -204,6 +212,7 @@ for (const [id, sound] of Object.entries(sources.sounds)) {
   if (first.clip.crossfade) edits.push(`${first.clip.crossfade}s crossfade loop`);
   if (first.clip.periodic) edits.push('periodic loop');
   if (first.clip.highpass) edits.push(`${first.clip.highpass} Hz high-pass`);
+  if (first.clip.evenLevel) edits.push(`level evened over ${first.clip.evenLevel}s`);
   edits.push(
     sound.kind === 'oneshot'
       ? 'peak-normalized'

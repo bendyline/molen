@@ -563,23 +563,55 @@ export function buildCaravan(s) {
       0.0035,
       dark,
     );
-    d.box([0.022, 0.025, 0.19], [side * 0.845, 2.03, 1.48], metal);
+    // Door handles lie on the skin, turned to its taper (they stood up to 4 cm off it; the crew
+    // door's hung in front of the window glass and now sits under the sill). The crew door's is
+    // sunk 3 mm, behind the cockpit lining; the aft doors' rest on the skin, since the cabin
+    // wall behind them is bare and anything through it shows inside.
+    const handle = (z, yy, length, sink) => {
+      const mesh = d.box(
+        [0.022, 0.025, length],
+        [side * (skinHalfWidth(rings, z, yy) + 0.011 - sink), yy, z],
+        metal,
+      );
+      mesh.rotation.y =
+        side *
+        Math.atan(
+          (skinHalfWidth(rings, z + length / 2, yy) - skinHalfWidth(rings, z - length / 2, yy)) /
+            length,
+        );
+    };
+    handle(1.48, 1.9, 0.19, 0.003);
     d.box([0.31, 0.045, 0.27], [side * 0.94, 0.92, 1.42], metal);
-    // The aft right airstair and left wide cargo door have different seams.
+    // The crew step hangs from the door sill on two rails, as the folding crew ladder does (it
+    // floated beside the cargo pod with nothing holding it).
+    for (const z of [1.31, 1.53])
+      d.rod(
+        [side * (skinHalfWidth(rings, z, 1.3) - 0.008), 1.3, z],
+        [side * 0.94, 0.93, z],
+        0.014,
+        metal,
+      );
+    // The aft right airstair and left wide cargo door have different seams. Each lies on the
+    // flat cabin side, 2 cm inside the roof shoulder and the lower corner, with a point at every
+    // station it crosses so it follows the taper. It was a rectangle at two fixed widths whose
+    // top stood 17 cm over the shoulder and whose bottom hung under the corner, clear of the skin.
     const end = side > 0 ? -3.95 : -3.8,
-      begin = side > 0 ? -2.6 : -3.0;
+      begin = side > 0 ? -2.6 : -3.0,
+      seamAt = (z, top) => {
+        const q = ringAt(rings, z);
+        return [side * (q[2][0] + 0.003), top ? q[2][1] - 0.02 : q[3][1] + 0.02, z];
+      },
+      seamCuts = [begin, ...stations.map(([z]) => z).filter((z) => z < begin && z > end), end];
     outline(
       d,
       [
-        [side * 0.82, 2.65, begin],
-        [side * 0.7, 2.61, end],
-        [side * 0.7, 1.32, end],
-        [side * 0.82, 1.25, begin],
+        ...seamCuts.map((z) => seamAt(z, true)),
+        ...seamCuts.toReversed().map((z) => seamAt(z, false)),
       ],
       0.004,
       dark,
     );
-    d.box([0.02, 0.025, 0.15], [side * 0.75, 1.89, end + 0.25], metal);
+    handle(end + 0.25, 1.89, 0.15, -0.0015);
     // The 2021 wing is tapered continuously; lift strut and jury braces meet the two spars.
     const y = (x) => 2.65 + (Math.abs(x) - 0.86) * Math.tan(Math.PI / 60);
     const le = (x) => 0.895 - (Math.abs(x) - 0.86) * 0.06,
@@ -595,6 +627,28 @@ export function buildCaravan(s) {
         [side * 7.91, y(7.91), le(7.91) - 0.04, te(7.91) + 0.03, 0.065],
       ],
       paint,
+    );
+    // Fixed trailing edge between the roof shoulder and the flap's end rib, in the flap's
+    // section: the flap starts 0.2 m out from the shoulder at its height, and sky showed between
+    // the two behind the wing root. The shoulder slants away aft, so a flat plate carries the
+    // panel's inboard rib on to the skin line and stops on it (the cabin roof is bare inside).
+    wing(
+      d,
+      [0.71, 0.87].map((x) => [side * x, y(x), hinge(x), te(x), 0.023]),
+      paint,
+    );
+    sheet(
+      d,
+      [
+        [side * 0.71, hinge(0.71)],
+        [side * 0.71, te(0.71)],
+        ...[te(0.71), -0.9, hinge(0.71)].map((z) => [
+          side * (skinHalfWidth(rings, z, y(0.71)) + 0.004),
+          z,
+        ]),
+      ].map(([x, z]) => [x, y(0.71), z]),
+      paint,
+      [0, 1, 0],
     );
     for (const [kind, start, end] of [
       ['flap', 0.88, 5.72],
@@ -659,13 +713,16 @@ export function buildCaravan(s) {
       d.rod([side * 2.2, 2.27, 0.68], [side * 2.2, y(2.2), z], 0.018, metal);
     // A single radome fairing on the right wing; symmetric pitot tubes remain separate.
     if (side < 0) ellipsoid(d, [side * 4.2, y(4.2) + 0.01, le(4.2)], [0.15, 0.12, 0.32], paint, 12);
+    // Navigation light set into the tip's leading-edge corner (it hung 6 cm ahead of the tip).
     d.add(new T.SphereGeometry(0.028, 10, 6), side > 0 ? d.red : d.green, [
-      side * 7.91,
+      side * 7.9,
       y(7.91),
-      0.52,
+      le(7.91) - 0.03,
     ]);
+    // Pitot tube: the same line carried back up into the wing behind the leading edge (it began
+    // 4 cm under the leading edge, touching nothing).
     d.rod(
-      [side * 4.73, y(4.73) - 0.05, le(4.73)],
+      [side * 4.73, y(4.73) - 0.011, le(4.73) - 0.117],
       [side * 4.73, y(4.73) - 0.18, le(4.73) + 0.39],
       0.013,
       metal,
@@ -746,11 +803,21 @@ export function buildCaravan(s) {
     scale: 0.4,
   });
   d.add(new T.SphereGeometry(0.035, 10, 6), d.red, [0, 4.6, -6.92]);
+  // Roof antennas stand in a base on the crown (their raked ends hung 1 cm over the roof). The
+  // base is a cup resting on the skin, open underneath, and the mast ends inside it: the cabin
+  // roof is bare, so anything through the skin, or a face lying on it, would show inside.
+  const antennaBase = new T.LatheGeometry(
+    [new T.Vector2(0.026, 0), new T.Vector2(0.02, 0.016), new T.Vector2(0, 0.016)],
+    12,
+  );
   for (const [z, y] of [
     [0.55, 2.78],
     [-3.65, 2.64],
-  ])
-    d.rod([0, y, z], [0, y + 0.28, z - 0.22], 0.01, metal);
+  ]) {
+    const foot = skinRoof(rings, z, 0) + 0.0015;
+    d.add(antennaBase.clone(), metal, [0, foot, z]);
+    d.rod([0, foot + 0.008, z], [0, y + 0.28, z - 0.22], 0.01, metal);
+  }
   // Belly cargo pod, fitted to most 208Bs in service (Lacoste three-view, PRF PR-FYC and FAH 889
   // side photos): a blunt rounded nose behind the nose leg, a flat floor 0.58 m up to 1.5 m
   // behind the main axle, a long curved ramp up to the tail cone and four side doors. The top
@@ -833,7 +900,9 @@ export function buildCaravan(s) {
   exhaust.rotation.z = -0.52;
   const xd = detailKit(exhaust, exhaust.name);
   xd.add(new T.CylinderGeometry(0.12, 0.14, 0.46, 18, 1, true), metal, [0, -0.1, 0]);
-  xd.add(new T.CircleGeometry(0.116, 18).rotateX(Math.PI / 2), dark, [0, -0.321, 0]);
+  // The dark bore disc spans the pipe, corner to corner with its 18 sides (a 0.116 m disc left a
+  // 2 cm ring of open, back-face-culled wall round it).
+  xd.add(new T.CircleGeometry(0.139, 18, Math.PI / 18).rotateX(Math.PI / 2), dark, [0, -0.321, 0]);
   xd.finish();
   // Elliptical lower intake with a rolled lip and screen bars, under the spinner (it was a flat
   // dark box).

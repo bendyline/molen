@@ -423,6 +423,21 @@ const shoulderX = (z, y) => {
   ]);
   return s.sw + (s.w - s.sw) * Math.sqrt(Math.max(0, 1 - ((y - s.m) / (s.sy - s.m)) ** 2));
 };
+// Half-breadth of the forebody at any height: the shoulder above its greatest breadth, the lower
+// lobe below it.
+const forebodyX = (z, y) => {
+  const s = cockpitStation([
+    z,
+    0,
+    lookup(
+      canopy.map(([q, , h]) => [q, h]),
+      z,
+    ),
+  ]);
+  if (y >= s.m) return shoulderX(z, y);
+  const sine = Math.pow(Math.min(1, (s.m - y) / (s.m - s.b)), 1 / 0.9);
+  return s.w * Math.pow(Math.sqrt(1 - sine * sine), 0.85);
+};
 export function buildF15C(s) {
   const root = new T.Group();
   root.name = s.slug;
@@ -551,6 +566,24 @@ export function buildF15C(s) {
       dark,
       [side, 0, 0],
     );
+    // Raked back wall of the diverter gap, 0.3 m behind the cowl's leading edge, from just
+    // inside the forebody's skin to the cowl's inboard wall and round its lower corner. The gap
+    // was open top to bottom from the lip to the splitter deck 1.5 m aft: a slot of sky between
+    // forebody and intake from above and below. Built in both windings, as it shows both ways.
+    const gapWall = [12, 13, 14, 15, 16, 17].map((k) => {
+      const zs = lipZ(1.64 + FLANK_INLET[k][1] * 1.06) - 0.3,
+        [x, y] = flankRing(zs, side)[k];
+      return [
+        [side * (forebodyX(zs, y) - 0.015), y, zs],
+        [x - side * 0.005, y, zs],
+      ];
+    });
+    for (let k = 0; k < gapWall.length - 1; k++)
+      for (const normal of [
+        [0, 1, 1.5],
+        [0, -1, -1.5],
+      ])
+        quad(d, gapWall[k][0], gapWall[k][1], gapWall[k + 1][1], gapWall[k + 1][0], dark, normal);
     quad(
       d,
       [side * shoulderX(4.4, 2.76), 2.76, 4.4],
@@ -619,6 +652,10 @@ export function buildF15C(s) {
       [0, 2.18, -6.17],
     );
     nd.add(new T.CircleGeometry(0.45, 32).rotateY(Math.PI), dark, [0, 2.18, -5.84]);
+    // The liner's mouth is closed onto the end of the shroud, inside the petal hinges. Liner and
+    // end plate used to hang in the middle of the nozzle with an open ring 0.16 m wide around
+    // them, through which the inside of the engine bay showed.
+    loft(nd, [oval(0.62, -5.75), oval(0.45, -5.84)], lining, { caps: false });
     nd.finish();
     // Fixed cropped-delta wing, with actual separate inboard flap and outboard aileron. The
     // aileron stops short of the raked tip, which stays fixed.
@@ -849,11 +886,14 @@ export function buildF15C(s) {
     gd.rod([0, -0.1, -0.65], [0, axle + 0.2, 0], 0.036, paint);
     gd.rod([0, axle + 0.45, -0.08], [0, axle + 0.62, -0.25], 0.025, metal);
     gd.rod([0, axle + 0.62, -0.25], [0, axle + 0.8, -0.06], 0.025, metal);
-    gd.box(
-      [0.03, 0.5, 0.42],
-      [name === 'nose' ? 0.2 : Math.sign(x) * 0.22, -skin - 0.25, -0.12],
-      paint,
-    );
+    // The nose door hangs from the edge of its bay, its top 5 cm inside the belly (it stopped
+    // 2 cm under it). The main doors ride on their legs on two links: under the rising nacelle
+    // corner they hung 0.24 m below the skin, beside the leg, held by nothing.
+    const doorX = name === 'nose' ? 0.2 : Math.sign(x) * 0.22,
+      lift = name === 'nose' ? 0.05 : 0;
+    gd.box([0.03, 0.5 + lift, 0.42], [doorX, -skin - 0.25 + lift / 2, -0.12], paint);
+    if (name !== 'nose')
+      for (const y of [-skin - 0.1, -skin - 0.4]) gd.rod([0, y, 0], [doorX, y, 0], 0.016, metal);
     gd.finish();
     // Folded forward, the upright legs and wheels fit no bay in this shell (wheels and drag
     // braces stood out below the intakes and nose): hidden once up, as the MiG-29's are.

@@ -32,6 +32,7 @@ export {
   EarthAircraft,
   type EarthAircraftOptions,
   type EarthAircraftPlacement,
+  type EarthAircraftStage,
   type EarthFlightStatus,
   type EarthInstrument,
   type EarthPilotControls,
@@ -114,6 +115,7 @@ export {
   type EarthCrashCamOptions,
 } from './client/crash-cam';
 export { afterPreparation } from './client/deferred';
+export { earthDetailLevel, earthDetailPackage } from './client/detail-levels';
 export {
   EarthDioramaDirector,
   type EarthDioramaOptions,
@@ -212,6 +214,14 @@ export {
   type MapOverrideEntities,
   type MapOverrideEntitySinks,
 } from './client/overrides';
+export {
+  type EarthEjectionSeat,
+  EarthParachute,
+  type EarthParachuteControls,
+  type EarthParachuteEnvironment,
+  type EarthParachutePhase,
+  type EarthParachuteStatus,
+} from './client/parachute';
 export {
   createEarthAdmissionGovernor,
   createEarthMemoryGuard,

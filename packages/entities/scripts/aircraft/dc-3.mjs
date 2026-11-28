@@ -188,6 +188,8 @@ function radial(body, side, m) {
     );
   // Nine exposed single-row Cyclone cylinders, paired pushrods and cooling fins.
   ellipsoid(d, [0, 0, 0.045], [0.32, 0.32, 0.27], m.engine, 20);
+  // Reduction-gear nose and propeller shaft into the hub, which stood 7 cm ahead of the engine.
+  d.rod([0, 0, 0.25], [0, 0, 0.5], 0.07, m.engine);
   for (let j = 0; j < 9; j++) {
     const a = (j * Math.PI * 2) / 9,
       p = (r) => [Math.sin(a) * r, Math.cos(a) * r, -0.02],
@@ -218,8 +220,17 @@ function radial(body, side, m) {
   d.box([0.29, 0.11, 0.75], [0, 0.83, -0.7], m.metal);
   d.box([0.23, 0.07, 0.015], [0, 0.84, -0.31], m.dark);
   for (const sign of [-1, 1]) {
-    d.rod([sign * 0.58, -0.52, -0.55], [sign * 0.7, -0.72, -1.3], 0.074, m.engine);
-    d.add(new T.CircleGeometry(0.064, 12), m.dark, [sign * 0.7, -0.72, -1.38]);
+    // Each exhaust mouth is a dark disc on the end of its own pipe, square to it. It stood 8 cm
+    // behind the pipe, facing straight aft.
+    const from = new T.Vector3(sign * 0.58, -0.52, -0.55),
+      end = new T.Vector3(sign * 0.7, -0.72, -1.3),
+      axis = end.clone().sub(from).normalize();
+    d.rod(from.toArray(), end.toArray(), 0.074, m.engine);
+    d.add(
+      new T.CircleGeometry(0.064, 12),
+      m.dark,
+      end.clone().addScaledVector(axis, 0.002).toArray(),
+    ).quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), axis);
   }
   for (const z of [-0.72, -1.38, -2.35]) {
     outline(
@@ -467,6 +478,15 @@ export function buildDC3(s) {
     ];
   };
   const halfWidth = (z, y) => onBand(1, z, toV(z, y))[0];
+  // Height of the lower skin at buttock line x and station z, on the loft's own facets (right-side
+  // points 7 to the keel).
+  const bellyY = (x, z) => {
+    const q = ringAt(z);
+    for (let k = 11; k > 7; k--)
+      if (x <= q[k - 1][0])
+        return q[k][1] + ((q[k - 1][1] - q[k][1]) * (x - q[k][0])) / (q[k - 1][0] - q[k][0]);
+    return q[7][1];
+  };
   // Side band around convex (z, v) window apertures, by vertical decomposition: between
   // consecutive breakpoints every column leaves quads bounded by column lines or window edges,
   // so the skin keeps the section's facets right up to each window frame.
@@ -655,8 +675,10 @@ export function buildDC3(s) {
       ],
       m.metal,
     );
+    // The flap ends a finger short of the aileron's inner rib; it stopped 6 cm short, an open
+    // slot through the wing from above and below.
     for (const [kind, a, b] of [
-      ['flap', 1.13, 6.3],
+      ['flap', 1.13, 6.35],
       ['aileron', 6.36, 13.69],
     ]) {
       const hinge = kind === 'flap' ? 1.55 : 1.32,
@@ -692,10 +714,13 @@ export function buildDC3(s) {
       for (let z = 1.5; z < lead(xx) - 0.22; z += 0.12)
         d.add(new T.SphereGeometry(0.003, 4, 2), m.metal, [side * (xx + 0.026), y + 0.004, z]);
     }
-    // The round fixed stabilizer and separate broad fabric elevator.
+    // The round fixed stabilizer and separate broad fabric elevator. The stabilizer runs on along
+    // its own leading edge to a root rib inside the tail cone: at 0.18 m the rib stood 3 cm clear
+    // of the cone's narrowing crown at the trailing edge.
     wing(
       d,
       [
+        [side * 0.1, 3.77, -6.157, -8.85, 0.1008],
         [side * 0.18, 3.77, -6.2, -8.85, 0.1],
         [side * 3.62, 3.77, -8.04, -8.85, 0.065],
         [side * 3.94, 3.77, -8.3, -8.95, 0.045],
@@ -864,9 +889,13 @@ export function buildDC3(s) {
   });
   const tail = group(body, 'DC3-tail-wheel', [0, 2.706, -6.35]),
     td = detailKit(tail, tail.name);
-  td.rod([0, 0.18, 0.09], [0, -0.12, 0], 0.042, m.metal);
+  // The oleo leg runs from inside the tail cone's keel down to a crown over the tyre, and the
+  // fork arms hang from that crown. The leg began 0.19 m under the keel and ended inside the
+  // tyre, with the fork arms joined to nothing.
+  td.rod([0, sample(-6.26, 2) + 0.04 - 2.706, 0.09], [0, 0.04, 0.03], 0.042, m.metal);
+  td.rod([-0.14, 0.04, 0.03], [0.14, 0.04, 0.03], 0.03, m.metal);
   for (const side of [-1, 1])
-    td.rod([side * 0.14, -0.05, 0], [side * 0.14, -0.24, -0.17], 0.024, m.metal);
+    td.rod([side * 0.14, 0.04, 0.03], [side * 0.14, -0.24, -0.17], 0.024, m.metal);
   wheel(td, [0, -0.26, -0.17], 0.2794, 0.2286, m.rubber, m.metal);
   td.finish();
   const props = [radial(body, 1, m), radial(body, -1, m)];
@@ -876,7 +905,8 @@ export function buildDC3(s) {
     // Wiper arm and blade at wiper scale; 1.8-2.4 cm bars read as frame members from the seat.
     d.rod([side * 0.07, 4.03, 8.3], [side * 0.55, 4.17, 8.08], 0.007, m.dark);
     d.rod([side * 0.4, 4.12, 8.17], [side * 0.77, 4.23, 7.95], 0.0055, m.dark);
-    d.rod([side * 0.6, 2.1, 8.1], [side * 0.6, 1.78, 8.1], 0.016, m.dark);
+    // The pitot mast is rooted 3 cm inside the belly skin; it began 3 cm under the flat facet.
+    d.rod([side * 0.6, bellyY(0.6, 8.1) + 0.03, 8.1], [side * 0.6, 1.78, 8.1], 0.016, m.dark);
     d.rod([side * 0.6, 1.78, 8.1], [side * 0.6, 1.78, 8.45], 0.013, m.metal);
   }
   d.finish();

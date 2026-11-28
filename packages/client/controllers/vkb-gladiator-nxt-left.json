@@ -1,0 +1,81 @@
+{
+  "format": "molen/controller@1",
+  "id": "vkb-gladiator-nxt-left",
+  "name": "VKB Gladiator NXT (left hand)",
+  "maker": "VKB",
+  "kind": "stick",
+  "match": [
+    {
+      "vendor": "231d",
+      "product": "0201"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "twist-rudder",
+      "label": "Twist rudder",
+      "type": "axis",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    },
+    {
+      "id": "throttle-wheel",
+      "label": "Throttle wheel",
+      "type": "lever",
+      "usage": "z",
+      "role": "power"
+    },
+    {
+      "id": "thumb-stick-left-right",
+      "label": "Thumb stick left / right",
+      "type": "stick",
+      "usage": "rx",
+      "rest": "center",
+      "role": "look-x"
+    },
+    {
+      "id": "thumb-stick-up-down",
+      "label": "Thumb stick up / down",
+      "type": "stick",
+      "usage": "ry",
+      "rest": "center",
+      "role": "look-y"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/MobiFlight/MobiFlight-Connector/tree/main/src/MobiFlightConnector/Joysticks/vkbsim",
+    "https://github.com/ValveSoftware/Proton/issues/8589",
+    "https://github.com/starcitizen-lug/knowledge-base/blob/main/wiki/Sticks,-Throttles,-&-Pedals.md",
+    "https://linux-hardware.org/?id=usb:231d-0201",
+    "https://github.com/marwatk/elite-dangerous-bindings/tree/master/devices",
+    "https://github.com/brewer-corp/vkbdevcfg-explained/blob/HEAD/docs/BLOCK-GLOBAL.md"
+  ],
+  "notes": "Left-hand grip type gives the odd PID 0x0201. Observed strings: 'VKBsim Gladiator NXT L' (Proton issue evtest, firmware year 2023) and ' VKBsim Gladiator EVO L' with manufacturer 'VKB-Sim (C) Alex Oz 2023', bcdDevice 21.65 (linux-hardware dmesg; leading and trailing spaces are part of the string). Omni Throttle firmware left-hand: 0x3201. See the right-hand record for the PID rules and why axis defaults may differ."
+}

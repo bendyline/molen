@@ -33,14 +33,21 @@ export interface WorldRegion {
    */
   water?: string;
   /**
-   * Surface colors over the selected street style, where local paving reads differently, and the
-   * railways: `railElectrification: 'all'` where main lines run under catenary too, and the main
-   * lines' gauge where it is not standard.
+   * Surface colors over the selected street style, where local paving reads differently, dirt
+   * back alleys where most are unpaved (`unpavedAlleys`), and the railways:
+   * `railElectrification: 'all'` where main lines run under catenary too, and the main lines'
+   * gauge where it is not standard.
    */
   surfaces?: Partial<
     Pick<
       TerrainSurfaceStyle,
-      'road' | 'parking' | 'sidewalk' | 'curb' | 'railElectrification' | 'railGauge'
+      | 'road'
+      | 'parking'
+      | 'sidewalk'
+      | 'curb'
+      | 'unpavedAlleys'
+      | 'railElectrification'
+      | 'railGauge'
     >
   >;
   /**
@@ -122,6 +129,8 @@ export const WORLD_REGIONS: readonly WorldRegion[] = [
     coverageBounds: [-115.4, 32.1, -113.8, 33.5],
     // The Colorado and its canals run dark olive-green under algae and silt.
     water: '#0c2416',
+    // Most of Yuma's residential back alleys are graded dirt, not paved.
+    surfaces: { unpavedAlleys: true },
   },
   {
     id: 'new-delhi',

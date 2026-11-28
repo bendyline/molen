@@ -742,6 +742,8 @@ export const AUDIO_SIGNALS: Readonly<Record<string, string>> = {
   'listener.space':
     'Host-reported space around the listener: open, cabin (inside a vehicle), building or tunnel.',
   'listener.vehicle': 'Host-reported entity the listener rides in, when any.',
+  'listener.detached':
+    'Host-reported: true when the camera does not travel with listener.vehicle (a flyby).',
   'weather.precipitation.kind': 'none | rain | snow.',
   'weather.precipitation.intensity': '0–1 precipitation intensity.',
   'weather.windSpeed': 'Wind speed (m/s), |atmosphere.windVelocity|.',

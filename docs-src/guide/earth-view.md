@@ -174,10 +174,15 @@ lays out around it with the `--molen-console-height` CSS property it sets on the
   chooses meters above the ground and m/s, and `airborne: false` parks it on the ground with the
   engine off. The `pilot` input profile flies it (see [navigation](navigation.md)); V switches
   cockpit and chase views, Backspace recovers after an impact (`view.recover()`), and R leaves once it
-  has landed, stopped and shut down. See [aircraft](aircraft.md) for the flight model.
+  has landed, stopped and shut down, or after a crash (see below). Ctrl+R ejects (see **Ejecting**).
+  See [aircraft](aircraft.md) for the flight model.
 
 Drive and fly need the ground under their start, and drive a road lane, so `setMode` switches at
-once and boards when that has streamed in, keeping the orbit camera on the spot meanwhile. With no
+once and boards when that has streamed in, keeping the orbit camera on the spot meanwhile. Fly also
+waits for the aircraft's model, which loads while the ground streams: the aircraft appears, and the
+pilot boards it, only once it can be drawn, so nothing flies, sounds or answers the controls
+before, and no pilot sits alone in the sky (`vehicleStatus()` stays undefined until then; after 45
+seconds it boards anyway and the model shows when it arrives). With no
 lane after a few seconds the car takes the nearest open ground, never a roof, deck or catalogued
 landmark. Leaving follows the vehicle's rules (stop, land, shut down); a host control such as a
 mode menu passes `{ force: true }` to step out at once, which also removes a vehicle `setMode`
@@ -186,7 +191,32 @@ driver climbs out on the nearest open ground around it, a car lying off its whee
 it even with nowhere clear, and a car that has held still for three quarters of a second counts as
 stopped whatever speed its state reports (a wreck caught in a tree). A stopped car on its wheels
 with nowhere clear around it is climbed out of on a second press of R within six seconds
-("Doors blocked — try again to climb out").
+("Doors blocked — try again to climb out"). A crashed aircraft can always be left too, whatever
+its engine is doing and however it lies: R (and a mode switch) climbs out of the wreck and stands
+the pilot on open ground beside it, cutting its engines and leaving it where it lies. A wreck still
+reporting speed is climbed out of on a second press ("The wreck is still moving — try again to
+climb out"); a host mode switch with `force` climbs out of one at rest instead of removing it.
+
+**Ejecting.** Ctrl+R (`view.eject()`) leaves the flown aircraft by whatever way is open: the normal
+exit when it is landed, stopped and shut down, climbing out of a wreck at rest, and otherwise, in
+flight or from a wreck still moving, the ejection seat. The seat fires the pilot clear with the
+airframe's velocity and the view switches to walk (`modechange`); a steerable ram-air parachute
+opens a couple of seconds later and glides down at about 4.5 m/s, landing on terrain, a roof or
+water, where the walker takes over. The walk profile flies it: forward and back trim the glide (full
+glide, brakes), left and right pull the toggles, jump flares before touchdown, and the view key
+switches between a chase camera and the pilot's eyes. The aircraft flies on without a pilot,
+running its own ejection mechanism if it has one (a helicopter's blades), until it comes down, and
+stays where it does. `view.parachute()` reports the descent for a HUD (`EarthParachuteStatus`:
+phase, height above the landing surface, ground speed, sink rate, compass heading, whether the
+canopy is still opening or the ground below has not streamed) and is undefined once down; a
+`message` says "Landed" or "Hard landing". Any mode switch, or `walker.place`, takes the viewer out
+from under the canopy. While an aircraft is flown or its pilot is under the canopy, the view keeps
+Ctrl+R from reloading the page (Ctrl+Shift+R still does), and in flight R's refusal adds
+"· Ctrl+R ejects". The input profiles leave Ctrl to hosts for chords, so Ctrl+R is not a bindable
+action: `mountEarthView({ ejectKey: false })` leaves the chord to the host, which can still call
+`eject()` (a game whose passengers would ride the wreck down might offer neither). The pieces are
+exported for hosts with their own aircraft: `EarthAircraft.eject()`/`climbOut()`/`ejectable` and
+`EarthParachute`.
 
 **Crash camera.** `mountEarthView({ crashCam: true })` (off by default; `{ seconds }` sets the
 shortest shot, 4 by default, half as long again for an aircraft) cuts to a camera beside the
@@ -331,6 +361,7 @@ const car = view.vehicles.spawn({
   latitude, longitude, heading, color: '#b8362d',
 });
 await view.vehicles.whenPlaced(car);     // the ground under it has streamed and the entity exists
+                                         // (an aircraft's model has loaded too: board it at once)
 view.vehicles.pose(car);                 // { kind, type, latitude, longitude, altitude, heading, speed, occupied, placed }
 view.vehicles.board(car);                // within reach of the door; { force: true } from anywhere
 view.vehicles.release();                 // step out at once; the car stays
@@ -746,6 +777,21 @@ pack attribution visible through `view.credits`, which follows the active terrai
 for `terrainchange` to refresh an attribution panel when the package changes. Direct jumps and
 completed flights resolve the destination immediately; manual panning rechecks the host source
 after about five kilometers. A second jump while a region is loading follows the latest target.
+
+A package's pyramid ends where its elevation does, which for a basemap-backed world package is
+zoom 13: tiles 3.3 km a side in Seattle and 4.9 km at the equator, with the buildings carried
+beside them at zoom 15 (`features.buildingDetail`). Everything the view builds for a tile is
+budgeted for a tile about a kilometer across: its building vertices, the buildings it details and
+opens, the houses it invents along unmapped streets, its plants, the grid its roads are graded on.
+So the view streams such a package down to its building detail level, drawing each finer tile's
+ground from the nearest elevation tile above it and overzooming the vector tiles the same way.
+Near the camera a town is then built in zoom-15 tiles, as a regional package's is. Over Singaraja
+at Balanced that finished a view from 40 m in 49 s instead of 170 s, with half the geometry and a
+third of the draws, and a street that had been stand-in boxes had windows, doors, interiors and
+lane paint; driving it ran at a median 12.6 ms a frame instead of 20.7 ms. A package that already
+reaches its building detail level, or declares none, is streamed as it is. `detailLevels: false`
+keeps a package's own finest level, and `earthDetailPackage(pkg)` is the same step for a host that
+composes its own stream.
 
 ## Tile preparation, byte cache and prefetch
 
@@ -1558,7 +1604,10 @@ bridges are stacked clear of what they cross. `mountEarthView` does both by defa
 `roadGrading: { earthworks: false }` keeps the ground as surveyed and `roadGrading: false`
 turns both off. A host composing its own stream applies the road grading before the airport's
 with `composeEarthGroundGrading(semantic.roadGrading, airportGrading)`. See
-[Road grading](surface-rendering.md#road-grading).
+[Road grading](surface-rendering.md#road-grading). Streets the map gives no width to are also
+fitted between the buildings that line them, so a town of narrow streets does not have its
+houses standing in the road; `streetFit: false` draws every street at its class width (see
+[Street widths](surface-rendering.md#street-widths)).
 
 The `molen.earth` content pack supplies a lazy worldwide runway catalog and a detailed Boeing
 Field layout. Both Earth hosts use measured runway endpoints and widths, draw runway numbers,

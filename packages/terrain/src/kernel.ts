@@ -36,6 +36,14 @@ export {
   terrainUrbanGroundPaved,
 } from './building-coverage';
 export {
+  implausibleTerrainBuildingMeasures,
+  TERRAIN_BUILDING_MAX_HEIGHT,
+  TERRAIN_BUILDING_MAX_LEVELS,
+  TERRAIN_BUILDING_MAX_SLENDERNESS,
+  type TerrainBuildingMeasure,
+  withPlausibleTerrainBuildingHeights,
+} from './building-heights';
+export {
   decodeBuiltUpGrid,
   emptyTerrainBuiltUpCoverage,
   sampleTerrainBuiltUp,
@@ -197,6 +205,7 @@ export {
 export { registerTerrainSchemas } from './schema';
 export {
   composeTerrainBuildingDetail,
+  composeTerrainBuildingDetailSteps,
   createBuildingDetailTerrainSemanticSource,
   type TerrainBuildingDetailChild,
   type TerrainBuildingDetailOptions,
@@ -231,6 +240,13 @@ export {
   type TerrainWaterFeature,
 } from './semantic-types';
 export { carriagewayWidth, roadWidth, waterwayWidth } from './semantic-widths';
+export {
+  TERRAIN_STREET_WALL_CLEARANCE,
+  type TerrainStreetFitSlicing,
+  terrainStreetWidthFloor,
+  withTerrainStreetsFitted,
+  withTerrainStreetsFittedSliced,
+} from './street-fit';
 export {
   heightfieldSubtileFromPng,
   heightfieldTileFromPng,

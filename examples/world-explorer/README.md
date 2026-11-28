@@ -244,6 +244,11 @@ release's URLs to come back through the proxy. A document qualla.com does not pu
 to the sibling `qualla-internal` checkout's built copy (`QUALLA_PUBLIC` overrides the directory).
 The Earth view example takes the same `?package=qualla`.
 
+That release's own pyramid ends at zoom 13. Like the Earth view, the explorer streams it down to
+its zoom-15 building level (`earthDetailPackage`), so a town near the camera is built in tiles a
+kilometer across, each with a full detail budget. `&detailLevels=0` keeps the package's own finest
+level, to compare the two.
+
 Add `&level=13` to pin a single archive level for fixed-grid diagnostics. Adaptive semantic layers
 have inclusive detail-level bounds. Trees, roads, and buildings appear on sufficiently detailed
 displayed tiles; hydrology also covers coarse horizon tiles when the sidecar supplies them.
@@ -367,8 +372,10 @@ separate workers.
 reproducing a streaming problem exactly; `?tier=N` holds one adaptive tier while comparing runs.
 `?admissionMs=N` (with `admissionMiB=`) holds one streaming budget a frame instead of the one
 that grows while work backs up, `?cull=0` walks every tile on show every frame, in view or
-not, and `?shadowHold=0` draws the sun's shadow map every frame however coarse or dark it is: all
-for comparison. See [the flight measurements](test/performance/README.md).
+not, `?drawLists=0` walks every tile in view every frame instead of drawing settled ones from
+their kept draw lists, `?shadowHold=0` draws the sun's shadow map every frame however coarse or
+dark it is, and `?depth=log` draws with logarithmic depth instead of a reversed float depth
+buffer: all for comparison. See [the flight measurements](test/performance/README.md).
 
 The panel's title bar shows frames a second (green from 50, amber from 30, red below), with the
 panel folded and in every mode, walking, driving and flying included. Its Performance section
@@ -416,7 +423,9 @@ Ctrl+F5 still reloads the page. In a car, on a ride, a boat or a train V steps t
 three views, and on foot through your own eyes, the view from behind you and a flyby view. On the
 ground the flyby camera stands at eye height at the roadside or beside the way ahead, a few
 seconds or steps on, and keeps in front of facades, walls and slopes rather than behind them. On
-foot the mouse still turns you while it watches. F5 is the aircraft's alone. A compact corner panel in chase and flyby views shows live
+foot the mouse still turns you while it watches. F5 is the aircraft's alone. In a flyby the
+camera is the ear: the vehicle is heard approaching, rising in pitch, and fading away behind,
+where a chase view keeps its engine close. A compact corner panel in chase and flyby views shows live
 miniatures of the aircraft’s authored airspeed and altitude instruments, including their
 original faces, units and needle or digital display behavior. It hides in the cockpit, on
 exit/ejection and with `?hud=0`. Aircraft without live speed or altitude instrument bindings

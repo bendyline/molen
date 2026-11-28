@@ -1,0 +1,71 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-tca-sidestick-right",
+  "name": "Thrustmaster TCA Sidestick Airbus Edition (copilot)",
+  "maker": "Thrustmaster",
+  "kind": "stick",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "0406"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "twist-rudder",
+      "label": "Twist rudder",
+      "type": "axis",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    },
+    {
+      "id": "throttle",
+      "label": "Throttle",
+      "type": "lever",
+      "usage": "slider",
+      "role": "power"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://ts.thrustmaster.com/download/accessories/manuals/TCA_Sidestick/TCA_Sidestick_AE_User_Manual.pdf",
+    "https://github.com/MobiFlight/MobiFlight-Connector/blob/main/src/MobiFlightConnector/Joysticks/thrustmaster/t.a320_copilot.joystick.json",
+    "https://github.com/tpn/falcon-bms/blob/main/TARGET/target.tmh",
+    "https://linux-hardware.org/?id=usb:044f-0406",
+    "https://treexy.com/products/driver-fusion/database/id/usb/vid_044f/"
+  ],
+  "notes": "MobiFlight's 'T.A320 Copilot' 0x044F/0x0406 definition has the same axis usages (X, Y, Rz, Slider) and 17 buttons as the pilot mode. The manual says that in right-handed mode the product 'will then be recognized as a T.A320 Copilot'. The newer TCA Sidestick X Airbus Edition has its own ids (TARGET: 040E pilot, 040F copilot), not covered here."
+}

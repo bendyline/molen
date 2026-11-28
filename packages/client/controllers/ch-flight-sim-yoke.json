@@ -1,0 +1,79 @@
+{
+  "format": "molen/controller@1",
+  "id": "ch-flight-sim-yoke",
+  "name": "CH Products Flight Sim Yoke",
+  "maker": "CH Products",
+  "kind": "yoke",
+  "match": [
+    {
+      "vendor": "068e",
+      "product": "00ff"
+    }
+  ],
+  "controls": [
+    {
+      "id": "yoke-turn",
+      "label": "Yoke turn",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "yoke-push-pull",
+      "label": "Yoke push / pull",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "left-throttle",
+      "label": "Left throttle",
+      "type": "lever",
+      "usage": "z",
+      "role": "power"
+    },
+    {
+      "id": "propeller-lever",
+      "label": "Propeller lever",
+      "type": "lever",
+      "usage": "ry",
+      "role": "propeller"
+    },
+    {
+      "id": "mixture-lever",
+      "label": "Mixture lever",
+      "type": "lever",
+      "usage": "rx",
+      "role": "mixture"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://linux-hardware.org/?probe=0131299a9e&log=input_devices",
+    "https://chproducts.com/Flight-Sim-Yoke-v13-d-705.html",
+    "https://gitlab.com/flightgear/fgdata/-/blob/next/Input/Joysticks/CH/pro-yoke-usb.xml",
+    "https://forum.flyawaysimulation.com/forum/topic/40961/ch-products-flight-sim-yoke-not-working-on-fsx/",
+    "https://www.dosdays.co.uk/media/chproducts/flight_sim_yolk_manual.pdf",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-ids.h",
+    "https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1332444"
+  ],
+  "notes": "A Linux capture of 068e:00ff ('CH PRODUCTS CH FLIGHT SIM YOKE USB ') shows ABS=3001f, meaning X, Y, Z, RX, RY, HAT0X and HAT0Y, and 12 button codes. The manual says Windows lists it as 'CH Flight Sim Yoke USB' or 'HID 5 axis 12 button controller'. Which lever is which: CH's spec says 'Z, R & U axis in the levers for Throttle, prop, mixture'. FlightGear binds Linux axis 2 to throttle, 3 (Rx) to mixture and 4 (Ry) to propeller, and on Windows binds R (axis 3) to prop and U (axis 4) to mixture. An FSX user writes 'The throttle is Z, the prop is Y, and the Mix is X' (rotation axes). So throttle = Z, propeller = Ry, mixture = Rx. The prop/mixture assignment rests on those community sources rather than a descriptor. The roll and pitch springs are confirmed only informally (users modify the pitch springs). Lever minimum ends are unconfirmed. Not the CH Eclipse Yoke (068e:0051), which has 6 axes. The browserName is inferred from the Linux name, and the device may report a trailing space."
+}

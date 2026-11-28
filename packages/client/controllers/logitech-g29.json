@@ -1,0 +1,74 @@
+{
+  "format": "molen/controller@1",
+  "id": "logitech-g29",
+  "name": "Logitech G29 Driving Force",
+  "maker": "Logitech",
+  "kind": "wheel",
+  "match": [
+    {
+      "vendor": "046d",
+      "product": "c24f"
+    }
+  ],
+  "controls": [
+    {
+      "id": "steering-wheel",
+      "label": "Steering wheel",
+      "type": "wheel",
+      "usage": "x",
+      "rest": "center",
+      "role": "steer"
+    },
+    {
+      "id": "accelerator-pedal",
+      "label": "Accelerator pedal",
+      "type": "pedal",
+      "usage": "z",
+      "role": "accelerator"
+    },
+    {
+      "id": "brake-pedal",
+      "label": "Brake pedal",
+      "type": "pedal",
+      "usage": "rz",
+      "role": "brake"
+    },
+    {
+      "id": "clutch-pedal",
+      "label": "Clutch pedal",
+      "type": "pedal",
+      "usage": "y",
+      "role": "clutch"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/berarma/new-lg4ff/issues/91",
+    "https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/logitech/g29.json",
+    "https://github.com/berarma/oversteer/blob/master/oversteer/device.py",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-ids.h",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-lg4ff.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-lg.c",
+    "https://raw.githubusercontent.com/libsdl-org/SDL/main/src/joystick/SDL_joystick.c",
+    "https://lkml.iu.edu/hypermail/linux/kernel/1509.3/02700.html",
+    "https://support.logi.com/hc/articles/360023181054",
+    "https://github.com/scullionw/ac-config/blob/master/cfg/controllers/presets/Logitech_g29_shifter.ini"
+  ],
+  "notes": "Usages from the device's own report descriptor (hat, 25 buttons, X 16-bit, then Z, Rz, Y 8-bit, no report id; HIDMaestro copy from lgff_wheel_adapter). A Linux evtest dump of 046d:c24f agrees: ABS_X 0..65535, ABS_Y/ABS_Z/ABS_RZ 0..255, hat, 25 buttons. Pedal roles: Z = accelerator, Rz = brake, Y = clutch. Oversteer (written by the new-lg4ff maintainer) uses this as its reference layout and does not remap the G29, the HIDMaestro layout says the same, and the Assetto Corsa presets show the G29 and G920 pedal assignments swapped exactly as described here. All three pedals rest at the logical maximum (evtest shows 255 when released), so in the Gamepad API they read +1 when released and -1 when fully pressed. USB id behaviour: the wheel has a PS3/PS4 slide switch. The PS3 position (usb.ids 'G29 [PS3 mode]') first enumerates as 046d:c294, the shared Logitech 'Driving Force' emulation id, with product string 'G29 Driving Force Racing Wheel'. It re-enumerates as c24f once a native-mode command arrives: Logitech G HUB/LGS sends it on Windows, and Linux hid-lg4ff sends it automatically (LKML 2015 dmesg shows c294 followed by c24f, bcdDevice 89.00). In c294 emulation, Linux hid-lg.c says the Driving Force descriptor exposes only a combined accelerator/brake value on Y, with the separate axes in a vendor page. It is unconfirmed whether a G29 in emulation looks exactly like that. The PS4 position enumerates as 046d:c260 (see the separate record). Logitech's own support page says to set the switch to PS4 for PC use, and it is unconfirmed whether Logitech's Windows software then exposes c260 or switches the wheel to c24f. On Linux the native G29 has two HID interfaces and the driver uses only the first. Logitech software also has a 'combined pedals' option, and the usage it reports in that mode is unconfirmed."
+}

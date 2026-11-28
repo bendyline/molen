@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:ccdd2c17ad86c2e5358dc2e809ac08d98f69dabb33d74d649c8a138c2f1979fd",
-  "sourceHash": "sha256:b3af102d11d66ca24601ef74e4892002205706fbaddfbcb0305a74ead659e15a",
+  "hash": "sha256:e2b37fbb60c5d3f0f01204928650f6e2e985b5ff399bb586bf0d730b45699294",
+  "sourceHash": "sha256:4522c387862a839790c1ca1b7ca66b47d1ed379b0065b871a245d8821caf5990",
   "bounds": {
     "aabb": {
       "min": [
@@ -27,23 +27,23 @@
         1.14,
         -0.935
       ],
-      "radius": 4.8393
+      "radius": 4.8392
     }
   },
   "stats": {
-    "triangles": 44863,
-    "vertices": 48159,
-    "meshes": 103,
-    "primitives": 103,
-    "materials": 38,
+    "triangles": 45078,
+    "vertices": 48398,
+    "meshes": 105,
+    "primitives": 105,
+    "materials": 39,
     "textures": 10,
     "animations": 0,
-    "sizeBytes": 1766100
+    "sizeBytes": 1771264
   },
   "nodes": [
     {
       "name": "Cherokee-shell-Cherokee-ivory",
-      "triangles": 1474
+      "triangles": 1566
     },
     {
       "name": "Cherokee-shell-Cherokee-glazing",
@@ -63,7 +63,7 @@
     },
     {
       "name": "Cherokee-shell-Cherokee-trim",
-      "triangles": 1138
+      "triangles": 1130
     },
     {
       "name": "Cherokee-shell-detail-green",
@@ -87,7 +87,7 @@
     },
     {
       "name": "Cherokee-shell-Cherokee-metal-lining",
-      "triangles": 393
+      "triangles": 332
     },
     {
       "name": "flap-Cherokee-ivory",
@@ -246,6 +246,10 @@
       "triangles": 52
     },
     {
+      "name": "Cherokee-compass-fixed-Cherokee-instrument-case",
+      "triangles": 96
+    },
+    {
       "name": "Cherokee-compass-fixed-detail-alloy",
       "triangles": 240
     },
@@ -272,6 +276,10 @@
     {
       "name": "Cherokee-heading-fixed-Cherokee-instrument-black",
       "triangles": 52
+    },
+    {
+      "name": "Cherokee-heading-fixed-Cherokee-instrument-case",
+      "triangles": 96
     },
     {
       "name": "Cherokee-heading-fixed-detail-alloy",
@@ -742,6 +750,14 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "Cherokee-instrument-case",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "Cherokee-instrument-amber",
       "slots": [
         "baseColor"
@@ -845,28 +861,28 @@
         "points": [
           -4.572,
           0.2499,
-          -4.3097,
+          -4.354,
           -4.572,
           0.2499,
-          2.3727,
+          2.373,
           -4.572,
           2.2301,
-          -4.3097,
+          -4.354,
           -4.572,
           2.2301,
-          2.3727,
+          2.373,
           4.572,
           0.2499,
-          -4.3097,
+          -4.354,
           4.572,
           0.2499,
-          2.3727,
+          2.373,
           4.572,
           2.2301,
-          -4.3097,
+          -4.354,
           4.572,
           2.2301,
-          2.3727
+          2.373
         ]
       },
       {
@@ -902,28 +918,28 @@
         "node": "Cherokee-shell-Cherokee-metal",
         "points": [
           -4.2622,
-          0.1098,
+          0.1095,
           -3.6828,
           -4.2622,
-          0.1098,
+          0.1095,
           2.3726,
           -4.2622,
-          2.0244,
+          2.0241,
           -3.6828,
           -4.2622,
-          2.0244,
+          2.0241,
           2.3726,
           4.2618,
-          0.1098,
+          0.1095,
           -3.6828,
           4.2618,
-          0.1098,
+          0.1095,
           2.3726,
           4.2618,
-          2.0244,
+          2.0241,
           -3.6828,
           4.2618,
-          2.0244,
+          2.0241,
           2.3726
         ]
       },
@@ -1163,29 +1179,29 @@
         "node": "Cherokee-shell-Cherokee-metal-lining",
         "points": [
           -0.5495,
-          0.5997,
+          0.6022,
           -0.6861,
           -0.5495,
-          0.5997,
-          1.3394,
+          0.6022,
+          1.3366,
           -0.5495,
           1.6818,
           -0.6861,
           -0.5495,
           1.6818,
-          1.3394,
+          1.3366,
           0.5495,
-          0.5997,
+          0.6022,
           -0.6861,
           0.5495,
-          0.5997,
-          1.3394,
+          0.6022,
+          1.3366,
           0.5495,
           1.6818,
           -0.6861,
           0.5495,
           1.6818,
-          1.3394
+          1.3366
         ]
       },
       {
@@ -2320,6 +2336,35 @@
         ]
       },
       {
+        "node": "Cherokee-compass-fixed-Cherokee-instrument-case",
+        "points": [
+          0.4236,
+          1.2451,
+          1.029,
+          0.4236,
+          1.2451,
+          1.0909,
+          0.4236,
+          1.3071,
+          1.029,
+          0.4236,
+          1.3071,
+          1.0909,
+          0.4856,
+          1.2451,
+          1.029,
+          0.4856,
+          1.2451,
+          1.0909,
+          0.4856,
+          1.3071,
+          1.029,
+          0.4856,
+          1.3071,
+          1.0909
+        ]
+      },
+      {
         "node": "Cherokee-compass-fixed-detail-alloy",
         "points": [
           0.4231,
@@ -2520,6 +2565,35 @@
           0.2872,
           1.3562,
           1.028
+        ]
+      },
+      {
+        "node": "Cherokee-heading-fixed-Cherokee-instrument-case",
+        "points": [
+          0.2078,
+          1.2768,
+          1.029,
+          0.2078,
+          1.2768,
+          1.1064,
+          0.2078,
+          1.3562,
+          1.029,
+          0.2078,
+          1.3562,
+          1.1064,
+          0.2872,
+          1.2768,
+          1.029,
+          0.2872,
+          1.2768,
+          1.1064,
+          0.2872,
+          1.3562,
+          1.029,
+          0.2872,
+          1.3562,
+          1.1064
         ]
       },
       {

@@ -51,7 +51,8 @@ const rect = (x, y, w, h, z) => [
   [x + w / 2, y + h / 2, z],
   [x - w / 2, y + h / 2, z],
 ];
-function hinge(root, name, stations, material, bindings, source, scale) {
+/** A hinged surface. `fittings(d)` draws what rides on it, in airframe coordinates. */
+function hinge(root, name, stations, material, bindings, source, scale, fittings) {
   const a = stations[0],
     b = stations.at(-1),
     mount = group(root, `${name}-mount`, a.slice(0, 3)),
@@ -66,6 +67,7 @@ function hinge(root, name, stations, material, bindings, source, scale) {
     temp = new T.Group(),
     d = detailKit(temp, name);
   wing(d, stations, material);
+  fittings?.(d);
   d.finish();
   for (const n of [...temp.children]) {
     n.traverse((m) => {
@@ -527,6 +529,14 @@ export function buildA400M(s) {
       t = (x - a[0]) / (b[0] - a[0]);
     return a.map((v, k) => (k === 0 ? x : v + (b[k] - v) * t));
   };
+  // The wing's upper skin at span x and station zz, as `wing` draws the fixed panel: full
+  // section height a quarter of the way back, 0.52 of it at three quarters, none at either edge.
+  const wingTop = (x, zz) => {
+    const [, y, le, te, h] = interpolate(x),
+      g = Math.min(1, Math.max(0, (le - zz) / ((le - te) * 0.73))),
+      rise = g < 0.25 ? g / 0.25 : g < 0.75 ? 1 - 0.96 * (g - 0.25) : (0.52 * (1 - g)) / 0.25;
+    return y + h * rise;
+  };
   for (const side of [-1, 1]) {
     wing(
       d,
@@ -550,34 +560,61 @@ export function buildA400M(s) {
         bindings,
         kind === 'flap' ? 'flapPosition' : 'rollInput',
         kind === 'flap' ? -0.6 * side : -0.35,
+        // Track fairings ride on the flap, its trailing edge sunk in each one. They were fixed
+        // pods 4 cm under the flap, touching nothing, and stayed behind when the flap went down.
+        kind === 'flap'
+          ? (fd) => {
+              for (const x of [4.3, 8.8, 13.3, 16.3].filter((x) => x > lo && x < hi)) {
+                const a = interpolate(x);
+                ellipsoid(fd, [side * x, a[1] - 0.13, a[3] - 0.25], [0.1, 0.17, 0.75], paint, 12);
+              }
+            }
+          : undefined,
       );
     }
-    for (const x of [4.3, 8.8, 13.3, 16.3]) {
-      const a = interpolate(x);
-      ellipsoid(d, [side * x, a[1] - 0.2, a[3] - 0.25], [0.1, 0.17, 0.75], paint, 12);
-    }
+    // Seam lines lie half sunk in the upper skin. The spanwise ones ran at 0.8 of the section
+    // height, up to 0.2 m above the skin near the hinge line; the chordwise ones were single
+    // straight rods from above the leading edge to above the flap.
     for (const f of [0.12, 0.47, 0.71])
       outline(
         d,
-        ws.map(([x, y, le, te, h]) => [side * x, y + h * 0.8 + 0.008, le + (te - le) * f]),
+        ws.map(([x, , le, te]) => {
+          const zz = le + (te - le) * f;
+          return [side * x, wingTop(x, zz) + 0.004, zz];
+        }),
         0.009,
         seam,
         false,
       );
     for (const x of [6.85, 12.85, 18.2]) {
-      const a = interpolate(x);
-      d.rod(
-        [side * x, a[1] + a[4] + 0.01, a[2] - 0.4],
-        [side * x, a[1] + a[4] * 0.6 + 0.01, a[3] + 0.35],
+      const [, , le, te] = interpolate(x),
+        chord = (le - te) * 0.73;
+      outline(
+        d,
+        [le - 0.4, le - chord * 0.25, le - chord * 0.75, le - chord + 0.03].map((zz) => [
+          side * x,
+          wingTop(x, zz) + 0.004,
+          zz,
+        ]),
         0.008,
         seam,
+        false,
       );
     }
     ellipsoid(d, [side * 21.16, 5.17, 2.75], [0.04, 0.045, 0.12], side > 0 ? d.red : d.green, 10);
   }
   // Tall swept fin and almost level T-tail; dimensions estimated from the manufacturer views.
+  // The fin's forward foot starts 0.1 m inside the crown: at its old height it overhung the
+  // falling crown by up to 0.14 m, with sky under the first 2 m of the fin.
+  const finFoot = -8.75,
+    footRing = rings.findIndex((r) => r.z < finFoot),
+    footCrown =
+      rings[footRing - 1].points[0][1] +
+      ((rings[footRing].points[0][1] - rings[footRing - 1].points[0][1]) *
+        (rings[footRing - 1].z - finFoot)) /
+        (rings[footRing - 1].z - rings[footRing].z);
   const fin = [
-      [0, 6.75, -8.75],
+      [0, footCrown - 0.1, finFoot],
       [0, 7.4, -9.85],
       [0, 14.7, -14.1],
       [0, 13.68, -19.6],
@@ -671,21 +708,61 @@ export function buildA400M(s) {
       z = outer ? 9.3 : 11.0,
       hand = outer ? Math.sign(x) : -Math.sign(x),
       id = `engine-${i + 1}`;
-    const nr = [
-      [z - 0.12, 0.52, cy, 0.56],
-      [z - 0.7, 0.7, cy - 0.14, 0.89],
-      [z - 2, 0.78, cy - 0.07, 0.98],
-      [z - 3.7, 0.65, cy + 0.17, 0.83],
-      [z - 5.2, 0.34, cy + 0.4, 0.34],
-      [z - 5.55, 0.12, cy + 0.48, 0.12],
-    ].map(([zz, rx, y, ry]) => ({
-      z: zz,
-      points: Array.from({ length: 20 }, (_, j) => [
-        x + Math.sin((j * Math.PI) / 10) * rx,
-        y + Math.cos((j * Math.PI) / 10) * ry,
-      ]),
-    }));
+    const rows = [
+        [z - 0.12, 0.52, cy, 0.56],
+        [z - 0.7, 0.7, cy - 0.14, 0.89],
+        [z - 2, 0.78, cy - 0.07, 0.98],
+        [z - 3.7, 0.65, cy + 0.17, 0.83],
+        [z - 5.2, 0.34, cy + 0.4, 0.34],
+        [z - 5.55, 0.12, cy + 0.48, 0.12],
+      ],
+      nr = rows.map(([zz, rx, y, ry]) => ({
+        z: zz,
+        points: Array.from({ length: 20 }, (_, j) => [
+          x + Math.sin((j * Math.PI) / 10) * rx,
+          y + Math.cos((j * Math.PI) / 10) * ry,
+        ]),
+      }));
     loft(d, nr, paint, { caps: false });
+    // The nacelle hangs from the wing on a saddle fairing: it rises from the cowl's top line to
+    // the leading edge and runs back under the wing, sunk in both, to a point behind the jet
+    // pipe. The nacelle used to pass 0.2 m under the wing and touch nothing.
+    {
+      const [, wy, le, te, wh] = interpolate(Math.abs(x)),
+        chord = (le - te) * 0.73,
+        quarter = le - chord * 0.25,
+        tail = rows[4][0],
+        // The wing's lower skin behind its quarter chord, and the nacelle's top line.
+        under = (zz) => wy - wh * (0.65 - (0.29 * (quarter - zz)) / (chord * 0.5)),
+        crown = (zz) => {
+          let k = 0;
+          while (k < rows.length - 2 && zz < rows[k + 1][0]) k++;
+          const [za, , ya, ha] = rows[k],
+            [zb, , yb, hb] = rows[k + 1];
+          return ya + ha + ((yb + hb - ya - ha) * (za - zz)) / (za - zb);
+        };
+      loft(
+        d,
+        [
+          [le + 0.95, 0.2, crown(le + 0.95) - 0.3, crown(le + 0.95) - 0.04],
+          [le, 0.36, crown(le) - 0.3, wy],
+          [quarter, 0.4, crown(quarter) - 0.3, wy - wh * 0.65 + 0.07],
+          [tail, 0.26, crown(tail) - 0.3, under(tail) + 0.06],
+          [tail - 0.55, 0.05, under(tail - 0.55) - 0.1, under(tail - 0.55) + 0.05],
+        ].map(([zz, w, y0, y1]) => ({
+          z: zz,
+          points: Array.from({ length: 16 }, (_, j) => {
+            const s = Math.sin((j * Math.PI) / 8),
+              c = Math.cos((j * Math.PI) / 8);
+            return [
+              x + Math.sign(s) * w * Math.pow(Math.abs(s), 0.7),
+              (y0 + y1) / 2 + ((Math.sign(c) * (y1 - y0)) / 2) * Math.pow(Math.abs(c), 0.7),
+            ];
+          }),
+        })),
+        paint,
+      );
+    }
     ellipsoid(d, [x, cy - 0.6, z - 0.2], [0.37, 0.28, 0.09], dark, 20);
     d.ring(0.25, 0.022, [x, cy - 0.63, z - 0.14], metal);
     d.add(new T.CircleGeometry(0.26, 20).rotateY(Math.PI), dark, [x, cy + 0.37, z - 5.22]);
@@ -769,6 +846,8 @@ export function buildA400M(s) {
       dd = detailKit(g, g.name);
     for (const z of [6.1, 4.58, 3.06]) {
       for (const dx of [-0.31, 0.31]) wheel(dd, side * 3.12 + dx, 0.52, z, 0.52, 0.31);
+      // The axle through both hubs: each wheel used to stand 8 cm clear of the leg between them.
+      dd.rod([side * 3.12 - 0.47, 0.52, z], [side * 3.12 + 0.47, 0.52, z], 0.05, metal);
       dd.rod([side * 3.12, 0.52, z], [side * 2.65, 2, z + 0.2], 0.071, metal);
       dd.rod([side * 2.8, 1.45, z + 0.1], [side * 2.55, 1.9, z - 0.7], 0.04, metal);
       dd.box([0.034, 0.52, 1.15], [side * 3.53, 1.45, z], paint);
@@ -781,10 +860,27 @@ export function buildA400M(s) {
   }
   const ng = group(root, 'A400-nose-gear', [0, 0, 17.52]),
     nd = detailKit(ng, ng.name);
+  // The belly at half-breadth x and station z, on the shell's keel facet.
+  const keel = (x, z) => {
+    let i = 0;
+    while (i < rings.length - 2 && z < rings[i + 1].z) i++;
+    const t = (rings[i].z - z) / (rings[i].z - rings[i + 1].z),
+      low = lerp(rings[i].points[7], rings[i + 1].points[7], t),
+      chine = lerp(rings[i].points[6], rings[i + 1].points[6], t);
+    return low[1] + ((chine[1] - low[1]) * x) / chine[0];
+  };
+  // The bay doors hang from the belly, their hinge edge 3 cm inside the skin and sloped with
+  // it. They were level plates whose top edge stopped 0.1 to 0.25 m under the rising belly.
+  const doorAft = keel(0.4, 17.52 - 0.825),
+    doorFore = keel(0.4, 17.52 + 0.425);
   for (const side of [-1, 1]) {
     wheel(nd, side * 0.25, 0.405, 0, 0.405, 0.22);
     nd.rod([side * 0.16, 0.41, 0], [side * 0.1, 0.95, -0.08], 0.034, metal);
-    nd.box([0.025, 0.38, 1.25], [side * 0.4, 1.02, -0.2], paint);
+    nd.box(
+      [0.025, 0.45, 1.25],
+      [side * 0.4, (doorAft + doorFore) / 2 - 0.195, -0.2],
+      paint,
+    ).rotation.x = -Math.atan2(doorFore - doorAft, 1.25);
   }
   nd.rod([0, 0.75, 0], [0, 1.75, -0.18], 0.06, metal);
   nd.rod([0, 1.2, -0.1], [0, 1.5, -0.7], 0.035, metal);
@@ -831,7 +927,9 @@ export function buildA400M(s) {
         0.022,
         metal,
       );
-      d.text('EXIT', skin(side, y + 0.68, z, 0.025), 0.09, (side * Math.PI) / 2, d.ivory);
+      // Lettering and the port rims below lie within a finger of the skin; at 2.5 and 3.5 cm
+      // they stood clear of it.
+      d.text('EXIT', skin(side, y + 0.68, z, 0.012), 0.09, (side * Math.PI) / 2, d.ivory);
     }
     for (const [z, y] of [
       [13.2, 3.45],
@@ -840,9 +938,9 @@ export function buildA400M(s) {
       d.add(
         new T.CircleGeometry(0.18, 24).rotateY((side * Math.PI) / 2),
         dark,
-        skin(side, y, z, 0.025),
+        skin(side, y, z, 0.02),
       );
-      d.ring(0.19, 0.015, skin(side, y, z, 0.035), metal, 'x');
+      d.ring(0.19, 0.015, skin(side, y, z, 0.028), metal, 'x');
     }
     outline(
       d,

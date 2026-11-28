@@ -29,6 +29,8 @@ const GLOSSY: Readonly<Record<string, number>> = {
   metal_stainless_polished: 19,
   storefront: 15,
   window_grid: 15,
+  // A louvre's middle is a glass blade; the sash and the casement have a bar there.
+  window_louvre: 15,
   window_punched: 15,
   window_sliding: 15,
 };
@@ -40,9 +42,10 @@ function value(image: RGBAImage, u: number, v: number): number {
 }
 
 describe('canonical construction material library', () => {
-  it('ships 71 shared square materials with independently usable surface response', async () => {
+  it('ships 78 shared square materials with independently usable surface response', async () => {
     const files = (await readdir(materialDir)).filter((name) => name.endsWith('.matgraph.json'));
-    expect(files.length).toBe(71);
+    // 71 that authored models may bind, and 7 that only generated buildings draw.
+    expect(files.length).toBe(78);
     const style = JSON.parse(await readFile(resolve(materialDir, '../stylepack.json'), 'utf8'));
     expect(Object.values(style.materials).sort()).toEqual(
       files.map((name) => `materials/${name}`).sort(),

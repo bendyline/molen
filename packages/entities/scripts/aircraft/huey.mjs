@@ -509,14 +509,36 @@ export function buildHuey(s) {
     ],
     paint,
   );
+  const finSkin = (side) => [
+    [side * 0.075, 1.76, -7.79],
+    [side * 0.055, 2.03, -8.16],
+    [side * 0.045, 3.26, -8.93],
+    [side * 0.045, 3.27, -9.05],
+    [side * 0.06, 1.91, -8.85],
+  ];
+  // Edge strips join the fin's two skins all the way round. They were two separate sheets 9 to
+  // 15 cm apart, so from ahead and astern the sky showed between them along the whole fin.
+  {
+    const left = finSkin(1),
+      centre = left.reduce((sum, p) => sum.map((c, k) => c + p[k] / left.length), [0, 0, 0]);
+    for (let i = 0; i < left.length; i++) {
+      const a = left[i],
+        b = left[(i + 1) % left.length],
+        out = [0, b[2] - a[2], a[1] - b[1]],
+        away = out[1] * ((a[1] + b[1]) / 2 - centre[1]) + out[2] * ((a[2] + b[2]) / 2 - centre[2]);
+      quad(
+        d,
+        a,
+        b,
+        [-b[0], b[1], b[2]],
+        [-a[0], a[1], a[2]],
+        paint,
+        away < 0 ? out.map((c) => -c) : out,
+      );
+    }
+  }
   for (const side of [-1, 1]) {
-    const fin = [
-      [side * 0.075, 1.76, -7.79],
-      [side * 0.055, 2.03, -8.16],
-      [side * 0.045, 3.26, -8.93],
-      [side * 0.045, 3.27, -9.05],
-      [side * 0.06, 1.91, -8.85],
-    ];
+    const fin = finSkin(side);
     sheet(d, fin, paint, [side, 0, 0]);
     outline(d, fin, 0.023, paint);
     wing(
@@ -564,14 +586,22 @@ export function buildHuey(s) {
     d.box([0.16, 0.03, 0.28], [side * 1.14, 0.38, 1.75], seam);
   }
   // Mast, rotating two-blade teetering hub and stabilizer bar.
-  d.add(new T.CylinderGeometry(0.085, 0.12, 0.88, 16), metal, [0, 3.26, 0]);
+  // The mast keeps its taper 6 cm down into the cowling crown; its foot used to rest 1 cm over it.
+  d.add(new T.CylinderGeometry(0.085, 0.1224, 0.94, 16), metal, [0, 3.23, 0]);
   d.rod([0, 3.65, 0], [0, 3.99, 0], 0.065, metal);
   for (const [radius, y] of [
     [0.25, 2.88],
     [0.21, 2.99],
     [0.15, 3.66],
-  ])
+  ]) {
     d.ring(radius, 0.028, [0, y, 0], metal, 'y');
+    // Each ring is the rim of a swashplate or collar seated on the mast. As bare rings the
+    // upper two, and the control tubes between them, hung round the mast touching nothing.
+    d.add(new T.CylinderGeometry(radius - 0.015, radius - 0.015, 0.04, 20), metal, [0, y, 0]);
+  }
+  // The stationary swashplate stands on its support, the transmission top rising out of the
+  // cowling crown: carried by the mast alone it hovered 2 to 6 cm over the cowling.
+  d.add(new T.CylinderGeometry(0.17, 0.2, 0.13, 16), metal, [0, 2.805, 0]);
   for (const side of [-1, 1])
     d.rod([side * 0.2, 2.97, 0.12], [side * 0.14, 3.76, 0.09], 0.018, metal);
   const rotor = group(root, 'main-rotor', [0, 3.98, 0]),
@@ -607,7 +637,8 @@ export function buildHuey(s) {
   td.finish();
   // Navigation fittings and service joints are deliberately subordinate to the outline.
   d.rod([0.24, 2.39, 1.88], [0.24, 2.6, 2.04], 0.015, metal);
-  d.rod([0, 2.82, -1.16], [0, 3.21, -1.46], 0.012, seam);
+  // Antenna mast rooted 3 cm inside the cowling crown (it used to start 2 cm over it).
+  d.rod([0, 2.77, -1.12], [0, 3.21, -1.46], 0.012, seam);
   for (const side of [-1, 1])
     ellipsoid(
       d,

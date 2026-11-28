@@ -220,6 +220,13 @@ export function buildOV10(s) {
       }
     return stations.at(-1);
   };
+  // Half width of the pod's lower section at station u and height y: the superellipse podRing
+  // draws (the lofted facets lie up to 2 cm inside it).
+  const podHalf = (u, y) => {
+    const [, w, yb, yc] = podAt(u),
+      c = Math.min(1, Math.max(0, (yc - y) / (yc - yb)));
+    return w * Math.pow(1 - Math.pow(c, 2.6), 1 / 2.6);
+  };
 
   // ---- Greenhouse canopy: windshield, front and rear cockpits, bulged side panels.
   const canopyStations = [
@@ -307,30 +314,85 @@ export function buildOV10(s) {
   }
 
   // ---- Faired sponsons (stub wings) on the lower fuselage: no guns, racks or stores.
+  const sponson = [
+      [0.45, 1.2, zs(3.25), zs(6.0), 0.085],
+      [1.5, 1.04, zs(3.55), zs(5.85), 0.06],
+      [1.56, 1.035, zs(3.75), zs(5.75), 0.035],
+    ],
+    // The sponson's own section [x, y, front, back, half] at span x of its inner panel, and its
+    // skin there at station z as `wing` draws it: the upper skin at full height a quarter of the
+    // way back and 0.52 of it at three quarters, the lower skin at -0.65 and -0.36.
+    sponsonAt = (x) => {
+      const t = (x - sponson[0][0]) / (sponson[1][0] - sponson[0][0]);
+      return sponson[0].map((v, k) => v + (sponson[1][k] - v) * t);
+    },
+    sponsonSkin = (x, z, lower = false) => {
+      const [, y, front, back, half] = sponsonAt(x),
+        g = Math.min(1, Math.max(0, (front - z) / (front - back))),
+        [fore, aft] = lower ? [-0.65, -0.36] : [1, 0.52];
+      return (
+        y +
+        half *
+          (g < 0.25
+            ? (fore * g) / 0.25
+            : g < 0.75
+              ? fore + ((aft - fore) * (g - 0.25)) / 0.5
+              : (aft * (1 - g)) / 0.25)
+      );
+    },
+    quarter = (x) => {
+      const [, , front, back] = sponsonAt(x);
+      return [x, front - (front - back) * 0.25];
+    };
   for (const side of [-1, 1]) {
     wing(
       d,
-      [
-        [side * 0.45, 1.2, zs(3.25), zs(6.0), 0.085],
-        [side * 1.5, 1.04, zs(3.55), zs(5.85), 0.06],
-        [side * 1.56, 1.035, zs(3.75), zs(5.75), 0.035],
-      ],
+      sponson.map(([x, ...section]) => [side * x, ...section]),
       paint,
     );
-    // Faired-over gun bay doors and a boarding step on the left sponson.
+    // Faired-over gun bay doors: the seam lies on the sponson's upper skin, bent over its
+    // quarter-chord ridge. It was drawn at two fixed heights, 3 to 9 cm above the tapering skin.
     outline(
       d,
       [
-        [side * 0.62, 1.29, zs(3.7)],
-        [side * 1.25, 1.21, zs(3.85)],
-        [side * 1.25, 1.21, zs(4.9)],
-        [side * 0.62, 1.29, zs(5.05)],
-      ],
+        [0.62, zs(3.7)],
+        [1.25, zs(3.85)],
+        quarter(1.25),
+        [1.25, zs(4.9)],
+        [0.62, zs(5.05)],
+        quarter(0.62),
+      ].map(([x, z]) => [side * x, sponsonSkin(x, z) + 0.003, z]),
       0.004,
       frame,
     );
+    // Root fillet over the aft half: both skins run on inboard at their own height, 3 cm into
+    // the pod's side. The pod's belly rises behind the cockpit, so from mid chord back the root
+    // rib stood 3 to 9 cm out from the pod with sky between.
+    const root = sponson[0][0],
+      fillet = [4.9, 5.2, 5.3125, 5.55, 5.8, 6].map((u) =>
+        [false, true].map((lower) => {
+          const y = sponsonSkin(root, zs(u), lower);
+          return [podHalf(u, y) - 0.03, y, zs(u)];
+        }),
+      );
+    for (let i = 0; i < fillet.length - 1; i++)
+      for (const k of [0, 1]) {
+        const [xa, ya, za] = fillet[i][k],
+          [xb, yb, zb] = fillet[i + 1][k];
+        quad(
+          d,
+          [side * root, ya, za],
+          [side * root, yb, zb],
+          [side * xb, yb, zb],
+          [side * xa, ya, za],
+          paint,
+          [0, k ? -1 : 1, 0],
+        );
+      }
   }
-  d.rod([0.6, 1.05, zs(2.3)], [0.6, 0.62, zs(2.3)], 0.02, metal);
+  // Boarding step on the left: its strut leans in to a root 5 cm inside the lower side skin. It
+  // hung straight down 0.2 m outboard of the rounded lower pod, touching nothing.
+  d.rod([podHalf(2.3, 1.32) - 0.05, 1.32, zs(2.3)], [0.6, 0.62, zs(2.3)], 0.02, metal);
   d.box([0.2, 0.025, 0.12], [0.6, 0.62, zs(2.3)], metal);
 
   // ---- Wing: constant 2.22 m chord, no dihedral, 15 % section; rounded tips. Flaps inboard and
@@ -695,10 +757,16 @@ export function buildOV10(s) {
   // ---- Small fittings: nose pitot, antennas, step, lights.
   d.rod([0, 1.56, zs(-0.02)], [0, 1.56, zs(-0.32)], 0.011, metal);
   d.rod([0, 1.56, zs(-0.02)], [0, 1.56, zs(0.1)], 0.022, metal);
-  d.rod([0, 2.7, zs(6.6)], [0, 3.35, zs(6.95)], 0.008, dark);
-  d.rod([0, 2.1, zs(7.5)], [0, 2.1, zs(7.5) + 0.1], 0.02, dark);
-  for (const u of [3.8, 5.6]) d.rod([0, 0.99, zs(u)], [0, 0.82, zs(u) - 0.08], 0.01, dark);
-  d.box([0.08, 0.02, 0.18], [0, 0.99, zs(4.6)], d.red);
+  // The whip, the belly blades and the belly beacon are rooted in the pod's own roof and keel
+  // lines. They were drawn at fixed heights: the whip 12 cm above the roof behind the wing, the
+  // aft blade 9 cm and the beacon 3 cm under the rising belly.
+  const whip = podAt(6.6)[4] - 0.03;
+  d.rod([0, whip, zs(6.6)], [0, whip + 0.65, zs(6.95)], 0.008, dark);
+  for (const u of [3.8, 5.6]) {
+    const keel = podAt(u)[2];
+    d.rod([0, keel + 0.03, zs(u)], [0, keel - 0.14, zs(u) - 0.08], 0.01, dark);
+  }
+  d.box([0.08, 0.02, 0.18], [0, podAt(4.6)[2] - 0.005, zs(4.6)], d.red);
   d.finish();
 
   const interior = broncoCockpit(root, { paint, accent, frame, metal, dark }, rings);

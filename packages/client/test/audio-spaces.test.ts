@@ -237,6 +237,34 @@ describe('sound profiles', () => {
     const pos = d.voices().find((v) => v.key === 'prof:a:engine')?.position ?? [0, 0, 0];
     expect(Math.hypot(...pos)).toBeCloseTo(6, 5);
   });
+
+  it('hears the listener vehicle come and go past a detached (flyby) camera', () => {
+    const hear = (detached: boolean) => {
+      const s = new Source();
+      s.car('a', [0, 0, 60]);
+      const d = director();
+      // 30 m/s toward a camera that stays put.
+      for (let i = 0; i <= 10; i++) {
+        (s.entities.get('a') as Record<string, JsonObject>).transform = {
+          pos: [0, 0, 60 - i * 1.5],
+          rot: [0, 0, 0, 1],
+        };
+        d.update({
+          nowMs: i * 50,
+          source: s,
+          listener: { position: [0, 0, 0], vehicle: 'a', ...(detached ? { detached } : {}) },
+        });
+      }
+      const v = d.voices().find((x) => x.key === 'prof:a:engine');
+      return { away: Math.hypot(...(v?.position ?? [0, 0, 0])), pitch: v?.pitch ?? 1 };
+    };
+    const chase = hear(false);
+    const flyby = hear(true);
+    expect(chase.away).toBeCloseTo(6, 5);
+    expect(chase.pitch).toBeCloseTo(1, 5);
+    expect(flyby.away).toBeCloseTo(45, 5);
+    expect(flyby.pitch).toBeGreaterThan(1.07);
+  });
 });
 
 describe('listener spaces', () => {

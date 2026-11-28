@@ -1,0 +1,76 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-t16000m",
+  "name": "Thrustmaster T.16000M FCS",
+  "maker": "Thrustmaster",
+  "kind": "stick",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "b10a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "twist-rudder",
+      "label": "Twist rudder",
+      "type": "axis",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    },
+    {
+      "id": "throttle",
+      "label": "Throttle",
+      "type": "lever",
+      "usage": "slider",
+      "role": "power"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://ts.thrustmaster.com/download/accessories/manuals/T16000M/T16000M-User_manual.pdf",
+    "https://github.com/aboutflash/StarCitizen-WarthogScript/blob/master/script/tm/defines.tmh",
+    "https://github.com/aboutflash/StarCitizen-WarthogScript/blob/master/script/tm/target.tmh",
+    "https://forum.falcon-bms.com/topic/8466/thrustmaster-t16000-fcs?page=2",
+    "https://gitlab.com/flightgear/fgdata/-/blob/next/Input/Joysticks/ThrustMaster/T16000M.xml",
+    "https://github.com/ValveSoftware/Proton/issues/5126",
+    "https://github.com/KelpME/ThrustyARMA/blob/main/config.json",
+    "https://github.com/richardbuckle/EDRefCard/blob/dev/www/scripts/bindingsData.py",
+    "https://github.com/libsdl-org/SDL/blob/main/src/joystick/SDL_joystick.c",
+    "https://flight.wiki.gg/wiki/Thrustmaster_T.16000M"
+  ],
+  "notes": "The manual's diagram labels the axes 'X Axis' and 'Y Axis' (0-16383 each, 14-bit Hall sensor), 'RZ Axis' (twist, 0-255) and 'Slider0 Axis' (throttle, 0 at the '+' end and 255 at the '-' end, so pushing the throttle towards more thrust lowers the raw value; direction read from the diagram's +/- marks). Thrustmaster's T.A.R.G.E.T defines.tmh agrees: JOYX/JOYY = X/Y, RUDDER = Rz, THR = Slider1, HAT = hat, 16 buttons. On Linux, sdl-jstest reports 4 axes, 16 buttons and 1 hat, and FlightGear's Linux binding puts the twist before the throttle (consistent with ABS_RZ, then ABS_THROTTLE from the Slider). TARGET logs from FCS owners show Windows name 'T.16000M' for USB 044F/B10A REV_0500, so the FCS version keeps the same id. TARGET also defines a 'T16000L' alias at 044f:b10b; no other source found, so what reports b10b is unconfirmed. The T.16000M FCS Flight Pack is three separate USB devices (this stick, the TWCS Throttle 044f:b687, and TFRP pedals, either as extra axes of the TWCS over RJ12 or as 'T-Rudder' 044f:b679 through the USB adapter). While a T.A.R.G.E.T script runs, the stick is hidden and replaced by the 'Thrustmaster Combined' virtual device (044f:ffff)."
+}

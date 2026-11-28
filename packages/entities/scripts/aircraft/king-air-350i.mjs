@@ -812,7 +812,9 @@ export function buildKingAir(s) {
           le(x) - u * (le(x) - hinge(x)),
         ]);
     }
-    ellipsoid(d, [side * 8.8, 1.92, 0.18], [0.025, 0.035, 0.09], side > 0 ? d.red : d.green, 12);
+    // Navigation light half sunk in the winglet's outboard skin, which lies at x 8.70 at this
+    // height (it hung 6 cm outboard of the canted winglet).
+    ellipsoid(d, [side * 8.712, 1.92, 0.18], [0.025, 0.035, 0.09], side > 0 ? d.red : d.green, 12);
     d.add(new T.CylinderGeometry(0.05, 0.05, 0.012, 16), metal, [side * 3.6, wy(3.6) + 0.12, 0.33]);
     // T-tail area and span come from the specification, not the earlier Baron geometry.
     const tl = (x) => -7.1 - x * 0.36,
@@ -829,10 +831,12 @@ export function buildKingAir(s) {
     );
     const g = group(root, `KingAir-elevator-${side}`, [0, 4.28, th(0)]),
       dd = detailKit(g, g.name);
+    // Each elevator's root rib stands a finger off the fin cap that passes between the two (it
+    // began 12 cm out, with 7 cm of daylight either side of the fin).
     wing(
       dd,
       [
-        [side * 0.12, 0, th(0.12) - th(0), tt(0.12) - th(0), 0.022],
+        [side * 0.065, 0, th(0.065) - th(0), tt(0.065) - th(0), 0.022],
         [side * 2.65, 0, th(2.65) - th(0), tt(2.65) - th(0), 0.012],
       ],
       paint,
@@ -909,14 +913,17 @@ export function buildKingAir(s) {
     scale: 0.35,
   });
   d.add(new T.CylinderGeometry(0.025, 0.025, 0.0276, 12), d.ivory, [0, 4.355, -7.63]);
+  // Blade antennas stand on the crown line, which falls aft (at one fixed height the forward
+  // one hung 3 cm over the roof and the aft one 14 cm).
   for (const z of [-2.3, -3.7]) {
+    const foot = sample(z, 3) - 0.001;
     sheet(
       d,
       [
-        [0, 2.64, z],
-        [0, 2.96, z - 0.2],
-        [0, 2.96, z - 0.38],
-        [0, 2.61, z - 0.28],
+        [0, foot, z],
+        [0, foot + 0.32, z - 0.2],
+        [0, foot + 0.32, z - 0.38],
+        [0, sample(z - 0.28, 3) - 0.001, z - 0.28],
       ],
       paint,
       [1, 0, 0],
@@ -1073,14 +1080,18 @@ export function buildKingAir(s) {
     const g = group(root, `KingAir-gear-${i}`, [x, top, z]),
       dd = detailKit(g, g.name),
       h = top - r;
-    dd.rod([0, 0, 0], [0, -h, 0], 0.04, metal);
-    dd.rod([0, -0.05, -0.27], [0, -h + 0.18, 0], 0.023, metal);
+    // The nose leg and its drag brace run on up their own lines through the belly into the nose
+    // (both stopped 13 cm under it, the whole gear hanging clear of the aircraft); stowed, the
+    // ends lie inside the nose. The main legs already end in their nacelles.
+    dd.rod([0, i ? 0 : 0.17, 0], [0, -h, 0], 0.04, metal);
+    dd.rod(i ? [0, -0.05, -0.27] : [0, 0.1, -0.346], [0, -h + 0.18, 0], 0.023, metal);
     dd.rod([0, -0.2, 0.08], [0, -h + 0.08, 0.08], 0.02, dark);
     for (const xx of i ? [-0.115, 0.115] : [0]) {
       wheel(dd, [xx, -h, 0], r, 0.16, rubber, metal);
     }
     if (i) for (const side of [-1, 1]) dd.box([0.017, 0.42, 0.48], [side * 0.24, -0.15, 0], paint);
-    else dd.box([0.19, 0.45, 0.018], [0, -0.17, -0.1], paint);
+    // The nose door's top edge runs up into the belly (it hung 6 cm under it).
+    else dd.box([0.19, 0.53, 0.018], [0, -0.13, -0.1], paint);
     dd.finish();
     bindings.push({
       node: g.name,

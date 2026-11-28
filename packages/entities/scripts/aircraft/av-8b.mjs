@@ -386,6 +386,38 @@ export function buildAV8B(s) {
     }),
   }));
   loft(d, rings, paint, { skip: (i, j) => i < 2 || (i >= 2 && i < 6 && (j < 5 || j >= 19)) });
+  // The lofted skin between its ring stations, as the loft's quads interpolate it: the 24 ring
+  // points at z, the upper skin's half-width at height y, and the skin's height at half-width x
+  // (upper half, or the belly). Parts that have to meet the skin are seated with these.
+  const bodyRing = (z) => {
+      const next = rings.findIndex((r) => r.z < z),
+        k = Math.min(rings.length - 2, Math.max(0, (next < 0 ? rings.length : next) - 1)),
+        a = rings[k],
+        b = rings[k + 1],
+        f = (a.z - z) / (a.z - b.z);
+      return a.points.map(([x, y], j) => [
+        x + (b.points[j][0] - x) * f,
+        y + (b.points[j][1] - y) * f,
+      ]);
+    },
+    bodyHalfWidth = (z, y) => {
+      const p = bodyRing(z);
+      for (let j = 0; j < 6; j++)
+        if (y >= p[j + 1][1])
+          return Math.max(
+            0,
+            p[j][0] + ((p[j + 1][0] - p[j][0]) * (p[j][1] - y)) / (p[j][1] - p[j + 1][1]),
+          );
+      return p[6][0];
+    },
+    bodyY = (z, x, belly = false) => {
+      const p = bodyRing(z);
+      for (let j = 0; j < 6; j++) {
+        const [a, b] = belly ? [p[12 - j], p[11 - j]] : [p[j], p[j + 1]];
+        if (x <= b[0]) return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]);
+      }
+      return p[6][1];
+    };
   // Pointed, slightly drooped tangent-ogive radome (Harrier II Plus photographs 05, 09, 12):
   // the section follows the ogive of the radome's own length and base radius, and its axis
   // bends down toward the 1.98 m tip, so the top line falls and the chin stays full.
@@ -716,10 +748,91 @@ export function buildAV8B(s) {
       [4.35, 2.02, -0.86, -2.28, 0.06],
       [4.62, 1.97, -1.25, -2.29, 0.045],
     ];
+    // The one-piece wing carries through over the body: between the roots its skin is the top
+    // of the fuselage (photographs from above and behind). The root rib used to end 0.45 m out,
+    // 0.15-0.25 m clear of the narrower body, so the wing stood off it with sky between.
+    const [, rootY, rootLead, rootTrail, rootHalf] = ws[0],
+      rootHinge = rootLead + (rootTrail - rootLead) * 0.72,
+      rootX = 0.44;
     fixedWing(
       d,
-      ws.map(([x, y, l, t, h]) => [side * x, y, l, l + (t - l) * 0.72, h]),
+      [[0, rootY, rootLead, rootTrail, rootHalf], ...ws].map(([x, y, l, t, h]) => [
+        side * x,
+        y,
+        l,
+        l + (t - l) * 0.72,
+        h,
+      ]),
       upper,
+    );
+    // Inboard of the flap the trailing edge is fixed, a finger short of the flap's end rib.
+    fixedWing(
+      d,
+      [0, rootX].map((x) => [side * x, rootY, rootHinge, rootTrail, rootHalf * 0.45]),
+      paint,
+    );
+    // Root fairing: a wall from the wing's lower skin down into the body side, closed under the
+    // leading edge and run out aft of the trailing edge onto the boom. `under` is the root
+    // section's lower skin as `wing` draws it (fixed chord, then the flap chord), on the wing's
+    // slope; the wall is split at the body's ring stations so its foot follows the skin.
+    const chord = rootLead - rootHinge,
+      flapChord = rootHinge - rootTrail,
+      under = [
+        [rootLead, 0],
+        [rootLead - chord * 0.25, -0.65],
+        [rootHinge + chord * 0.25, -0.36],
+        [rootHinge, 0],
+        [rootHinge - flapChord * 0.25, -0.65 * 0.45],
+        [rootTrail + flapChord * 0.25, -0.36 * 0.45],
+        [rootTrail, 0],
+      ].map(([z, f]) => [z, rootY + f * rootHalf + 0.13 * (z - 1.62)]),
+      foot = (z) => bodyY(z, rootX) - 0.03,
+      wall = [];
+    for (let i = 0; i < under.length - 1; i++) {
+      const [za, ya] = under[i],
+        [zb, yb] = under[i + 1];
+      for (const z of [za, ...rings.map((r) => r.z).filter((q) => q < za && q > zb)])
+        wall.push([z, ya + ((yb - ya) * (za - z)) / (za - zb)]);
+    }
+    wall.push(under.at(-1));
+    for (let i = 0; i < wall.length - 1; i++) {
+      const [za, ya] = wall[i],
+        [zb, yb] = wall[i + 1];
+      quad(
+        d,
+        [side * rootX, ya, za],
+        [side * rootX, yb, zb],
+        [side * rootX, foot(zb), zb],
+        [side * rootX, foot(za), za],
+        paint,
+        [side, 0, 0],
+      );
+    }
+    sheet(
+      d,
+      [
+        [side * rootX, under[0][1], rootLead],
+        [side * rootX, foot(rootLead), rootLead],
+        [side * (bodyHalfWidth(rootLead, under[0][1]) - 0.03), under[0][1], rootLead],
+      ],
+      paint,
+      [0, 0, 1],
+    );
+    const trailY = under.at(-1)[1],
+      runoutZ = rootTrail - 0.85,
+      runoutY = (trailY + foot(rootTrail)) / 2 - 0.05,
+      runout = [side * (bodyHalfWidth(runoutZ, runoutY) - 0.03), runoutY, runoutZ],
+      trailOut = [side * rootX, trailY, rootTrail];
+    sheet(d, [trailOut, [side * rootX, foot(rootTrail), rootTrail], runout], paint, [
+      side,
+      0,
+      -0.3,
+    ]);
+    sheet(
+      d,
+      [trailOut, runout, [side * (bodyHalfWidth(rootTrail, trailY) - 0.03), trailY, rootTrail]],
+      paint,
+      [0, 1, 0],
     );
     for (const [j, a, b, source] of [
       [0, 0, 2, 'flapPosition'],
@@ -742,24 +855,37 @@ export function buildAV8B(s) {
     for (let i = 0; i < ws.length - 1; i++) {
       const a = ws[i],
         b = ws[i + 1];
-      for (const f of [0.28, 0.58]) {
+      // Panel lines along the upper skin's two ridges, a quarter and three quarters of the way
+      // back on the fixed chord, where `wing` puts the full and 0.52 section heights. They were
+      // drawn at the full height between the ridges, so they hovered 2-8 cm above the skin.
+      for (const [f, height] of [
+        [0.18, 1],
+        [0.54, 0.52],
+      ]) {
         const za = a[2] + (a[3] - a[2]) * f,
           zb = b[2] + (b[3] - b[2]) * f;
         d.rod(
-          [side * a[0], a[1] + a[4] + 0.003 + 0.13 * (za - 1.62), za],
-          [side * b[0], b[1] + b[4] + 0.003 + 0.13 * (zb - 1.62), zb],
+          [side * a[0], a[1] + a[4] * height + 0.002 + 0.13 * (za - 1.62), za],
+          [side * b[0], b[1] + b[4] * height + 0.002 + 0.13 * (zb - 1.62), zb],
           0.002,
           dark,
         );
       }
     }
-    // LERX upper shoulder, with the intake opening kept clear.
+    // LERX upper shoulder, with the intake opening kept clear. Its root runs in just under the
+    // canopy shoulder's skin and on under the spine (it used to end 0.48 m out, clear of both),
+    // and its trailing edge ends 3 cm inside the wing's leading edge (it stood 2-6 cm above it,
+    // a slit of sky from ahead and below).
     wing(
       d,
       [
-        [side * 0.48, 2.8, 3.3, 1.62, 0.06],
-        [side * 0.92, 2.74, 3.2, 1.54, 0.06],
-        [side * 1.18, 2.66, 2.64, 1.46, 0.05],
+        [0, 2.777, 2.5, 1.59, 0.06],
+        [side * 0.14, 2.777, 2.56, 1.59, 0.06],
+        [side * 0.3, 2.777, 3.0, 1.59, 0.06],
+        [side * 0.36, 2.777, 3.2, 1.59, 0.06],
+        [side * 0.48, 2.77, 3.3, 1.584, 0.06],
+        [side * 0.92, 2.672, 3.2, 1.502, 0.06],
+        [side * 1.18, 2.613, 2.64, 1.454, 0.05],
       ],
       upper,
     );
@@ -770,15 +896,38 @@ export function buildAV8B(s) {
       [side * 2.123, 1.43, -6.28, -6.76, 0.03],
     ].map(([x, y, a, b, h]) => [x, y + tailDrop(-5.4), a, b, h]);
     hinge(root, `AV8-stabilator-${side}`, tails, paint, bindings, 'pitchInput', side * 0.3);
-    // Clean underside lift-improvement strakes, without optional gun pods or stores.
-    const strake = [
-      [side * 0.4, 1.1, 2.1],
-      [side * 0.4, 0.6, 1.0],
-      [side * 0.4, 0.55, -1.55],
-      [side * 0.4, 0.91, -2.3],
-    ];
-    sheet(d, strake, paint, [side, 0, 0]);
-    outline(d, strake, 0.012, paint);
+    // Clean underside lift-improvement strakes, without optional gun pods or stores: thin fences
+    // on the belly's lower corners where the pods would mount, from behind the nose-gear bay to
+    // just ahead of the main wheels (side and underside photographs), canted a little outboard
+    // and rooted inside the skin. They used to be flat plates 4.4 m long, running past the main
+    // gear to the speed brake and hanging 0.1-0.2 m clear of the belly. [z, y] outline; the
+    // faces' x and the fence's half thickness depend on height alone, so each face is flat.
+    const strakeRoot = (z) => bodyY(z, 0.4, true) + 0.05,
+      strake = [
+        [2.1, strakeRoot(2.1)],
+        [-0.25, strakeRoot(-0.25)],
+        [-0.15, 0.82],
+        [1.55, 0.97],
+      ],
+      strakeFace = (out) =>
+        strake.map(([z, y]) => [
+          side * (0.4 + 0.14 * (1.3 - y) + out * (0.016 - 0.018 * (1.3 - y))),
+          y,
+          z,
+        ]),
+      strakeOuter = strakeFace(1),
+      strakeInner = strakeFace(-1),
+      strakeMid = [0, 1].map((n) => strake.reduce((sum, p) => sum + p[n] / strake.length, 0));
+    sheet(d, strakeOuter, paint, [side, 0, 0]);
+    sheet(d, strakeInner, paint, [-side, 0, 0]);
+    for (let i = 1; i < strake.length; i++) {
+      const j = (i + 1) % strake.length;
+      quad(d, strakeOuter[i], strakeOuter[j], strakeInner[j], strakeInner[i], paint, [
+        0,
+        (strake[i][1] + strake[j][1]) / 2 - strakeMid[1],
+        (strake[i][0] + strake[j][0]) / 2 - strakeMid[0],
+      ]);
+    }
     // Operator titles (MARINES, ARMADA, MARINA) are livery markings, not geometry.
     d.text('RESCUE', [side * 0.43, 2.3, 4.4], 0.065, (side * Math.PI) / 2, dark);
     for (const z of [4.3, 4.9]) d.box([0.009, 0.03, 0.29], [side * 0.4, 1.91, z], dark);
@@ -793,15 +942,19 @@ export function buildAV8B(s) {
   // Single fin, with finite-thickness surfaces and a separately hinged rudder. A low dorsal
   // fillet runs into a leading edge swept about 50 deg (3-view), and the tip stays at 3.55 m
   // while the root follows the drooping tail, so the fin stands taller above the body.
-  const fin = [
-    [0, 2.3 + tailDrop(-3.55), -3.55],
-    [0, 2.31 + tailDrop(-4.85), -4.85],
-    [0, 2.56 + tailDrop(-5.15), -5.15],
-    [0, 3.47, -6.42],
-    [0, 3.55, -6.6],
-    [0, 3.55, -6.91],
-    [0, 2.03 + tailDrop(-6.57), -6.57],
-  ];
+  // The fillet rises out of the spine and the fin's foot follows the crown 3 cm inside it. As
+  // one straight edge from nose to stern the foot stood 1-10 cm above the spine under the fillet.
+  const spine = (z) => bodyRing(z)[0][1] - 0.03,
+    fin = [
+      [0, spine(-3.55), -3.55],
+      [0, 2.31 + tailDrop(-4.85), -4.85],
+      [0, 2.56 + tailDrop(-5.15), -5.15],
+      [0, 3.47, -6.42],
+      [0, 3.55, -6.6],
+      [0, 3.55, -6.91],
+      [0, 2.03 + tailDrop(-6.57), -6.57],
+      ...[-6, -5.41, -4.6, -3.62].map((z) => [0, spine(z), z]),
+    ];
   for (const side of [-1, 1])
     sheet(
       d,
@@ -857,6 +1010,8 @@ export function buildAV8B(s) {
       h = x === 0 ? 1.32 : 1.74;
     gd.rod([x, h, z + 0.19], [x, r, z], x === 0 ? 0.05 : 0.029, metal);
     gd.rod([x, h - 0.15, z + 0.48], [x, r + 0.13, z], 0.024, metal);
+    // The twin main wheels ride one axle through the leg (they stood 7 cm either side of it).
+    if (name === 'main') gd.rod([x - 0.21, r, z], [x + 0.21, r, z], 0.035, metal);
     for (const dx of name === 'main' ? [-0.21, 0.21] : [0]) {
       gd.add(new T.CylinderGeometry(r, r, 0.17, 24).rotateZ(Math.PI / 2), rubber, [x + dx, r, z]);
       for (const side of [-1, 1])
@@ -866,10 +1021,13 @@ export function buildAV8B(s) {
           z,
         ]);
     }
+    // The outrigger pod is let 1 cm into the wing's lower skin and each door runs up into what
+    // it hangs from, the pod or the belly. The pods hung 3 cm under the wing and the doors
+    // stood 4-10 cm clear of everything.
     if (x !== 0) {
-      ellipsoid(d, [x, 1.76, z + 0.2], [0.13, 0.14, 0.64], paint, 16);
-      gd.box([0.025, 0.52, 0.23], [x + 0.1, 1.35, z + 0.06], paint);
-    } else gd.box([0.025, 0.45, 0.55], [0.2, 0.95, z + 0.12], paint);
+      ellipsoid(d, [x, 1.8, z + 0.2], [0.13, 0.14, 0.64], paint, 16);
+      gd.box([0.025, 0.67, 0.23], [x + 0.1, 1.425, z + 0.06], paint);
+    } else gd.box([0.025, 0.6, 0.55], [0.2, 1.025, z + 0.12], paint);
     gd.finish();
     bindings.push(
       { node: g.name, source: 'gear', property: 'position', axis: 'y', scale: -0.9, offset: 0.9 },
@@ -878,21 +1036,28 @@ export function buildAV8B(s) {
   }
   // Rounded tail-cone bullet (pitch/yaw reaction-control housing) closing the boom.
   ellipsoid(d, [0, 1.75 + tailDrop(-7.2), -7.2], [0.15, 0.17, 0.12], paint, 16);
-  // Spine vents and access lines are geometric, not photograph textures.
-  for (let j = 0; j < 7; j++)
-    d.box([0.29, 0.012, 0.035], [0, 2.23 + tailDrop(-3.8), -3.6 - j * 0.07], dark);
-  for (const z of [-0.3, -3.5])
+  // Spine vents and access lines are geometric, not photograph textures. Each vent is let into
+  // the crown at its own station; at one height the aft ones stood clear of the falling spine.
+  for (let j = 0; j < 7; j++) {
+    const z = -3.6 - j * 0.07;
+    d.box([0.29, 0.012, 0.035], [0, bodyRing(z)[0][1] - 0.003, z], dark);
+  }
+  // Blade antennas stand 0.2 m out of the spine, their feet inside its skin. They were set at
+  // fixed heights: the aft one hung 0.2 m above the drooped boom, the forward one was half buried.
+  for (const z of [-0.3, -3.5]) {
+    const crown = (q) => bodyRing(q)[0][1];
     sheet(
       d,
       [
-        [0, 2.46 + tailDrop(z), z],
-        [0, 2.71 + tailDrop(z), z - 0.04],
-        [0, 2.65 + tailDrop(z), z - 0.22],
-        [0, 2.4 + tailDrop(z), z - 0.28],
+        [0, crown(z) - 0.03, z],
+        [0, crown(z) + 0.2, z - 0.04],
+        [0, crown(z) + 0.15, z - 0.22],
+        [0, crown(z - 0.28) - 0.03, z - 0.28],
       ],
       upper,
       [1, 0, 0],
     );
+  }
   d.finish();
   const { stations: controlStations, ...interior } = av8Cockpit(root, {
     paint,

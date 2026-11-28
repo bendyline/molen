@@ -81,6 +81,7 @@ const GUIDE_ORDER = [
   'project',
   'browser-mount',
   'input',
+  'controllers',
   'navigation',
   'vehicle-console',
   'markers',

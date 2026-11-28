@@ -1,0 +1,56 @@
+{
+  "format": "molen/matgraph@1",
+  "size": [256, 256],
+  "seed": 205,
+  "nodes": [
+    {
+      "id": "surround",
+      "type": "bricks",
+      "params": { "rows": 1, "cols": 1, "mortarWidth": 0.07, "offset": 0 }
+    },
+    {
+      "id": "bars",
+      "type": "bricks",
+      "params": { "rows": 2, "cols": 2, "mortarWidth": 0.035, "offset": 0 }
+    },
+    {
+      "id": "frame",
+      "type": "blend",
+      "inputs": { "a": "surround", "b": "bars" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "panes",
+      "type": "ramp",
+      "input": "frame",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#eeece6" },
+          { "t": 0.5, "color": "#eeece6" },
+          { "t": 0.56, "color": "#4a6175" },
+          { "t": 1, "color": "#4a6175" }
+        ]
+      }
+    },
+    { "id": "sheen", "type": "gradient", "params": { "kind": "linear", "angleDeg": 55 } },
+    {
+      "id": "sheen-soft",
+      "type": "levels",
+      "input": "sheen",
+      "params": { "outMin": 0.9, "outMax": 1 }
+    },
+    {
+      "id": "out",
+      "type": "blend",
+      "inputs": { "a": "panes", "b": "sheen-soft" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "rough",
+      "type": "levels",
+      "input": "frame",
+      "params": { "outMin": 0.62, "outMax": 0.07 }
+    }
+  ],
+  "outputs": { "baseColor": "out", "roughness": "rough" }
+}

@@ -319,15 +319,45 @@ export function buildCirrus(s) {
       ],
       paint,
     );
+    // Flap hinge brackets: each arm runs on up its own line into the wing, 0.1 m ahead of the
+    // hinge (they began 4 cm under the trailing edge, joined to nothing).
     for (const x of [1.01, 2.15, 3.31]) {
-      d.rod([side * x, y(x) - 0.04, hinge(x)], [side * x, y(x) - 0.14, te(x) + 0.05], 0.01, metal);
+      const rise = (0.1 * 0.1) / (hinge(x) - te(x) - 0.05);
+      d.rod(
+        [side * x, y(x) - 0.04 + rise, hinge(x) + 0.1],
+        [side * x, y(x) - 0.14, te(x) + 0.05],
+        0.01,
+        metal,
+      );
     }
+    // The wing's upper skin at chord fraction u (leading edge to flap hinge): its ridges lie at
+    // 25 % and 75 %.
+    const skinTop = (x, u) => {
+      const h = 0.1 - ((x - 0.52) * 0.025) / (3.28 - 0.52);
+      return (
+        y(x) +
+        (u < 0.25
+          ? (h * u) / 0.25
+          : u < 0.75
+            ? h * (1 - (u - 0.25) * 0.96)
+            : (h * 0.52 * (1 - u)) / 0.25)
+      );
+    };
+    // Fuel filler cap let into the upper skin (it stood 1 cm over it).
     d.add(new T.CylinderGeometry(0.045, 0.045, 0.008, 16), metal, [
       side * 2.65,
-      y(2.65) + 0.07,
+      skinTop(2.65, (le(2.65) - 0.28) / (le(2.65) - hinge(2.65))) + 0.003,
       0.28,
     ]);
-    d.box([0.22, 0.008, 0.6], [side * 0.8, y(0.8) + 0.058, -0.13], dark);
+    // Wing walk laid on the upper skin's two aft facets, from 63 % of the chord to just short of
+    // the flap hinge (it was a flat plank that hung up to 5 cm over the falling skin and on over
+    // the flap).
+    const walk = (x, u) => [side * x, skinTop(x, u) + 0.005, le(x) - u * (le(x) - hinge(x))];
+    for (const [u0, u1] of [
+      [0.63, 0.75],
+      [0.75, 0.96],
+    ])
+      quad(d, walk(0.69, u0), walk(0.91, u0), walk(0.91, u1), walk(0.69, u1), dark, [0, 1, 0]);
     const lamp = [side * 5.67, y(5.67), le(5.67) - 0.01];
     d.box([0.17, 0.04, 0.02], lamp, dark);
     for (const dx of [-0.05, 0, 0.05])

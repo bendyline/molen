@@ -1,0 +1,59 @@
+{
+  "format": "molen/controller@1",
+  "id": "ch-pro-pedals",
+  "name": "CH Products Pro Pedals",
+  "maker": "CH Products",
+  "kind": "pedals",
+  "match": [
+    {
+      "vendor": "068e",
+      "product": "00f2"
+    }
+  ],
+  "controls": [
+    {
+      "id": "left-toe-brake",
+      "label": "Left toe brake",
+      "type": "pedal",
+      "usage": "x",
+      "role": "brake-left"
+    },
+    {
+      "id": "right-toe-brake",
+      "label": "Right toe brake",
+      "type": "pedal",
+      "usage": "y",
+      "role": "brake-right"
+    },
+    {
+      "id": "rudder-pedals",
+      "label": "Rudder pedals",
+      "type": "pedal",
+      "usage": "z",
+      "rest": "center",
+      "role": "yaw"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://chproducts.com/Pro-Pedals-v13-d-716.html",
+    "https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1332444",
+    "https://linux-hardware.org/?probe=0131299a9e&log=input_devices",
+    "https://gitlab.com/flightgear/fgdata/-/blob/next/Input/Joysticks/CH/pro-pedals-usb.xml",
+    "https://raw.githubusercontent.com/systemd/systemd/main/hwdb.d/60-input-id.hwdb",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-ids.h",
+    "https://github.com/domdavis/ch-products-elite-map/issues/18",
+    "https://www.dosdays.co.uk/media/chproducts/pro_pedals_manual.pdf",
+    "https://linux-hardware.org/?id=usb:068e-0501"
+  ],
+  "notes": "Id: the physical CH Pro Pedals USB enumerates as 068e:00f2. usb.ids names 00f2 'Flight Sim Pedals', but the kernel calls it USB_DEVICE_ID_CH_PRO_PEDALS, systemd hwdb tags 068E:00F2 as 'CH Products Pro Pedals', and Windows PnP shows 'CH Pro Pedals USB Hardware' USB\\VID_068E&PID_00F2. usb.ids also lists 0501 'CH Pro Pedals' (a driver-aggregator INF listing also has PID_0501), but linux-hardware.org has no probes of 0501. Treat 0501 as a possible variant id only. evtest of 00f2 ('CH PRODUCTS CH PRO PEDALS USB '): ABS_X, ABS_Y and ABS_Z, 0..255 with flat 15, no buttons. At rest X = 0, Y = 7 and Z = 131, so the toe brakes rest at the minimum (-1 in the Gamepad API, +1 fully pressed) and the rudder rests at centre. CH's spec says X and Y are the left and right toe brakes and Z is the rudder, and FlightGear binds axis 0 left brake, 1 right brake, 2 rudder. The CH manual describes a legacy 'combined mode' (merged with a CH USB stick through CH software). With CH Control Manager in mapped mode the pedals can be hidden behind virtual 068e:c0xx devices. The browserName is inferred from the Linux name, and the device may report a trailing space."
+}

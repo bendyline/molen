@@ -416,7 +416,9 @@ export function buildBonanza(s) {
         [0.75, 0.92],
       ])
         quad(d, walk(0.64, u0), walk(0.88, u0), walk(0.88, u1), walk(0.64, u1), dark, [0, 1, 0]);
-      d.rod([-0.54, 0.62, -1.46], [-0.8, 0.31, -1.48], 0.015, metal);
+      // Boarding step: its strut runs up through the belly skin under the cabin floor (the top
+      // used to stop 5 cm outside the skin).
+      d.rod([-(halfWidth(-1.46, 0.7) - 0.05), 0.7, -1.46], [-0.8, 0.31, -1.48], 0.015, metal);
       d.box([0.25, 0.025, 0.12], [-0.88, 0.31, -1.48], dark);
     }
     wing(
@@ -594,8 +596,11 @@ export function buildBonanza(s) {
     scale: 0.35,
   });
   d.add(new T.CylinderGeometry(0.025, 0.025, 0.036, 12), d.red, [0, 2.5982, -4.83]);
-  d.rod([0, 2.05, -0.4], [0, 2.34, -0.64], 0.008, paint);
-  d.rod([0, 1.91, -1.5], [0, 2.09, -1.65], 0.006, paint);
+  // Roof antennas rooted in the crown skin (their bases used to stand 3-5 cm over the roof), and
+  // no deeper: the headliner lies 12 mm under the skin.
+  const crown = (z) => ringAt(z)[0][1];
+  d.rod([0, crown(-0.4) - 0.002, -0.4], [0, 2.34, -0.64], 0.008, paint);
+  d.rod([0, crown(-1.5) - 0.002, -1.5], [0, 2.09, -1.65], 0.006, paint);
   for (const side of [-1, 1]) {
     ellipsoid(d, [side * 0.22, 1.42, 2.606], [0.14, 0.085, 0.016], dark, 16);
     d.rod([side * 0.29, 0.66, 1.67], [side * 0.31, 0.52, 1.43], 0.024, metal);

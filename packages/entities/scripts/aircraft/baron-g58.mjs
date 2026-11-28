@@ -435,7 +435,9 @@ export function buildBaron(s) {
       );
       for (const z of [-1.24, -1.51])
         d.box([0.02, 0.04, 0.08], [-halfWidth(z, 1.25) - 0.007, 1.25, z], metal);
-      d.rod([-0.54, 0.62, -1.46], [-0.8, 0.31, -1.48], 0.015, metal);
+      // Boarding step: its strut runs up through the belly skin under the cabin floor (the top
+      // used to stop 5 cm outside the skin).
+      d.rod([-(halfWidth(-1.46, 0.7) - 0.05), 0.7, -1.46], [-0.8, 0.31, -1.48], 0.015, metal);
       d.box([0.25, 0.025, 0.12], [-0.88, 0.31, -1.48], dark);
     }
     const y = (x) => 0.9 + Math.abs(x) * Math.tan(Math.PI / 30),
@@ -575,11 +577,15 @@ export function buildBaron(s) {
       );
     const leTail = (x) => -3.82 - Math.abs(x) * 0.11,
       teTail = (x) => -5.08 + Math.abs(x) * 0.06;
+    // Outboard of the elevator's end rib the tip runs the full chord. Its trailing edge used to
+    // sweep from the hinge line at the elevator's end out to the tip, which left a wedge of
+    // daylight up to 17 cm wide beside the elevator.
     wing(
       d,
       [
         [0, 1.27, leTail(0), -4.34, 0.06],
         [side * 2.26, 1.27, leTail(2.26), -4.34, 0.036],
+        [side * 2.27, 1.27, leTail(2.27), teTail(2.27) + 0.02, 0.036],
         [side * 2.4257, 1.27, leTail(2.4257) - 0.06, teTail(2.4257) + 0.08, 0.02],
       ],
       paint,
@@ -660,8 +666,11 @@ export function buildBaron(s) {
     scale: 0.35,
   });
   d.add(new T.CylinderGeometry(0.025, 0.025, 0.036, 12), d.red, [0, 2.9538, -5.1]);
-  d.rod([0, 2.11, -0.4], [0, 2.4, -0.64], 0.008, paint);
-  d.rod([0, 1.91, -1.5], [0, 2.09, -1.65], 0.006, paint);
+  // Roof antennas rooted in the crown skin (their bases used to stand 2-4 cm over the roof), and
+  // no deeper: the headliner lies 12 mm under the skin.
+  const crown = (z) => ringAt(z)[0][1];
+  d.rod([0, crown(-0.4) - 0.002, -0.4], [0, 2.4, -0.64], 0.008, paint);
+  d.rod([0, crown(-1.5) - 0.002, -1.5], [0, 2.09, -1.65], 0.006, paint);
   const enginePoints = [],
     rotors = [];
   for (const [index, side] of [
@@ -782,7 +791,9 @@ export function buildBaron(s) {
       dd = detailKit(g, g.name),
       h = top - r,
       sx = Math.sign(x);
-    dd.rod([0, 0, 0], [0, -h, 0], 0.03, metal);
+    // A main leg runs on past its pivot into the wing (it used to stop 4 cm under the lower
+    // skin); stowed, that stub lies outboard inside the wing.
+    dd.rod([0, x ? 0.055 : 0, 0], [0, -h, 0], 0.03, metal);
     dd.rod([0, -0.18, -0.08], [0, -h + 0.1, 0], 0.018, dark);
     dd.add(new T.CylinderGeometry(r, r, 0.13, 24).rotateZ(Math.PI / 2), rubber, [0, -h, 0]);
     for (const side of [-1, 1])

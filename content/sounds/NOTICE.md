@@ -140,11 +140,9 @@ loudness-normalized and re-encoded as MP3 by `tools/build.mjs`.
 | [screeching tyres / tires](https://freesound.org/people/johnnydekk/sounds/614627/) | johnnydekk | freesound | `aircraft.touchdown.tire` |
 | [Windshield wipers, slow #2](https://bigsoundbank.com/windshield-wipers-slow-2-s3111.html) | Joseph SARDIN & Axeline T. | bigsoundbank | `vehicle.wiper.sweep` |
 | [Sliding Doors](https://freesound.org/people/SwagMuffinPlus/sounds/176146/) | SwagMuffinPlus | freesound | `vehicle.door.slide` |
-| [PLANE_CESSNA152_STARTING_TAXING_GRASS.wav](https://freesound.org/people/keng-wai-chane-chick-te/sounds/443290/) | keng-wai-chane-chick-te | freesound | `aircraft.piston.flat`, `aircraft.piston.flat.idle`, `aircraft.start.piston` |
+| [PLANE_CESSNA152_STARTING_TAXING_GRASS.wav](https://freesound.org/people/keng-wai-chane-chick-te/sounds/443290/) | keng-wai-chane-chick-te | freesound | `aircraft.piston.flat.idle`, `aircraft.start.piston` |
 | [PLANE_CESSNA152_FLIGHT.wav](https://freesound.org/people/keng-wai-chane-chick-te/sounds/444940/) | keng-wai-chane-chick-te | freesound | `aircraft.piston.flat.cabin` |
 | [BI-PLANE TAXI.wav](https://freesound.org/people/LOVEBURD/sounds/329615/) | LOVEBURD | freesound | `aircraft.piston.radial` |
-| [Single-Engine Turboprop KODIAK 100 landing log logo airstrip kenia.mp3](https://freesound.org/people/Marschal/sounds/696394/) | Marschal | freesound | `aircraft.turboprop` |
-| [airplane prop Dash-8 taxi and stop.flac](https://freesound.org/people/kyles/sounds/637148/) | kyles | freesound | `aircraft.turboprop.large` |
 | [ATR Engine noise inside the cabin](https://freesound.org/people/StaneStane/sounds/834221/) | StaneStane | freesound | `aircraft.turboprop.cabin` |
 | [Airplane cabin ambience / atmosphere Airbus A330-300](https://freesound.org/people/FillSoko/sounds/456092/) | FillSoko | freesound | `aircraft.turbofan.cabin` |
 | [F16 fighter jet start up.aif](https://freesound.org/people/ikbenraar/sounds/322178/) | ikbenraar | freesound | `aircraft.fighter.idle` |
@@ -231,7 +229,6 @@ loudness-normalized and re-encoded as MP3 by `tools/build.mjs`.
 | [Jet exhaust roar (broadband mixing noise)](tools/synth.mjs) | Molen contributors | molen | `aircraft.jet.roar` |
 | [Afterburner rumble and crackle](tools/synth.mjs) | Molen contributors | molen | `aircraft.jet.reheat` |
 | [Small gas turbine whine (turboshaft or turboprop)](tools/synth.mjs) | Molen contributors | molen | `aircraft.turbine.small` |
-| [Propeller blade-pass buzz](tools/synth.mjs) | Molen contributors | molen | `aircraft.prop.buzz` |
 | [Airflow over an airframe](tools/synth.mjs) | Molen contributors | molen | `aircraft.wind` |
 | [Wind noise on a car body at speed](tools/synth.mjs) | Molen contributors | molen | `vehicle.wind` |
 | [Tire roar on asphalt](tools/synth.mjs) | Molen contributors | molen | `vehicle.tire.asphalt` |
@@ -243,3 +240,6 @@ loudness-normalized and re-encoded as MP3 by `tools/build.mjs`.
 | [Electric traction motor hum](tools/synth.mjs) | Molen contributors | molen | `rail.traction.hum` |
 | [Bicycle tires rolling on pavement](tools/synth.mjs) | Molen contributors | molen | `vehicle.bicycle.tire` |
 | [hawk jets.wav](https://freesound.org/people/Vax6131/sounds/105222/) | Vax6131 | freesound | `aircraft.turbofan.thrust` |
+| [DR0000_0029.mp3](https://freesound.org/people/drewkelly/sounds/127095/) | drewkelly | freesound | `aircraft.piston.flat` |
+| [Turbo Commander 690 Takeoff L to R](https://freesound.org/people/highflyer500/sounds/502671/) | highflyer500 | freesound | `aircraft.turboprop` |
+| [ATR 72 (AT72) plane flyby at 300 m altitude landing towards airport](https://freesound.org/people/Hoscalegeek/sounds/315660/) | Hoscalegeek | freesound | `aircraft.turboprop.large` |

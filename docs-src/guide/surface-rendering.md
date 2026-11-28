@@ -318,13 +318,28 @@ await surfaces.setOptions({
   land use. This covers office loops and small entrance courts without paving an entire property.
   Faces must be 80–12,000 square units and no more than 240 units across. Junctions tolerate up to
   0.6 units of source simplification error; larger gaps and clipped tile boundaries remain open.
-  Tagged driveways, alleys, unpaved roads, bridges,
+  Tagged driveways, alleys, unpaved roads, alleys a style draws unpaved, bridges,
   tunnels and other road layers do not supply inference geometry.
 - Inferred areas are clipped to the site or tile and cut around buildings, water, existing parking,
   and mapped vegetation, playgrounds and sports fields. New loop fills also exclude residential
   land use. This is a visual inference, not surveyed parking geometry; disable `inferParking` to
   use only mapped lots. Large unclassified buildings can still be mistaken for commercial premises,
   and repeated aisle patterns can occur in residential developments too.
+- `unpavedAlleys: true` on a style draws residential back alleys as dirt lanes, with wheel ruts
+  and ragged edges, for regions where most alleys are unpaved (the world explorer sets it for
+  Yuma). Few tiles say which service road is an alley: the Protomaps basemap keeps OpenStreetMap's
+  `service` subtype only on railways and carries no `surface`, so an alley, a driveway and a
+  parking aisle all arrive as an unnamed `service` line. Each 8 m of such a lane is judged from
+  what lies around it: a street roughly parallel on each side and the two at most 170 m apart, or
+  one such street with homes on both sides of the lane; footprints of homes or residential land
+  beside it; and no commercial, school, parking or similar land, no large footprint, and no
+  parallel aisle within 25 m. Short flips are smoothed away, and an apron past the edge of a
+  street the alley leaves stays paved. A lane tagged `service=alley` skips the parallel-street
+  test; a named lane, or one tagged `driveway`, `parking_aisle` or a hard `surface`, is never an
+  alley, and a lane with nothing mapped around it stays paved. A tile holds only its own piece of
+  a lane that crosses its edge, and judges it from what lies near it, so neighboring tiles mostly
+  agree where they meet; over central Yuma about 4% of those crossings still change surface at
+  the tile edge. Off by default.
 - Circa 1910 uses earth-colored roads, narrower inferred widths, and wheel tracks. Its defaults
   omit road paint, sidewalks, signals, streetlights, parking stripes, and modern parked cars.
   It retains the **present-day map layout and buildings**; this is an art treatment rather than
@@ -617,6 +632,47 @@ Both passes run on the main thread in slices of about 2 ms, so a tile arriving u
 camera does not hold a frame. A town tile's earthworks take 3 to 10 ms in all; an
 interchange and its surroundings, 10 to 60 ms a tile, and the densest in Seattle 300 ms. A
 grading that no tile still waits for stops.
+
+## Street widths
+
+Most basemaps keep a road's class and drop its width and lane count, so a street is drawn as
+wide as its class: every trunk road 12 m and four lanes, every residential street 6 m, with a
+sidewalk where the frontage is built up. Where streets are narrower than that, the houses along
+them end up standing in the road. Singaraja, Bali, is an example: its trunk road runs between
+walls about 13 m apart, and its kampung lanes are a few meters wide.
+
+`createTerrainPackageSemanticLayers` (and so `mountEarthView` and world explorer) fits each
+street the map gives no width to between the footprints that line it:
+
+- **Width.** Every 3 m along the street, the nearest wall is found on each side, and the asphalt
+  stops 0.6 m short of the nearer one. The street stays centered on its mapped line. Widths come
+  in whole meters, never narrower than a floor for the class: 6 m on a trunk or primary road,
+  5 m on a secondary road, 4.5 m on a tertiary road, 3 m on a residential street or living
+  street.
+- **Stretches.** A narrowing is held 12 m past the walls that need it, and a stretch shorter than
+  30 m takes its narrower neighbor's width, so a street does not change width lot by lot. A road
+  that changes width part way is drawn as pieces that meet end to end.
+- **Everything agrees.** The fitted width is written as the road's `width`, which the painter,
+  sidewalks, street furniture, traffic lanes, scatter and infill all read. A two-way street
+  fitted to a width that would read as three lanes (8.25 to 11.5 m) is drawn with two, not three
+  around a turning lane.
+- **Footprints still in the road.** Where the floor keeps the street wider than the gap, the
+  corners of a building that stand in the street are moved out to its edge. A building the mapped
+  line runs through is clipped. One that would lose half its area or more is dropped.
+
+Left as mapped: roads with a mapped `width` or `lanes`, bridges and the roads graded up to them,
+tunnels, roads on another `layer`, ramps, motorways, service roads, paths and rails. Buildings
+raised off the ground (skybridges, upper floors over an arcade) and tiles whose footprints are
+generalized are ignored.
+
+The fit runs on the graded tile in slices of about 2 ms, like the grading. Over Qualla's zoom-13
+tile of Singaraja it takes about 23 ms in all, and 21 ms for a zoom-15 tile there with every
+footprint. On that zoom-15 tile, the share of points along a street with a wall more than
+0.25 m into the carriageway fell from 20% to none on the trunk road, from 39% to 0.7% on
+residential streets and from 71% to 1.3% on living streets.
+
+`streetFit: false` turns it off; in world explorer, compare with `?streetFit=0`. The kernel
+functions are `withTerrainStreetsFitted` (in one go) and `withTerrainStreetsFittedSliced`.
 
 ## Tunnels
 

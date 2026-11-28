@@ -249,12 +249,40 @@ export function buildUH60(s) {
     ])
       outline(
         d,
-        a.map(([z, y]) => q(z, y)),
+        // Door seams keep to the flat of the side: it ends at the lines where the doors meet
+        // the roof shoulder and the belly corner. Drawn on to their full heights at the side's
+        // width, their tops and bottoms stood in the air off the rounded skin (the cockpit
+        // door's by 12 cm, beside the windscreen).
+        a.map(([z, y]) => {
+          const ring = skinRing(z);
+          return q(z, Math.min(ring[SIDE_TOP][1], Math.max(ring[SIDE_TOP + 1][1], y)));
+        }),
         0.004,
         trim,
       );
-    d.rod([side * 1.2, 2.15, 1.53], [side * 1.2, 2.1, -2.1], 0.018, metal);
-    d.rod([side * 1.2, 0.61, 1.55], [side * 1.2, 0.61, -2.1], 0.018, metal);
+    // Sliding-door tracks laid on the skin, bending with it at each frame: the upper one along
+    // the roof shoulder's lowest ridge, the lower one on the belly corner. As straight rods at
+    // x 1.2 the upper track hung 5 cm clear of the shoulder and the lower one left the tapering
+    // cabin behind the door.
+    const shoulder = (z) => skinRing(z)[SIDE_TOP - 1];
+    outline(
+      d,
+      [1.53, 1.0, -1.6, -2.1].map((z) => [
+        side * (shoulder(z)[0] + 0.013),
+        shoulder(z)[1] + 0.012,
+        z,
+      ]),
+      0.018,
+      metal,
+      false,
+    );
+    outline(
+      d,
+      [1.55, 1.0, -1.6, -2.1].map((z) => [side * (skinX(z, 0.61) + 0.018), 0.61, z]),
+      0.018,
+      metal,
+      false,
+    );
     for (const z of [2.6, 0.25])
       d.rod([sx(z, side) * 1.012, 1.15, z], [sx(z, side) * 1.012, 1.15, z + 0.17], 0.012, trim);
     for (const z of [2.46, 1.22, -0.85])
@@ -282,14 +310,23 @@ export function buildUH60(s) {
       outline(d, a, 0.004, trim);
     }
     // Operator titles (UNITED STATES ARMY and the like) are livery markings, not geometry.
-    d.rod([side * 1.2, 0.54, 1.53], [side * 1.43, 0.54, 0.2], 0.026, trim);
-    d.rod([side * 1.43, 0.54, 0.2], [side * 1.2, 0.54, -0.1], 0.026, trim);
+    // The step tube's two ends run 2 cm into the belly corner, under the cabin floor; they used
+    // to stop at x 1.2, 4 to 5 cm short of the rounded skin.
+    const stepFoot = (z) => [side * (skinX(z, 0.54) - 0.02), 0.54, z];
+    d.rod(stepFoot(1.53), [side * 1.43, 0.54, 0.2], 0.026, trim);
+    d.rod([side * 1.43, 0.54, 0.2], stepFoot(-0.1), 0.026, trim);
     // Main gear upper fairing and exposed oleo/drag brace, without auxiliary stores.
     beveledBox(d, [0.26, 0.22, 0.61], [side * 1.23, 0.88, 1.67], paint, 0.04);
     d.rod([side * 1.2, 0.9, 1.84], [side * 1.35382, 0.35, 1.14], 0.045, metal);
     d.rod([side * 1.12, 0.61, 2.15], [side * 1.35382, 0.33, 1.14], 0.031, paint);
     wheel(d, [side * 1.35382, 0.32, 1.14], 0.32, 0.254, rubber, metal, paint);
-    d.box([0.05, 0.05, 0.08], [side * 1.2, 2.15, 1.65], side < 0 ? d.green : d.red);
+    // Position light perched on the shoulder ridge ahead of the door track, its lower inner edge
+    // on the skin (the cabin's own wall, so it is not sunk through); it used to hang 4 cm clear.
+    d.box(
+      [0.05, 0.05, 0.08],
+      [side * (shoulder(1.65)[0] + 0.025), shoulder(1.65)[1] + 0.025, 1.65],
+      side < 0 ? d.green : d.red,
+    );
   }
   // Transmission fairing and paired T700 nacelles. Rounded crown over short upright flanks
   // (front photo), smooth-shaded; it narrows between the engines, which sit against it.
@@ -509,8 +546,13 @@ export function buildUH60(s) {
   const mast = group(root, 'UH60-mast', [0, 3.42, 0]);
   mast.rotation.x = (3 * Math.PI) / 180;
   const md = detailKit(mast, 'mast');
-  md.rod([0, -0.77, 0], [0, 0.03, 0], 0.085, metal);
+  // The mast runs 6 cm down into the fairing crown: its foot used to stop 4 cm over it, so the
+  // whole rotor stood clear of the airframe.
+  md.rod([0, -0.87, 0], [0, 0.03, 0], 0.085, metal);
   md.ring(0.24, 0.035, [0, -0.37, 0], metal, 'y');
+  // The swashplate is a plate on the mast with that ring as its rim; the bare ring hung round
+  // the mast on the pitch links alone.
+  md.add(new T.CylinderGeometry(0.225, 0.225, 0.04, 20), metal, [0, -0.37, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, 'UH60-main-hub');
@@ -543,7 +585,8 @@ export function buildUH60(s) {
   d.rod([0, 2.18, 2.4], [0, 2.61, 1.84], 0.01, paint);
   d.rod([0, 1.62, -5.3], [0, 2.08, -5.65], 0.012, paint);
   d.rod([0, 0.54, -3.4], [0, 0.18, -3.1], 0.012, trim);
-  d.box([0.055, 0.06, 0.055], [0, 2.59, -1.75], d.red);
+  // Beacon seated 1 cm into the fairing crown (2.50 m here); it used to hover 6 cm over it.
+  d.box([0.055, 0.06, 0.055], [0, 2.52, -1.75], d.red);
   // Windscreen wipers (front photo): pivoted low on each main pane a third of the way in from
   // its outer edge and parked up toward the centre post, an arm with the blade alongside it,
   // both lying 2-3 cm off the outside of the glass. The old arm ran inside the glazing to eye

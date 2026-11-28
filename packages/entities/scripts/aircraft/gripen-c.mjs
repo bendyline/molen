@@ -342,6 +342,28 @@ export function buildGripenC(s) {
       paint,
       [side, 0, 0],
     );
+    // Fillets close the crevices between the round fuselage and the flat inboard wall of the
+    // intake trunk, above and below, from the end of the splitter back to the body. The trunk
+    // only touched the fuselage at mid-height, so from above and below a slit of sky ran along
+    // it. The boundary-layer gap ahead of the fillets stays open.
+    for (const k of [0, 10]) {
+      const strip = [2.62, 2.1, 1.6, 1.06].map((z) => {
+        const f = (mouth[k][2] - z) / (mouth[k][2] - back[k][2]),
+          [x, y] = mouth[k].map((v, n) => v + (back[k][n] - v) * f),
+          [, w, b, t] = foreAt(z),
+          u = (2 * y - b - t) / (t - b);
+        return [
+          [side * (w * Math.sqrt(Math.max(0, 1 - u * u)) - 0.01), y, z],
+          [x + side * 0.005, y, z],
+        ];
+      });
+      for (let i = 0; i < strip.length - 1; i++)
+        quad(d, strip[i][0], strip[i][1], strip[i + 1][1], strip[i + 1][0], paint, [
+          0,
+          k ? -1 : 1,
+          0,
+        ]);
+    }
     wing(
       d,
       [
@@ -442,6 +464,30 @@ export function buildGripenC(s) {
       axis: 'x',
       scale: -0.26,
     });
+    // Canard root fairing: the body's shoulder carried forward along the intake's upper corner
+    // to the canard's leading edge, its outboard face 1.5 cm from the root rib, with the pivot
+    // shaft through both, then down onto the cowl at the lip. The canard's root used to hang
+    // 0.15 to 0.25 m above the cowl, meeting the body only at its trailing corner (and on the
+    // right not even there).
+    loft(
+      d,
+      [
+        [0.6, 0.9, 2.04, 1.9, 0.72, 1.95],
+        [1, 0.925, 2.13, 1.93, 0.72, 1.99],
+        [1.65, 0.925, 2.13, 1.89, 0.72, 1.96],
+        [2.75, 0.925, 2.13, 1.81, 0.74, 1.9],
+        [3, 0.925, 1.82, 1.79, 0.85, 1.86],
+      ].map(([z, outer, crest, foot, inner, heel]) => ({
+        z,
+        points: [
+          [side * outer, crest],
+          [side * outer, foot],
+          [side * inner, heel],
+        ],
+      })),
+      paint,
+    );
+    d.rod([side * 0.912, 2.1, 1.65], [side * 0.99, 2.1, 1.65], 0.022, dark);
     // Wingtip fairing only: missiles and drawing's weapons pylons are excluded.
     beveledBox(d, [0.04, 0.07, 1.37], [side * 4.18, 1.7, -3.81], paint, 0.01);
     // Hinge and rib lines lie on the fixed wing's surface; drawn at the crest height they floated
@@ -665,13 +711,26 @@ export function buildGripenC(s) {
     const g = group(root, `Gripen-gear-${name}`, [x, top, z]),
       gd = detailKit(g, g.name);
     gd.rod([0, 0, -0.13], [0, r - top, 0], 0.036, metal);
-    gd.rod([0, -0.05, -0.43], [0, r - top + 0.18, 0], 0.024, metal);
+    // Drag brace: the nose leg's runs up into the keel, the main legs' inboard into the lower
+    // fuselage corner (their upper ends used to stop in the air under the wing).
+    gd.rod(
+      name === 'nose' ? [0, -0.05, -0.43] : [-Math.sign(x) * 0.3, 0.12, -0.43],
+      [0, r - top + 0.18, 0],
+      0.024,
+      metal,
+    );
     if (name !== 'nose') {
       // Torque-link scissor ahead of the oleo, clear of the tyre.
       const leg = (f) => [0, (r - top) * f, -0.13 * (1 - f)],
-        knee = [0, (r - top) * 0.46, 0.1];
+        knee = [0, (r - top) * 0.46, 0.1],
+        doorX = x > 0 ? 0.15 : -0.15;
       gd.rod(leg(0.34), knee, 0.012, metal);
       gd.rod(knee, leg(0.56), 0.012, metal);
+      // The leg's trunnion arm cranks inboard and up into the fuselage side, and the door rides
+      // on the leg on two links. The upright leg used to end in the air under the wing, 0.2 m
+      // outboard of the body, with its door hanging beside it.
+      gd.rod(leg(0), [-Math.sign(x) * 0.32, 0.2, -0.13], 0.04, metal);
+      for (const f of [0.1, 0.32]) gd.rod(leg(f), [doorX, leg(f)[1], leg(f)[2]], 0.012, metal);
     }
     for (const off of name === 'nose' ? [-0.1, 0.1] : [0]) {
       gd.add(new T.CylinderGeometry(r, r, w, 24).rotateZ(Math.PI / 2), seam, [off, r - top, 0]);

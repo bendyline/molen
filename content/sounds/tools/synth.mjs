@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 // Generate molen.sounds' synthesized loops (in the engine repository): turbine whine, jet roar and
-// reheat, propeller buzz, wind on a body, tire and runway rumble, warning horns and electric
-// motors. Everything is computed from a fixed seed, so the same script always writes the same
-// bytes, and the output is the project's own work, dedicated CC0 like the rest of the pack.
+// reheat, wind on a body, tire and runway rumble, warning horns and electric motors. Everything
+// is computed from a fixed seed, so the same script always writes the same bytes, and the output
+// is the project's own work, dedicated CC0 like the rest of the pack.
+//
+// Keep tones inside broadband noise. A bare stack of exact harmonics (a propeller "blade-pass"
+// recipe tried in 2026-11) sounds like an electric buzzer, not a machine; recordings carry
+// propeller tone better.
 //
 // Every loop is exactly 2^18 samples at 44.1 kHz (5.94 s) and periodic by construction: noise is
 // shaped in the frequency domain over one period, and every tone completes whole cycles in it.
@@ -254,18 +258,6 @@ const RECIPES = {
         ],
         [noise(43, (f) => band(f, 400, 9000) * peak(f, 2600, 3, 5)), 0.45],
       ),
-  },
-  'prop-buzz': {
-    title: 'Propeller blade-pass buzz (fundamental near 80 Hz, pitch it with rpm)',
-    make: () => {
-      const f0 = whole(80);
-      const partials = [];
-      for (let h = 1; h <= 24; h++) partials.push([h, 1 / h ** 0.9]);
-      return mix(
-        [tone(f0, partials, { seed: 51, wobble: 0.004, wobbleCycles: 2 }), 1],
-        [noise(52, (f) => band(f, 60, 2500) * tilt(f, -3)), 0.25],
-      );
-    },
   },
   'wind-airframe': {
     title: 'Airflow over an airframe (broadband, slow swell)',

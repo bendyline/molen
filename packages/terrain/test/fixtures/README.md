@@ -29,5 +29,14 @@ in the terrain Human view. Source coordinates, clipped tile-edge geometry, build
 and land-use exclusions are retained. These fixtures exercise angled aisles, missing site
 boundaries, tile seams and enclosed access-road loops without fetching external data.
 
+`yuma-alleys.json` is a cropped semantic extract of zoom 15, x 5951, y 13234 from
+`examples/world-explorer/public/terrain/yuma/world.pmtiles` (2026-10-23 package): about 225 m
+around the point where the back alley north of East 30th Street meets South Arizona Avenue
+(32.67459, -114.61653), the lane behind 2940 S Arizona Ave the owner reported. Coordinates are
+normalized to the original tile, lines and land use are clipped to the crop, and buildings are
+kept whole where their centroid lies inside it. `tileSize` is the tile's width in meters and
+`mouth` the alley's end on the avenue. The regression checks that the alley is drawn as dirt
+behind the houses and keeps its paved apron at the avenue.
+
 © OpenStreetMap contributors; Protomaps Basemap. ODbL-1.0. See the source package's
 `LICENSES.md` and `SOURCES.json` for attribution and provenance.

@@ -414,9 +414,12 @@ export function buildF35A(s) {
       },
     ];
     loft(d, bump, paint, { caps: false });
+    // The shoulder sheet over the inlet starts on the forebody's own shoulder line. Its forward
+    // corner used to stand 0.2 m outboard of the skin beside the canopy, a pointed flap with
+    // sky between it and the fuselage.
     quad(
       d,
-      [side * 0.61, 2.4, 6.7],
+      [side * (fore[4].points[1][0] - 0.01), fore[4].points[1][1], fore[4].z],
       [side * 0.69, deck, 4.45],
       [side * 1.46, 2.2, 4.62],
       [side * 0.69, 2.27, 4.95],
@@ -698,11 +701,13 @@ export function buildF35A(s) {
     axisY,
     -4.44,
   ]);
+  // The spray bars run from inside the cone out through the liner. They stopped 3 cm short of
+  // both, so bars and flame-holder ring hung in the jet pipe touching nothing.
   for (let j = 0; j < 8; j++) {
     const a = (j * Math.PI) / 4;
     d.rod(
-      [Math.cos(a) * 0.14, axisY + Math.sin(a) * 0.14, -4.42],
-      [Math.cos(a) * 0.53, axisY + Math.sin(a) * 0.53, -4.42],
+      [Math.cos(a) * 0.08, axisY + Math.sin(a) * 0.08, -4.42],
+      [Math.cos(a) * 0.585, axisY + Math.sin(a) * 0.585, -4.42],
       0.014,
       dark,
     );
@@ -779,9 +784,11 @@ export function buildF35A(s) {
       r - top,
       0,
     ]);
+    // Each door hangs from the skin above it: the nose door's top is inside the keel, and the
+    // main doors run 3 cm into the wing root (they stopped 2.5 cm under it).
     gd.box(
-      [0.025, 0.54, name === 'nose' ? 0.7 : 0.8],
-      [name === 'right' ? -0.2 : 0.2, name === 'nose' ? -0.18 : -0.27, -0.18],
+      name === 'nose' ? [0.025, 0.54, 0.7] : [0.025, 0.6, 0.8],
+      [name === 'right' ? -0.2 : 0.2, name === 'nose' ? -0.18 : -0.24, -0.18],
       paint,
     );
     gd.finish();
@@ -816,6 +823,18 @@ export function buildF35A(s) {
     };
     return [x, y(a) + (y(b) - y(a)) * t + 0.008, z];
   };
+  // Half-breadth of the nose flank (the facet from the shoulder down to the chine) at a height.
+  const flankX = (y, z) => {
+    const i = Math.max(
+        0,
+        fore.findIndex((r, j) => j < fore.length - 1 && z <= r.z && z >= fore[j + 1].z),
+      ),
+      t = (fore[i].z - z) / (fore[i].z - fore[i + 1].z),
+      [p, q] = [1, 2].map((k) =>
+        fore[i].points[k].map((v, n) => v + (fore[i + 1].points[k][n] - v) * t),
+      );
+    return p[0] + ((q[0] - p[0]) * (p[1] - y)) / (p[1] - q[1]);
+  };
   for (const side of [-1, 1]) {
     outline(
       d,
@@ -845,7 +864,18 @@ export function buildF35A(s) {
         0.0035,
         edge,
       );
-    d.text('RESCUE', [side * 0.603, 2.13, 6.68], 0.065, (side * Math.PI) / 2, edge);
+    // The rescue stencil lies on the canted, tapering nose flank: laid back with the facet and
+    // turned along the taper, 5 mm proud. Upright at a fixed 0.603 m it stood 6 to 10 cm off
+    // the skin and cast its own shadow on it.
+    const stencil = d.text(
+      'RESCUE',
+      [side * (flankX(2.13, 6.68) + 0.005), 2.13, 6.68],
+      0.065,
+      side * (Math.PI / 2 - Math.atan((flankX(2.13, 6.53) - flankX(2.13, 6.83)) / 0.3)),
+      edge,
+    );
+    stencil.rotation.order = 'YXZ';
+    stencil.rotation.x = -Math.atan((flankX(2.1, 6.68) - flankX(2.16, 6.68)) / 0.06);
     outline(
       d,
       [

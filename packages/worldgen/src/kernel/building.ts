@@ -34,13 +34,14 @@ import type { MeshBufferBuilder } from './mesh-buffers';
 import { type PropPlacement, placeProps, type RidgeLine, yawForDirection } from './props';
 import { type BuildingRecipe, resolveBuildingRecipe, visibleProps } from './recipe';
 import type { Wing } from './rectangles';
-import { buildRoofDormers } from './roof-details';
+import { buildCrossGable, buildRoofDormers } from './roof-details';
 import {
   buildDeckRoof,
   buildFlatRoof,
   buildSkillionRoof,
   buildWingRoof,
   type RoofSurfaces,
+  ridgeInset,
   type WingRoofKind,
 } from './roofs';
 import { aspectSeed, type PackIdentity, sampleRange, unit01 } from './seed';
@@ -98,6 +99,8 @@ export interface BuildingGenerateInput {
   footprintOptions?: FootprintOptions;
   /** Render textured materials as vertex colors only (fewer mesh groups). */
   collapseMaterials?: boolean;
+  /** Material groups that stay textured through `collapseMaterials` (see `RecipeOptions`). */
+  keepMaterials?: ReadonlySet<string>;
   /** Budget fallback: retain roof shape and bounded facades; collapseMaterials defaults true. */
   simplified?: boolean;
   /** Generate real openings and storey metadata for lazy interiors laid out by this catalog. */
@@ -271,6 +274,8 @@ function wingRoofKind(recipe: BuildingRecipe): WingRoofKind | undefined {
   switch (recipe.roof.type) {
     case 'gable':
     case 'hip':
+    case 'half-hip':
+    case 'gablet':
     case 'pyramid':
     case 'shed':
     case 'mansard':
@@ -341,7 +346,10 @@ export function generateBuilding(
     input.request,
     analysis,
     input.tier,
-    { collapseMaterials: collapse },
+    {
+      collapseMaterials: collapse,
+      ...(input.keepMaterials !== undefined ? { keepMaterials: input.keepMaterials } : {}),
+    },
   );
   const outline = analysis.rectilinear
     ? analysis.localOutline.map((point) => toWorld(analysis.frame, point))
@@ -467,7 +475,11 @@ export function generateBuilding(
   const partyAxis = party !== undefined ? partyWallAxis(analysis, outline, party) : undefined;
   let kind = wingRoofKind(recipe);
   // Between party walls a roof is gabled: a hip would slope down onto the neighbours.
-  if (partyAxis !== undefined && kind === 'hip' && recipe.roof.partyRidge !== undefined)
+  if (
+    partyAxis !== undefined &&
+    (kind === 'hip' || kind === 'half-hip' || kind === 'gablet') &&
+    recipe.roof.partyRidge !== undefined
+  )
     kind = 'gable';
   const keepRoofShape = recipe.lodKeep.includes('roof-shape');
   const wings = analysis.wings.filter(
@@ -626,7 +638,36 @@ export function generateBuilding(
           dormerBudget,
         );
       }
-      if (kind === 'gable' || kind === 'hip') {
+      // One cross gable to a building, and only to one of a single wing. An L or a T has its
+      // cross wing already, and on its main wing's long wall the gable could stand where the
+      // other wing joins, inside that wing's roof.
+      if (
+        recipe.roof.crossGable !== undefined &&
+        usableWings.length === 1 &&
+        recipe.minHeight === 0 &&
+        !inRow
+      )
+        buildCrossGable(
+          kind,
+          {
+            wing: oriented,
+            frame: analysis.frame,
+            eave,
+            rise,
+            lowerRise: recipe.roof.lowerRise,
+            overhang: recipe.roof.overhang,
+            tier: geometryTier,
+            surfaces,
+            shedDirection,
+          },
+          recipe.roof.crossGable,
+          out,
+          // The pane comes with the facade's windows: a tier that draws none has a bare gable.
+          recipe.lodKeep.includes('facade-texture')
+            ? { slot: 'window', ref: recipe.parts.window.ref, color: recipe.parts.window.color }
+            : undefined,
+        );
+      {
         const along = oriented.longAxis === 'u';
         const a0 = along ? oriented.u0 : oriented.v0;
         const a1 = along ? oriented.u1 : oriented.v1;
@@ -634,10 +675,10 @@ export function generateBuilding(
         const b1 = along ? oriented.v1 : oriented.u1;
         const hd = (b1 - b0) / 2;
         const bc = (b0 + b1) / 2;
-        const hip = kind === 'hip';
-        if (!(hip && a1 - a0 <= 2 * hd * 1.15)) {
-          const r0 = hip ? a0 + hd : a0;
-          const r1 = hip ? a1 - hd : a1;
+        const inset = ridgeInset(kind, a1 - a0, hd);
+        if (inset !== undefined) {
+          const r0 = a0 + inset;
+          const r1 = a1 - inset;
           const yR = eave + hd * rise;
           const pa = toWorld(analysis.frame, along ? [r0, bc] : [bc, r0]);
           const pb = toWorld(analysis.frame, along ? [r1, bc] : [bc, r1]);

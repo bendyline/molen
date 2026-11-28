@@ -12,12 +12,28 @@ export interface NumberRange {
   max: number;
 }
 
-export type ArchRoofType = 'flat' | 'gable' | 'hip' | 'pyramid' | 'shed' | 'mansard' | 'gambrel';
+/**
+ * `half-hip` is a gable whose peak is clipped back to a small hip (a jerkinhead: Germany, the
+ * Alps, France). `gablet` is a hip roof with a little gable under each end of its ridge (a Dutch
+ * gable; East Asia's hip-and-gable).
+ */
+export type ArchRoofType =
+  | 'flat'
+  | 'gable'
+  | 'hip'
+  | 'half-hip'
+  | 'gablet'
+  | 'pyramid'
+  | 'shed'
+  | 'mansard'
+  | 'gambrel';
 
 export const ARCH_ROOF_TYPES: readonly ArchRoofType[] = [
   'flat',
   'gable',
   'hip',
+  'half-hip',
+  'gablet',
   'pyramid',
   'shed',
   'mansard',
@@ -89,6 +105,16 @@ export interface ArchRoofFeatures {
     probability: number;
     perRidgeMeters: number;
     style: 'gable' | 'shed';
+    when?: SelectionWhen;
+  };
+  /**
+   * A gable standing on one long wall of a ridged roof, its own ridge running back into the
+   * slope: the front gable of a suburban house, a German Zwerchhaus.
+   */
+  crossGable?: {
+    probability: number;
+    /** Width of the gable as a share of the wall it stands on. */
+    width: NumberRange;
     when?: SelectionWhen;
   };
 }

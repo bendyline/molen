@@ -1,0 +1,73 @@
+{
+  "format": "molen/controller@1",
+  "id": "logitech-g920",
+  "name": "Logitech G920 Driving Force",
+  "maker": "Logitech",
+  "kind": "wheel",
+  "match": [
+    {
+      "vendor": "046d",
+      "product": "c262"
+    }
+  ],
+  "controls": [
+    {
+      "id": "steering-wheel",
+      "label": "Steering wheel",
+      "type": "wheel",
+      "usage": "x",
+      "rest": "center",
+      "role": "steer"
+    },
+    {
+      "id": "accelerator-pedal",
+      "label": "Accelerator pedal",
+      "type": "pedal",
+      "usage": "y",
+      "role": "accelerator"
+    },
+    {
+      "id": "brake-pedal",
+      "label": "Brake pedal",
+      "type": "pedal",
+      "usage": "z",
+      "role": "brake"
+    },
+    {
+      "id": "clutch-pedal",
+      "label": "Clutch pedal",
+      "type": "pedal",
+      "usage": "rz",
+      "role": "clutch"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://gitlab.winehq.org/wine/wine/-/raw/master/dlls/winebus.sys/bus_sdl.c",
+    "https://github.com/berarma/oversteer/blob/master/oversteer/device.py",
+    "https://github.com/bevyengine/bevy/issues/4302",
+    "https://linux-hardware.org/?probe=e887d07240&log=input_devices",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-ids.h",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-logitech-hidpp.c",
+    "https://raw.githubusercontent.com/libsdl-org/SDL/main/src/joystick/SDL_joystick.c",
+    "https://github.com/ValveSoftware/SteamOS/issues/2252",
+    "https://github.com/scullionw/ac-config/blob/master/cfg/controllers/presets/logitech_g920_shifter.ini"
+  ],
+  "notes": "Usage set from a Linux /proc/bus/input/devices capture of 046d:c262 ('Logitech G920 Driving Force Racing Wheel'): ABS bits X, Y, Z, RZ, HAT0X and HAT0Y, plus 18 button codes. A Bevy strace of the same id shows ABS_Y, ABS_Z and ABS_RZ all at 255 at rest, so the pedals rest at the maximum and read +1 when released in the Gamepad API. Pedal roles differ from the G29. Wine's SDL bus labels the G920's axes X = wheel, Y = accelerator, Z = brake, Rz = clutch, and oversteer remaps the G920 the same way (Y to throttle, Z to brake, Rz to clutch). The Assetto Corsa presets also show the G920 accelerator and brake on different axes from the G29. Mode switch: the wheel boots as 046d:c261, an Xbox One (GIP) device that SDL calls 'G920 (initial mode)'. It re-enumerates as HID 046d:c262 only after a switch command: Logitech software on Windows, usb_modeswitch on Linux. Before the switch it is not an HID joystick, and on Windows it may surface through the Xbox/XInput path instead (unconfirmed). Linux drives c262 with hid-logitech-hidpp (HID++), not lg4ff."
+}

@@ -846,9 +846,11 @@ const turbineDiscs = {
     [-0.7, 2.18, -5.64, 0.43],
   ],
   'f-16b': [[0, 1.86, -5.04, 0.33]],
+  // On the aft face of the builder's duct end plate (z -4.33). At -4.22 each disc hung in the
+  // closed duct ahead of the plate, hidden from behind and 4 cm clear of the walls.
   'f-22a': [
-    [0.64, 2, -4.22, 0.31],
-    [-0.64, 2, -4.22, 0.31],
+    [0.64, 2, -4.335, 0.31],
+    [-0.64, 2, -4.335, 0.31],
   ],
   'f-35a': [[0, 1.8, -4.33, 0.54]],
   // Centered on the nozzles and their end plates (the blades stood 6 cm outboard of them).

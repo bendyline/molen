@@ -1,0 +1,71 @@
+{
+  "format": "molen/controller@1",
+  "id": "logitech-g923-xbox",
+  "name": "Logitech G923 (Xbox and PC)",
+  "maker": "Logitech",
+  "kind": "wheel",
+  "match": [
+    {
+      "vendor": "046d",
+      "product": "c26e"
+    }
+  ],
+  "controls": [
+    {
+      "id": "steering-wheel",
+      "label": "Steering wheel",
+      "type": "wheel",
+      "usage": "x",
+      "rest": "center",
+      "role": "steer"
+    },
+    {
+      "id": "accelerator-pedal",
+      "label": "Accelerator pedal",
+      "type": "pedal",
+      "usage": "y",
+      "role": "accelerator"
+    },
+    {
+      "id": "brake-pedal",
+      "label": "Brake pedal",
+      "type": "pedal",
+      "usage": "z",
+      "role": "brake"
+    },
+    {
+      "id": "clutch-pedal",
+      "label": "Clutch pedal",
+      "type": "pedal",
+      "usage": "rz",
+      "role": "clutch"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-ids.h",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-logitech-hidpp.c",
+    "https://raw.githubusercontent.com/libsdl-org/SDL/main/src/joystick/SDL_joystick.c",
+    "https://github.com/ZRtmWrJqXcjbqBLIMBYMCeUw/Logitech-G923-Linux-Kernel-Driver/issues/5",
+    "https://github.com/mescon/logitech-trueforce-linux-driver/wiki/G923",
+    "https://github.com/berarma/oversteer/blob/master/oversteer/device.py",
+    "https://github.com/berarma/new-lg4ff"
+  ],
+  "notes": "Ids: the kernel defines USB_DEVICE_ID_LOGITECH_G923_XBOX_WHEEL = 0xc26e and drives it with the same G920 class quirk in hid-logitech-hidpp. SDL lists c26d 'G923 (Xbox)' and c26e 'G923'. dmesg in the G923 driver issue #5 shows the wheel booting as 046d:c26d and re-enumerating as 046d:c26e after usb_modeswitch, which sends message 0f00010142 on endpoint 1. Both enumerations report Manufacturer 'Logitech' and Product 'G923 Racing Wheel for Xbox One and PC'. The trueforce wiki calls c26d a console-only mode with no input node. Axis usages are inferred: the kernel treats the wheel as G920-class, and oversteer remaps it exactly like the G920 (Y to throttle, Z to brake, Rz to clutch). No descriptor dump or evtest of c26e was found, so the usage set is not directly confirmed and the button count is unknown. The trueforce wiki says G923 pedals report 255 released and 0 pressed. Note: HIDMaestro's g920/g923-xbox profiles reuse the PlayStation-mode G923 descriptor, so they are not evidence for this layout."
+}

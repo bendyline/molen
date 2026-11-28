@@ -1,0 +1,81 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-tca-quadrant-34",
+  "name": "Thrustmaster TCA Quadrant Airbus Edition (engines 3 and 4)",
+  "maker": "Thrustmaster",
+  "kind": "throttle",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "0408"
+    }
+  ],
+  "controls": [
+    {
+      "id": "left-throttle",
+      "label": "Left throttle",
+      "type": "lever",
+      "usage": "x",
+      "role": "power"
+    },
+    {
+      "id": "right-throttle",
+      "label": "Right throttle",
+      "type": "lever",
+      "usage": "y"
+    },
+    {
+      "id": "flap-lever",
+      "label": "Flap lever",
+      "type": "lever",
+      "usage": "z",
+      "role": "flaps"
+    },
+    {
+      "id": "speed-brake-lever",
+      "label": "Speed brake lever",
+      "type": "lever",
+      "usage": "rz"
+    },
+    {
+      "id": "right-toe-brake",
+      "label": "Right toe brake",
+      "type": "pedal",
+      "usage": "rx",
+      "role": "brake-right"
+    },
+    {
+      "id": "left-toe-brake",
+      "label": "Left toe brake",
+      "type": "pedal",
+      "usage": "ry",
+      "role": "brake-left"
+    },
+    {
+      "id": "rudder-pedals",
+      "label": "Rudder pedals",
+      "type": "pedal",
+      "usage": "slider",
+      "rest": "center",
+      "role": "yaw"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://ts.thrustmaster.com/download/accessories/Manuals/TCA_Quadrant/TCA_Quadrant_Airbus_Edition_user_manual.pdf",
+    "https://github.com/tpn/falcon-bms/blob/main/TARGET/target.tmh",
+    "https://github.com/tpn/falcon-bms/blob/main/TARGET/defines.tmh",
+    "https://linux-hardware.org/?view=search&vendor=ThrustMaster&typeid=joystick",
+    "https://treexy.com/products/driver-fusion/database/id/usb/vid_044f/"
+  ],
+  "notes": "Ids and name come from TARGET (TCAQuadrant34 = VID_044F&PID_0408), linux-hardware.org's device list ('TCA Q-Eng 3&4', usb:044f-0408) and a driver database ('TCA Q-Eng 3&4', PID_0408). The axis layout is assumed to match the 1&2 mode, because TARGET uses one interface definition for both. No separate dump of this mode was found."
+}

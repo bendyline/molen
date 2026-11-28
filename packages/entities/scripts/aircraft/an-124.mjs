@@ -306,17 +306,49 @@ export function buildAn124(s) {
     const [xx, y, le, te, h] = station(x);
     return [side * xx, y, le + (te - le) * 0.76, te, h * 0.3];
   };
+  const flaps = [
+    [0, 3.71, 13.2],
+    [1, 13.24, 22.5],
+    [2, 22.54, 28.4],
+  ];
+  // The fixed wing as lofted: the planform rows and one between each pair of flaps, and where it
+  // ends at each. Each flap is one straight panel, so at a planform kink inside a flap's span
+  // the wing ends on that flap's own hinge line, and its edge turns between flaps. At 0.76 of
+  // the chord at the kinks, the wing stopped 0.12 m short of the inner flap at the inboard
+  // engine, with sky along the hinge line, and ran 0.2 m into the middle flap at the outboard one.
+  const lofted = [
+      ...ws,
+      ...flaps.slice(1).map(([, lo], k) => station((flaps[k][2] + lo) / 2)),
+    ].sort((a, b) => a[0] - b[0]),
+    back = lofted.map(([x, , le, te]) => {
+      const span = flaps.find(([, lo, hi]) => x > lo && x < hi);
+      if (!span) return le + (te - le) * 0.76;
+      const [a, b] = [span[1], span[2]].map((v) => cut(v, 1)[2]);
+      return a + ((b - a) * (x - span[1])) / (span[2] - span[1]);
+    });
+  const wingBack = (x) => {
+    const i = Math.max(
+        1,
+        lofted.findIndex((a) => a[0] >= x),
+      ),
+      a = lofted[i - 1][0];
+    return back[i - 1] + ((back[i] - back[i - 1]) * (x - a)) / (lofted[i][0] - a);
+  };
+  // The wing's upper skin at span x and station zz, as `wing` draws the fixed panel: full
+  // section height a quarter of the way back, 0.52 of it at three quarters, none at either edge.
+  const wingTop = (x, zz) => {
+    const [, y, le, , h] = station(x),
+      g = Math.min(1, Math.max(0, (le - zz) / (le - wingBack(x)))),
+      rise = g < 0.25 ? g / 0.25 : g < 0.75 ? 1 - 0.96 * (g - 0.25) : (0.52 * (1 - g)) / 0.25;
+    return y + h * rise;
+  };
   for (const side of [-1, 1]) {
     wing(
       d,
-      ws.map(([x, y, le, te, h]) => [side * x, y, le, le + (te - le) * 0.76, h]),
+      lofted.map(([x, y, le, , h], i) => [side * x, y, le, back[i], h]),
       paint,
     );
-    for (const [j, lo, hi] of [
-      [0, 3.71, 13.2],
-      [1, 13.24, 22.5],
-      [2, 22.54, 28.4],
-    ])
+    for (const [j, lo, hi] of flaps)
       hinge(
         root,
         `AN124-flap-${side}-${j}`,
@@ -335,36 +367,66 @@ export function buildAn124(s) {
       'rollInput',
       -0.3,
     );
+    // Seam lines and their fasteners lie on the upper skin of the fixed wing. They were drawn at
+    // fixed fractions of the section height: the chordwise rod ran straight from 0.4 m above
+    // the leading edge to above the flap, and the aft spanwise line stood up to 0.28 m clear.
     for (const x of [5.1, 9.3, 13.2, 17.7, 22.5, 28.4, 33]) {
-      const [, y, le, te, h] = station(x);
-      d.rod([side * x, y + h * 0.8, le - 0.12], [side * x, y + h * 0.4, te + 0.15], 0.008, seam);
-      ellipsoid(d, [side * x, y - 0.14, te - 0.25], [0.11, 0.22, 0.7], paint, 8);
-      for (let j = 1; j < 8; j++)
-        d.add(new T.SphereGeometry(0.011, 5, 3), metal, [
+      const [, y, le, te] = station(x),
+        chord = le - wingBack(x);
+      outline(
+        d,
+        [le - 0.12, le - chord * 0.25, le - chord * 0.75, le - chord + 0.05].map((zz) => [
           side * x,
-          y + h * 0.7,
-          le + ((te - le) * j) / 9,
-        ]);
+          wingTop(x, zz) + 0.004,
+          zz,
+        ]),
+        0.008,
+        seam,
+        false,
+      );
+      ellipsoid(d, [side * x, y - 0.14, te - 0.25], [0.11, 0.22, 0.7], paint, 8);
+      for (let j = 1; j < 8; j++) {
+        const zz = le + ((te - le) * j) / 9;
+        if (zz > le - chord + 0.05)
+          d.add(new T.SphereGeometry(0.011, 5, 3), metal, [side * x, wingTop(x, zz) + 0.002, zz]);
+      }
     }
     for (const frac of [0.1, 0.7])
       outline(
         d,
-        ws.slice(1).map(([x, y, le, te, h]) => [side * x, y + h * 0.75, le + (te - le) * frac]),
+        ws.slice(1).map(([x, , le, te]) => {
+          const zz = le + (te - le) * frac;
+          return [side * x, wingTop(x, zz) + 0.004, zz];
+        }),
         0.009,
         seam,
         false,
       );
     ellipsoid(d, [side * 36.59, 6.35, -10.5], [0.06, 0.07, 0.2], side > 0 ? d.red : d.green, 8);
   }
+  // The crown's height at station z.
+  const crown = (z) => {
+    let i = 0;
+    while (i < rings.length - 2 && z < rings[i + 1].z) i++;
+    const a = rings[i],
+      b = rings[i + 1];
+    return a.points[0][1] + ((b.points[0][1] - a.points[0][1]) * (a.z - z)) / (a.z - b.z);
+  };
   // Conventional low horizontal tail, swept tall fin, separate canted rudder hinge.
-  const fin = [
-      [0, 10, -17],
+  // The fin's foot is sunk 0.14 m in the crown, its aft corner on the hinge line produced; at a
+  // level 10 m it stood 3 to 9 cm above the crown. The tip cap's underside is level, 2 cm over
+  // the rudder: it sloped up aft and left a wedge of sky 0.3 m high over the rudder's top.
+  const hingeRun = 3.9 / 10.75,
+    finAft = crown(-27.1) - 0.14,
+    fin = [
+      [0, crown(-17) - 0.14, -17],
       [0, 10.5, -19.2],
       [0, 20.65, -28.6],
       [0, 21.08, -29.7],
       [0, 21.08, -32.8],
+      [0, 20.77, -32.8],
       [0, 20.75, -31],
-      [0, 10, -27.1],
+      [0, finAft, -27.1 + (10 - finAft) * hingeRun],
     ],
     fw = (p) => 0.42 - (p[1] - 10) * 0.025;
   for (const side of [-1, 1])
@@ -395,11 +457,16 @@ export function buildAn124(s) {
   );
   const inv = new T.Matrix4().compose(rm.position, rm.quaternion, new T.Vector3(1, 1, 1)).invert(),
     rd = detailKit(rud, rud.name),
+    // The rudder's foot follows the tail cone's crown, 3 cm inside it, with a corner where the
+    // crown starts to fall. Level at 10 m it stood 3 to 13 cm above the cone.
+    rudFore = crown(-27.1) - 0.03,
+    cone = rings.at(-3).z,
     rp = [
-      [0, 10, -27.1],
+      [0, rudFore, -27.1 + (10 - rudFore) * hingeRun],
       [0, 20.75, -31],
       [0, 20.75, -32.71],
-      [0, 10, -29.6],
+      [0, crown(-29.6) - 0.03, -29.6],
+      [0, crown(cone) - 0.03, cone],
     ];
   for (const side of [-1, 1])
     sheet(
@@ -408,9 +475,9 @@ export function buildAn124(s) {
       paint,
       [side, 0, 0],
     );
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < rp.length; i++) {
     const a = rp[i],
-      b = rp[(i + 1) % 4],
+      b = rp[(i + 1) % rp.length],
       q = [
         [-0.12, a[1], a[2]],
         [-0.12, b[1], b[2]],
@@ -479,9 +546,16 @@ export function buildAn124(s) {
       paint,
       { caps: false },
     );
+    // The intake wall runs back past the fan to its backing disc. It used to stop 7 cm ahead of
+    // the blades, so fan, spinner and disc hung free inside the cowl with its inside showing.
     loft(
       inward(d),
-      [ring(front, 1.25), ring(front - 0.14, 1.15), ring(front - 0.75, 1.12)],
+      [
+        ring(front, 1.25),
+        ring(front - 0.14, 1.15),
+        ring(front - 0.75, 1.12),
+        ring(front - 0.91, 1.12),
+      ],
       metal,
       {
         caps: false,
@@ -536,8 +610,26 @@ export function buildAn124(s) {
       dd.ring(r * 0.8, 0.012, [x + side * (w / 2 + 0.015), y, z], dark, 'x');
     }
   };
+  const skin = (side, y, z, off = 0.018) => {
+    let i = 0;
+    while (i < rings.length - 2 && z < rings[i + 1].z) i++;
+    const a = rings[i],
+      b = rings[i + 1],
+      t = (a.z - z) / (a.z - b.z),
+      rr = a.points.map((p, j) => lerp(p, b.points[j], t));
+    for (let j = 0; j < 7; j++) {
+      const p = rr[j],
+        q = rr[j + 1];
+      if (y <= p[1] && y >= q[1])
+        return [side * (p[0] + ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]) + off), y, z];
+    }
+    return [side * off, y, z];
+  };
   // Five independently suspended twin-wheel axles per side, and two twin-wheel nose struts. The
   // long gear fairings grow out of the lower side skin: the wide lower body seen head-on.
+  // Each fairing's tail runs to a point inside the body's flank, where the lower body curves in
+  // under it. It ended in a half-metre disc on the fairing's own axis, clear of the skin.
+  const tailX = Math.abs(skin(1, 2.95, -10.6, -0.13)[0]);
   for (const side of [-1, 1]) {
     loft(
       d,
@@ -547,11 +639,11 @@ export function buildAn124(s) {
         [5.6, 1.28, 2.38, 1.12],
         [-4, 1.3, 2.35, 1.15],
         [-8.6, 1.05, 2.5, 0.85],
-        [-10.6, 0.25, 2.8, 0.22],
-      ].map(([z, rx, cy, ry]) => ({
+        [-10.6, 0.06, 2.95, 0.06, tailX],
+      ].map(([z, rx, cy, ry, cx = 3.45]) => ({
         z,
         points: Array.from({ length: 16 }, (_, j) => [
-          side * 3.45 + Math.sin((j * Math.PI) / 8) * rx,
+          side * cx + Math.sin((j * Math.PI) / 8) * rx,
           cy + Math.cos((j * Math.PI) / 8) * ry,
         ]),
       })),
@@ -592,21 +684,6 @@ export function buildAn124(s) {
       { node: ng.name, source: 'gearExposed', property: 'visible', scale: 1, missing: 'hide' },
     );
   }
-  const skin = (side, y, z, off = 0.018) => {
-    let i = 0;
-    while (i < rings.length - 2 && z < rings[i + 1].z) i++;
-    const a = rings[i],
-      b = rings[i + 1],
-      t = (a.z - z) / (a.z - b.z),
-      rr = a.points.map((p, j) => lerp(p, b.points[j], t));
-    for (let j = 0; j < 7; j++) {
-      const p = rr[j],
-        q = rr[j + 1];
-      if (y <= p[1] && y >= q[1])
-        return [side * (p[0] + ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]) + off), y, z];
-    }
-    return [side * off, y, z];
-  };
   for (const side of [-1, 1]) {
     // Closed visor seam and aft cargo-door boundary follow the skin rather than floating outside it.
     outline(
@@ -671,18 +748,27 @@ export function buildAn124(s) {
         ]);
       }
   }
-  for (const z of [22, 14, -2])
+  // Blade antennas stand 4 cm deep in the crown at their own stations. At one fixed height they
+  // hung 0.2 to 0.3 m above it.
+  for (const z of [22, 14, -2]) {
+    const base = Math.min(crown(z + 0.3), crown(z - 0.5)) - 0.04;
     sheet(
       d,
       [
-        [0, 10.1, z + 0.3],
-        [0, 10.65, z - 0.1],
-        [0, 10.1, z - 0.5],
+        [0, base, z + 0.3],
+        [0, base + 0.59, z - 0.1],
+        [0, base, z - 0.5],
       ],
       dark,
       [1, 0, 0],
     );
-  ellipsoid(d, [0, 10.3, 14], [0.14, 0.1, 0.17], d.red, 8);
+  }
+  // The beacon sits on the crest of the wing centre section, behind the second blade. It was a
+  // red blob on that blade, half a metre above the skin.
+  {
+    const [, y, le, te, h] = ws[0];
+    ellipsoid(d, [0, y + h + 0.04, le - (le - te) * 0.19 - 0.1], [0.14, 0.1, 0.17], d.red, 8);
+  }
   d.finish();
   // The flight-deck rear bulkhead follows the crown at its station instead of a square sheet.
   const bz = 20.9,

@@ -158,7 +158,9 @@ audio.update(now, {
 - Loud nearby sources lower the ambience beds (`audioEnvironment.masking`, default 0.6): an idling
   engine covers the birds.
 - Outside its cabin (a chase camera), the vehicle the listener rides is held within 6 m, so the
-  camera's distance does not make it go quiet.
+  camera's distance does not make it go quiet. A host whose camera stays put while the vehicle
+  passes (a flyby) sets `listener.detached`: the vehicle is then heard from where it is, growing
+  louder as it approaches, Doppler-shifted and dulled by distance.
 
 `setVolume` takes perceived loudness: half way is half as loud (-10 dB), not half the amplitude.
 `loudnessToGain` gives the gain, for mix sliders driving `setBusGain`.
@@ -217,7 +219,7 @@ makes a sound flicker.
 | `self.speed`, `self.distance`, `self.x/y/z` | The source entity's measured speed (m/s), distance travelled (m) and position |
 | `self.occupied` | true while someone rides the source entity (an entity's `mounted` component names it), in any seat but a `passenger` one: a passenger alone does not start an engine |
 | `self.listener`, `self.listenerDistance`, `self.listenerAngle`, `self.approach` | Whether the listener rides the entity; meters to the listener; degrees from the entity's nose to the listener (0 ahead, 180 behind: jet exhaust is loudest behind); closing speed in m/s |
-| `listener.space`, `listener.vehicle` | What the host reports: open, cabin, building or tunnel; the entity the listener rides |
+| `listener.space`, `listener.vehicle`, `listener.detached` | What the host reports: open, cabin, building or tunnel; the entity the listener rides; true when the camera does not travel with that entity (a flyby) |
 | `listener.speed`, `listener.distance`, `listener.x/y/z`, `listener.altitude` | The listener's speed, odometer and position |
 | `listener.heightAboveGround` | What the host reports as the listener's height above the terrain (m); 0 when it reports nothing |
 | `listener.mode`, `listener.grounded`, `listener.surface`, `listener.indoors` | What the host reports: walk, drive, fly, pilot or orbit; on the ground; the surface underfoot; inside a building |

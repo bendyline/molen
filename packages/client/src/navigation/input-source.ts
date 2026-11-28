@@ -42,6 +42,22 @@ export const NAVIGATION_ACTIONS: {
   readonly cyclic: 'nav-cyclic';
   readonly recover: 'nav-recover';
   readonly horn: 'nav-horn';
+  readonly propeller: 'nav-propeller';
+  readonly mixture: 'nav-mixture';
+  readonly flapLever: 'nav-flap-lever';
+  readonly vectorLever: 'nav-vector-lever';
+  readonly trim: 'nav-trim';
+  readonly trimUp: 'nav-trim-up';
+  readonly trimDown: 'nav-trim-down';
+  readonly gearDown: 'nav-gear-down';
+  readonly gearUp: 'nav-gear-up';
+  readonly engineOn: 'nav-engine-on';
+  readonly engineOff: 'nav-engine-off';
+  readonly parkingBrakeOn: 'nav-parking-brake-on';
+  readonly parkingBrakeOff: 'nav-parking-brake-off';
+  readonly flapsExtend: 'nav-flaps-extend';
+  readonly flapsRetract: 'nav-flaps-retract';
+  readonly brakePedal: 'nav-brake-pedal';
 } = {
   forward: 'nav-forward',
   back: 'nav-back',
@@ -72,7 +88,38 @@ export const NAVIGATION_ACTIONS: {
   cyclic: 'nav-cyclic',
   recover: 'nav-recover',
   horn: 'nav-horn',
+  propeller: 'nav-propeller',
+  mixture: 'nav-mixture',
+  flapLever: 'nav-flap-lever',
+  vectorLever: 'nav-vector-lever',
+  trim: 'nav-trim',
+  trimUp: 'nav-trim-up',
+  trimDown: 'nav-trim-down',
+  gearDown: 'nav-gear-down',
+  gearUp: 'nav-gear-up',
+  engineOn: 'nav-engine-on',
+  engineOff: 'nav-engine-off',
+  parkingBrakeOn: 'nav-parking-brake-on',
+  parkingBrakeOff: 'nav-parking-brake-off',
+  flapsExtend: 'nav-flaps-extend',
+  flapsRetract: 'nav-flaps-retract',
+  brakePedal: 'nav-brake-pedal',
 };
+
+/** How many engines get levers of their own (`nav-power-1` … `nav-power-4`). */
+export const NAVIGATION_ENGINE_LEVERS = 4;
+
+/**
+ * The action of one engine's own lever, by engine position from 1 (the aircraft's engines in
+ * spec order): `nav-power-2` is the second engine's throttle. Engines without a lever of their
+ * own follow the common one (`nav-power`, `nav-propeller`, `nav-mixture`).
+ */
+export function navigationEngineAction(
+  lever: 'power' | 'propeller' | 'mixture',
+  engine: number,
+): string {
+  return `nav-${lever}-${engine}`;
+}
 
 /** The navigation modes with a default input profile. */
 export type NavigationProfileName = 'orbit' | 'fly' | 'walk' | 'drive' | 'pilot';
@@ -244,6 +291,37 @@ export interface PilotInput {
   /** Helicopter cyclic toggles between assisted and direct (full authority). */
   cyclic?: number;
   recover: number;
+  /**
+   * Absolute propeller and mixture levers, 0..1, each present only while a mapped hardware
+   * control is connected (like `power`).
+   */
+  propeller?: number;
+  mixture?: number;
+  /** Flap lever, 0 (up) to 1 (full), present while a mapped lever is connected. */
+  flapLever?: number;
+  /** Nozzle or nacelle lever, 0 (forward) to 1 (vertical), present while mapped. */
+  vectorLever?: number;
+  /**
+   * One engine's own levers, by engine position (index 0 is the first engine in the aircraft's
+   * spec); an entry exists while any of its levers is mapped. Engines without one follow the
+   * common levers.
+   */
+  engines?: Array<{ power?: number; propeller?: number; mixture?: number } | undefined>;
+  /**
+   * A trim wheel's position, -1..1 (nose up positive), present while mapped. The flight model
+   * trims at a rate, so hosts turn the wheel's movement into trim.
+   */
+  trim?: number;
+  /** Held trim, -1..1 (nose up positive), present while a trim key or button is held. */
+  trimRate?: number;
+  /** Where a switch put the gear since the previous frame (the latest move wins). */
+  gearCommand?: 'up' | 'down';
+  /** Where a switch put the engines since the previous frame. */
+  engineCommand?: 'on' | 'off';
+  /** Where a switch put the parking brake since the previous frame. */
+  parkingBrakeCommand?: 'on' | 'off';
+  /** Flap settings stepped since the previous frame: positive extends, negative retracts. */
+  flapSteps?: number;
 }
 
 /** Everything a navigation controller reads in one frame. */
@@ -257,6 +335,11 @@ export interface NavigationInput {
   lean?: number;
   /** Edge-triggered model mechanism toggles; unsupported mechanisms are ignored by hosts. */
   actuators?: Record<string, number>;
+  /**
+   * How hard the brake pedal is pressed in the drive profile, 0..1, present while a mapped
+   * pedal is connected; hosts brake when it is pressed as they do for `jump`.
+   */
+  brakePedal?: number;
   /** true while the horn is held in the drive profile (H, gamepad B). Sound only. */
   horn?: boolean;
   /** Movement intent, each -1..1 (forward, right, up). */
@@ -342,6 +425,13 @@ export class NavigationInputSource {
     cyclic: 0,
     recover: 0,
   };
+  /** Switch positions and flap steps since the last read (edge-triggered, latest wins). */
+  private commands: {
+    gear?: 'up' | 'down';
+    engine?: 'on' | 'off';
+    parkingBrake?: 'on' | 'off';
+    flapSteps: number;
+  } = { flapSteps: 0 };
   private readonly lookSpeed: number;
   private readonly unsubscribe: Array<() => void>;
 
@@ -368,6 +458,26 @@ export class NavigationInputSource {
           this.pilotPresses[name]++;
         }),
       ),
+      ...(
+        [
+          [A.gearDown, 'gear', 'down'],
+          [A.gearUp, 'gear', 'up'],
+          [A.engineOn, 'engine', 'on'],
+          [A.engineOff, 'engine', 'off'],
+          [A.parkingBrakeOn, 'parkingBrake', 'on'],
+          [A.parkingBrakeOff, 'parkingBrake', 'off'],
+        ] as const
+      ).map(([action, field, position]) =>
+        this.map.onPress(action, () => {
+          (this.commands as Record<string, unknown>)[field] = position;
+        }),
+      ),
+      this.map.onPress(A.flapsExtend, () => {
+        this.commands.flapSteps++;
+      }),
+      this.map.onPress(A.flapsRetract, () => {
+        this.commands.flapSteps--;
+      }),
       this.map.onPress(A.interact, () => {
         this.interactPresses++;
       }),
@@ -389,6 +499,7 @@ export class NavigationInputSource {
         this.pilotPresses.vector = 0;
         this.pilotPresses.cyclic = 0;
         this.pilotPresses.recover = 0;
+        this.commands = { flapSteps: 0 };
       }),
     ];
     this.pointer.setPointerLock(this.profile === 'walk');
@@ -446,16 +557,10 @@ export class NavigationInputSource {
         : {}),
       ...(lean !== 0 ? { lean } : {}),
       ...(this.profile === 'drive' && v(A.horn) !== 0 ? { horn: true } : {}),
-      ...(this.profile === 'pilot'
-        ? {
-            pilot: {
-              ...(this.map.hasAxis(A.power) ? { power: v(A.power) } : {}),
-              throttle: v(A.throttleUp) - v(A.throttleDown),
-              yaw: v(A.yawRight) - v(A.yawLeft),
-              ...this.pilotPresses,
-            },
-          }
+      ...(this.profile === 'drive' && this.map.hasAxis(A.brakePedal)
+        ? { brakePedal: v(A.brakePedal) }
         : {}),
+      ...(this.profile === 'pilot' ? { pilot: this.readPilot(v) } : {}),
     };
     this.interactPresses = 0;
     this.viewPresses = 0;
@@ -467,7 +572,44 @@ export class NavigationInputSource {
     this.pilotPresses.cyclic = 0;
     this.pilotPresses.recover = 0;
     this.actuatorPresses = {};
+    this.commands = { flapSteps: 0 };
     return input;
+  }
+
+  private readPilot(v: (action: string) => number): PilotInput {
+    const mapped = (action: string): number | undefined =>
+      this.map.hasAxis(action) ? v(action) : undefined;
+    const levers: Partial<
+      Record<'propeller' | 'mixture' | 'flapLever' | 'vectorLever' | 'trim', number>
+    > = {};
+    for (const name of ['propeller', 'mixture', 'flapLever', 'vectorLever', 'trim'] as const) {
+      const value = mapped(A[name]);
+      if (value !== undefined) levers[name] = value;
+    }
+    const engines: NonNullable<PilotInput['engines']> = [];
+    for (let engine = 1; engine <= NAVIGATION_ENGINE_LEVERS; engine++) {
+      const entry: { power?: number; propeller?: number; mixture?: number } = {};
+      for (const lever of ['power', 'propeller', 'mixture'] as const) {
+        const value = mapped(navigationEngineAction(lever, engine));
+        if (value !== undefined) entry[lever] = value;
+      }
+      if (Object.keys(entry).length) engines[engine - 1] = entry;
+    }
+    const trimRate = v(A.trimUp) - v(A.trimDown);
+    const { gear, engine, parkingBrake, flapSteps } = this.commands;
+    return {
+      ...(this.map.hasAxis(A.power) ? { power: v(A.power) } : {}),
+      throttle: v(A.throttleUp) - v(A.throttleDown),
+      yaw: v(A.yawRight) - v(A.yawLeft),
+      ...this.pilotPresses,
+      ...levers,
+      ...(engines.length ? { engines } : {}),
+      ...(trimRate !== 0 ? { trimRate } : {}),
+      ...(gear ? { gearCommand: gear } : {}),
+      ...(engine ? { engineCommand: engine } : {}),
+      ...(parkingBrake ? { parkingBrakeCommand: parkingBrake } : {}),
+      ...(flapSteps !== 0 ? { flapSteps } : {}),
+    };
   }
 
   dispose(): void {

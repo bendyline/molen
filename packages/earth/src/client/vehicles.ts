@@ -281,9 +281,11 @@ export class EarthVehicles {
   private nearby = new Set<string>();
   private disposed = false;
   // Cars move fast and only ever meet geometry near road level: a wider neighborhood rebuilt every
-  // 12 m, a vertical band around the car, and 5 Hz rescans keep the tree cheap at speed.
+  // 12 m, a vertical band around the car, and 5 Hz rescans keep the tree cheap at speed. Shrubs,
+  // hedges and saplings are driven through (`ignoreSoft`): a kerbside bush wrecked a car.
   private readonly collision = new WalkCollision({
     ignoreVehicles: true,
+    ignoreSoft: true,
     radius: 32,
     rebuildDistance: 12,
     verticalRadius: 24,

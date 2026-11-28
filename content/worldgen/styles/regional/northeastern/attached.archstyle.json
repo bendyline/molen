@@ -40,7 +40,7 @@
         "min": 0.3,
         "max": 0.5
       },
-      "exposeOnSlope": true
+      "exposeOnSlope": false
     },
     "wings": {
       "split": "rectangles",
@@ -65,7 +65,7 @@
     "choices": [
       {
         "type": "gable",
-        "weight": 3,
+        "weight": 6,
         "pitchDeg": {
           "min": 30,
           "max": 42
@@ -76,10 +76,25 @@
       },
       {
         "type": "hip",
-        "weight": 2,
+        "weight": 1,
         "pitchDeg": {
           "min": 30,
           "max": 42
+        },
+        "when": {
+          "levelsMax": 3
+        }
+      },
+      {
+        "type": "gambrel",
+        "weight": 1,
+        "pitchDeg": {
+          "min": 22,
+          "max": 30
+        },
+        "lowerPitchDeg": {
+          "min": 58,
+          "max": 66
         },
         "when": {
           "levelsMax": 3
@@ -290,7 +305,7 @@
     "window": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.window_punched",
+          "ref": "matgraph:molen.worldgen.material.window_sash",
           "weight": 1
         }
       ],

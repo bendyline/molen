@@ -1,0 +1,69 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-t300rs-advanced",
+  "name": "Thrustmaster T300RS (advanced mode)",
+  "maker": "Thrustmaster",
+  "kind": "wheel",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "b66f"
+    }
+  ],
+  "controls": [
+    {
+      "id": "steering-wheel",
+      "label": "Steering wheel",
+      "type": "wheel",
+      "usage": "x",
+      "rest": "center",
+      "role": "steer"
+    },
+    {
+      "id": "brake-pedal",
+      "label": "Brake pedal",
+      "type": "pedal",
+      "usage": "y",
+      "role": "brake"
+    },
+    {
+      "id": "accelerator-pedal",
+      "label": "Accelerator pedal",
+      "type": "pedal",
+      "usage": "rz",
+      "role": "accelerator"
+    },
+    {
+      "id": "clutch-pedal",
+      "label": "Clutch pedal",
+      "type": "pedal",
+      "usage": "slider",
+      "role": "clutch"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/Kimplul/hid-tmff2/blob/master/src/tmt300rs/hid-tmt300rs.c",
+    "https://github.com/Kimplul/hid-tmff2/blob/master/src/hid-tmff2.h",
+    "https://github.com/Kimplul/hid-tmff2/issues/187",
+    "https://raw.githubusercontent.com/libsdl-org/SDL/main/src/joystick/SDL_joystick.c",
+    "https://raw.githubusercontent.com/berarma/oversteer/master/oversteer/wheel_ids.py"
+  ],
+  "notes": "SDL calls b66f 'T300RS (advanced mode)', hid-tmff2 'PS3 advanced' and oversteer 'T300RS_FF1' (F1 rim). hid-tmff2's advanced-mode descriptor has X 16-bit, Y, Rz, Slider 10-bit, 25 buttons and a hat. These are the same axis usages as the Windows-captured normal-mode descriptor. The hid-tmff2 author says the driver's descriptors were taken from the wheel and exist mainly to change the vendor report id (issue #187), so the input layout should match the device (not independently confirmed). Pedal roles are assumed to match normal mode (Y brake, Rz accelerator, Slider clutch). That assumption is not separately confirmed."
+}

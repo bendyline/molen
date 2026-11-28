@@ -2,7 +2,9 @@
 // ships a P-51D and an OH-6) spawned into the vehicles' ECS world, flown by the kernel's assisted
 // flight model against streamed terrain, resident buildings, cars and each other, and drawn from
 // their authored GLBs. Hosts spawn one where they like — on the ground, or already flying at a
-// chosen speed — board it, and read a status for their HUD.
+// chosen speed — board it, and read a status for their HUD. A spawn draws its model once that has
+// loaded; a host boarding the pilot at once `stage`s the model first and spawns when it is ready,
+// so nobody flies an aircraft that is not there yet.
 
 import {
   measureShadowSubject,
@@ -12,14 +14,17 @@ import {
 import {
   type AircraftCameraPose,
   type AircraftCockpitSession,
+  type AircraftHardwareInput,
   type AircraftInstrumentView,
   AircraftPointerAxes,
   AircraftThrottleRamp,
+  AircraftTrimWheel,
   type AircraftVisual,
   aircraftCameraPose,
   aircraftObstacleContacts,
   aircraftReheatDetent,
   applyAircraftControl,
+  applyAircraftHardware,
   createAircraftInstrumentViews,
   createAircraftVisual,
   PilotMotion,
@@ -66,6 +71,7 @@ import type {
   AircraftInputData,
   AircraftSpec,
   AircraftStateData,
+  LiveryData,
   VehicleSpec,
 } from '@bendyline/molen-schema';
 import { sampleAirportPavement } from '@bendyline/molen-terrain/client';
@@ -73,9 +79,12 @@ import * as THREE from 'three';
 import { OBB } from 'three/addons/math/OBB.js';
 import { Livery, selectLivery } from './liveries';
 import { EarthMapScreen, type EarthMovingMap } from './moving-map';
+import type { EarthEjectionSeat } from './parachute';
 
 /** The actor that boards vehicles; shared with {@link EarthVehicles}. */
 const PLAYER = 'world-player';
+/** Speed (m/s), about a jog, above which a wreck is still moving: ejected from, not climbed out of. */
+const WRECK_EXIT_SPEED = 5;
 /** Throttle/collective travel per second at full lever input. */
 const POWER_RATE = 0.22;
 
@@ -228,6 +237,33 @@ export interface EarthPilotControls {
    * airplane's own control surfaces where it has them and is not fly-by-wire.
    */
   cyclic?: number;
+  /** Hardware levers and switch positions (`PilotInput`'s fields of the same names). */
+  hardware?: AircraftHardwareInput;
+  /** A trim wheel's position, -1..1 (nose up positive), while one is mapped. */
+  trim?: number;
+  /** Held trim, -1..1 (nose up positive). */
+  trimRate?: number;
+  /** Where a switch put the parking brake this frame. */
+  parkingBrake?: 'on' | 'off';
+}
+
+/**
+ * Where an aircraft type's model is for a spawn that waits for it ({@link EarthAircraft.stage}):
+ * still loading, ready to draw, or failed to load.
+ */
+export type EarthAircraftStage = 'loading' | 'ready' | 'failed';
+
+/** A model {@link EarthAircraft.stage} loads ahead of its spawn. */
+interface StagedAircraft {
+  status: EarthAircraftStage;
+  /** The visual, once ready and until a spawn takes it. */
+  visual?: AircraftVisual;
+  /** The livery it was built wearing: the type's own. */
+  livery: LiveryData | undefined;
+  /** Settles with the visual (undefined when it could not load). */
+  done: Promise<AircraftVisual | undefined>;
+  /** A spawn took it: the visual is that spawn's, ready or not. */
+  taken: boolean;
 }
 
 /** A compass heading as the kernel's vehicle yaw (+Z south is yaw 0 in the Earth frame). */
@@ -260,6 +296,8 @@ export class EarthAircraft {
   private readonly instrumentViews = new WeakMap<AircraftVisual, AircraftInstrumentView[]>();
   private readonly shadowSubjects = new WeakMap<AircraftVisual, ShadowSubject>();
   private readonly modelLoads = new Map<string, object>();
+  /** Models loaded ahead of a spawn ({@link stage}), by type: each is taken by one spawn. */
+  private readonly staged = new Map<string, StagedAircraft>();
   private readonly spawned = new Set<string>();
   /** Spawned aircraft a host owns: they survive `release` until removed. */
   private readonly owned = new Set<string>();
@@ -268,6 +306,8 @@ export class EarthAircraft {
   private cockpitBrake = false;
   /** Held throttle keys catch at an afterburner's military-power detent. */
   private readonly throttleRamp = new AircraftThrottleRamp();
+  /** A mapped trim wheel trims while it turns. */
+  private readonly trimWheel = new AircraftTrimWheel();
   /**
    * The pilot's body under load: the cockpit eye sinks in a pull, leans under braking and thrust,
    * and the head lags a quick roll. `pilotMotion.configure(false)` turns it off; its `tuning` is
@@ -276,6 +316,13 @@ export class EarthAircraft {
   readonly pilotMotion: PilotMotion = new PilotMotion();
   /** The aircraft `pilotMotion` last followed: a change of seat starts it afresh. */
   private pilotSeat: string | undefined;
+  /** A moving wreck {@link climbOut} refused once: the next try climbs out anyway. */
+  private wreckRefused: string | undefined;
+  /**
+   * The aircraft last ejected from, flying on without a pilot: its collision neighbourhood follows
+   * it (buildings, trees) until it comes to rest, while nobody else is flown.
+   */
+  private abandoned: string | undefined;
 
   /** Height of an aircraft's cockpit floor in its own frame, once its model has loaded. */
   cockpitFloor(id: string): number | undefined {
@@ -324,9 +371,11 @@ export class EarthAircraft {
   private disposed = false;
   // An airframe moves tens of meters a second: a wide neighborhood rebuilt every 24 m, bounded
   // vertically so the ground far below never enters the tree, rescanned at 5 Hz. Plants collide
-  // as their instances' boxes: a forest's leaves made each rebuild a long frame.
+  // as their instances' boxes: a forest's leaves made each rebuild a long frame. Shrubs, hedges
+  // and saplings do not (`ignoreSoft`): a wingtip over a bush beside a taxiway is not a crash.
   private readonly collision = new WalkCollision({
     ignoreVehicles: true,
+    ignoreSoft: true,
     radius: 48,
     rebuildDistance: 24,
     verticalRadius: 40,
@@ -374,6 +423,79 @@ export class EarthAircraft {
   get mountedId(): string | undefined {
     const id = this.world.get(PLAYER, Mounted)?.vehicle;
     return id !== undefined && this.world.has(id, Aircraft) ? id : undefined;
+  }
+
+  /**
+   * Whether the aircraft the pilot is in is drawn: false on foot, and while its model is still
+   * loading or failed to load. A view draws its pilot in the chase view only then.
+   */
+  get mountedDrawn(): boolean {
+    const id = this.mountedId;
+    return id !== undefined && this.visuals.has(id);
+  }
+
+  /**
+   * Load `typeId`'s model ahead of a spawn and warm it for drawing (`prepare`, ahead of other
+   * waiting work), so a spawn that waits for it draws its aircraft from its first frame. Call it
+   * each frame while waiting (it starts one load per type and then only reports): `'loading'`, then
+   * `'ready'`, or `'failed'` when the model could not load. The next
+   * `spawn(typeId, …, { staged: true })` takes it, ready or not; until then it stays ready here.
+   */
+  stage(typeId: string): EarthAircraftStage {
+    const known = this.staged.get(typeId);
+    if (known !== undefined) return known.status;
+    const livery = this.types.components(typeId).livery as LiveryData | undefined;
+    const entry: StagedAircraft = {
+      status: 'loading',
+      livery,
+      done: Promise.resolve(undefined),
+      taken: false,
+    };
+    const alive = (): boolean => !this.disposed;
+    const loaded = this.buildVisual(typeId, () => livery, alive, true);
+    entry.done = loaded.then(
+      (visual) => {
+        entry.status = visual !== undefined ? 'ready' : 'failed';
+        if (!entry.taken) entry.visual = visual;
+        return visual;
+      },
+      () => {
+        entry.status = 'failed';
+        return undefined;
+      },
+    );
+    this.staged.set(typeId, entry);
+    return entry.status;
+  }
+
+  /**
+   * Load, build and warm one aircraft visual. `wanted` is asked after the load and again after the
+   * warm-up: false skips building it, or disposes it. `urgent` warms it ahead of other waiting
+   * work (someone is waiting to board it). Undefined when no longer wanted; rejects on a failed load.
+   */
+  private async buildVisual(
+    typeId: string,
+    livery: () => LiveryData | undefined,
+    wanted: () => boolean,
+    urgent: boolean,
+  ): Promise<AircraftVisual | undefined> {
+    const data = this.types.component<AircraftData>(typeId, 'aircraft');
+    const model = await this.loadModel(typeId);
+    if (!wanted()) return undefined;
+    const visual = createAircraftVisual(model, data.spec, livery());
+    // `prepareObject` reads the root's priority: see the renderer's admission lanes.
+    if (urgent) visual.object.userData.admissionPriority = 'urgent';
+    try {
+      await this.prepare?.(visual.object);
+    } catch (error) {
+      visual.dispose();
+      throw error;
+    } finally {
+      delete visual.object.userData.admissionPriority;
+    }
+    if (wanted()) return visual;
+    visual.dispose();
+    return undefined;
   }
 
   /**
@@ -459,12 +581,14 @@ export class EarthAircraft {
   /**
    * Add an aircraft of `typeId`; its model loads in the background. Returns its entity id
    * (`options.id`, or `earth-aircraft-<n>`). With `retain` it stays through `release` until
-   * {@link remove}d. Throws when the id is already in the world.
+   * {@link remove}d. With `staged` it takes the model {@link stage} loaded for its type: drawn at
+   * once when that is ready, else when it is (a failed one loads again). Throws when the id is
+   * already in the world.
    */
   spawn(
     typeId: string,
     placement: EarthAircraftPlacement,
-    options: { id?: string; retain?: boolean; livery?: string } = {},
+    options: { id?: string; retain?: boolean; livery?: string; staged?: boolean } = {},
   ): string {
     const data = this.types.component<AircraftData>(typeId, 'aircraft');
     const id = options.id ?? `earth-aircraft-${++this.sequence}`;
@@ -501,20 +625,54 @@ export class EarthAircraft {
     const modelLoad = {};
     this.modelLoads.set(id, modelLoad);
     if (placement.airborne !== undefined) this.launch(id, data.spec, yaw, placement.airborne);
-    void this.loadModel(typeId)
-      .then(async (model) => {
-        if (this.disposed || this.modelLoads.get(id) !== modelLoad || !this.world.exists(id))
-          return;
-        const visual = createAircraftVisual(model, data.spec, this.world.get(id, Livery));
-        await this.prepare?.(visual.object);
-        if (this.disposed || this.modelLoads.get(id) !== modelLoad || !this.world.exists(id)) {
-          visual.dispose();
-          return;
-        }
-        this.visuals.set(id, visual);
-        this.object.add(visual.object);
-        this.render();
-      })
+    const wanted = (): boolean =>
+      !this.disposed && this.modelLoads.get(id) === modelLoad && this.world.exists(id);
+    const show = (visual: AircraftVisual | undefined, livery: LiveryData | undefined): void => {
+      if (visual === undefined) return;
+      if (!wanted()) {
+        visual.dispose();
+        return;
+      }
+      // Built wearing another livery (a staged model wears the type's own, and `setLivery` may
+      // have chosen another while it loaded): paint it as this aircraft is.
+      const wears = this.world.get(id, Livery);
+      if (wears?.selected !== livery?.selected) visual.setLivery(wears);
+      this.visuals.set(id, visual);
+      this.object.add(visual.object);
+      this.render();
+    };
+    const staged = options.staged === true ? this.staged.get(typeId) : undefined;
+    if (staged !== undefined) {
+      this.staged.delete(typeId);
+      staged.taken = true;
+    }
+    if (staged?.visual !== undefined) {
+      show(staged.visual, staged.livery);
+      return id;
+    }
+    let built: LiveryData | undefined;
+    // This aircraft's own model, in the livery it wears once loaded. Called at once when nothing
+    // is staged: the load starts with the spawn.
+    const own = (): Promise<AircraftVisual | undefined> =>
+      this.buildVisual(
+        typeId,
+        () => {
+          built = this.world.get(id, Livery);
+          return built;
+        },
+        wanted,
+        false,
+      );
+    const visual =
+      staged?.status === 'loading'
+        ? staged.done.then((ready) => {
+            if (ready === undefined) return own();
+            built = staged.livery;
+            return ready;
+          })
+        : own();
+    void visual
+      .then((ready) => show(ready, built))
       .catch((error: unknown) => {
         // The flight model runs regardless; only the picture is missing.
         if (this.modelLoads.get(id) === modelLoad)
@@ -551,6 +709,8 @@ export class EarthAircraft {
     refuelAircraft(this.world, id);
     this.pointerAxes.clear();
     this.cockpitBrake = false;
+    this.wreckRefused = undefined;
+    if (this.abandoned === id) this.abandoned = undefined;
     this.controls = { ...(input ?? IDLE_AIRCRAFT_INPUT) };
     this.lookYaw = 0;
     this.lookPitch = 0;
@@ -589,8 +749,98 @@ export class EarthAircraft {
     return ground === undefined ? undefined : [t.pos[0], ground, t.pos[2]];
   }
 
+  /**
+   * Whether the mounted aircraft's seat would fire ({@link eject}): it is flying, or it has crashed
+   * and is still moving (falling, or sliding on). False on the ground intact, and in a wreck at
+   * rest, which is climbed out of instead.
+   */
+  get ejectable(): boolean {
+    const id = this.mountedId;
+    const state = id !== undefined ? this.world.get(id, AircraftState) : undefined;
+    if (state === undefined) return false;
+    return state.crashed ? Math.hypot(...state.velocity) > WRECK_EXIT_SPEED : !state.grounded;
+  }
+
+  /**
+   * Climb out of the mounted aircraft after a crash, where the normal exit ({@link exit}) cannot
+   * apply: its engine may not shut down, and it may lie on its side, in the trees or on a roof. A
+   * wreck at rest is left at once; one still reporting speed only on a second try, since a wreck
+   * caught in something can report speed it does not have. Its engines are cut and its brakes
+   * held, and it stays where it lies. Returns the cockpit's x/z at the height the airframe rests,
+   * for the host to stand the pilot on open ground beside it; undefined (with {@link message})
+   * when the aircraft has not crashed or the wreck is still moving.
+   */
+  climbOut(): [number, number, number] | undefined {
+    const id = this.mountedId;
+    const t = id !== undefined ? this.world.get(id, Transform) : undefined;
+    const aircraft = id !== undefined ? this.world.get(id, Aircraft) : undefined;
+    const state = id !== undefined ? this.world.get(id, AircraftState) : undefined;
+    if (id === undefined || !t || !aircraft || !state?.crashed) return undefined;
+    if (Math.hypot(...state.velocity) > WRECK_EXIT_SPEED && this.wreckRefused !== id) {
+      this.wreckRefused = id;
+      this.message = 'The wreck is still moving — try again to climb out';
+      return undefined;
+    }
+    const seat = vehicleLocalPoint(t, aircraft.spec.pilotEye);
+    this.world.set(id, AircraftInput, {
+      ...this.controls,
+      pitch: 0,
+      roll: 0,
+      yaw: 0,
+      power: 0,
+      engine: false,
+      brake: true,
+    });
+    this.leaveSeat(id);
+    return [seat[0], t.pos[1], seat[2]];
+  }
+
+  /**
+   * Fire the mounted aircraft's ejection seat: in flight, or from a wreck still moving (see
+   * {@link ejectable}). The pilot leaves with the airframe's velocity, for a parachute to carry
+   * down ({@link EarthParachute}); the aircraft flies on hands-off (power, gear and flaps as they
+   * were) until it comes down, and stays where it does. Undefined when the seat does not apply:
+   * leave by {@link exit} or {@link climbOut} then.
+   */
+  eject(): EarthEjectionSeat | undefined {
+    const id = this.mountedId;
+    const t = id !== undefined ? this.world.get(id, Transform) : undefined;
+    const aircraft = id !== undefined ? this.world.get(id, Aircraft) : undefined;
+    const state = id !== undefined ? this.world.get(id, AircraftState) : undefined;
+    if (id === undefined || !t || !aircraft || !state || !this.ejectable) return undefined;
+    const seat = vehicleLocalPoint(t, aircraft.spec.pilotEye);
+    this.world.set(id, AircraftInput, {
+      ...this.controls,
+      pitch: 0,
+      roll: 0,
+      yaw: 0,
+      brake: false,
+      // Types with an ejection mechanism (a helicopter's blades go first) run it.
+      actuators: { ...this.controls.actuators, eject: true },
+    });
+    this.leaveSeat(id);
+    this.abandoned = id;
+    return {
+      position: seat,
+      velocity: [state.velocity[0], state.velocity[1], state.velocity[2]],
+      rotation: [t.rot[0], t.rot[1], t.rot[2], t.rot[3]],
+    };
+  }
+
+  /** Out of `id`'s seat without the kernel's exit rules; the aircraft is left in the world. */
+  private leaveSeat(id: string): void {
+    this.world.remove(PLAYER, Mounted);
+    this.world.emit('vehicle-unmounted', { actor: PLAYER, vehicle: id });
+    this.pointerAxes.clear();
+    this.cockpitBrake = false;
+    this.controls = { ...IDLE_AIRCRAFT_INPUT };
+    this.wreckRefused = undefined;
+    this.message = '';
+  }
+
   /** Remove an aircraft and its model. */
   remove(id: string): void {
+    if (this.abandoned === id) this.abandoned = undefined;
     this.modelLoads.delete(id);
     if (this.world.get(PLAYER, Mounted)?.vehicle === id) this.world.remove(PLAYER, Mounted);
     this.visuals.get(id)?.dispose();
@@ -761,6 +1011,15 @@ export class EarthAircraft {
     if (lever !== next.power) this.setPower(lever);
     next.power = this.controls.power;
     next.engines = this.controls.engines;
+    if (controls.hardware && flownSpec) {
+      const levered = applyAircraftHardware(next, controls.hardware, flownSpec, state);
+      Object.assign(next, levered);
+      if (levered.engines === undefined) delete next.engines;
+    }
+    const trimRate = controls.trimRate ?? this.trimWheel.rate(controls.trim, dt);
+    if (trimRate !== undefined) next.pitchTrim = trimRate;
+    else delete next.pitchTrim;
+    if (controls.parkingBrake !== undefined) this.cockpitBrake = controls.parkingBrake === 'on';
     next.pitch = controls.pitch || this.pointerAxes.pitch;
     next.roll = controls.roll || this.pointerAxes.roll;
     next.yaw = controls.yaw || this.pointerAxes.yaw;
@@ -1015,6 +1274,13 @@ export class EarthAircraft {
     const center = new THREE.Vector3();
     for (const probe of probes) center.add(new THREE.Vector3().fromArray(probe.center));
     center.multiplyScalar(1 / probes.length);
+    if (id === this.abandoned && this.mountedId === undefined) {
+      // Ejected from: it meets the buildings and trees where it comes down, until at rest.
+      const state = this.world.get(id, AircraftState);
+      if (!state || (state.grounded && Math.hypot(...state.velocity) < 0.5))
+        this.abandoned = undefined;
+      else this.collision.update(this.root, center.x, center.z, center.y);
+    }
     const probeReach = Math.max(
       ...probes.map(
         (probe) => center.distanceTo(new THREE.Vector3().fromArray(probe.center)) + probe.radius,
@@ -1052,6 +1318,9 @@ export class EarthAircraft {
     for (const id of [...this.spawned]) this.remove(id);
     for (const visual of this.visuals.values()) visual.dispose();
     this.visuals.clear();
+    // Ready models nobody took; those still loading dispose themselves (`buildVisual`).
+    for (const entry of this.staged.values()) entry.visual?.dispose();
+    this.staged.clear();
     this.object.removeFromParent();
     this.collision.clear();
   }

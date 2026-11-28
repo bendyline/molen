@@ -392,6 +392,28 @@ export function buildRafaleC(s) {
         scale: 1,
       });
     }
+    // The body's flank is carried out into the fixed wing's root and on aft beside the inboard
+    // elevon, 1.5 cm from its end, thinning to the trailing edge. The body narrows from z -2.3
+    // while the root runs straight, which left a wedge of sky up to 0.45 m wide between them.
+    const hingeZ = a[2] + (a[3] - a[2]) * 0.8;
+    loft(
+      d,
+      [
+        [-2.2, 0.01, 1.845, 1.815],
+        [hingeZ + 0.005, 0.01, 1.845, 1.815],
+        [hingeZ - 0.005, -0.015, 1.845, 1.815],
+        [a[3], -0.015, 1.842, 1.828],
+      ].map(([z, reach, top, bottom]) => ({
+        z,
+        points: [
+          [side * 1.2, top],
+          [side * (a[0] + reach), top],
+          [side * (a[0] + reach), bottom],
+          [side * 1.2, bottom],
+        ],
+      })),
+      paint,
+    );
     const pivot = [side * a[0], a[1], a[2] + (a[3] - a[2]) * 0.1],
       sl = group(root, `Rafale-slat-${names}`, pivot),
       sd = detailKit(sl, sl.name);
@@ -513,6 +535,10 @@ export function buildRafaleC(s) {
     [0, 4.95, -5.6],
     [0, 4.91, -6.25],
     [0, 2.66, -5.04],
+    // The foot runs down into the spine, which falls away aft: the fin's lower edge used to
+    // stand up to 9 cm above it, a slit of sky under the fin from the side.
+    [0, 2.5, -5.04],
+    [0, 2.56, -1.2],
   ];
   const finHalf = (y) => 0.075 - ((y - 2.64) / (4.95 - 2.64)) * 0.05;
   for (const side of [-1, 1])
@@ -662,11 +688,18 @@ export function buildRafaleC(s) {
   );
   beveledBox(d, [0.05, 0.62, 0.46], [0, 1.8, -5.62], paint, 0.015);
   // Fixed starboard refuelling probe and paired passive optical housings ahead of windscreen.
-  d.rod([-0.38, 2.45, 5.78], [-0.52, 2.91, 6.12], 0.045, paint);
-  d.rod([-0.52, 2.91, 6.12], [-0.52, 2.96, 6.67], 0.035, paint);
+  // The probe's root runs on down its own line through the shoulder panel beside the
+  // windscreen (it stopped 0.15 m above the skin), and each housing stands on a pedestal sunk
+  // in the radome's crown, which falls away under it (the housings hung 3 to 9 cm over the
+  // crown, with their shadows on it).
+  const probeKnee = [-0.52, 2.91, 6.12],
+    probeRoot = [-0.38, 2.45, 5.78].map((v, k) => v + (v - probeKnee[k]) * 0.51);
+  d.rod(probeRoot, probeKnee, 0.045, paint);
+  d.rod(probeKnee, [-0.52, 2.96, 6.67], 0.035, paint);
   d.rod([-0.52, 2.96, 6.67], [-0.52, 2.96, 6.82], 0.034, metal);
   for (const x of [-0.17, 0.17]) {
     beveledBox(d, [0.16, 0.12, 0.22], [x, 2.47, 6.15], paint, 0.03);
+    beveledBox(d, [0.1, 0.24, 0.16], [x, 2.32, 6.15], paint, 0.02);
     d.add(new T.CircleGeometry(0.055, 16), glass, [x, 2.49, 6.264]);
   }
   // National markings are livery decals (liveries/aircraft/rafale-c.mjs): operators differ.

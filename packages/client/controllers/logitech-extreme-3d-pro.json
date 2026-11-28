@@ -1,0 +1,74 @@
+{
+  "format": "molen/controller@1",
+  "id": "logitech-extreme-3d-pro",
+  "name": "Logitech Extreme 3D Pro",
+  "maker": "Logitech",
+  "kind": "stick",
+  "match": [
+    {
+      "vendor": "046d",
+      "product": "c215"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "twist-rudder",
+      "label": "Twist rudder",
+      "type": "axis",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    },
+    {
+      "id": "throttle",
+      "label": "Throttle",
+      "type": "lever",
+      "usage": "slider",
+      "role": "power"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/torvalds/linux/blob/master/drivers/hid/hid-ids.h",
+    "https://github.com/libsdl-org/SDL/blob/main/src/joystick/SDL_joystick.c",
+    "https://bugs.winehq.org/show_bug.cgi?id=55653",
+    "https://github.com/felis/USB_Host_Shield_2.0/blob/master/examples/HID/le3dp/le3dp_rptparser.h",
+    "https://github.com/Alphonsvds/joystick-mapper/blob/main/test/linux.test.js",
+    "https://gitlab.com/flightgear/fgdata/-/blob/next/Input/Joysticks/Logitech/extreme-3d-pro.xml",
+    "https://github.com/ankurkotwal/metarefcard/blob/main/resources-source/edrefcard/bindingsData.py",
+    "https://linux-hardware.org/?id=usb:046d-c215"
+  ],
+  "notes": "Report layout: X and Y 10-bit (0-1023), hat 4-bit, Rz 8-bit, buttons 1-8, Slider 8-bit, buttons 9-12 (USB Host Shield le3dp struct; a descriptor reconstruction in joystick-mapper gives Generic Desktop X, Y, Hat switch, Rz, Slider). Linux jstest/evtest list the axes as X, Y, Rz, Throttle (ABS_THROTTLE, which hid-input uses for GD Slider), Hat0X, Hat0Y; Elite Dangerous sees twist as RZ and the throttle as the DirectInput slider (U). Product string varies by hardware revision: most units report 'Logitech Extreme 3D' (Linux name 'Logitech Logitech Extreme 3D'); one linux-hardware.org probe (bcdDevice 57.11) reports manufacturer 'Logitech', product 'Extreme 3D pro'. Which end of the throttle travel is the minimum is not confirmed."
+}

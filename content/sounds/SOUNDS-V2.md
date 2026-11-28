@@ -45,6 +45,25 @@ re-cut to the steadiest stretch of their own recordings (afterburner, light heli
 piston and two-blade helicopters, large turboprop, diesel locomotive, whose loop also carried a
 bright transient across its crossfade).
 
+The third report (a Bonanza G36 seen from outside has "an odd buzz") was the generated propeller
+layer, `aircraft.prop.buzz`: 24 exact harmonics of 80 Hz, a sawtooth that sounded like a buzzer,
+in every propeller profile at 0.35–0.7. Under it, the outside Cessna loop had been recorded in the
+cockpit (its octave balance matched the cabin recording), so the buzz was the only mid-range
+sound. The generated layer is gone from every propeller profile and from `synth.mjs`, and
+`aircraft.piston.flat` is now a single-engine Cessna holding about 2,260 rpm on a runway, heard
+from outside (Freesound 127095, CC0; steady to 0 cents and 2 dB). The Osprey lost its stand-in
+rotor tone and is a large turboprop until a rotor recording turns up.
+
+The fourth report (the OV-10 "sounds very jet-y" from outside) was every turboprop: a Kodiak
+landing cut that was mostly whine and hiss, under the generated small-turbine whine, whose
+2.9 kHz tone stood 17 dB clear of the mix. Turboprops now carry no generated whine. Light
+turboprops play a Twin Commander 690 approaching on its take-off run (Freesound 502671, CC0;
+Garrett TPE331, the civil relative of the OV-10's T76), large ones an ATR 72 heard from behind
+after it passed overhead (Freesound 315660, CC0). Both mixes now peak at the propeller drone
+(about 100–220 Hz) instead of 2–3 kHz. CC0 turboprop recordings are nearly all pass-bys, so both
+are cut where the propeller tone holds its pitch, and the new `evenLevel` recipe option evens
+out their rise or fall. Commons, the NPS sound gallery and DVIDS had no usable turboprop audio.
+
 **Phase 0** went into Phase 4: the catalog replaced the region boxes instead of patching them.
 The fallback regions (packs without a catalog) were corrected for Hawaii, Florida, the US–Mexico
 border and the Middle East. The atlas is `packages/earth/test/audio-atlas.ts` (`listen(place,
@@ -60,8 +79,8 @@ detects building interiors yet, so `space: 'building'` is supported but unused.
 
 **Phases 2 and 3.** `tools/profiles.mjs` sorts the 214 entity types into 44 profiles. Engines are
 recorded loops crossfaded by rpm and load, under generated layers (turbine whine, jet roar,
-reheat, propeller buzz, airflow, runway roll, tire roar, body wind, electric whine and warning
-hum); no runtime synthesis. Substitutes, labelled in the profiles: the Black Hawk and the Chinook
+reheat, airflow, runway roll, tire roar, body wind, electric whine and warning hum; a propeller
+buzz was removed after the first listen); no runtime synthesis. Substitutes, labelled in the profiles: the Black Hawk and the Chinook
 are medium and two-blade helicopter recordings pitched down, the Osprey is a large turboprop, and
 no fighter cockpit, tiltrotor or turbofan ground idle recording was found. Starters play when a
 driver boards or an aircraft's rpm leaves zero; trucks and buses release their air brakes on
@@ -98,13 +117,18 @@ Still open:
   render for loudness and spectrum checks (not built).
 - Freesound originals need an API key; the pack uses 128 kbps previews, which hurts broadband
   sounds most. BigSoundBank recordings are from its MP3 or FLAC.
-- Weak picks the sourcing notes flag: the Cessna "exterior" is recorded from the cockpit; the
+- Weak picks the sourcing notes flag: the flat-engine idle (`aircraft.piston.flat.idle`) and
+  the piston starter are still the cockpit recording (no close outside idle found: the candidate
+  taxis changed rpm); the outside run-up's description names only "a single engine Cessna"; the
   radial is an unidentified biplane; the light helicopter idle was recorded at a carnival ride;
   the scooter is lo-fi. NPS and DVIDS (public domain) were not searched and could replace several.
 - Loops that still drift (`tools/drift.mjs bank`), their recordings having no steady stretch:
-  `aircraft.heli.medium` (centroid 412 cents, 4.2 dB) and `aircraft.turboprop` (368 cents,
-  3.3 dB) need new recordings; `aircraft.heli.twoblade` and `aircraft.turboprop.large` improved
-  but still swell 2.5 dB.
+  `aircraft.heli.medium` (centroid 412 cents, 4.2 dB) needs a new recording;
+  `aircraft.heli.twoblade` still swells 2.5 dB and `aircraft.turboprop.large` (ATR) wanders
+  3.5 dB, as a plane 300 m up does.
+- The light turboprop loop is only 3 s (the steady part of a short take-off recording), and it
+  is a TPE331 standing in for the PT6 aircraft. A steady close recording of a PT6 turboprop (a
+  run-up, or a King Air, Caravan or PC-12 holding power) would replace it.
 - The Qualla Audio menu needs the same World and Vehicles sliders; the touch console has no horn.
 - The pack grew from 50 MB; splitting it into core, music and regional world packs is not done.
 - Golden suites and the full unit run were not run for this.

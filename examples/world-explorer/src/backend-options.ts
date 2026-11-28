@@ -28,3 +28,15 @@ export function selectedAntialias(params: URLSearchParams): boolean {
   if (value === '0') return false;
   throw new Error(`invalid ?antialias=${value}; expected 0 or 1`);
 }
+
+/**
+ * `?depth=log` draws with logarithmic depth, for comparison. Without it the renderer reverses a
+ * floating-point depth buffer: WebGPU's own, or on WebGL the canvas's where it is one and
+ * otherwise a frame target of the renderer's that has one (most desktop GPUs).
+ */
+export function selectedLogarithmicDepth(params: URLSearchParams): boolean {
+  const value = params.get('depth');
+  if (value === null || value === 'reversed') return false;
+  if (value === 'log') return true;
+  throw new Error(`invalid ?depth=${value}; expected reversed or log`);
+}

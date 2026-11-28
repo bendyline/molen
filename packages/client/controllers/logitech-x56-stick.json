@@ -1,0 +1,82 @@
+{
+  "format": "molen/controller@1",
+  "id": "logitech-x56-stick",
+  "name": "Logitech G X56 Rhino Stick",
+  "maker": "Logitech",
+  "kind": "stick",
+  "match": [
+    {
+      "vendor": "0738",
+      "product": "2221"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "twist-rudder",
+      "label": "Twist rudder",
+      "type": "axis",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    },
+    {
+      "id": "thumb-stick-left-right",
+      "label": "Thumb stick left / right",
+      "type": "stick",
+      "usage": "rx",
+      "rest": "center",
+      "role": "look-x"
+    },
+    {
+      "id": "thumb-stick-up-down",
+      "label": "Thumb stick up / down",
+      "type": "stick",
+      "usage": "ry",
+      "rest": "center",
+      "role": "look-y"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://support.logi.com/hc/en-au/articles/360023302854-X56-Space-Flight-H-O-T-A-S-Technical-Specifications",
+    "https://github.com/libsdl-org/SDL/blob/main/src/joystick/SDL_joystick.c",
+    "https://linux-hardware.org/?id=usb:0738-2221",
+    "https://github.com/richardbuckle/EDRefCard/blob/dev/bindings/Defaults%203.3/DeviceMappings.xml",
+    "https://github.com/richardbuckle/EDRefCard/blob/dev/bindings/Defaults%203.3/SaitekX56.binds",
+    "https://github.com/ankurkotwal/metarefcard/blob/main/resources-source/edrefcard/bindingsData.py",
+    "https://github.com/Chryseus/x56linux"
+  ],
+  "notes": "The X56 stick and throttle are TWO separate USB devices. Logitech's spec page gives VID_0738&PID_2221 (stick) and VID_0738&PID_A221 (throttle): the Logitech-era X56 kept the Mad Catz vendor id 0738; no 06a3 or 046d ids found. The X-55 predecessor uses 0738:2215 / 0738:a215. Manufacturer 'Mad Catz', product 'Saitek Pro Flight X-56 Rhino Stick', bcdDevice 1.00 (linux-hardware dmesg); whether Logitech-made units report a different string is unconfirmed. Each X56 unit also exposes a second, non-joystick HID interface (Linux binds it as hiddev; used by the vendor software for RGB/calibration) that should not appear as a gamepad (unconfirmed for Chrome). Axis usages come from the DirectInput names Elite Dangerous/EDRefCard use (X, Y, RX, RY, RZ); no raw HID descriptor dump was found. Button count is EDRefCard's map; the descriptor might declare more (unconfirmed). Logitech counts 13 axes, 5 hats and 30 buttons for stick plus throttle."
+}

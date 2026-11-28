@@ -359,7 +359,7 @@ tree line at sea level comes from the ecological atlas's tundra, not from this. 
 own `altitude` limits still apply; pass `treeline` to the worldgen kernel's scatter sampler to
 use the mechanism elsewhere.
 
-The ordinary architectural catalog supplies 608 recipes across 32 construction families and nine
+The ordinary architectural catalog supplies 741 recipes across 39 construction families and nine
 uses: detached homes, attached homes, apartments, commercial, towers, civic, industrial, farm
 buildings, and places of worship. Mapped use wins over neighborhood inference. Taller measured
 residential buildings select compatible apartment recipes; source footprint, height, and levels
@@ -370,11 +370,34 @@ assign an iconic historic building type to an untyped home.
 A family is what an ordinary building in its regions is made of and roofed with: several wall
 materials and roof coverings, each with its own palette and texture scale (brick colors stay on
 brick), a roof pitch, the share of flat roofs, the colors shutters and doors are painted, and
-which way a house in a row turns its ridge. Britain's is brick, render and sandstone under slate
-with eaves to the street; the Low Countries' dark brick under pantiles with gables to it;
-the Mediterranean's warm render and limestone under terracotta; the Cyclades' limewash under
+which way a house in a row turns its ridge. Britain's is brick, render and coursed sandstone
+under slate with eaves to the street; the Low Countries' dark brick under pantiles with gables to
+it; Germany's pastel render and half-timber under steep clay tile; the Mediterranean's warm
+render and rubble stone under barrel tile; the Cyclades' limewash under
 flat roofs; the Maghreb's and South Asia's render under roof terraces; sub-Saharan Africa's and
-the Pacific's under corrugated sheet. Where a town's larger buildings are built like its houses,
+the Pacific's under corrugated sheet.
+
+A family also says which roof forms its houses take, whether they carry a front gable, and what
+they are glazed with, since a street's silhouette and its windows place it as surely as its
+walls. Houses are hipped more often than gabled in Florida, California, Hawaii, Australia and
+Southeast Asia; Central Europe clips a share of its gables to a half-hip; Japan, China, Korea,
+Bali and the Malabar coast build the gablet, a hip with a small gable under each ridge end; New
+England keeps a few gambrels. A third of North American detached houses on a plain rectangular
+plan, and a share in Britain, Germany and Australia, stand a cross gable on their front wall
+(about one house in seven of a Seattle suburb: the others have a cross wing already, or too
+short a wall). Sash windows glaze Britain, the
+Low Countries, the American Northeast, Australia and New Zealand; tall many-paned casements
+France, Germany, Iberia, Italy and Latin America; louvre windows the tropics; sliding panes
+Japan, China and the Sunbelt.
+
+Seven families stand for places inside a country, or a country inside the group it was mapped
+with, that build unlike their neighbours: the Sunbelt (California, Nevada and Florida: stucco
+under low hipped shingle and tile), Hawaii (board and batten and block under broad hips with
+deep eaves), Bali (brick, render and grey stone under steep hipped clay tile, the odd thatched
+pavilion), the Malabar coast and Sri Lanka (render and laterite under pitched Mangalore tile,
+where the north of the subcontinent builds terraces), Siena (brick, inside a Tuscany of stone
+and render), Germany with Alsace, and Portugal (whitewash, tile-faced fronts and granite). Each
+is a rectangle masked by its country's land, or a country's own outline, in the region atlas. Where a town's larger buildings are built like its houses,
 its flats, shops and civic buildings take the family's walls and keep a pitched roof through the
 height those roofs were built to. They are also drawn as masonry blocks: storeys of 3.15–3.5 m
 over a 3.7–4.3 m ground floor (so a mapped 21 m is five floors, not seven), windows taller than

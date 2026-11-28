@@ -438,19 +438,55 @@ export function buildC130J(s) {
         );
       }
   }
+  // The right half of the shell at station z (barrel and aft body), and its half width at a
+  // height, on its own facets.
+  const halfRing = (z) => {
+    let i = noseEnd;
+    while (i < rings.length - 2 && z < rings[i + 1].z) i++;
+    const a = rings[i].points,
+      b = rings[i + 1].points,
+      t = Math.min(1, Math.max(0, (rings[i].z - z) / (rings[i].z - rings[i + 1].z)));
+    return a.slice(0, 8).map((p, j) => [p[0] + (b[j][0] - p[0]) * t, p[1] + (b[j][1] - p[1]) * t]);
+  };
+  const shellX = (y, z) => {
+    const r = halfRing(z);
+    for (let j = 0; j < 7; j++)
+      if (y <= r[j][1] && y >= r[j + 1][1])
+        return r[j][0] + ((r[j + 1][0] - r[j][0]) * (y - r[j][1])) / (r[j + 1][1] - r[j][1]);
+    return 0;
+  };
   for (const side of [-1, 1]) {
     for (const [zz, h, w, yy] of [
       [9.05, 1.65, 0.75, 1.75],
       [-2.6, 1.85, 0.9, 1.95],
     ]) {
+      // Door outlines lie on the shell, turning in with it below the flat side. They were flat
+      // rectangles at the barrel's full width, so each one's lower third stood up to half a
+      // metre outside the lower body.
       const x = side * 2.065,
-        pts = [
-          [x, yy - h / 2, zz - w / 2],
-          [x, yy + h / 2, zz - w / 2],
-          [x, yy + h / 2, zz + w / 2],
-          [x, yy - h / 2, zz + w / 2],
-        ];
-      outline(d, pts, 0.014, seam);
+        [y0, y1, z0, z1] = [yy - h / 2, yy + h / 2, zz - w / 2, zz + w / 2],
+        on = (y, z) => [side * (shellX(y, z) + 0.005), y, z],
+        post = (z) => [
+          y0,
+          ...halfRing(z)
+            .map((p) => p[1])
+            .filter((y) => y > y0 + 0.02 && y < y1 - 0.02)
+            .reverse(),
+          y1,
+        ],
+        sill = Array.from({ length: 8 }, (_, k) => z1 + ((z0 - z1) * (k + 1)) / 9);
+      outline(
+        d,
+        [
+          ...post(z0).map((y) => on(y, z0)),
+          ...post(z1)
+            .reverse()
+            .map((y) => on(y, z1)),
+          ...sill.map((z) => on(y0, z)),
+        ],
+        0.014,
+        seam,
+      );
       d.rod([x + side * 0.015, yy, zz + 0.17], [x + side * 0.015, yy, zz + 0.34], 0.016, metal);
     }
     for (const zz of [8.9, 7.45, 6.05, -2.3]) {
@@ -510,16 +546,26 @@ export function buildC130J(s) {
       }),
       dark,
     );
+    const trailing = (x) => {
+      const [xx, y, le, te, h] = station(x);
+      return [side * xx, y, split(le, te, 0.73), te, h * 0.28];
+    };
+    // The fixed trailing edge between the wing root and the flap, a finger short of the flap's
+    // end rib. Nothing was built there, so sky showed between the body's shoulder and the flap.
+    wing(d, [0.8, 1.91].map(trailing), paint);
     for (const [label, x0, x1, source, scale] of [
       ['flap', 1.92, 13, 'flapPosition', -0.62 * side],
       ['aileron', 13.06, 19.9, 'rollInput', -0.3],
-    ]) {
-      const pts = [x0, x1].map((x) => {
-        const [xx, y, le, te, h] = station(x);
-        return [side * xx, y, split(le, te, 0.73), te, h * 0.28];
-      });
-      hingedWing(root, `C130J-${label}-${side}`, pts, paint, bindings, source, scale);
-    }
+    ])
+      hingedWing(
+        root,
+        `C130J-${label}-${side}`,
+        [x0, x1].map(trailing),
+        paint,
+        bindings,
+        source,
+        scale,
+      );
     wing(
       d,
       [

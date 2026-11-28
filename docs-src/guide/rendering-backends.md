@@ -185,12 +185,22 @@ differences with a known cause:
 | Ambient occlusion | None | `setAmbientOcclusion`, off by default |
 | Cloud deck haze | Mixed in after tone mapping | Mixed in before it, so distant clouds are brighter |
 | Earth view scene | Compact: half the plant scatter, and at High under half the building vertices | Full |
+| Depth over a large view range (`reverseDepthBuffer`) | A reversed float buffer: the canvas's where it has one, else a frame target of the renderer's own ([terrain](terrain.md)) | A reversed float buffer |
+| Render groups (terrain tiles) out of view | Left out of the scene's walks and of shadow maps they cannot reach (`cullRenderGroups`) | Walked every frame |
+| Settled render groups in view | Drawn from kept draw lists between walks (`listRenderGroups`) | Recorded as bundles while the camera is still, and only groups with no see-through part |
 
 In World Explorer the main-thread work of a frame is higher on WebGPU for the same scene, and the
-GPU time equal or lower: on one Windows laptop with an NVIDIA GPU at Balanced, about 9 ms against
-13 to 15 ms a frame for a settled view from the air. About a quarter of the WebGPU frame is the
-command-state check described under [WebGPU performance](#webgpu-performance), and
-`gpuOptimizations=0` measures the same.
+GPU time equal: on one Windows laptop with an NVIDIA GPU at Balanced (2026-11-27), about 6 ms
+against 17 to 19 ms a frame for a settled view from the air, 120 frames a second against 52 to
+56, and 102 to 108 against 46 to 50 circling at 250 m/s. Drawing the same scene with the same
+features (WebGL's tile culling and shadow hold switched off), a frame took 8 ms on WebGL and
+18 ms on WebGPU: three's WebGPU path spends about three times the main thread on a draw (21
+against 7 microseconds), and its sun shadow pass walks and draws the whole scene every frame
+(5 ms against 1.4). The command-state check described under
+[WebGPU performance](#webgpu-performance) is a further 5 to 6 ms a frame and saves less than
+that: a tile is bundled only when nothing in it is see-through, and every tile of buildings holds
+a night-window overlay, so about 80 of 365 draws came from bundles. `gpuOptimizations=0` measured
+18 ms against 21 ms with it on.
 
 ## Testing the world explorer
 

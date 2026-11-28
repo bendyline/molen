@@ -7,6 +7,7 @@ import type {
 import {
   type AircraftEnvironment,
   aircraftDragCoefficient,
+  aircraftEngineRpm,
   aircraftEngines,
   aircraftEngineThrust,
   bestPowerMixture,
@@ -313,7 +314,8 @@ export function airborneAircraft(
         aircraftEngines(spec).map((e) => [
           e.id,
           {
-            rpm: 1,
+            // A jet's thrust is where its spool is: it starts wound to this throttle.
+            rpm: e.propulsion === 'jet' ? aircraftEngineRpm(e, power) : 1,
             rotorAngle: 0,
             failed: false,
             thrust: 0,
@@ -496,7 +498,15 @@ export function levelRun(
     flaps = 0,
     weather = {},
     hz = 60,
-  }: FlightConfig & { speed: number; altitude: number; seconds: number; hz?: number },
+    engine = true,
+  }: FlightConfig & {
+    speed: number;
+    altitude: number;
+    seconds: number;
+    hz?: number;
+    /** Engines running (default); false flies the run with them shut down. */
+    engine?: boolean;
+  },
 ): LevelRun {
   const density = sampleAtmosphere(weather, altitude).densityKgM3;
   const toEquivalent = m.sqrt(density / SEA_LEVEL_DENSITY);
@@ -518,6 +528,7 @@ export function levelRun(
       environment: { weather },
       controls: (state, _seconds, transform) => ({
         ...FLIGHT_TRIAL_INPUT,
+        engine,
         power,
         gear,
         flaps,
@@ -586,7 +597,9 @@ export interface StallAndGlide {
 
 /**
  * Power off, hold the altitude and let the speed decay to the stall. The deceleration on the way
- * down is the drag, so the same run gives the glide ratio at every speed.
+ * down is the drag, so the same run gives the glide ratio at every speed. A propeller idles (its
+ * drag is part of a published power-off glide); jets are shut down, since an idling jet still
+ * pushes when slow and a jet's glide ratio is its airframe's lift over drag.
  */
 export function measureStallAndGlide(
   spec: AircraftSpec,
@@ -601,6 +614,7 @@ export function measureStallAndGlide(
     power: 0,
     speed: estimate * 2.4,
     seconds: 400,
+    engine: !aircraftEngines(spec).some((engine) => engine.propulsion === 'jet'),
   });
   let glideRatio: number | undefined;
   let glideSpeed: number | undefined;

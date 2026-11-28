@@ -112,6 +112,23 @@ export const SHARED_MATERIAL_MEANS: Readonly<Record<string, readonly [number, nu
   wood_weatherboard: [0.61, 0.61, 0.56],
 };
 
+/**
+ * The same for the graphs only generated buildings draw (coursed rubble, half-timbering, barrel
+ * and pan roofing, regional windows). They are kept apart from the shared rows because the
+ * landmark detail levels hash that table: a row added there marks every landmark's levels stale
+ * for a graph no landmark binds. A model that comes to bind one of these moves its row across.
+ */
+export const BUILDING_MATERIAL_MEANS: Readonly<Record<string, readonly [number, number, number]>> =
+  {
+    masonry_rubble: [0.67, 0.64, 0.58],
+    tile_barrel: [0.56, 0.54, 0.5],
+    tile_pantile: [0.55, 0.53, 0.48],
+    timber_frame: [0.64, 0.6, 0.54],
+    window_casement: [0.28, 0.3, 0.32],
+    window_louvre: [0.33, 0.35, 0.35],
+    window_sash: [0.29, 0.32, 0.34],
+  };
+
 /** A building's mean colors seen from afar, sRGB-encoded in 0..1 like every procedural color. */
 export interface DistantLook {
   /** Walls with their windows: what a stand-in's sides show. */
@@ -222,6 +239,8 @@ export function roofStandIn(
 export const PITCHED_STAND_IN: ReadonlySet<string> = new Set([
   'gable',
   'hip',
+  'half-hip',
+  'gablet',
   'pyramid',
   'gambrel',
   'mansard',
@@ -238,7 +257,8 @@ function encode(c: number): number {
 /** Mean linear color of a material reference's texture; neutral when it is not a shared graph. */
 function textureMean(ref: string): readonly [number, number, number] {
   if (ref.startsWith(SHARED_MATERIAL_PREFIX)) {
-    const mean = SHARED_MATERIAL_MEANS[ref.slice(SHARED_MATERIAL_PREFIX.length)];
+    const name = ref.slice(SHARED_MATERIAL_PREFIX.length);
+    const mean = SHARED_MATERIAL_MEANS[name] ?? BUILDING_MATERIAL_MEANS[name];
     if (mean !== undefined) return mean;
   }
   return [TEXTURED_SURFACE_MEAN, TEXTURED_SURFACE_MEAN, TEXTURED_SURFACE_MEAN];
@@ -312,7 +332,12 @@ export function recipeDistantLook(recipe: BuildingRecipe): DistantLook {
     ...(pitched
       ? {
           pitch: {
-            type: recipe.roof.type as DistantPitch['type'],
+            // A half-hip stands as high as the gable it clips, a gablet as the hip it tops.
+            type: (recipe.roof.type === 'half-hip'
+              ? 'gable'
+              : recipe.roof.type === 'gablet'
+                ? 'hip'
+                : recipe.roof.type) as DistantPitch['type'],
             rise: recipe.roof.rise,
             lowerRise: recipe.roof.lowerRise,
             maxSpan: recipe.maxWingSpan,

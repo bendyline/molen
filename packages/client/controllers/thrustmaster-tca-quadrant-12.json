@@ -1,0 +1,85 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-tca-quadrant-12",
+  "name": "Thrustmaster TCA Quadrant Airbus Edition (engines 1 and 2)",
+  "maker": "Thrustmaster",
+  "kind": "throttle",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "0407"
+    }
+  ],
+  "controls": [
+    {
+      "id": "left-throttle",
+      "label": "Left throttle",
+      "type": "lever",
+      "usage": "x",
+      "role": "power"
+    },
+    {
+      "id": "right-throttle",
+      "label": "Right throttle",
+      "type": "lever",
+      "usage": "y"
+    },
+    {
+      "id": "flap-lever",
+      "label": "Flap lever",
+      "type": "lever",
+      "usage": "z",
+      "role": "flaps"
+    },
+    {
+      "id": "speed-brake-lever",
+      "label": "Speed brake lever",
+      "type": "lever",
+      "usage": "rz"
+    },
+    {
+      "id": "right-toe-brake",
+      "label": "Right toe brake",
+      "type": "pedal",
+      "usage": "rx",
+      "role": "brake-right"
+    },
+    {
+      "id": "left-toe-brake",
+      "label": "Left toe brake",
+      "type": "pedal",
+      "usage": "ry",
+      "role": "brake-left"
+    },
+    {
+      "id": "rudder-pedals",
+      "label": "Rudder pedals",
+      "type": "pedal",
+      "usage": "slider",
+      "rest": "center",
+      "role": "yaw"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://ts.thrustmaster.com/download/accessories/Manuals/TCA_Quadrant/TCA_Quadrant_Airbus_Edition_user_manual.pdf",
+    "https://github.com/tpn/falcon-bms/blob/main/TARGET/defines.tmh",
+    "https://github.com/tpn/falcon-bms/blob/main/TARGET/target.tmh",
+    "https://linux-hardware.org/?id=usb:044f-0407",
+    "https://linux-hardware.org/?view=search&vendor=ThrustMaster&typeid=joystick",
+    "https://treexy.com/products/driver-fusion/database/id/usb/vid_044f/",
+    "https://testts.thrustmaster.com/download/pub/webupdate/TFlightHotas/ReleaseNote_2024_TFHT_1.txt",
+    "https://manualslib.es/manual/492113/Thrustmaster-Quadrant-Add-On-Airbus.html?page=8",
+    "https://flight.wiki.gg/wiki/Thrustmaster_TCA_Quadrant_Airbus_Edition"
+  ],
+  "notes": "The manual says '1. X and Y axes for throttle', calls the device 'TCA Q-Eng 1&2' (or 'TCA Q-Eng 3&4', depending on the engine selector), shows 16 buttons and 2 axes without the Add-On, and says it has 7 axes with 3 reserved for the TFRP. The newer TARGET defines.tmh gives QT_LEFT = X, QT_RIGHT = Y, QF_FLAP = Z, QS_SPEED = Rz, QR_RIGHT = Rx, QR_LEFT = Ry, QR_RUDDER = Slider1, with no hat, and buttons 0-30 (31 with the Add-On). The Add-On's levers and buttons report through this quadrant's USB device. Whether all 31 buttons and all 7 axes are always declared, even with nothing attached, is unconfirmed. So is what unattached axes read. Which end of each lever is minimum, and the axis resolution, are unconfirmed."
+}

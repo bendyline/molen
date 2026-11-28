@@ -1,5 +1,14 @@
 /** Shared metadata and semantic finishes for the shipped architectural texture graphs. */
-import { MATERIAL_REPEAT_METERS } from './standard-materials.mjs';
+import {
+  BUILDING_MATERIAL_FAMILIES,
+  BUILDING_MATERIAL_PREVIEW_TINTS,
+  BUILDING_MATERIAL_REPEAT_METERS,
+  BUILDING_ROOF_MATERIALS,
+} from './building-materials.mjs';
+import { MATERIAL_REPEAT_METERS as SHARED_REPEAT_METERS } from './standard-materials.mjs';
+
+// The shared library's repeats and the building-only graphs' (see building-materials.mjs).
+const MATERIAL_REPEAT_METERS = { ...SHARED_REPEAT_METERS, ...BUILDING_MATERIAL_REPEAT_METERS };
 
 export const MATERIAL_PREVIEW_TINTS = {
   brick: '#b5785c',
@@ -148,6 +157,8 @@ const families = [
   ['glazing', ['window_punched', 'window_grid', 'window_sliding', 'storefront']],
 ];
 const familyByKey = new Map(families.flatMap(([family, keys]) => keys.map((key) => [key, family])));
+for (const [family, keys] of Object.entries(BUILDING_MATERIAL_FAMILIES))
+  for (const key of keys) familyByKey.set(key, family);
 const variants = {
   brick: [
     { id: 'red_brick', label: 'Warm red face brick', tint: '#b5785c' },
@@ -216,6 +227,9 @@ const roofs = new Set([
   'metal_corrugated',
   'metal_copper',
 ]);
+
+for (const key of BUILDING_ROOF_MATERIALS) roofs.add(key);
+Object.assign(MATERIAL_PREVIEW_TINTS, BUILDING_MATERIAL_PREVIEW_TINTS);
 
 export function architecturalMaterialCatalog(materialDocuments, descriptions) {
   const entries = Object.entries(materialDocuments)

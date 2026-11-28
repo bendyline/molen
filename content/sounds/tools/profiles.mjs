@@ -609,7 +609,6 @@ function propeller({
   level = 1,
   turbine = false,
   isolationDb = 20,
-  buzz = 0.4,
 }) {
   const p = (points) => points.map(([x, y]) => [x, y * pitch]);
   return {
@@ -668,28 +667,6 @@ function propeller({
             traffic: false,
           })
         : []),
-      {
-        name: 'prop',
-        sound: 'aircraft.prop.buzz',
-        gain: buzz * level,
-        pitchFrom: air(
-          p([
-            [0.18, 0.55],
-            [1, 1.25],
-          ]),
-        ),
-        gainFrom: [
-          air([
-            [0.1, 0],
-            [0.3, 0.4],
-            [1, 1],
-          ]),
-          curve('aircraftInput.power', [
-            [0, 0.4],
-            [1, 1],
-          ]),
-        ],
-      },
       {
         name: 'cabin',
         sound: cabin,
@@ -1298,7 +1275,6 @@ const PROFILES = {
       pitch: 0.95,
       level: 1.15,
       isolationDb: 16,
-      buzz: 0.5,
     }),
   },
   'aircraft.prop.merlin': {
@@ -1311,32 +1287,31 @@ const PROFILES = {
       pitch: 1,
       level: 1.2,
       isolationDb: 14,
-      buzz: 0.35,
     }),
   },
+  // Turboprops are their propellers' drone with the turbine under it. The recordings carry their
+  // own whine; a generated one on top made them sound like jets (owner, 2026-11-27).
   'aircraft.prop.turboprop': {
-    description: 'A PT6-class turboprop.',
+    description:
+      'A light turboprop, single or twin (a Twin Commander recording, Garrett TPE331, also stands in for PT6 aircraft).',
     start: 'aircraft.start.turbine',
     maxDistance: 4000,
     ...propeller({
       engine: 'aircraft.turboprop',
       cabin: 'aircraft.turboprop.cabin',
-      turbine: true,
       isolationDb: 20,
     }),
   },
   'aircraft.prop.turboprop-large': {
-    description: 'A large turboprop transport or airliner.',
+    description: 'A large turboprop transport or airliner (an ATR 72 recording).',
     start: 'aircraft.start.turbine',
     maxDistance: 6000,
     ...propeller({
       engine: 'aircraft.turboprop.large',
       cabin: 'aircraft.turboprop.cabin',
-      turbine: true,
       pitch: 0.9,
       level: 1.25,
       isolationDb: 24,
-      buzz: 0.5,
     }),
   },
   'aircraft.tiltrotor': {
@@ -1350,7 +1325,6 @@ const PROFILES = {
       pitch: 0.8,
       level: 1.3,
       isolationDb: 16,
-      buzz: 0.7,
     }),
   },
   'aircraft.heli.light': {

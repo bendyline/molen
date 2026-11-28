@@ -329,6 +329,27 @@ describe('streamed walk collision', () => {
     ).toBe(false);
   });
 
+  it('leaves soft meshes out only for collision that ignores them', () => {
+    const root = new THREE.Group();
+    const bush = box(2, 2, 2, 5, 1, 0);
+    bush.userData.walkSoft = true;
+    root.add(bush);
+    const wall = box(1, 4, 4, 10, 2, 0);
+    root.add(wall);
+    root.updateMatrixWorld(true);
+    const along = new THREE.Ray(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+    // A walker stops at the bush.
+    const walker = new WalkCollision();
+    walker.update(root, 0, 0);
+    const blocked = walker.octree.rayIntersect(along.clone());
+    expect(blocked ? blocked.distance : undefined).toBeCloseTo(4);
+    // A vehicle passes through it and meets the wall behind.
+    const vehicle = new WalkCollision({ ignoreSoft: true });
+    vehicle.update(root, 0, 0);
+    const through = vehicle.octree.rayIntersect(along.clone());
+    expect(through ? through.distance : undefined).toBeCloseTo(9.5);
+  });
+
   it('keeps meter-scale precision through floating-origin rebases', () => {
     const { root, walker, collision } = scene();
     const worldRoot = new THREE.Group();

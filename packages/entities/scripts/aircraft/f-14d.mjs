@@ -565,8 +565,10 @@ export function buildF14D(s) {
     loft(nd, [circle(0.54, -6), circle(0.48, -6.25), circle(0.37, -6.54)], exhaust, {
       caps: false,
     });
-    // Seen from behind the liner shows its inner face, so it is double-sided.
-    loft(nd, [circle(0.34, -6.54), circle(0.34, -6.1)], liner, { caps: false });
+    // Seen from behind the liner shows its inner face, so it is double-sided. It leaves from the
+    // petals' own trailing edge: as a straight 0.34 m pipe it stood 3 cm inside the exit all
+    // round, a dark ring of daylight between petals and liner.
+    loft(nd, [circle(0.37, -6.54), circle(0.34, -6.1)], liner, { caps: false });
     nd.add(new T.CircleGeometry(0.35, 24).rotateY(Math.PI), dark, [0, ENGINE_Y, -6.1]);
     for (let j = 0; j < 24; j += 2) {
       const a = (j * Math.PI) / 12;
@@ -669,6 +671,22 @@ export function buildF14D(s) {
       }),
       paint,
     );
+    // The fixed wing's own upper skin at a plan position, ahead of the flap hinge line.
+    const skinY = (x, z) => {
+      let k = 0;
+      while (k < ws.length - 2 && x > ws[k + 1][0]) k++;
+      const p = ws[k],
+        q = ws[k + 1],
+        f = Math.max(0, Math.min(1, (x - p[0]) / (q[0] - p[0]))),
+        [y, le, te, hh] = [1, 2, 3, 4].map((n) => p[n] + (q[n] - p[n]) * f),
+        back = te + (le - te) * 0.26,
+        z75 = back + (le - back) * 0.25,
+        z25 = le - (le - back) * 0.25;
+      if (z >= z25) return y + (hh * (le - z)) / (le - z25);
+      return z <= z75
+        ? y + (0.52 * hh * (z - back)) / (z75 - back)
+        : y + hh * (0.52 + (0.48 * (z - z75)) / (z25 - z75));
+    };
     for (let j = 0; j < 3; j++) {
       const lo = [3.45, 5.6, 7.7][j],
         hi = [5.6, 7.7, 9.4][j];
@@ -711,21 +729,7 @@ export function buildF14D(s) {
       // Spoilers lie flush on the upper skin just ahead of the flaps until roll input raises
       // them. They were level slabs 4-7 cm above the drooping wing, stepped from panel to panel,
       // and read as deployed at rest (owner report 11-26).
-      const skinY = (x, z) => {
-          let k = 0;
-          while (k < ws.length - 2 && x > ws[k + 1][0]) k++;
-          const p = ws[k],
-            q = ws[k + 1],
-            f = Math.max(0, Math.min(1, (x - p[0]) / (q[0] - p[0]))),
-            [y, le, te, hh] = [1, 2, 3, 4].map((n) => p[n] + (q[n] - p[n]) * f),
-            back = te + (le - te) * 0.26,
-            z75 = back + (le - back) * 0.25,
-            z25 = le - (le - back) * 0.25;
-          return z <= z75
-            ? y + (0.52 * hh * (z - back)) / (z75 - back)
-            : y + hh * (0.52 + (0.48 * (z - z75)) / (z25 - z75));
-        },
-        corner = (x, aft) => {
+      const corner = (x, aft) => {
           const z = edge(x).h + (aft ? 0.04 : 0.35);
           return [x, skinY(x, z) + 0.004, z];
         },
@@ -761,22 +765,31 @@ export function buildF14D(s) {
         scale: 0.55,
       });
     }
-    for (const [x, y, le, te] of ws.slice(1, 3)) {
-      const a = toLocal(x, y + 0.07, le - 0.15),
-        b = toLocal(x, y + 0.07, te + 0.18);
-      wd.rod(a, b, 0.004, dark);
+    // Chord seams, the leading-edge seam and the fastener row lie on the wing's own skin. At
+    // fixed heights over the section they stood up to 7 cm above the thin outer panel (and the
+    // chord seams ran on over the flaps), with sky under them from ahead and behind.
+    const onSkin = (x, z) => toLocal(x, skinY(x, z) + 0.003, z);
+    for (const [x, , le, te] of ws.slice(1, 3)) {
+      const back = te + (le - te) * 0.26,
+        quarter = (le - back) / 4;
+      outline(
+        wd,
+        [le - 0.15, le - quarter, back + quarter, back + 0.01].map((z) => onSkin(x, z)),
+        0.004,
+        dark,
+        false,
+      );
     }
     outline(
       wd,
-      ws.slice(0, 4).map(([x, y, le]) => toLocal(x, y + 0.025, le)),
+      ws.slice(0, 4).map(([x, , le]) => onSkin(x, le - 0.01)),
       0.005,
       dark,
       false,
     );
     for (let j = 0; j < 25; j++) {
-      const x = 3.5 + j * 0.24,
-        e = edge(x);
-      wd.add(new T.SphereGeometry(0.006, 4, 3), metal, toLocal(x, e.y + 0.07, e.le - 0.2));
+      const x = 3.5 + j * 0.24;
+      wd.add(new T.SphereGeometry(0.006, 4, 3), metal, onSkin(x, edge(x).le - 0.2));
     }
     wd.finish();
     bindings.push({
@@ -808,6 +821,26 @@ export function buildF14D(s) {
       axis: 'x',
       scale: 1,
     });
+    // Stabilator root fairing on the nacelle's flank, 1.5 cm inboard of the root rib, back to the
+    // nozzle. The nacelle tapers in from z -4 while the root rib runs straight, which left a
+    // slot widening to 0.2 m between them ahead of the nozzle.
+    loft(
+      d,
+      [
+        [-3.9, 2.185, 1.87, 1.69],
+        [-6, 2.185, 1.87, 1.69],
+        [-6.3, 1.9, 1.8, 1.76],
+      ].map(([z, outer, top, bottom]) => ({
+        z,
+        points: [
+          [side * 1.8, top],
+          [side * outer, top],
+          [side * outer, bottom],
+          [side * 1.8, bottom],
+        ],
+      })),
+      paint,
+    );
     // Twin fins canted five degrees. Root spacing and the annotated 128in tip spacing both fix the
     // plane: 1.39 m out at the nacelle, 1.60 m at the tip.
     const FIN_BASE = 2.38,
@@ -831,6 +864,11 @@ export function buildF14D(s) {
       [4.62, -6.76],
       [4.62, -6.32],
       [HINGE_Y, HINGE_Z],
+      // The fin's fixed foot runs on aft under the rudder, down into the nacelle and nozzle
+      // crown. The fin used to end at the hinge, leaving the rudder's lower edge 3 to 20 cm
+      // above the nacelle with sky under it from the side.
+      [2.4, -6.06],
+      [2.12, -6.06],
       [2.25, HINGE_Z],
     ].map(([y, z]) => [0, y - FIN_BASE, z - FIN_Z]);
     for (const x of [-0.045, 0.045])
@@ -965,13 +1003,25 @@ export function buildF14D(s) {
       gd.rod([-0.23, r - gy, 0], [0.23, r - gy, 0], 0.03, metal);
     } else wheel(0);
     // Main legs lean up and inboard into the nacelle; the nose leg stands upright.
-    const top = noseGear ? [0, 0, 0] : [-Math.sign(x) * 0.62, -0.72, 0];
-    gd.rod(top, [0, r - gy + 0.08, 0], noseGear ? 0.055 : 0.075, metal);
+    // The nose leg runs down to its axle (it stopped 5 cm above it, leaving the wheel pair free).
+    const top = noseGear ? [0, 0, 0] : [-Math.sign(x) * 0.62, -0.72, 0],
+      foot = [0, r - gy + (noseGear ? 0 : 0.08), 0],
+      // A point on the leg's axis at a height, set back by `aft`.
+      onLeg = (y, aft = 0) => [(top[0] * (foot[1] - y)) / (foot[1] - top[1]), y, -aft];
+    gd.rod(top, foot, noseGear ? 0.055 : 0.075, metal);
     gd.rod([noseGear ? 0 : -Math.sign(x) * 0.7, -0.5, -0.6], [0, r - gy + 0.2, 0], 0.045, paint);
-    gd.rod([0, -0.45, -0.15], [0, -0.85, -0.35], 0.033, metal);
-    gd.rod([0, -0.85, -0.35], [0, -1.08, -0.08], 0.033, metal);
-    // Main legs carry a forward drag brace from the lower strut up to the lower glove.
-    if (!noseGear) gd.rod([0, r - gy + 0.75, 0.02], [0, -0.02, 0.95], 0.05, metal);
+    // Torque link behind the leg with both ends on it. It was hung from fixed points under the
+    // pivot: the nose link's upper end stood 6 cm behind its strut, and on the leaning main legs
+    // the whole link floated above the wheel, 0.4 m outboard of the leg. The main link sits on
+    // the stretch of leg between the door and the tyre.
+    const [linkTop, linkKnee, linkFoot, linkAft] = noseGear
+      ? [-0.45, -0.85, -1.08, 0.35]
+      : [-1.1, -1.21, -1.32, 0.24];
+    gd.rod(onLeg(linkTop, 0.06), onLeg(linkKnee, linkAft), 0.033, metal);
+    gd.rod(onLeg(linkKnee, linkAft), onLeg(linkFoot, 0.06), 0.033, metal);
+    // Main legs carry a forward drag brace from the lower strut up to the lower glove. Its foot
+    // is on the leg; it used to start in the air above the wheel, beside the link.
+    if (!noseGear) gd.rod(onLeg(r - gy + 0.62, -0.02), [0, -0.02, 0.95], 0.05, metal);
     if (!noseGear) gd.box([0.035, 0.6, 0.9], [-Math.sign(x) * 0.42, -0.95, -0.1], paint);
     if (noseGear) {
       const bar = group(g, 'F14-launch-bar', [0, r - gy + 0.2, 0]);
@@ -1031,7 +1081,13 @@ export function buildF14D(s) {
       const z = 4.9 + j * 0.2;
       d.add(new T.SphereGeometry(0.006, 4, 3), metal, [side * shoulderX(z, 2.8) * 1.002, 2.8, z]);
     }
-    const decal = group(root, `F14-stencil-${side}`, [side * 0.785, 2.44, 7.75]);
+    // Stencils lie on the flank at its greatest breadth; at a fixed 0.785 m they hung 3.5 cm off
+    // the skin and cast their own shadow on it.
+    const decal = group(root, `F14-stencil-${side}`, [
+      side * (lookup(breadth, 7.75) + 0.006),
+      2.44,
+      7.75,
+    ]);
     decal.rotation.y = (side * Math.PI) / 2;
     const dd = detailKit(decal, decal.name);
     dd.text('RESCUE', [0, 0, 0], 0.045, 0, d.yellow);

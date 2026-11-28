@@ -323,6 +323,16 @@ power by 18,000 ft. `'jet'` uses `dryThrust` in newtons and a density lapse. A t
 `bypassRatio` loses thrust as the airplane speeds up, faster for a larger fan, so an airliner
 has about three fifths of its static thrust at cruise Mach number before the thin air takes its
 share; engines without one use the Mach-dependent ram term `ramRise`, as the fighters do.
+With the lever closed a running jet gives its idle thrust (`jetIdleThrust`), and the lever runs
+from there to `dryThrust` at the military-power detent. Idle pushes when slow, about 7% of dry
+thrust at rest for an engine without a bypass ratio and less for a big fan, so a fighter creeps
+forward on the ramp without brakes. Fast, the air the idling engine swallows costs more than it
+gives back and the engine is a brake: the F-16's loses about 12 kN at Mach 0.8 at sea level, as
+the Stevens and Lewis engine tables (from NASA TP-1538) have it. In thin air the drag falls faster
+than the push, so an airliner's idle stays near neutral in cruise. With weight on the wheels a jet
+runs a ground idle at half that push. A jet's thrust follows its spool both ways: it winds up at
+`spoolRate` and down 1.75 times faster, so closing the throttle from military power leaves about a
+second of thrust while the engine slows.
 `afterburnerThrust` is total augmented thrust per engine. Reheat is not a separate control, as in
 the real aircraft: it is the same throttle lever pushed on past its military-power detent, so the
 last 15% of the lever commands reheat by default (`afterburnerDetent: 0.85`). It takes 0.6 seconds
@@ -608,7 +618,9 @@ and is scored against published figures in the
 each with its source, the weight it applies to and how far it can be trusted. Calibration may
 use the figures marked `fit`, in stages so one error cannot hide in another: stall speeds fix
 the lift curve, a glide ratio the drag (or the idling propeller's), the speed anchor the thrust
-at altitude, a climb rate the propeller's thrust when slow. The figures marked `check` it may
+at altitude, a climb rate the propeller's thrust when slow. A propeller's glide is flown at
+idle; a jet's with its engines shut down, since an idling jet still pushes when slow and a jet's
+published glide ratio is its airframe's lift over drag. The figures marked `check` it may
 not use. The
 [scorecard](https://github.com/bendyline/molen/blob/main/content/entities/source/AIRCRAFT-TRIALS.md)
 lists every card with its error; it is a budget that later changes may not lower, not a claim
@@ -681,7 +693,11 @@ of mass by where they act, and what the gear does follows from that:
 
 - **Weight on the wheels.** Brakes (`brakeDeceleration`) and rolling drag act through the
   tires, so they grow as the wing hands the weight back: braking right after touchdown does
-  little, and a wet or snowy runway lengthens the stop.
+  little, and a wet or snowy runway lengthens the stop. Without them a landing roll is long:
+  drag and rolling resistance take only one or two knots a second off a fighter at landing
+  speeds, and its idling engine keeps pushing. Holding the stick back keeps the nose up as an
+  aerodynamic brake while the speed is high (about 4 kt/s in an F-16 at 130 kt, against under
+  3 with the nose down); then lower it and brake.
 - **Braking tips the airplane forward.** A nosewheel airplane dips onto its nose strut. A
   taildragger lifts its tail, and stood on its brakes would go over; the assist brakes as hard
   as keeps the tail down, so it takes longer to stop.
@@ -878,8 +894,12 @@ altitude, vertical speed, attitude, power and engine/gear/flap state for a HUD, 
 Hosts composing their own view use `EarthAircraft` from `@bendyline/molen-earth/client`: it
 spawns any aircraft type into the vehicles' ECS world, on the ground or with
 `airborne: { speed, power }`, boards and releases the pilot, applies `EarthPilotControls` and
-draws the models. To start from a real runway, ask `view.airfields` for one and spawn at its
-`threshold` placement; see [Airfields](earth-view.md#airfields).
+draws the models. A spawn's model loads in the background, so an aircraft boarded at once would
+fly undrawn for a few seconds: call `stage(type)` each frame until it reports `'ready'` (or
+`'failed'`), then `spawn(type, placement, { staged: true })`, which takes that model and draws it
+from the first frame; `mountedDrawn` says whether the flown aircraft is drawn. To start from a real
+runway, ask `view.airfields` for one and spawn at its `threshold` placement; see
+[Airfields](earth-view.md#airfields).
 
 ## Engine sound
 

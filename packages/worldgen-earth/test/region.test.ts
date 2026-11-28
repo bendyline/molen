@@ -35,7 +35,7 @@ describe('region atlas', () => {
     expect(validateByKind('region-atlas' as never, REGION_ATLAS_EXAMPLE).ok).toBe(true);
     const styleIds = new Set(Object.keys(pack.archstyles));
     const scatterIds = new Set(Object.keys(pack.scatters));
-    expect(atlas.regions).toHaveLength(61);
+    expect(atlas.regions).toHaveLength(70);
     for (const region of atlas.regions) {
       for (const rule of region.bindings.buildings) {
         expect(styleIds.has(rule.style), rule.style).toBe(true);
@@ -150,6 +150,23 @@ describe('region atlas', () => {
     [174.76, -36.85, 'library.new_zealand'],
     [-73.99, 40.73, 'us.northeast'],
     [-87.63, 41.88, 'library.north_america'],
+    // The Sunbelt's stucco, Hawaii's hipped roofs, Bali's compounds, the Malabar coast's tile,
+    // and countries that build unlike the neighbours they were grouped with.
+    [-118.24, 34.05, 'us.california'],
+    [-115.14, 36.17, 'us.california'],
+    [-81.38, 28.54, 'us.florida'],
+    [-157.86, 21.31, 'us.hawaii'],
+    [-122.33, 47.61, 'us.pnw'],
+    [-112.07, 33.45, 'us.southwest'],
+    [115.09, -8.11, 'id.bali'],
+    [106.85, -6.2, 'library.maritime_southeast_asia'],
+    [76.27, 9.93, 'in.malabar'],
+    [77.21, 28.61, 'library.south_asia'],
+    [79.86, 6.93, 'library.sri_lanka'],
+    [-8.61, 41.15, 'library.portugal'],
+    [-3.7, 40.42, 'library.iberia'],
+    [7.75, 48.58, 'fr.alsace'],
+    [13.4, 52.52, 'library.germany'],
     // Traditions that change inside one country: the Cyclades, and France south of the slate.
     [25.33, 37.45, 'gr.aegean'],
     [23.73, 37.98, 'library.greece'],
@@ -158,18 +175,20 @@ describe('region atlas', () => {
     // Stone belts, hill towns and earth towns inside a country's wider tradition.
     [-2.36, 51.38, 'gb.limestone'],
     [-0.12, 51.5, 'library.britain'],
-    [11.33, 43.32, 'it.central'],
+    // Siena is brick inside a Tuscany of stone: Cortona, 60 km east, keeps the wider family.
+    [11.33, 43.32, 'it.siena'],
+    [11.985, 43.275, 'it.central'],
     [12.5, 41.9, 'library.italy'],
     [-5.26, 35.17, 'ma.rif'],
     [-4.55, 13.9, 'sahel.west'],
     [15.05, 12.11, 'sahel.central'],
     [3.38, 6.52, 'library.west_africa'],
     // Cities the simplified outlines leave in the water: an estuary, a lagoon, an island, a spit.
-    [-9.13, 38.712, 'library.iberia'],
+    [-9.13, 38.712, 'library.portugal'],
     [12.338, 45.434, 'library.italy'],
     [72.835, 18.932, 'library.south_asia'],
     [-75.551, 10.424, 'library.colombia'],
-    [-80.13, 25.79, 'library.north_america'],
+    [-80.13, 25.79, 'us.florida'],
     [-43.2, -22.9, 'library.brazil'],
     [-7.98, 31.63, 'library.maghreb'],
     [18.42, -33.92, 'library.south_africa'],

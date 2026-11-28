@@ -49,6 +49,102 @@ measured the same as WebGPU with its command caching. WebGPU's ambient occlusion
 run above, as it is by default (see `selectedAmbientOcclusion` in `src/backend-options.ts`); with
 `&ao=1` the circle had 198 frames over 33 ms.
 
+### WebGL and WebGPU again, 2026-11-27
+
+The same comparison two weeks on, same laptop and browser, each backend at its defaults, with
+other work using about half of the machine:
+
+| | WebGL | WebGPU |
+| --- | ---: | ---: |
+| Settled view: frames a second | 120 (headless Edge's ceiling) | 52 to 56 |
+| Settled view: main-thread work a frame | 6.2 to 6.3 ms | 17.3 to 18.8 ms |
+| Settled view: GPU time a frame | 6.9 to 7.4 ms | 6.8 to 8.1 ms |
+| Circle: frames a second | 102 to 108 | 46 to 50 |
+| Circle: mean / 95th percentile work | 6.4 to 6.9 / 12 to 13 ms | 16 to 17 / 27 to 28 ms |
+| Circle: frames over 33 ms | under 1% | 9 to 10% |
+
+With the whole machine busy both were slower and stood as far apart (90 to 101 against 29 to 45
+frames a second settled, 42 to 48 against 19 circling). At High the WebGL view finished in 34 s
+and then drew 74 frames a second; the WebGPU view had not finished after 80 s, at 13.
+
+The gap is wider than on 2026-11-12 because what was done since went to WebGL alone: tiles out
+of view left out of the scene's walks, the shadow pass pruned and held. With those switched off
+(`cull=0&shadowHold=0&farShadows=0`) and WebGPU drawing WebGL's scene (`compact=1`), a settled
+frame, by timers round three's phases:
+
+| ms a frame | WebGL | WebGPU, three alone (`gpuOptimizations=0`) | WebGPU, default |
+| --- | ---: | ---: | ---: |
+| World matrices and choosing what to draw | 3.2 | about 3.6 | 8.9, of it 6.1 checking bundles |
+| The sun's shadow pass (110 draws) | 1.4 | 4.9 | 3.6 |
+| The view's draws (about 360) | 2.6 | 7.6 | 6.5 |
+| Whole frame | 8.2 | 18.2 | 21.3 |
+
+Three's WebGPU path spends about 21 microseconds of main thread on a draw against 7 on WebGL
+(of the 21, about 6 are the WebGPU calls themselves). Its shadow pass walks the whole scene. And
+the scene optimizer's check of its bundles costs more than the bundles save: 45 of the 59 tile
+groups on show were bundled, but they held about 80 of the 365 draws, because one see-through
+mesh keeps a group out and every tile of buildings has one (`worldgen:night-windows`, and the
+`surface:night-*` glows). With the check skipped and three kept out of the bundled tiles
+altogether (an experiment in the page, a held camera), the default frame went from 21.3 to
+15.0 ms.
+
+Also found: WebGPU draws the lake brown and the land dim, which it did not on 2026-11-12 (the
+sky's reflection map replaced the hemisphere fill on 11-23; turned over,
+`scene.environmentRotation.x = Math.PI`, the lake goes grey, so the water reads the map's ground
+half). Not fixed. And three r187 does not run this WebGPU path as it stands
+(`renderObject.getAttributes is not a function` in the render-object release adapter, and
+nothing is drawn), so what r185 to r187 changed for bundles could not be measured.
+
+### Float depth and kept draw lists on WebGL, 2026-11-27
+
+Two changes, each with a switch to compare by (`?depth=log`, `?drawLists=0`); both runs of each
+pair in one page server, turn about, the machine about a third busy. Low over downtown Bellevue
+at High (230 m up, 1,200 draws, 6.5 million triangles), settled:
+
+| | logarithmic depth, every tile walked (before) | float depth only | draw lists only | both (now) |
+| --- | ---: | ---: | ---: | ---: |
+| Frames a second | 58, 77 | 79, 79 | 92, 92 | 94, 99 |
+| Main-thread work a frame | 14.6, 12.5 ms | 12.2, 12.1 ms | 10.2, 10.0 ms | 10.1, 9.3 ms |
+| GPU time a frame | 12.2, 9.9 ms | 6.1, 6.9 ms | 9.4, 10.0 ms | 7.5, 7.1 ms |
+| Three's walks (matrices, choosing draws) | 6.3, 4.6 ms | 4.4, 4.4 ms | 1.7, 1.7 ms | 1.8, 1.6 ms |
+
+With draw lists, 50 of the 56 tiles in view were drawn from them (860 of the 1,200 draws); the
+other tiles lie within 250 m of the camera, or were due their walk.
+
+From 900 m at Balanced (360 draws) the GPU time does not move (5 to 6 ms either way: little is
+hidden behind anything from there) and the main thread's work goes from 4.7 to 5.1 ms a frame to
+4.2 ms, three's walks from 1.6 to 1.8 ms to 0.4 ms, with 33 of the 35 tiles in view drawn from
+their lists.
+
+Flights differ more from one to the next, with what else the machine is doing, than by either
+change, so the lists were also switched off and on every two seconds within one page, ten
+windows each way (main-thread work a frame, mean of the windows):
+
+| | every tile walked | draw lists |
+| --- | ---: | ---: |
+| 900 m, Balanced, held | 4.57 ms | 3.84 ms |
+| 900 m, Balanced, circling at 250 m/s | 4.97 ms | 4.56 ms |
+| 230 m over downtown, High, held | 10.94 ms | 8.80 ms |
+| 230 m over downtown, High, circling at 250 m/s | 16.64 ms | 14.99 ms |
+
+Circling, about 29 of 34 tiles (900 m) and 40 of 50 (230 m) were drawn from lists in a frame:
+five within 250 m, and one to four a frame due their walk as the camera moved. Three straight
+flights from Bellevue into Seattle each way finished the same ground at the same levels.
+
+**Float depth** (`depth-target.ts`): where the canvas's depth buffer is fixed point (this GPU
+on Direct3D 11, and most desktop GPUs) the frame is drawn into a target with a 32-bit float depth
+buffer and copied to the canvas, in place of logarithmic depth, which shades every hidden
+fragment. Frames differ from logarithmic depth in 0.5 to 3.3% of pixels below the sky, all of
+them edges and overlays: an edge now has a depth for each of its samples, and night windows and
+sign glow (drawn on their walls' own triangles) cover their whole pane where under logarithmic
+depth they covered part of it.
+
+**Kept draw lists** (`group-draw-lists.ts`): a settled tile in view is drawn from the draws
+three last made of it, and three walks it again at most every half second, sooner as the camera
+moves. Frames with them are the same to the last pixel as frames without, held and frozen at
+five views (900 m, 230 m and 40 m over Bellevue, 420 m over Seattle, and Bellevue at night):
+two loads of the 40 m view differ by 0.09% with or without, in ground cover near the camera.
+
 ## Streaming under flight
 
 `run-flight-streaming.mjs` flies a scripted camera through the real explorer and reports what the

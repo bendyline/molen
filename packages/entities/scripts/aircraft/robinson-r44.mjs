@@ -559,6 +559,9 @@ export function buildR44(s) {
   const md = detailKit(mast, 'R44-mast');
   md.rod([0, -0.35, 0], [0, 0.035, 0], 0.038, metal);
   md.ring(0.115, 0.02, [0, -0.2, 0], metal, 'y');
+  // The swashplate is a plate on the mast with that ring as its rim; the bare ring hung round
+  // the mast without touching it.
+  md.add(new T.CylinderGeometry(0.105, 0.105, 0.025, 16), metal, [0, -0.2, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, 'R44-head');
@@ -581,6 +584,9 @@ export function buildR44(s) {
   const tr = group(root, 'tail-rotor', [0.12, 2.04, -5.85]),
     td = detailKit(tr, 'R44-tail-rotor');
   td.rod([-0.1, 0, 0], [0.07, 0, 0], 0.026, metal);
+  // The hub plates that clamp both blade roots: the blades used to start 4 cm clear of the
+  // shaft with nothing between.
+  td.box([0.026, 0.16, 0.05], [0.03, 0, 0], metal);
   for (const side of [-1, 1]) {
     td.box([0.018, 0.67, 0.13], [0.03, side * 0.4, 0], trim);
     for (const y of [0.3, 0.5, 0.7]) td.box([0.022, 0.06, 0.13], [0.03, side * y, 0], white);

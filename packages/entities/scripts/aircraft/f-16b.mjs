@@ -190,6 +190,17 @@ export function buildF16B(s) {
       [w, lo, hi] = [1, 2, 3].map((k) => a[k] + (b[k] - a[k]) * f);
     return (lo + hi) / 2 + ((hi - lo) / 2) * Math.sqrt(Math.max(0, 1 - (x / w) * (x / w)));
   };
+  // Height of the belly skin at a station and half-width (the lower half is a superellipse).
+  const skinBottom = (z, x) => {
+    const n = Math.max(0, stations.findIndex((st) => st[0] < z) - 1),
+      a = stations[n],
+      b = stations[Math.min(n + 1, stations.length - 1)],
+      f = a[0] === b[0] ? 0 : Math.min(1, Math.max(0, (a[0] - z) / (a[0] - b[0]))),
+      [w, lo, hi] = [1, 2, 3].map((k) => a[k] + (b[k] - a[k]) * f),
+      e = belly(z),
+      u = Math.min(1, Math.pow(Math.abs(x) / w, 2 / e));
+    return (lo + hi) / 2 - ((hi - lo) / 2) * Math.pow(Math.sqrt(1 - u), e);
+  };
   const canopy = [
     [6.45, 0.15, 2.35, 2.37],
     [6.05, 0.39, 2.4, 2.7],
@@ -376,15 +387,30 @@ export function buildF16B(s) {
       ],
       upper,
     );
+    const panel = [
+      [1.37, 1.94, 2.15, -0.86, 0.06],
+      [3, 1.94, 0.78, -1.01, 0.04],
+      [4.572, 1.91, -0.54, -1.24, 0.024],
+    ];
     wing(
       d,
-      [
-        [x(1.37), 1.94, 2.15, -0.86, 0.06],
-        [x(3), 1.94, 0.78, -1.01, 0.04],
-        [x(4.572), 1.91, -0.54, -1.24, 0.024],
-      ],
+      panel.map(([xx, ...rest]) => [x(xx), ...rest]),
       upper,
     );
+    // The outer panel's own upper skin at a plan position (the section mesh-kit's wing builds:
+    // crest at the quarter chord, 0.52 of it at three quarters), so skin lines can lie on it.
+    const panelAt = (xx) => {
+        const k = xx < panel[1][0] ? 0 : 1,
+          f = (xx - panel[k][0]) / (panel[k + 1][0] - panel[k][0]);
+        return panel[k].map((v, n) => v + (panel[k + 1][n] - v) * f);
+      },
+      wingTop = (xx, z) => {
+        const [, y, le, te, h] = panelAt(xx),
+          s = Math.min(1, Math.max(0, (le - z) / (le - te))),
+          crest = s < 0.25 ? s / 0.25 : s < 0.75 ? 1 - 0.96 * (s - 0.25) : (0.52 * (1 - s)) / 0.25;
+        return y + h * crest;
+      },
+      onWing = (xx, z) => [x(xx), wingTop(xx, z) + 0.002, z];
     const fg = group(root, `F16-flaperon-${side}`, [0, 1.94, -0.86]),
       fd = detailKit(fg, fg.name);
     wing(
@@ -407,35 +433,53 @@ export function buildF16B(s) {
     });
     // Empty slender wingtip fittings are airframe geometry; no stores or pylons.
     d.box([0.11, 0.11, 1.55], [x(4.64), 1.92, -1.05], paint);
+    // Panel seams and their fastener rows lie on the wing's upper skin, bending where its
+    // section does. They were straight rods at fixed heights, up to 6 cm above the thin outer
+    // panel with daylight and their own shadows under them.
     for (const f of [0, 0.42, 0.8]) {
-      const a = [x(1.38), 2.004, 2.14 - (2.14 + 0.84) * f],
-        b = [x(4.55), 1.945, -0.54 - 0.7 * f];
-      d.rod(a, b, 0.0035, dark);
-      for (let n = 0; n < 36; n++) {
-        const t = n / 35;
-        d.add(
-          new T.SphereGeometry(0.0037, 5, 3),
-          metal,
-          a.map((v, i) => v + (b[i] - v) * t),
-        );
-      }
+      const za = 2.14 - (2.14 + 0.84) * f,
+        zb = -0.54 - 0.7 * f,
+        seam = (xx) => onWing(xx, za + ((zb - za) * (xx - 1.38)) / (4.55 - 1.38));
+      outline(d, [seam(1.38), seam(panel[1][0]), seam(4.55)], 0.0035, dark, false);
+      for (let n = 0; n < 36; n++)
+        d.add(new T.SphereGeometry(0.0037, 5, 3), metal, seam(1.38 + ((4.55 - 1.38) * n) / 35));
     }
     for (const xx of [1.8, 2.8, 3.8]) {
-      const le = 2.15 - (xx - 1.37) * 0.842;
-      d.rod([x(xx), 1.99, le], [x(xx), 1.99, -0.9], 0.003, dark);
+      const [, , le, te] = panelAt(xx),
+        quarter = (le - te) / 4;
+      outline(
+        d,
+        [le, le - quarter, te + quarter, -0.9].map((z) => onWing(xx, z)),
+        0.003,
+        dark,
+        false,
+      );
     }
     // All-moving, anhedral Block 15 stabilators. Common pitch plus differential roll.
     const tg = group(root, `F16-stabilator-${side}`, [x(1.04), 1.85, -4.3]),
       td = detailKit(tg, tg.name);
+    // The root rib is carried 2.5 cm inboard on the panel's own lines, to within 1.5 cm of the
+    // shelf and the speed-brake housing, and a pivot shaft on the hinge axis runs from the root
+    // into the shelf. The rib used to stand 4 cm off the housing, held by nothing.
+    const tail = [
+        [0, 0, 1.55, -0.92, 0.055],
+        [1.62, -0.285, 0.1, -0.88, 0.025],
+        [1.76, -0.31, -0.12, -0.66, 0.012],
+      ],
+      rib = tail[0].map((v, n) => v + ((v - tail[1][n]) * 0.025) / tail[1][0]);
     wing(
       td,
-      [
-        [0, 0, 1.55, -0.92, 0.055],
-        [x(1.62), -0.285, 0.1, -0.88, 0.025],
-        [x(1.76), -0.31, -0.12, -0.66, 0.012],
-      ],
+      [rib, ...tail.slice(1)].map(([xx, ...rest]) => [x(xx), ...rest]),
       upper,
     );
+    td.rod([x(-0.12), 0, 0], [x(0.05), 0, 0], 0.022, dark);
+    // Static discharge wicks trail from the stabilator's own trailing edge and move with it.
+    // As airframe parts at a fixed height they hung up to 9 cm under the anhedral panel.
+    for (const xx of [1.06, 1.56]) {
+      const y = (tail[1][1] * xx) / tail[1][0],
+        te = tail[0][3] + ((tail[1][3] - tail[0][3]) * xx) / tail[1][0];
+      td.rod([x(xx), y, te + 0.03], [x(xx), y, te - 0.17], 0.004, dark);
+    }
     td.finish();
     bindings.push({
       node: tg.name,
@@ -444,17 +488,58 @@ export function buildF16B(s) {
       axis: 'x',
       scale: 1,
     });
-    // Canted ventral fins, speed-brake petals and static discharge wicks.
+    // Canted ventral fins, speed-brake petals and static discharge wicks. Each fin's root is
+    // carried up its own edges until it is 3 cm inside the belly: it used to stop 0.1 m short of
+    // the skin, so the fins hung under the engine bay.
+    const finRoot = (tip, root) => {
+      for (let n = 0; n < 40; n++) {
+        const p = tip.map((v, k) => v + (root[k] - v) * (1 + n * 0.02));
+        if (p[1] >= skinBottom(p[2], p[0]) + 0.03) return p;
+      }
+      return root;
+    };
     sheet(
       d,
       [
-        [x(0.67), 1.02, -1.28],
+        finRoot([x(0.81), 0.46, -1.55], [x(0.67), 1.02, -1.28]),
         [x(0.81), 0.46, -1.55],
         [x(0.92), 0.68, -2.65],
-        [x(0.68), 1.18, -2.55],
+        finRoot([x(0.92), 0.68, -2.65], [x(0.68), 1.18, -2.55]),
       ],
       upper,
       [side, 0, 0],
+    );
+    // Aft-body shelf: the fairing beside the engine bay that carries the stabilator pivot and
+    // runs from the wing root's trailing edge back into the speed-brake housing. Without it the
+    // stabilator's root rib stood 0.3 m off the round engine bay with open air inboard of it.
+    loft(
+      d,
+      [
+        [-1.6, 1.922, 1.906],
+        [-2.2, 1.92, 1.81],
+        [-4.56, 1.92, 1.81],
+      ].map(([z, top, bottom]) => ({
+        z,
+        points: [
+          [x(0.5), top],
+          [x(1), top],
+          [x(1), bottom],
+          [x(0.5), bottom],
+        ],
+      })),
+      paint,
+    );
+    // The wing root's trailing edge runs diagonally into the body and leaves a sliver open
+    // beside the fuselage ahead of the shelf; this web in the trailing edge's plane closes it.
+    sheet(
+      d,
+      [
+        [x(0.86), 1.91, -1.62],
+        [x(0.55), 1.81, 1.9],
+        [x(0.55), 1.91, -1.62],
+      ],
+      upper,
+      [0, 1, 0],
     );
     // Speed-brake housings: closed fairings from the fuselage side to the petal hinge at z -4.95,
     // inboard of the stabilator root. The split petals (articulation) continue them aft to the
@@ -483,7 +568,6 @@ export function buildF16B(s) {
       ]);
     }
     d.rod([x(4.62), 1.92, -1.78], [x(4.62), 1.92, -2.03], 0.006, dark);
-    for (const xx of [2.1, 2.6]) d.rod([x(xx), 1.58, -5.23], [x(xx), 1.58, -5.43], 0.004, dark);
   }
   // Narrow dorsal fin root, swept leading edge and separate rudder.
   const fin = [
@@ -493,7 +577,13 @@ export function buildF16B(s) {
     [0, 5.094, -4.5],
     [0, 5.094, -5.696],
     [0, 4.88, -5.16],
-    [0, 2.43, -4.64],
+    // The foot runs down into the spine and on aft under the rudder. The fin's lower edge used
+    // to stand 1 to 5 cm above the spine, and the rudder's 12 to 16 cm above the falling
+    // tail, with sky under both from the side.
+    [0, 2.47, -4.6485],
+    [0, 2.47, -4.97],
+    [0, 2.25, -4.97],
+    [0, 2.3, -0.6],
   ];
   for (const side of [-1, 1])
     sheet(
@@ -673,7 +763,8 @@ export function buildF16B(s) {
     // Operator identifiers belong to the selected livery, not the shared airframe.
     d.box([0.12, 0.035, 0.22], [side * 0.68, 1.8, 4.5], side === 1 ? d.red : d.green);
   }
-  const muzzle = group(root, 'F16-integral-port-opening', [0.68, 2.04, 3.2]),
+  // The gun port is half sunk in the shoulder skin; at a fixed 0.68 m it stood 4 cm off it.
+  const muzzle = group(root, 'F16-integral-port-opening', [skinX(3.2, 2.04) + 0.004, 2.04, 3.2]),
     md = detailKit(muzzle, muzzle.name);
   md.add(new T.SphereGeometry(1, 12, 8).scale(0.015, 0.065, 0.23), dark);
   md.finish();

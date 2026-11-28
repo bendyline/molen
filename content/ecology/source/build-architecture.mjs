@@ -61,10 +61,17 @@ const repeat = {
   earth_adobe: [1.35, 0.75],
   stone_limestone: [2.4, 1.6],
   stone_sandstone: [1.8, 1.5],
+  masonry_rubble: [1.8, 1.4],
+  timber_frame: [3.6, 2.8],
+  wood_board_batten: [1.8, 2],
+  tile_mosaic: [0.6, 0.6],
   concrete_panel: [3, 2.5],
   shingle_asphalt: [2.5, 2.5],
   slate: [1.5, 1.6],
   tile_ceramic: [2.4, 2.4],
+  tile_barrel: [2, 2.4],
+  tile_pantile: [2.4, 2],
+  thatch: [1.6, 1.2],
   metal_standing_seam: [2.5, 3],
   metal_corrugated: [1.2, 2],
   membrane: [6, 6],
@@ -131,6 +138,16 @@ const civicLand = [
 // Sheds, barns, public buildings and places of worship are few to a street and stand alone:
 // one recipe each, which keeps a third of the style documents out of the pack.
 const rhythm = new Set(['detached', 'attached', 'apartments', 'commercial', 'tower']);
+// Walls of boards stand on a foundation that shows where the ground falls away. Masonry and
+// render run down to the ground as themselves: on a hill town's streets the exposed "foundation"
+// was a storey or two of dark rubble under every block, a material no wall there is built of.
+const boarded = new Set([
+  'siding_lap',
+  'wood_painted_lap',
+  'wood_painted_shingle',
+  'wood_weatherboard',
+  'wood_vertical',
+]);
 // Families whose older town blocks are brick: red, brown and buff, under a cornice.
 const prewarBrick = ['neutral', 'north_american', 'australian', 'oceanian', 'south_african'];
 const brickBlock = ['#9c5b46', '#8a4f3e', '#a96b52', '#7c4a3d', '#b58f6e', '#c4a680', '#8f6a58'];
@@ -179,7 +196,9 @@ function materialChoices(list, prefix, style) {
       ref: ref(entry.material),
       weight: entry.weight,
       palette: key,
-      ...(repeat[entry.material] ? { uvScale: repeat[entry.material] } : {}),
+      ...((entry.repeat ?? repeat[entry.material])
+        ? { uvScale: entry.repeat ?? repeat[entry.material] }
+        : {}),
     };
   });
   return { choices, union };
@@ -325,6 +344,16 @@ for (const family of architectureFamilies) {
         { height: range(9.5, 12.5) },
       ];
     style.massing.wings.secondaryHeightScale = range(1);
+    // A block of flats' own footing is concrete like its neighbours', not the source recipe's
+    // rubble; and only a boarded house shows its footing on a slope.
+    if (type === 'apartments') {
+      style.materials.foundation.choices = material('concrete_plain');
+      style.materials.foundation.uvScale = [2, 2];
+    }
+    style.massing.foundation.exposeOnSlope =
+      !likeHomes || boarded.has(family.walls[0].material)
+        ? source.massing.foundation.exposeOnSlope
+        : false;
     style.palettes.regional_trim = palette(['#dcd8cc', '#8c918c']);
     style.materials.trim.palette = 'regional_trim';
     if (worship) style.materials.trim.choices = [{ ref: 'palette:#ffffff', weight: 1 }];
@@ -344,8 +373,8 @@ for (const family of architectureFamilies) {
     // Roofs.
     style.materials.roof.uvScale ??= [2.5, 2.5];
     style.materials.roof.palette = 'regional_roof';
-    style.roof.features =
-      family.dormers && home
+    style.roof.features = {
+      ...(family.dormers && home
         ? {
             dormers: {
               probability: 0.3,
@@ -354,7 +383,31 @@ for (const family of architectureFamilies) {
               when: { areaMin: 110 },
             },
           }
-        : undefined;
+        : {}),
+      // A gable on the front of a detached house, where a region builds them: the plan stays the
+      // mapped rectangle, and the roof stops being the same two slopes down a whole street.
+      ...(family.crossGable && type === 'detached'
+        ? {
+            crossGable: {
+              probability: family.crossGable,
+              width: range(0.3, 0.45),
+              when: { areaMin: 70 },
+            },
+          }
+        : {}),
+    };
+    if (Object.keys(style.roof.features).length === 0) delete style.roof.features;
+    // The window a house, or an old town's block of flats, is glazed with.
+    if (family.glazing && (home || (type === 'apartments' && traditional)))
+      style.materials.window = {
+        ...(style.materials.window ?? {
+          tint: 'none',
+          uv: 'cell',
+          uvOffset: 'none',
+          uvMirror: false,
+        }),
+        choices: material(`window_${family.glazing}`),
+      };
     const flatRoofColors = family.flatRoof ?? aerialFlatRoofPalette(family.id);
     const pitched = likeHomes && family.pitch !== null && (!urbanType || pitchedLevels > 0);
     if (pitched) {
@@ -390,10 +443,21 @@ for (const family of architectureFamilies) {
             ]
           : worship
             ? [{ type: 'gable', weight: 1, pitchDeg: pitch }]
-            : [
-                { type: 'gable', weight: urbanType ? 1 : 3, pitchDeg: pitch, when: { levelsMax } },
-                { type: 'hip', weight: urbanType ? 3 : 2, pitchDeg: pitch, when: { levelsMax } },
-              ];
+            : urbanType
+              ? [
+                  { type: 'gable', weight: 1, pitchDeg: pitch, when: { levelsMax } },
+                  { type: 'hip', weight: 3, pitchDeg: pitch, when: { levelsMax } },
+                ]
+              : // A house takes its region's forms: hips, clipped gables, gablets, a gambrel.
+                Object.entries(family.roofForms ?? { gable: 3, hip: 2 }).map(([form, weight]) => ({
+                  type: form,
+                  weight,
+                  // A gambrel's upper slope is low and its lower one steep, whatever the pitch.
+                  ...(form === 'gambrel'
+                    ? { pitchDeg: range(22, 30), lowerPitchDeg: range(58, 66) }
+                    : { pitchDeg: pitch }),
+                  when: { levelsMax },
+                }));
       // Where nearly every roof is a terrace, so is the chapel's: its dome says what it is.
       const ownShare = family.flatByUse?.[type] ?? flatShare;
       const share = urbanType ? 0 : worship ? (flatShare >= 0.8 ? 1 : 0) : ownShare;

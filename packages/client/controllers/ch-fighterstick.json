@@ -1,0 +1,64 @@
+{
+  "format": "molen/controller@1",
+  "id": "ch-fighterstick",
+  "name": "CH Products Fighterstick",
+  "maker": "CH Products",
+  "kind": "stick",
+  "match": [
+    {
+      "vendor": "068e",
+      "product": "00f3"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "throttle-wheel",
+      "label": "Throttle wheel",
+      "type": "lever",
+      "usage": "z",
+      "role": "power"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://chproducts.com/Fighterstick-v13-d-722.html",
+    "https://linux-hardware.org/?probe=b87bd193e6&log=input_devices",
+    "https://gitlab.com/flightgear/fgdata/-/blob/next/Input/Joysticks/CH/fighterstick-usb.xml",
+    "https://www.dosdays.co.uk/media/chproducts/fighterstick_usb_manual.pdf",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-ids.h",
+    "https://github.com/domdavis/ch-products-elite-map/issues/18"
+  ],
+  "notes": "A Linux input-devices capture of 068e:00f3 ('CH PRODUCTS CH FIGHTERSTICK USB ') shows ABS bits X, Y, Z, HAT0X and HAT0Y, and 19 button codes (16 plus BTN_TRIGGER_HAPPY1-3, so the descriptor declares 19). CH's spec says X, Y and Z are aileron, elevator and throttle. The CH manual says joy.cpl shows a crosshair plus a 'red bar to the right of the box for the throttle axis'. FlightGear binds axis 0 aileron, 1 elevator, 2 throttle and puts the 8-way hat on the next two axes. CH counts '24 buttons' by including POV directions; FlightGear binds 16 buttons (0-15), so indices 16-18 are probably unused or mode-related (unconfirmed). The throttle wheel is assumed non-centring (rest 'free'), and which end is minimum is not confirmed. The browserName is inferred from the Linux name (manufacturer 'CH PRODUCTS' plus product), and the device may report a trailing space. If CH Control Manager runs in mapped mode, Windows hides the physical stick behind virtual devices: 'CH Control Manager Device 1' = 068e:c010, plus aux devices 068e:c000 and 068e:c001 (PnP listing in ch-products-elite-map #18)."
+}

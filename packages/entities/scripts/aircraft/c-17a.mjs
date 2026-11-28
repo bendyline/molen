@@ -49,7 +49,8 @@ const rect = (x, y, w, h, z) => [
   [x + w / 2, y + h / 2, z],
   [x - w / 2, y + h / 2, z],
 ];
-function hinged(root, name, stations, material, bindings, source, scale) {
+/** A hinged surface. `fittings(d)` draws what rides on it, in airframe coordinates. */
+function hinged(root, name, stations, material, bindings, source, scale, fittings) {
   const a = stations[0],
     b = stations.at(-1),
     mount = group(root, `${name}-mount`, a.slice(0, 3)),
@@ -64,6 +65,7 @@ function hinged(root, name, stations, material, bindings, source, scale) {
     temp = new T.Group(),
     d = detailKit(temp, name);
   wing(d, stations, material);
+  fittings?.(d);
   d.finish();
   for (const n of [...temp.children]) {
     n.traverse((m) => {
@@ -459,7 +461,9 @@ export function buildC17A(s) {
         n = normalAt(i, j);
       quad(reveal, ...corners, undefined, [-side * n[0], -n[1], -n[2]]);
     }
-    d.rod([side * 1.4, 4.5, 24.6], [side * 1.6, 4.55, 24.25], 0.017, metal);
+    // The probe's mast is rooted 3 cm inside the nose skin at its station; it started 9 cm
+    // outside, where the nose would be if it were as wide at this height as at its waist.
+    d.rod(skin(side, 4.5, 24.6, -0.03), [side * 1.6, 4.55, 24.25], 0.017, metal);
     d.rod([side * 1.6, 4.55, 24.25], [side * 1.65, 4.55, 24.7], 0.013, metal);
   }
   // Selected skin seams, access hatches and fasteners, on the faceted surface.
@@ -520,6 +524,27 @@ export function buildC17A(s) {
         0.011,
         metal,
       );
+    // The walkway stencil lies on the sponson's shoulder, a finger off the facet it is read on
+    // and leaning with it. It stood upright in the air 0.12 to 0.16 m outside that facet.
+    {
+      const t = (sp[2].z - 7) / (sp[2].z - sp[3].z),
+        [upper, lower] = (side > 0 ? [1, 2] : [15, 14]).map((j) =>
+          lerp(sp[2].points[j], sp[3].points[j], t),
+        ),
+        f = (upper[1] - 2.65) / (upper[1] - lower[1]),
+        run = Math.hypot(lower[0] - upper[0], lower[1] - upper[1]),
+        out = (upper[1] - lower[1]) / run,
+        up = Math.abs(lower[0] - upper[0]) / run,
+        label = d.text(
+          'NO STEP',
+          [upper[0] + (lower[0] - upper[0]) * f + side * out * 0.012, 2.65 + up * 0.012, 7],
+          0.08,
+          (side * Math.PI) / 2,
+          dark,
+        );
+      label.rotation.order = 'YXZ';
+      label.rotation.x = -Math.atan2(up, out);
+    }
   }
   const ws = [
     [0, 7.15, 14.2, 0.4, 0.4],
@@ -540,29 +565,92 @@ export function buildC17A(s) {
       hinge = le + (te - le) * 0.73;
     return [side * xx, y, back ? hinge : le, back ? te : hinge, back ? h * 0.34 : h];
   };
+  // The flaps' end ribs stand 3 cm apart (they were 10 cm apart, a slot of sky a hand wide). The
+  // aileron keeps 8 cm from the outer flap, whose trailing corner swings outboard as it lowers.
+  const flaps = [
+      [0, 3.5, 12.935],
+      [1, 12.965, 18.4],
+    ],
+    aileron = [18.48, 25.18];
+  // The fixed wing as lofted: the planform rows and one between each pair of hinged surfaces,
+  // and where it ends at each. Each flap is one straight panel, so at a planform kink inside a
+  // flap's span the wing ends on that flap's own hinge line, and its edge turns between
+  // surfaces. At 0.73 of the chord at the kinks, the wing ran 0.13 m into the inner flap and
+  // stopped 5 cm short of the outer one, with sky along its hinge line.
+  const hingedSpans = [...flaps.map(([, lo, hi]) => [lo, hi]), aileron],
+    lofted = [
+      ...ws,
+      ...hingedSpans.slice(1).map(([lo], k) => station((hingedSpans[k][1] + lo) / 2)),
+    ].sort((a, b) => a[0] - b[0]),
+    wingEnd = lofted.map(([x, , le, te]) => {
+      const span = hingedSpans.find(([lo, hi]) => x > lo && x < hi);
+      if (!span) return le + (te - le) * 0.73;
+      const [a, b] = span.map((v) => cut(v, 1, true)[2]);
+      return a + ((b - a) * (x - span[0])) / (span[1] - span[0]);
+    });
+  const wingBack = (x) => {
+    const i = Math.max(
+        1,
+        lofted.findIndex((a) => a[0] >= x),
+      ),
+      a = lofted[i - 1][0];
+    return wingEnd[i - 1] + ((wingEnd[i] - wingEnd[i - 1]) * (x - a)) / (lofted[i][0] - a);
+  };
+  // The wing's upper skin at span x and station zz, as `wing` draws the fixed panel: full
+  // section height a quarter of the way back, 0.52 of it at three quarters, none at either edge.
+  const wingTop = (x, zz) => {
+    const [, y, le, , h] = station(x),
+      g = Math.min(1, Math.max(0, (le - zz) / (le - wingBack(x)))),
+      rise = g < 0.25 ? g / 0.25 : g < 0.75 ? 1 - 0.96 * (g - 0.25) : (0.52 * (1 - g)) / 0.25;
+    return y + h * rise;
+  };
   for (const side of [-1, 1]) {
     wing(
       d,
-      ws.map((a) => [side * a[0], a[1], a[2], a[2] + (a[3] - a[2]) * 0.73, a[4]]),
+      lofted.map(([x, y, le, , h], i) => [side * x, y, le, wingEnd[i], h]),
       paint,
     );
-    for (const [j, lo, hi] of [
-      [0, 3.5, 12.9],
-      [1, 13, 18.4],
-    ])
+    // The fixed trailing edge inboard of the inner flap, a finger short of its end rib. The
+    // planform ran on to the centreline but nothing was built there, so sky showed between the
+    // body and the flap's inboard end.
+    wing(
+      d,
+      [0, ws[1][0], flaps[0][1] - 0.01].map((x) => cut(x, side, true)),
+      paint,
+    );
+    for (const [j, lo, hi] of flaps) {
+      const ends = [lo, hi].map((x) => cut(x, side, true));
       hinged(
         root,
         `C17-flap-${side}-${j}`,
-        [lo, hi].map((x) => cut(x, side, true)),
+        ends,
         paint,
         bindings,
         'flapPosition',
         -side * 0.62,
+        // Hinge fairings ride on the flap, on its own straight trailing edge. They were fixed
+        // pods on the wing's kinked edge line (at 9.3 m, 4 cm clear of the flap) and stayed
+        // behind when the flap went down.
+        (fd) => {
+          for (const x of [5, 9.3, 13.6, 18.4].filter((x) => x >= lo && x <= hi)) {
+            const t = (x - lo) / (hi - lo),
+              y = ends[0][1] + (ends[1][1] - ends[0][1]) * t,
+              te = ends[0][3] + (ends[1][3] - ends[0][3]) * t;
+            ellipsoid(
+              fd,
+              [side * x, y - 0.06, te - 0.28],
+              [0.09, 0.12, 0.47],
+              paint,
+              10,
+            ).rotation.x = 0.06;
+          }
+        },
       );
+    }
     hinged(
       root,
       `C17-aileron-${side}`,
-      [18.48, 25.18].map((x) => cut(x, side, true)),
+      aileron.map((x) => cut(x, side, true)),
       paint,
       bindings,
       'rollInput',
@@ -577,35 +665,54 @@ export function buildC17A(s) {
       ],
       paint,
     );
+    // Seam lines and their fasteners lie on the upper skin of the fixed wing. They were drawn at
+    // fixed fractions of the section height: the chordwise rod ran straight from 0.4 m above
+    // the leading edge to above the flap, and the aft spanwise line stood up to 0.19 m clear.
     for (const x of [5, 9.3, 13.6, 18.4, 22.2]) {
-      const [, y, le, te, h] = station(x);
-      d.rod([side * x, y + h, le - 0.12], [side * x, y + h * 0.4, te + 0.12], 0.007, seam);
-      for (let k = 1; k < 7; k++)
-        d.add(new T.SphereGeometry(0.008, 5, 3), metal, [
-          side * x,
-          y + h * 0.7,
-          le + ((te - le) * k) / 8,
-        ]);
-      const fair = ellipsoid(d, [side * x, y - 0.08, te - 0.28], [0.09, 0.12, 0.47], paint, 10);
-      fair.rotation.x = 0.06;
-    }
-    for (const frac of [0.15, 0.69])
+      const [, y, le, te] = station(x),
+        chord = le - wingBack(x);
       outline(
         d,
-        ws
-          .slice(1)
-          .map(([x, y, le, te, h]) => [
-            side * x,
-            y + h * (frac < 0.3 ? 1 : 0.6),
-            le + (te - le) * frac,
-          ]),
+        [le - 0.12, le - chord * 0.25, le - chord * 0.75, le - chord + 0.05].map((zz) => [
+          side * x,
+          wingTop(x, zz) + 0.0035,
+          zz,
+        ]),
         0.007,
         seam,
         false,
       );
-    ellipsoid(d, [side * 25.88, 7.25, -2.95], [0.045, 0.065, 0.14], side > 0 ? d.red : d.green, 10);
+      for (let k = 1; k < 7; k++) {
+        const zz = le + ((te - le) * k) / 8;
+        if (zz > le - chord + 0.05)
+          d.add(new T.SphereGeometry(0.008, 5, 3), metal, [side * x, wingTop(x, zz) + 0.002, zz]);
+      }
+      // The aileron's fairing stays on the wing; the flaps carry their own.
+      if (x > 18.4) {
+        const fair = ellipsoid(d, [side * x, y - 0.08, te - 0.28], [0.09, 0.12, 0.47], paint, 10);
+        fair.rotation.x = 0.06;
+      }
+    }
+    for (const frac of [0.15, 0.69])
+      outline(
+        d,
+        ws.slice(1).map(([x, , le, te]) => {
+          const zz = le + (te - le) * frac;
+          return [side * x, wingTop(x, zz) + 0.0035, zz];
+        }),
+        0.007,
+        seam,
+        false,
+      );
+    // Sunk 3 cm in the winglet's tip; it hung 5 cm above it.
+    ellipsoid(d, [side * 25.88, 7.16, -2.95], [0.045, 0.065, 0.14], side > 0 ? d.red : d.green, 10);
   }
   // Fin and the swept, slightly drooped 65-foot horizontal stabilizer.
+  // The fin's aft foot is sunk 0.12 m in the falling crown, on the hinge line produced. At its
+  // old height it stood up to 0.18 m above the crown, with sky under the fin's last 2 m.
+  const crownAt = (z) => shell(0, z, false, 0)[1],
+    hingeRun = 7.54 / 8.25,
+    finAft = crownAt(-15.8) - 0.12;
   const fin = [
     [0, 7.38, -9.8],
     [0, 7.9, -11.5],
@@ -613,7 +720,7 @@ export function buildC17A(s) {
     [0, 16.79, -18.7],
     [0, 16.72, -20.4],
     [0, 15.7, -23.34],
-    [0, 7.45, -15.8],
+    [0, finAft, -15.8 + (7.45 - finAft) * hingeRun],
   ];
   const width = (p) => 0.48 - (p[1] - 7.38) * 0.034;
   for (const side of [-1, 1])
@@ -646,12 +753,20 @@ export function buildC17A(s) {
       .compose(rudMount.position, rudMount.quaternion, new T.Vector3(1, 1, 1))
       .invert(),
     rd = detailKit(rud, rud.name);
-  const rp = [
-    [0, 7.45, -15.8],
-    [0, 15.7, -23.34],
-    [0, 15.67, -25.5],
-    [0, 7.2, -18.6],
-  ];
+  // The rudder's foot follows the tail cone's crown, 4 cm inside it, with a corner at each body
+  // station it passes. Its straight foot stood 0.18 to 0.22 m above the cone for all its length.
+  const rudFore = crownAt(-15.8) - 0.04,
+    rudForeZ = -15.8 + (7.45 - rudFore) * hingeRun,
+    rp = [
+      [0, rudFore, rudForeZ],
+      [0, 15.7, -23.34],
+      [0, 15.67, -25.5],
+      [0, crownAt(-18.6) - 0.04, -18.6],
+      ...rings
+        .filter((r) => r.z > -18.6 && r.z < rudForeZ)
+        .map((r) => [0, crownAt(r.z) - 0.04, r.z])
+        .reverse(),
+    ];
   for (const side of [-1, 1])
     sheet(
       rd,
@@ -830,22 +945,33 @@ export function buildC17A(s) {
     metal,
     false,
   );
-  for (const z of [15, 5, -5])
+  // The top of the airframe on the centreline: the crown, or the wing centre section where it
+  // stands above the crown (the section `wing` draws: full height a quarter of the way back,
+  // 0.52 of it at three quarters).
+  const spine = (z) => {
+    const [, y, le, te, h] = ws[0],
+      g = (le - z) / ((le - te) * 0.73),
+      rise = g < 0.25 ? g / 0.25 : g < 0.75 ? 1 - 0.96 * (g - 0.25) : (0.52 * (1 - g)) / 0.25;
+    return Math.max(shell(0, z, false, 0)[1], g > 0 && g < 1 ? y + h * rise : 0);
+  };
+  // Blade antennas stand 4 cm deep in that surface at their own stations. At one fixed height
+  // the forward two hung 5 cm above it.
+  for (const z of [15, 5, -5]) {
+    const base = Math.min(spine(z + 0.3), spine(z - 0.35)) - 0.04;
     sheet(
       d,
       [
-        [0.025, 7.3, z + 0.3],
-        [0.025, 7.8, z - 0.05],
-        [0.025, 7.3, z - 0.35],
+        [0.025, base, z + 0.3],
+        [0.025, base + 0.54, z - 0.05],
+        [0.025, base, z - 0.35],
       ],
       dark,
       [1, 0, 0],
     );
-  ellipsoid(d, [0, 7.32, 10.5], [0.13, 0.09, 0.18], d.red, 12);
-  for (const side of [-1, 1]) {
-    // Exterior operator identifiers are supplied by the selected livery.
-    d.text('NO STEP', [side * 4.6, 2.65, 7], 0.08, (side * Math.PI) / 2, dark);
   }
+  // The beacon stands on the wing centre section; at the crown's height it was buried in it.
+  ellipsoid(d, [0, spine(10.5) + 0.03, 10.5], [0.13, 0.09, 0.18], d.red, 12);
+  // Exterior operator identifiers are supplied by the selected livery.
   d.finish();
   const { stations: controlStations, ...interior } = cockpit(root, {
     paint,

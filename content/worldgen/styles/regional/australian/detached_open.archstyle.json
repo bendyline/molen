@@ -52,7 +52,7 @@
         "min": 0.3,
         "max": 0.5
       },
-      "exposeOnSlope": true
+      "exposeOnSlope": false
     },
     "wings": {
       "split": "rectangles",
@@ -76,8 +76,8 @@
     "complexFootprint": "wings",
     "choices": [
       {
-        "type": "gable",
-        "weight": 0.833,
+        "type": "hip",
+        "weight": 6.364,
         "pitchDeg": {
           "min": 22,
           "max": 32
@@ -87,8 +87,8 @@
         }
       },
       {
-        "type": "hip",
-        "weight": 4.167,
+        "type": "gable",
+        "weight": 0.636,
         "pitchDeg": {
           "min": 22,
           "max": 32
@@ -113,6 +113,18 @@
       }
     ],
     "fallback": "hipped",
+    "features": {
+      "crossGable": {
+        "probability": 0.2,
+        "width": {
+          "min": 0.3,
+          "max": 0.45
+        },
+        "when": {
+          "areaMin": 70
+        }
+      }
+    },
     "partyRidge": "between"
   },
   "facade": {
@@ -211,12 +223,12 @@
     "roof": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+          "ref": "matgraph:molen.worldgen.material.tile_pantile",
           "weight": 5,
-          "palette": "roof_tile_ceramic",
+          "palette": "roof_tile_pantile",
           "uvScale": [
             2.4,
-            2.4
+            2
           ]
         },
         {
@@ -289,7 +301,7 @@
     "window": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.window_punched",
+          "ref": "matgraph:molen.worldgen.material.window_sash",
           "weight": 1
         }
       ],
@@ -583,7 +595,7 @@
         "lightness": 0.025
       }
     },
-    "roof_tile_ceramic": {
+    "roof_tile_pantile": {
       "entries": [
         {
           "color": "#8f5142",

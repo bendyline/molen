@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   selectedAmbientOcclusion,
   selectedAntialias,
+  selectedLogarithmicDepth,
   selectedRendererBackend,
 } from './backend-options';
 
@@ -37,6 +38,15 @@ describe('explorer rendering backend selection', () => {
     expect(selectedAntialias(new URLSearchParams({ antialias: '0' }))).toBe(false);
     expect(() => selectedAntialias(new URLSearchParams({ antialias: 'off' }))).toThrow(
       'expected 0 or 1',
+    );
+  });
+
+  it('reverses depth by default and draws with logarithmic depth only for a comparison', () => {
+    expect(selectedLogarithmicDepth(new URLSearchParams())).toBe(false);
+    expect(selectedLogarithmicDepth(new URLSearchParams({ depth: 'reversed' }))).toBe(false);
+    expect(selectedLogarithmicDepth(new URLSearchParams({ depth: 'log' }))).toBe(true);
+    expect(() => selectedLogarithmicDepth(new URLSearchParams({ depth: '1' }))).toThrow(
+      'expected reversed or log',
     );
   });
 });

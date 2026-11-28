@@ -1,7 +1,9 @@
 # @bendyline/molen-input-react
 
-Optional React controls for Molen input profiles: a controlled editor that lets players remap
-keys, buttons and joystick axes, with live device discovery and calibration.
+React controls screens for Molen: `ControlSettings`, one place where players remap keys and game
+controllers per mode, with recognized flight sticks, throttle quadrants, pedals and wheels mapped
+by what their controls are for, guided setup for the rest, calibration and live meters; and
+`InputRemapper`, a raw profile editor.
 
 Part of [Molen](https://molen.dev), an AI-legible 3D experience engine: a deterministic headless
 kernel, a three.js client, and a dev loop an agent can drive end to end.
@@ -9,57 +11,52 @@ kernel, a three.js client, and a dev loop an agent can drive end to end.
 ## Install
 
 ```sh
-npm i @bendyline/molen-input-react @bendyline/molen-client react
+npm i @bendyline/molen-input-react @bendyline/molen-client react react-dom
 ```
 
-Node >= 22.13, ESM only, one `.` export plus an optional `./style.css`. React 18 or 19 and
-`@bendyline/molen-client` are peers: the component edits the profiles of the client's `InputMap`.
-The core client does not need React.
+Node >= 22.13, ESM only, one `.` export plus an optional `./style.css`. React 18 or 19 (or
+preact/compat) and `@bendyline/molen-client` are peers. The screen edits a `ControlsModel` from
+`@bendyline/molen-client/controllers`, which is framework-free; the core client does not need
+React.
 
 ## Use
 
 ```tsx
-import { useState } from 'react';
-import type { InputMap } from '@bendyline/molen-client';
-import { InputRemapper, useInputDevices } from '@bendyline/molen-input-react';
-import '@bendyline/molen-input-react/style.css'; // optional, responsive baseline
+import { createControlsModel } from '@bendyline/molen-client/controllers';
+import { ControlSettings } from '@bendyline/molen-input-react';
+import '@bendyline/molen-input-react/style.css'; // optional baseline
 
-function Controls({ input }: { input: InputMap }) {
-  const [profile, setProfile] = useState(() => input.getProfile('flying'));
-  // Mount only while the controls menu is open; unmounting resumes gameplay.
-  const { devices, status } = useInputDevices(input, { suspend: true });
-  return (
-    <InputRemapper
-      value={profile}
-      onChange={(next) => {
-        input.defineProfile('flying', next);
-        setProfile(next);
-      }}
-      actions={[
-        { id: 'pitch', label: 'Pitch' },
-        { id: 'flaps.up', label: 'Flaps up one step' },
-      ]}
-      devices={devices}
-      status={status}
-      onSave={() => localStorage.setItem('controls:flying', JSON.stringify(profile))}
-    />
-  );
-}
+// Once, when the page starts: applies stored settings and maps recognized controllers.
+const model = createControlsModel(input.map, {
+  settings: JSON.parse(localStorage.getItem('controls') ?? 'null'),
+  onChange: (settings, change) => {
+    if (change.committed) localStorage.setItem('controls', JSON.stringify(settings));
+  },
+});
+import('@bendyline/molen-client/controllers/database').then(({ CONTROLLER_DATABASE }) =>
+  model.setDatabase(CONTROLLER_DATABASE),
+);
+
+// While the controls menu is open (gameplay input pauses until it unmounts):
+<ControlSettings model={model} mode="pilot" actions={<button onClick={close}>Done</button>} />;
 ```
 
-The editor is controlled: the host owns the profile, the action labels and persistence, and the
-component never touches storage. Escape cancels learning a binding.
+The host owns storage: the model reports one `molen/input-settings@1` document, holding only
+what the player changed, and takes it back as `settings`. Add your own bindable actions with the
+model's `groups` option; they appear on the screen beside the engine's.
 
 ## What's in it
 
 | Export | For |
 | --- | --- |
-| `InputRemapper` | Key, button and axis learning; raw device readings; thresholds, calibration, inversion, dead zones and response curves; optional save and reset buttons |
-| `useInputDevices(input, { suspend })` | Polls the shared `InputMap` for connected devices and, with `suspend`, pauses gameplay input while the editor is mounted |
-| `./style.css` | A responsive baseline with low-specificity selectors; or style `className`, fieldsets and `[data-binding]` rows yourself |
+| `ControlSettings` | The whole screen: mode tabs, action rows with keys and controller bindings, live meters, bind by pressing or moving, devices, guided setup, calibration, controller reports, a raw profile under Advanced |
+| `ActionList`, `DeviceList`, `DevicePage`, `SetupPanel`, `Meter` | Its parts, for a host composing its own layout inside `ControlSettings` (`useControls()` reads the shared state) |
+| `useControlsModel`, `useControllerReadings` | Re-render on model changes; live readings with gameplay suspended |
+| `CONTROL_SETTINGS_TEXT`, `controlSettingsText` | Every string with its English text, for the `strings` prop |
+| `InputRemapper`, `useInputDevices` | The raw profile editor: key, button and axis learning, thresholds, calibration, dead zones, response curves |
+| `./style.css` | Optional baseline with zero-specificity `:where()` selectors, themed with `--molen-controls-*` custom properties |
 
-The package also publishes its `src/`, so a host can copy the component and change it. For a
-completely custom editor, use the `InputMap` profile methods directly; no React is required.
+The package also publishes its `src/`, so a host can copy a component and change it.
 
 ## Status
 
@@ -68,7 +65,9 @@ semantic HTML with no CSS framework.
 
 ## Docs
 
+- [Controllers and the controls screen](https://molen.dev/guide/controllers): settings, recognized
+  controllers, levers and switches, host actions, theming and translating
 - [Input profiles and joysticks](https://molen.dev/guide/input): profiles, command emission,
-  calibration, persistence, browser requirements and a complete integration example
+  calibration, browser requirements
 
 MIT © Bendyline LLC

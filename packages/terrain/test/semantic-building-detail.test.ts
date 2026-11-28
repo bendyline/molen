@@ -10,6 +10,7 @@ import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
 import type { TerrainPyramidTileAddress } from '../src/pyramid-types';
 import {
   composeTerrainBuildingDetail,
+  composeTerrainBuildingDetailSteps,
   createBuildingDetailTerrainSemanticSource,
 } from '../src/semantic-building-detail';
 import { terrainSemanticTileFromPacket, terrainSemanticTilePacket } from '../src/semantic-packet';
@@ -235,6 +236,52 @@ describe('building detail composition', () => {
     });
     expect(roomy).toEqual(all);
   });
+
+  it('composes a crowded tile in steps, to the same tile as in one piece', () => {
+    // 1,500 houses a detail tile, and a hall across each seam of the north-west one: clipped
+    // copies to unite, among footprints that lie in one tile.
+    const houses = (prefix: string): TerrainBuildingFeature[] =>
+      Array.from({ length: 1500 }, (_, index) => {
+        const u = 0.01 + (index % 50) * 0.0196;
+        const v = 0.01 + Math.floor(index / 50) * 0.032;
+        return { id: `${prefix}${index}`, polygons: [{ outer: rect(u, v, u + 0.01, v + 0.02) }] };
+      });
+    const halls = (minU: number, maxU: number, prefix: string): TerrainBuildingFeature[] =>
+      Array.from({ length: 40 }, (_, index) => ({
+        id: `${prefix}${index}`,
+        polygons: [{ outer: rect(minU, 0.02 + index * 0.024, maxU, 0.03 + index * 0.024) }],
+      }));
+    const tiles = {
+      '20/40': tileWith([...houses('nw'), ...halls(0.99, 1.015, 'hall')]),
+      '21/40': tileWith([...houses('ne'), ...halls(-0.015, 0.008, 'hall')]),
+      '20/41': tileWith(houses('sw')),
+      '21/41': tileWith(houses('se')),
+    };
+    for (const options of [{}, { limitPerChild: 200 }]) {
+      const whole = composeTerrainBuildingDetail(undefined, parent, 15, children(tiles), options);
+      const steps = composeTerrainBuildingDetailSteps(
+        undefined,
+        parent,
+        15,
+        children(tiles),
+        options,
+      );
+      let yields = 0;
+      let step = steps.next();
+      while (step.done !== true) {
+        yields++;
+        step = steps.next();
+      }
+      expect(step.value).toEqual(whole);
+      // No step is more than a few hundred footprints: 6,080 of them make two dozen at least
+      // when all are kept, and a step a detail tile at least under a limit.
+      expect(yields).toBeGreaterThanOrEqual(options.limitPerChild === undefined ? 24 : 8);
+    }
+    // A request that cannot be composed fails at the first step, as the whole call does.
+    expect(() =>
+      composeTerrainBuildingDetailSteps(undefined, { level: 15, x: 1, z: 1 }, 15, []).next(),
+    ).toThrow(/coarser than the detail level/);
+  });
 });
 
 describe('building detail source', () => {
@@ -268,6 +315,45 @@ describe('building detail source', () => {
     const level12 = await source.load({ level: 12, x: 2, z: 5 }, signal);
     expect(level12?.buildings.map((b) => b.id)).toEqual(['merged']);
     expect(detailLoads).toHaveLength(16);
+  });
+
+  it('lets other work through while it composes a crowded tile, and stops when aborted', async () => {
+    // 10,000 footprints a detail tile, as in dense housing: tens of milliseconds to compose.
+    const crowd = (address: TerrainPyramidTileAddress): TerrainSemanticTile =>
+      tileWith(
+        Array.from({ length: 10_000 }, (_, index) => {
+          const u = 0.005 + (index % 100) * 0.0099;
+          const v = 0.005 + Math.floor(index / 100) * 0.0099;
+          return {
+            id: `${address.x}-${address.z}-${index}`,
+            polygons: [{ outer: rect(u, v, u + 0.005, v + 0.005) }],
+          };
+        }),
+      );
+    const source = createBuildingDetailTerrainSemanticSource(
+      { load: async () => coarse() },
+      { load: async (address) => crowd(address) },
+      { level: 15 },
+    );
+    // Another task on the same thread, as a frame is: it takes a turn whenever the thread is free.
+    let turns = 0;
+    let composing = true;
+    const turn = (): void => {
+      if (!composing) return;
+      turns++;
+      setTimeout(turn, 0);
+    };
+    setTimeout(turn, 0);
+    const tile = await source.load({ level: 14, x: 10, z: 20 }, new AbortController().signal);
+    composing = false;
+    expect(tile?.buildings).toHaveLength(40_000);
+    expect(turns).toBeGreaterThan(2);
+
+    // Given up while it composes: nothing comes back, and the rest of the work is not done.
+    const controller = new AbortController();
+    const abandoned = source.load({ level: 14, x: 11, z: 20 }, controller.signal);
+    setTimeout(() => controller.abort(), 0);
+    expect(await abandoned).toBeUndefined();
   });
 
   it('limits what a tile two levels coarser takes, and never a tile one level coarser', async () => {

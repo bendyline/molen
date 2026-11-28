@@ -640,20 +640,48 @@ export function buildTyphoon(s) {
   });
   // Fin root electronics fairing and dorsal airbrake, stowed in this configuration.
   beveledBox(d, [0.27, 0.38, 1.37], [0, 2.67, -3.05], paint, 0.04);
+  // The airbrake's seam is laid on the spine itself. As four straight rods at fixed heights it
+  // stood up to 8 cm above the falling deck, a second outline hovering over the brake's own lip.
   outline(
     d,
-    [
-      [-0.23, 2.93, 2.58],
-      [0.23, 2.93, 2.58],
-      [0.35, 2.83, 1.2],
-      [-0.35, 2.83, 1.2],
-    ],
+    sampledPath(
+      [
+        [-0.23, 2.58],
+        [0.23, 2.58],
+        [0.35, 1.2],
+        [-0.35, 1.2],
+      ],
+      (x, z) => onSkin([x, 5, z], [0, -1, 0]),
+      0.1,
+    ),
     0.004,
     seal,
   );
+  // The forebody's own flank, for the rescue stencils: each lies on its facet, 4 mm proud,
+  // leaning and tapering with it. Upright at a fixed 0.55 m they stood 3 to 7 cm off the skin
+  // and cast their own shadows on it.
+  const onFore = surfaceCaster(
+      (kit) =>
+        loft(kit, fore.slice(3), null, {
+          caps: false,
+          smooth: false,
+          skip: (_, j) => j < 4 || j >= 20,
+        }),
+      0.004,
+    ),
+    flank = (side, yy, zz) => onFore([side * 3, yy, zz], [-side, 0, 0]);
   for (const side of [-1, 1]) {
     // Exterior operator identifiers are supplied by the selected livery.
-    d.text('RESCUE', [side * 0.55, 2.32, 5.82], 0.06, (side * Math.PI) / 2, seal);
+    const breadth = (yy, zz) => Math.abs(flank(side, yy, zz)[0]),
+      stencil = d.text(
+        'RESCUE',
+        flank(side, 2.32, 5.82),
+        0.06,
+        side * (Math.PI / 2 - Math.atan((breadth(2.32, 5.69) - breadth(2.32, 5.95)) / 0.26)),
+        seal,
+      );
+    stencil.rotation.order = 'YXZ';
+    stencil.rotation.x = -Math.atan((breadth(2.29, 5.82) - breadth(2.35, 5.82)) / 0.06);
     for (const z of [1.5, 0.6, -0.3, -1.2, -2.1])
       outline(
         d,

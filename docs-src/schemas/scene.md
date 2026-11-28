@@ -628,6 +628,16 @@ Root document an experience boots from; instantiates into ECS state at tick 0.
                 ],
                 "description": "signed -1..1 (default), positive/negative half axis 0..1, or unit full travel 0..1."
               },
+              "hat": {
+                "type": "string",
+                "enum": [
+                  "up",
+                  "right",
+                  "down",
+                  "left"
+                ],
+                "description": "Read the axis as an eight-way hat switch and give 1 while it points this way (diagonals count for both neighbours)."
+              },
               "invert": {
                 "type": "boolean",
                 "description": "Reverse calibrated travel before applying the mode."
@@ -706,6 +716,11 @@ Root document an experience boots from; instantiates into ECS state at tick 0.
                 "exclusiveMinimum": 0,
                 "maximum": 1,
                 "description": "Analog button press threshold; default 0.5."
+              },
+              "release": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A latched switch's other position: this action is held while the button reads released."
               }
             },
             "required": [
@@ -783,6 +798,16 @@ Root document an experience boots from; instantiates into ECS state at tick 0.
                         "unit"
                       ],
                       "description": "signed -1..1 (default), positive/negative half axis 0..1, or unit full travel 0..1."
+                    },
+                    "hat": {
+                      "type": "string",
+                      "enum": [
+                        "up",
+                        "right",
+                        "down",
+                        "left"
+                      ],
+                      "description": "Read the axis as an eight-way hat switch and give 1 while it points this way (diagonals count for both neighbours)."
                     },
                     "invert": {
                       "type": "boolean",
@@ -862,6 +887,11 @@ Root document an experience boots from; instantiates into ECS state at tick 0.
                       "exclusiveMinimum": 0,
                       "maximum": 1,
                       "description": "Analog button press threshold; default 0.5."
+                    },
+                    "release": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A latched switch's other position: this action is held while the button reads released."
                     }
                   },
                   "required": [

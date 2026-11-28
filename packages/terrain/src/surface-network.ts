@@ -12,6 +12,7 @@ import type {
   TerrainSemanticTile,
   TerrainTransportationFeature,
 } from './semantic-types';
+import { findSurfaceAlleys, sliceSurfacePath } from './surface-alleys';
 import type { TerrainSurfaceStyle } from './surface-styles';
 import {
   groupTransportationFeatures,
@@ -38,6 +39,8 @@ export interface SurfaceRoad {
   width: number;
   kind: TransportKind;
   unpaved: boolean;
+  /** A stretch of residential back alley drawn unpaved (`TerrainSurfaceStyle.unpavedAlleys`). */
+  alley?: true;
   elevation: number;
   /** Meters (zero or less) all of this road's paving sits under its nominal heights; see
    * `SurfaceNetwork.stackRoads`. */
@@ -195,6 +198,7 @@ export class SurfaceNetwork {
 
   constructor(tile: TerrainSemanticTile, tileSize: number, style: TerrainSurfaceStyle) {
     this.tileSize = tileSize;
+    const roads: SurfaceRoad[] = [];
     for (const feature of groupTransportationFeatures(tile.transportation)) {
       if (!isPaintedTransport(feature, style)) continue;
       const kind = transportKind(feature);
@@ -203,7 +207,7 @@ export class SurfaceNetwork {
       );
       for (const path of paths) {
         if (path.length <= 0) continue;
-        const road: SurfaceRoad = {
+        roads.push({
           feature,
           path,
           width: transportWidth(feature, kind, style.roadWidthScale),
@@ -215,45 +219,77 @@ export class SurfaceNetwork {
           // paths (and their shoulders, 0.04 lower) clear of the parking sheet.
           elevation: transportSurfaceLift(kind, feature.bridge === true),
           stack: 0,
-        };
-        this.roads.push(road);
-        for (let i = 1; i < path.points.length; i++) {
-          const a = path.points[i - 1] as TerrainSemanticPoint;
-          const b = path.points[i] as TerrainSemanticPoint;
-          const segment: Segment = {
-            road,
-            a,
-            b,
-            start: path.distances[i - 1] ?? 0,
-            length: (path.distances[i] ?? 0) - (path.distances[i - 1] ?? 0),
-          };
-          // Ignore remote buffered segments and cap indexing to the tile neighborhood.
-          const pad = road.width / 2 + 4;
-          const minX = Math.floor(Math.max(-pad, Math.min(a[0], b[0]) - pad) / this.cellSize);
-          const maxX = Math.floor(
-            Math.min(tileSize + pad, Math.max(a[0], b[0]) + pad) / this.cellSize,
-          );
-          const minZ = Math.floor(Math.max(-pad, Math.min(a[1], b[1]) - pad) / this.cellSize);
-          const maxZ = Math.floor(
-            Math.min(tileSize + pad, Math.max(a[1], b[1]) + pad) / this.cellSize,
-          );
-          // Keep only cells near the segment; buffered geometry is bounded above.
-          for (let x = minX; x <= maxX; x++)
-            for (let z = minZ; z <= maxZ; z++) {
-              if (
-                distanceToSegment((x + 0.5) * this.cellSize, (z + 0.5) * this.cellSize, segment) >
-                this.cellSize * 0.72 + pad
-              )
-                continue;
-              const key = `${x}/${z}`;
-              const cell = this.cells.get(key) ?? [];
-              cell.push(segment);
-              this.cells.set(key, cell);
-            }
-        }
+        });
       }
     }
+    // Tiles rarely tag an alley as one, let alone its surface: recognized from where it runs,
+    // and its dirt stretches split from the paved rest (aprons, stretches behind shops), which
+    // `joinContinuations` then miters together again.
+    const alleys =
+      style.unpavedAlleys && !style.unpavedRoads
+        ? findSurfaceAlleys(roads, tile, tileSize)
+        : undefined;
+    for (const road of roads) {
+      const runs = alleys?.get(road);
+      if (!runs) {
+        this.add(road);
+        continue;
+      }
+      let at = 0;
+      for (const [from, to] of runs) {
+        if (from - at > 0.5) this.add({ ...road, path: sliceSurfacePath(road.path, at, from) });
+        this.add({
+          ...road,
+          path: sliceSurfacePath(road.path, from, to),
+          unpaved: true,
+          alley: true,
+        });
+        at = to;
+      }
+      if (road.path.length - at > 0.5)
+        this.add({ ...road, path: sliceSurfacePath(road.path, at, road.path.length) });
+    }
     this.joinContinuations();
+  }
+
+  /** Add a road and index its segments in the cells around them. */
+  private add(road: SurfaceRoad): void {
+    this.roads.push(road);
+    const { path } = road;
+    for (let i = 1; i < path.points.length; i++) {
+      const a = path.points[i - 1] as TerrainSemanticPoint;
+      const b = path.points[i] as TerrainSemanticPoint;
+      const segment: Segment = {
+        road,
+        a,
+        b,
+        start: path.distances[i - 1] ?? 0,
+        length: (path.distances[i] ?? 0) - (path.distances[i - 1] ?? 0),
+      };
+      // Ignore remote buffered segments and cap indexing to the tile neighborhood.
+      const pad = road.width / 2 + 4;
+      const minX = Math.floor(Math.max(-pad, Math.min(a[0], b[0]) - pad) / this.cellSize);
+      const maxX = Math.floor(
+        Math.min(this.tileSize + pad, Math.max(a[0], b[0]) + pad) / this.cellSize,
+      );
+      const minZ = Math.floor(Math.max(-pad, Math.min(a[1], b[1]) - pad) / this.cellSize);
+      const maxZ = Math.floor(
+        Math.min(this.tileSize + pad, Math.max(a[1], b[1]) + pad) / this.cellSize,
+      );
+      // Keep only cells near the segment; buffered geometry is bounded above.
+      for (let x = minX; x <= maxX; x++)
+        for (let z = minZ; z <= maxZ; z++) {
+          if (
+            distanceToSegment((x + 0.5) * this.cellSize, (z + 0.5) * this.cellSize, segment) >
+            this.cellSize * 0.72 + pad
+          )
+            continue;
+          const key = `${x}/${z}`;
+          const cell = this.cells.get(key) ?? [];
+          cell.push(segment);
+          this.cells.set(key, cell);
+        }
+    }
   }
 
   /**

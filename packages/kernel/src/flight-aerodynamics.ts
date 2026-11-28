@@ -141,7 +141,52 @@ export function turbofanLapse(bypassRatio: number, mach: number): number {
   return 1 - linear * at + curve * at * at;
 }
 
-/** Installed propulsion approximation; full spool. No velocity cap or aircraft-name switches. */
+/**
+ * Static net thrust of a jet at flight idle, as a share of its dry thrust, for an engine without a
+ * bypass ratio: the F-16's F100 in the Stevens and Lewis engine tables (from NASA TP-1538) idles at
+ * 1,060 lbf at sea level against 12,680 lbf at military power, about 7% of the `dryThrust` it is
+ * modeled with here. A larger fan idles at a smaller share.
+ */
+const JET_IDLE_SHARE = 0.07;
+/**
+ * Dynamic pressure, Pa, at which an idling jet's gross thrust at sea level is used up by the drag
+ * of the air it swallows (ram drag) and the fan or compressor it windmills: the same tables cross
+ * zero near Mach 0.42, and fall to -2,700 lbf at Mach 0.8.
+ */
+const JET_IDLE_ZERO_PRESSURE = 12700;
+/**
+ * Share of flight idle that is left on the ground. Jets idle lower with weight on the wheels (a
+ * ground idle; an afterburning engine opens its nozzle at idle), so a taxiing airplane does not
+ * run away on its brakes. An estimate.
+ */
+const JET_GROUND_IDLE = 0.5;
+
+/**
+ * Net thrust in newtons of a running jet with the throttle closed. Slow, it pushes (a fighter
+ * creeps forward on the ramp without brakes); fast, the air the engine swallows costs more than
+ * its idling jet gives back, and the engine is a brake: at sea level the F-16 loses about 12 kN to
+ * its idling engine at Mach 0.8. In thinner air the drag falls faster than the gross thrust, so at
+ * altitude idle stays nearly neutral, as an airliner's idle descent from cruise has it.
+ */
+export function jetIdleThrust(
+  engine: AircraftEngineSpec,
+  atmosphere: AtmosphereSample,
+  speed: number,
+  grounded = false,
+): number {
+  if (engine.propulsion !== 'jet') return 0;
+  const sigma = m.max(0, atmosphere.densityKgM3 / 1.225);
+  const pressure = 0.5 * atmosphere.densityKgM3 * m.max(0, speed) ** 2;
+  const share = ((engine.dryThrust ?? 0) * JET_IDLE_SHARE) / (1 + 0.2 * (engine.bypassRatio ?? 0));
+  const push = (grounded ? JET_GROUND_IDLE : 1) * m.pow(sigma, 0.25);
+  return share * (push - pressure / JET_IDLE_ZERO_PRESSURE);
+}
+
+/**
+ * Installed propulsion approximation; full spool. No velocity cap or aircraft-name switches. A jet's
+ * thrust runs from its idle (`jetIdleThrust`) with the lever closed to its dry thrust at the
+ * military-power detent; `grounded` selects its ground idle.
+ */
 export function aircraftEngineThrust(
   engine: AircraftEngineSpec,
   wing: AirplanePhysicsSpec,
@@ -151,6 +196,7 @@ export function aircraftEngineThrust(
   afterburner: number = engineThrottle(engine, throttle).afterburner,
   mixture = 1,
   propeller = 1,
+  grounded = false,
 ): number {
   const sigma = atmosphere.densityKgM3 / 1.225;
   const control = engineThrottle(engine, throttle);
@@ -158,13 +204,16 @@ export function aircraftEngineThrust(
     const dry = engine.dryThrust ?? 0;
     const reheat = m.max(0, (engine.afterburnerThrust ?? dry) - dry) * m.clamp(afterburner, 0, 1);
     const mach = m.max(0, speed) / atmosphere.speedOfSound;
-    return (
+    const powered =
       (dry * control.dry + reheat) *
       engineLapse(engine, atmosphere) *
       (engine.bypassRatio === undefined
         ? 1 + (engine.ramRise ?? 0) * mach * mach
-        : turbofanLapse(engine.bypassRatio, mach))
-    );
+        : turbofanLapse(engine.bypassRatio, mach));
+    // At the detent and beyond, the idle line has no share: full-power thrust is unchanged.
+    return control.dry >= 1
+      ? powered
+      : powered + (1 - control.dry) * jetIdleThrust(engine, atmosphere, speed, grounded);
   }
   const rpm = selectedPropellerRpm(engine, propeller);
   const cap =

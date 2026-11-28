@@ -51,6 +51,12 @@ export interface AudioListenerState {
   space?: AudioListenerSpace;
   /** The entity the listener rides in: its sound profile's interior layers and cabin apply. */
   vehicle?: EntityId;
+  /**
+   * The camera does not travel with `vehicle` (a flyby or a fixed camera): the vehicle is heard
+   * from where it is, with distance, Doppler and air absorption, instead of being held near the
+   * ears as it is for a chase camera. The `listener.detached` signal.
+   */
+  detached?: boolean;
   /** Override the enclosure the space implies (how a cabin or building muffles the outside). */
   enclosure?: AudioEnclosure;
   /** Reverberant surroundings outside the space: a tunnel, a street between tall buildings. */

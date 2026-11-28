@@ -56,6 +56,77 @@ describe('earth aircraft', () => {
     aircraft.dispose();
     vehicles.dispose();
   });
+  it('stages a model ahead of its spawn, which then draws from its first frame', async () => {
+    const loads: Array<(model: THREE.Object3D) => void> = [];
+    const { aircraft, vehicles } = setup(() => new Promise((resolve) => loads.push(resolve)));
+    expect(aircraft.stage(P51)).toBe('loading');
+    // Asking again while it loads starts nothing new.
+    expect(aircraft.stage(P51)).toBe('loading');
+    expect(loads).toHaveLength(1);
+    loads[0]?.(new THREE.Group());
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(aircraft.stage(P51)).toBe('ready');
+    // Staged, not yet in the scene.
+    expect(aircraft.object.children).toHaveLength(0);
+    const id = aircraft.spawn(
+      P51,
+      { position: [0, 300, 0], heading: 0, airborne: {} },
+      { staged: true },
+    );
+    // Drawn at once: no load of its own.
+    expect(aircraft.object.children).toHaveLength(1);
+    expect(loads).toHaveLength(1);
+    expect(aircraft.board(id)).toBe(true);
+    expect(aircraft.mountedDrawn).toBe(true);
+    // The staged model was taken: the next stage of the type loads another.
+    expect(aircraft.stage(P51)).toBe('loading');
+    expect(loads).toHaveLength(2);
+    aircraft.dispose();
+    vehicles.dispose();
+  });
+  it('draws a staged spawn whose model was still loading once it arrives', async () => {
+    const loads: Array<(model: THREE.Object3D) => void> = [];
+    const { aircraft, vehicles } = setup(() => new Promise((resolve) => loads.push(resolve)));
+    aircraft.stage(P51);
+    const id = aircraft.spawn(P51, { position: [0, 12, 0], heading: 0 }, { staged: true });
+    expect(aircraft.board(id)).toBe(true);
+    // Aboard, but nothing to draw yet: the view leaves the pilot out until there is.
+    expect(aircraft.mountedDrawn).toBe(false);
+    expect(loads).toHaveLength(1);
+    loads[0]?.(new THREE.Group());
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(aircraft.object.children).toHaveLength(1);
+    expect(aircraft.mountedDrawn).toBe(true);
+    aircraft.dispose();
+    vehicles.dispose();
+  });
+  it('reports a staged model that failed, and a spawn taking it loads its own', async () => {
+    let calls = 0;
+    const { aircraft, vehicles } = setup(async () => {
+      calls++;
+      if (calls === 1) throw new Error('offline');
+      return new THREE.Group();
+    });
+    aircraft.stage(P51);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(aircraft.stage(P51)).toBe('failed');
+    aircraft.spawn(P51, { position: [0, 12, 0], heading: 0 }, { staged: true });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(calls).toBe(2);
+    expect(aircraft.object.children).toHaveLength(1);
+    aircraft.dispose();
+    vehicles.dispose();
+  });
+  it('leaves a staged model to the spawns that ask for it', async () => {
+    const { aircraft, vehicles } = setup(async () => new THREE.Group());
+    aircraft.stage(P51);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    // An airport stand's spawn loads its own and leaves the staged one for the pilot.
+    aircraft.spawn(P51, { position: [0, 12, 0], heading: 0 }, { id: 'apron:a' });
+    expect(aircraft.stage(P51)).toBe('ready');
+    aircraft.dispose();
+    vehicles.dispose();
+  });
   it('breaks the wing against streamed geometry and restores the aircraft on recovery', async () => {
     const { root, vehicles, aircraft, fly } = setup(async () => new THREE.Group());
     const wall = new THREE.Mesh(new THREE.BoxGeometry(3, 8, 0.05), new THREE.MeshBasicMaterial());
@@ -256,6 +327,57 @@ describe('earth aircraft', () => {
     expect(ground?.[1]).toBe(12);
     expect(aircraft.mountedId).toBeUndefined();
     expect(vehicles.world.exists(id)).toBe(false);
+  });
+
+  it('ejects in flight and leaves the aircraft flying on without a pilot', () => {
+    const { vehicles, aircraft, fly } = setup();
+    const id = aircraft.spawn(P51, {
+      position: [0, 512, 0],
+      heading: 0,
+      airborne: { speed: 80 },
+    });
+    expect(aircraft.board(id)).toBe(true);
+    fly(0.5);
+    expect(aircraft.ejectable).toBe(true);
+    // Not a wreck: nothing to climb out of.
+    expect(aircraft.climbOut()).toBeUndefined();
+    const seat = aircraft.eject();
+    if (seat === undefined) throw new Error('Expected the seat to fire');
+    expect(seat.position[1]).toBeGreaterThan(400);
+    expect(Math.hypot(...seat.velocity)).toBeGreaterThan(50);
+    expect(aircraft.mountedId).toBeUndefined();
+    // The aircraft stays, hands off, with its ejection mechanism (if any) run.
+    expect(vehicles.world.exists(id)).toBe(true);
+    const input = vehicles.world.get(id, AircraftInput);
+    expect(input?.actuators?.eject).toBe(true);
+    expect(input?.pitch).toBe(0);
+    aircraft.dispose();
+    vehicles.dispose();
+  });
+
+  it('climbs out of a wreck at rest, and of one still reporting speed on a second try', () => {
+    const { vehicles, aircraft } = setup();
+    const id = aircraft.spawn(P51, { position: [0, 12, 0], heading: 0 });
+    expect(aircraft.board(id)).toBe(true);
+    // Sliding on: the seat would fire, and climbing out waits for a second try.
+    vehicles.world.patch(id, AircraftState, { crashed: true, velocity: [0, 0, 12] });
+    expect(aircraft.ejectable).toBe(true);
+    expect(aircraft.climbOut()).toBeUndefined();
+    expect(aircraft.message).toMatch(/still moving/);
+    const out = aircraft.climbOut();
+    expect(out?.[1]).toBeCloseTo(vehicles.world.get(id, Transform)?.pos[1] ?? 0);
+    expect(aircraft.mountedId).toBeUndefined();
+    // The wreck stays where it lies, its engine cut and brakes held.
+    expect(vehicles.world.exists(id)).toBe(true);
+    expect(vehicles.world.get(id, AircraftInput)).toMatchObject({ engine: false, brake: true });
+    // At rest it is left at once, and the seat does not fire.
+    expect(aircraft.board(id)).toBe(true);
+    vehicles.world.patch(id, AircraftState, { crashed: true, velocity: [0, 0, 0] });
+    expect(aircraft.ejectable).toBe(false);
+    expect(aircraft.eject()).toBeUndefined();
+    expect(aircraft.climbOut()).toBeDefined();
+    aircraft.dispose();
+    vehicles.dispose();
   });
 
   it('parks on the ground with the engine off and lets the pilot step out', () => {

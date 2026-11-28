@@ -16,6 +16,7 @@ import type {
 } from './archstyle-types';
 import type { FacadeBands, FacadeWindows } from './facade';
 import type { FootprintAnalysis } from './footprint';
+import { materialKey } from './mesh-buffers';
 import { type BuildingMetrics, matchesWhen } from './rules';
 import { parseColor, parseMaterialRef } from './schema-common';
 import {
@@ -26,7 +27,7 @@ import {
   sampleRange,
   unit01,
 } from './seed';
-import type { BuildingRequest, RGB } from './types';
+import type { BuildingRequest, MaterialSlot, RGB } from './types';
 
 /** The one palette reference every flat-colored part collapses onto (color lives in vertices). */
 export const WHITE_REF: string = 'palette:#ffffff';
@@ -42,6 +43,11 @@ export const MAX_PARAPET_HEIGHT: number = 0.9;
 export interface RecipeOptions {
   /** Replace every textured material by vertex colors (draw-call budgets). */
   collapseMaterials?: boolean;
+  /**
+   * With `collapseMaterials`, the material groups (`materialKey` of a part's slot and reference)
+   * that stay textured all the same: the ones a batch already draws, which cost it no group.
+   */
+  keepMaterials?: ReadonlySet<string>;
 }
 
 export interface RecipePart {
@@ -69,6 +75,11 @@ export interface RecipeRoof {
   shedDirection: 1 | -1;
   shedDownhill: boolean;
   dormers?: { perRidgeMeters: number; style: 'gable' | 'shed' };
+  /**
+   * A cross gable: its width as a share of the wall, where along the wall it stands (0..1 of the
+   * room left for it) and which long wall carries it.
+   */
+  crossGable?: { width: number; at: number; side: 1 | -1 };
   /** What covers a footprint the pitched form cannot: a flat roof, or slopes up to a deck. */
   fallback: 'flat' | 'hipped';
   /** The footprint is wider than a ridge spans (`massing.wings.maxWingSpan`). */
@@ -218,7 +229,8 @@ function resolvePart(
   style: ArchStyleDoc,
   seed: string,
   part: string,
-  collapse: boolean,
+  /** Whether a textured reference is drawn as its vertex color instead. */
+  flat: (ref: string) => boolean,
 ): RecipePart {
   const materialSeed = aspectSeed(seed, `material:${part}`);
   const choice =
@@ -248,7 +260,7 @@ function resolvePart(
     const hex = parseColor(parsed.ref);
     finalColor = [color[0] * hex[0], color[1] * hex[1], color[2] * hex[2]];
     finalRef = WHITE_REF;
-  } else if (collapse) {
+  } else if (flat(ref)) {
     finalRef = WHITE_REF;
     // Untinted glass gets its color from the texture; white would look like filled-in windows.
     if (part === 'window')
@@ -414,6 +426,19 @@ export function resolveBuildingRecipe(
     unit01(aspectSeed(seed, 'roof:dormers'), 0) < dormers.probability
   )
     roof.dormers = { perRidgeMeters: dormers.perRidgeMeters, style: dormers.style };
+  const crossGable = style.roof.features?.crossGable;
+  const crossSeed = aspectSeed(seed, 'roof:crossGable');
+  if (
+    crossGable !== undefined &&
+    matchesWhen(crossGable.when, roofMetrics) &&
+    unit01(crossSeed, 0) < crossGable.probability
+  )
+    roof.crossGable = {
+      width: clamp(sampleRange(crossGable.width, unit01(crossSeed, 1)), 0.2, 0.6),
+      // A third of the way along more often than dead centre: an asymmetric front.
+      at: [0.5, 0.22, 0.78][Math.floor(unit01(crossSeed, 2) * 3)] ?? 0.5,
+      side: unit01(crossSeed, 3) < 0.5 ? 1 : -1,
+    };
 
   const facadeSeed = aspectSeed(seed, 'facade');
   const bayWidth = sampleRange(style.facade.bays.width, unit01(facadeSeed, 0));
@@ -451,17 +476,28 @@ export function resolveBuildingRecipe(
       : undefined;
 
   const flatRoof = type === 'flat' ? style.materials.flatRoof : undefined;
+  const keep = options.keepMaterials;
+  const flat =
+    (slot: MaterialSlot) =>
+    (ref: string): boolean =>
+      collapse && keep?.has(materialKey(slot, ref)) !== true;
   const parts: BuildingRecipe['parts'] = {
-    wall: resolvePart(style.materials.wall, style, seed, 'wall', collapse),
+    wall: resolvePart(style.materials.wall, style, seed, 'wall', flat('wall')),
     roof:
       flatRoof !== undefined
-        ? resolvePart(flatRoof, style, seed, 'flatRoof', collapse)
-        : resolvePart(style.materials.roof, style, seed, 'roof', collapse),
-    trim: resolvePart(style.materials.trim, style, seed, 'trim', collapse),
-    foundation: resolvePart(style.materials.foundation, style, seed, 'foundation', collapse),
+        ? resolvePart(flatRoof, style, seed, 'flatRoof', flat('roof'))
+        : resolvePart(style.materials.roof, style, seed, 'roof', flat('roof')),
+    trim: resolvePart(style.materials.trim, style, seed, 'trim', flat('trim')),
+    foundation: resolvePart(
+      style.materials.foundation,
+      style,
+      seed,
+      'foundation',
+      flat('foundation'),
+    ),
     window:
       style.materials.window !== undefined
-        ? resolvePart(style.materials.window, style, seed, 'window', collapse)
+        ? resolvePart(style.materials.window, style, seed, 'window', flat('window'))
         : DEFAULT_WINDOW_PART,
   };
 

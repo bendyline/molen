@@ -230,6 +230,21 @@ const subnational = [
   // The Sahel: flat-roofed towns of earth, from Senegal to Chad.
   ['sahel.west', 'Western Sahel', [-17.6, 11.8, 16.0, 18.5], 'west_africa', 6],
   ['sahel.central', 'Central Sahel', [13.4, 9.5, 24.0, 16.0], 'central_africa', 6],
+  // California and Nevada, and Florida: stucco under low hipped roofs of shingle and tile, not
+  // the siding of the rest of the continent. They stop where the Northwest and the Southwest
+  // (older rectangles with their own families) begin.
+  ['us.california', 'California and Nevada', [-124.6, 32.3, -114.9, 41.9], 'north_america', 10],
+  ['us.florida', 'Florida', [-87.7, 24.3, -79.8, 31.0], 'north_america', 10],
+  // Hawaii: board-and-batten and block under broad hipped roofs.
+  ['us.hawaii', 'Hawaii', [-160.7, 18.7, -154.6, 22.6], 'north_america', 10],
+  // Siena and its towns are brick, inside a Tuscany of stone and render.
+  ['it.siena', 'Siena', [11.05, 43.0, 11.6, 43.5], 'italy', 10],
+  // Alsace builds as the Rhine's other bank does: half-timber under steep clay tile.
+  ['fr.alsace', 'Alsace', [6.85, 47.4, 8.25, 49.1], 'france', 10],
+  // Bali: brick and paras stone compounds under steep hipped tile.
+  ['id.bali', 'Bali', [114.4, -8.9, 115.75, -8.02], 'maritime_southeast_asia', 9],
+  // Kerala, coastal Karnataka and Goa: pitched Mangalore tile where the north builds terraces.
+  ['in.malabar', 'Malabar coast', [73.6, 8.0, 77.2, 15.9], 'south_asia', 8],
 ];
 const parentOf = new Map([
   ['us.pnw', 'north_america'],
@@ -297,8 +312,14 @@ for (const region of atlas.regions) {
     'us.pnw': 0.9,
     'us.southwest': 0.3,
     'us.northeast': 0.35,
+    'us.california': 0.3,
+    'us.florida': 0.35,
+    'us.hawaii': 0.35,
     'library.iberia': 0.35,
+    'library.portugal': 0.35,
     'library.south_asia': 0.6,
+    'in.malabar': 0.6,
+    'library.sri_lanka': 0.6,
     jp: 0.3,
   }[region.id];
   if (fill !== undefined) region.bindings.treeFillFactor = fill;

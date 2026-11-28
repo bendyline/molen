@@ -97,6 +97,13 @@ pass through ferns and moss. Meshes with all render layers disabled are skipped 
 Water materials are never solid. Visible landcover provides walking support, including when it
 replaces the bare terrain.
 
+Soft meshes, marked `userData.walkSoft = true`, are solid for walkers but left out of a
+neighborhood built with `ignoreSoft: true`. World generation marks the batches of soft plants
+(`isSoftPlant` from `@bendyline/molen-worldgen/kernel`: shrubs, hedges, ground plants, crops and
+sapling-thin broadleaves and conifers), and Earth view's cars, rides and aircraft pass
+`ignoreSoft`, so a walker stops at a garden hedge while a car drives through it. Trees, palms,
+bamboo, cacti, logs and rocks stay solid for everyone.
+
 Set `walker.sampleWaterHeight = (x, z) => ...` to enable automatic surface swimming. Return the
 water height in world meters, `null` on dry land, or `undefined` while water coverage is loading.
 The walker wades on shallow ground, floats with its eyes 45 cm above deep water, and resumes
@@ -144,18 +151,22 @@ The left-stick bindings (axes 0 and 1) apply to any controller, so a flight stic
 without setup. The right-stick look bindings (axes 2 and 3) carry `device: { mapping: 'standard' }`
 and apply only to a pad the browser lays out as a standard gamepad. On other devices those axes are
 often a twist grip or a throttle slider. A throttle resting at its stop would otherwise turn the
-view as soon as the page loads. Map such axes in **Controllers**. When saved controller settings
-still hold these look bindings without a selector, `createNavigationControls` adds it on load.
+view as soon as the page loads. Map such axes on the **Controls** screen, where a recognized
+flight controller maps its levers itself (see [Controllers](controllers.md)).
 
 In the `pilot` profile each `NavigationInput` also carries `pilot`: the held `throttle` and `yaw`
 axes (-1..1) and edge-triggered `engine`, `gear`, `flaps` and `recover` presses. Pitch is
 `-move.forward` and bank is `move.right`, so the touch stick flies too; hold-to-throttle buttons
 can drive `NAVIGATION_ACTIONS.throttleUp`/`throttleDown` with `input.map.setVirtual(...)`.
+While mapped hardware is connected, `pilot` also carries absolute levers (`power`, `propeller`,
+`mixture`, `flapLever`, `vectorLever`, per-engine `engines`, a trim wheel's `trim`) and the
+positions switches commanded since the last frame (`gearCommand`, `engineCommand`,
+`parkingBrakeCommand`, `flapSteps`); see [Levers and switches](controllers.md#levers-and-switches).
 
 In the `drive` profile a held Q or E adds `lean` (-1..1, right positive) and Backspace adds
 `recover` presses. The lean is for ridden machines, where the steering asks for a lean:
 `EarthVehicles.update(dt, input, lean)` adds it to the steering of a cycle or a board and ignores
-it in a car, and the Earth view passes it through.
+it in a car, and the Earth view passes it through. A mapped brake pedal adds `brakePedal` (0..1).
 
 A key pressed with Ctrl held is never read as its action, so chords stay the browser's and the
 host's: the World Explorer ejects from an aircraft on Ctrl+R, where R alone only leaves one that

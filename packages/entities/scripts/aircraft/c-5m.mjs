@@ -301,17 +301,52 @@ export function buildC5M(s) {
     const [xx, y, le, te, h] = station(x);
     return [side * xx, y, le + (te - le) * 0.74, te, h * 0.3];
   };
-  for (const side of [-1, 1]) {
-    wing(
-      d,
-      ws.map(([x, y, le, te, h]) => [side * x, y, le, le + (te - le) * 0.74, h]),
-      paint,
-    );
-    for (const [j, lo, hi] of [
+  const flaps = [
       [0, 3.56, 11.8],
       [1, 11.84, 20.1],
       [2, 20.14, 27.2],
-    ])
+    ],
+    aileron = [27.24, 31.4, 33.945];
+  // The fixed wing as lofted: the planform rows and one between each pair of hinged surfaces,
+  // and where it ends at each. Each flap is one straight panel, so at a planform kink inside a
+  // flap's span the wing ends on that flap's own hinge line, and its edge turns between
+  // surfaces. At 0.74 of the chord at the outboard engine's kink, the wing stopped 4 cm short
+  // of the middle flap, with sky along its hinge line.
+  const hingedSpans = [...flaps.map(([, lo, hi]) => [lo, hi]), aileron],
+    lofted = [
+      ...ws,
+      ...hingedSpans.slice(1).map((span, k) => station((hingedSpans[k].at(-1) + span[0]) / 2)),
+    ].sort((a, b) => a[0] - b[0]),
+    wingEnd = lofted.map(([x, , le, te]) => {
+      const span = hingedSpans.find((s) => x > s[0] && x < s.at(-1));
+      if (!span) return le + (te - le) * 0.74;
+      const k = span.findIndex((v) => v >= x),
+        [a, b] = [span[k - 1], span[k]].map((v) => cut(v, 1)[2]);
+      return a + ((b - a) * (x - span[k - 1])) / (span[k] - span[k - 1]);
+    });
+  const wingBack = (x) => {
+    const i = Math.max(
+        1,
+        lofted.findIndex((a) => a[0] >= x),
+      ),
+      a = lofted[i - 1][0];
+    return wingEnd[i - 1] + ((wingEnd[i] - wingEnd[i - 1]) * (x - a)) / (lofted[i][0] - a);
+  };
+  // The wing's upper skin at span x and station zz, as `wing` draws the fixed panel: full
+  // section height a quarter of the way back, 0.52 of it at three quarters, none at either edge.
+  const wingTop = (x, zz) => {
+    const [, y, le, , h] = station(x),
+      g = Math.min(1, Math.max(0, (le - zz) / (le - wingBack(x)))),
+      rise = g < 0.25 ? g / 0.25 : g < 0.75 ? 1 - 0.96 * (g - 0.25) : (0.52 * (1 - g)) / 0.25;
+    return y + h * rise;
+  };
+  for (const side of [-1, 1]) {
+    wing(
+      d,
+      lofted.map(([x, y, le, , h], i) => [side * x, y, le, wingEnd[i], h]),
+      paint,
+    );
+    for (const [j, lo, hi] of flaps)
       hinge(
         root,
         `C5-flap-${side}-${j}`,
@@ -324,33 +359,43 @@ export function buildC5M(s) {
     hinge(
       root,
       `C5-aileron-${side}`,
-      [27.24, 31.4, 33.945].map((x) => cut(x, side)),
+      aileron.map((x) => cut(x, side)),
       paint,
       bindings,
       'rollInput',
       -0.3,
     );
+    // Seam lines and their fasteners lie on the upper skin of the fixed wing. They were drawn at
+    // fixed fractions of the section height: the chordwise rod ran straight from 0.4 m above
+    // the leading edge to above the flap, and the aft spanwise line stood up to 0.23 m clear.
     for (const x of [5, 9.3, 14.7, 18.7, 23.5, 27.2, 31.4]) {
-      const [, y, le, te, h] = station(x);
-      d.rod([side * x, y + h * 0.8, le - 0.18], [side * x, y + h * 0.4, te + 0.15], 0.009, seam);
-      ellipsoid(d, [side * x, y - 0.08, te - 0.3], [0.1, 0.16, 0.78], paint, 10);
-      for (let k = 1; k < 8; k++)
-        d.add(new T.SphereGeometry(0.01, 5, 3), metal, [
+      const [, y, le, te] = station(x),
+        chord = le - wingBack(x);
+      outline(
+        d,
+        [le - 0.18, le - chord * 0.25, le - chord * 0.75, le - chord + 0.05].map((zz) => [
           side * x,
-          y + h * 0.7,
-          le + ((te - le) * k) / 9,
-        ]);
+          wingTop(x, zz) + 0.0045,
+          zz,
+        ]),
+        0.009,
+        seam,
+        false,
+      );
+      ellipsoid(d, [side * x, y - 0.08, te - 0.3], [0.1, 0.16, 0.78], paint, 10);
+      for (let k = 1; k < 8; k++) {
+        const zz = le + ((te - le) * k) / 9;
+        if (zz > le - chord + 0.05)
+          d.add(new T.SphereGeometry(0.01, 5, 3), metal, [side * x, wingTop(x, zz) + 0.002, zz]);
+      }
     }
     for (const frac of [0.12, 0.68])
       outline(
         d,
-        ws
-          .slice(1)
-          .map(([x, y, le, te, h]) => [
-            side * x,
-            y + h * (frac < 0.3 ? 0.8 : 0.6),
-            le + (te - le) * frac,
-          ]),
+        ws.slice(1).map(([x, , le, te]) => {
+          const zz = le + (te - le) * frac;
+          return [side * x, wingTop(x, zz) + 0.005, zz];
+        }),
         0.01,
         seam,
         false,
@@ -524,8 +569,28 @@ export function buildC5M(s) {
       d.ring(r, 0.012, [x, cy, z], seam);
     enginePoints.push({ id, position: [x, cy, front - 2.7] });
   }
+  const skin = (side, y, z, off = 0.02) => {
+    let i = 0;
+    while (i < rings.length - 2 && z < rings[i + 1].z) i++;
+    const a = rings[i],
+      b = rings[i + 1],
+      t = (a.z - z) / (a.z - b.z),
+      rr = a.points.map((p, j) => lerp(p, b.points[j], t));
+    for (let j = 0; j < 7; j++) {
+      const p = rr[j],
+        q = rr[j + 1];
+      if (y <= p[1] && y >= q[1]) {
+        const f = (y - p[1]) / (q[1] - p[1]);
+        return [side * (p[0] + (q[0] - p[0]) * f + off), y, z];
+      }
+    }
+    throw Error('C5 fitting outside skin');
+  };
   // Long low gear fairings, rooted in the lower side skin so they read as the broad lower body
   // of the head-on and fly-over photographs. Four tandem bogies, each two wheels forward/four aft.
+  // Each fairing's tail runs to a point inside the body's flank, where the lower body curves in
+  // under it. It ended in a small disc on the fairing's own axis, 0.4 m clear of the skin.
+  const tailX = Math.abs(skin(1, 2.55, -6.9, -0.13)[0]);
   for (const side of [-1, 1]) {
     const sp = [
       [16, 0.15, 2.45, 0.15],
@@ -534,11 +599,11 @@ export function buildC5M(s) {
       [3, 1.2, 2.2, 1.0],
       [-3.2, 1.1, 2.25, 0.92],
       [-5.6, 0.62, 2.4, 0.55],
-      [-6.9, 0.12, 2.55, 0.12],
-    ].map(([z, rx, cy, ry]) => ({
+      [-6.9, 0.05, 2.55, 0.05, tailX],
+    ].map(([z, rx, cy, ry, cx = 3.45]) => ({
       z,
       points: Array.from({ length: 16 }, (_, j) => [
-        side * 3.45 + Math.sin((j * Math.PI) / 8) * rx,
+        side * cx + Math.sin((j * Math.PI) / 8) * rx,
         cy + Math.cos((j * Math.PI) / 8) * ry,
       ]),
     }));
@@ -567,6 +632,24 @@ export function buildC5M(s) {
       dd.rod([0, 0.75, 0], [0, 2.2, 0.1], 0.14, metal);
       dd.rod([0, 1.2, -0.2], [side * -0.8, 2.2, -0.65], 0.065, metal);
       dd.box([0.04, 0.42, 2.6], [side * 0.98, 1.55, 0], paint);
+      // The open door arches out from its hinge line in the pod's flank to that plate over the
+      // outer wheels, as the ramp photographs show. The plate used to hang by itself, half a
+      // metre outside the pod.
+      for (const [a, b] of [
+        [
+          [0.35, 2.4],
+          [0.8, 2.15],
+        ],
+        [
+          [0.8, 2.15],
+          [0.98, 1.76],
+        ],
+      ])
+        dd.box(
+          [0.04, Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.02, 2.6],
+          [(side * (a[0] + b[0])) / 2, (a[1] + b[1]) / 2, 0],
+          paint,
+        ).rotation.z = side * Math.atan2(b[0] - a[0], a[1] - b[1]);
       dd.finish();
       bindings.push(
         {
@@ -592,23 +675,6 @@ export function buildC5M(s) {
     { node: ng.name, source: 'gear', property: 'position', axis: 'y', scale: -1.6, offset: 1.6 },
     { node: ng.name, source: 'gearExposed', property: 'visible', scale: 1, missing: 'hide' },
   );
-  const skin = (side, y, z, off = 0.02) => {
-    let i = 0;
-    while (i < rings.length - 2 && z < rings[i + 1].z) i++;
-    const a = rings[i],
-      b = rings[i + 1],
-      t = (a.z - z) / (a.z - b.z),
-      rr = a.points.map((p, j) => lerp(p, b.points[j], t));
-    for (let j = 0; j < 7; j++) {
-      const p = rr[j],
-        q = rr[j + 1];
-      if (y <= p[1] && y >= q[1]) {
-        const f = (y - p[1]) / (q[1] - p[1]);
-        return [side * (p[0] + (q[0] - p[0]) * f + off), y, z];
-      }
-    }
-    throw Error('C5 fitting outside skin');
-  };
   for (const side of [-1, 1]) {
     for (const [z, y, w, h] of [
       [28.9, 3.75, 0.9, 1.9],

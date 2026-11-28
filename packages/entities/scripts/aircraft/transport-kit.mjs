@@ -980,6 +980,38 @@ function turbofan(group, E, m, index, visual) {
   loftRings(group, `core-${index}`, core, m.core, { caps: false });
   const plug = E.plug.map(([du, r, cy = 0]) => ellipseRing(20, 0, cy, zOf(du), r, r, r));
   loftRings(group, `plug-${index}`, plug, m.nozzle);
+  // The core and the plug used to hang free inside the pod, each an open tube with sky round
+  // it: a dark wall now closes the bypass duct from the fan exit's inner lip to the core's
+  // front, and another closes the core from its wall to the plug's base.
+  const [coreDu, coreR, coreY = 0] = E.core[0],
+    [plugDu, plugR, plugY = 0] = E.plug[0],
+    // The core's radius where the plug starts, on the straight line between its rows.
+    coreAt = (du) => {
+      for (let i = 0; i < E.core.length - 1; i++) {
+        const [a, ra] = E.core[i],
+          [b, rb] = E.core[i + 1];
+        if (du <= b || i === E.core.length - 2)
+          return ra + (rb - ra) * Math.min(1, Math.max(0, (du - a) / (b - a)));
+      }
+      return coreR;
+    };
+  loftRings(
+    group,
+    `bypass-wall-${index}`,
+    [ringOf(inner), ellipseRing(n, 0, coreY, zOf(coreDu), coreR, coreR, coreR)],
+    m.duct,
+    { caps: false },
+  );
+  loftRings(
+    group,
+    `core-wall-${index}`,
+    [
+      ellipseRing(24, 0, plugY, zOf(plugDu), coreAt(plugDu), coreAt(plugDu), coreAt(plugDu)),
+      ellipseRing(24, 0, plugY, zOf(plugDu), plugR, plugR, plugR),
+    ],
+    m.duct,
+    { caps: false },
+  );
   const fan = new T.Group();
   fan.name = `fan-${index}`;
   fan.position.set(0, 0, zOf(E.fanAt));
@@ -1297,8 +1329,8 @@ export function buildTransport(s, A) {
     body,
     'flight-deck-bulkhead',
     [
-      [zOf(bulkU), M.half(bulkU) - 0.05, M.keel(bulkU) + 0.05, M.crown(bulkU) - 0.05],
-      [zOf(bulkU) - 0.02, M.half(bulkU) - 0.05, M.keel(bulkU) + 0.05, M.crown(bulkU) - 0.05],
+      [zOf(bulkU), M.half(bulkU) - 0.01, M.keel(bulkU) + 0.01, M.crown(bulkU) - 0.01],
+      [zOf(bulkU) - 0.02, M.half(bulkU) - 0.01, M.keel(bulkU) + 0.01, M.crown(bulkU) - 0.01],
     ],
     mat(`${A.prefix}-bulkhead`, '#50595e', { side: T.DoubleSide }),
     0,

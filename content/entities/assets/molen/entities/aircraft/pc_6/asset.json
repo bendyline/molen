@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:c811be38c8facd2c5c37a3573564041f043219cd91f6d8f9433379b432258145",
-  "sourceHash": "sha256:23665527a378206dc5a9c344e81197a06985cc1b759ec957f2e7565c1807ed6b",
+  "hash": "sha256:e9f09c6feaea1923c070a2d8e9939799ccd03dbf9d63b24958f7581d8ca41bd0",
+  "sourceHash": "sha256:8615ced7adfbe7cd58cc863534442c25835c9f534fb8ea3c99c4ec31d7164f92",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,19 +31,19 @@
     }
   },
   "stats": {
-    "triangles": 48295,
-    "vertices": 49651,
-    "meshes": 138,
-    "primitives": 138,
-    "materials": 34,
+    "triangles": 48597,
+    "vertices": 49955,
+    "meshes": 140,
+    "primitives": 140,
+    "materials": 35,
     "textures": 11,
     "animations": 0,
-    "sizeBytes": 1834608
+    "sizeBytes": 1841312
   },
   "nodes": [
     {
       "name": "Porter-shell-Porter-ivory",
-      "triangles": 876
+      "triangles": 932
     },
     {
       "name": "Porter-shell-Porter-glazing",
@@ -55,7 +55,7 @@
     },
     {
       "name": "Porter-shell-Porter-alloy",
-      "triangles": 11608
+      "triangles": 11632
     },
     {
       "name": "Porter-shell-Porter-red",
@@ -75,7 +75,7 @@
     },
     {
       "name": "Porter-shell-Porter-alloy-lining",
-      "triangles": 245
+      "triangles": 251
     },
     {
       "name": "Porter-nose-Porter-alloy",
@@ -227,7 +227,7 @@
     },
     {
       "name": "Porter-tailwheel-Porter-alloy",
-      "triangles": 432
+      "triangles": 456
     },
     {
       "name": "Porter-tailwheel-Porter-tyre",
@@ -368,6 +368,10 @@
     {
       "name": "Porter-heading-fixed-Porter-instrument-black",
       "triangles": 52
+    },
+    {
+      "name": "Porter-heading-fixed-Porter-instrument-case",
+      "triangles": 96
     },
     {
       "name": "Porter-heading-fixed-detail-alloy",
@@ -548,10 +552,6 @@
     {
       "name": "Porter-stick-roll--1-flight-control-black",
       "triangles": 84
-    },
-    {
-      "name": "Porter-stick-roll--1-flight-control-master",
-      "triangles": 56
     }
   ],
   "nodesTruncated": true,
@@ -788,6 +788,14 @@
         "baseColor"
       ],
       "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "Porter-instrument-case",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
       "alphaMode": "OPAQUE"
     },
     {
@@ -1088,30 +1096,30 @@
       {
         "node": "Porter-shell-Porter-alloy-lining",
         "points": [
-          -0.6527,
-          0.7826,
-          -0.6323,
-          -0.6527,
-          0.7826,
-          1.4718,
-          -0.6527,
-          2.1422,
-          -0.6323,
-          -0.6527,
-          2.1422,
-          1.4718,
-          0.6518,
-          0.7826,
-          -0.6323,
-          0.6518,
-          0.7826,
-          1.4718,
-          0.6518,
-          2.1422,
-          -0.6323,
-          0.6518,
-          2.1422,
-          1.4718
+          -0.6523,
+          0.7825,
+          0.2859,
+          -0.6523,
+          0.7825,
+          1.4717,
+          -0.6523,
+          2.1421,
+          0.2859,
+          -0.6523,
+          2.1421,
+          1.4717,
+          0.6523,
+          0.7825,
+          0.2859,
+          0.6523,
+          0.7825,
+          1.4717,
+          0.6523,
+          2.1421,
+          0.2859,
+          0.6523,
+          2.1421,
+          1.4717
         ]
       },
       {
@@ -2190,28 +2198,28 @@
       {
         "node": "Porter-tailwheel-Porter-alloy",
         "points": [
-          -0.0816,
+          -0.085,
           0.0653,
           -5.4223,
-          -0.0816,
-          0.0653,
-          -5.0233,
-          -0.0816,
-          0.5484,
-          -5.4223,
-          -0.0816,
-          0.5484,
-          -5.0233,
-          0.0816,
-          0.0653,
-          -5.4223,
-          0.0816,
+          -0.085,
           0.0653,
           -5.0233,
-          0.0816,
+          -0.085,
           0.5484,
           -5.4223,
-          0.0816,
+          -0.085,
+          0.5484,
+          -5.0233,
+          0.085,
+          0.0653,
+          -5.4223,
+          0.085,
+          0.0653,
+          -5.0233,
+          0.085,
+          0.5484,
+          -5.4223,
+          0.085,
           0.5484,
           -5.0233
         ]
@@ -3229,6 +3237,35 @@
           0.2874,
           1.9151,
           2.3348
+        ]
+      },
+      {
+        "node": "Porter-heading-fixed-Porter-instrument-case",
+        "points": [
+          0.1834,
+          1.8131,
+          2.3162,
+          0.1834,
+          1.8131,
+          2.4336,
+          0.1834,
+          1.934,
+          2.3162,
+          0.1834,
+          1.934,
+          2.4336,
+          0.2874,
+          1.8131,
+          2.3162,
+          0.2874,
+          1.8131,
+          2.4336,
+          0.2874,
+          1.934,
+          2.3162,
+          0.2874,
+          1.934,
+          2.4336
         ]
       },
       {
@@ -4534,35 +4571,6 @@
           -0.3437,
           1.7745,
           2.0142
-        ]
-      },
-      {
-        "node": "Porter-stick-roll--1-flight-control-master",
-        "points": [
-          -0.335,
-          1.7285,
-          2.0016,
-          -0.335,
-          1.7285,
-          2.0104,
-          -0.335,
-          1.7375,
-          2.0016,
-          -0.335,
-          1.7375,
-          2.0104,
-          -0.327,
-          1.7285,
-          2.0016,
-          -0.327,
-          1.7285,
-          2.0104,
-          -0.327,
-          1.7375,
-          2.0016,
-          -0.327,
-          1.7375,
-          2.0104
         ]
       }
     ]

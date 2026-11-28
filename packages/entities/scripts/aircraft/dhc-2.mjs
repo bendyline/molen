@@ -241,6 +241,27 @@ function foil(d, ribs, material) {
   sheet(d, rings.at(-1), material, [0, 1, 0]);
 }
 
+/** The part of a triangle (three corners [x, y, z, g]) where lo <= g <= hi, as a polygon. */
+function clipBand(triangle, lo, hi) {
+  let polygon = triangle;
+  for (const [bound, sign] of [
+    [lo, 1],
+    [hi, -1],
+  ]) {
+    const kept = [];
+    for (let k = 0; k < polygon.length; k++) {
+      const a = polygon[k],
+        b = polygon[(k + 1) % polygon.length],
+        da = sign * (a[3] - bound),
+        db = sign * (b[3] - bound);
+      if (da >= 0) kept.push(a);
+      if (da * db < 0) kept.push(a.map((v, n) => v + ((b[n] - v) * da) / (da - db)));
+    }
+    polygon = kept;
+  }
+  return polygon;
+}
+
 const angle = Math.atan2(54, 325),
   ppm = 444 / 9.2456,
   zz = (u) => 4.6228 - (u - 461) / ppm,
@@ -355,8 +376,53 @@ export function buildBeaver(s) {
       }
     return stations.at(-1)[k];
   };
+  // Below ring point 4 (the foot of the flat side, 0.21 of the body's height above the belly
+  // line) the body leans in to point 5 and the belly. `lowerSkin` gives one side's loft triangles
+  // there, corners [x, y, z, height above the station's belly line]: `flat` above the foot (where
+  // the flat side is lofted, not the window wall of bays 1-5) and `leaning` below it; and `lean`,
+  // the skin's half width on the lean-in at a station and height with the triangle it is on
+  // (undefined above the foot). The cheat line, door seams, frame lines, rivets, step, gear legs
+  // and lift struts were all set against the widest half width, 4 to 26 cm outboard of the skin
+  // down here.
+  const lowerSkin = (side) => {
+    const flat = [],
+      leaning = [];
+    for (let i = 0; i < rings.length - 1; i++)
+      for (const j of side > 0 ? [3, 4, 5] : [8, 9, 10]) {
+        const upright = j === 3 || j === 10;
+        if (upright && i >= 1 && i <= 5) continue;
+        const corner = (n, k) => [...p(n, k), rings[n].points[k][1] - stations[n][2]],
+          [a, b, c, e] = [corner(i, j), corner(i + 1, j), corner(i + 1, j + 1), corner(i, j + 1)];
+        (upright ? flat : leaning).push([a, b, c], [a, c, e]);
+      }
+    const lean = (z, y) => {
+      for (const [n, triangle] of leaning.entries()) {
+        const cut = [];
+        for (let k = 0; k < 3; k++) {
+          const a = triangle[k],
+            b = triangle[(k + 1) % 3];
+          if ((a[2] - z) * (b[2] - z) <= 0 && a[2] !== b[2]) {
+            const f = (z - a[2]) / (b[2] - a[2]);
+            cut.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+          }
+        }
+        for (let k = 1; k < cut.length; k++) {
+          const [x0, y0] = cut[k - 1],
+            [x1, y1] = cut[k];
+          if ((y - y0) * (y - y1) <= 0 && y0 !== y1)
+            return [Math.abs(x0 + ((x1 - x0) * (y - y0)) / (y1 - y0)), n];
+        }
+      }
+      return undefined;
+    };
+    return { flat, leaning, lean };
+  };
+  const skin = new Map([-1, 1].map((side) => [side, lowerSkin(side)]));
+  // Height of the foot of the flat side at a station.
+  const footY = (z) => sample(z, 2) + 0.21 * (sample(z, 3) - sample(z, 2));
   const sideWalls = [];
   for (const side of [-1, 1]) {
+    const { flat, leaning, lean } = skin.get(side);
     const pt = (z, y, off = 0) => [side * (sample(z, 1) + off), y, z],
       // Crew-door window: from the roof rail down to the belt line, its front edge raked behind
       // the windscreen frame and reaching aft past the pilot's head (Kenmore Air N72355 photo).
@@ -403,6 +469,13 @@ export function buildBeaver(s) {
       sheet(d, h, glass, [side, 0, 0]);
       outline(d, h, 0.005, dark);
     }
+    // A detail `off` proud of the skin: on the lean-in, which faces 30 degrees down, that is
+    // 1.15 times as far outboard, and a millimetre more keeps a straight run clear of the crease
+    // between a facet's two triangles.
+    const trim = (z, y, off = 0) => {
+      const on = lean(z, y);
+      return on ? [side * (on[0] + off * 1.15 + 0.001), y, z] : pt(z, y, off);
+    };
     for (const a of [
       [
         [534, 1200],
@@ -417,39 +490,78 @@ export function buildBeaver(s) {
         [633, 1252],
         [588, 1254],
       ],
-    ])
+    ]) {
+      // A seam is straight across each triangle of the lean-in: it is walked in 3 cm steps and
+      // keeps its corners, the steps either side of every change of triangle, and a point on the
+      // foot of the flat side where an edge crosses it.
+      const corners = a.map(([u, v]) => [zz(u), yy(v)]),
+        seam = corners.flatMap((from, n) => {
+          const to = corners[(n + 1) % corners.length],
+            steps = Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 0.03)),
+            run = Array.from({ length: steps + 1 }, (_, k) =>
+              from.map((v, m) => v + ((to[m] - v) * k) / steps),
+            ),
+            on = run.map(([z, y]) => lean(z, y)?.[1]),
+            kept = [];
+          for (let k = 0; k < steps; k++) {
+            if (k === 0 || (on[k] !== undefined && (on[k] !== on[k - 1] || on[k] !== on[k + 1])))
+              kept.push(run[k]);
+            if ((on[k] === undefined) === (on[k + 1] === undefined)) continue;
+            const g0 = run[k][1] - footY(run[k][0]),
+              g1 = run[k + 1][1] - footY(run[k + 1][0]);
+            if (g0 * g1 < 0)
+              kept.push(run[k].map((v, m) => v + ((run[k + 1][m] - v) * g0) / (g0 - g1)));
+          }
+          return kept;
+        });
       outline(
         d,
-        a.map(([u, v]) => pt(zz(u), yy(v), 0.003)),
+        seam.map(([z, y]) => trim(z, y, 0.003)),
         0.0025,
         dark,
       );
+    }
     d.rod(pt(zz(568), yy(1239), 0.02), pt(zz(560), yy(1239), 0.02), 0.012, metal);
-    for (let i = 0; i < stations.length - 1; i++) {
-      const a = stations[i],
-        b = stations[i + 1];
-      quad(
-        d,
-        pt(a[0], a[2] + 0.12, 0.003),
-        pt(b[0], b[2] + 0.12, 0.003),
-        pt(b[0], b[2] + 0.28, 0.003),
-        pt(a[0], a[2] + 0.28, 0.003),
-        accent,
-        [side, 0, 0],
-      );
+    // Cheat line: the loft's own triangles between 0.12 and 0.28 m above the belly line, a hair
+    // proud of the skin. It was a flat ribbon at the widest half width, clear of the skin all
+    // along and standing on past the tail cone's tip.
+    for (const triangle of [...flat, ...leaning]) {
+      const strip = clipBand(triangle, 0.12, 0.28);
+      if (strip.length > 2)
+        sheet(
+          d,
+          strip.map(([x, y, z]) => [x + side * 0.004, y, z]),
+          accent,
+          [side, 0, 0],
+        );
     }
     for (const z of [1.9, 1.1, 0.3, -0.5, -1.4, -2.3, -3.2]) {
       const b = sample(z, 2),
-        t = sample(z, 3);
-      d.rod(pt(z, b + 0.08, 0.003), pt(z, t - 0.2, 0.003), 0.0014, metal);
+        t = sample(z, 3),
+        foot = footY(z);
+      // Frame line: up the lean-in to the foot of the flat side, then straight up it.
+      outline(
+        d,
+        [
+          trim(z, b + 0.08, 0.003),
+          trim(z, (b + 0.08 + foot) / 2, 0.003),
+          pt(z, foot, 0.003),
+          pt(z, t - 0.2, 0.003),
+        ],
+        0.0014,
+        metal,
+        false,
+      );
       for (let y = b + 0.13; y < t - 0.2; y += 0.095)
-        d.add(new T.SphereGeometry(0.0028, 5, 3), metal, pt(z + 0.018, y, 0.005));
+        d.add(new T.SphereGeometry(0.0028, 5, 3), metal, trim(z + 0.018, y, 0.005));
     }
     // Registrations, titles and serials are livery markings (scripts/liveries/aircraft/dhc-2.mjs),
     // not lettering baked into the skin.
-    d.rod([side * 0.8, 1.05, 1.05], [side * 0.97, 0.76, 1.1], 0.02, metal);
+    // Boarding step hoop, both legs rooted in the lean-in under the cabin door.
+    const stepTop = (z) => [side * (lean(z, 1.2)[0] - 0.005), 1.2, z];
+    d.rod(stepTop(1.03), [side * 0.97, 0.76, 1.1], 0.02, metal);
     d.rod([side * 0.97, 0.76, 1.1], [side * 0.97, 0.76, 0.7], 0.02, metal);
-    d.rod([side * 0.97, 0.76, 0.7], [side * 0.8, 1.05, 0.7], 0.02, metal);
+    d.rod([side * 0.97, 0.76, 0.7], stepTop(0.7), 0.02, metal);
   }
   // Open radial cowling, recessed nine-cylinder Wasp Junior, visible cooling fins and pushrods.
   const engine = group(airframe, 'engine-1', [0, 1.65, 3.96]),
@@ -481,7 +593,9 @@ export function buildBeaver(s) {
       dark,
       [0, 0, 1],
     );
-  nd.add(new T.CircleGeometry(0.56, 32), dark, [0, 0, -0.18]);
+  // The baffle behind the cylinders fills the cowl to its skin (the same 32 sides): it was a
+  // smaller disc hanging in the cowl 12 cm clear all round.
+  nd.add(new T.CircleGeometry(0.68, 32), dark, [0, 0, -0.18]);
   ellipsoid(nd, [0, 0, 0.13], [0.21, 0.21, 0.18], metal, 20);
   for (let j = 0; j < 9; j++) {
     const g = group(engine, `Beaver-cylinder-${j}`);
@@ -553,8 +667,53 @@ export function buildBeaver(s) {
       ],
       paint,
     );
+    // Root fairing: a wall from the root rib's lower edge down to the top of the cabin wall (ring
+    // point 2), split at the body's rings, and run out aft of the trailing edge onto the body's
+    // shoulder inboard of the flap. The cabin top falls away under the wing, so the root stood up
+    // to 22 cm above it with sky between them from ahead and behind.
+    const lead = 2.7,
+      trail = 1.47,
+      quarter = (lead - trail) * 0.25,
+      under = (z) => {
+        const g = (lead - z) / (lead - trail);
+        return (
+          wy(0.7) +
+          0.14 *
+            (g < 0.25
+              ? (-0.65 * g) / 0.25
+              : g < 0.75
+                ? -0.65 + (0.29 * (g - 0.25)) / 0.5
+                : (-0.36 * (1 - g)) / 0.25)
+        );
+      },
+      cuts = [
+        lead,
+        lead - quarter,
+        trail + quarter,
+        trail,
+        ...rings.map((r) => r.z).filter((z) => z < lead && z > trail),
+      ].sort((m, n) => n - m),
+      wallFoot = (z) => [...ringAt(rings, z)[side > 0 ? 2 : 12], z];
+    for (let k = 0; k < cuts.length - 1; k++)
+      quad(
+        d,
+        [side * 0.7, under(cuts[k]), cuts[k]],
+        [side * 0.7, under(cuts[k + 1]), cuts[k + 1]],
+        wallFoot(cuts[k + 1]),
+        wallFoot(cuts[k]),
+        paint,
+        [side, 0, 0],
+      );
+    sheet(d, [[side * 0.7, under(trail), trail], wallFoot(trail), wallFoot(trail - 0.3)], paint, [
+      side,
+      0,
+      0,
+    ]);
+    // The flap runs in to a finger outboard of that fairing and out to a finger short of the
+    // aileron. It began 8 cm out from the body and ended 4 cm short of the aileron, both open
+    // slots through the wing.
     for (const [kind, a, b] of [
-      ['flap', 0.78, 4.2],
+      ['flap', 0.71, 4.23],
       ['aileron', 4.24, 6.94],
     ]) {
       const g = group(airframe, `Beaver-${kind}-${side}`, [side * a, wy(a), 1.47]),
@@ -567,8 +726,27 @@ export function buildBeaver(s) {
         ],
         accent,
       );
-      for (let x = a + 0.12; x < b; x += 0.13)
-        dd.rod([side * (x - a), 0.02, -0.03], [side * (x - a), 0.008, -0.38], 0.002, metal);
+      // Stiffener beads lie on the surface's own upper skin, as `wing` draws it: full height a
+      // quarter of the way back, 0.52 of it at three quarters, lifted with the dihedral and
+      // thinning toward the outer end. They were straight rods at one height in the hinge frame,
+      // which cut through the section and hung up to 8 cm below it further out.
+      for (let x = a + 0.12; x < b; x += 0.13) {
+        const t = (x - a) / (b - a),
+          lift = (wy(b) - wy(a)) * t + 0.001,
+          half = 0.027 - 0.003 * t;
+        outline(
+          dd,
+          [
+            [(half * 0.03) / 0.105, -0.03],
+            [half, -0.105],
+            [half * 0.52, -0.315],
+            [(half * 0.52 * 0.04) / 0.105, -0.38],
+          ].map(([y, z]) => [side * (x - a), lift + y, z]),
+          0.002,
+          metal,
+          false,
+        );
+      }
       dd.finish();
       bindings.push({
         node: g.name,
@@ -587,15 +765,20 @@ export function buildBeaver(s) {
           2.7 - u * 1.23,
         ]);
       }
-    const a = new T.Vector3(side * 0.72, 1.02, 0.92),
+    // The strut's foot is in the lean-in over the body's lower corner, a centimetre inside the
+    // skin. It hung 19 cm outboard of and below that corner.
+    const a = new T.Vector3(side * (skin.get(side).lean(0.92, 1.16)[0] - 0.01), 1.16, 0.92),
       b = new T.Vector3(side * 3.0, wy(3) - 0.06, 1.98);
     // Streamlined lift strut (elliptical section, chord fore and aft), not a square box.
     fairedLeg(d, a.toArray(), b.toArray(), 0.035, 0.11, 1, accent);
     d.rod([side * 1.95, 2.1, 1.6], [side * 1.95, wy(1.95) - 0.03, 1.6], 0.015, metal);
     ellipsoid(d, [side * 7.28, wy(7.28), 1.75], [0.04, 0.04, 0.07], side > 0 ? d.red : d.green, 8);
+    // The tailplane runs on along its own leading edge to the centreline, through the tail cone.
+    // Its root ribs stood 2 to 6 cm out from the cone, open from above and below.
     wing(
       d,
       [
+        [0, 1.89, -3.7995, -4.23, 0.0754],
         [side * 0.12, 1.89, -3.78, -4.23, 0.075],
         [side * 2.27, 1.89, -3.43, -4.05, 0.067],
         [side * 2.413, 1.89, -3.6, -4.05, 0.045],
@@ -711,15 +894,28 @@ export function buildBeaver(s) {
       r = 0.292;
     const gd = detailKit(group(airframe, `Beaver-main-gear-${side}`), 'Beaver-main-gear');
     // Faired oleo leg (streamlined, deeper fore and aft than across), not a round tube.
-    fairedLeg(gd, [side * 0.64, 1.07, z - 0.08], [x, r + 0.1, z], 0.065, 0.17, 0.7, accent);
-    gd.rod([side * 0.68, 1.08, z - 0.9], [x, r + 0.05, z], 0.045, metal);
+    // The leg runs on 5 cm up its own line to sit on the body's lower corner, and the brace
+    // starts on the lean-in. Both began in the air under it, 6 and 8 cm from the skin.
+    const hub = new T.Vector3(x, r + 0.1, z),
+      top = new T.Vector3(side * 0.64, 1.07, z - 0.08);
+    top.addScaledVector(top.clone().sub(hub).normalize(), 0.052);
+    fairedLeg(gd, top.toArray(), hub.toArray(), 0.065, 0.17, 0.7, accent);
+    gd.rod(
+      [side * skin.get(side).lean(z - 0.9, 1.15)[0], 1.15, z - 0.9],
+      [x, r + 0.05, z],
+      0.045,
+      metal,
+    );
     wheel(gd, [x, r, z], r, 0.2, rubber, metal, dark);
     gd.finish();
   }
   const tailZ = zz(869),
     tailY = (0.16 - groundOffset - Math.sin(angle) * tailZ) / Math.cos(angle),
     td = detailKit(group(airframe, 'Beaver-tailwheel'), 'Beaver-tailwheel');
-  td.rod([0, yy(1235), tailZ + 0.24], [0, tailY + 0.18, tailZ], 0.038, metal);
+  // The leg runs up and forward into the tail cone's belly, and a crown joins the fork arms
+  // through its foot. Its upper end stopped 2 cm under the belly, so the tailwheel hung free.
+  td.rod([0, sample(tailZ + 0.24, 2) + 0.03, tailZ + 0.24], [0, tailY + 0.18, tailZ], 0.038, metal);
+  td.rod([-0.075, tailY + 0.2, tailZ + 0.05], [0.075, tailY + 0.2, tailZ + 0.05], 0.019, metal);
   for (const side of [-1, 1])
     td.rod([side * 0.075, tailY + 0.2, tailZ + 0.05], [side * 0.075, tailY, tailZ], 0.019, metal);
   wheel(td, [0, tailY, tailZ], 0.16, 0.12, rubber, metal);

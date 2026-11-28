@@ -433,6 +433,53 @@ describe('navigation input source', () => {
     source.dispose();
   });
 
+  it('reads levers, per-engine levers, trim and switch positions while they are mapped', () => {
+    const surface = new FakeSurface();
+    const quadrant = {
+      id: 'quadrant',
+      index: 0,
+      connected: true,
+      mapping: '',
+      axes: [-1, 1, 0, 0.5],
+      buttons: [
+        { pressed: true, value: 1 },
+        { pressed: false, value: 0 },
+      ],
+    };
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'pilot',
+      getGamepads: () => [quadrant],
+    });
+    source.map.defineProfile('pilot', {
+      bindings: { Home: A.trimUp },
+      axes: [
+        { axis: 0, action: A.propeller, mode: 'unit' },
+        { axis: 1, action: A.mixture, mode: 'unit' },
+        { axis: 2, action: 'nav-power-2', mode: 'unit', deadZone: 0 },
+        { axis: 3, action: A.trim, mode: 'signed', deadZone: 0 },
+      ],
+      buttons: [
+        { button: 0, action: A.gearDown, release: A.gearUp },
+        { button: 1, action: A.flapsExtend },
+      ],
+    });
+    const first = source.read(0).pilot;
+    expect(first).toMatchObject({ propeller: 0, mixture: 1, trim: 0.5 });
+    expect(first?.engines).toEqual([undefined, { power: 0.5 }]);
+    // The gear lever was down when the profile started: no command until it moves.
+    expect(first?.gearCommand).toBeUndefined();
+    quadrant.buttons = [
+      { pressed: false, value: 0 },
+      { pressed: true, value: 1 },
+    ];
+    surface.emit('keydown', { code: 'Home' });
+    const second = source.read(0).pilot;
+    expect(second).toMatchObject({ gearCommand: 'up', flapSteps: 1, trimRate: 1 });
+    expect(source.read(0).pilot?.gearCommand).toBeUndefined();
+    source.dispose();
+  });
+
   it('sets pilot power with Z/C or −/= and leaves Ctrl chords to the browser and the host', () => {
     const surface = new FakeSurface();
     const source = new NavigationInputSource({ element: surface, profile: 'pilot' });

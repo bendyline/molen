@@ -414,20 +414,62 @@ export function buildCH47(s) {
     d.rod([side * 1.27, 1.02, 4.35], [side * 1.6, 0.7, 4.35], 0.02, trim);
     d.rod([side * 1.27, 1.02, 3.45], [side * 1.6, 0.7, 3.45], 0.02, trim);
   }
-  // Rear loading ramp: rising lower contour and rectangular hatch seams.
+  // Rear loading ramp: its seam and side rails lie on the rising aft belly. The skin's own
+  // section at z (between lofted rings), its half width at height y on the belly corner, and a
+  // point of the section stood 5 mm off the skin.
+  const skinRing = (z) => {
+    let i = rings.findIndex((r, k) => k < rings.length - 1 && z <= r.z && z >= rings[k + 1].z);
+    if (i < 0) i = rings.length - 2;
+    const u = (rings[i].z - z) / (rings[i].z - rings[i + 1].z);
+    return rings[i].points.map((q, j) => q.map((v, k) => v + (rings[i + 1].points[j][k] - v) * u));
+  };
+  const bellyX = (ring, y) => {
+    for (let j = SIDE_TOP + 1; j < n / 2; j++) {
+      const a = ring[j],
+        c = ring[j + 1];
+      if (y <= a[1] && y >= c[1]) return a[0] + ((c[0] - a[0]) * (y - a[1])) / (c[1] - a[1] || 1);
+    }
+    return y > ring[SIDE_TOP + 1][1] ? ring[SIDE_TOP + 1][0] : 0;
+  };
+  const onBelly = (ring, [x, y], z) => {
+    const cy = (ring[0][1] + ring[n / 2][1]) / 2,
+      reach = Math.hypot(x, y - cy) || 1;
+    return [x + (x / reach) * 0.005, y + ((y - cy) / reach) * 0.005, z];
+  };
+  // The seam crosses under the belly at two stations and climbs the corners between them. It
+  // was a flat rectangle at the fuselage's full width, standing up to 0.3 m off the tapering
+  // tail with the two side rails beside it in the air.
+  const rampEdge = (z, y) => {
+    const ring = skinRing(z),
+      x = bellyX(ring, y);
+    return [
+      [x, y],
+      // The ring's lower half (belly corners and keel) below the seam's own corners.
+      ...ring.slice(SIDE_TOP + 1, n - SIDE_TOP).filter((q) => q[1] < y && Math.abs(q[0]) < x),
+      [-x, y],
+    ].map((q) => onBelly(ring, q, z));
+  };
+  const rampSide = (side, z0, y0, z1, y1, steps) =>
+    Array.from({ length: steps + 1 }, (_, k) => {
+      const u = k / steps,
+        z = z0 + (z1 - z0) * u,
+        y = y0 + (y1 - y0) * u,
+        ring = skinRing(z);
+      return onBelly(ring, [side * bellyX(ring, y), y], z);
+    });
   outline(
     d,
     [
-      [-0.94, 1.63, -7.2],
-      [0.94, 1.63, -7.2],
-      [0.64, 2.23, -7.83],
-      [-0.64, 2.23, -7.83],
+      ...rampEdge(-7.2, 1.63),
+      ...rampSide(-1, -7.2, 1.63, -7.83, 2.23, 4).slice(1, -1),
+      ...rampEdge(-7.83, 2.23).reverse(),
+      ...rampSide(1, -7.83, 2.23, -7.2, 1.63, 4).slice(1, -1),
     ],
     0.006,
     trim,
   );
   for (const side of [-1, 1])
-    d.rod([side * 0.79, 1.31, -6.85], [side * 0.59, 2.15, -7.76], 0.022, metal);
+    outline(d, rampSide(side, -6.85, 1.31, -7.76, 2.15, 5), 0.022, metal, false);
   // Pylons: flat upright sides under a large-radius crown (aft pylon close-up and rear photos).
   const pylon = (z, w, b, t) => ({
     z,
@@ -483,8 +525,15 @@ export function buildCH47(s) {
           3.35 + i * 0.125,
           z,
         ]);
-    for (let i = 0; i < 8; i++)
-      d.box([0.62, 0.045, 0.018], [side * 0.34, 3.52 + i * 0.105, -4.44 - i * 0.033], trim);
+    // Oil-cooler intake louvres up the aft pylon's leading face, each set on the face at its own
+    // height and kept to the flat middle of the crown. They used to stand 0.3 m behind the face,
+    // inside the pylon, with only their ends showing through its flanks.
+    for (let i = 0; i < 8; i++) {
+      const y = 3.52 + i * 0.105,
+        u = (y - 3.35) / (4.95 - 3.35),
+        w = (0.48 + 0.22 * u) * 0.7 - 0.03;
+      d.box([w, 0.045, 0.018], [side * (0.03 + w / 2), y, -4.004 - 0.72 * u], trim);
+    }
     // T55 engine pods are outboard of the rear pylon with forward intake domes.
     const eg = group(root, `CH47-engine-${side}`, [side * 1.35, 3.21, -5.8]),
       ed = detailKit(eg, 'T55');
@@ -520,24 +569,36 @@ export function buildCH47(s) {
   d.rod([0, 3.24, 3.1], [0, 3.56, 3.1], 0.018, trim);
   d.rod([0, 3.56, 3.1], [0, 3.56, 2.7], 0.014, trim);
   d.rod([0, 3.25, -1.8], [0, 3.64, -1.9], 0.02, paint);
-  d.box([0.065, 0.07, 0.065], [0, 3.31, 1.2], d.red);
+  // Beacon standing on the cabin roof (3.25 m, and the cabin's own ceiling, so it is not sunk
+  // through it); it used to hover 2.5 cm over the skin.
+  d.box([0.065, 0.07, 0.065], [0, 3.287, 1.2], d.red);
   for (const side of [-1, 1]) {
     d.rod([side * 0.4, 1.36, 7.43], [side * 0.8, 1.37, 7.65], 0.012, trim);
     d.ring(0.065, 0.014, [side * 0.55, 1.48, 7.44], paint);
     d.add(new T.CircleGeometry(0.05, 16), glass, [side * 0.55, 1.48, 7.455]);
   }
   // Intermeshing counter-rotating three-bladed heads at published longitudinal spacing.
-  // The swashplate rings sit on each pylon's crest (5.17 m aft).
+  // The swashplate rings sit on each pylon's crest (5.17 m aft): the stationary one on the
+  // crest and the rotating one 7 cm over it, where the pitch links start. The rotating ring
+  // used to ride up to 17 cm higher, under the hub, while the links ended 3 cm from the lower
+  // ring (aft) or inside the pylon (forward).
   for (const [i, z, y, crest] of [
     [0, 5.9309, 4.43, FORWARD_CREST],
     [1, -5.9309, 5.5, 5.17],
   ]) {
     const mast = group(root, `CH47-mast-${i}`, [0, y, z]),
       md = detailKit(mast, 'mast'),
-      rise = Math.min(0.17, (y - crest) * 0.55);
+      rise = 0.07;
     md.rod([0, -0.43, 0], [0, 0, 0], 0.13, metal);
     md.ring(0.37, 0.04, [0, crest - y, 0], trim, 'y');
+    // The stationary ring rims a fairing round the mast that funnels down into the pylon (part
+    // of the painted shell). The forward head stands at the front edge of its pylon's crest,
+    // and the bare ring and the mast's foot hung out over the front slope with nothing under.
+    d.add(new T.CylinderGeometry(0.37, 0.13, 0.5, 20), paint, [0, crest - 0.252, z]);
     md.ring(0.27, 0.035, [0, crest - y + rise, 0], metal, 'y');
+    // The rotating swashplate is a plate on the mast with that ring as its rim: the bare ring
+    // hung round the mast touching nothing.
+    md.add(new T.CylinderGeometry(0.255, 0.255, 0.04, 20), metal, [0, crest - y + rise, 0]);
     md.finish();
     const rotor = group(mast, `rotor-${i}`),
       rd = detailKit(rotor, 'hub');
@@ -547,7 +608,8 @@ export function buildCH47(s) {
         bd = detailKit(bg, 'blade');
       bg.rotation.y = (-(90 + b * 120) * Math.PI) / 180;
       bd.rod([0.1, 0, 0], [1.02, 0, 0], 0.07, metal);
-      bd.rod([0.25, -0.3, 0.14], [0.83, -0.02, 0.14], 0.025, metal);
+      // Pitch link from the rotating swashplate's rim up to the pitch housing.
+      bd.rod([0.25, crest - y + rise, 0.14], [0.83, -0.02, 0.14], 0.025, metal);
       bd.box([0.3, 0.15, 0.35], [0.67, 0, 0], trim);
       wing(
         bd,

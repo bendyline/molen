@@ -725,6 +725,30 @@ export function buildMiG29A(s) {
       })),
       paint,
     );
+    // The lifting body's edge is carried out to the boom from where the two part (z -3.6) back
+    // to the end of the engine pod. The body narrows there while the boom runs straight, which
+    // left a wedge of sky up to 0.25 m wide between them, ahead of the real gap that separates
+    // each nozzle from its boom.
+    loft(
+      d,
+      [-3.6, br[5].z, -5.1].map((zz) => {
+        const i = Math.max(0, br.findIndex((r) => r.z < zz) - 1),
+          f = (zz - br[i].z) / (br[i + 1].z - br[i].z),
+          [top, bottom] = [2, 3].map((k) =>
+            br[i].points[k].map((v, n) => v + (br[i + 1].points[k][n] - v) * f),
+          );
+        return {
+          z: zz,
+          points: [
+            [side * (top[0] - 0.06), top[1]],
+            [side * 1.62, top[1]],
+            [side * 1.62, bottom[1]],
+            [side * (bottom[0] - 0.06), bottom[1]],
+          ],
+        };
+      }),
+      paint,
+    );
     const fd = detailKit(fg, fg.name),
       profile = [
         [0, 0, 1.25],
@@ -782,13 +806,15 @@ export function buildMiG29A(s) {
       scale: 0.3,
     });
     fd.rod([0, 2.0, -2.1], [0, 2.0, -2.99], 0.025, paint);
-    // Thin fairing on the fin's top leading edge; no missile rails or stores.
+    // Seam of the fin's leading-edge strip, 9 cm behind the edge on the outboard face; no
+    // missile rails or stores. It used to run up to 0.23 m ahead of the leading edge, a thread
+    // in the air with sky between it and the fin.
     outline(
       fd,
       [
         [side * 0.057, 0.2, 0.7],
-        [side * 0.057, 0.52, 0.3],
-        [side * 0.057, 2.2, -1.65],
+        [side * 0.057, 0.55, -0.09],
+        [side * 0.057, 2.2, -1.86],
       ],
       0.003,
       seam,
@@ -825,7 +851,15 @@ export function buildMiG29A(s) {
     if (name === 'nose') {
       gd.box([0.45, 0.03, 0.52], [0, r - top + 0.22, 0.13], paint);
       gd.box([0.34, 0.75, 0.035], [0, -0.35, 0.15], paint);
-    } else gd.box([0.035, 0.65, 0.72], [Math.sign(x) * 0.16, -0.29, -0.05], paint);
+    } else {
+      // The main door rides on its leg on two links; it used to hang beside the leg, 8 cm
+      // under the wing root, held by nothing.
+      const doorX = Math.sign(x) * 0.16,
+        legZ = (yy) => -0.18 * (1 - yy / (r - top));
+      gd.box([0.035, 0.65, 0.72], [doorX, -0.29, -0.05], paint);
+      for (const yy of [-0.12, -0.45])
+        gd.rod([0, yy, legZ(yy)], [doorX, yy, legZ(yy)], 0.014, metal);
+    }
     gd.finish();
     bindings.push(
       {
@@ -847,7 +881,28 @@ export function buildMiG29A(s) {
           q = r.points[j];
         d.add(new T.SphereGeometry(0.0036, 5, 3), metal, [q[0] * 1.008, q[1], r.z + 0.035]);
       }
-    d.text('RESCUE', [side * 0.51, 2.6, 4.2], 0.025, (side * Math.PI) / 2, seam);
+    // The rescue stencil lies on the shoulder panel under the canopy rail (the lower triangle
+    // of that panel's quad at this station) and leans with it. At a fixed 0.51 m it stood 9 cm
+    // off the skin and cast its own shadow on it.
+    const [sa, sb, rb] = [
+        shoulderAt(cr[1].z, 4),
+        shoulderAt(cr[2].z, 4),
+        [...cr[2].points[0], cr[2].z],
+      ],
+      shoulderX = (yy, zz) => {
+        const s = (zz - sb[2]) / (sa[2] - sb[2]),
+          t = (yy - sb[1] - s * (sa[1] - sb[1])) / (rb[1] - sb[1]);
+        return sb[0] + s * (sa[0] - sb[0]) + t * (rb[0] - sb[0]);
+      },
+      stencil = d.text(
+        'RESCUE',
+        [side * (shoulderX(2.6, 4.2) + 0.004), 2.6, 4.2],
+        0.025,
+        (side * Math.PI) / 2,
+        seam,
+      );
+    stencil.rotation.order = 'YXZ';
+    stencil.rotation.x = -Math.atan((shoulderX(2.55, 4.2) - shoulderX(2.65, 4.2)) / 0.1);
     d.rod([side * 1.7, 2.12, -4.1], [side * 1.7, 2.12, -4.5], 0.007, metal);
   }
   d.finish();

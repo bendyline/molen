@@ -472,6 +472,7 @@ export class AudioDirector {
         : {}),
       ...(partial?.space !== undefined ? { space: partial.space } : {}),
       ...(partial?.vehicle !== undefined ? { vehicle: partial.vehicle } : {}),
+      ...(partial?.detached ? { detached: true } : {}),
       ...(partial?.enclosure !== undefined ? { enclosure: partial.enclosure } : {}),
       ...(partial?.reverb !== undefined ? { reverb: partial.reverb } : {}),
     };
@@ -946,8 +947,11 @@ export class AudioDirector {
     // Profile layers say where they are heard; a plain audioSource is outside unless it is the
     // listener's own vehicle, whose one engine must not be muffled by its own cabin.
     const outside = opts.perspective === undefined ? !own : opts.perspective === 'exterior';
+    // The vehicle you ride travels with the ears, unless the camera stays put (a flyby): then it
+    // is heard like any other, coming and going.
+    const carried = own && !ctx.listener.detached;
     let position = this.entityPos(source, id);
-    if (position && own && !inCabin) {
+    if (position && carried && !inCabin) {
       // The chase camera's distance must not make the vehicle you drive go quiet.
       const away = dist(position, ctx.listener.position);
       if (away > OWN_HOLD_M) {
@@ -960,7 +964,7 @@ export class AudioDirector {
     let gain = (sound.entry.gain ?? 1) * (d.gain ?? 1) * this.bound(d.gainFrom, entityCtx);
     let pitchMul = (d.pitch ?? 1) * this.bound(d.pitchFrom, entityCtx);
     let lowpassHz: number | undefined;
-    if (spatial && position && !own) {
+    if (spatial && position && !carried) {
       const doppler = env?.doppler ?? 1;
       const m = this.motion.get(id);
       if (doppler > 0 && m) {

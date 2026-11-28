@@ -54,7 +54,7 @@
         "min": 0.3,
         "max": 0.6
       },
-      "exposeOnSlope": true
+      "exposeOnSlope": false
     },
     "wings": {
       "split": "rectangles",
@@ -152,12 +152,12 @@
           ]
         },
         {
-          "ref": "matgraph:molen.worldgen.material.stone_limestone",
+          "ref": "matgraph:molen.worldgen.material.masonry_rubble",
           "weight": 2,
-          "palette": "wall_stone_limestone",
+          "palette": "wall_masonry_rubble",
           "uvScale": [
-            2.4,
-            1.6
+            1.8,
+            1.4
           ]
         }
       ],
@@ -167,18 +167,18 @@
       "uvMirror": false,
       "palette": "regional_wall",
       "uvScale": [
-        3,
-        3
+        2.4,
+        1.5
       ]
     },
     "roof": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+          "ref": "matgraph:molen.worldgen.material.tile_barrel",
           "weight": 1,
-          "palette": "roof_tile_ceramic",
+          "palette": "roof_tile_barrel",
           "uvScale": [
-            2.4,
+            2,
             2.4
           ]
         }
@@ -189,8 +189,8 @@
       "uvMirror": false,
       "palette": "regional_roof",
       "uvScale": [
-        3,
-        3
+        1.5,
+        1.6
       ]
     },
     "trim": {
@@ -206,8 +206,8 @@
       "uvMirror": false,
       "palette": "regional_trim",
       "uvScale": [
-        3,
-        3
+        2.4,
+        1.5
       ]
     },
     "foundation": {
@@ -223,8 +223,8 @@
       "uvMirror": false,
       "palette": "trim",
       "uvScale": [
-        3,
-        3
+        2.4,
+        1.5
       ]
     },
     "window": {
@@ -363,18 +363,22 @@
         "lightness": 0.025
       }
     },
-    "wall_stone_limestone": {
+    "wall_masonry_rubble": {
       "entries": [
         {
-          "color": "#d8cdb4",
+          "color": "#e4dccb",
           "weight": 1
         },
         {
-          "color": "#cfc3a8",
+          "color": "#d9d0bd",
           "weight": 1
         },
         {
-          "color": "#e0d6bf",
+          "color": "#eae3d3",
+          "weight": 1
+        },
+        {
+          "color": "#d2c8b4",
           "weight": 1
         }
       ],
@@ -419,16 +423,20 @@
           "weight": 9.7
         },
         {
-          "color": "#d8cdb4",
-          "weight": 7.4
+          "color": "#e4dccb",
+          "weight": 5.6
         },
         {
-          "color": "#cfc3a8",
-          "weight": 7.4
+          "color": "#d9d0bd",
+          "weight": 5.6
         },
         {
-          "color": "#e0d6bf",
-          "weight": 7.4
+          "color": "#eae3d3",
+          "weight": 5.6
+        },
+        {
+          "color": "#d2c8b4",
+          "weight": 5.6
         }
       ],
       "jitter": {
@@ -437,7 +445,7 @@
         "lightness": 0.025
       }
     },
-    "roof_tile_ceramic": {
+    "roof_tile_barrel": {
       "entries": [
         {
           "color": "#c9774f",

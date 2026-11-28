@@ -80,6 +80,7 @@ export {
   aircraftMixtureEfficiency,
   bestPowerMixture,
   engineThrottle,
+  jetIdleThrust,
   propellerThrust,
   turbofanLapse,
   waveDragCoefficient,
@@ -301,6 +302,14 @@ export function refuelAircraft(world: World, aircraft: string): boolean {
 }
 type Vec3 = [number, number, number];
 type Quat = [number, number, number, number];
+/**
+ * How much faster a running jet winds down than up. Its fuel control cuts fuel at once and the
+ * spool coasts down; winding up it is held back to keep the compressor from stalling. The
+ * Stevens and Lewis F-16 engine model gives the deceleration a 1 s time constant, and the
+ * acceleration from idle up to 10 s: with `spoolRate` setting the wind-up, this leaves about one
+ * second of full thrust in the wind-down from military power to idle, as that model does.
+ */
+const JET_SPOOL_DOWN = 1.75;
 /** Rudder the assist adds per radian of sideslip, as a share of full travel. */
 const TURN_COORDINATION = 3;
 /** Rudder the assist adds per rad/s of yaw rate beyond the turn's own. */
@@ -553,7 +562,14 @@ export function stepAircraft(
         (s.actuators?.eject ?? 0) <= 0
       )
         autorotating = true;
-      else e.rpm = approach(e.rpm, running ? targetRpm : 0, h * engine.spoolRate);
+      else
+        e.rpm = approach(
+          e.rpm,
+          running ? targetRpm : 0,
+          h *
+            engine.spoolRate *
+            (running && engine.propulsion === 'jet' && e.rpm > targetRpm ? JET_SPOOL_DOWN : 1),
+        );
       e.rotorAngle = (e.rotorAngle + e.rpm * engine.rotorAngularSpeed * h) % m.TAU;
       e.thrust = 0;
       e.shaftPower = running
@@ -803,17 +819,26 @@ export function stepAircraft(
             running && e.rpm > 0.8 ? engineThrottle(engine, control.power).afterburner : 0;
           e.afterburner = running ? approach(e.afterburner ?? 0, reheat, h / 0.6) : 0;
         }
+        // A jet's thrust is where its spool has got to, winding up and winding down alike:
+        // closing the throttle from full power leaves seconds of thrust while the engine slows.
+        // Lighting up from a standstill, it reaches idle thrust as it reaches idle.
+        const jet = engine.propulsion === 'jet' && engine.idleRpm < 1;
+        const lever =
+          jet && e.rpm !== commandedRpm
+            ? m.clamp((e.rpm - engine.idleRpm) / (1 - engine.idleRpm), 0, 1)
+            : control.power;
         e.thrust = running
           ? aircraftEngineThrust(
               engine,
               airplane,
               atmosphere,
               propellerSpeed,
-              control.power,
+              lever,
               e.afterburner ?? 0,
               control.mixture,
               control.propeller,
-            ) * spooled
+              s.grounded,
+            ) * (jet ? m.clamp(e.rpm / engine.idleRpm, 0, 1) : spooled)
           : 0;
         for (let i = 0; i < 3; i++)
           force[i] = (force[i] ?? 0) + ((thrustAxis[i] ?? 0) / axisLength) * e.thrust;

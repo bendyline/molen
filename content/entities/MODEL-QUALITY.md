@@ -224,6 +224,10 @@ Left for later:
     each is recorded as `applied` in its verdict. The rest need a builder feature the profiles do
     not have (vents above a screen, twin dial cowls, a stack-less console, wave bands) or are
     generic class designs.
+  - **Standby compass case:** the shared heading drum (`instrument-geometry.mjs`) had only a
+    flat face over its 45 mm-deep card, so a compass standing clear of the panel (the Bonanza's
+    on the glareshield) showed its card band past the face. It now has a round two-sided case,
+    open at the face and capped behind; 13 aircraft use it.
   Checked and left alone: AW139 and UH-60M display sizes (real 8x10 and 8x6 inch). A further
   Openverse search for AV-8B consoles found only exteriors and a display cockpit seen from outside.
 
@@ -372,6 +376,126 @@ museum Pegasus 11 and 103 engines:
 Still open: the same photographs put the intake lip and the pod 0.2–0.5 m further aft than the
 drawing-based layout. That has not been reconciled, and the intakes are unchanged.
 
+### AV-8B wing root, strakes and antennas (2026-11-27)
+
+In flight, seen from below and behind, the owner saw the wing standing off the fuselage, the
+plates under the belly hanging clear of it, and a small rectangle floating over the tail. Each was
+a part placed at a fixed position near a skin it never met:
+
+- **Wing root:** the root rib ended 0.45 m from the centre line, but the body is only 0.27–0.29 m
+  wide at that height, so sky showed along the root from above and below. The one-piece wing now
+  carries through over the body, as on the aircraft. A fixed trailing-edge section stands inboard
+  of each flap, and a root fairing drops from the wing's lower skin into the body side and runs
+  out 0.85 m aft of the trailing edge onto the boom.
+- **Leading-edge root extension:** its root also ended clear of the body, and its trailing edge
+  stood 2–6 cm above the wing's leading edge. It now runs in under the canopy shoulder and ends
+  inside the wing's leading edge.
+- **Strakes:** the lift-improvement strakes (fitted when the gun pods are off; no gun pods or
+  stores are modelled) were flat plates 4.4 m long and 0.5 m deep whose top edge hung 0.1–0.2 m
+  below the belly. They also ran past the main gear to the speed brake. Side and underside
+  photographs show the pods and strakes between the nose-gear bay and the main wheels. They are
+  now thin fences 2.35 m long and about 0.35 m deep, canted a little outboard and rooted inside
+  the belly skin.
+- **Blade antennas:** both were set at fixed heights. The aft one hung 0.2 m above the drooped
+  boom and the forward one was half buried. Both now stand 0.2 m out of the spine.
+- **Wing panel lines:** the dark lines on the upper wing hovered 2–8 cm above the skin and showed
+  as wires at low angles. They now lie on the wing section's two ridges.
+
+The builder now has `bodyRing`, `bodyHalfWidth` and `bodyY`, which sample the lofted body skin at
+any station; the parts above are seated with them. Node names and bindings are unchanged. The
+livery anchors were rebuilt, because the paint slots' bounds changed with the strakes and the
+extension.
+
+Left as built: the bare heat shield behind each rear nozzle is a hard-edged rectangle of five flat
+bands, which can read as a pasted panel.
+
+Later the same day the outrigger pods (3 cm under the wing), the twin main wheels (no axle), the
+gear doors, the spine vents and the fin's foot (up to 10 cm above the drooped spine) were seated
+the same way, found by the checks below.
+
+### Attachment checks and the fleet pass (2026-11-27)
+
+The Harrier's faults were all one kind: a part placed at fixed coordinates beside a skin it never
+met. Nothing measured that, so two checks now do, and every aircraft was put through them.
+
+**The contact scan** (`packages/entities/scripts/model-contact.mjs`) splits a model into surface
+islands, joins the islands whose surfaces cross or come within 2 cm, and reports every cluster of
+6 cm or more that is not joined to the main airframe, with its exact gap. A hovering antenna is
+one cluster; so is a whole wing whose root stops short of the body. It is geometry only, with
+exact triangle distances, and takes about a second per aircraft.
+
+**The daylight scan** (`model-daylight.mjs`) finds what the contact scan cannot: a part that
+touches at one place and stands off elsewhere. It draws the aircraft as a depth image from 42
+directions, posed as it flies (gear up), and reports slits: a run of background up to 25 cm wide
+between two surfaces at about the same depth, at least 40 cm long and somewhere 3 cm wide. The
+notch where two surfaces meet at an open angle is not a slit; a long sliver that closes at one
+end is. It is a software rasteriser, so the answer is the same on every machine.
+
+Both read each bundle's `source.glb`. The imported model is the same shape rounded to the
+millimetre, which is enough to tip a 2 cm gap either way.
+
+**The lists.** `content/entities/source/aircraft-contact.json` and `aircraft-daylight.json` hold
+what each scan still finds, one entry to a line. An entry is `open` (known, not yet fixed or
+reviewed) or `intended` with a note saying why it stays. `test/aircraft-attachment.test.mjs`
+fails when a scan finds something that is not listed, when a listed entry has gone (take it off,
+so a list only shrinks), and when the count of open entries rises above the number pinned in the
+test. To work on one aircraft:
+
+```sh
+node packages/entities/scripts/check-aircraft-contact.mjs --ids=<slug> --report
+node packages/entities/scripts/check-aircraft-daylight.mjs --ids=<slug> --report
+# a candidate from generate-aircraft.mjs --out, before the bundle is written:
+node packages/entities/scripts/check-aircraft-contact.mjs --ids=<slug> --glb=<file>
+# after a fix, or after reviewing a new entry:
+node packages/entities/scripts/check-aircraft-contact.mjs --ids=<slug> --update
+```
+
+The daylight report gives each slit's position and the directions that see it as
+azimuth/elevation (0 from ahead of the nose, 90 from the aircraft's left, positive from above).
+
+**The pass.** Before it the fleet had 677 floating parts and 413 slits. After it:
+
+| | Before | After | Of those after |
+|---|---|---|---|
+| Floating parts | 677 | 307 | 16 intended (cabin and hold liners set in from the skin), 291 open |
+| See-through slits | 413 | 191 | 150 intended (gaps the aircraft has), 41 open |
+
+Every exterior floating part is attached. The 291 open parts are all inside cockpits and cabins
+(pedals, seat fittings, consoles, trim), which were left for the cockpit work. The 41 open slits
+are short ones nobody has looked at closely, a few real gaps that are modelled too wide (the
+F-15 and F-22 stabilator roots, the King Air rudder foot), and the C-17's fan blades, which sit
+level with the intake lip.
+
+The same few causes account for nearly all of it:
+
+| Cause | Examples | Fix |
+|---|---|---|
+| A lifting surface's root rib stops short of a narrower body | ATR 72 wing (0.16 m over the cabin roof), PC-6, Twin Otter, Beaver and C-130 wing roots, G650 and CJ4 engine pylons (0.14–0.24 m off the fuselage), Twin Otter tailplane, F-16 stabilators and ventral fins, Gripen canards | The surface carries through the body, or a root fairing joins it. A moving surface keeps a 1.5 cm clearance and gets a pivot fairing. |
+| The fixed surface stops short of what hangs behind it | ATR 72 (a slit 6.4 m long ahead of the outer flap and aileron), An-124, C-17, C-5, PC-12, Baron tailplane tips, Cherokee and F-14 rudders | The fixed trailing edge follows each hinge line, with a fixed panel inboard of the flap. |
+| A foot at one height on a body that falls away | Fin and rudder feet on the ATR 72, A400M, An-124, C-17, F-16, F-22 and Rafale; blade antennas and beacons on a dozen types | The foot follows the crown, a few centimetres inside it. |
+| Detail drawn on the drawn curve, not the built skin | Door outlines and seams on the ATR 72, C-130, Caravan, UH-60, CH-47 ramp; cheat lines on the Beaver and Twin Otter; stencils on the F-14, F-35, MiG-29 and Typhoon; wing seam lines and rivet rows on the Harrier, ATR 72, F-14, F-16 and the four big transports | Laid on the skin's own facets, with a point at each facet edge. |
+| Accessories of a hinged surface at one height in the hinge frame | Flap track fairings on the ATR 72, A400M and C-17; hinge fairings on the DA42; stiffener beads on the Beaver; static wicks | They follow the surface's dihedral, or ride on the surface itself. |
+| Landing gear joined to nothing | Twin wheels with no axle (AV-8B, A400M), legs short of the wing or belly (Baron, Cherokee, King Air), doors beside the leg (F-15, MiG-29, Gripen, C-5) | Axles, legs run into the structure, doors linked to the leg or hung from the belly. |
+| Rotor and engine parts hanging free | Tail rotor blades short of the hub on five helicopters, swashplate rings round a bare mast, engine cores and exhaust plugs loose inside seven airliner and business-jet nacelles, the A400M's nacelles 0.2 m under the wing | Yokes, plates on the mast, dark closing walls in the nozzles, saddle fairings. |
+
+Changes that alter how an aircraft looks, beyond closing a gap:
+
+- **ATR 72:** the window belt is one facet of the round barrel (it was a flat strip up to 11 cm
+  inside it), and each door shows a complete outline (the uprights used to cut through the body).
+- **CH-47F:** sixteen louvre slats show on the aft pylon's leading face (they had been built
+  inside the pylon), and a small cone fairs the forward rotor head into its pylon.
+- **F-16B:** the aft-body shelf between the wing's trailing edge and the speed-brake housing is
+  modelled, and the stabilators pivot beside it.
+- **Beaver:** the stiffener beads on the flaps and ailerons are visible on top of the surfaces.
+- **An-124:** the red beacon moved from a blade antenna to the wing centre section.
+- **C-17A:** the slot between the two flaps is 3 cm (it was 10 cm).
+- **UH-60M:** the drawn door tops sit at the eave line and the bottoms at the sill line.
+
+Each builder that needed one has a function that answers where its skin is (`bodyY`, `wingTop`,
+`skinX`, `facetPt` and the like); new detail should be placed with it. Node names, materials and
+bindings are unchanged except for a few derived lining meshes. Livery anchors were rebuilt for
+every aircraft.
+
 ### F-35A aft body, nozzle and detail (2026-11-26)
 
 The owner saw the F-35A as fat and chunky from behind, more than the real one. The model was
@@ -449,6 +573,35 @@ the dark footwell read as an open mouth. Their frame is slimmer: a 9 mm tube in 
 
 **Scans:** the seat scans match the baseline, except the chin-window view. It shows more of the
 dark footwell lining through the fuller nose, plus a 2-pixel seam.
+
+### DA42 cockpit fit (2026-11-28)
+
+The owner said the DA42 cockpit did not look right and did not fit the plane. Seen from outside,
+the instrument panel was a thin slab, the photo's 0.98 m outline, standing free about 6 cm short
+of each wall. Nothing lay between it and the windshield, so the canopy showed the empty bay in
+front of the panel. Rails also ran through the canopy glass along the seam between its top and
+side panes. The OY-LHK photograph (Commons, CC BY-SA 2.0) shows the canopy raised: one frameless
+molding with no frame members under it.
+
+The fix, all in `diamond-da42.mjs`:
+- The rails through the glass are gone. The sill, the front frame and the roll bar stay.
+- The panel runs wall to wall. Its ends follow the cabin side from the sill to the shoulders,
+  under the photographed arch, and the padded brow runs down both ends to the sill rails.
+- A black glareshield deck (`glareshield()`) runs from the brow forward to the windshield's base
+  at the canopy's front frame. It is clamped inside the skin and under the glass. From outside it
+  now reads as the black mass under the windshield in the D-GOMH photo. From the seat, the brow
+  hides it.
+- The firewall and molded side panels are trimmed to the belly's curve; the square firewall's
+  lower corners came through the nose skin.
+- The floor runs under the firewall, and the sidewall liner starts below the floor. Each closed
+  a bright slit of bare belly skin beside the pedals.
+- A pedestal carries the parking-brake plate down to the floor. The plate hung 2 cm short of
+  everything (the attachment list's only DA42 entry, now removed; ceiling 291 → 290).
+- The rear seats moved 2 cm inboard; their backs grazed through the flat rear side windows.
+
+**Scans:** outside views show no poke (the rear seats showed 6–92 px before). Bare exterior seen
+from the seats fell from 13–49k px to 85–1,090 px, nearly all of it dark frame lining. The
+contact and daylight checks find nothing on the DA42.
 
 ## The human review of 2026-11-23
 

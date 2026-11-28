@@ -626,11 +626,17 @@ export function buildBell412(s) {
       );
     d.box([0.27, 0.045, 0.56], [side * 1.38, 0.32, 1.5], dark);
     d.box([0.22, 0.035, 0.65], [side * 1.35, 0.22, 0.02], dark);
+    // The cabin step stands on two saddle brackets clamped to the skid tube; it used to hang
+    // 9 cm above the tube with nothing under it.
+    for (const z of [-0.2, 0.24]) d.box([0.06, 0.12, 0.05], [side * 1.39, 0.15, z], metal);
   }
   const mast = group(root, '412-mast', [0, 3.52, 0]),
     md = detailKit(mast, 'mast');
   md.rod([0, -0.45, 0], [0, 0.02, 0], 0.065, metal);
   md.ring(0.25, 0.035, [0, -0.24, 0], metal, 'y');
+  // The swashplate is a plate on the mast with that ring as its rim; the bare ring hung round
+  // the mast without touching it.
+  md.add(new T.CylinderGeometry(0.235, 0.235, 0.04, 20), metal, [0, -0.24, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, '412-head');
@@ -661,6 +667,9 @@ export function buildBell412(s) {
   const tr = group(root, 'tail-rotor', [0.2, 3.235, -8.88]),
     td = detailKit(tr, '412-tail-rotor');
   td.rod([-0.18, 0, 0], [0.1, 0, 0], 0.06, metal);
+  // The yoke across the hub that both blade roots bolt to: the blades used to start 8 cm clear
+  // of the shaft with nothing between.
+  td.box([0.046, 0.3, 0.1], [0.025, 0, 0], metal);
   for (const side of [-1, 1]) {
     td.box([0.035, 1.17, 0.23], [0.025, side * 0.72, 0], dark);
     td.box([0.037, 0.16, 0.23], [0.025, side * 1.22, 0], paint);

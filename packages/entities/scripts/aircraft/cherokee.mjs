@@ -299,12 +299,45 @@ export function buildCherokee(s) {
       for (let z = -0.78; z < 0.42; z += 0.12)
         d.add(new T.SphereGeometry(0.0025, 5, 3), metal, [side * x, y(x) + upper(x, z) + 0.003, z]);
     }
-    d.rod([side * 0.6, y(0.6) + 0.07, 0.48], [side * 4.27, y(4.27) + 0.07, 0.48], 0.003, paint);
+    // Spanwise lap line on the upper skin ahead of the spar, in two runs because the skin steps
+    // where the chord lengthens at the aileron (one line at the old, thinner section's height lay
+    // buried 3 cm inside the wing).
+    for (const [a, b] of [
+      [0.6, 2.7],
+      [2.72, 4.27],
+    ])
+      d.rod(
+        [side * a, y(a) + upper(a, 0.48) + 0.002, 0.48],
+        [side * b, y(b) + upper(b, 0.48) + 0.002, 0.48],
+        0.003,
+        paint,
+      );
     d.add(new T.CylinderGeometry(0.045, 0.045, 0.012, 16), metal, [
       side * 1.2,
       y(1.2) + upper(1.2, 0.36) + 0.006,
       0.36,
     ]);
+    // Fixed trailing edge between the cabin side and the flap's end rib, in the flap's section:
+    // the flap starts 6 to 12 cm out from the body and the sky showed between the two behind
+    // the wing root. The body narrows aft, so a flat plate carries the panel's inboard rib on to
+    // the skin line and stops on it (anything through the skin would show in the cabin).
+    wing(
+      d,
+      [0.53, 0.57].map((x) => [side * x, y(x), -0.48, -0.9]),
+      paint,
+      0.045,
+    );
+    sheet(
+      d,
+      [
+        [0.53, -0.48],
+        [0.53, -0.9],
+        [halfWidth(-0.9, y(0.53)) + 0.004, -0.9],
+        [halfWidth(-0.48, y(0.53)) + 0.004, -0.48],
+      ].map(([x, z]) => [side * x, y(0.53), z]),
+      paint,
+      [0, 1, 0],
+    );
     const fg = group(root, `Cherokee-flap-${side}`, [side * 0.58, y(0.58), -0.48]),
       fd = detailKit(fg, 'flap');
     wing(
@@ -339,7 +372,25 @@ export function buildCherokee(s) {
       0.29,
     ]);
     if (side < 0) {
-      d.box([0.31, 0.008, 0.88], [-0.69, 0.8, -0.02], trim);
+      // Wing walk on the right root, laid on the upper skin's two aft facets from the 25 % ridge
+      // to just short of the flap hinge. It was a flat plate at the old, thinner section's
+      // height: buried in the thickened wing on top, and through the lower skin as a black
+      // wedge near the trailing edge.
+      for (const [z0, z1] of [
+        [0.42, -0.18],
+        [-0.18, -0.46],
+      ])
+        quad(
+          d,
+          ...[
+            [0.535, z0],
+            [0.845, z0],
+            [0.845, z1],
+            [0.535, z1],
+          ].map(([x, z]) => [-x, y(x) + upper(x, z) + 0.004, z]),
+          trim,
+          [0, 1, 0],
+        );
       d.rod([-halfWidth(-0.96, 0.64), 0.64, -0.96], [-0.92, 0.34, -1.05], 0.015, metal);
       d.rod([-0.92, 0.34, -1.05], [-1.11, 0.34, -1.05], 0.015, metal);
     }
@@ -368,12 +419,14 @@ export function buildCherokee(s) {
     axis: 'x',
     scale: 0.25,
   });
+  // The trailing edge runs 1 cm ahead of the rudder's leading edge (it used to stop 5 cm short
+  // of it at the tip and 14 cm at the root, daylight between fin and rudder).
   const fin = [
     [-3.02, 1.12],
     [-3.3, 1.32],
     [-4.04, 2.23],
-    [-4.31, 2.17],
-    [-3.98, 0.95],
+    [-4.354, 2.17],
+    [-4.12, 1.0],
   ];
   for (const side of [-1, 1])
     sheet(
@@ -418,7 +471,9 @@ export function buildCherokee(s) {
     scale: 0.35,
   });
   d.add(new T.SphereGeometry(0.026, 8, 6), d.red, [0, 2.254, -4.05]);
-  d.rod([0, 1.78, -0.3], [0, 2.02, -0.47], 0.008, metal);
+  // Roof antenna rooted in the crown skin (its base stood 3 cm over the roof), and no deeper:
+  // the headliner lies 12 mm under the skin.
+  d.rod([0, ringAt(-0.31)[0][1] - 0.002, -0.31], [0, 2.02, -0.47], 0.008, metal);
   // C-series flat cowl face, separated cheeks, induction inlet, spinner and two-blade propeller.
   // C-series oval nose-bowl mouth around the spinner, with grille slats and a rolled lip, and
   // the landing light below it (Cherokee C front view).
@@ -475,8 +530,10 @@ export function buildCherokee(s) {
     [1.524, 0, 0.23],
     [-1.524, 0, 0.23],
   ]) {
-    d.rod([x, 0.75, z - 0.06], [x, r, z], 0.028, metal);
-    d.rod([x, 0.72, z - 0.18], [x, 0.36, z - 0.02], 0.024, paint);
+    // A main leg and its fairing run on up their own lines into the wing, whose lower skin is
+    // at y 0.84 here (they stopped 9 and 13 cm under it); the nose leg ends inside the cowl.
+    d.rod(x ? [x, 0.88, z - 0.075] : [x, 0.75, z - 0.06], [x, r, z], 0.028, metal);
+    d.rod(x ? [x, 0.88, z - 0.251] : [x, 0.72, z - 0.18], [x, 0.36, z - 0.02], 0.024, paint);
     d.add(new T.CylinderGeometry(r, r, 0.14, 24).rotateZ(Math.PI / 2), rubber, [x, r, z]);
     for (const side of [-1, 1])
       d.add(new T.CircleGeometry(r * 0.51, 18).rotateY((side * Math.PI) / 2), metal, [

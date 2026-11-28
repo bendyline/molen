@@ -180,7 +180,11 @@ export function worldgenTileBudgetForQuality(
         maxBuildingVertices: finest ? 280_000 : 90_000,
         detailedCount: finest ? 500 : 600,
         ...scatter,
-        maxMaterialGroups: finest ? 16 : 10,
+        // Every building keeps its textures while its groups fit, not only the detailed ones, and
+        // six of these are the flat fallback's. At 16 a suburb's sidings, brick, render and three
+        // roof coverings did not fit beside them: 1,241 of a neighbourhood's 1,827 buildings were
+        // drawn flat. A group is a draw for each cell near enough to show textures, a few cells.
+        maxMaterialGroups: finest ? 22 : 14,
       };
   }
 }

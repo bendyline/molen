@@ -304,6 +304,11 @@ export interface EarthAudioFrame {
    * layers apply in the cockpit, and outside it is held near a chase camera.
    */
   vehicle?: string;
+  /**
+   * The camera does not travel with `vehicle` (a flyby): hear the vehicle from where it is,
+   * approaching and passing, instead of holding it near.
+   */
+  detached?: boolean;
   /** The space around the ears; default cabin when `inVehicle`, building when `indoors`, else open. */
   space?: AudioListenerSpace;
   /** Reverberant surroundings outside that space: a tunnel bore, a street between towers. */
@@ -546,6 +551,7 @@ export async function createEarthAudio(
         indoors: frame.indoors ?? false,
         space,
         ...(frame.vehicle !== undefined ? { vehicle: frame.vehicle } : {}),
+        ...(frame.detached ? { detached: true } : {}),
         ...(frame.reverb !== undefined ? { reverb: frame.reverb } : {}),
         ...(frame.position ? { position: frame.position, up: [0, 1, 0] } : {}),
         ...(frame.forward ? { forward: frame.forward } : {}),

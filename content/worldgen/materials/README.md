@@ -1,6 +1,7 @@
 # Canonical architectural materials
 
-The default resource pack shares **65 procedural architectural materials**. Their stable prefix is `molen.worldgen.material.`;
+The default resource pack shares **71 procedural architectural materials**, and seven more that
+only generated buildings draw (see the last table). Their stable prefix is `molen.worldgen.material.`;
 use `matgraph:molen.worldgen.material.brick` in a style or scene. Reuse these documents across
 building families. Change palette tints to represent local clay, timber species, paint or stone;
 do not duplicate a graph just to recolor it.
@@ -123,6 +124,30 @@ shared material replacement does not copy an asset's local alpha or transmission
 | window_grid | Paired commercial panes in one continuous storey | One repeat per bay | 0.62 frame / 0.07 glass |
 | window_sliding | Two sliding panes | One repeat per window | 0.62 frame / 0.07 glass |
 | storefront | Full-height commercial glazing | One repeat per pane | 0.62 frame / 0.06 glass |
+
+## Surfaces only generated buildings draw
+
+Seven more graphs are in the same directory and pack and are bound by no authored model: the
+regional building styles use them where a shared graph stood in for something it is not (a
+dressed-block graph for a hill town's rubble, one barrel-tile graph whose courses read as a
+grid, one window for every country).
+
+| Suffix | Construction and intended use | Physical repeat (U × V) | Roughness |
+| --- | --- | --- | --- |
+| masonry_rubble | Coursed rubble: long and short squared stones in alternate 17.5 cm courses, flush pale mortar, each stone its own tone | 1.80 × 1.40 m | 0.95 |
+| timber_frame | Half-timbering: 13 cm posts and rails round 0.9 m rendered panels, a brace across about one panel in four; the tint is the infill's | 3.60 × 2.80 m | 0.90 |
+| tile_barrel | Barrel tile (coppi, mission tile): 20 cm rounded covers over shaded channels in 40 cm laps, tile by tile in its own tone | 2 × 2.40 m | 0.86 |
+| tile_pantile | Pantile and other single-lap interlocking tile: 24 cm S-profile rolls in 33 cm courses | 2.40 × 2 m | 0.80 |
+| window_sash | Two sashes one over the other, two panes to each | One repeat per window | 0.62 frame / 0.07 glass |
+| window_casement | Two tall leaves of three panes | One repeat per window | 0.62 frame / 0.07 glass |
+| window_louvre | A bank of nine glass blades in a frame | One repeat per window | 0.62 frame / 0.07 glass |
+
+They are kept out of two tables on purpose. `packages/worldgen/scripts/standard-materials.mjs`
+is imported by every landmark model generator, and the landmark detail levels hash
+`SHARED_MATERIAL_MEANS`: a row added to either reruns thousands of asset jobs for a graph none of
+them uses. Their repeats are in `packages/worldgen/scripts/building-materials.mjs` and their
+mean colors in `BUILDING_MATERIAL_MEANS` beside the shared rows. An authored model that comes to
+bind one of them (through `extras.molenSurface`) moves its rows to the shared tables first.
 
 Repeat sizes are authoring recommendations. Set worldgen material-part `uvScale` to
 `[repeatWidthMeters, repeatHeightMeters]` with `uv: "meters"`. Static GLBs should use the same physical

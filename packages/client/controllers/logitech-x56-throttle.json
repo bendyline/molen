@@ -1,0 +1,78 @@
+{
+  "format": "molen/controller@1",
+  "id": "logitech-x56-throttle",
+  "name": "Logitech G X56 Rhino Throttle",
+  "maker": "Logitech",
+  "kind": "throttle",
+  "match": [
+    {
+      "vendor": "0738",
+      "product": "a221"
+    }
+  ],
+  "controls": [
+    {
+      "id": "left-throttle",
+      "label": "Left throttle",
+      "type": "lever",
+      "usage": "x",
+      "role": "power"
+    },
+    {
+      "id": "right-throttle",
+      "label": "Right throttle",
+      "type": "lever",
+      "usage": "y"
+    },
+    {
+      "id": "rotary",
+      "label": "Rotary",
+      "type": "axis",
+      "usage": "z"
+    },
+    {
+      "id": "rotary-2",
+      "label": "Rotary",
+      "type": "axis",
+      "usage": "rz"
+    },
+    {
+      "id": "thumb-stick-left-right",
+      "label": "Thumb stick left / right",
+      "type": "stick",
+      "usage": "rx",
+      "rest": "center",
+      "role": "look-x"
+    },
+    {
+      "id": "thumb-stick-up-down",
+      "label": "Thumb stick up / down",
+      "type": "stick",
+      "usage": "ry",
+      "rest": "center",
+      "role": "look-y"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://support.logi.com/hc/en-au/articles/360023302854-X56-Space-Flight-H-O-T-A-S-Technical-Specifications",
+    "https://github.com/libsdl-org/SDL/blob/main/src/joystick/SDL_joystick.c",
+    "https://linux-hardware.org/?id=usb:0738-a221",
+    "https://github.com/richardbuckle/EDRefCard/blob/dev/bindings/Defaults%203.3/DeviceMappings.xml",
+    "https://github.com/richardbuckle/EDRefCard/blob/dev/bindings/Defaults%203.3/SaitekX56.binds",
+    "https://github.com/ankurkotwal/metarefcard/blob/main/resources-source/edrefcard/bindingsData.py",
+    "https://forums.flightsimulator.com/t/482727",
+    "https://forums.flightsimulator.com/t/262515/1085",
+    "https://chromium.googlesource.com/chromium/src/+/main/device/gamepad/raw_input_gamepad_device_win.cc"
+  ],
+  "notes": "Separate USB device from the stick. Manufacturer 'Mad Catz', product 'Saitek Pro Flight X-56 Rhino Throttle', bcdDevice 1.00 (linux-hardware dmesg), plus a second non-joystick HID interface like the stick. Axis usages are DirectInput names from Elite Dangerous/EDRefCard (X = left/both throttle, Y = right throttle, Z = F spin, RX/RY = mini-stick, RZ = G spin, U = RTY3, V = RTY4; ED's default binds put ThrottleAxis on X); an MSFS forum user's F/G rotaries show as L-Axis Z and R-Axis Z, which agrees. U/V are DirectInput sliders, so RTY3/RTY4 are HID Slider + Slider or Slider + Dial (unconfirmed which); in Chrome on Windows a Slider + Dial pair lands at axes 6 and 7, but if both are Slider usages Chrome drops the second one (it does not move repeated usages). The F/G rotaries reportedly have a centre detent. Total button count is unconfirmed: Elite Dangerous only reads 32 buttons and EDRefCard's map has no entry for the mode switch or SLD, so they are presumably reported above 32 (forum recollections of the exact numbers disagree). No HID descriptor dump was found."
+}

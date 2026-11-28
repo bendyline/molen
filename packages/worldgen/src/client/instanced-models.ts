@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { generateLandmarkModel } from '../kernel/landmark-models';
 import type { LandmarkDefinitions } from '../kernel/landmark-types';
-import type { PlantPreset } from '../kernel/plant-types';
+import { isSoftPlant, type PlantPreset } from '../kernel/plant-types';
 import { packedColorAttribute } from './color-attribute';
 import { createPlantGeometry } from './plant-geometry';
 import { createScatterMaterial, setScatterCanopy } from './scatter-material';
@@ -43,6 +43,11 @@ export interface PreparedModel {
   /** Model-space bounds (meters, base at y = 0 for authored models). */
   bounds: THREE.Box3;
   builtin: boolean;
+  /**
+   * A plant vehicles drive through (`isSoftPlant`): its placement batches carry
+   * `userData.walkSoft`. Absent for everything else.
+   */
+  soft?: boolean;
 }
 
 export type ModelLoader = (ref: string) => Promise<THREE.Object3D>;
@@ -326,6 +331,7 @@ export class ModelLibrary {
         material: this.material,
         bounds: geometry.boundingBox ?? new THREE.Box3(),
         builtin: ref.startsWith('builtin:'),
+        ...(isSoftPlant(plant) ? { soft: true } : {}),
       };
     }
     if (ref.startsWith('builtin:')) {

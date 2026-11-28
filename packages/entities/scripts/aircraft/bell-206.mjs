@@ -603,7 +603,13 @@ export function buildBell206(s) {
   );
   for (const side of [-1, 1]) {
     d.rod([side * 0.31, 1.94, -0.78], [side * 0.39, 2.1, -0.78], 0.072, metal);
-    d.add(new T.CircleGeometry(0.058, 16).rotateX(-Math.PI / 2), trim, [side * 0.39, 2.145, -0.78]);
+    // The dark mouth lies in the stack's own raked end. Level, and 4 cm up, it hovered over it.
+    const rake = new T.Vector3(side * 0.08, 0.16, 0).normalize();
+    d.add(new T.CircleGeometry(0.058, 16), trim, [
+      side * 0.39 + rake.x * 0.003,
+      2.1 + rake.y * 0.003,
+      -0.78,
+    ]).quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), rake);
     d.box([0.014, 0.09, 0.25], [side * 0.355, 1.85, 0.6], trim);
   }
   // Tail boom and the swept dorsal/ventral fin share the B-3 station geometry.
@@ -713,6 +719,9 @@ export function buildBell206(s) {
   const md = detailKit(mast, '206-mast');
   md.rod([0, -0.79, 0], [0, -0.02, 0], 0.036, metal);
   md.ring(0.14, 0.025, [0, -0.49, 0], metal, 'y');
+  // The swashplate is a plate on the mast with that ring as its rim; the bare ring hung round
+  // the mast without touching it.
+  md.add(new T.CylinderGeometry(0.128, 0.128, 0.03, 16), metal, [0, -0.49, 0]);
   for (const side of [-1, 1])
     md.rod([side * 0.12, -0.48, 0], [side * 0.16, -0.04, 0], 0.012, metal);
   md.finish();
@@ -736,6 +745,9 @@ export function buildBell206(s) {
   const tail = group(root, 'tail-rotor', [0.16, 1.48, -5.86]),
     td = detailKit(tail, '206-tail-rotor');
   td.rod([-0.12, 0, 0], [0.12, 0, 0], 0.038, metal);
+  // The yoke across the hub that both blade roots bolt to: the blades used to start 4 cm clear
+  // of the shaft with nothing between.
+  td.box([0.034, 0.18, 0.05], [0.02, 0, 0], metal);
   for (const side of [-1, 1]) {
     td.box([0.025, 0.7, 0.1], [0.02, side * 0.43, 0], trim);
     td.box([0.027, 0.08, 0.1], [0.02, side * 0.75, 0], d.ivory);

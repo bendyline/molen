@@ -9,12 +9,14 @@ import {
   type AircraftInstrumentSource,
   AircraftPointerAxes,
   AircraftThrottleRamp,
+  AircraftTrimWheel,
   type AircraftVisual,
   aircraftCameraPose,
   aircraftObstacleContacts,
   aircraftReheatDetent,
   aircraftThrottleReading,
   applyAircraftControl,
+  applyAircraftHardware,
   createAircraftVisual,
   PilotMotion,
   pilotMotionSample,
@@ -177,6 +179,8 @@ export class WorldAircraft {
   private cockpitBrake = false;
   /** Held throttle keys catch at an afterburner's military-power detent. */
   private readonly throttleRamp = new AircraftThrottleRamp();
+  /** A mapped trim wheel trims while it turns. */
+  private readonly trimWheel = new AircraftTrimWheel();
   /**
    * The pilot's body under load: the cockpit eye sinks in a pull, leans under braking and thrust,
    * and the head lags a quick roll. `configure(false)` turns it off; its `tuning` is live.
@@ -801,8 +805,18 @@ export class WorldAircraft {
         flownSpec,
       );
     }
+    if (pilot) {
+      // Hardware levers and switch positions (a throttle quadrant, a gear lever).
+      const state = this.world.get(`aircraft-${kind}`, AircraftState);
+      this.inputs = applyAircraftHardware(this.inputs, pilot, flownSpec, state);
+      if (pilot.parkingBrakeCommand !== undefined)
+        this.cockpitBrake = pilot.parkingBrakeCommand === 'on';
+    }
+    const trimRate = pilot?.trimRate ?? this.trimWheel.rate(pilot?.trim, dt);
+    const { pitchTrim: _trim, ...untrimmed } = this.inputs;
     this.inputs = {
-      ...this.inputs,
+      ...untrimmed,
+      ...(trimRate !== undefined ? { pitchTrim: trimRate } : {}),
       pitch: -controls.move.forward || this.pointerAxes.pitch,
       roll: controls.move.right || this.pointerAxes.roll,
       yaw: pilot?.yaw || this.pointerAxes.yaw,
@@ -988,7 +1002,10 @@ export class WorldAircraft {
                         : this.message ||
                           (s.grounded
                             ? airplane && s.airspeed >= (kind === 'airliner' ? 65 : 42)
-                              ? 'Rotate gently — S'
+                              ? // Fast on the wheels with the power off is a landing roll.
+                                this.inputs.power < 0.5
+                                ? 'Rolling — hold Space to brake'
+                                : 'Rotate gently — S'
                               : 'On ground'
                             : 'Airborne');
     const load = airplane && !s.grounded ? `${(s.loadFactor ?? 1).toFixed(1)} g · ` : '';
@@ -1027,7 +1044,7 @@ export class WorldAircraft {
   /** Why the exit key (R) did nothing, and in the air the way out that remains. */
   exitHint(): void {
     const s = this.state;
-    this.message = `Land, stop, press I to shut down, and wait for the rotor to stop before exiting${
+    this.message = `Land, stop (hold Space to brake), press I to shut down, and wait for the engine to stop before exiting${
       s && this.bailOutMode(s) === 'eject' ? ' · Ctrl+R ejects' : ''
     }`;
   }

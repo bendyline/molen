@@ -238,15 +238,18 @@ July.
 
 Ordered by what a viewer would notice first.
 
-1. **The hosted world never invents a building.** Its finest tiles are zoom 13, 306 frontage
-   slots wide, and lot layout stops at 300. So Hanoi's Old Quarter, where the map has the
-   streets and a few large buildings, is a street grid on grass. Lifting the guard as it stands
-   is not the fix: laying lots out across a zoom-13 tile took a worker 0.2–2 s, each tile then
-   took 76 s to generate where it had taken about 20, and the view had not appeared after seven
-   minutes. The lot cap (3,072 a tile) would also thin a town at random, to a quarter of its
-   streets. It needs lots laid out per zoom-15 cell of a coarse tile, and a cap that keeps
-   whole blocks. Until then every row and yard in this review is seen only in the explorer's
-   own zoom-15 packages.
+1. **The hosted world never invents a building.** Settled on November 27, from the other end:
+   its finest tiles were zoom 13, 306 frontage slots wide, and lot layout stops at 300. Rather
+   than lay lots out per zoom-15 cell of a coarse tile, the Earth view and the explorer now
+   stream such a package down to its zoom-15 building level (`earthDetailPackage`: elevation
+   resampled from zoom 13, vector tiles overzoomed), so its towns are built in the same
+   kilometer tiles as a regional package's, with the same budgets. Over Singaraja at Balanced a
+   view from 40 m finished in 49 s instead of 170 s with half the geometry and a third of the
+   draws; a street that had been stand-in boxes got its invented houses, windows, doors,
+   interiors and lane paint; and driving it ran at a median 12.6 ms a frame instead of 20.7 ms
+   (ten frames over 100 ms in 45 s instead of one: finer tiles arrive more often). Eleven
+   places were captured under it on November 28 (Singaraja, Cortona, Siena, Quedlinburg, Kyoto,
+   Los Angeles, Honolulu, York, Lisbon, Kochi, Orlando), not this review's thirty-one.
 2. **Mapped heights are trusted.** Siena's data makes palazzi 30–35 m and nothing here doubts
    it; its hotels are then guessed as tall as those neighbours. A height far above everything
    round it on an ordinary footprint could be checked against the place's own measured storeys.
@@ -256,22 +259,43 @@ Ordered by what a viewer would notice first.
    terraces, and from the air it is still one dusty tan: a flat-roofed town seen from above is
    its terraces, and South Asia's were matched to Delhi's orthophoto. Jaipur is pink; Stone
    Town's whitewashed coral stone draws East Africa's painted sheet roofs. A sub-region costs
-   a rectangle and a family; a city's color could instead be a rule on a place name.
+   a rectangle and a family; a city's color could instead be a rule on a place name. Seven
+   sub-regions were added that way on November 28, where a place builds unlike the country round
+   it: the US Sunbelt (California, Florida), Hawaii, Bali, the Malabar coast with Sri Lanka,
+   Siena, Germany with Alsace, and Portugal. Jodhpur, Jaipur and Stone Town are not among them.
 5. **Row corners are open.** A front is dropped where its slot meets a cross street, so a block
    of rows has a gap of a slot or two at each corner where a real one has its best building.
 6. **A terrace's rhythm is seeded, not composed.** Bath's crescents are one facade a hundred
    meters long; the engine's rows vary front by front.
 7. **Use exteriors are one building each for the world.** The hotel, hospital, school and
    office styles are modern everywhere; where they still apply (a free-standing footprint of
-   their size) a region's own would be a style per family.
+   their size) a region's own would be a style per family. Their masonry is at least its own
+   size now: the school's brick was drawn at a 3 m repeat (courses 25 cm tall) and the civic
+   limestone at 4 m, and the generic commercial, restaurant and house brick likewise.
 8. **Ground and plants, reported only** (see the place table): unmapped ground in a dry Greek
    town reads as desert, cypress and olive are missing from Tuscany, and farmland with no
    mapped fields is one flat color.
+9. **Stone was three shared graphs under a tint.** Settled on November 28. A shared graph is an
+   entry in the repeat table 2,096 asset jobs import, so the table was split first
+   (`packages/worldgen/scripts/building-materials.mjs`, `BUILDING_MATERIAL_MEANS`) and seven
+   graphs only generated buildings draw were added: coursed rubble (Tuscany, the Atlantic and
+   Mediterranean hill towns, a share of Bali, Portugal and the Malabar coast), half-timbering
+   (Germany, Alsace), barrel tile and pantile in place of the one clay tile graph, and sash,
+   casement and louvre windows by region. What families still borrow: Britain's gritstone is
+   the sandstone graph, East Asia's timber fronts are vertical boarding, and laterite, adobe
+   and Bali's carved grey stone are a tint on rubble or render.
+10. **A front gable is the only added mass.** Houses take half-hipped and gablet roofs by
+   region, and a third of North American ones on a rectangular plan a cross gable on the front
+   wall (with a window when it is high enough for a room; about one house in seven of a
+   Seattle suburb), but nothing is added to the plan itself: no bay, projecting wing or
+   attached garage, so a house is still its mapped or invented rectangle under a more varied
+   roof. A stand-in keeps a plain gable or hip whatever its building's form.
 
 ## Cost rules
 
-- A new family is 19 style documents (about 7 KB of pack and 6 ms of validation); the regional
-  catalog has 0.8 KB of gzipped headroom under its guard, and each family or rule spends it.
+- A new family is 19 style documents (about 7 KB of pack and 6 ms of validation) and about
+  2.2 KB of the gzipped regional catalog, which is 84.3 KB at 39 families under a 90 KB guard
+  (raised from 70 KB on November 28): room for two more before the guard is a decision again.
 - A lot pattern is data on the house style; a row costs less than the yard it replaces.
 - The guess ceiling reads a tile's buildings once (a pass over footprints that already carry a
   height) and selects one style per tile for the region's figure.

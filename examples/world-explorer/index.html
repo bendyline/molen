@@ -160,6 +160,14 @@
       #figure-dialog h2 { margin: 0; font: 650 17px/1.2 inherit; }
       #figure-dialog > header button { min-height: 44px; padding: 7px 16px; }
       #figure-dialog > div { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; }
+      /* The controls screen (src/explorer-controls.ts), also in a shadow tree. */
+      #controls-dialog {
+        box-sizing: border-box; width: min(1080px, calc(100vw - 24px)); height: min(860px, calc(100dvh - 24px));
+        padding: 0; border: 1px solid rgb(255 255 255 / 25%); border-radius: 12px; overflow: hidden;
+        background: #0c1823; color: #deedf6; box-shadow: 0 14px 45px rgb(0 0 0 / 45%);
+      }
+      #controls-dialog[open] { display: flex; flex-direction: column; }
+      #controls-dialog > div { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; }
     </style>
   </head>
   <body>

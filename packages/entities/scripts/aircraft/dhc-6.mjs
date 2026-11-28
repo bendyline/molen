@@ -368,6 +368,26 @@ function otterLiner(d, sections, material, reveal) {
     }
   }
 }
+/** The part of a triangle (three corners [x, y, z, g]) where lo <= g <= hi, as a polygon. */
+function clipBand(triangle, lo, hi) {
+  let polygon = triangle;
+  for (const [bound, sign] of [
+    [lo, 1],
+    [hi, -1],
+  ]) {
+    const kept = [];
+    for (let k = 0; k < polygon.length; k++) {
+      const a = polygon[k],
+        b = polygon[(k + 1) % polygon.length],
+        da = sign * (a[3] - bound),
+        db = sign * (b[3] - bound);
+      if (da >= 0) kept.push(a);
+      if (da * db < 0) kept.push(a.map((v, n) => v + ((b[n] - v) * da) / (da - db)));
+    }
+    polygon = kept;
+  }
+  return polygon;
+}
 export const twinOtterFrame = () => ({
   heli: false,
   fighter: false,
@@ -540,6 +560,46 @@ export function buildTwinOtter(s) {
       yy,
       zz,
     ];
+    // Below the foot of the flat side (ring point 4, 0.29 m above the belly line) the body leans
+    // in to point 5 and the belly. `facets` are the loft's own triangles there, corners
+    // [x, y, z, height above the station's belly line]; `lean` is the skin's half width on them
+    // at a station and height, with the triangle it is on (undefined on the flat side and the
+    // nose), and `trim` sets a detail on them, `off` proud. The cheat line, door seams, frame
+    // lines and rivets used to be set at the widest half width all the way down, up to 12 cm
+    // outboard of the skin.
+    const facets = [];
+    for (let i = 3; i < rings.length - 1; i++)
+      for (const j of side > 0 ? [4, 5] : [8, 9]) {
+        const corner = (n, k) => [...p(n, k), rings[n].points[k][1] - stations[n][2]],
+          [a, b, c, e] = [corner(i, j), corner(i + 1, j), corner(i + 1, j + 1), corner(i, j + 1)];
+        facets.push([a, b, c], [a, c, e]);
+      }
+    const lean = (zz, yy) => {
+      for (const [n, triangle] of facets.entries()) {
+        const cut = [];
+        for (let k = 0; k < 3; k++) {
+          const a = triangle[k],
+            b = triangle[(k + 1) % 3];
+          if ((a[2] - zz) * (b[2] - zz) <= 0 && a[2] !== b[2]) {
+            const f = (zz - a[2]) / (b[2] - a[2]);
+            cut.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+          }
+        }
+        for (let k = 1; k < cut.length; k++) {
+          const [x0, y0] = cut[k - 1],
+            [x1, y1] = cut[k];
+          if ((yy - y0) * (yy - y1) <= 0 && y0 !== y1)
+            return [Math.abs(x0 + ((x1 - x0) * (yy - y0)) / (y1 - y0)), n];
+        }
+      }
+      return undefined;
+    };
+    // The lean-in faces 40 degrees down, so a detail `off` proud of it is 1.3 times that outboard;
+    // a millimetre more keeps a straight run clear of the crease between a facet's two triangles.
+    const trim = (zz, yy, off = 0) => {
+      const on = lean(zz, yy);
+      return on ? [side * (on[0] + off * 1.3 + 0.001), yy, zz] : pt(zz, yy, off);
+    };
     const holes = [];
     const cockpit = [
       [380, 1248],
@@ -626,9 +686,37 @@ export function buildTwinOtter(s) {
         [294, 1291],
       ],
     ]) {
+      // A seam is straight across each triangle of the lean-in: it is walked in 3 cm steps and
+      // keeps its corners, the steps either side of every change of triangle, and a point on the
+      // foot of the flat side where an edge crosses it. On the curved nose it keeps every fourth
+      // step: drawn corner to corner there, it sank under the skin between them.
+      const corners = points.map(([u, v]) => [z(u), y(v)]),
+        seam = corners.flatMap((from, n) => {
+          const to = corners[(n + 1) % corners.length],
+            steps = Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 0.03)),
+            run = Array.from({ length: steps + 1 }, (_, k) =>
+              from.map((v, m) => v + ((to[m] - v) * k) / steps),
+            ),
+            on = run.map(([zz, yy]) => lean(zz, yy)?.[1]),
+            kept = [];
+          for (let k = 0; k < steps; k++) {
+            if (
+              k === 0 ||
+              (on[k] !== undefined && (on[k] !== on[k - 1] || on[k] !== on[k + 1])) ||
+              (run[k][0] > stations[3][0] && k % 4 === 0)
+            )
+              kept.push(run[k]);
+            if ((on[k] === undefined) === (on[k + 1] === undefined)) continue;
+            const g0 = run[k][1] - sample(run[k][0], 2) - 0.29,
+              g1 = run[k + 1][1] - sample(run[k + 1][0], 2) - 0.29;
+            if (g0 * g1 < 0)
+              kept.push(run[k].map((v, m) => v + ((run[k + 1][m] - v) * g0) / (g0 - g1)));
+          }
+          return kept;
+        });
       outline(
         d,
-        points.map(([u, v]) => pt(z(u), y(v), 0.003)),
+        seam.map(([zz, yy]) => trim(zz, yy, 0.003)),
         0.0023,
         dark,
       );
@@ -637,33 +725,128 @@ export function buildTwinOtter(s) {
     for (const zz of [2.7, 1.9, 0.9, -0.1, -1.15, -2.25, -3.4, -4.7]) {
       const b = sample(zz, 2),
         t = sample(zz, 3);
-      d.rod(pt(zz, b + 0.16, 0.002), pt(zz, t - 0.2, 0.002), 0.0015, metal);
+      outline(
+        d,
+        [
+          trim(zz, b + 0.16, 0.002),
+          trim(zz, b + 0.225, 0.002),
+          pt(zz, b + 0.29, 0.002),
+          pt(zz, t - 0.2, 0.002),
+        ],
+        0.0015,
+        metal,
+        false,
+      );
       // Rivet heads are 8-triangle domes: at 6 mm across a rounder one reads no differently, and
       // the airframe's 450 rivets cost 9000 triangles as 5x3 spheres.
       for (let yy = b + 0.18; yy < t - 0.24; yy += 0.11)
-        d.add(new T.SphereGeometry(0.0028, 4, 2), metal, pt(zz + 0.025, yy, 0.004));
+        d.add(new T.SphereGeometry(0.0028, 4, 2), metal, trim(zz + 0.025, yy, 0.004));
     }
+    // Cheat line: a strip on the flat side, and below its foot the loft's own lean-in triangles
+    // cut to the line's lower edge. The nose bay curves both ways, so there the line is laid on
+    // the skin in short steps down to the first cabin ring (as one flat panel the nose bulged
+    // through it).
     for (let i = 2; i < stations.length - 2; i++) {
       const a = stations[i],
         b = stations[i + 1];
-      quad(
-        d,
-        pt(a[0], a[2] + 0.13, 0.002),
-        pt(b[0], b[2] + 0.13, 0.002),
-        pt(b[0], b[2] + 0.38, 0.002),
-        pt(a[0], a[2] + 0.38, 0.002),
-        accent,
-        [side, 0, 0],
-      );
+      if (i > 2) {
+        quad(
+          d,
+          pt(a[0], a[2] + 0.29, 0.002),
+          pt(b[0], b[2] + 0.29, 0.002),
+          pt(b[0], b[2] + 0.38, 0.002),
+          pt(a[0], a[2] + 0.38, 0.002),
+          accent,
+          [side, 0, 0],
+        );
+        continue;
+      }
+      const rows = [0.13, 0.21, 0.29, 0.38],
+        cuts = Array.from({ length: 7 }, (_, n) => (n < 6 ? a[0] + ((b[0] - a[0]) * n) / 6 : b[0])),
+        on = (zz, rise) => trim(zz, sample(zz, 2) + rise, 0.002);
+      for (let n = 0; n < 6; n++)
+        for (let r = 0; r < 3; r++)
+          quad(
+            d,
+            on(cuts[n], rows[r]),
+            on(cuts[n + 1], rows[r]),
+            on(cuts[n + 1], rows[r + 1]),
+            on(cuts[n], rows[r + 1]),
+            accent,
+            [side, 0, 0],
+          );
+    }
+    for (const triangle of facets) {
+      if (triangle.some((q) => q[2] < stations.at(-2)[0])) continue;
+      const strip = clipBand(triangle, 0.13, 0.29);
+      if (strip.length > 2)
+        sheet(
+          d,
+          strip.map(([x, yy, zz]) => [x + side * 0.0026, yy, zz]),
+          accent,
+          [side, 0, 0],
+        );
     }
     // Registrations and titles are livery markings (scripts/liveries/aircraft/dhc-6.mjs).
-    d.rod(pt(z(397), y(1306), 0.05), [side * 1.15, 0.71, z(397)], 0.024, metal);
+    // The crew step's strut is rooted 3 cm inside the lower side skin, which leans in below the
+    // flat side (ring point 4 down to point 5). It began 5 cm outboard of the widest section,
+    // clear of the skin.
+    const stepZ = z(397),
+      stepY = y(1306),
+      stepX = sample(stepZ, 1) * (0.82 + (0.18 * (stepY - sample(stepZ, 2) - 0.07)) / 0.22) - 0.03;
+    d.rod([side * stepX, stepY, stepZ], [side * 1.15, 0.71, stepZ], 0.024, metal);
     d.box([0.22, 0.04, 0.28], [side * 1.15, 0.69, z(397)], dark);
   }
   // Wing, double-slot flaps, ailerons and 3-degree dihedral. Black de-icing leading edges.
   const wy = (x) => 2.82 + Math.tan((3 * Math.PI) / 180) * Math.max(0, x - 0.915),
     le = (_x) => 2.62,
     te = (_x) => 0.63;
+  // Half width at which the roof skin (the crown line and ring points 1 and 2) is at height yy
+  // at station zz: 0 above the crown.
+  const roofX = (zz, yy) => {
+    const w = sample(zz, 1),
+      t = sample(zz, 3),
+      roof = [
+        [0, t],
+        [w * 0.67, t - 0.025],
+        [w * 0.94, t - 0.17],
+      ];
+    if (yy >= t) return 0;
+    for (let k = 0; k < 2; k++)
+      if (yy >= roof[k + 1][1])
+        return (
+          roof[k][0] +
+          ((roof[k + 1][0] - roof[k][0]) * (roof[k][1] - yy)) / (roof[k][1] - roof[k + 1][1])
+        );
+    return roof[2][0];
+  };
+  // The upper skin of a `wing` section (front, back, half height, at wy(0)) run on inboard from
+  // its root rib at `rootX` over the cabin roof: each facet stays in its own plane and stops
+  // 2 cm inside the roof skin, where it sinks into it.
+  const overRoof = (side, rootX, front, back, half) => {
+    const quarter = (front - back) * 0.25,
+      crest = [
+        [front, 0],
+        [front - quarter, half],
+        [back + quarter, half * 0.52],
+        [back, 0],
+      ];
+    for (let k = 0; k < crest.length - 1; k++) {
+      const [za, ha] = crest[k],
+        [zb, hb] = crest[k + 1],
+        edge = Array.from({ length: 9 }, (_, n) => {
+          const zz = za + ((zb - za) * n) / 8,
+            yy = wy(0) + ha + ((hb - ha) * n) / 8;
+          return [side * roofX(zz, yy + 0.02), yy, zz];
+        });
+      sheet(
+        d,
+        [[side * rootX, wy(0) + ha, za], ...edge, [side * rootX, wy(0) + hb, zb]],
+        paint,
+        [0, 1, 0],
+      );
+    }
+  };
   for (const side of [-1, 1]) {
     wing(
       d,
@@ -674,6 +857,21 @@ export function buildTwinOtter(s) {
       ],
       paint,
     );
+    // The wing carries over the cabin roof as its upper skin. The root ribs stood up to 0.24 m
+    // proud on the roof corners with the bare roof between them.
+    overRoof(side, 0.86, le(0), 1.15, 0.16);
+    // Fixed trailing edge between the roof and the flap, a finger short of the flap's end rib
+    // and faired into the roof the same way. The flap's inner end hung 12 cm clear of the roof
+    // corner, with sky between them from below and behind.
+    wing(
+      d,
+      [
+        [side * 0.72, wy(0.72), 1.15, te(0.72), 0.035],
+        [side * 0.97, wy(0.97), 1.15, te(0.97), 0.035],
+      ],
+      paint,
+    );
+    overRoof(side, 0.72, 1.15, te(0), 0.035);
     wing(
       d,
       [
@@ -682,8 +880,10 @@ export function buildTwinOtter(s) {
       ],
       dark,
     );
+    // The flap ends a finger short of the aileron's inner rib (it stopped 5 cm short, an open
+    // slot through the wing).
     for (const [kind, a, b] of [
-      ['flap', 0.98, 6.27],
+      ['flap', 0.98, 6.31],
       ['aileron', 6.32, 9.5],
     ]) {
       const g = group(root, `TwinOtter-${kind}-${side}`, [side * a, wy(a), 1.15]);
@@ -698,8 +898,22 @@ export function buildTwinOtter(s) {
       );
       if (kind === 'flap')
         for (let x = a + 0.3; x < b; x += 1.08) {
-          dd.rod([side * (x - a), -0.05, -0.07], [side * (x - a), -0.16, -0.38], 0.02, metal);
-          dd.rod([side * (x - a), -0.16, -0.38], [side * (x - a), -0.09, -0.48], 0.025, dark);
+          // Hinge arms hang from the flap's own lower skin: lifted with the dihedral along the
+          // span and rooted inside the section. They sat at one height in the hinge frame, 3 to
+          // 26 cm under the flap.
+          const lift = ((wy(b) - wy(a)) * (x - a)) / (b - a);
+          dd.rod(
+            [side * (x - a), lift - 0.01, -0.07],
+            [side * (x - a), lift - 0.16, -0.38],
+            0.02,
+            metal,
+          );
+          dd.rod(
+            [side * (x - a), lift - 0.16, -0.38],
+            [side * (x - a), lift - 0.09, -0.48],
+            0.025,
+            dark,
+          );
         }
       dd.finish();
       bindings.push({
@@ -731,11 +945,14 @@ export function buildTwinOtter(s) {
       side > 0 ? d.red : d.green,
       10,
     );
-    d.rod([side * 7.9, wy(7.9) - 0.07, 2.5], [side * 7.9, wy(7.9) - 0.12, 3.1], 0.013, metal);
+    // The boom runs back along its own line into the wing's lower skin; it stopped 3 cm under it.
+    d.rod([side * 7.9, wy(7.9) - 0.049, 2.25], [side * 7.9, wy(7.9) - 0.12, 3.1], 0.013, metal);
+    // The tailplane's root rib is inside the fin. It ended 0.19 m out, 11 cm clear of the fin
+    // skin on each side.
     wing(
       d,
       [
-        [side * 0.19, 3.04, -5.2, -6.25, 0.095],
+        [side * 0.02, 3.04, -5.2, -6.25, 0.095],
         [side * 3.06, 3.04, -5.2, -6.25, 0.09],
         [side * 3.145, 3.04, -5.36, -6.23, 0.065],
       ],
@@ -972,9 +1189,13 @@ export function buildTwinOtter(s) {
     }
     gd.finish();
   }
-  d.rod([0, 3.03, 3.1], [0, 3.38, 2.98], 0.02, dark);
-  d.rod([0, 2.88, -2.6], [0, 3.18, -2.8], 0.016, dark);
-  d.rod([0, 3.18, -2.8], [0, 5.77, -6.37], 0.003, dark);
+  // Both antenna masts stand 3 cm in the roof skin, the aerial wire still on the aft mast's tip.
+  // They were drawn 9 and 12 cm above the roof, on nothing.
+  const mastFront = sample(3.1, 3) - 0.03,
+    mastAft = sample(-2.6, 3) - 0.03;
+  d.rod([0, mastFront, 3.1], [0, mastFront + 0.35, 2.98], 0.02, dark);
+  d.rod([0, mastAft, -2.6], [0, mastAft + 0.3, -2.8], 0.016, dark);
+  d.rod([0, mastAft + 0.3, -2.8], [0, 5.77, -6.37], 0.003, dark);
   d.finish();
   const { stations: controlStations, ...interior } = twinOtterCockpit(
     root,

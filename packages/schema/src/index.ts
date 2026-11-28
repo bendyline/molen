@@ -1,5 +1,6 @@
 import './pack';
 import './source-bundle';
+import './controllers';
 
 export * from './actuators';
 export * from './aircraft';
@@ -100,6 +101,31 @@ export {
   registerRenderableKind,
   unregisterComponent,
 } from './components';
+export type {
+  ControllerControl,
+  ControllerControlType,
+  ControllerDescriptor,
+  ControllerHidUsage,
+  ControllerKind,
+  ControllerLayout,
+  ControllerMatch,
+  ControllerRole,
+  InputControlBinding,
+  InputControlCalibration,
+  InputDeviceSettings,
+  InputModeSettings,
+  InputSettings,
+} from './controllers';
+export {
+  CONTROLLER_ROLES,
+  controllerControlReadsAxis,
+  controllerControlSchema,
+  controllerDescriptorIssues,
+  controllerDescriptorSchema,
+  controllerLayoutSchema,
+  inputSettingsIssues,
+  inputSettingsSchema,
+} from './controllers';
 export type { EnvironmentPresetName, EnvironmentPresetValues } from './environment-presets';
 export {
   ENVIRONMENT_PRESET_NAMES,
@@ -119,7 +145,13 @@ export type {
   GlassSurfaceState,
 } from './glass';
 export { glassImpactSchema, glassSchema, glassStateSchema, glassSurfaceSchema } from './glass';
-export type { GamepadAxisBinding, GamepadButtonBinding, InputDevice, InputProfile } from './input';
+export type {
+  GamepadAxisBinding,
+  GamepadButtonBinding,
+  InputDevice,
+  InputHatDirection,
+  InputProfile,
+} from './input';
 export { inputProfileIssues, inputProfileSchema } from './input';
 export type {
   ValidationFailure,

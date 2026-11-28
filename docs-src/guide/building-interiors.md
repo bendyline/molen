@@ -216,9 +216,11 @@ From the air those are the largest. Once the position passed to `updateInteriors
 the buildings (within 25 m of the ground, or among the interiors already registered) and moving
 at a walk, the tiles within 90 m of it are regenerated with their
 buildings queued nearest first, and again each 36 m it moves, so the houses round a walker
-(148 of them in that tile, out to 140 m) are the ones with doors. Nothing is regenerated while the
-viewer is inside a building or travelling faster than 10 m/s, and the tile on screen stays
-until its replacement is ready. `viewerFocus: false` on the renderers keeps a tile's first
+(148 of them in that tile, out to 140 m) are the ones with doors. Faster than 10 m/s the
+viewer is driving: the buildings are then chosen round a point four seconds ahead of them and
+again every six seconds of travel, so the street a car is coming to is the detailed one; past
+34 m/s nothing is chosen. Nothing is regenerated while the viewer is inside a building, and the
+tile on screen stays until its replacement is ready. `viewerFocus: false` on the renderers keeps a tile's first
 choice; World Explorer accepts `?focus=0`, and frozen captures (`?freeze`) never regenerate.
 
 Defaults are a 65 m load distance, 90 m release distance, 12 resident interiors and a 16 MiB

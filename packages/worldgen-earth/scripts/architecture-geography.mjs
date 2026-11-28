@@ -18,7 +18,8 @@ const groups = {
   germany: 'DE',
   alps: 'CH AT LI',
   italy: 'IT SM VA',
-  iberia: 'ES PT AD',
+  iberia: 'ES AD',
+  portugal: 'PT',
   greece: 'GR CY',
   eastern_europe: 'PL CZ RO UA BG RS SK HU BY MD XK AL MK',
   adriatic: 'HR BA SI ME',
@@ -32,7 +33,8 @@ const groups = {
   east_africa: 'KE TZ UG ET SO SOL ER DJ RW BI SS',
   south_africa: 'ZA NA BW LS SZ ZW ZM MW MZ AO',
   madagascar: 'MG',
-  south_asia: 'IN BD NP BT LK PK AF MV',
+  south_asia: 'IN BD NP BT PK AF MV',
+  sri_lanka: 'LK',
   china: 'CN',
   korea: 'KR KP',
   taiwan: 'TW',
@@ -91,6 +93,9 @@ export const additionalArchitectureRegions = [
   ['central_america', 'Central American regional envelope'],
   ['melanesia', 'Melanesian regional envelope'],
   ['remote_islands', 'Remote island fallback'],
+  // Countries whose building differs from the neighbours they were grouped with.
+  ['portugal', 'Portugal'],
+  ['sri_lanka', 'Sri Lanka'],
 ];
 export function architectureRegionForCountry(country) {
   const id =

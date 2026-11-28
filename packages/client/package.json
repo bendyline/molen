@@ -88,6 +88,14 @@
     "./console": {
       "types": "./dist/console.d.mts",
       "default": "./dist/console.mjs"
+    },
+    "./controllers": {
+      "types": "./dist/controllers.d.mts",
+      "default": "./dist/controllers.mjs"
+    },
+    "./controllers/database": {
+      "types": "./dist/controllers-database.d.mts",
+      "default": "./dist/controllers-database.mjs"
     }
   },
   "files": [
@@ -97,7 +105,8 @@
   "scripts": {
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.vite.json",
-    "lint": "biome check src",
+    "lint": "biome check src scripts controllers",
+    "controllers": "node scripts/build-controllers.mjs",
     "test:unit": "vitest run --passWithNoTests"
   },
   "dependencies": {

@@ -43,13 +43,16 @@ type in one of about 40 families by its spec (propulsion, reheat, engine count, 
 powertrain), and lists the type ids so driven, parked and traffic copies share a voice. Rerun it
 after adding vehicle or aircraft types; `--list` prints each type's family. Several voices stand
 in for aircraft no CC0 recording exists of: the Black Hawk and the Chinook are medium and
-two-blade helicopter recordings pitched down, the Osprey a large turboprop with rotor buzz, and
-jets are a recorded idle, thrust or afterburner under generated whine and roar.
+two-blade helicopter recordings pitched down, the Osprey a large turboprop (no rotor yet), and
+jets are a recorded idle, thrust or afterburner under generated whine and roar. Light turboprops
+(the PT6 singles and twins and the OV-10) share a Twin Commander recording, whose Garrett TPE331
+descends from the OV-10's T76; large ones (ATR 72, Q400, C-130J, A400M) an ATR 72. Turboprops
+carry no generated whine: on top of a recording it made them sound like jets.
 
 ## Generated sounds
 
 `tools/synth.mjs` writes the loops no recording does well: turbine whine, jet roar and reheat,
-propeller buzz, airflow and body wind, tire and runway rumble, stall and gear horns, electric
+airflow and body wind, tire and runway rumble, stall and gear horns, electric
 drive whine and warning hum, traction hum and bicycle tires. Each is computed from a fixed seed,
 is exactly 2^18 samples long and periodic by construction, so it loops with no crossfade
 (`"periodic": true`). Their origins in `sources.json` carry `"synth": "<recipe>"`; `fetch.mjs`
@@ -72,6 +75,20 @@ replays an engine "spooling down" every few seconds. `tools/drift.mjs` measures 
 spectral centroid, level; generated loops stay within about 180 cents and 1.5 dB), and
 `window <origin> <seconds>` finds the steadiest stretch of a recording, ignoring quiet parts. A
 recipe's clip reads `duration + crossfade` seconds from `start`, so search for that length.
+
+When the only recordings are pass-bys, cut where the pitch holds: on the approach, while the
+aircraft is still far off and closing at a steady speed, or after it has passed. The level still
+rises or falls there; a clip's `"evenLevel": <seconds>` evens that out with a slow automatic gain
+before the loop is joined. It does nothing for pitch, so check the propeller or blade tone with a
+spectrogram first: a "steady" glide reading means little when `match` is low.
+
+An outside engine voice needs a recording made outside. Many "engine" recordings are made in the
+cockpit, and the description often does not say so. Compare a candidate's octave-band balance
+and spectrogram with a known cabin recording of a similar aircraft. The cabin loses the top
+octave: the two cockpit Cessna recordings sit 35–41 dB below their loudest band at 8 kHz, while
+the outside run-up keeps 28 dB and shows propeller harmonic lines to the top of its spectrogram.
+The 2026-11 Cessna "exterior" matched the cabin recording band for band, and a generated buzz
+layered on it was its only mid-range sound.
 
 ## World soundscape (tag-based fallback)
 

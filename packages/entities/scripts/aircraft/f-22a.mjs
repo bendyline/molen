@@ -489,6 +489,22 @@ export function buildF22A(s) {
       paint,
       false,
     );
+    // The body's chine is carried out to the inboard end of the flaperon, back to the tail's
+    // leading edge. The body narrows onto the boom from z -2.9 while the wing root runs straight,
+    // which left a wedge of sky up to 0.28 m wide between the body and the flaperon's end.
+    loft(
+      d,
+      [-2.3, -3.9].map((z) => ({
+        z,
+        points: [
+          [side * 1.6, 2.135],
+          [side * 2.165, 2.135],
+          [side * 2.165, 2.085],
+          [side * 1.6, 2.085],
+        ],
+      })),
+      paint,
+    );
     // Diamond all-moving horizontal tail. Manufacturer independent span 29ft.
     const pivot = [side * 1.6, 2.12, -4.6],
       tg = group(root, `F22-stabilator-${side}`, pivot),
@@ -509,19 +525,42 @@ export function buildF22A(s) {
       ]),
       paint,
     );
-    sheet(
-      td,
-      [
-        [1.85, -4.2],
-        [2.98, -4.2],
-        [4.1, -5.5],
-        [4.1, -6.45],
-        [3.05, -6.78],
-        [1.85, -5.5],
-      ].map(([x, z]) => [side * x - pivot[0], 0.045, z - pivot[2]]),
-      upper,
-      [0, 1, 0],
-    );
+    // Darker panel on the upper skin, laid on the tail's own section and bending at its two
+    // ridges. As one flat sheet 4.5 cm above the mid-plane it hung 2 to 4 cm over the thin
+    // outer panel, a slit of sky under it seen edge-on.
+    const tailAt = (x) => {
+        const k = x < tail[1][0] ? 0 : 1,
+          f = (x - tail[k][0]) / (tail[k + 1][0] - tail[k][0]);
+        return tail[k].map((v, n) => v + (tail[k + 1][n] - v) * f);
+      },
+      panelRow = ([x, front, rear]) => {
+        const [, , le, te, h] = tailAt(x),
+          quarter = (le - te) / 4;
+        return [front, le - quarter, te + quarter, rear].map((edge) => {
+          const z = Math.min(front, Math.max(rear, edge)),
+            s = (le - z) / (le - te),
+            crest =
+              s < 0.25 ? s / 0.25 : s < 0.75 ? 1 - 0.96 * (s - 0.25) : (0.52 * (1 - s)) / 0.25;
+          return [side * x - pivot[0], h * crest + 0.003, z - pivot[2]];
+        });
+      },
+      panelRows = [
+        [1.85, -4.2, -5.5],
+        [2.98, -4.2, -6.705],
+        [3.05, -4.281, -6.78],
+        [4.1, -5.5, -6.45],
+      ].map(panelRow);
+    for (let i = 0; i < panelRows.length - 1; i++)
+      for (let k = 0; k < 3; k++)
+        quad(
+          td,
+          panelRows[i][k],
+          panelRows[i + 1][k],
+          panelRows[i + 1][k + 1],
+          panelRows[i][k + 1],
+          upper,
+          [0, 1, 0],
+        );
     td.finish();
     bindings.push({
       node: tg.name,
@@ -537,14 +576,28 @@ export function buildF22A(s) {
     const fd = detailKit(fg, fg.name);
     // Airfoil-section fin (about 4 % thick at the root) so it still reads edge-on from
     // ahead and behind; the hinge line is the fixed fin's trailing edge.
+    // The root runs 10 cm on down into the body: toward its trailing edge the fin's foot stood
+    // up to 4 cm above the falling deck.
     finSlab(
       fd,
       [
+        [-0.1, 0.05, -3.84, 0.086],
         [0, 0, -3.84, 0.085],
         [0.14, -0.07, -3.84, 0.082],
         [height, -1.35, -2.13, 0.022],
       ],
       paint,
+    );
+    // The fin's fixed foot runs on aft under the rudder, down into the boom. The rudder's lower
+    // edge used to stand 12 to 25 cm above the boom with sky under it from the side.
+    finSlab(
+      fd,
+      [
+        [-0.2, -3.8, -4.34, 0.03],
+        [0.125, -3.8, -4.34, 0.03],
+      ],
+      paint,
+      true,
     );
     const rg = group(fg, `F22-rudder-${side}`, [0, 0.14, -3.84]),
       rd = detailKit(rg, rg.name);
@@ -708,18 +761,25 @@ export function buildF22A(s) {
     };
     return [x, height(a) + (height(b) - height(a)) * t + 0.01, z];
   };
+  // Edges and patches drawn on the upper skin itself, a few millimetres proud. They had fixed
+  // heights: the spine sawteeth and dark patches stood 4 to 10 cm above the sloping deck with
+  // their shadows under them, and the chevron by each fin root lay 5 to 14 cm inside the body.
+  const onTop = (x, z, lift) => {
+    const p = topPoint(x, z);
+    return [p[0], p[1] - 0.01 + lift, p[2]];
+  };
   for (const side of [-1, 1]) {
     outline(
       d,
       [
-        [side * 0.28, 2.705, 5.35],
-        [side * 0.44, 2.7, 5.18],
-        [side * 0.28, 2.69, 5.01],
-        [side * 0.44, 2.69, 4.84],
-        [side * 0.28, 2.68, 4.67],
-        [side * 0.44, 2.68, 4.5],
-        [side * 0.28, 2.67, 4.33],
-      ],
+        [0.28, 5.35],
+        [0.44, 5.18],
+        [0.28, 5.01],
+        [0.44, 4.84],
+        [0.28, 4.67],
+        [0.44, 4.5],
+        [0.28, 4.33],
+      ].map(([x, z]) => onTop(side * x, z, 0.002)),
       0.004,
       dark,
       false,
@@ -727,23 +787,23 @@ export function buildF22A(s) {
     sheet(
       d,
       [
-        [side * 0.38, 2.674, 3.4],
-        [side * 0.58, 2.66, 3.16],
-        [side * 0.43, 2.655, 2.96],
-        [side * 0.23, 2.65, 3.16],
-      ],
+        [0.38, 3.4],
+        [0.58, 3.16],
+        [0.43, 2.96],
+        [0.23, 3.16],
+      ].map(([x, z]) => onTop(side * x, z, 0.003)),
       dark,
       [0, 1, 0],
     );
     outline(
       d,
       [
-        [side * 0.19, 2.65, 2.7],
-        [side * 0.33, 2.65, 2.58],
-        [side * 0.18, 2.65, 2.45],
-        [side * 0.33, 2.65, 2.32],
-        [side * 0.18, 2.65, 2.19],
-      ],
+        [0.19, 2.7],
+        [0.33, 2.58],
+        [0.18, 2.45],
+        [0.33, 2.32],
+        [0.18, 2.19],
+      ].map(([x, z]) => onTop(side * x, z, 0.002)),
       0.004,
       paint,
       false,
@@ -781,10 +841,10 @@ export function buildF22A(s) {
     outline(
       d,
       [
-        [side * 1.25, 2.4, -3.9],
-        [side * 1.45, 2.35, -4.1],
-        [side * 1.25, 2.32, -4.3],
-      ],
+        [1.25, -3.9],
+        [1.45, -4.1],
+        [1.25, -4.3],
+      ].map(([x, z]) => onTop(side * x, z, 0.003)),
       0.007,
       paint,
       false,
