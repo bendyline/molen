@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sviyazhsk_assumption_monastery",
+  "kind": "static-structure",
+  "title": "Sviyazhsk Assumption Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sviyazhsk_assumption_monastery",
+        "output": "assets/places/v1/v1f/sviyazhsk_assumption_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:42252e53e078dc93e62d216ed60e51aaedb42fecfde04b2056b6f33021c96df0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sviyazhsk_assumption_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sviyazhsk-assumption-model",
+        "path": "models/sviyazhsk-assumption-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

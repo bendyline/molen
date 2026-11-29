@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Pikku Mustasaari Northern Ramparts, Suomenlinna",
+  "seed": "suomenlinna_pikku_mustasaari_ramparts",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-38.72943413520001, 153.94334512000003, -78.98623702540002],
+    "lookAt": [79.0020165, 1.853198, 33.839736499999994],
+    "fov": 54
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.suomenlinna_pikku_mustasaari_ramparts",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.49, 0.75, -0.43],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -3.8740710000000003, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [682, 1.18, 682] },
+          "materialRef": "palette:#8e9572",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

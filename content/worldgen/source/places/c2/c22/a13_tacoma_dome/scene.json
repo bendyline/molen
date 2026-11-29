@@ -1,63 +1,19 @@
 {
   "format": "molen/scene@3",
-  "name": "Tacoma Dome asset preview",
-  "seed": "molen.worldgen.structure.a13_tacoma_dome",
+  "name": "Tacoma Dome",
+  "seed": "a13_tacoma_dome",
   "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": { "mode": "fixed", "position": [-166, 64, -228], "lookAt": [3, 13, -27], "fov": 40 },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": {
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ]
-        },
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.a13_tacoma_dome",
-          "shadows": {
-            "cast": true,
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": {
-          "pos": [
-            0,
-            -0.14,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            145,
-            0.2,
-            135
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#777b72",
-          "shadows": {
-            "receive": true
-          }
+          "shadows": { "cast": true, "receive": true }
         }
       }
     },
@@ -65,17 +21,9 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": {
-            "sky": "#dce5ed",
-            "ground": "#6c7473",
-            "intensity": 1.15
-          },
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
           "sun": {
-            "direction": [
-              -8,
-              14,
-              9
-            ],
+            "direction": [-0.62, 0.77, -0.41],
             "color": "#fff1d3",
             "intensity": 2.2,
             "castShadow": true
@@ -86,23 +34,19 @@
           "shadows": "high"
         }
       }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.62, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [492, 1.18, 492] },
+          "materialRef": "palette:#747b70",
+          "shadows": { "receive": true }
+        }
+      }
     }
-  ],
-  "camera": {
-    "mode": "fixed",
-    "position": [
-      76.57,
-      36.800000000000004,
-      123.5
-    ],
-    "lookAt": [
-      0,
-      21.16,
-      0
-    ],
-    "fov": 42
-  },
-  "physics": {
-    "engine": "none"
-  }
+  ]
 }

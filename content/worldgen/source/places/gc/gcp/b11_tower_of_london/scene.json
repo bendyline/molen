@@ -1,63 +1,24 @@
 {
   "format": "molen/scene@3",
-  "name": "Tower of London asset preview",
-  "seed": "molen.worldgen.structure.b11_tower_of_london",
+  "name": "Tower of London",
+  "seed": "b11_tower_of_london",
   "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-295.35273980371915, 28.720000000000002, 230.77078175855405],
+    "lookAt": [-22, 16.650000000000002, 9],
+    "fov": 48
+  },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": {
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ]
-        },
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.b11_tower_of_london",
-          "shadows": {
-            "cast": true,
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": {
-          "pos": [
-            0,
-            -0.14,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            140,
-            0.2,
-            138
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#777b72",
-          "shadows": {
-            "receive": true
-          }
+          "shadows": { "cast": true, "receive": true }
         }
       }
     },
@@ -65,17 +26,9 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": {
-            "sky": "#dce5ed",
-            "ground": "#6c7473",
-            "intensity": 1.15
-          },
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
           "sun": {
-            "direction": [
-              -8,
-              14,
-              9
-            ],
+            "direction": [-0.59, 0.79, -0.43],
             "color": "#fff1d3",
             "intensity": 2.2,
             "castShadow": true
@@ -86,23 +39,19 @@
           "shadows": "high"
         }
       }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.62, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [768, 1.18, 768] },
+          "materialRef": "palette:#777f73",
+          "shadows": { "receive": true }
+        }
+      }
     }
-  ],
-  "camera": {
-    "mode": "fixed",
-    "position": [
-      70.67999999999999,
-      30.400000000000002,
-      114
-    ],
-    "lookAt": [
-      0,
-      17.48,
-      0
-    ],
-    "fov": 42
-  },
-  "physics": {
-    "engine": "none"
-  }
+  ]
 }

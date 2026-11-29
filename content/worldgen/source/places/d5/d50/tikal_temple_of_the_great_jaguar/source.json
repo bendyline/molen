@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tikal_temple_of_the_great_jaguar",
+  "kind": "static-structure",
+  "title": "Temple of the Great Jaguar, Tikal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tikal_temple_of_the_great_jaguar",
+        "output": "assets/places/d5/d50/tikal_temple_of_the_great_jaguar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d06e53e351b3eb46a168d5f731efdd3162d1fde2c17e2a137defc0b4fb27a66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tikal_temple_of_the_great_jaguar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple",
+        "path": "models/temple.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

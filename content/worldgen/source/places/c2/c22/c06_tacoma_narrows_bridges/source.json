@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
         "output": "assets/places/c2/c22/c06_tacoma_narrows_bridges/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:21c479b40b2bff88a5cff1d2ff6f1461bf1cd6a835fc2fdb0715fc129cf6c2c4"
+        "sha256": "sha256:ac826c72fcc3c59fda393dd7bb567be5c23643501534e2959cd651a6b960ee6c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "c06_tacoma_narrows_bridges",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

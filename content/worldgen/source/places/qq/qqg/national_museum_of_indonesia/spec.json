@@ -1,0 +1,498 @@
+{
+  "id": "national_museum_of_indonesia",
+  "planId": "national_museum_of_indonesia",
+  "title": "National Museum of Indonesia",
+  "assetId": "molen.worldgen.structure.national_museum_of_indonesia",
+  "category": "museum",
+  "mapFeatureId": "relation/9123397",
+  "wikidataId": "Q1467125",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.8216667,
+    "latitude": -6.1761111
+  },
+  "visualBrief": "Indonesia’s National Museum on Merdeka Barat, with the white Gedung Gajah colonnade, open Arca court, bronze elephant fountain and taller Gedung Arca wing.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/qq/qqg/national_museum_of_indonesia/models/national-museum-of-indonesia-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Front_facade_-_National_Museum_Indonesia,_Jakarta_(2025)_-_img_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tampak_depan_Gedung_Arca_Museum_Nasional.jpg",
+    "https://tajria.com/20225647",
+    "https://www.museumnasional.or.id/tentang-kami/profil/",
+    "https://www.openstreetmap.org/relation/9123397"
+  ],
+  "geographicProposal": {
+    "id": "national-museum-of-indonesia",
+    "title": "National Museum of Indonesia",
+    "asset": "molen.worldgen.structure.national_museum_of_indonesia",
+    "anchor": [
+      106.8216667,
+      -6.1761111
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 10.059931,
+    "bounds": [
+      106.82086022881143,
+      -6.176730467234032,
+      106.82258843924608,
+      -6.175557033440741
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1467125",
+      "names": [
+        "National Museum of Indonesia",
+        "Museum Nasional Indonesia",
+        "Museum Nasional",
+        "Museum Gajah"
+      ],
+      "maxDistance": 155
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -86.745797,
+          -15.907553
+        ],
+        [
+          -85.096763,
+          -15.907553
+        ],
+        [
+          -62.253777,
+          -57.374038
+        ],
+        [
+          3.585818,
+          -54.067852
+        ],
+        [
+          3.851434,
+          -59.678349
+        ],
+        [
+          73.210442,
+          -56.29424
+        ],
+        [
+          71.063379,
+          -12.334198
+        ],
+        [
+          66.503635,
+          -12.556837
+        ],
+        [
+          66.127346,
+          -4.68655
+        ],
+        [
+          65.751056,
+          2.905439
+        ],
+        [
+          71.174052,
+          3.161474
+        ],
+        [
+          69.834904,
+          30.468153
+        ],
+        [
+          69.513951,
+          37.247513
+        ],
+        [
+          69.159796,
+          44.305174
+        ],
+        [
+          68.06413,
+          66.94758
+        ],
+        [
+          -39.953091,
+          61.67103
+        ],
+        [
+          -39.776014,
+          57.997483
+        ],
+        [
+          -53.045752,
+          57.35183
+        ],
+        [
+          -51.407786,
+          23.978223
+        ],
+        [
+          -74.394647,
+          22.865028
+        ],
+        [
+          -73.22151,
+          2.259786
+        ],
+        [
+          -87.254894,
+          1.836772
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -2.553497,
+          23.661797
+        ],
+        [
+          38.035988,
+          24.390915
+        ],
+        [
+          37.460979,
+          46.26679
+        ],
+        [
+          -3.141769,
+          45.553482
+        ]
+      ],
+      "additionalOutlines": [
+        [
+          [
+            78.084076,
+            48.796615
+          ],
+          [
+            79.175465,
+            26.313088
+          ],
+          [
+            99.151944,
+            27.282781
+          ],
+          [
+            98.060555,
+            49.766307
+          ]
+        ]
+      ],
+      "preservePaving": true,
+      "minHeight": -7.128471,
+      "basis": "Level the photographed museum sculpture court and reflecting-pool forecourt where the elevation grid includes higher returns. Preserve the city street and paving."
+    },
+    "source": "https://www.openstreetmap.org/relation/9123397",
+    "note": "The PMTiles museum multipolygon fixes both wings and the sculpture court. The photographed street frontage faces Jalan Medan Merdeka Barat.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6c99f236a5b0b53da8e1122bdabc1ab3c816e140722f23b6d6ab54413fe2aa18"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.94
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.74
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.84
+      },
+      "water": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3
+      }
+    },
+    "errorMeters": 0.65,
+    "module": "content/worldgen/source/places/qq/qqg/national_museum_of_indonesia/models/national-museum-of-indonesia-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.74
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.84
+          },
+          "water": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.74
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.84
+          },
+          "water": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.078
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.74
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.84
+          },
+          "water": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 6.878989,
+    "scale": 1,
+    "focus": {
+      "center": [
+        45.949407,
+        5.961529,
+        7.069503
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "gedung-gajah-and-gedung-arca",
+      "position": [
+        190.904977,
+        12.961529,
+        32.12709
+      ],
+      "lookAt": [
+        45.949407,
+        5.961529,
+        7.069503
+      ],
+      "fov": 56
+    },
+    {
+      "name": "elephant-fountain-and-doric-portico",
+      "position": [
+        111.319102,
+        -0.238471,
+        42.280339
+      ],
+      "lookAt": [
+        70.512775,
+        -0.738471,
+        37.295998
+      ],
+      "fov": 55
+    },
+    {
+      "name": "open-sculpture-court-and-glazed-link",
+      "position": [
+        -9.480331,
+        55.961529,
+        76.463626
+      ],
+      "lookAt": [
+        34.18659,
+        -5.038471,
+        22.517355
+      ],
+      "fov": 54
+    },
+    {
+      "name": "modern-wing-facade-and-stepped-roof",
+      "position": [
+        156.6345,
+        16.961529,
+        -45.625945
+      ],
+      "lookAt": [
+        63.869975,
+        13.961529,
+        -32.1077
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "Exterior. Subdivisions of the single mapped campus footprint, roof heights, furnishings, and the forecourt sculpture are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -87.25489044189453,
+      -7.60577917098999,
+      -59.678348541259766
+    ],
+    "max": [
+      98.1575927734375,
+      32.741764068603516,
+      66.94757843017578
+    ]
+  },
+  "size": [
+    185.41248321533203,
+    40.347543239593506,
+    126.62592697143555
+  ],
+  "mesh": {
+    "triangles": 8559,
+    "vertices": 17351,
+    "materials": 7,
+    "bytes": 731452,
+    "sha256": "sha256:5922802ef4eb399166a15ccb48bfc32a285b9edf16bbb9772c75c538aff3fe10"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

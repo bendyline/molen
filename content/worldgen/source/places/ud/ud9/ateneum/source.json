@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ateneum",
+  "kind": "static-structure",
+  "title": "Ateneum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ateneum",
+        "output": "assets/places/ud/ud9/ateneum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa25a86022f07620c15556dbdcf8cc736f523249d1a3e893f02aa28e4fe0200c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ateneum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ateneum-model",
+        "path": "models/ateneum-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "200 Vesey Street",
+  "seed": "200_vesey_street",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-214.997692, 126.39428400000001, -182.330941],
+    "lookAt": [-11.777052, 108.36228399999999, -1.199501],
+    "fov": 58
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.200_vesey_street",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.429716, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [694.2320000000001, 1.18, 694.2320000000001] },
+          "materialRef": "palette:#a9a599",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

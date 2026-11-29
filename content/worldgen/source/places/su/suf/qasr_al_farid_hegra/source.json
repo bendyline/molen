@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.qasr_al_farid_hegra",
+  "kind": "static-structure",
+  "title": "Qasr al-Farid",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.qasr_al_farid_hegra",
+        "output": "assets/places/su/suf/qasr_al_farid_hegra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e3b0dffbfd38a88b8998219edcadcc2a1c8146655593b64c0172f79de83b41f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "qasr_al_farid_hegra",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "qasr-al-farid-carved-sandstone-monolith-model",
+        "path": "models/qasr-al-farid-carved-sandstone-monolith-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

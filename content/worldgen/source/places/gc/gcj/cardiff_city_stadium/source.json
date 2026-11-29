@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cardiff_city_stadium",
+  "kind": "static-structure",
+  "title": "Cardiff City Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cardiff_city_stadium",
+        "output": "assets/places/gc/gcj/cardiff_city_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc7f612f9526d7944f544daa828f35305954367c75bf550d02d0c04b81b0a82b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cardiff_city_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cardiff-model",
+        "path": "models/cardiff-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

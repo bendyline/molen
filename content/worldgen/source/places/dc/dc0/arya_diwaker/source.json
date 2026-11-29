@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arya_diwaker",
+  "kind": "static-structure",
+  "title": "Arya Diwaker",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arya_diwaker",
+        "output": "assets/places/dc/dc0/arya_diwaker/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e54d2019d656ea537d97780a8de3ddf71b4f096057aadcd0a5f5c5ab82846e88"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arya_diwaker",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "arya-diwaker-copper-cupolas-and-open-galleries-model",
+        "path": "models/arya-diwaker-copper-cupolas-and-open-galleries-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

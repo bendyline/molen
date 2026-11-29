@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.a13_tacoma_dome",
         "output": "assets/places/c2/c22/a13_tacoma_dome/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:461e0c0ab1d0cb669622f320fb513d2732bf9efe26ef30d0bdde690346f361c8"
+        "sha256": "sha256:9cab31e60a6df602ebf7238decfd672cbe217ad79c4d51fdb3512338c5387d91"
+      }
+    ],
+    "generators": [
+      {
+        "id": "a13_tacoma_dome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "tacoma-dome",
+        "path": "models/tacoma-dome.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

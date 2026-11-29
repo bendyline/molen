@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castel_dell_ovo",
+  "kind": "static-structure",
+  "title": "Castel dell'Ovo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castel_dell_ovo",
+        "output": "assets/places/sr/sr6/castel_dell_ovo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b0be631feb6d6211e50caa6abcc7ecd95e76965da1de473bfb43b28c77e0d03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castel_dell_ovo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "castel-dell-ovo-maritime-fortress-model",
+        "path": "models/castel-dell-ovo-maritime-fortress-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

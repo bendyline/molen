@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hiroshima_castle",
+  "kind": "static-structure",
+  "title": "Hiroshima Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hiroshima_castle",
+        "output": "assets/places/wy/wyn/hiroshima_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:faa71e67f819c0ab9ecc3cd8d4005f9b1f1b49094769d2e558d95eb798820e88"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hiroshima_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hiroshima-castle-model",
+        "path": "models/hiroshima-castle-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

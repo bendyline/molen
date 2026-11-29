@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_hopken_and_ekeblad",
+  "kind": "static-structure",
+  "title": "Bastion Höpken and Ekeblad Pavilion, Suomenlinna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_hopken_and_ekeblad",
+        "output": "assets/places/ud/ud9/suomenlinna_hopken_and_ekeblad/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4aec9962d045daa08545a77decd6152987e918e043b0154963a153baa15c14a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_hopken_and_ekeblad",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-hopken-and-ekeblad-model",
+        "path": "models/suomenlinna-hopken-and-ekeblad-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

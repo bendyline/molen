@@ -1,0 +1,278 @@
+{
+  "id": "wanar_stone_circles",
+  "planId": "wanar_stone_circles",
+  "title": "Wanar Stone Circles",
+  "assetId": "molen.worldgen.structure.wanar_stone_circles",
+  "category": "archaeological-site",
+  "mapFeatureId": "way/443987145",
+  "wikidataId": "Q2946554",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -15.617693066596985,
+    "latitude": 13.856416507299485
+  },
+  "visualBrief": "The surviving laterite monuments of Wanar, Senegal. Twenty-one surveyed rings include the southwestern double ring, weathered standing and fallen monoliths, eastern frontal rows and the four documented lyre stones at Monument XVIII.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ed/edk/wanar_stone_circles/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1226/",
+    "https://whc.unesco.org/en/list/1226/maps",
+    "https://whc.unesco.org/uploads/nominations/1226.pdf#page=179",
+    "https://whc.unesco.org/uploads/nominations/1226.pdf#page=177",
+    "https://sepsen.cnrs.fr/la-necropole-megalithique-de-wanar/",
+    "https://archeologie.culture.gouv.fr/fr/wanar",
+    "https://www.openstreetmap.org/way/443987145"
+  ],
+  "geographicProposal": {
+    "id": "wanar-stone-circles",
+    "title": "Wanar Stone Circles",
+    "asset": "molen.worldgen.structure.wanar_stone_circles",
+    "anchor": [
+      -15.617693066596985,
+      13.856416507299485
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 26,
+    "bounds": [
+      -15.618150104815477,
+      13.855834535631816,
+      -15.617241695184475,
+      13.85698746573486
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q2946554",
+      "names": [
+        "Wanar Stone Circles",
+        "Wanar Stone Circles",
+        "Stone Circles of Wanar",
+        "Cercles de Pierres de Wanar"
+      ],
+      "maxDistance": 24
+    },
+    "source": "https://www.openstreetmap.org/way/443987145",
+    "note": "Wanar is anchored at the named archive POI. The surviving stone groups register from their historical survey through the mapped south gate. The southwest visitor shelter, paths and natural grade remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:17a0a9406edaccdb2377dbd8c101c0835e4922c804abf91c6fb38a18ca515b06"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "laterite": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98
+      },
+      "weathered": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 2.1,
+    "module": "content/worldgen/source/places/ed/edk/wanar_stone_circles/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "laterite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.55
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "laterite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.125
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "laterite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.048
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.7,
+        -20
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "wanar-surveyed-necropolis-overview",
+      "position": [
+        84,
+        71,
+        99
+      ],
+      "lookAt": [
+        -3,
+        1,
+        -22
+      ],
+      "fov": 46
+    },
+    {
+      "name": "monument-xviii-four-lyre-stones",
+      "position": [
+        7.4122125,
+        2.031225,
+        -47.4741875
+      ],
+      "lookAt": [
+        2.2322124999999997,
+        0.43122499999999997,
+        -51.454187499999996
+      ],
+      "fov": 51
+    },
+    {
+      "name": "northern-squat-slabs-and-lyre-row",
+      "position": [
+        9.295462222222223,
+        3.9911672222222228,
+        -45.65710500000001
+      ],
+      "lookAt": [
+        0.39546222222222216,
+        0.22116722222222224,
+        -51.10710500000001
+      ],
+      "fov": 53
+    },
+    {
+      "name": "monument-i-double-ring-and-southwest-stones",
+      "position": [
+        -25.864612666666666,
+        3.657174333333333,
+        0.9458526666666636
+      ],
+      "lookAt": [
+        -33.364612666666666,
+        -0.29282566666666665,
+        -8.804147333333336
+      ],
+      "fov": 54
+    },
+    {
+      "name": "southern-frontal-stones-and-weathered-ring",
+      "position": [
+        11.293982352941178,
+        2.948778823529412,
+        1.8801711764705882
+      ],
+      "lookAt": [
+        5.443982352941178,
+        0.7187788235294117,
+        8.880171176470588
+      ],
+      "fov": 55
+    },
+    {
+      "name": "north-up-plan-and-shelter-clearance",
+      "position": [
+        0,
+        113,
+        -18
+      ],
+      "lookAt": [
+        0,
+        0,
+        -19
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The native site and named PMTiles point identify Wanar. The 2005 plan locates 21 ring groups and connects to the mapped southern gate through five control rings. The survey-to-survey residual reaches 4.04 m and the historical perimeter differs from the modern fence.",
+    "Stone centers, heights, lean, shapes, the four lyre profiles and which members show a crosspiece are visual approximations. Local grass, trees, shelter, fence, visitor paths and subsurface archaeology are outside the modeled scope.",
+    "The stone arrangement reflects extant or mapped fragments. Weathering and the relative distribution of squat and slender slabs draw on the numbered archaeological survey and field photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -38.844024658203125,
+      -1.3876800537109375,
+      -57.55209732055664
+    ],
+    "max": [
+      32.46357727050781,
+      1.4821467399597168,
+      12.610739707946777
+    ]
+  },
+  "size": [
+    71.30760192871094,
+    2.8698267936706543,
+    70.16283702850342
+  ],
+  "mesh": {
+    "triangles": 50832,
+    "vertices": 152472,
+    "materials": 2,
+    "bytes": 6101024,
+    "sha256": "sha256:5006e247952284918429e6d9ae86760f3fba5313a620797cd09feb773bc8489d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

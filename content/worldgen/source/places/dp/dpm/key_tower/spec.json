@@ -1,0 +1,397 @@
+{
+  "id": "key_tower",
+  "planId": "key_tower",
+  "title": "Key Tower",
+  "assetId": "molen.worldgen.structure.key_tower",
+  "category": "skyscraper",
+  "mapFeatureId": "way/122844679",
+  "wikidataId": "Q684027",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.693868,
+    "latitude": 41.50094
+  },
+  "visualBrief": "Cleveland’s granite tower uses repeating stone piers, four flanking pyramid shoulders and a tapering gray metal tip.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dp/dpm/key_tower/models/key-tower-granite-setbacks-and-spire-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://megaconstrucciones.net/?construccion=key-tower",
+    "https://www.openstreetmap.org/way/122844679"
+  ],
+  "geographicProposal": {
+    "id": "key-tower",
+    "title": "Key Tower",
+    "asset": "molen.worldgen.structure.key_tower",
+    "anchor": [
+      -81.693868,
+      41.50094
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 198.84091,
+    "bounds": [
+      -81.69429308882219,
+      41.50068613608452,
+      -81.69341541118237,
+      41.50141336424883
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q684027",
+      "names": [
+        "Key Tower",
+        "Key Tower",
+        "Society Center"
+      ],
+      "maxDistance": 166.8975
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -33.440573,
+          -27.629551
+        ],
+        [
+          0.058361,
+          -50.695074
+        ],
+        [
+          17.824968,
+          -23.388263
+        ],
+        [
+          23.227484,
+          -15.21739
+        ],
+        [
+          35.733307,
+          3.673542
+        ],
+        [
+          2.709595,
+          26.26022
+        ],
+        [
+          -0.591942,
+          21.66274
+        ],
+        [
+          -1.592408,
+          22.274996
+        ],
+        [
+          -3.526642,
+          21.874247
+        ],
+        [
+          -4.660504,
+          22.787064
+        ],
+        [
+          -19.58412,
+          0.556597
+        ],
+        [
+          -16.257571,
+          -2.79412
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/122844679",
+    "note": "The base and surveyed tower parts fix the major setbacks and the 289 m summit. The adjoining Marriott and historic Society for Savings Building keep their nearby footprints.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:19a8c1c90d658e03ff4f05987f8bcb23292a3222a713617119f2c2f85bb4663c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.56
+      },
+      "greenGlass": {
+        "slot": "window",
+        "graph": "window_grid_emerald",
+        "roughness": 0.54
+      },
+      "goldGlass": {
+        "slot": "window",
+        "graph": "window_grid_gold",
+        "roughness": 0.64
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.74
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 3.25,
+    "module": "content/worldgen/source/places/dp/dpm/key_tower/models/key-tower-granite-setbacks-and-spire-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.84
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.064
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 199.01095800000002,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.925897,
+        138.890048,
+        -11.977987
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "cleveland-granite-skyline-tower",
+      "position": [
+        239.83069699999996,
+        147.56004800000002,
+        -215.89638699999998
+      ],
+      "lookAt": [
+        1.925897,
+        138.890048,
+        -11.977987
+      ],
+      "fov": 58
+    },
+    {
+      "name": "tower-podium-and-facade",
+      "position": [
+        -69.074103,
+        12.170048,
+        65.022013
+      ],
+      "lookAt": [
+        1.925897,
+        57.970048000000006,
+        -11.977987
+      ],
+      "fov": 65
+    },
+    {
+      "name": "gray-pyramidal-crown",
+      "position": [
+        94.925897,
+        260.27004800000003,
+        -83.977987
+      ],
+      "lookAt": [
+        1.925897,
+        245.820048,
+        -11.977987
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Granite joint spacing and the stepped pyramid detail are photo-fitted. Signage and interiors are outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -33.53154373168945,
+      -5.102292060852051,
+      -50.78622817993164
+    ],
+    "max": [
+      35.82592010498047,
+      289.1700439453125,
+      26.351625442504883
+    ]
+  },
+  "size": [
+    69.35746383666992,
+    294.27233600616455,
+    77.13785362243652
+  ],
+  "mesh": {
+    "triangles": 2614,
+    "vertices": 5452,
+    "materials": 5,
+    "bytes": 231040,
+    "sha256": "sha256:4da5844d8f770021fc7072f7ddf442aaaf27c5d2b6c09d1b722f51ff2aa8beee"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

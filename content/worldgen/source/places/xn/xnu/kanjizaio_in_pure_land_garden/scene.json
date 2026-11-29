@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Kanjizaiō-in Garden",
+  "seed": "kanjizaio_in_pure_land_garden",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [79.64469793457944, 44.460563, 148.09282312149531],
+    "lookAt": [1.6446979345794406, -1.739437, 49.09282312149533],
+    "fov": 65
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.kanjizaio_in_pure_land_garden",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.45, 0.81, 0.42],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -2.139437, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [594, 1.18, 594] },
+          "materialRef": "palette:#a8a293",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

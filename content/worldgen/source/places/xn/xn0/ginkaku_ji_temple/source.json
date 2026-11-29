@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ginkaku_ji_temple",
+  "kind": "static-structure",
+  "title": "Ginkaku-ji Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ginkaku_ji_temple",
+        "output": "assets/places/xn/xn0/ginkaku_ji_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e7fef42974e2d908c51cbc83b980b56e4377e696a297dcca44666b566f70357"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ginkaku_ji_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ginkaku-ji-model",
+        "path": "models/ginkaku-ji-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

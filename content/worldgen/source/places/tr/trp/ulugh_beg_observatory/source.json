@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ulugh_beg_observatory",
+  "kind": "static-structure",
+  "title": "Ulugh Beg Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ulugh_beg_observatory",
+        "output": "assets/places/tr/trp/ulugh_beg_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:75f9ef4621875f7e054eea94ba8255301f9ea5c9089b341b7e5d0154698d05a4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ulugh_beg_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ulugh-beg-model",
+        "path": "models/ulugh-beg-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

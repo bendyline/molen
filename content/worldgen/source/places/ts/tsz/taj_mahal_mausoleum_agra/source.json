@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taj_mahal_mausoleum_agra",
+  "kind": "static-structure",
+  "title": "Taj Mahal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taj_mahal_mausoleum_agra",
+        "output": "assets/places/ts/tsz/taj_mahal_mausoleum_agra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7bc548d75d1c5f416a9e6b387827686db30e200aca769d47c4a5c63e40e20263"
+      }
+    ],
+    "generators": [
+      {
+        "id": "taj_mahal_mausoleum_agra",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mausoleum",
+        "path": "models/mausoleum.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

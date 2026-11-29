@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spis_podhradie_brothers_of_mercy",
+  "kind": "static-structure",
+  "title": "Brothers of Mercy Church and Monastery, Spišské Podhradie",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spis_podhradie_brothers_of_mercy",
+        "output": "assets/places/u2/u2w/spis_podhradie_brothers_of_mercy/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4af0f44b6d1bcb718d028009d59e1dfe0f850766aca0d2faace8bac44b623345"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spis_podhradie_brothers_of_mercy",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "spis-podhradie-brothers-of-mercy-model",
+        "path": "models/spis-podhradie-brothers-of-mercy-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baalbek_temple_of_bacchus",
+  "kind": "static-structure",
+  "title": "Temple of Bacchus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "temple-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baalbek_temple_of_bacchus",
+        "output": "assets/places/sy/sy1/baalbek_temple_of_bacchus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ade9e22f186fa9476313a71cb7639e8cc359193d23006d2e30b96f5afe53b311"
+      }
+    ],
+    "generators": [
+      {
+        "id": "baalbek_temple_of_bacchus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

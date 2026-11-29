@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_dry_dock",
+  "kind": "static-structure",
+  "title": "Suomenlinna Dry Dock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_dry_dock",
+        "output": "assets/places/ud/ud9/suomenlinna_dry_dock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45b4628cd8d223b50f67c41371de7a8ffd9a2847c52012d2be929fc543bac041"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_dry_dock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-dry-dock-model",
+        "path": "models/suomenlinna-dry-dock-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

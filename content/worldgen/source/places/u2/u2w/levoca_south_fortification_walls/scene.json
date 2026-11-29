@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Southern Fortification Walls, Levoča",
+  "seed": "levoca_south_fortification_walls",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [58.93408, 14.668396, 37.032033],
+    "lookAt": [12.372651, 2.968396, -3.919564],
+    "fov": 58
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.levoca_south_fortification_walls",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.52, 0.8, 0.29],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.07160396378423228, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1622, 1.18, 1622] },
+          "materialRef": "palette:#a7a78c",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

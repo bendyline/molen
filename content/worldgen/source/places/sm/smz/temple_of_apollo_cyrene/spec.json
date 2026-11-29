@@ -1,0 +1,355 @@
+{
+  "id": "temple_of_apollo_cyrene",
+  "planId": "temple_of_apollo_cyrene",
+  "title": "Temple of Apollo, Cyrene",
+  "assetId": "molen.worldgen.structure.temple_of_apollo_cyrene",
+  "category": "ruins",
+  "collectionId": "archaeological_site_of_cyrene",
+  "mapFeatureId": "way/1218593238",
+  "wikidataId": "Q44112",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.851629,
+    "latitude": 32.823933
+  },
+  "visualBrief": "Surviving columns and low stonework define the temple’s long podium, with only observed lengths of the colonnade standing.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sm/smz/temple_of_apollo_cyrene/models/temple-of-apollo-cyrene-ruins.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:Temple_of_Apollo_in_Cyrene",
+    "https://whc.unesco.org/en/list/190/",
+    "https://africanworldheritagesites.org/cultural-places/frontiers-of-the-roman-empire/cyrene.html",
+    "https://www.openstreetmap.org/way/1218593238"
+  ],
+  "geographicProposal": {
+    "id": "temple-of-apollo-cyrene",
+    "title": "Temple of Apollo, Cyrene",
+    "asset": "molen.worldgen.structure.temple_of_apollo_cyrene",
+    "anchor": [
+      21.851629,
+      32.823933
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 567.218317,
+    "bounds": [
+      21.85127292019649,
+      32.82367813544671,
+      21.85182357979528,
+      32.82422676507818
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q44112",
+      "names": [
+        "Temple of Apollo, Cyrene",
+        "Temple of Apollo, Cyrene"
+      ],
+      "maxDistance": 54.75
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -31.30993,
+          4.541834
+        ],
+        [
+          -9.22366,
+          -30.701963
+        ],
+        [
+          16.20221,
+          -14.783239
+        ],
+        [
+          16.118019,
+          14.460391
+        ],
+        [
+          8.419162,
+          26.371552
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -31.30993,
+            4.541834
+          ],
+          [
+            -9.22366,
+            -30.701963
+          ],
+          [
+            16.20221,
+            -14.783239
+          ],
+          [
+            16.118019,
+            14.460391
+          ],
+          [
+            8.419162,
+            26.371552
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/1218593238",
+    "note": "Native geometry fixes the footprint. Exterior photographs, aerial views and the available terrain establish the surviving masonry and cavea placement.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0b94c5e595b4abd78e3e46412f34ab69e0715d27e047553f4493ba54fc45feba"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "course": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.98
+      },
+      "soil": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.99
+      },
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/sm/smz/temple_of_apollo_cyrene/models/temple-of-apollo-cyrene-ruins.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "course": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "course": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "course": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 567.326615,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.041160199999999314,
+        2.008298,
+        -0.02228500000000011
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "preserved-layout-and-silhouette",
+      "position": [
+        42.3811602,
+        42.448297999999994,
+        48.157714999999996
+      ],
+      "lookAt": [
+        0.041160199999999314,
+        2.208298,
+        -0.02228500000000011
+      ],
+      "fov": 61
+    },
+    {
+      "name": "ancient-masonry-and-open-routes",
+      "position": [
+        -23.3188398,
+        7.308298000000001,
+        27.717715000000002
+      ],
+      "lookAt": [
+        0.041160199999999314,
+        2.548298,
+        -0.02228500000000011
+      ],
+      "fov": 61
+    },
+    {
+      "name": "opposite-side-and-column-lines",
+      "position": [
+        -45.9488398,
+        31.498298000000002,
+        -43.092285000000004
+      ],
+      "lookAt": [
+        0.041160199999999314,
+        1.938298,
+        -0.02228500000000011
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Weathered edges, lower foundation heights and detailed stone sculpture are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -31.3099308013916,
+      -7.085996150970459,
+      -30.701963424682617
+    ],
+    "max": [
+      27.83090591430664,
+      6.5222978591918945,
+      26.371551513671875
+    ]
+  },
+  "size": [
+    59.14083671569824,
+    13.608294010162354,
+    57.07351493835449
+  ],
+  "mesh": {
+    "triangles": 5881,
+    "vertices": 11273,
+    "materials": 5,
+    "bytes": 479804,
+    "sha256": "sha256:0b2e29d9c9506c3a8fc1556c52bf85f00e2c69e88ee2ed4217d1c7f9d8884bcb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

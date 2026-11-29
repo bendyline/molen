@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nijo_castle",
+  "kind": "static-structure",
+  "title": "Nijō Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nijo_castle",
+        "output": "assets/places/xn/xn0/nijo_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea3e10d3f0c97c4b3b8106eb8c1574dea15a2834e0a7daa40a5eed37d49eb77e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nijo_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "nijo-castle-compound-model",
+        "path": "models/nijo-castle-compound-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

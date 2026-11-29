@@ -1,0 +1,206 @@
+{
+  "id": "comet_stone_brodgar",
+  "planId": "comet_stone_brodgar",
+  "title": "Comet Stone",
+  "assetId": "molen.worldgen.structure.comet_stone_brodgar",
+  "category": "historic",
+  "mapFeatureId": "node/1291972590",
+  "wikidataId": "Q2207281",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.2265351,
+    "latitude": 59.0011371
+  },
+  "visualBrief": "A slim standing stone with deeply ridged sandstone and a rounded crown marks a separate grassy setting east of the Ring of Brodgar.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gf/gfm/comet_stone_brodgar/models/stone.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/514/",
+    "https://commons.wikimedia.org/wiki/File:Comet_Stone_and_Ring_of_Brodgar_20061217.jpg",
+    "https://www.nessofbrodgar.co.uk/comet-stone/",
+    "https://www.openstreetmap.org/node/1291972590"
+  ],
+  "geographicProposal": {
+    "id": "comet-stone-brodgar",
+    "title": "Comet Stone",
+    "asset": "molen.worldgen.structure.comet_stone_brodgar",
+    "anchor": [
+      -3.2265351,
+      59.0011371
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 4.7,
+    "bounds": [
+      -3.226581147676859,
+      59.001113384820954,
+      -3.226489052323141,
+      59.00116081517905
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q2207281",
+      "names": [
+        "Comet Stone",
+        "The Comet Stone",
+        "Ulie Stane"
+      ],
+      "maxDistance": 2.5
+    },
+    "source": "https://www.openstreetmap.org/node/1291972590",
+    "note": "The named prehistoric stone stands at the exact native OSM point, matched to the PMTiles point within 0.09 m. The photographed orientation is estimated in the local geographic frame; the surrounding host terrain and roads remain intact.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:10f478d1290337d8f9c6a553b53902a3a5993fff8e7575e6470248d772af4184"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.126,
+    "module": "content/worldgen/source/places/gf/gfm/comet_stone_brodgar/models/stone.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.061
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.022
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.006
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 4.7,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.7174999999999999,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "monument-overview",
+      "position": [
+        3,
+        1.25,
+        2.7
+      ],
+      "lookAt": [
+        0,
+        0.84,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "weathered-profile",
+      "position": [
+        -3,
+        1.18,
+        1.8
+      ],
+      "lookAt": [
+        0,
+        0.84,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "crown-and-ground",
+      "position": [
+        1.8,
+        2.4,
+        -2.35
+      ],
+      "lookAt": [
+        0,
+        0.84,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The model places the named surviving upright. The orientation and stone surface contours are estimated from the photographs; the point anchor is directly mapped.",
+    "Adjacent low fragments and the native grassy platform are outside the independently mapped upright’s scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -0.21038535237312317,
+      -0.5699999928474426,
+      -0.13425230979919434
+    ],
+    "max": [
+      0.23793764412403107,
+      1.790118932723999,
+      0.1438501626253128
+    ]
+  },
+  "size": [
+    0.44832299649715424,
+    2.3601189255714417,
+    0.27810247242450714
+  ],
+  "mesh": {
+    "triangles": 208,
+    "vertices": 624,
+    "materials": 1,
+    "bytes": 26480,
+    "sha256": "sha256:36c5cfde88927a6f1f514a610ca01fe7c4de24526505fb0a13850b1576334d42"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

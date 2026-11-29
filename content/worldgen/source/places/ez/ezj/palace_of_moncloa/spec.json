@@ -1,0 +1,426 @@
+{
+  "id": "palace_of_moncloa",
+  "planId": "palace_of_moncloa",
+  "title": "Palace of Moncloa",
+  "assetId": "molen.worldgen.structure.palace_of_moncloa",
+  "category": "palace",
+  "mapFeatureId": "relation/8170494",
+  "wikidataId": "Q1367970",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.737038,
+    "latitude": 40.443571
+  },
+  "visualBrief": "Madrid’s Moncloa Palace with warm brick and stone window surrounds, a slate roof, paired roof turrets and a ceremonial entrance with columns and a balustrade.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ez/ezj/palace_of_moncloa/models/moncloa-palace-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:Exterior_of_the_Palacio_de_la_Moncloa",
+    "https://www.openstreetmap.org/relation/8170494"
+  ],
+  "geographicProposal": {
+    "id": "palace-of-moncloa",
+    "title": "Palace of Moncloa",
+    "asset": "molen.worldgen.structure.palace_of_moncloa",
+    "anchor": [
+      -3.737038,
+      40.443571
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 615.173086,
+    "bounds": [
+      -3.737388207412111,
+      40.44347833442819,
+      -3.73680399258637,
+      40.44391266454421
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1367970",
+      "names": [
+        "Palace of Moncloa",
+        "Palacio de la Moncloa",
+        "Moncloa Palace"
+      ],
+      "maxDistance": 120
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          8.853153,
+          -11.54384
+        ],
+        [
+          15.020708,
+          -1.447154
+        ],
+        [
+          9.412299,
+          1.981487
+        ],
+        [
+          10.556008,
+          3.851653
+        ],
+        [
+          4.930655,
+          7.291423
+        ],
+        [
+          3.727643,
+          5.32107
+        ],
+        [
+          -1.186068,
+          8.315561
+        ],
+        [
+          -7.302792,
+          -1.680925
+        ],
+        [
+          -16.096642,
+          3.695806
+        ],
+        [
+          -27.66928,
+          -15.250786
+        ],
+        [
+          -17.968935,
+          -21.172997
+        ],
+        [
+          -4.083464,
+          -29.666703
+        ],
+        [
+          6.336994,
+          -36.034206
+        ],
+        [
+          9.962974,
+          -30.100851
+        ],
+        [
+          11.775964,
+          -31.21405
+        ],
+        [
+          16.918418,
+          -22.798266
+        ],
+        [
+          15.012236,
+          -21.64054
+        ],
+        [
+          17.824913,
+          -17.031901
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/relation/8170494",
+    "note": "The three outer ways are joined into the palace polygon. The model keeps the principal entrance projection, the distinct mapped low roof volume and the northwestern garden front on its sloped foundation.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:03cbd87dff08ab45cca84dadbf628c83f74b021d6ebde5b8c7e80bf6d379fc8e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "limestone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.9
+      },
+      "fabric": {
+        "slot": "trim",
+        "graph": "fabric_canvas",
+        "roughness": 0.95
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.76
+      },
+      "timber": {
+        "slot": "door",
+        "graph": "wood_painted_lap",
+        "roughness": 0.86
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.73
+      }
+    },
+    "errorMeters": 1.05,
+    "module": "content/worldgen/source/places/ez/ezj/palace_of_moncloa/models/moncloa-palace-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "fabric": {
+            "slot": "trim",
+            "graph": "fabric_canvas",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "fabric": {
+            "slot": "trim",
+            "graph": "fabric_canvas",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "fabric": {
+            "slot": "trim",
+            "graph": "fabric_canvas",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        8.079702000000001,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "principal-portico-and-slate-roof",
+      "position": [
+        25.188578,
+        7.979702,
+        30.9666
+      ],
+      "lookAt": [
+        6.647597,
+        7.479702,
+        3.505865
+      ],
+      "fov": 55
+    },
+    {
+      "name": "northwest-dormers-and-stone-quoins",
+      "position": [
+        -38.858575,
+        13.679702,
+        -62.323067
+      ],
+      "lookAt": [
+        -10.864789,
+        8.679702,
+        -26.107078
+      ],
+      "fov": 53
+    },
+    {
+      "name": "roof-pavilions-and-hillside-siting",
+      "position": [
+        16.414544,
+        34.679702,
+        -77.352448
+      ],
+      "lookAt": [
+        -0.885574,
+        7.479702,
+        -11.696482
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The photographed exteriors set the facade composition. Roof heights, window spacing and secondary elevations are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -27.798194885253906,
+      -6.740251064300537,
+      -36.186180114746094
+    ],
+    "max": [
+      17.953861236572266,
+      19.85970115661621,
+      8.794175148010254
+    ]
+  },
+  "size": [
+    45.75205612182617,
+    26.599952220916748,
+    44.98035526275635
+  ],
+  "mesh": {
+    "triangles": 8093,
+    "vertices": 16201,
+    "materials": 7,
+    "bytes": 684516,
+    "sha256": "sha256:552e78fb79ec116a284354e9d00f1a91df52aa5e2ad0f46b1536c189e071c639"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

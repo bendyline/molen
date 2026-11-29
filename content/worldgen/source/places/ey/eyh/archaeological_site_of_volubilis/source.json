@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_site_of_volubilis",
+  "kind": "static-structure",
+  "title": "Archaeological Site of Volubilis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_site_of_volubilis",
+        "output": "assets/places/ey/eyh/archaeological_site_of_volubilis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca7905559c27df127e18d1c33480bde58771f47ef200ec3ea1c5309c5907c1b9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_site_of_volubilis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "volubilis-civic-ruins-model",
+        "path": "models/volubilis-civic-ruins-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

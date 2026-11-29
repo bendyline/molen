@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.levoca_kupecka_bastion",
+  "kind": "static-structure",
+  "title": "Kupecká Bastion, Levoča",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.levoca_kupecka_bastion",
+        "output": "assets/places/u2/u2w/levoca_kupecka_bastion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d68aefc8471e82f2b228db753e7f372e1643c3176c14c9c4355b320c546be8dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "levoca_kupecka_bastion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "levoca-kupecka-bastion-model",
+        "path": "models/levoca-kupecka-bastion-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

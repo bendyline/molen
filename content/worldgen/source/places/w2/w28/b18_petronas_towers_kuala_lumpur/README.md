@@ -1,13 +1,7 @@
-# Petronas Towers, Kuala Lumpur — B18 structure asset
+# Petronas Towers, Kuala Lumpur
 
-![Lit Molen preview](preview.png)
+![Molen preview](preview.png)
 
-Original stylized geometry generated from the [100-structure plan](../../../../../../../examples/world-explorer/STRUCTURE-EXPANSION-PLAN.md) by `packages/worldgen/scripts/generate-structure-catalog.mjs`. Visual brief: Twin towers and skybridge.
+Twin silvery lobed towers step down to matching pinnacles. The double-deck bridge and its angled supports connect the pair above the common podium. [Reference observations](reference-observations.json)
 
-Provisional dimensions: 60 × 452 × 58 meters (X × Y × Z). These dimensions are artistic working values and require measured terrain/footprint alignment before geographic placement. +Y is up; the model is centered at ground or water datum. The runtime asset ID is `molen.worldgen.structure.b18_petronas_towers_kuala_lumpur`.
-
-Source: `spec.json`, `models/source.glb`; the imported runtime GLB and sidecar are under `content/worldgen/assets/places/w2/w28/b18_petronas_towers_kuala_lumpur`. `source.json` pins the source hash. There are no third-party meshes, bitmap textures or texture-generation prompts. The preview is rendered by Molen from `scene.json`.
-
-Rebuild and re-import from the repository root using `node packages/worldgen/scripts/generate-structure-catalog.mjs` and `node packages/worldgen/scripts/import-structure-catalog.mjs`. Verify with `node packages/worldgen/scripts/generate-structure-catalog.mjs --check`, `node scripts/check-source-bundles.mjs`, and `molen asset inspect molen.worldgen.structure.b18_petronas_towers_kuala_lumpur --project content/worldgen/project.json --verify`.
-
-Site anchor, exact facade detail, LOD and collision refinement remain to be completed before in-place Earth-viewer release.
+The source generator rebuilds the master GLB. Four authored detail levels share material graphs with other structures. [Site controls](site-controls.json) · [Placement review](placement-report.json) · [Model review](qa.json)

@@ -1,0 +1,167 @@
+import {withFootprintCaps} from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
+import {extrude,fan,fbox,lathe,opening,outwardRing,quad4,rgb,roundArch,tri,wallFace}
+  from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import site from '../site-controls.json' with {type:'json'};
+
+export const surfaces={
+  limestone:{slot:'wall',graph:'stone_limestone_raw',roughness:.94},
+  ashlar:{slot:'foundation',graph:'stone_granite',roughness:.97},
+  trim:{slot:'trim',graph:'stone_sandstone_raw',roughness:.95},
+  roof:{slot:'roof',graph:'concrete_panel',roughness:.94},
+  glass:{slot:'window',localRef:'palette:#ffffff',roughness:.71},
+  door:{slot:'door',graph:'wood_plain',roughness:.89},
+};
+const C={limestone:rgb('b6a58b'),ashlar:rgb('c1b7a3'),trim:rgb('d3c8b1'),roof:rgb('9f998a'),
+  glass:rgb('606d6b'),door:rgb('5b5447'),recess:rgb('827969'),dark:rgb('625f54')};
+const Y=y=>site.grade+y,F=wallFace(...site.thirteenth),N=wallFace(...site.newYork),S=wallFace(...site.south);
+const fs=ring=>outwardRing(ring).map((p,i,r)=>wallFace(p,r[(i+1)%r.length]));
+const band=(out,G,l,r,b,h,d,tint=C.trim)=>fbox(out,'trim',G,l,r,Y(b),Y(b+h),-.12,d,tint);
+const pane=(out,slot,G,l,r,b,h,d,tint)=>quad4(out,slot,G.P(l,Y(b),d),G.P(r,Y(b),d),G.P(r,Y(h),d),G.P(l,Y(h),d),tint);
+function storeys(out,mesh,level){
+  for(const [r,...holes] of site.lowerCore)
+    extrude(mesh,'ashlar',r,site.foundation,Y(7.45),C.ashlar,{holes,topSlot:'roof',topColor:C.roof});
+  const outline=site.outline;
+  extrude(mesh,'limestone',outline,Y(7.42),Y(19.83),C.limestone,{topSlot:'roof',topColor:C.roof});
+  const c=outline.reduce(([x,z],[a,b])=>[x+a/outline.length,z+b/outline.length],[0,0]);
+  const inner=outline.map(([x,z])=>[c[0]+(x-c[0])*.968,c[1]+(z-c[1])*.968]);
+  extrude(mesh,'limestone',inner,Y(19.81),Y(22.78),C.limestone,{topSlot:'roof',topColor:C.roof});
+  for(const G of fs(outline)){
+    band(out,G,-.06,G.length+.06,7.13,.30,.27);
+    band(out,G,-.07,G.length+.07,18.93,.32,.34);
+    band(out,G,-.10,G.length+.10,19.36,.39,.51);
+    if(level>=1){
+      band(out,G,-.12,G.length+.12,19.76,.18,.34);
+      const n=Math.ceil(G.length/(level===1?1.79:.93));
+      if(G.length>1.7)for(let i=0;i<n;i++){
+        const u=G.length*(i+.54)/n;
+        band(out,G,u-.13,u+.13,19.09,.252,.42,C.trim);
+      }
+    }
+  }
+  for(const G of fs(inner)){
+    band(out,G,-.045,G.length+.045,22.58,.33,.29);
+    if(level>=2&&G.length>8){
+      const n=Math.floor(G.length/6.09);
+      for(let j=0;j<n;j++){
+        const u=G.length*(j+.5)/n;
+        pane(out,'trim',G,u-.31,u+.31,21.55,22.01,.058,C.trim);
+      }
+    }
+  }
+}
+function order(out,G,portal,level){
+  const range=portal?[[0,G.length*.5-1.71],[G.length*.5+1.71,G.length]]:[[.03,G.length-.03]];
+  for(const [a,b] of range)band(out,G,a,b,.14,.49,.07,C.ashlar);
+  if(level>=1){
+    for(const [a,b] of range){
+      for(let i=1;i<=11;i++){
+        const y=.59+i*.53;
+        pane(out,'limestone',G,a,b,y,y+.075,.026,(i%4===0)?C.recess:C.limestone);
+      }
+    }
+  }
+}
+function panel(out,G,u,y,w,h,d,level,{head='flat',tint=C.glass}={}){
+  if(level<=1){
+    pane(out,'trim',G,u-w*.5-.11,u+w*.5+.11,y-.10,y+h+.12,d,C.trim);
+    if(head==='round'&&level===1){
+      const r=w*.5,p=(u0,y0)=>G.P(u+u0,Y(y0),d+.011);
+      const arch=roundArch(r,4).reverse().map(([u,z])=>p(u,y+h-r+z));
+      fan(out,'glass',[p(-r,y),p(r,y),...arch],tint);
+    }else{
+      pane(out,'glass',G,u-w*.5,u+w*.5,y,y+h,d+.011,tint);
+    }
+  }else{
+    opening(out,G,u,Y(y),w,h,{
+      head,d:d+.014,glassSlot:'glass',glass:tint,frameSlot:'trim',frame:C.trim,frameWidth:.135,
+      frameDepth:.13,transoms:level>=2?1:0,mullions:level>=2?1:0,
+    });
+  }
+}
+function entrance(out,level){
+  const L=F.length,u=L*.5,r=1.65,top=7.45,spring=4.05;
+  const arc=roundArch(r,[5,7,10,12][level]);
+  const P=(x,y,d)=>F.P(u+x,Y(y),d);
+  for(const [i,[x,y]] of arc.slice(0,-1).entries()){
+    const [a,b]=arc[i+1],y0=spring+y,y1=spring+b;
+    quad4(out,'ashlar',P(x,y0,.101),P(a,y1,.101),P(a,top,.101),P(x,top,.101),C.ashlar);
+    quad4(out,'trim',P(a,y1,.105),P(x,y0,.105),P(x,y0,-1.15),P(a,y1,-1.15),C.trim);
+    if(level>=1){
+      const O=(a,b)=>P(a*1.22,spring+b*1.13+.17,.188);
+      quad4(out,'trim',P(x,y0,.184),P(a,y1,.184),O(a,b),O(x,y),C.trim);
+    }
+  }
+  for(const sign of [-1,1]){
+    const o=u+sign*r;
+    fbox(out,'trim',F,o-.13,o+.13,Y(.03),Y(spring),-1.180,.148,C.trim);
+  }
+  const door=[P(-1.23,.10,-1.181),P(1.23,.10,-1.181),P(1.23,3.88,-1.181),P(-1.23,3.88,-1.181)];
+  quad4(out,'door',...door,C.door);
+  pane(out,'glass',F,u-1.07,u+1.07,2.03,3.72,-1.167,C.dark);
+  if(level>=1){
+    for(const t of [-.53,0,.53])
+      pane(out,'trim',F,u+t-.025,u+t+.025,2.04,3.71,-1.155,C.trim);
+    for(const [i,d] of [.39,.67,.91].entries())
+      fbox(out,'ashlar',F,u-1.66,u+1.66,Y(-.37),Y(.10-i*.148),-.06,d,C.ashlar);
+    band(out,F,u-.18,u+.18,spring+r+.006,.44,.26);
+  }
+  order(out,F,true,level);
+  for(const [b,h] of [[8.75,2.83],[12.74,3.08]])
+    panel(out,F,u,b,1.64,h,.055,level);
+  panel(out,F,u,16.69,2.03,1.48,.045,level,{tint:C.recess});
+  for(const k of [.205,.793]){
+    const d=F.P(L*k,0,.121);
+    const center=[d[0],d[2]];
+    const rows=[[7.83,.54],[8.07,.51],[8.26,.42],[17.22,.37],[17.48,.53],[17.76,.56]];
+    lathe(out,'trim',center,rows.map(([y,r])=>[Y(y),r,r]),level===0?6:level===1?8:12,C.trim);
+  }
+  band(out,F,L*.13,L*.87,7.48,.36,.44);
+}
+function grille(out,G,u,y,w,level){
+  const h=1.03;
+  pane(out,'trim',G,u-w*.5,u+w*.5,y,y+h,.071,C.trim);
+  if(level<2)return;
+  const a=w/5;
+  for(let i=-2;i<=2;i++){
+    const x=u+i*a,z=y+.51,d=.083;
+    const D=(x,y)=>G.P(x,Y(y),d);
+    quad4(out,'limestone',D(x-a*.31,z),D(x,z-.28),D(x+a*.31,z),D(x,z+.28),C.recess);
+  }
+}
+function facade(out,G,num,level){
+  order(out,G,false,level);
+  for(let i=0;i<num;i++){
+    const q=(i+.5)/num,u=G.length*q;
+    const w=Math.min(1.33,G.length/num*.39);
+    panel(out,G,u,3.25,w*1.16,2.76,.054,level,{head:'round',tint:C.dark});
+    panel(out,G,u,8.63,w,2.63,.057,level);
+    panel(out,G,u,12.24,w,2.84,.057,level);
+    if(level>=1){
+      grille(out,G,u,16.44,w*1.33,level);
+      for(const y of [8.19,11.8,15.47])band(out,G,u-w*.63,u+w*.63,y,.14,.20);
+      if(i===0||i===num-1){
+        const v=(i===0?.026:.975)*G.length;
+        for(let k=0;k<14;k++){
+          const y=7.44+k*.76;
+          pane(out,'trim',G,v-.34,v+.34,y,y+.70,.041,C.ashlar);
+        }
+      }
+    }
+  }
+}
+function draw(out,level){
+  const mesh=withFootprintCaps(out);
+  storeys(out,mesh,level);
+  entrance(out,level);
+  facade(out,N,8,level);
+  facade(out,S,9,level);
+  if(level>=1)for(const G of fs(site.outline).filter(g=>g.length>4.5)){
+    if([F,N,S].some(f=>G.normal[0]*f.normal[0]+G.normal[1]*f.normal[1]>.97))continue;
+    facade(out,G,Math.max(2,Math.round(G.length/5.75)),level);
+  }
+}
+export const buildSkyline=out=>draw(out,0);
+export const buildDistrict=out=>draw(out,1);
+export const buildStreet=out=>draw(out,2);
+export const buildCloseup=out=>draw(out,3);
+export const buildMaster=buildCloseup;

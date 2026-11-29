@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Roman Theatre of Orange",
+  "seed": "roman_theatre_of_orange",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [82.625788, 89.759492, 50.195373],
+    "lookAt": [-0.305798, 10.759492, -1.247334],
+    "fov": 59
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.roman_theatre_of_orange",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.37, 0.79, 0.48],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -2.100508, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [480, 1.18, 480] },
+          "materialRef": "palette:#9b967d",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

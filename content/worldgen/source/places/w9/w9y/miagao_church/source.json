@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.miagao_church",
+  "kind": "static-structure",
+  "title": "Miagao Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.miagao_church",
+        "output": "assets/places/w9/w9y/miagao_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3cba52b471ccfcd326bf037f09c297681d38abacdbef03266e97a0391457c5a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "miagao_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "miagao-church-model",
+        "path": "models/miagao-church-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

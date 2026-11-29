@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.se_cathedral_cidade_velha",
+  "kind": "static-structure",
+  "title": "Sé Cathedral Ruins, Cidade Velha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.se_cathedral_cidade_velha",
+        "output": "assets/places/e6/e6x/se_cathedral_cidade_velha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f31c70ba440ba72e01f2d767aa183e99d09be9988cd411a1e509a4763ff755c6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "se_cathedral_cidade_velha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

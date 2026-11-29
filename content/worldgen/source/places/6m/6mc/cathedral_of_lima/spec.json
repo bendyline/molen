@@ -1,0 +1,399 @@
+{
+  "id": "cathedral_of_lima",
+  "planId": "cathedral_of_lima",
+  "title": "Cathedral of Lima",
+  "assetId": "molen.worldgen.structure.cathedral_of_lima",
+  "category": "cathedral",
+  "mapFeatureId": "relation/8531715",
+  "wikidataId": "Q2446793",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.029774,
+    "latitude": -12.0466
+  },
+  "visualBrief": "The Plaza Mayor cathedral has paired ivory bell towers, a carved stone central facade, grey cupolas and a grid of shallow chapel domes.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6m/6mc/cathedral_of_lima/models/lima-cathedral-plaza-front-and-domed-nave-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://larepublica.pe/sociedad/2023/08/13/plaza-mayor-de-lima-5-datos-que-te-interesaran-657878",
+    "https://www.openstreetmap.org/relation/8531715"
+  ],
+  "geographicProposal": {
+    "id": "cathedral-of-lima",
+    "title": "Cathedral of Lima",
+    "asset": "molen.worldgen.structure.cathedral_of_lima",
+    "anchor": [
+      -77.029774,
+      -12.0466
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 172.483179,
+    "bounds": [
+      -77.03022877086107,
+      -12.047296168458619,
+      -77.0291027291306,
+      -12.046185033216593
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2446793",
+      "names": [
+        "Cathedral of Lima",
+        "Catedral de Lima",
+        "Cathedral of Lima",
+        "Basílica Catedral de Lima"
+      ],
+      "maxDistance": 107.25
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -19.944624,
+          -25.915166
+        ],
+        [
+          -14.174618,
+          -35.121279
+        ],
+        [
+          -11.44203,
+          -39.651976
+        ],
+        [
+          -8.698556,
+          -44.193805
+        ],
+        [
+          20.075265,
+          -27.607221
+        ],
+        [
+          24.745704,
+          -24.913292
+        ],
+        [
+          31.005616,
+          -21.228619
+        ],
+        [
+          21.610305,
+          -5.721821
+        ],
+        [
+          71.079939,
+          27.128572
+        ],
+        [
+          43.449232,
+          66.446678
+        ],
+        [
+          37.091339,
+          75.496974
+        ],
+        [
+          -38.974756,
+          25.12482
+        ],
+        [
+          -36.906263,
+          21.996739
+        ],
+        [
+          -47.510009,
+          14.649649
+        ],
+        [
+          -40.139644,
+          3.762599
+        ],
+        [
+          -30.929408,
+          -9.77385
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/relation/8531715",
+    "note": "The joined native cathedral outline stops at the adjoining Archbishop’s Palace. Mapped tower and chapel dome footprints locate the cupolas, ribs and skylights.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f659267a4de8f0515985732f4ca5010c870ac412018f6233b04bc184a41cf92e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stucco": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      },
+      "windows": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.74
+      },
+      "doors": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/6m/6mc/cathedral_of_lima/models/lima-cathedral-plaza-front-and-domed-nave-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "windows": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.74
+          },
+          "doors": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "windows": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.74
+          },
+          "doors": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "windows": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.74
+          },
+          "doors": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 172.72705000000002,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -25.012717000000002,
+        17.243871,
+        -6.6173506315789465
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "plaza-mayor-bell-towers-and-facade",
+      "position": [
+        -76,
+        30.243871,
+        -64
+      ],
+      "lookAt": [
+        0,
+        17.243871,
+        0
+      ],
+      "fov": 59
+    },
+    {
+      "name": "stone-entry-and-open-bell-bays",
+      "position": [
+        -43,
+        8.243871,
+        -27
+      ],
+      "lookAt": [
+        0,
+        15.243871,
+        0
+      ],
+      "fov": 64
+    },
+    {
+      "name": "cupolas-and-chapel-roof-pattern",
+      "position": [
+        86,
+        66.243871,
+        36
+      ],
+      "lookAt": [
+        0,
+        18.243871,
+        0
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "Facade sculpture and bell-tower height are photo-fitted. The adjacent Archbishop’s Palace remains a separate map feature."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -47.510009765625,
+      -10.512789726257324,
+      -44.19380569458008
+    ],
+    "max": [
+      71.07994079589844,
+      45.1038703918457,
+      75.4969711303711
+    ]
+  },
+  "size": [
+    118.58995056152344,
+    55.61666011810303,
+    119.69077682495117
+  ],
+  "mesh": {
+    "triangles": 9001,
+    "vertices": 18107,
+    "materials": 6,
+    "bytes": 763736,
+    "sha256": "sha256:4a11a4d981389811f8654df3e50db2d1edce195a82fea81f09f182d2e7abe6d6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

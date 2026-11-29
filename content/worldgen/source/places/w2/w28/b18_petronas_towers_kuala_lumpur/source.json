@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b18_petronas_towers_kuala_lumpur",
         "output": "assets/places/w2/w28/b18_petronas_towers_kuala_lumpur/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:7a234014e2619cc9f824ef202cf5ee3ab1fae434221af4d76d96fb2be1939ee8"
+        "sha256": "sha256:564602f3bcc428a5944abd823b74d3021c433ca4f66b4d96d3fc6a60077ab342"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b18_petronas_towers_kuala_lumpur",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.biete_meskel_lalibela",
+  "kind": "static-structure",
+  "title": "Biete Meskel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.biete_meskel_lalibela",
+        "output": "assets/places/sf/sf5/biete_meskel_lalibela/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46165847047866ea3299b86a1413cf0bc1f51e39832e949455256fff3f6f6e3a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "biete_meskel_lalibela",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "biete-meskel-lalibela-rock-cut-model",
+        "path": "models/biete-meskel-lalibela-rock-cut-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

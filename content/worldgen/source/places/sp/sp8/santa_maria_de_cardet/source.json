@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.santa_maria_de_cardet",
+  "kind": "static-structure",
+  "title": "Santa Maria de Cardet",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.santa_maria_de_cardet",
+        "output": "assets/places/sp/sp8/santa_maria_de_cardet/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76b27a1253d99752cb77b080a07016fbe71c302f3ad6b3d327a7c59104e4846e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "santa_maria_de_cardet",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "santa-maria-de-cardet-model",
+        "path": "models/santa-maria-de-cardet-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

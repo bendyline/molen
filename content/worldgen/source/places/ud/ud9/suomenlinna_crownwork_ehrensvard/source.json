@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_crownwork_ehrensvard",
+  "kind": "static-structure",
+  "title": "Crownwork Ehrensvärd, Suomenlinna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_crownwork_ehrensvard",
+        "output": "assets/places/ud/ud9/suomenlinna_crownwork_ehrensvard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:42a13f4d75a2bb1d10a98d75a823931eb3e90f21360ebe80b0b8042a394f984e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_crownwork_ehrensvard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-crownwork-ehrensvard-model",
+        "path": "models/suomenlinna-crownwork-ehrensvard-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

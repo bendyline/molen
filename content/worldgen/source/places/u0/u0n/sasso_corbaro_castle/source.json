@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sasso_corbaro_castle",
+  "kind": "static-structure",
+  "title": "Sasso Corbaro Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sasso_corbaro_castle",
+        "output": "assets/places/u0/u0n/sasso_corbaro_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0ca2a97c1709dcd16b5587d12bcde0ec44d7b0878dc646e45cc63929f233a657"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sasso_corbaro_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sasso-corbaro-castle-model",
+        "path": "models/sasso-corbaro-castle-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

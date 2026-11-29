@@ -1,0 +1,449 @@
+{
+  "id": "fagus_factory_main_building",
+  "planId": "fagus_factory_main_building",
+  "title": "Fagus Factory Main Building",
+  "assetId": "molen.worldgen.structure.fagus_factory_main_building",
+  "category": "industrial",
+  "mapFeatureId": "way/111381285",
+  "wikidataId": "Q685476",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.81186115,
+    "latitude": 51.9840912
+  },
+  "visualBrief": "The Fagus Factory’s leather-yellow brick plinth and low roof cap surround three-storey steel-and-glass walls. The glazed stair corner wraps around the asymmetric clock entrance. Attached workroom shed roofs, storage volumes and the engine-house stack give the mapped compound its industrial setting.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u1/u1n/fagus_factory_main_building/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1368/",
+    "https://whc.unesco.org/uploads/nominations/1368.pdf",
+    "https://www.fagus-werk.com/en/about-the-fagus-factory/",
+    "https://www.openstreetmap.org/way/111381285"
+  ],
+  "geographicProposal": {
+    "id": "fagus-factory-main-building",
+    "title": "Fagus Factory Main Building",
+    "asset": "molen.worldgen.structure.fagus_factory_main_building",
+    "anchor": [
+      9.81186115,
+      51.9840912
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 91.98,
+    "bounds": [
+      9.810932528243569,
+      51.98360474157221,
+      9.812789771756432,
+      51.984577663323556
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q685476",
+      "names": [
+        "Fagus Factory Main Building",
+        "Fagus Factory",
+        "Fagus-Werk",
+        "Fagus-Werk Hauptgebäude"
+      ],
+      "maxDistance": 95
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -61.665821,
+          -20.638676
+        ],
+        [
+          -39.685653,
+          -52.153454
+        ],
+        [
+          -24.403745,
+          -41.500079
+        ],
+        [
+          -27.139269,
+          -37.57047
+        ],
+        [
+          -17.013034,
+          -30.512766
+        ],
+        [
+          -14.640876,
+          -33.908032
+        ],
+        [
+          -6.24234,
+          -45.952898
+        ],
+        [
+          7.791784,
+          -36.167834
+        ],
+        [
+          2.690959,
+          -28.854096
+        ],
+        [
+          11.055216,
+          -23.009792
+        ],
+        [
+          16.594821,
+          -30.958047
+        ],
+        [
+          22.148139,
+          -27.084106
+        ],
+        [
+          24.732831,
+          -30.779934
+        ],
+        [
+          38.21848,
+          -21.362256
+        ],
+        [
+          28.887535,
+          -7.992746
+        ],
+        [
+          61.665821,
+          14.872262
+        ],
+        [
+          35.661211,
+          52.152909
+        ],
+        [
+          29.374307,
+          47.778097
+        ],
+        [
+          31.684762,
+          44.471938
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the matching compound building shape only. Mapped site and rail-side buildings are not selected for replacement."
+    },
+    "source": "https://www.openstreetmap.org/way/111381285",
+    "note": "The local frame rotates into the present-day OpenStreetMap compound building, way 111381285, verified against the matching Protomaps polygon. Section 2.A and figures 9, 10, 31–33 of the State Party nomination distinguish the L-shaped administration wing, workroom and attached northern ranges.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c9ed87309089a22a602a063d6b2488f3f0b20ed4c491738ceec1d69c478deb1d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.64
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.88
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Blue-gray wired glass",
+        "roughness": 0.26,
+        "metallic": 0.17
+      },
+      "clear": {
+        "slot": "window",
+        "localRef": "palette:#a5b9ca",
+        "name": "Glazed stair corner",
+        "roughness": 0.19,
+        "metallic": 0.1,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          0.58,
+          0.71,
+          0.79,
+          0.34
+        ]
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.86
+      }
+    },
+    "errorMeters": 2.5,
+    "module": "content/worldgen/source/places/u1/u1n/fagus_factory_main_building/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-gray wired glass",
+            "roughness": 0.26,
+            "metallic": 0.17
+          },
+          "clear": {
+            "slot": "window",
+            "localRef": "palette:#a5b9ca",
+            "name": "Glazed stair corner",
+            "roughness": 0.19,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.58,
+              0.71,
+              0.79,
+              0.34
+            ]
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-gray wired glass",
+            "roughness": 0.26,
+            "metallic": 0.17
+          },
+          "clear": {
+            "slot": "window",
+            "localRef": "palette:#a5b9ca",
+            "name": "Glazed stair corner",
+            "roughness": 0.19,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.58,
+              0.71,
+              0.79,
+              0.34
+            ]
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-gray wired glass",
+            "roughness": 0.26,
+            "metallic": 0.17
+          },
+          "clear": {
+            "slot": "window",
+            "localRef": "palette:#a5b9ca",
+            "name": "Glazed stair corner",
+            "roughness": 0.19,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.58,
+              0.71,
+              0.79,
+              0.34
+            ]
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.085
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 91.98,
+    "scale": 1,
+    "focus": {
+      "center": [
+        12.794430547999998,
+        6,
+        4.517729240000001
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        57.58134177800002,
+        56,
+        118.632288246
+      ],
+      "lookAt": [
+        22.390037388,
+        8,
+        9.988042698000001
+      ],
+      "fov": 55
+    },
+    {
+      "name": "entrance-corner",
+      "position": [
+        36.528746485,
+        5.8,
+        77.13785210500001
+      ],
+      "lookAt": [
+        37.2230469324,
+        5.9,
+        46.4152554284
+      ],
+      "fov": 55
+    },
+    {
+      "name": "roof-and-workroom",
+      "position": [
+        -46.30189741900001,
+        58,
+        31.584757509000006
+      ],
+      "lookAt": [
+        13.441262481999999,
+        7,
+        0.09261811800000075
+      ],
+      "fov": 63
+    }
+  ],
+  "limitations": [
+    "The asset represents the primary administration building and the attached workroom and rear volumes included in the same mapped building polygon. Other Fagus Factory site buildings remain geographically independent.",
+    "Roof heights, stack position and proportions, glass tone and small details are photograph-led approximations. The roof divisions follow the historic aerial and plan. The office and workroom interiors beyond the front stair are outside the exterior scope.",
+    "Approach steps and foundation use the sampled coarse Terrarium grade. Survey-specific vertical relationships remain estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -61.875614166259766,
+      -0.5299999713897705,
+      -52.1534538269043
+    ],
+    "max": [
+      61.82011032104492,
+      33.619998931884766,
+      52.28716278076172
+    ]
+  },
+  "size": [
+    123.69572448730469,
+    34.149998903274536,
+    104.44061660766602
+  ],
+  "mesh": {
+    "triangles": 3584,
+    "vertices": 7258,
+    "materials": 6,
+    "bytes": 307936,
+    "sha256": "sha256:8dfbaff3961b483d9fd0b7d763b91b1289da341e7ad755cba858f1ccc9507752"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.afrikaans_language_monument",
+  "kind": "static-structure",
+  "title": "Afrikaans Language Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.afrikaans_language_monument",
+        "output": "assets/places/k3/k3v/afrikaans_language_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:067905f71211b06e19b25b322c3da2e5a4794596dbd96e00f8a6553507acbaf6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "afrikaans_language_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "afrikaans-monument-concrete-spires-and-plaza-model",
+        "path": "models/afrikaans-monument-concrete-spires-and-plaza-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.admirals_bridge_palermo",
+  "kind": "static-structure",
+  "title": "Admiral’s Bridge, Palermo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.admirals_bridge_palermo",
+        "output": "assets/places/sq/sqc/admirals_bridge_palermo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:348b4c3fcad9b5b29cafcb3b99ee0c9576c64ca867b713d024ab92cf0cdb9ecc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "admirals_bridge_palermo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "admirals-bridge-palermo-model",
+        "path": "models/admirals-bridge-palermo-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

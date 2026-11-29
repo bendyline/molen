@@ -1,0 +1,352 @@
+{
+  "id": "kizhi_pogost_bell_tower",
+  "planId": "kizhi_pogost_bell_tower",
+  "title": "Kizhi Pogost bell tower",
+  "assetId": "molen.worldgen.structure.kizhi_pogost_bell_tower",
+  "category": "tower",
+  "mapFeatureId": "way/79717103",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.2232909,
+    "latitude": 62.06751885
+  },
+  "visualBrief": "The 30 m freestanding Kizhi timber bell tower with pointed wood surrounds, an open octagonal gallery and a steep tent roof capped by a shingled cupola.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ug/ug1/kizhi_pogost_bell_tower/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/544/",
+    "https://site.kizhi.karelia.ru/info/en/about/unesco_en",
+    "https://commons.wikimedia.org/wiki/File:0391Ac._Kizhi._Bell_tower.jpg",
+    "https://www.openstreetmap.org/way/79717103"
+  ],
+  "geographicProposal": {
+    "id": "kizhi-pogost-bell-tower",
+    "title": "Kizhi Pogost bell tower",
+    "asset": "molen.worldgen.structure.kizhi_pogost_bell_tower",
+    "anchor": [
+      35.2232909,
+      62.06751885
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 55.27,
+    "bounds": [
+      35.223191178974155,
+      62.06747213837408,
+      35.22339062102585,
+      62.06756556162592
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Kizhi Pogost bell tower",
+        "The Bell Tower of the Kizhi Pogost",
+        "Kizhi Bell Tower",
+        "Колокольня Кижского погоста"
+      ],
+      "maxDistance": 14
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -2.388263,
+          2.588177
+        ],
+        [
+          -2.502983,
+          -2.47686
+        ],
+        [
+          2.388263,
+          -2.588179
+        ],
+        [
+          2.502983,
+          2.476858
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The exact OSM square footprint for the freestanding belfry, separate from both church masks."
+    },
+    "source": "https://www.openstreetmap.org/way/79717103",
+    "note": "The standalone bell tower footprints in OSM and the viewer archive align to the square timber base. Its pointed door faces west and the upper tent and gallery share the mapped rotation.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:547d96793e88e8bab0090602425fd44dbff942343b37f7ac3d3f2059abcefc6d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "wood_weatherboard",
+        "roughness": 0.93
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "tent": {
+        "slot": "roof",
+        "graph": "wood_vertical",
+        "roughness": 0.92
+      },
+      "cupola": {
+        "slot": "roof",
+        "graph": "shingle_cedar",
+        "roughness": 0.9
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      }
+    },
+    "errorMeters": 1.1,
+    "module": "content/worldgen/source/places/ug/ug1/kizhi_pogost_bell_tower/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "wood_weatherboard",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "tent": {
+            "slot": "roof",
+            "graph": "wood_vertical",
+            "roughness": 0.92
+          },
+          "cupola": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "wood_weatherboard",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "tent": {
+            "slot": "roof",
+            "graph": "wood_vertical",
+            "roughness": 0.92
+          },
+          "cupola": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "wood_weatherboard",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "tent": {
+            "slot": "roof",
+            "graph": "wood_vertical",
+            "roughness": 0.92
+          },
+          "cupola": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.044
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 55.27,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        14.6,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "belfry-overview",
+      "position": [
+        -27,
+        17,
+        22
+      ],
+      "lookAt": [
+        0,
+        14.8,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "open-gallery-and-tent",
+      "position": [
+        -15,
+        23.2,
+        12.3
+      ],
+      "lookAt": [
+        0,
+        22.6,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "west-door-and-plank-facade",
+      "position": [
+        -9,
+        4.8,
+        5.5
+      ],
+      "lookAt": [
+        -1.7,
+        4.7,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "Exterior only. The visible bell cluster and balustrades approximate the photographs. The adjacent churches and enclosure are independently scoped.",
+    "Ground contact is estimated from Terrarium z15 and checked against a local relief fixture."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.045548915863037,
+      -1.25,
+      -2.9425606727600098
+    ],
+    "max": [
+      2.854625940322876,
+      30,
+      2.9425606727600098
+    ]
+  },
+  "size": [
+    5.900174856185913,
+    31.25,
+    5.8851213455200195
+  ],
+  "mesh": {
+    "triangles": 4063,
+    "vertices": 8085,
+    "materials": 6,
+    "bytes": 343616,
+    "sha256": "sha256:e5bb3043c727e30359498f701ea8b8e9efce93efe9a0fc7c5dbb359adf32d5a6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_weatherboard",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

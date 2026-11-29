@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.et_hem_bey_mosque",
+  "kind": "static-structure",
+  "title": "Et'hem Bey Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.et_hem_bey_mosque",
+        "output": "assets/places/sr/srq/et_hem_bey_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c28e5222c120cd4f74b5fb7ebe0047d932bbfd68c7bbaa825babf280f1339f65"
+      }
+    ],
+    "generators": [
+      {
+        "id": "et_hem_bey_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ethem-bey-model",
+        "path": "models/ethem-bey-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

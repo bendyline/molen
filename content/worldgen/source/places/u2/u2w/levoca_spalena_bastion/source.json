@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.levoca_spalena_bastion",
+  "kind": "static-structure",
+  "title": "Spálená veža, Levoča",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.levoca_spalena_bastion",
+        "output": "assets/places/u2/u2w/levoca_spalena_bastion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e83acb3d955bd884d7cd7781bb4983f467bfa460c5df2088ef41b9959ede43b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "levoca_spalena_bastion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "levoca-spalena-bastion-fortified-town-model",
+        "path": "models/levoca-spalena-bastion-fortified-town-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

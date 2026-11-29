@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.banska_stiavnica_new_castle",
+  "kind": "static-structure",
+  "title": "Nový zámok, Banská Štiavnica",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.banska_stiavnica_new_castle",
+        "output": "assets/places/u2/u2t/banska_stiavnica_new_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:467955cad320ba2a244561089cdc12f62349183ca845a86a5dfa8a62ea07e1e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "banska_stiavnica_new_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "castle",
+        "path": "models/castle.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.almoravid_koubba",
+  "kind": "static-structure",
+  "title": "Almoravid Koubba",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.almoravid_koubba",
+        "output": "assets/places/ev/evd/almoravid_koubba/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eeb47ca706e2fd8b5d991d5a78439973a131f86c180358f1df3c2839566fd4cc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "almoravid_koubba",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "almoravid-koubba-scalloped-dome-and-excavation-model",
+        "path": "models/almoravid-koubba-scalloped-dome-and-excavation-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

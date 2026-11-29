@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.enryakuji_kaidanin",
+  "kind": "static-structure",
+  "title": "Kaidan-in, Enryaku-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.enryakuji_kaidanin",
+        "output": "assets/places/xn/xn0/enryakuji_kaidanin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81128df3d20f34cf3f0426e5c451f7f3599e0e9d5abad382dcbb2a88b793c2c7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "enryakuji_kaidanin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "enryakuji-kaidanin-model",
+        "path": "models/enryakuji-kaidanin-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.darul_aman_palace",
+  "kind": "static-structure",
+  "title": "Darul Aman Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.darul_aman_palace",
+        "output": "assets/places/tw/tw1/darul_aman_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81da7d610e340149c149f2ad085ed3b0405aaa1ebdfc738fe6d7a266c0ce187b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "darul_aman_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "darul-aman-palace-restored-courtyard-model",
+        "path": "models/darul-aman-palace-restored-courtyard-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

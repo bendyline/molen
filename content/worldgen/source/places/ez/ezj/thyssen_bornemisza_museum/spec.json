@@ -1,0 +1,411 @@
+{
+  "id": "thyssen_bornemisza_museum",
+  "planId": "thyssen_bornemisza_museum",
+  "title": "Thyssen-Bornemisza Museum",
+  "assetId": "molen.worldgen.structure.thyssen_bornemisza_museum",
+  "category": "museum",
+  "mapFeatureId": "relation/1869336",
+  "wikidataId": "Q176251",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.694925,
+    "latitude": 40.416041
+  },
+  "visualBrief": "Madrid’s Villahermosa Palace, home of the Thyssen-Bornemisza Museum, with warm brick, pale stone window surrounds, an iron balcony rhythm and a central classical pediment.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ez/ezj/thyssen_bornemisza_museum/models/thyssen-museum-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Museo_Thyssen-Bornemisza_(Madrid)_07.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museo_Thyssen-Bornemisza_(Madrid)_09.jpg",
+    "https://www.openstreetmap.org/relation/1869337"
+  ],
+  "geographicProposal": {
+    "id": "thyssen-bornemisza-museum",
+    "title": "Thyssen-Bornemisza Museum",
+    "asset": "molen.worldgen.structure.thyssen_bornemisza_museum",
+    "anchor": [
+      -3.694925,
+      40.416041
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 655.972336,
+    "bounds": [
+      -3.6953409977431217,
+      40.41560003829721,
+      -3.694615602258763,
+      40.41643366442792
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q176251",
+      "names": [
+        "Thyssen-Bornemisza Museum",
+        "Museo Nacional Thyssen-Bornemisza",
+        "Palacio de Villahermosa",
+        "Museo Thyssen-Bornemisza"
+      ],
+      "maxDistance": 95
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -33.257412,
+          -34.197426
+        ],
+        [
+          -31.782695,
+          -41.711529
+        ],
+        [
+          -3.780022,
+          -36.100998
+        ],
+        [
+          24.222651,
+          -30.490471
+        ],
+        [
+          10.017906,
+          38.227016
+        ],
+        [
+          8.187222,
+          47.087997
+        ],
+        [
+          -31.036861,
+          32.894837
+        ],
+        [
+          -27.71451,
+          20.404835
+        ],
+        [
+          -26.731366,
+          16.709037
+        ],
+        [
+          -25.985532,
+          13.926055
+        ],
+        [
+          -28.765458,
+          13.124556
+        ],
+        [
+          -26.816119,
+          2.593744
+        ],
+        [
+          -26.316072,
+          -0.133583
+        ],
+        [
+          -24.426061,
+          -10.464039
+        ],
+        [
+          -23.739555,
+          -15.295314
+        ],
+        [
+          -22.417394,
+          -23.644297
+        ],
+        [
+          -21.773265,
+          -26.805781
+        ],
+        [
+          -20.917251,
+          -29.577647
+        ],
+        [
+          -24.697273,
+          -30.99141
+        ],
+        [
+          -31.477581,
+          -33.529506
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/relation/1869337",
+    "note": "The palace envelope stitches the three mapped segments of the building multipolygon together. The museum relation sets the identity, and the surrounding properties remain separate footprints.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0c1b043418b6c700efa6bce1025a19f23d9baa3102c2f10ac11cf4ca9f0d1d4b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.87
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.76
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.69
+      }
+    },
+    "errorMeters": 0.72,
+    "module": "content/worldgen/source/places/ez/ezj/thyssen_bornemisza_museum/models/thyssen-museum-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.69
+          }
+        },
+        "errorMeters": 0.26
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.69
+          }
+        },
+        "errorMeters": 0.094
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.69
+          }
+        },
+        "errorMeters": 0.034
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -7,
+        7,
+        1
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "villahermosa-palace-and-paseo",
+      "position": [
+        96,
+        65,
+        -72
+      ],
+      "lookAt": [
+        -7,
+        7,
+        1
+      ],
+      "fov": 56
+    },
+    {
+      "name": "prado-facade-and-balconies",
+      "position": [
+        46,
+        5,
+        11
+      ],
+      "lookAt": [
+        14,
+        9,
+        7
+      ],
+      "fov": 66
+    },
+    {
+      "name": "north-corner-and-ashlar-trim",
+      "position": [
+        50,
+        13,
+        -85
+      ],
+      "lookAt": [
+        -2,
+        8,
+        -32
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "Exterior interpretation with estimated facade heights. The connected blocks outside the palace envelope and the museum’s collections are represented separately by viewer data."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -33.42422866821289,
+      -1.9782079458236694,
+      -42.011592864990234
+    ],
+    "max": [
+      24.52284049987793,
+      20.55681800842285,
+      47.38791275024414
+    ]
+  },
+  "size": [
+    57.94706916809082,
+    22.53502595424652,
+    89.39950561523438
+  ],
+  "mesh": {
+    "triangles": 10367,
+    "vertices": 20755,
+    "materials": 6,
+    "bytes": 875300,
+    "sha256": "sha256:a85f84137172abe3d0c94044f9e4c9e8e4aa00b3a748f1746741d49193b4f5f4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

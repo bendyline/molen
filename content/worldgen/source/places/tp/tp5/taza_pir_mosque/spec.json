@@ -1,0 +1,397 @@
+{
+  "id": "taza_pir_mosque",
+  "planId": "taza_pir_mosque",
+  "title": "Taza Pir Mosque",
+  "assetId": "molen.worldgen.structure.taza_pir_mosque",
+  "category": "mosque",
+  "mapFeatureId": "way/174900792",
+  "wikidataId": "Q2096562",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 49.828678,
+    "latitude": 40.372103
+  },
+  "visualBrief": "The Taza Pir Mosque in Baku, with a golden dome, two light stone minarets, narrow pointed window recesses and the mapped street-facing boundary wall.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tp/tp5/taza_pir_mosque/models/baku-taza-pir-gold-dome-mosque-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://medianews.az/ramazan-teqvimi-2026-imsak-iftar-vaxtlari",
+    "https://baki-baku.az/sektor-mudiri-t%C9%99z%C9%99pir-m%C9%99scidi-%C9%99trafindaki-tarix-v%C9%99-m%C9%99d%C9%99niyy%C9%99t-abid%C9%99l%C9%99ri-qorunur/",
+    "https://www.openstreetmap.org/way/174900792"
+  ],
+  "geographicProposal": {
+    "id": "taza-pir-mosque",
+    "title": "Taza Pir Mosque",
+    "asset": "molen.worldgen.structure.taza_pir_mosque",
+    "anchor": [
+      49.828678,
+      40.372103
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 21.3998,
+    "bounds": [
+      49.8283105176501,
+      40.3715335401759,
+      49.82927378235342,
+      40.37243846456826
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2096562",
+      "names": [
+        "Taza Pir Mosque",
+        "Təzəpir Məscidi",
+        "Tezepir Mosque",
+        "Taza Pir"
+      ],
+      "maxDistance": 100
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -15.06211,
+          -12.890808
+        ],
+        [
+          12.47543,
+          -15.473425
+        ],
+        [
+          15.121476,
+          12.835126
+        ],
+        [
+          -12.416063,
+          15.417734
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -15.06211,
+            -12.890808
+          ],
+          [
+            12.47543,
+            -15.473425
+          ],
+          [
+            15.121476,
+            12.835126
+          ],
+          [
+            -12.416063,
+            15.417734
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/174900792",
+    "note": "The mosque, dome, and two tower centers come from native footprint ways. The surrounding boundary follows its mapped trace; the lower court and newer wings retain their map coverage.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2149ab97f96b5bbff39d5e56cb19ffb813c0cfd78b80c0eee9002d3e654022a8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.95
+      },
+      "ashlar": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "gold": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.78
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_travertine",
+        "roughness": 0.89
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.66
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "stone_marble",
+        "roughness": 0.88
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 1.56,
+    "module": "content/worldgen/source/places/tp/tp5/taza_pir_mosque/models/baku-taza-pir-gold-dome-mosque-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.66
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_marble",
+            "roughness": 0.88
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.47
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.66
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_marble",
+            "roughness": 0.88
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.142
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.66
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_marble",
+            "roughness": 0.88
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.046
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 19.035483,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.783955,
+        12.635683,
+        0.194805
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "gold-dome-twin-minarets-and-court",
+      "position": [
+        53.142377,
+        22.635683,
+        52.241094
+      ],
+      "lookAt": [
+        0.029683,
+        10.635683,
+        -0.027843
+      ],
+      "fov": 58
+    },
+    {
+      "name": "gold-seams-and-dome-drum",
+      "position": [
+        16.954284,
+        33.635683,
+        -33.755545
+      ],
+      "lookAt": [
+        0.029683,
+        19.635683,
+        -0.027843
+      ],
+      "fov": 54
+    },
+    {
+      "name": "pointed-stone-windows",
+      "position": [
+        21.592688,
+        2.635683,
+        37.121004
+      ],
+      "lookAt": [
+        1.305441,
+        8.635683,
+        2.865674
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "Floors, minaret heights, stained glazing and the visible boundary masonry are estimated from exterior photographs. Separate courtyard and office buildings are outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29.465524673461914,
+      -6.07845401763916,
+      -35.63259506225586
+    ],
+    "max": [
+      48.82450866699219,
+      32.48568344116211,
+      61.44173812866211
+    ]
+  },
+  "size": [
+    78.2900333404541,
+    38.56413745880127,
+    97.07433319091797
+  ],
+  "mesh": {
+    "triangles": 5252,
+    "vertices": 10380,
+    "materials": 7,
+    "bytes": 441012,
+    "sha256": "sha256:1604a111c75fb581036898953d85a2cc13d6c1092bad3e9ac1531a5b1bed44a2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

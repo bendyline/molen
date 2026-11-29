@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_micidiario_pantalica",
+  "kind": "static-structure",
+  "title": "San Micidiario, Pantalica",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_micidiario_pantalica",
+        "output": "assets/places/sq/sqd/san_micidiario_pantalica/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cee48938743be7475a819daebea5a8f83904bc9ad10ada63b0a7845165ff95f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_micidiario_pantalica",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-micidiario-pantalica-model",
+        "path": "models/san-micidiario-pantalica-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

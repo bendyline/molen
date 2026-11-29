@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Church of the Holy Spirit, Žehra",
+  "seed": "church_of_the_holy_spirit_zehra",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-42.142938, 17, -26.978083],
+    "lookAt": [-1.389929, 8.45, -1.707534],
+    "fov": 54
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.church_of_the_holy_spirit_zehra",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.56, 0.72, 0.4],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -1.6559599999999999, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [422, 1.18, 422] },
+          "materialRef": "palette:#a0a48b",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

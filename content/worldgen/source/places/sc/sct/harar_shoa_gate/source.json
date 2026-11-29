@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.harar_shoa_gate",
+  "kind": "static-structure",
+  "title": "Shoa Gate, Harar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "gate-plan.json",
+      "painted-inscriptions.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.harar_shoa_gate",
+        "output": "assets/places/sc/sct/harar_shoa_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ae2d743d8174d57ee312829783f1c787a93668bbf4cad9842be3198ec4ff4c7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "harar_shoa_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.enryakuji_ninai_do",
+  "kind": "static-structure",
+  "title": "Ninai-dō Halls, Enryaku-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.enryakuji_ninai_do",
+        "output": "assets/places/xn/xn0/enryakuji_ninai_do/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54cbfe78662d68f419c576eee619df4b22370e5a35acbcce4f1bfdaa07dd8f7d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "enryakuji_ninai_do",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "enryakuji-ninai-do-model",
+        "path": "models/enryakuji-ninai-do-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_polhem",
+  "kind": "static-structure",
+  "title": "Bastion Polhem, Suomenlinna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_polhem",
+        "output": "assets/places/ud/ud9/suomenlinna_polhem/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d9d37c65505d94af7bcd65dddd91b0a18ae29239c7dd85421592d1c70994de83"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_polhem",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-polhem-model",
+        "path": "models/suomenlinna-polhem-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

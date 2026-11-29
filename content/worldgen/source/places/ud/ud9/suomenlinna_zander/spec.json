@@ -1,0 +1,386 @@
+{
+  "id": "suomenlinna_zander",
+  "planId": "suomenlinna_zander",
+  "title": "Bastion Zander, Suomenlinna",
+  "assetId": "molen.worldgen.structure.suomenlinna_zander",
+  "category": "castle",
+  "collectionId": "fortress_of_suomenlinna",
+  "mapFeatureId": "way/1258400727",
+  "wikidataId": "Q131531593",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 24.988739,
+    "latitude": 60.139086
+  },
+  "visualBrief": "A battered coastal bastion in coarse rubble masonry, with tiered walls, broad turf-topped traverses, and a raised central flagpole.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ud/ud9/suomenlinna_zander/models/suomenlinna-zander-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/583/",
+    "https://suomenlinna.fi/en/sights/",
+    "https://commons.wikimedia.org/wiki/File:Bastion_Zander.jpg",
+    "https://www.openstreetmap.org/way/1258400727"
+  ],
+  "geographicProposal": {
+    "id": "suomenlinna-zander",
+    "title": "Bastion Zander, Suomenlinna",
+    "asset": "molen.worldgen.structure.suomenlinna_zander",
+    "anchor": [
+      24.988739,
+      60.139086
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 35.039512,
+    "bounds": [
+      24.988351115558505,
+      60.138835038338684,
+      24.98915928444098,
+      60.13924456419722
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q131531593",
+      "names": [
+        "Bastion Zander, Suomenlinna",
+        "Bastioni Zander"
+      ],
+      "maxDistance": 120
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.119844,
+          -14.093075
+        ],
+        [
+          -10.525313,
+          -13.848171
+        ],
+        [
+          -19.498711,
+          4.497305
+        ],
+        [
+          -15.18106,
+          22.887216
+        ],
+        [
+          -14.604634,
+          25.937349
+        ],
+        [
+          8.114301,
+          21.840819
+        ],
+        [
+          16.245231,
+          20.315751
+        ],
+        [
+          18.113072,
+          10.998349
+        ],
+        [
+          21.294499,
+          -6.467668
+        ],
+        [
+          9.544281,
+          -8.927834
+        ],
+        [
+          5.298683,
+          -12.690444
+        ],
+        [
+          -0.504373,
+          -15.651554
+        ],
+        [
+          -2.394384,
+          -14.85005
+        ],
+        [
+          -2.610544,
+          -10.553103
+        ],
+        [
+          -5.187832,
+          -10.08556
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/1258400727",
+    "note": "The exact mapped polygon fixes the exterior orientation and perimeter. The base follows the available ground and the outer wall opens toward the native shore approach.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e730286af0c92216c71ce20717b3c8293a84347cf4fab4cad2a79f075e622d56"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.97
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.93
+      },
+      "ashlar": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "turf": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.99
+      },
+      "shadow": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.99
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 0.85,
+    "module": "content/worldgen/source/places/ud/ud9/suomenlinna_zander/models/suomenlinna-zander-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.072
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.023
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -4.132426,
+        -0.1695120000000001,
+        18.968437
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stone-batter-and-turf-crest",
+      "position": [
+        -30.607916,
+        20.430488,
+        80.645405
+      ],
+      "lookAt": [
+        -4.132426,
+        -0.1695120000000001,
+        18.968437
+      ],
+      "fov": 54
+    },
+    {
+      "name": "bastion-face-and-coping",
+      "position": [
+        2.54645,
+        -2.803033,
+        39.1028
+      ],
+      "lookAt": [
+        -3.600071,
+        0.430488,
+        21.920825
+      ],
+      "fov": 59
+    },
+    {
+      "name": "rampart-terrace-and-traverses",
+      "position": [
+        26.068688,
+        17.430488,
+        39.942056
+      ],
+      "lookAt": [
+        -4.132426,
+        2.430488,
+        18.968437
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Exterior masonry, turf and crest. Crest heights and individual casemate dimensions are estimated from public terrain and photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.49871063232422,
+      -7.641455173492432,
+      -15.651554107666016
+    ],
+    "max": [
+      21.294498443603516,
+      7.28048038482666,
+      25.937349319458008
+    ]
+  },
+  "size": [
+    40.793209075927734,
+    14.921935558319092,
+    41.58890342712402
+  ],
+  "mesh": {
+    "triangles": 1109,
+    "vertices": 2251,
+    "materials": 6,
+    "bytes": 97968,
+    "sha256": "sha256:ad913043704280d50114e772cd913f938e52ffb5109a4587fdfa035677568a9b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

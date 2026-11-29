@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ara_pacis",
+  "kind": "static-structure",
+  "title": "Ara Pacis and Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ara_pacis",
+        "output": "assets/places/sr/sr2/ara_pacis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:485018d1ce125b98c5a503faceff572bda5f4879c827944715b8162d4cd26345"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ara_pacis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ara-pacis-model",
+        "path": "models/ara-pacis-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

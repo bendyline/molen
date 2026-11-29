@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.padre_tembleque_tecajete_arcade",
+  "kind": "static-structure",
+  "title": "Padre Tembleque Aqueduct — Tecajete",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.padre_tembleque_tecajete_arcade",
+        "output": "assets/places/9g/9g9/padre_tembleque_tecajete_arcade/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c58a651efdcd98748a010d5aca66e37a4d3142dd6f5b02ad93fb3fd4bbdd1969"
+      }
+    ],
+    "generators": [
+      {
+        "id": "padre_tembleque_tecajete_arcade",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "tecajete-arcade-model",
+        "path": "models/tecajete-arcade-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

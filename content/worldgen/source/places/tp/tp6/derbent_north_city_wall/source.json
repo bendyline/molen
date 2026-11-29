@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.derbent_north_city_wall",
+  "kind": "static-structure",
+  "title": "Derbent North City Wall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.derbent_north_city_wall",
+        "output": "assets/places/tp/tp6/derbent_north_city_wall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b3604d7fe4c88c07d3b0ea124c5916f4d4acb9b154e7022b0197531eedfbdbc1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "derbent_north_city_wall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "derbent-north-wall-model",
+        "path": "models/derbent-north-wall-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

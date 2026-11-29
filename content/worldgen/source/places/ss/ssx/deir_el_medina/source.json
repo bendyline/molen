@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.deir_el_medina",
+  "kind": "static-structure",
+  "title": "Deir el-Medina",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.deir_el_medina",
+        "output": "assets/places/ss/ssx/deir_el_medina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:56a3db13c2ebf1ad3db74dc9cafca96c409163f6fcc29871ad599a9be8cc0661"
+      }
+    ],
+    "generators": [
+      {
+        "id": "deir_el_medina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "deir-el-medina-model",
+        "path": "models/deir-el-medina-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

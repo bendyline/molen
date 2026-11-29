@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_confucius_qufu",
+  "kind": "static-structure",
+  "title": "Temple of Confucius, Qufu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_confucius_qufu",
+        "output": "assets/places/ww/ww7/temple_of_confucius_qufu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a3268ead548b5c8ee4b7c14649ff0639ca473b38cc5fd6430ba8174bebd019b0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_confucius_qufu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "confucius-temple-model",
+        "path": "models/confucius-temple-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

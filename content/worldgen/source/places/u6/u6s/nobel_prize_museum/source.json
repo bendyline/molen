@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nobel_prize_museum",
+  "kind": "static-structure",
+  "title": "Nobel Prize Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nobel_prize_museum",
+        "output": "assets/places/u6/u6s/nobel_prize_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:98f6d67c95d37fb8a2018d7766f38cd90b384442c5d033572b2e17cd701e26e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nobel_prize_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "nobel-museum-model",
+        "path": "models/nobel-museum-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

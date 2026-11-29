@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.roman_amphitheatre_leptis_magna",
+  "kind": "static-structure",
+  "title": "Roman Amphitheatre, Leptis Magna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.roman_amphitheatre_leptis_magna",
+        "output": "assets/places/sm/smf/roman_amphitheatre_leptis_magna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:940b23bfc3696b2d2095d322ca640c71fa3a05e1b833bb5928e544f4b465fe2d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "roman_amphitheatre_leptis_magna",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "roman-amphitheatre-leptis-magna-ruins",
+        "path": "models/roman-amphitheatre-leptis-magna-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.twin_temples_and_doric_peristyle_cyrene",
+  "kind": "static-structure",
+  "title": "Twin Temples and Doric Peristyle, Cyrene",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.twin_temples_and_doric_peristyle_cyrene",
+        "output": "assets/places/sm/smz/twin_temples_and_doric_peristyle_cyrene/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5d7045441c92d563b5f0b96467fe98bb296f3c6177ab9f8f2f4816fc51771e7f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "twin_temples_and_doric_peristyle_cyrene",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "twin-temples-and-doric-peristyle-cyrene-ruins",
+        "path": "models/twin-temples-and-doric-peristyle-cyrene-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

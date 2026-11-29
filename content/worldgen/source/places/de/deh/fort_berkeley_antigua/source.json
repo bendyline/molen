@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_berkeley_antigua",
+  "kind": "static-structure",
+  "title": "Fort Berkeley, English Harbour",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_berkeley_antigua",
+        "output": "assets/places/de/deh/fort_berkeley_antigua/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:adf626991d0da60eeaa308c1eccacb63094dd2c707e112c685d8cde69fc1f0b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_berkeley_antigua",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "fort-berkeley-antigua-coastal-model",
+        "path": "models/fort-berkeley-antigua-coastal-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

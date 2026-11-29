@@ -1,13 +1,440 @@
 {
+  "id": "b09_arc_de_triomphe_paris",
   "planId": "B09",
-  "id": "molen.worldgen.structure.b09_arc_de_triomphe_paris",
   "title": "Arc de Triomphe, Paris",
-  "visualBrief": "Monumental arched mass",
-  "size": [
-    60,
-    50,
-    58
+  "assetId": "molen.worldgen.structure.b09_arc_de_triomphe_paris",
+  "category": "monument",
+  "mapFeatureId": "way/226413508",
+  "wikidataId": "Q64436",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.29503,
+    "latitude": 48.87378
+  },
+  "visualBrief": "Heavy stone piers and a tall, open barrel vault carry the shallow entablature, projecting cornice, and panelled attic.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u09/b09_arc_de_triomphe_paris/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.paris-arc-de-triomphe.fr/en/discover/history-of-the-arc-de-triomphe",
+    "https://www.openstreetmap.org/way/226413508"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "b09-arc-de-triomphe-paris",
+    "title": "Arc de Triomphe, Paris",
+    "asset": "molen.worldgen.structure.b09_arc_de_triomphe_paris",
+    "anchor": [
+      2.29503,
+      48.87378
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 65.272165,
+    "bounds": [
+      2.2946922839605515,
+      48.87350213714206,
+      2.29537851603629,
+      48.8740542642249
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q64436",
+      "names": [
+        "Arc de Triomphe, Paris"
+      ],
+      "maxDistance": 125
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          2.679744,
+          28.931861
+        ],
+        [
+          4.956795,
+          23.87798
+        ],
+        [
+          8.397997,
+          16.486392
+        ],
+        [
+          17.835675,
+          -4.486177
+        ],
+        [
+          21.306164,
+          -11.944594
+        ],
+        [
+          23.517319,
+          -16.664553
+        ],
+        [
+          -0.878605,
+          -28.531259
+        ],
+        [
+          -3.404593,
+          -23.377142
+        ],
+        [
+          -6.91169,
+          -16.007766
+        ],
+        [
+          -16.935106,
+          4.686549
+        ],
+        [
+          -20.456846,
+          12.111547
+        ],
+        [
+          -22.726575,
+          16.909405
+        ],
+        [
+          -11.399896,
+          22.274986
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -22.726575,
+            16.909405
+          ],
+          [
+            -20.456846,
+            12.111547
+          ],
+          [
+            -16.935106,
+            4.686549
+          ],
+          [
+            -6.91169,
+            -16.007766
+          ],
+          [
+            -3.404593,
+            -23.377142
+          ],
+          [
+            -0.878605,
+            -28.531259
+          ],
+          [
+            23.517319,
+            -16.664553
+          ],
+          [
+            21.306164,
+            -11.944594
+          ],
+          [
+            17.835675,
+            -4.486177
+          ],
+          [
+            8.397997,
+            16.486392
+          ],
+          [
+            4.956795,
+            23.87798
+          ],
+          [
+            2.679744,
+            28.931861
+          ],
+          [
+            -11.399896,
+            22.274986
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/226413508",
+    "note": "The source uses the named OpenStreetMap outline and Protomaps building features in the east/south frame. The foundation datum is sampled from Terrarium.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b80eabbe63cba8742092a1b7cba4a73449b4eeb48a37a42a2a9b38efe01d613d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.84
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.89
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.27,
+        "metallic": 0.12
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 4,
+    "module": "content/worldgen/source/places/u0/u09/b09_arc_de_triomphe_paris/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.52
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.15
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.765264,
+        18,
+        0.142613
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -69.5060436773554,
+        27,
+        71.28994827908443
+      ],
+      "lookAt": [
+        0.765264,
+        23.5,
+        0.142613
+      ],
+      "fov": 45
+    },
+    {
+      "name": "upper-elevation",
+      "position": [
+        31.042474907913103,
+        37,
+        27.788417376753948
+      ],
+      "lookAt": [
+        0.765264,
+        36,
+        0.142613
+      ],
+      "fov": 52
+    },
+    {
+      "name": "entry",
+      "position": [
+        -14.175699634233997,
+        9.5,
+        10.180919913045507
+      ],
+      "lookAt": [
+        0.765264,
+        10.5,
+        0.142613
+      ],
+      "fov": 64
+    }
+  ],
+  "limitations": [
+    "Exterior follows the visible silhouette and mapped components. The cladding and sculptural trim are reconstructed at landmark scale."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.997785568237305,
+      -1,
+      -30.2122859954834
+    ],
+    "max": [
+      25.52831268310547,
+      49.90999984741211,
+      30.497512817382812
+    ]
+  },
+  "size": [
+    49.52609825134277,
+    50.90999984741211,
+    60.70979881286621
+  ],
+  "mesh": {
+    "triangles": 1440,
+    "vertices": 2892,
+    "materials": 2,
+    "bytes": 123364,
+    "sha256": "sha256:6e659228e76570b4357fefd5ccf2babd346612ee5b46431625663720b3849189"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
 }

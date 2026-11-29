@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clarence_house_antigua",
+  "kind": "static-structure",
+  "title": "Clarence House, English Harbour",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clarence_house_antigua",
+        "output": "assets/places/de/deh/clarence_house_antigua/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d3433008523d4c89263d5a1f917f720e97485b749686862f488ab89ab5ce4a18"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clarence_house_antigua",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "clarence-house-antigua-coastal-model",
+        "path": "models/clarence-house-antigua-coastal-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

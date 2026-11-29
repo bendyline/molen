@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pantalica_filiporto_necropolis",
+  "kind": "static-structure",
+  "title": "Filiporto Necropolis, Pantalica",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pantalica_filiporto_necropolis",
+        "output": "assets/places/sq/sqd/pantalica_filiporto_necropolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:794be8ac83250cd64a17103a3fbcafd7a378b67cd0c814c29ad30f7b2a76ce11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pantalica_filiporto_necropolis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "pantalica-filiporto-necropolis-model",
+        "path": "models/pantalica-filiporto-necropolis-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

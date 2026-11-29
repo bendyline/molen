@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b05_united_states_capitol",
         "output": "assets/places/dq/dqc/b05_united_states_capitol/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:86ddc62b7d40598522a20a54be532a50b91088ae55e83972ec520d552c705e8d"
+        "sha256": "sha256:2e47a9916101fae995c0b755b7cce072f296f1d85c1d174d50340c79597cf835"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b05_united_states_capitol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wells_fargo_plaza",
+  "kind": "static-structure",
+  "title": "Wells Fargo Plaza",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wells_fargo_plaza",
+        "output": "assets/places/9v/9vk/wells_fargo_plaza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2742137b79e58ee5d8e95845a48516311253f9663a5385ce239a5a0fbc14aae6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wells_fargo_plaza",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "wells-fargo-plaza-rounded-glass-lobes-model",
+        "path": "models/wells-fargo-plaza-rounded-glass-lobes-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

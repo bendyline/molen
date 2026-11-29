@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.enryakuji_monju_ro_gate",
+  "kind": "static-structure",
+  "title": "Monju-rō Gate, Enryaku-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.enryakuji_monju_ro_gate",
+        "output": "assets/places/xn/xn0/enryakuji_monju_ro_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb00bb13dc48606e1832885abdd48c70f30d7e294cddbc56d6ce8a2477efa5de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "enryakuji_monju_ro_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "enryakuji-monju-ro-gate-model",
+        "path": "models/enryakuji-monju-ro-gate-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

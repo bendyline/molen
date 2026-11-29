@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.731_lexington_avenue",
+  "kind": "static-structure",
+  "title": "731 Lexington Avenue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.731_lexington_avenue",
+        "output": "assets/places/dr/dr5/731_lexington_avenue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4cfb2e59ebd40af36d8b3a67c4ab249a2971a8c910b6c7b48d7e35fc3e9e230a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "731_lexington_avenue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "731-lexington-model",
+        "path": "models/731-lexington-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

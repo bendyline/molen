@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mosque_madrassa_of_sultan_hassan",
+  "kind": "static-structure",
+  "title": "Mosque-Madrassa of Sultan Hassan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mosque_madrassa_of_sultan_hassan",
+        "output": "assets/places/st/stq/mosque_madrassa_of_sultan_hassan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31c6bf1fb3114124fd07217e8b1f167380d1f2e55370abeefe4dc3b73e177fd2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mosque_madrassa_of_sultan_hassan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sultan-hassan-compound-model",
+        "path": "models/sultan-hassan-compound-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

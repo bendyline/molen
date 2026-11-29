@@ -1,0 +1,357 @@
+{
+  "id": "sant_quirc_de_durro",
+  "planId": "sant_quirc_de_durro",
+  "title": "Sant Quirc de Durro",
+  "assetId": "molen.worldgen.structure.sant_quirc_de_durro",
+  "category": "church",
+  "collectionId": "catalan_romanesque_churches_of_the_vall_de_boi",
+  "mapFeatureId": "way/197867118",
+  "wikidataId": "Q3056759",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 0.8116017,
+    "latitude": 42.4950938
+  },
+  "visualBrief": "The small hillside chapel has a single rounded apse, a dark low roof and a two-arch bell gable above its entrance.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/sp8/sant_quirc_de_durro/models/sant-quirc-de-durro-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Sant_Quirc_de_Durro.jpg",
+    "https://whc.unesco.org/en/list/988/",
+    "https://www.openstreetmap.org/way/197867118"
+  ],
+  "geographicProposal": {
+    "id": "sant-quirc-de-durro",
+    "title": "Sant Quirc de Durro",
+    "asset": "molen.worldgen.structure.sant_quirc_de_durro",
+    "anchor": [
+      0.8116017,
+      42.4950938
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1479.602704,
+    "bounds": [
+      0.8114812334572291,
+      42.495041534125974,
+      0.8116853665403806,
+      42.49516766573725
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q3056759",
+      "names": [
+        "Sant Quirc de Durro",
+        "Sant Quirc de Durro"
+      ],
+      "maxDistance": 62.25
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          3.726422,
+          -1.090931
+        ],
+        [
+          -5.039698,
+          -6.222762
+        ],
+        [
+          -7.887867,
+          -1.358098
+        ],
+        [
+          0.927501,
+          3.818257
+        ],
+        [
+          3.406311,
+          3.595619
+        ],
+        [
+          4.867331,
+          1.25791
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            3.726422,
+            -1.090931
+          ],
+          [
+            -5.039698,
+            -6.222762
+          ],
+          [
+            -7.887867,
+            -1.358098
+          ],
+          [
+            0.927501,
+            3.818257
+          ],
+          [
+            3.406311,
+            3.595619
+          ],
+          [
+            4.867331,
+            1.25791
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/197867118",
+    "note": "The native church footprint sets the local orientation, roofline and foundation. The stone walls and bell openings follow the exterior photograph.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:4034f128970ec4f1cbd809cae434972a530dd446d8863e6b80eff4152091b660"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.98
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.94
+      },
+      "opening": {
+        "slot": "window",
+        "localRef": "palette:#342e28",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/sp/sp8/sant_quirc_de_durro/models/sant-quirc-de-durro-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#342e28",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#342e28",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#342e28",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 1479.7127039999998,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.1102230246251565e-16,
+        2.6593,
+        -8.333333332277704e-7
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "romanesque-church-and-bell-profile",
+      "position": [
+        7.830995,
+        20,
+        24.459566
+      ],
+      "lookAt": [
+        0,
+        3.1416,
+        -0.000001
+      ],
+      "fov": 58
+    },
+    {
+      "name": "stone-entry-and-masonry",
+      "position": [
+        -14.628869,
+        6.510000000000001,
+        -23.465648
+      ],
+      "lookAt": [
+        -2.153039,
+        5.11,
+        -1.264258
+      ],
+      "fov": 64
+    },
+    {
+      "name": "slate-roof-and-apse-composition",
+      "position": [
+        9.953818,
+        14.11,
+        24.193997
+      ],
+      "lookAt": [
+        2.293785,
+        6.11,
+        1.346902
+      ],
+      "fov": 65
+    }
+  ],
+  "limitations": [
+    "Roof pitch, tower height and minor window details are photo-fitted. Interior furnishings, mural paintings and neighboring buildings remain map context."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.958755970001221,
+      -3.1371679306030273,
+      -6.29365348815918
+    ],
+    "max": [
+      4.926003932952881,
+      7,
+      3.889533042907715
+    ]
+  },
+  "size": [
+    12.884759902954102,
+    10.137167930603027,
+    10.183186531066895
+  ],
+  "mesh": {
+    "triangles": 1118,
+    "vertices": 2180,
+    "materials": 5,
+    "bytes": 95148,
+    "sha256": "sha256:55297fb090ec60a4fe1045fcd22c449c48b1ff1b050d885dc235718a993ae017"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

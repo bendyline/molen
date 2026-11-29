@@ -1,0 +1,448 @@
+{
+  "id": "ehrensvard_tomb",
+  "planId": "ehrensvard_tomb",
+  "title": "Augustin Ehrensvärd’s Tomb",
+  "assetId": "molen.worldgen.structure.ehrensvard_tomb",
+  "category": "memorial",
+  "collectionId": "fortress_of_suomenlinna",
+  "mapFeatureId": "node/1323450830",
+  "wikidataId": "Q5409330",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 24.9851404,
+    "latitude": 60.1442574
+  },
+  "visualBrief": "The Great Courtyard’s granite and bronze monument, with flared ship ends, a patinated helmet and its sweeping cast plume, above the cobbled court and its low formal gardens.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ud/ud9/ehrensvard_tomb/models/ehrensvard-tomb-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/583/",
+    "https://suomenlinna.fi/en/sights/",
+    "https://commons.wikimedia.org/wiki/File:Suomenlinna_Ehrensvard_grave.jpg",
+    "https://commons.wikimedia.org/wiki/File:Helmet_on_Ehrensv%C3%A4rds_grave.jpg",
+    "https://www.openstreetmap.org/node/1323450830"
+  ],
+  "geographicProposal": {
+    "id": "ehrensvard-tomb",
+    "title": "Augustin Ehrensvärd’s Tomb",
+    "asset": "molen.worldgen.structure.ehrensvard_tomb",
+    "anchor": [
+      24.9851404,
+      60.1442574
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 28.0356,
+    "bounds": [
+      24.984444309891984,
+      60.14401263820172,
+      24.985686490115242,
+      60.14446400937413
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q5409330",
+      "names": [
+        "Augustin Ehrensvärd’s Tomb",
+        "Augustin Ehrensvärd's tomb",
+        "Augustin Ehrensvärdin hauta",
+        "Augustin Ehrensvärds grav"
+      ],
+      "maxDistance": 120
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -34.67986,
+          -20.549636
+        ],
+        [
+          -36.065281,
+          -16.90947
+        ],
+        [
+          -36.547408,
+          -14.382506
+        ],
+        [
+          -36.575116,
+          -11.465926
+        ],
+        [
+          -35.461238,
+          -7.302566
+        ],
+        [
+          -33.233481,
+          -3.30619
+        ],
+        [
+          -29.642469,
+          0.311695
+        ],
+        [
+          -35.101028,
+          10.430621
+        ],
+        [
+          -19.462395,
+          9.217242
+        ],
+        [
+          4.150722,
+          25.247173
+        ],
+        [
+          17.578222,
+          11.187592
+        ],
+        [
+          28.26259,
+          -9.306321
+        ],
+        [
+          22.682114,
+          -14.694202
+        ],
+        [
+          17.101638,
+          -19.781527
+        ],
+        [
+          -13,
+          -21
+        ]
+      ],
+      "preservePaving": true,
+      "pavingOutlines": [
+        [
+          [
+            -34.67986,
+            -20.549636
+          ],
+          [
+            -36.065281,
+            -16.90947
+          ],
+          [
+            -36.547408,
+            -14.382506
+          ],
+          [
+            -36.575116,
+            -11.465926
+          ],
+          [
+            -35.461238,
+            -7.302566
+          ],
+          [
+            -33.233481,
+            -3.30619
+          ],
+          [
+            -29.642469,
+            0.311695
+          ],
+          [
+            -35.101028,
+            10.430621
+          ],
+          [
+            -19.462395,
+            9.217242
+          ],
+          [
+            4.150722,
+            25.247173
+          ],
+          [
+            17.578222,
+            11.187592
+          ],
+          [
+            28.26259,
+            -9.306321
+          ],
+          [
+            22.682114,
+            -14.694202
+          ],
+          [
+            17.101638,
+            -19.781527
+          ],
+          [
+            -13,
+            -21
+          ]
+        ]
+      ],
+      "basis": "The authored court surface clears coarse terrain only between the surveyed court boundaries."
+    },
+    "source": "https://www.openstreetmap.org/node/1323450830",
+    "note": "The mapped memorial point anchors the sculpture. A bounded paving surface follows the mapped paths and adjoining façades to reproduce the level court shown in photos. The mapped gardens retain open walking paths.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:dd4e05031045f5023b34251141951f3d7b2f5a7be122812e49245c608697396a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.75
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      },
+      "pavers": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.98
+      },
+      "planting": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 0.31,
+    "module": "content/worldgen/source/places/ud/ud9/ehrensvard_tomb/models/ehrensvard-tomb-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.75
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "pavers": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "planting": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.093
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.75
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "pavers": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "planting": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.027
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.75
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "pavers": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "planting": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.009
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.4,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "bronze-helmet-and-granite-base",
+      "position": [
+        -9.955857,
+        3.7,
+        -4.591395
+      ],
+      "lookAt": [
+        0,
+        1.4,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "helmet-and-cast-plume",
+      "position": [
+        -3.254493,
+        2.6,
+        3.563464
+      ],
+      "lookAt": [
+        0,
+        2.08,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "bronze-ship-and-stepped-plinth",
+      "position": [
+        4.487555,
+        6,
+        -9.10779
+      ],
+      "lookAt": [
+        0,
+        1.35,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The 1805 memorial sculpture is represented in geometry. The engraved lettering and small cast reliefs are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -36.57511520385742,
+      -1.5245000123977661,
+      -21
+    ],
+    "max": [
+      28.262590408325195,
+      7.61243200302124,
+      25.247173309326172
+    ]
+  },
+  "size": [
+    64.83770561218262,
+    9.136932015419006,
+    46.24717330932617
+  ],
+  "mesh": {
+    "triangles": 2379,
+    "vertices": 4749,
+    "materials": 4,
+    "bytes": 202328,
+    "sha256": "sha256:d089976790e992be319e98e573e6b79d486ab666e49a8b219fc034eec7166126"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

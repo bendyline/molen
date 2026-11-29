@@ -1,0 +1,339 @@
+{
+  "id": "lanse_aux_meadows_main_hall",
+  "planId": "lanse_aux_meadows_main_hall",
+  "title": "L’Anse aux Meadows Main Hall Reconstruction",
+  "assetId": "molen.worldgen.structure.lanse_aux_meadows_main_hall",
+  "category": "historic-house",
+  "mapFeatureId": "way/488244826",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -55.533403109999995,
+    "latitude": 51.59641095
+  },
+  "visualBrief": "Modern recreation of Hall A with a thick grassy roof, seams of cut sod, crossed timber entrances and four weathered roof vents.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/fc/fc0/lanse_aux_meadows_main_hall/models/hall.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/4/",
+    "https://www.parks.canada.ca/lhn-nhs/nl/meadows/visit/cartes-maps",
+    "https://commons.wikimedia.org/wiki/File:Replica_hall_at_L%27Anse_aux_Meadows_National_Historic_Site_-_Newfoundland,_Canada_-_6_July_2012.jpg",
+    "https://commons.wikimedia.org/wiki/File:L%27Anse_aux_Meadows,_entrance_to_long_house.jpg",
+    "https://www.openstreetmap.org/way/488244826"
+  ],
+  "geographicProposal": {
+    "id": "lanse-aux-meadows-main-hall",
+    "title": "L’Anse aux Meadows Main Hall Reconstruction",
+    "asset": "molen.worldgen.structure.lanse_aux_meadows_main_hall",
+    "anchor": [
+      -55.533403109999995,
+      51.59641095
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 7.86,
+    "bounds": [
+      -55.53352192204995,
+      51.59626293550149,
+      -55.53330257786159,
+      51.59655826489826
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "L’Anse aux Meadows Main Hall Reconstruction",
+        "Main Hall Recontruction",
+        "Main Hall Reconstruction",
+        "L’Anse aux Meadows Hall A Replica"
+      ],
+      "maxDistance": 26
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.94093,
+          -14.00958
+        ],
+        [
+          -1.38233,
+          -14.3992
+        ],
+        [
+          1.29382,
+          -12.22846
+        ],
+        [
+          2.37258,
+          -5.40456
+        ],
+        [
+          4.05296,
+          5.19305
+        ],
+        [
+          4.95193,
+          10.8926
+        ],
+        [
+          3.00877,
+          13.93162
+        ],
+        [
+          -0.7738,
+          14.47708
+        ],
+        [
+          -3.36698,
+          12.67371
+        ],
+        [
+          -6.21601,
+          -11.1264
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The independently mapped outline of the reconstructed main hall. The two adjacent hut footprints fall outside the mask."
+    },
+    "source": "https://www.openstreetmap.org/way/488244826",
+    "note": "Place the modern interpreted Hall A on the fixed native footprint north of the archaeological remains. Preserve the footpaths, huts, bay and archaeological site.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2d1e20ac1470ac791ee4c94fe74ec9d509c8bd6aee1bbb4136fe307a6a5ebe41"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "grass": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.98
+      },
+      "sod": {
+        "slot": "wall",
+        "graph": "earth_adobe",
+        "roughness": 0.98
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_weatherboard",
+        "roughness": 0.89
+      },
+      "recess": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 0.52,
+    "module": "content/worldgen/source/places/fc/fc0/lanse_aux_meadows_main_hall/models/hall.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "grass": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "sod": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_weatherboard",
+            "roughness": 0.89
+          },
+          "recess": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "grass": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "sod": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_weatherboard",
+            "roughness": 0.89
+          },
+          "recess": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "grass": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "sod": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_weatherboard",
+            "roughness": 0.89
+          },
+          "recess": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 7.61,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.7,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "main-hall-from-the-courtyard",
+      "position": [
+        21,
+        7.4,
+        21
+      ],
+      "lookAt": [
+        0,
+        1.7,
+        0.8
+      ],
+      "fov": 62
+    },
+    {
+      "name": "crossed-timbers-and-sod-entrances",
+      "position": [
+        9,
+        2.6,
+        9
+      ],
+      "lookAt": [
+        2,
+        1.4,
+        0
+      ],
+      "fov": 66
+    },
+    {
+      "name": "peat-and-turf-from-above",
+      "position": [
+        15,
+        24,
+        -17
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "coastal-wall-and-grass-shoulder",
+      "position": [
+        -17,
+        5,
+        18
+      ],
+      "lookAt": [
+        0,
+        1.9,
+        0
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "The model depicts the present reconstruction north of the archaeological site. The original remains and two neighboring reconstructed huts are independent features.",
+    "The precise wall course dimensions, turf condition, vent details and door offsets are approximated from the exterior photographs. The interior is outside this asset scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.270319938659668,
+      -0.6399999856948853,
+      -14.448023796081543
+    ],
+    "max": [
+      5.005253791809082,
+      5.92488431930542,
+      14.531198501586914
+    ]
+  },
+  "size": [
+    11.27557373046875,
+    6.564884305000305,
+    28.979222297668457
+  ],
+  "mesh": {
+    "triangles": 3268,
+    "vertices": 8628,
+    "materials": 4,
+    "bytes": 352660,
+    "sha256": "sha256:3aeeeb4171f6931a5d0ae53e546ec59c1844c7f3179a3afab0cfbd8b521f0b1b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_weatherboard",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hegra_al_banat_necropolis",
+  "kind": "static-structure",
+  "title": "Al-Banat Necropolis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hegra_al_banat_necropolis",
+        "output": "assets/places/su/suf/hegra_al_banat_necropolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9331b52443662ce1bd543c6bfaa6d7e4be58b91b3437736c7e57e474b1556605"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hegra_al_banat_necropolis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hegra-al-banat-necropolis-sandstone-model",
+        "path": "models/hegra-al-banat-necropolis-sandstone-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

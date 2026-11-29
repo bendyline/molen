@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bahla_fort",
+  "kind": "static-structure",
+  "title": "Bahla Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bahla_fort",
+        "output": "assets/places/tk/tk0/bahla_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61e949a80ebc31ae2b3dc76f9ba040c4a8b6ec991c301921808cbc5f3d379cdd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bahla_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "fort",
+        "path": "models/fort.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "roof-controls.json",
+      "grade.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

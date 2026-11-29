@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vigan_archbishops_palace",
+  "kind": "static-structure",
+  "title": "Archbishop’s Palace of Nueva Segovia, Vigan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vigan_archbishops_palace",
+        "output": "assets/places/we/wej/vigan_archbishops_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ab2dc4c6b2c98b81302661a758f86cfbbeaf1ee55c130fcff29c75eb5a61d318"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vigan_archbishops_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

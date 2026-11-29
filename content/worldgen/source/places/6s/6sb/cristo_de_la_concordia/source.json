@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cristo_de_la_concordia",
+  "kind": "static-structure",
+  "title": "Cristo de la Concordia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cristo_de_la_concordia",
+        "output": "assets/places/6s/6sb/cristo_de_la_concordia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb0a091117ff35904a0d9c460bbb4db39245a85d7224333f6ea3d67dbbba3523"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cristo_de_la_concordia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cristo-concordia-statue-and-circular-pedestal-model",
+        "path": "models/cristo-concordia-statue-and-circular-pedestal-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

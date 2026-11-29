@@ -2,11 +2,14 @@
   "format": "molen/source-bundle@1",
   "id": "molen.worldgen.structure.a14_vancouver_harbour_centre",
   "kind": "static-structure",
-  "title": "Vancouver Harbour Centre",
+  "title": "Harbour Centre",
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.a14_vancouver_harbour_centre",
         "output": "assets/places/c2/c2b/a14_vancouver_harbour_centre/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:a7836dd832070b933bcaa5fc68c071e95a86bd6f731430d4e89792750572171f"
+        "sha256": "sha256:aa217c99f9220c1b7830dc3af2996b6a935dab420945a4384c5758fbf6f67449"
+      }
+    ],
+    "generators": [
+      {
+        "id": "a14_vancouver_harbour_centre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

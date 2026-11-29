@@ -1,0 +1,337 @@
+{
+  "id": "temple_of_apollo_epicurius_in_bassae",
+  "planId": "temple_of_apollo_epicurius_in_bassae",
+  "title": "Temple of Apollo Epicurius in Bassae",
+  "assetId": "molen.worldgen.structure.temple_of_apollo_epicurius_in_bassae",
+  "category": "religious",
+  "mapFeatureId": "way/219435834",
+  "wikidataId": "Q38278862",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.900387,
+    "latitude": 37.429655
+  },
+  "visualBrief": "The white tensioned conservation shelter follows the mapped rectangle on the Arcadian ridge. Inside, a three-step limestone platform supports the surviving six-by-fifteen Doric colonnade and a roofless cella.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sqx/temple_of_apollo_epicurius_in_bassae/models/bassae-temple-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/392/",
+    "https://commons.wikimedia.org/wiki/File:Bassai_Temple_Of_Apollo_Protection.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bassai_Temple_Of_Apollo_East_Side.jpg",
+    "https://commons.wikimedia.org/wiki/File:Temple_of_Apollo_Bassae_1982.jpg",
+    "https://www.openstreetmap.org/way/219435834"
+  ],
+  "geographicProposal": {
+    "id": "temple-of-apollo-epicurius-bassae",
+    "title": "Temple of Apollo Epicurius in Bassae",
+    "asset": "molen.worldgen.structure.temple_of_apollo_epicurius_in_bassae",
+    "anchor": [
+      21.900387,
+      37.429655
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1129.532288,
+    "bounds": [
+      21.89998863052746,
+      37.429305586040215,
+      21.900465819476178,
+      37.42989676535418
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q38278862",
+      "names": [
+        "Temple of Apollo Epicurius in Bassae",
+        "Temple of Apollo Epicurius",
+        "Ναός του Επικούριου Απόλλωνα"
+      ],
+      "maxDistance": 110
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -27.474355,
+          -18.167361
+        ],
+        [
+          -26.855563,
+          30.87997
+        ],
+        [
+          -0.662991,
+          30.045076
+        ],
+        [
+          -1.50278,
+          -18.790751
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -27.520847,
+            -18.278369
+          ],
+          [
+            -1.439394,
+            -18.752577
+          ],
+          [
+            -0.728081,
+            30.090872
+          ],
+          [
+            -26.809535,
+            30.802185
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the mapped conservation shelter and temple footprint as one structure."
+    },
+    "source": "https://www.openstreetmap.org/way/219435834",
+    "note": "The named mapped temple outline fixes the shelter footprint and long axis. The model replaces the matching PMTiles building. The archaeological enclosure, surrounding tracks and other structures remain in the underlying map.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:895786e73d49ffb60dd15b2e963646f9a1f9fa8afa7939f5cb392a432bf247b4"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "canvas": {
+        "slot": "roof",
+        "graph": "fabric_canvas",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82
+      }
+    },
+    "errorMeters": 1.35,
+    "module": "content/worldgen/source/places/sq/sqx/temple_of_apollo_epicurius_in_bassae/models/bassae-temple-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "canvas": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          }
+        },
+        "errorMeters": 0.57
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "canvas": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "canvas": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          }
+        },
+        "errorMeters": 0.074
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -14.123922,
+        6.259981,
+        5.991734
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "shelter-on-the-ridge",
+      "position": [
+        50.56448556325544,
+        32.259981,
+        57.95720260108313
+      ],
+      "lookAt": [
+        -14.123922,
+        6.259981,
+        5.991734
+      ],
+      "fov": 49
+    },
+    {
+      "name": "south-canvas-and-entry",
+      "position": [
+        -33.775182154657635,
+        5.659981,
+        48.63945345056341
+      ],
+      "lookAt": [
+        -20.578764933231174,
+        5.559981,
+        23.206117599400695
+      ],
+      "fov": 53
+    },
+    {
+      "name": "east-doric-colonnade",
+      "position": [
+        -4.330235343954024,
+        2.179981,
+        26.039893558502797
+      ],
+      "lookAt": [
+        -9.417563614039475,
+        4.359981,
+        -0.16132952501735787
+      ],
+      "fov": 53
+    },
+    {
+      "name": "roofless-cella-and-peristyle",
+      "position": [
+        -22.567005750388176,
+        8.999981,
+        20.46807113284998
+      ],
+      "lookAt": [
+        -13.660034231487495,
+        1.569981,
+        -1.4268108801112263
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The roof cloth tension, mast positions, entry and surviving cella partitions are approximate. The modeled temple reflects the extant roofless ruin."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.86662673950195,
+      -1.7460236549377441,
+      -24.56904411315918
+    ],
+    "max": [
+      4.618782043457031,
+      15.547192573547363,
+      36.552513122558594
+    ]
+  },
+  "size": [
+    37.485408782958984,
+    17.293216228485107,
+    61.12155723571777
+  ],
+  "mesh": {
+    "triangles": 15568,
+    "vertices": 31136,
+    "materials": 4,
+    "bytes": 1310680,
+    "sha256": "sha256:7bba8496d7d5854e73e4b6036d89909974b56e16cadbd9e69ef93c99ea597d94"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.watch_stone_stenness",
+  "kind": "static-structure",
+  "title": "Watch Stone",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.watch_stone_stenness",
+        "output": "assets/places/gf/gfm/watch_stone_stenness/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ed9e0b5d45393c5dfabe7dd152b8f42b115561b20d58ef9be9160d541651d16"
+      }
+    ],
+    "generators": [
+      {
+        "id": "watch_stone_stenness",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "stone",
+        "path": "models/stone.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

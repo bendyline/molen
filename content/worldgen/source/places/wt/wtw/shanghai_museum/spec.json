@@ -1,0 +1,353 @@
+{
+  "id": "shanghai_museum",
+  "planId": "shanghai_museum",
+  "title": "Shanghai Museum",
+  "assetId": "molen.worldgen.structure.shanghai_museum",
+  "category": "museum",
+  "mapFeatureId": "way/161090899",
+  "wikidataId": "Q1051293",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.470556,
+    "latitude": 31.230278
+  },
+  "visualBrief": "The People’s Square building of Shanghai Museum, with a circular stone gallery, square podium, glazed entrances and arched roof handles.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wt/wtw/shanghai_museum/models/shanghai-museum-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Shanghaimuseumexterior.jpg",
+    "https://www.openstreetmap.org/way/161090899"
+  ],
+  "geographicProposal": {
+    "id": "shanghai-museum",
+    "title": "Shanghai Museum",
+    "asset": "molen.worldgen.structure.shanghai_museum",
+    "anchor": [
+      121.470556,
+      31.230278
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 10.495677,
+    "bounds": [
+      121.47029468899687,
+      31.229578839847438,
+      121.47177301100062,
+      31.23080266488604
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1051293",
+      "names": [
+        "Shanghai Museum",
+        "Shanghai Museum at People’s Square",
+        "Shanghai Museum People’s Square",
+        "上海博物馆"
+      ],
+      "maxDistance": 108
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          8.443196,
+          75.830564
+        ],
+        [
+          55.694631,
+          40.676063
+        ],
+        [
+          62.805192,
+          35.321615
+        ],
+        [
+          69.915752,
+          29.956032
+        ],
+        [
+          113.845119,
+          -3.172606
+        ],
+        [
+          92.960822,
+          -29.922722
+        ],
+        [
+          72.990332,
+          -14.872294
+        ],
+        [
+          42.396836,
+          -56.405737
+        ],
+        [
+          9.94717,
+          -32.21591
+        ],
+        [
+          -22.873731,
+          -7.603124
+        ],
+        [
+          8.500309,
+          34.954262
+        ],
+        [
+          -11.060872,
+          49.692903
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/161090899",
+    "note": "The original People’s Square building uses the mapped square and circular building parts. The mapped stair and terrace outline sets the lower site edge.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e63067543c928363551405b279b5101f4c71b7e74020cd5ab0dda71490917c35"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "smooth": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.96
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_panel",
+        "roughness": 0.94
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.64
+      }
+    },
+    "errorMeters": 1.2,
+    "module": "content/worldgen/source/places/wt/wtw/shanghai_museum/models/shanghai-museum-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "smooth": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "smooth": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.108
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "smooth": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.041
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        30.728681,
+        11.380102,
+        -10.222903
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "round-gallery-and-roof-handles",
+      "position": [
+        -70.78445,
+        55.380102,
+        -69.172749
+      ],
+      "lookAt": [
+        30.728681,
+        11.380102,
+        -10.222903
+      ],
+      "fov": 58
+    },
+    {
+      "name": "peoples-square-entrance-and-round-gallery",
+      "position": [
+        -23.165025,
+        6.380102,
+        -82.302501
+      ],
+      "lookAt": [
+        16.559091,
+        11.380102,
+        -30.843833
+      ],
+      "fov": 58
+    },
+    {
+      "name": "circular-roof-and-raised-terraces",
+      "position": [
+        8.99414,
+        48.380102,
+        80.945127
+      ],
+      "lookAt": [
+        30.526615,
+        11.380102,
+        -8.8232
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "Exterior with simplified plinth details and roof fixtures. This model represents the People’s Square location."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.0412540435791,
+      -9.488154411315918,
+      -56.511810302734375
+    ],
+    "max": [
+      113.95176696777344,
+      30.970102310180664,
+      75.88548278808594
+    ]
+  },
+  "size": [
+    136.99302101135254,
+    40.45825672149658,
+    132.3972930908203
+  ],
+  "mesh": {
+    "triangles": 2164,
+    "vertices": 4166,
+    "materials": 5,
+    "bytes": 179224,
+    "sha256": "sha256:0088878620647e2eee0e163ead64401bd9b6a0f7f96fc74e02804efce7f348fa"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

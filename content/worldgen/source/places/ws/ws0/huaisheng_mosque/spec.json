@@ -1,0 +1,375 @@
+{
+  "id": "huaisheng_mosque",
+  "planId": "huaisheng_mosque",
+  "title": "Huaisheng Mosque",
+  "assetId": "molen.worldgen.structure.huaisheng_mosque",
+  "category": "mosque",
+  "mapFeatureId": "way/582730182",
+  "wikidataId": "Q992508",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.2535861,
+    "latitude": 23.1253833
+  },
+  "visualBrief": "Guangzhou’s Huaisheng Mosque, with the tapering Light Tower, low brick street wall and tiled gate, courtyards, Moon-Viewing Pavilion and prayer hall.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ws/ws0/huaisheng_mosque/models/huaisheng-mosque-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_10642006.html",
+    "https://commons.wikimedia.org/wiki/File:Guangdong_Huaisheng_Mosque_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Huaishengsi_guangta.jpg",
+    "https://commons.wikimedia.org/wiki/File:Huisheng-Mosque-0463.jpg",
+    "https://commons.wikimedia.org/wiki/File:Huisheng-Mosque-outer-wall-0465.jpg",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/way/582730182"
+  ],
+  "geographicProposal": {
+    "id": "huaisheng-mosque",
+    "title": "Huaisheng Mosque",
+    "asset": "molen.worldgen.structure.huaisheng_mosque",
+    "anchor": [
+      113.2535861,
+      23.1253833
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 13.652239,
+    "bounds": [
+      113.25329536392472,
+      23.125376333716698,
+      113.25392953607742,
+      23.126250465763583
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q992508",
+      "names": [
+        "Huaisheng Mosque",
+        "Huaisheng Mosque",
+        "怀圣寺",
+        "Guangta Mosque"
+      ],
+      "maxDistance": 84
+    },
+    "source": "https://www.openstreetmap.org/way/582730182",
+    "note": "OpenStreetMap and PMTiles identify the mosque compound, and the surveyed Light Tower ring fixes its geographic center. The entrance follows Guangta Road. The halls and courtyards use photo-fit estimates within the mapped site. The viewer retains host terrain, streets and neighboring buildings.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a93ee17c349a83542d586116384f6c560d3a6b277030ec8ee606e443508e680c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.84
+      },
+      "shadow": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "guangta-shaded-opening",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 1.09,
+    "module": "content/worldgen/source/places/ws/ws0/huaisheng_mosque/models/huaisheng-mosque-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "guangta-shaded-opening",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "guangta-shaded-opening",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "guangta-shaded-opening",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.039
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.48,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -3.789221,
+        15.18,
+        -11.280262
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "guangta-road-and-light-tower",
+      "position": [
+        13.815653,
+        12.2,
+        40.653262
+      ],
+      "lookAt": [
+        -3.789221,
+        15.18,
+        -11.280262
+      ],
+      "fov": 55
+    },
+    {
+      "name": "brick-street-gate-and-open-passage",
+      "position": [
+        1.798416,
+        2.7,
+        7.33874
+      ],
+      "lookAt": [
+        2.612514,
+        3.15,
+        -9.674589
+      ],
+      "fov": 62
+    },
+    {
+      "name": "tiled-inner-gate-and-bangke-roof",
+      "position": [
+        10.865046,
+        5.085127,
+        -10.683711
+      ],
+      "lookAt": [
+        5.806468,
+        6.35,
+        -22.368984
+      ],
+      "fov": 62
+    },
+    {
+      "name": "courtyard-colonnades-and-prayer-hall",
+      "position": [
+        23.886989,
+        19.3,
+        -47.727889
+      ],
+      "lookAt": [
+        15.005571,
+        12.86,
+        -73.972656
+      ],
+      "fov": 62
+    },
+    {
+      "name": "tower-collar-and-octagonal-finial",
+      "position": [
+        -28.769758,
+        27.75,
+        3.18432
+      ],
+      "lookAt": [
+        -7.516776,
+        25.84,
+        -13.258981
+      ],
+      "fov": 59
+    },
+    {
+      "name": "courtyards-and-tiled-mosque-complex",
+      "position": [
+        83.090493,
+        99,
+        26.267278
+      ],
+      "lookAt": [
+        9.730669,
+        13.6,
+        -40.862097
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "Exterior only. Northern roof and courtyard dimensions are approximate where trees obscure the imagery. Ground heights and terrace steps follow the available terrain samples. Decorative plaques are represented in relief."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -27.329652786254883,
+      -1.6257469654083252,
+      -85.11524963378906
+    ],
+    "max": [
+      29.008214950561523,
+      34.35344314575195,
+      -1.608640432357788
+    ]
+  },
+  "size": [
+    56.337867736816406,
+    35.97919011116028,
+    83.50660920143127
+  ],
+  "mesh": {
+    "triangles": 15998,
+    "vertices": 31748,
+    "materials": 6,
+    "bytes": 1338636,
+    "sha256": "sha256:93443b24ccf2b949d882801e85936f6639b139e35f7793df9e0e645e4190267f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

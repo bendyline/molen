@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.joya_de_ceren_archaeological_site",
+  "kind": "static-structure",
+  "title": "Joya de Cerén Archaeological Site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.joya_de_ceren_archaeological_site",
+        "output": "assets/places/d4/d42/joya_de_ceren_archaeological_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5bf53cc3e6b46114a8f322e4136b954f594354a90c66bb489c7b0addeae5e278"
+      }
+    ],
+    "generators": [
+      {
+        "id": "joya_de_ceren_archaeological_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "joya-de-ceren-archaeological-site-model",
+        "path": "models/joya-de-ceren-archaeological-site-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

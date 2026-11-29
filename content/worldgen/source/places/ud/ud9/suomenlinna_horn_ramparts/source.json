@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_horn_ramparts",
+  "kind": "static-structure",
+  "title": "Bastion Horn and the Iso Mustasaari Flank, Suomenlinna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_horn_ramparts",
+        "output": "assets/places/ud/ud9/suomenlinna_horn_ramparts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f2221df5dcb0688fa0da51b4b7f6225385111a0b5239ff3d586f4d27c3b634d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_horn_ramparts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-horn-ramparts-model",
+        "path": "models/suomenlinna-horn-ramparts-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

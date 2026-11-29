@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.huaisheng_mosque",
+  "kind": "static-structure",
+  "title": "Huaisheng Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.huaisheng_mosque",
+        "output": "assets/places/ws/ws0/huaisheng_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93443b24ccf2b949d882801e85936f6639b139e35f7793df9e0e645e4190267f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "huaisheng_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "huaisheng-mosque-model",
+        "path": "models/huaisheng-mosque-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

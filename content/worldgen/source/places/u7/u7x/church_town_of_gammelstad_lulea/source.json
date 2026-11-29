@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_town_of_gammelstad_lulea",
+  "kind": "static-structure",
+  "title": "Church Town of Gammelstad, Luleå",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_town_of_gammelstad_lulea",
+        "output": "assets/places/u7/u7x/church_town_of_gammelstad_lulea/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f851353ca46f510707d0da20d44a7786613fab3991090414e95447d024e1b16"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_town_of_gammelstad_lulea",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "gammelstad-church-town-model",
+        "path": "models/gammelstad-church-town-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

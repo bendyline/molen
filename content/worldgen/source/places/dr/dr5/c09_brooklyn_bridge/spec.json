@@ -1,13 +1,371 @@
 {
+  "id": "c09_brooklyn_bridge",
   "planId": "C09",
-  "id": "molen.worldgen.structure.c09_brooklyn_bridge",
   "title": "Brooklyn Bridge",
-  "visualBrief": "Hybrid cable suspension with stone towers",
-  "size": [
-    1830,
-    170,
-    26
+  "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
+  "category": "bridge",
+  "mapFeatureId": "way/undefined",
+  "wikidataId": "Q125006",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.9964,
+    "latitude": 40.7057
+  },
+  "visualBrief": "Granite double-arched towers support the central timber promenade and the roadway below, with sagging main cables and the recognizable high granite portals.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/c09_brooklyn_bridge/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://build.protomaps.com/20261128.pmtiles",
+    "https://build.protomaps.com/20261128.pmtiles"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "c09-brooklyn-bridge",
+    "title": "Brooklyn Bridge",
+    "asset": "molen.worldgen.structure.c09_brooklyn_bridge",
+    "anchor": [
+      -73.9964,
+      40.7057
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -74.00401157436448,
+      40.699681712409884,
+      -73.98887995486461,
+      40.711651895393565
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q125006",
+      "names": [
+        "Brooklyn Bridge"
+      ],
+      "maxDistance": 150
+    },
+    "replaceRoads": {
+      "length": 1812,
+      "width": 26.4,
+      "outline": [
+        [
+          -620.130465,
+          -660.566939
+        ],
+        [
+          632.600863,
+          648.634428
+        ],
+        [
+          612.406505,
+          667.95774
+        ],
+        [
+          -640.324823,
+          -641.243627
+        ]
+      ],
+      "deckHeight": 41.1,
+      "bridgeFeatureIds": [
+        46177148,
+        375157258,
+        931223078,
+        46116278,
+        439842768,
+        931223087
+      ]
+    },
+    "source": "https://build.protomaps.com/20261128.pmtiles",
+    "note": "Deck geometry follows the archived Protomaps centerline. Approximate elevations are recorded in the editable site profile.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ff7b233279e30b338e810727dccbe2237a94ae2ec2b29859d3f3e8ffba0678c0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.34
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "paving": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.87
+      },
+      "stripe": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.11
+      }
+    },
+    "errorMeters": 10,
+    "module": "content/worldgen/source/places/dr/dr5/c09_brooklyn_bridge/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 2.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.76
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.25
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -3.861980000000017,
+        41.1,
+        3.695400500000005
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1044.9074646881081,
+        441.072,
+        1300.7850731173182
+      ],
+      "lookAt": [
+        -3.861980000000017,
+        24.388999999999996,
+        3.695400500000005
+      ],
+      "fov": 48
+    },
+    {
+      "name": "span-detail",
+      "position": [
+        -131.73521943989417,
+        59.300999999999995,
+        514.0249393027892
+      ],
+      "lookAt": [
+        -3.861980000000017,
+        26.912,
+        3.695400500000005
+      ],
+      "fov": 52
+    },
+    {
+      "name": "deck-level",
+      "position": [
+        -385.19597137601085,
+        50.1,
+        -156.32189477710583
+      ],
+      "lookAt": [
+        -3.861980000000017,
+        42.550000000000004,
+        3.695400500000005
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Bridge architecture and alignment are modeled at landmark scale. Entry grades and clearance heights are approximate and the asset represents a fixed span."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -639.764892578125,
+      -3,
+      -660.0311279296875
+    ],
+    "max": [
+      632.0408935546875,
+      84.40875244140625,
+      667.4219360351562
+    ]
+  },
+  "size": [
+    1271.8057861328125,
+    87.40875244140625,
+    1327.4530639648438
+  ],
+  "mesh": {
+    "triangles": 7488,
+    "vertices": 16304,
+    "materials": 5,
+    "bytes": 680068,
+    "sha256": "sha256:26016e61470dd3c4def350071871a26ee61e0727b8dbe2078f47bf403568e55b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
 }

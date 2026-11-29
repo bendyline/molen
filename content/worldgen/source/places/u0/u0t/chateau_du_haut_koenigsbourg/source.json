@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chateau_du_haut_koenigsbourg",
+  "kind": "static-structure",
+  "title": "Château du Haut-Koenigsbourg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chateau_du_haut_koenigsbourg",
+        "output": "assets/places/u0/u0t/chateau_du_haut_koenigsbourg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1cadfd72703ba9b496d52c2d15ef047fe2ba6f43f4287863e5de2b09363475a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chateau_du_haut_koenigsbourg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "haut-koenigsbourg-ridge-castle-model",
+        "path": "models/haut-koenigsbourg-ridge-castle-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

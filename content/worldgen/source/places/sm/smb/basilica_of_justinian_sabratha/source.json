@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_justinian_sabratha",
+  "kind": "static-structure",
+  "title": "Basilica of Justinian, Sabratha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_justinian_sabratha",
+        "output": "assets/places/sm/smb/basilica_of_justinian_sabratha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e46aea57095202b28c32a3ce7dea82ada9b018115dc0e3488c88a1bcb8e3744"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_justinian_sabratha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "basilica-of-justinian-sabratha-masonry",
+        "path": "models/basilica-of-justinian-sabratha-masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

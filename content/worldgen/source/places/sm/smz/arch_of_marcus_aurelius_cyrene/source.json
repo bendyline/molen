@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arch_of_marcus_aurelius_cyrene",
+  "kind": "static-structure",
+  "title": "Remains of the Arch of Marcus Aurelius and Lucius Verus, Cyrene",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arch_of_marcus_aurelius_cyrene",
+        "output": "assets/places/sm/smz/arch_of_marcus_aurelius_cyrene/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d536d6eb7f221d34427082221c5be2a2670c4cb21dfafc49b08b3e02a591c40"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arch_of_marcus_aurelius_cyrene",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "arch-of-marcus-aurelius-cyrene-ruins",
+        "path": "models/arch-of-marcus-aurelius-cyrene-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

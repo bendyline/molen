@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spis_nepomuk_chapel",
+  "kind": "static-structure",
+  "title": "Chapel of Saint John of Nepomuk, Pažica",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spis_nepomuk_chapel",
+        "output": "assets/places/u2/u2w/spis_nepomuk_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2b54ae4d1c8020a0c86a573a7621db192b5cc8800ae6e53a270987d65e2e2e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spis_nepomuk_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "spis-nepomuk-chapel-model",
+        "path": "models/spis-nepomuk-chapel-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

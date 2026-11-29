@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mariinsky_palace",
+  "kind": "static-structure",
+  "title": "Mariinsky Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mariinsky_palace",
+        "output": "assets/places/ud/udt/mariinsky_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9816b44bb57ff4850d76bb29d43d77c69866370cd8a2997805fbd9345e0e55be"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mariinsky_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mariinsky-palace-model",
+        "path": "models/mariinsky-palace-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,431 @@
+{
+  "id": "house_of_terror_museum",
+  "planId": "house_of_terror_museum",
+  "title": "House of Terror Museum",
+  "assetId": "molen.worldgen.structure.house_of_terror_museum",
+  "category": "museum",
+  "mapFeatureId": "relation/2203495",
+  "wikidataId": "Q372376",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.0651389,
+    "latitude": 47.5068333
+  },
+  "visualBrief": "Budapest’s House of Terror Museum with its grey four-storey facade, projecting dark roof-frame and open letter stencils, light well, and the Iron Curtain memorial.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2m/house_of_terror_museum/models/house-of-terror-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.terrorhaza.hu/en/about-the-museum",
+    "https://commons.wikimedia.org/wiki/File:House_of_Terror,_Budapest.jpg",
+    "https://commons.wikimedia.org/wiki/File:House_of_Terror_Museum_in_Budapest_(10890338584).jpg",
+    "https://commons.wikimedia.org/wiki/File:Budapest_-_Terror_H%C3%A1za_M%C3%BAzeum_(37766897444).jpg",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/relation/2203495"
+  ],
+  "geographicProposal": {
+    "id": "house-of-terror-museum",
+    "title": "House of Terror Museum",
+    "asset": "molen.worldgen.structure.house_of_terror_museum",
+    "anchor": [
+      19.0651389,
+      47.5068333
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 114.407104,
+    "bounds": [
+      19.06479288095491,
+      47.50668333013533,
+      19.065427881229976,
+      47.50709296438977
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q372376",
+      "names": [
+        "House of Terror Museum",
+        "Terror Háza Múzeum",
+        "House of Terror"
+      ],
+      "maxDistance": 58
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -20.799371,
+          -10.864792
+        ],
+        [
+          -9.925947,
+          -21.707341
+        ],
+        [
+          -4.37644,
+          -26.905983
+        ],
+        [
+          16.753796,
+          -3.428641
+        ],
+        [
+          -0.609092,
+          12.06702
+        ],
+        [
+          -9.768034,
+          1.669792
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features.",
+      "holes": [
+        [
+          [
+            -2.173181,
+            -19.391887
+          ],
+          [
+            -7.4595,
+            -14.3491
+          ],
+          [
+            0.233109,
+            -6.289555
+          ],
+          [
+            1.774639,
+            -7.758974
+          ],
+          [
+            3.0605,
+            -6.400874
+          ],
+          [
+            6.812809,
+            -9.974235
+          ]
+        ]
+      ]
+    },
+    "source": "https://www.openstreetmap.org/relation/2203495",
+    "note": "The named OSM multipolygon and Protomaps museum feature confirm the placement and the open light well. The cutout replaces the museum walls only. Overhangs and end blades are aligned to Andrássy út and Csengery utca, leaving the street, sidewalk and adjacent buildings in the host map. The memorial follows its native mapped point.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:37fe7fdeab19f8c57f48f702ac44356258167a1a5603e2197fa917577460b673"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.93
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.87
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "terror-haza-window",
+        "roughness": 0.56
+      }
+    },
+    "errorMeters": 0.87,
+    "module": "content/worldgen/source/places/u2/u2m/house_of_terror_museum/models/house-of-terror-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "terror-haza-window",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "terror-haza-window",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 0.087
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "terror-haza-window",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 0.036
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.38,
+    "scale": 1,
+    "focus": {
+      "center": [
+        2.030339,
+        10,
+        3.009791
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "corner-two-lettered-steel-blades",
+      "position": [
+        2.126221,
+        9,
+        51.176073
+      ],
+      "lookAt": [
+        2.030339,
+        10,
+        3.009791
+      ],
+      "fov": 55
+    },
+    {
+      "name": "street-chamfer-and-stencil-openings",
+      "position": [
+        3.089041,
+        4.4,
+        34.232845
+      ],
+      "lookAt": [
+        1.204018,
+        13.53,
+        5.087577
+      ],
+      "fov": 63
+    },
+    {
+      "name": "andrassy-entry-and-stone-window-arches",
+      "position": [
+        18.140788,
+        3.5,
+        11.149412
+      ],
+      "lookAt": [
+        9.333339,
+        5.05,
+        2.992761
+      ],
+      "fov": 66
+    },
+    {
+      "name": "roof-plate-and-open-light-well",
+      "position": [
+        -3.497551,
+        49,
+        62.896704
+      ],
+      "lookAt": [
+        -1.444068,
+        13.79,
+        -6.890638
+      ],
+      "fov": 50
+    },
+    {
+      "name": "csengery-quoins-and-window-pediments",
+      "position": [
+        -28.435378,
+        8.91,
+        0.711941
+      ],
+      "lookAt": [
+        -8.998806,
+        9.58,
+        2.666345
+      ],
+      "fov": 67
+    },
+    {
+      "name": "iron-curtain-monument-and-avenue",
+      "position": [
+        13.575308,
+        3.08,
+        15.089881
+      ],
+      "lookAt": [
+        11.776051,
+        3.94,
+        5.249232
+      ],
+      "fov": 66
+    }
+  ],
+  "limitations": [
+    "Exterior only. Window ornament, roof heights, stencil spacing and sculpture details are photo-fit approximations. Temporary banners are excluded. The Berlin Wall fragment is outside this model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -24.09213638305664,
+      -1.2999999523162842,
+      -26.92422866821289
+    ],
+    "max": [
+      19.81246566772461,
+      24.350000381469727,
+      14.694727897644043
+    ]
+  },
+  "size": [
+    43.90460205078125,
+    25.65000033378601,
+    41.618956565856934
+  ],
+  "mesh": {
+    "triangles": 17455,
+    "vertices": 35689,
+    "materials": 6,
+    "bytes": 1497996,
+    "sha256": "sha256:f5619394c5a07c4fdc2e95484d391fe88b9518700dd3df4c757cae16730781b3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

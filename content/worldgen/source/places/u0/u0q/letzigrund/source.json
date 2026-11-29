@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.letzigrund",
+  "kind": "static-structure",
+  "title": "Stadion Letzigrund",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.letzigrund",
+        "output": "assets/places/u0/u0q/letzigrund/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77840d36875d6591df9492f22eda3cd163c81ff721a72d8b4164f03593740003"
+      }
+    ],
+    "generators": [
+      {
+        "id": "letzigrund",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "letzigrund-model",
+        "path": "models/letzigrund-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

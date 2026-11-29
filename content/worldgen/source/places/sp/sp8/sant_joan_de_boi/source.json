@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sant_joan_de_boi",
+  "kind": "static-structure",
+  "title": "Sant Joan de Boí",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sant_joan_de_boi",
+        "output": "assets/places/sp/sp8/sant_joan_de_boi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb35cdcd21311142253a99f6d65424957e012352d2e6de900e163e4dff4a45d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sant_joan_de_boi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sant-joan-de-boi-model",
+        "path": "models/sant-joan-de-boi-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

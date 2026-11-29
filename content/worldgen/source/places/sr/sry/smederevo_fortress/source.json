@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.smederevo_fortress",
+  "kind": "static-structure",
+  "title": "Smederevo Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.smederevo_fortress",
+        "output": "assets/places/sr/sry/smederevo_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:85990cae09a02b307171e5ffb6c19ae512d4492b9180cf2cd9c48ec8f6fc21c5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "smederevo_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "smederevo-danube-fortress-and-small-town-model",
+        "path": "models/smederevo-danube-fortress-and-small-town-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ruins_of_church_of_saint_augustine_goa",
+  "kind": "static-structure",
+  "title": "Ruins of the Church of Saint Augustine, Old Goa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ruins_of_church_of_saint_augustine_goa",
+        "output": "assets/places/td/tdu/ruins_of_church_of_saint_augustine_goa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7e43ab70ebdf94e220a17c2111fb4bb72c094a541e0e8fbef6ae89d959692edf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ruins_of_church_of_saint_augustine_goa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "old-goa-model",
+        "path": "models/old-goa-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

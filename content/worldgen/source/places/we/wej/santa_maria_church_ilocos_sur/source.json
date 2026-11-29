@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.santa_maria_church_ilocos_sur",
+  "kind": "static-structure",
+  "title": "Santa Maria Church, Ilocos Sur",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.santa_maria_church_ilocos_sur",
+        "output": "assets/places/we/wej/santa_maria_church_ilocos_sur/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e0d7c0dd8a252b4ae067288ed24c8fa408bf4f1a4bab4ba24dab64c5a617313"
+      }
+    ],
+    "generators": [
+      {
+        "id": "santa_maria_church_ilocos_sur",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "santa-maria-church-ilocos-sur-model",
+        "path": "models/santa-maria-church-ilocos-sur-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

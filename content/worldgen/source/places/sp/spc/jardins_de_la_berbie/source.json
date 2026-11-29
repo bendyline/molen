@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jardins_de_la_berbie",
+  "kind": "static-structure",
+  "title": "Jardins de la Berbie, Albi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jardins_de_la_berbie",
+        "output": "assets/places/sp/spc/jardins_de_la_berbie/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d63d11af7ec3fefa7a384fe082166bb7f81c3abfb91f01355856e68f3b2a7e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jardins_de_la_berbie",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

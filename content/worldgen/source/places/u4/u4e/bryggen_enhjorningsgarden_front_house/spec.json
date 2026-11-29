@@ -1,0 +1,375 @@
+{
+  "id": "bryggen_enhjorningsgarden_front_house",
+  "planId": "bryggen_enhjorningsgarden_front_house",
+  "title": "Enhjørningsgården Wharf House, Bryggen",
+  "assetId": "molen.worldgen.structure.bryggen_enhjorningsgarden_front_house",
+  "category": "commercial",
+  "mapFeatureId": "way/331274582",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 5.3234688000000006,
+    "latitude": 60.39722548333333
+  },
+  "visualBrief": "The independently mapped ochre timber wharf house at Bryggen 29, with its pitched maroon roof, harbor-facing clock, painted signs and projecting unicorn.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u4/u4e/bryggen_enhjorningsgarden_front_house/models/house.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/59/",
+    "https://riksantikvaren.no/en/world-heritage/bryggen-in-bergen/",
+    "https://www.enhjorningen.no/",
+    "https://commons.wikimedia.org/wiki/File:Enhj%C3%B8rningsg%C3%A5rden_-_Bryggen_i_Bergen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bryggen,_Bergen,_Norway.jpg",
+    "https://www.openstreetmap.org/way/331274582"
+  ],
+  "geographicProposal": {
+    "id": "bryggen-enhjorningsgarden-front-house",
+    "title": "Enhjørningsgården Wharf House, Bryggen",
+    "asset": "molen.worldgen.structure.bryggen_enhjorningsgarden_front_house",
+    "anchor": [
+      5.3234688000000006,
+      60.39722548333333
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1.244,
+    "bounds": [
+      5.323273029835095,
+      60.39712723529134,
+      5.323665970236524,
+      60.397342664696076
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Enhjørningsgården Wharf House, Bryggen",
+        "Enhjørningsgården Wharf House",
+        "Enhjørningen Fiskerestaurant",
+        "Bryggen 29"
+      ],
+      "maxDistance": 5
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          2.33158,
+          -11.04477
+        ],
+        [
+          8.8424,
+          -5.80161
+        ],
+        [
+          6.20838,
+          -2.40636
+        ],
+        [
+          -2.63402,
+          8.93709
+        ],
+        [
+          -5.98292,
+          6.28769
+        ],
+        [
+          -8.76541,
+          4.02791
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only native Bryggen 29. Preserve contiguous independent merchants’ houses and the separately mapped alley."
+    },
+    "source": "https://www.openstreetmap.org/way/331274582",
+    "note": "Use the mapped building perimeter and 218.683-degree harbor façade. Retain the native ground and paths.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:10ee3f4a88beb8692ab3c4387f4f0c2fe9e69ecd3088d80eb3c108950a9396c6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "lap": {
+        "slot": "wall",
+        "graph": "wood_painted_lap",
+        "roughness": 0.84
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_painted_lap",
+        "roughness": 0.8
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.83
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.18
+      },
+      "shade": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.64
+      }
+    },
+    "errorMeters": 0.6,
+    "module": "content/worldgen/source/places/u4/u4e/bryggen_enhjorningsgarden_front_house/models/house.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lap": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.8
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.18
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lap": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.8
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.18
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.075
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lap": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.8
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.18
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 1.244,
+    "scale": 0.95,
+    "focus": {
+      "center": [
+        -3,
+        6.2,
+        4
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-quay",
+      "position": [
+        -29.75615681025881,
+        8,
+        20.528410701326273
+      ],
+      "lookAt": [
+        -5.574712840192405,
+        6.8,
+        6.326376779294569
+      ],
+      "fov": 46
+    },
+    {
+      "name": "harbor-gable-and-roof",
+      "position": [
+        -4.304446421759858,
+        18,
+        31.939389550661446
+      ],
+      "lookAt": [
+        -1.949650205772167,
+        7,
+        1.7988033788370785
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-gable-and-passage",
+      "position": [
+        27.41808860576878,
+        5,
+        -15.680782345576173
+      ],
+      "lookAt": [
+        4.925468583645525,
+        6,
+        -6.787973759961611
+      ],
+      "fov": 46
+    },
+    {
+      "name": "clock-and-unicorn",
+      "position": [
+        -13.120747145670451,
+        7.5,
+        13.351144836714578
+      ],
+      "lookAt": [
+        -5.699714999999999,
+        8.1,
+        6.4825
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The harbor gable and visible detail follow the photographs. Rear and side openings, the lower shopfront arrangement and carved detail are approximate.",
+    "The renderer replaces the individually mapped building. Adjacent merchants’ houses and the mapped shared alley remain host features."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.240954399108887,
+      -0.9200000166893005,
+      -11.493356704711914
+    ],
+    "max": [
+      9.34306812286377,
+      14.140000343322754,
+      9.410751342773438
+    ]
+  },
+  "size": [
+    18.584022521972656,
+    15.060000360012054,
+    20.90410804748535
+  ],
+  "mesh": {
+    "triangles": 9209,
+    "vertices": 25117,
+    "materials": 6,
+    "bytes": 1018504,
+    "sha256": "sha256:e44dce25c4e3b5aca0e582444b0fedc4d87286379daf3ddec8640417d74885ea"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

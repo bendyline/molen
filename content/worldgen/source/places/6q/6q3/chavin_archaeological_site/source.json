@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chavin_archaeological_site",
+  "kind": "static-structure",
+  "title": "Chavin (Archaeological Site)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chavin_archaeological_site",
+        "output": "assets/places/6q/6q3/chavin_archaeological_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4e39f6b3372edf9f5f3452522fd931de8d1d583dc0b750a98d7e8817eb915bd3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chavin_archaeological_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chavin-archaeological-model",
+        "path": "models/chavin-archaeological-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

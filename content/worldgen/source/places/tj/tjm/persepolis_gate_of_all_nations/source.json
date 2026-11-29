@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.persepolis_gate_of_all_nations",
+  "kind": "static-structure",
+  "title": "Gate of All Nations, Persepolis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.persepolis_gate_of_all_nations",
+        "output": "assets/places/tj/tjm/persepolis_gate_of_all_nations/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:056b6235171737987a9002e54c95ef3c1f9bd1c57de555851139b43312ee8733"
+      }
+    ],
+    "generators": [
+      {
+        "id": "persepolis_gate_of_all_nations",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

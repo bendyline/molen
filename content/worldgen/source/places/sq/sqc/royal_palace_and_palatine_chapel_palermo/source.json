@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_palace_and_palatine_chapel_palermo",
+  "kind": "static-structure",
+  "title": "Royal Palace and Palatine Chapel, Palermo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_palace_and_palatine_chapel_palermo",
+        "output": "assets/places/sq/sqc/royal_palace_and_palatine_chapel_palermo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d80406d325471278ba1ca5473ce231a88ed9c747ad16657f5aaabaf3f5702b95"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_palace_and_palatine_chapel_palermo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "royal-palace-and-palatine-chapel-palermo-model",
+        "path": "models/royal-palace-and-palatine-chapel-palermo-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

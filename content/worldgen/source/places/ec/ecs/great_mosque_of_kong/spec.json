@@ -1,0 +1,322 @@
+{
+  "id": "great_mosque_of_kong",
+  "planId": "great_mosque_of_kong",
+  "title": "Great Mosque of Kong",
+  "assetId": "molen.worldgen.structure.great_mosque_of_kong",
+  "category": "religious",
+  "collectionId": "sudanese_style_mosques_in_northern_cote_d_ivoire",
+  "mapFeatureId": "way/1052867858",
+  "wikidataId": "Q2311205",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.609438,
+    "latitude": 9.149187
+  },
+  "visualBrief": "Tall corner and mihrab towers rise above the broad mosque. Dense timber torons and vertical earth buttresses divide its façades.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ec/ecs/great_mosque_of_kong/models/great-mosque-of-kong-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Kong1.jpg",
+    "https://whc.unesco.org/en/list/1648/maps",
+    "https://whc.unesco.org/document/198280",
+    "https://www.openstreetmap.org/way/1052867858"
+  ],
+  "geographicProposal": {
+    "id": "great-mosque-of-kong",
+    "title": "Great Mosque of Kong",
+    "asset": "molen.worldgen.structure.great_mosque_of_kong",
+    "anchor": [
+      -4.609438,
+      9.149187
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 328.044283,
+    "bounds": [
+      -4.609551297826106,
+      9.149075133862196,
+      -4.609325102171174,
+      9.149299066156402
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2311205",
+      "names": [
+        "Great Mosque of Kong",
+        "Great Mosque of Kong"
+      ],
+      "maxDistance": 36
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -10.451799,
+          -8.193115
+        ],
+        [
+          -8.165811,
+          10.452899
+        ],
+        [
+          10.407838,
+          8.17085
+        ],
+        [
+          8.12185,
+          -10.475165
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -10.451799,
+            -8.193115
+          ],
+          [
+            -8.165811,
+            10.452899
+          ],
+          [
+            10.407838,
+            8.17085
+          ],
+          [
+            8.12185,
+            -10.475165
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/1052867858",
+    "note": "The named native outline fixes footprint and heading. The exterior projections and roof heights are photograph-fitted.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:8d1875bb8c5bdcba3fd8678aa4e785edcc17ad6e86ed174bb181edff3829b223"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "adobe": {
+        "slot": "wall",
+        "graph": "earth_adobe",
+        "roughness": 0.98
+      },
+      "earth": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.96
+      },
+      "shade": {
+        "slot": "window",
+        "graph": "wood_vertical",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/ec/ecs/great_mosque_of_kong/models/great-mosque-of-kong-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 328.211418,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.425635,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "earthen-terrace-and-towers",
+      "position": [
+        18.240000000000002,
+        17.447135,
+        21.6
+      ],
+      "lookAt": [
+        0,
+        4.175135,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "entry-torons-and-contreforts",
+      "position": [
+        -7.68,
+        3.367135,
+        17.28
+      ],
+      "lookAt": [
+        0,
+        3.373535,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "contrasting-tower-profile",
+      "position": [
+        -20.64,
+        13.607135000000001,
+        -22.080000000000002
+      ],
+      "lookAt": [
+        0,
+        4.325435,
+        0
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "The external form is approximate where photographs show a partial elevation. Interiors, construction timbers within the walls and small earthen decoration are outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.999405860900879,
+      -1.5516040325164795,
+      -10.940083503723145
+    ],
+    "max": [
+      10.955445289611816,
+      10.607134819030762,
+      10.892890930175781
+    ]
+  },
+  "size": [
+    21.954851150512695,
+    12.158738851547241,
+    21.832974433898926
+  ],
+  "mesh": {
+    "triangles": 7510,
+    "vertices": 14604,
+    "materials": 4,
+    "bytes": 618772,
+    "sha256": "sha256:f925c448f962c98d120a25a49b1be7b3f5f5edd6c05d7555164160f1f6b34264"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

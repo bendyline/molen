@@ -1,0 +1,366 @@
+{
+  "id": "ca_d_oro",
+  "planId": "ca_d_oro",
+  "title": "Ca' d'Oro",
+  "assetId": "molen.worldgen.structure.ca_d_oro",
+  "category": "museum",
+  "mapFeatureId": "way/162227289",
+  "wikidataId": "Q820872",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.3338889,
+    "latitude": 45.4405556
+  },
+  "visualBrief": "The Ca’ d’Oro palace on the Grand Canal, with an open water entry, stacked Gothic loggias, pierced tracery and a pale stone parapet.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u20/ca_d_oro/models/ca-doro-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Ca%27_d%27Oro_facciata.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ca_d_Oro_e_Palazzo_Giusti_a_Venezia_facciata_Canal_Grande.jpg",
+    "https://www.openstreetmap.org/way/162227289"
+  ],
+  "geographicProposal": {
+    "id": "ca-d-oro",
+    "title": "Ca' d'Oro",
+    "asset": "molen.worldgen.structure.ca_d_oro",
+    "anchor": [
+      12.3338889,
+      45.4405556
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0.924925,
+    "bounds": [
+      12.333642994169967,
+      45.44067853278228,
+      12.334182005834165,
+      45.441088863937
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q820872",
+      "names": [
+        "Ca' d'Oro",
+        "Ca’ d’Oro",
+        "Galleria Giorgio Franchetti alla Ca’ d’Oro",
+        "金屋"
+      ],
+      "maxDistance": 65
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          20.893675,
+          -46.119834
+        ],
+        [
+          17.550687,
+          -40.999102
+        ],
+        [
+          10.294529,
+          -46.164362
+        ],
+        [
+          7.263969,
+          -41.733816
+        ],
+        [
+          4.350571,
+          -37.225348
+        ],
+        [
+          7.568587,
+          -34.921021
+        ],
+        [
+          11.755133,
+          -32.060095
+        ],
+        [
+          7.81072,
+          -25.970891
+        ],
+        [
+          6.40479,
+          -23.722228
+        ],
+        [
+          1.780844,
+          -15.684936
+        ],
+        [
+          -17.207015,
+          -28.019178
+        ],
+        [
+          -12.395612,
+          -34.998945
+        ],
+        [
+          -0.124972,
+          -52.799056
+        ],
+        [
+          3.030559,
+          -57.363196
+        ],
+        [
+          14.723207,
+          -50.016046
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/162227289",
+    "note": "The native waterfront edge faces the canal. The land-side wing follows the mapped building and the canal entrance is carried below the sea-level datum.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:3a828defaa6b1c9b522f3518cd5ff30e032bc1a54f86d3934da1ef60939a66e1"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.93
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.96
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.73
+      }
+    },
+    "errorMeters": 0.54,
+    "module": "content/worldgen/source/places/u2/u20/ca_d_oro/models/ca-doro-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.183
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.064
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.023
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -6.054299,
+        9.445075,
+        -23.159454
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "waterfront-loggias-and-parapet",
+      "position": [
+        -19.751898,
+        26.445075,
+        14.448734
+      ],
+      "lookAt": [
+        -6.054299,
+        9.445075,
+        -23.159454
+      ],
+      "fov": 57
+    },
+    {
+      "name": "gothic-arcades-and-canal-entry",
+      "position": [
+        -23.278196,
+        4.445075,
+        -2.151423
+      ],
+      "lookAt": [
+        -7.710017,
+        9.445075,
+        -22.446294
+      ],
+      "fov": 62
+    },
+    {
+      "name": "three-level-facade-and-tile-roof",
+      "position": [
+        -34.89666,
+        27.445075,
+        -22.815675
+      ],
+      "lookAt": [
+        -5.258669,
+        10.445075,
+        -26.220005
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "The exterior tracery and roof elevations interpret the photographs. The canal and surrounding buildings use the viewer geometry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.443859100341797,
+      -2.44492506980896,
+      -57.363197326660156
+    ],
+    "max": [
+      20.893674850463867,
+      21.985074996948242,
+      -15.403609275817871
+    ]
+  },
+  "size": [
+    38.337533950805664,
+    24.430000066757202,
+    41.959588050842285
+  ],
+  "mesh": {
+    "triangles": 7112,
+    "vertices": 13942,
+    "materials": 5,
+    "bytes": 590516,
+    "sha256": "sha256:d35cafc6e8731f65cb3c7b7613d32435022ba39c399be8376b24d200daa59f8f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

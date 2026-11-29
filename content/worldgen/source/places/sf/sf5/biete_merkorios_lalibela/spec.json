@@ -1,0 +1,368 @@
+{
+  "id": "biete_merkorios_lalibela",
+  "planId": "biete_merkorios_lalibela",
+  "title": "Biete Merkorios",
+  "assetId": "molen.worldgen.structure.biete_merkorios_lalibela",
+  "category": "religious",
+  "collectionId": "rock_hewn_churches_lalibela",
+  "mapFeatureId": "way/266054171",
+  "wikidataId": "Q2900058",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 39.045393,
+    "latitude": 12.031611
+  },
+  "visualBrief": "A long, low broken rock façade and its entry recess sit at the bottom of the southern court.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sf/sf5/biete_merkorios_lalibela/models/biete-merkorios-lalibela-rock-cut-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Bet_Merkorios_(5498446409).jpg",
+    "https://whc.unesco.org/en/list/18/",
+    "https://www.openstreetmap.org/way/266054171"
+  ],
+  "geographicProposal": {
+    "id": "biete-merkorios-lalibela",
+    "title": "Biete Merkorios",
+    "asset": "molen.worldgen.structure.biete_merkorios_lalibela",
+    "anchor": [
+      39.045393,
+      12.031611
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2487.052486,
+    "bounds": [
+      39.045179758012175,
+      12.031397742800609,
+      39.045606535932826,
+      12.031813984354404
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2900058",
+      "names": [
+        "Biete Merkorios",
+        "Biete Merkorios"
+      ],
+      "maxDistance": 37.72876933943736
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.399119,
+          -5.833142
+        ],
+        [
+          4.725136,
+          11.922315
+        ],
+        [
+          11.420894,
+          5.833141
+        ],
+        [
+          -4.692474,
+          -11.92232
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -11.399119,
+            -5.833142
+          ],
+          [
+            4.725136,
+            11.922315
+          ],
+          [
+            11.420894,
+            5.833141
+          ],
+          [
+            -4.692474,
+            -11.92232
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          9.142117,
+          -7.026067
+        ],
+        [
+          21.248534,
+          6.305089
+        ],
+        [
+          4.252458,
+          21.739727
+        ],
+        [
+          -21.216531,
+          -6.30582
+        ],
+        [
+          -5.480519,
+          -20.596157
+        ]
+      ],
+      "minHeight": -7.213508,
+      "preservePaving": false,
+      "basis": "The model fills the local rock-cut courtyard with carved tuff edges and a walkable floor below the surrounding terrain."
+    },
+    "source": "https://www.openstreetmap.org/way/266054171",
+    "note": "The church volumes and conservation shelters follow individually recorded native outlines. The local rock cuts use the visible court arrangement and Terrarium DEM edges.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1dd427416318854bfc08dca7a7644a8fe99c11fb33a263c7f1977e11841a88c4"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.98
+      },
+      "cut": {
+        "slot": "trim",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.97
+      },
+      "wood": {
+        "slot": "window",
+        "graph": "wood_vertical",
+        "roughness": 0.93
+      },
+      "earth": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 1
+      },
+      "canopy": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.82
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/sf/sf5/biete_merkorios_lalibela/models/biete-merkorios-lalibela-rock-cut-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.98
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.98
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.98
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 2487.26944,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.013609250000000017,
+        -4.443046000000001,
+        -0.0000014999999997655777
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rock-cut-court-and-shelter",
+      "position": [
+        18.123418532929932,
+        23.357265861521586,
+        24.146410877239912
+      ],
+      "lookAt": [
+        0.013609250000000017,
+        -3.183046,
+        -0.0000014999999997655777
+      ],
+      "fov": 59
+    },
+    {
+      "name": "court-level-cut-facade",
+      "position": [
+        -15.58094874363411,
+        1.3169540000000002,
+        19.61895855650743
+      ],
+      "lookAt": [
+        0.013609250000000017,
+        -4.783046,
+        -0.0000014999999997655777
+      ],
+      "fov": 59
+    },
+    {
+      "name": "monolithic-roof-from-opposite-side",
+      "position": [
+        -20.108401064366596,
+        22.351165345803256,
+        -26.661665166535737
+      ],
+      "lookAt": [
+        0.013609250000000017,
+        -1.783046,
+        -0.0000014999999997655777
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "Court depths and natural rock strata are fitted to reference photos. Detailed interiors and unmapped subsurface tunnel branches are outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -21.21653175354004,
+      -7.463508129119873,
+      -20.59615707397461
+    ],
+    "max": [
+      21.248533248901367,
+      7.261971950531006,
+      21.739727020263672
+    ]
+  },
+  "size": [
+    42.465065002441406,
+    14.725480079650879,
+    42.33588409423828
+  ],
+  "mesh": {
+    "triangles": 2249,
+    "vertices": 4503,
+    "materials": 4,
+    "bytes": 192008,
+    "sha256": "sha256:26031a22b033c8e17aeee710fdc1d11735b12612f2814c4a0eabe77e323ec4ca"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

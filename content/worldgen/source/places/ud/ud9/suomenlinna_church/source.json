@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_church",
+  "kind": "static-structure",
+  "title": "Suomenlinna Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_church",
+        "output": "assets/places/ud/ud9/suomenlinna_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dab1a240b73a3269bf5cc9e6b0f56531470480f4115e3838c20aa8147aed7b23"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-church-model",
+        "path": "models/suomenlinna-church-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.seaward_baths_of_sabratha",
+  "kind": "static-structure",
+  "title": "Seaward Baths, Sabratha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.seaward_baths_of_sabratha",
+        "output": "assets/places/sm/smb/seaward_baths_of_sabratha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:257471799d059a7036930ac6b19f2f2caa4daed7714b8cd1636910643bd89d2d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "seaward_baths_of_sabratha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "seaward-baths-of-sabratha-masonry",
+        "path": "models/seaward-baths-of-sabratha-masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

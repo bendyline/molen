@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.united_states_holocaust_memorial_museum",
+  "kind": "static-structure",
+  "title": "United States Holocaust Memorial Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.united_states_holocaust_memorial_museum",
+        "output": "assets/places/dq/dqc/united_states_holocaust_memorial_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a210c901a735c6aee22d15bb280fd8f59f75333acb909d8ca07bf0261a48c375"
+      }
+    ],
+    "generators": [
+      {
+        "id": "united_states_holocaust_memorial_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "holocaust-museum-model",
+        "path": "models/holocaust-museum-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

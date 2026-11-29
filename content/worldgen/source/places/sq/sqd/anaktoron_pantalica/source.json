@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anaktoron_pantalica",
+  "kind": "static-structure",
+  "title": "Anaktoron, Pantalica",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anaktoron_pantalica",
+        "output": "assets/places/sq/sqd/anaktoron_pantalica/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81afa29475169a3033dac7c2ca70666414624e9180088e6bd25e43a99e01c7b4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anaktoron_pantalica",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "anaktoron-pantalica-model",
+        "path": "models/anaktoron-pantalica-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

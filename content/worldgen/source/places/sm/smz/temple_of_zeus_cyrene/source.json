@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_zeus_cyrene",
+  "kind": "static-structure",
+  "title": "Temple of Zeus, Cyrene",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_zeus_cyrene",
+        "output": "assets/places/sm/smz/temple_of_zeus_cyrene/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1873c9b6c862f6ce49c921b9f2836bffc6769b9ef74162dc90dc8bb6c023c43a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_zeus_cyrene",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple-of-zeus-cyrene-ruins",
+        "path": "models/temple-of-zeus-cyrene-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

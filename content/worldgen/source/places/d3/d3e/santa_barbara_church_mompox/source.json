@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.santa_barbara_church_mompox",
+  "kind": "static-structure",
+  "title": "Santa Bárbara Church, Mompox",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.santa_barbara_church_mompox",
+        "output": "assets/places/d3/d3e/santa_barbara_church_mompox/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:28e961fabe8d05308d4c9736a1fbf95edd31f55ecdd49fc204439944b85444c5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "santa_barbara_church_mompox",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

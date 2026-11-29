@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palacio_baburizza_valparaiso",
+  "kind": "static-structure",
+  "title": "Palacio Baburizza, Valparaíso",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palacio_baburizza_valparaiso",
+        "output": "assets/places/66/66j/palacio_baburizza_valparaiso/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:64c60f3e1dbba8be507e919d8a9d9e68b3879196c71ca582fef1b9700f1579fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palacio_baburizza_valparaiso",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "palace",
+        "path": "models/palace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

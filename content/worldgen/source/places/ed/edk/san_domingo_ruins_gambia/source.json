@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_domingo_ruins_gambia",
+  "kind": "static-structure",
+  "title": "Ruins of San Domingo, The Gambia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_domingo_ruins_gambia",
+        "output": "assets/places/ed/edk/san_domingo_ruins_gambia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:839b33bce165a2ed234a1462e93e4f5c149896d3c8d52fcb2c0e1c948af4e510"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_domingo_ruins_gambia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

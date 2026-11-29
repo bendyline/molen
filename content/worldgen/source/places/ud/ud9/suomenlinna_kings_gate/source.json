@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_kings_gate",
+  "kind": "static-structure",
+  "title": "King’s Gate, Suomenlinna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_kings_gate",
+        "output": "assets/places/ud/ud9/suomenlinna_kings_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1aa0999452fbeddd48bb0556febdc36b29664085405ab5923e60d8f7f3afb0f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_kings_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-kings-gate-model",
+        "path": "models/suomenlinna-kings-gate-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

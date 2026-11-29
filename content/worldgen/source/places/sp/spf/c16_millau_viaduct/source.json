@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.c16_millau_viaduct",
         "output": "assets/places/sp/spf/c16_millau_viaduct/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:31696ef73c3a2eeeee32c0bc424bdf1c600524d5e6eb6c92355963142d0c9910"
+        "sha256": "sha256:4d3e8eae1c7451cba18d92a7ed81d34647734014f3d271fb89ed66b816083de3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "c16_millau_viaduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

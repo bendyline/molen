@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.levoca_polish_gate",
+  "kind": "static-structure",
+  "title": "Polish Gate, Levoča",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.levoca_polish_gate",
+        "output": "assets/places/u2/u2w/levoca_polish_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a79e4d0adb1d424d737dc0853b954e39de927648b5c24f95c2d69cb9c3f26259"
+      }
+    ],
+    "generators": [
+      {
+        "id": "levoca_polish_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "levoca-polish-gate-model",
+        "path": "models/levoca-polish-gate-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sankore_madrasah",
+  "kind": "static-structure",
+  "title": "Sankore Madrasah",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sankore_madrasah",
+        "output": "assets/places/ef/efv/sankore_madrasah/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1bfef478b638026260e27fbe3088467dffcc1db5827ab4d44e3113412b52b113"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sankore_madrasah",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "timbuktu-sankore-earthen-mosque-model",
+        "path": "models/timbuktu-sankore-earthen-mosque-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

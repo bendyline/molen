@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.turkish_bath_tsarskoye_selo",
+  "kind": "static-structure",
+  "title": "Turkish Bath, Tsarskoye Selo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.turkish_bath_tsarskoye_selo",
+        "output": "assets/places/ud/udt/turkish_bath_tsarskoye_selo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3ebb4c7ae8783d1b4ccdbc8de82ac706fbd62916274dbccf447aff9fcbd09a48"
+      }
+    ],
+    "generators": [
+      {
+        "id": "turkish_bath_tsarskoye_selo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "turkish-bath-tsarskoye-selo-model",
+        "path": "models/turkish-bath-tsarskoye-selo-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

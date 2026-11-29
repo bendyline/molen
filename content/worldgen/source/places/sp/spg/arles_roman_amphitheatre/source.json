@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arles_roman_amphitheatre",
+  "kind": "static-structure",
+  "title": "Arles Roman Amphitheatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "arles-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arles_roman_amphitheatre",
+        "output": "assets/places/sp/spg/arles_roman_amphitheatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c54baf3adbbb8fd2763a004cfcf17348fd93f8df3f3cdb34106ed8a57c11a444"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arles_roman_amphitheatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

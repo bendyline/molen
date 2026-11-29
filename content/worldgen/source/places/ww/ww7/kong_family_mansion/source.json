@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kong_family_mansion",
+  "kind": "static-structure",
+  "title": "Kong Family Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kong_family_mansion",
+        "output": "assets/places/ww/ww7/kong_family_mansion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:51bdd4e11692ad63f5f9536b14e1d74921dccd67d05cc85d43b8c7d89bc3b7ea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kong_family_mansion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "kong-mansion-model",
+        "path": "models/kong-mansion-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

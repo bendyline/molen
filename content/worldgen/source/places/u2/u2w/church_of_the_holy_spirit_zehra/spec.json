@@ -1,0 +1,197 @@
+{
+  "id": "church_of_the_holy_spirit_zehra",
+  "planId": "church_of_the_holy_spirit_zehra",
+  "title": "Church of the Holy Spirit, Žehra",
+  "assetId": "molen.worldgen.structure.church_of_the_holy_spirit_zehra",
+  "category": "religious",
+  "collectionId": "levoca_spis_castle_and_the_associated_cultural_monuments",
+  "mapFeatureId": "way/73269629",
+  "wikidataId": "Q13425266",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": { "longitude": 20.793015070588236, "latitude": 48.97869940000001 },
+  "visualBrief": "The Church of the Holy Spirit in Žehra with a whitewashed nave and sanctuary, shingled onion spire, pointed windows and stepped west entrance.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2w/church_of_the_holy_spirit_zehra/models/zehra-church-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/620/",
+    "https://commons.wikimedia.org/wiki/File:Holy_Spirit_Church_in_%C5%BDehra%2C_Slovakia_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Holy_Spirit_Church_in_%C5%BDehra%2C_Slovakia_13.jpg",
+    "https://www.openstreetmap.org/way/73269629",
+    "https://commons.wikimedia.org/wiki/File:Zehra,_Slovakia_001.jpg"
+  ],
+  "geographicProposal": {
+    "id": "church-of-the-holy-spirit-zehra",
+    "title": "Church of the Holy Spirit, Žehra",
+    "asset": "molen.worldgen.structure.church_of_the_holy_spirit_zehra",
+    "anchor": [20.793015070588236, 48.97869940000001],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 427.167605,
+    "bounds": [20.792841226508614, 48.97860883465702, 20.79323287349867, 48.97880476532512],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q13425266",
+      "names": [
+        "Church of the Holy Spirit, Žehra",
+        "Kostol Ducha Svätého",
+        "svätého Ducha",
+        "Holy Spirit Church (Žehra)"
+      ],
+      "maxDistance": 65
+    },
+    "buildingCutout": {
+      "outline": [
+        [6.022572, -9.729332],
+        [6.183311, -6.734833],
+        [-6.478573, -5.933332],
+        [-6.463961, -4.185614],
+        [-10.701637, -4.074295],
+        [-10.657799, -1.892432],
+        [-10.599348, 1.302438],
+        [-6.332447, 1.20225],
+        [-5.251108, 5.398993],
+        [-1.765985, 4.964847],
+        [-1.342217, 8.081789],
+        [2.924684, 7.480665],
+        [2.522836, 4.374854],
+        [7.491146, 3.729202],
+        [7.388857, 2.849778],
+        [13.913418, 2.393369],
+        [13.146252, -9.228393]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/73269629",
+    "note": "The mapped church wall and door determine orientation. The west stairs follow the PMTiles path segment to the mapped entry.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:dd7a13b1da764879576d94df430d3e7ccd6520158a7863fa23f3b0f4761789ea"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": { "slot": "wall", "graph": "stucco", "roughness": 0.95 },
+      "foundation": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.97 },
+      "trim": { "slot": "trim", "graph": "stone_limestone_raw", "roughness": 0.93 },
+      "shingle": { "slot": "roof", "graph": "wood_painted_shingle", "roughness": 0.95 },
+      "metal": { "slot": "trim", "graph": "metal_painted", "roughness": 0.85 },
+      "glass": { "slot": "window", "localRef": "palette:#ffffff", "roughness": 0.78 },
+      "door": { "slot": "door", "graph": "wood_plain", "roughness": 0.95 }
+    },
+    "errorMeters": 0.58,
+    "module": "content/worldgen/source/places/u2/u2w/church_of_the_holy_spirit_zehra/models/zehra-church-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": { "slot": "wall", "graph": "stucco", "roughness": 0.95 },
+          "foundation": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.97 },
+          "trim": { "slot": "trim", "graph": "stone_limestone_raw", "roughness": 0.93 },
+          "shingle": { "slot": "roof", "graph": "wood_painted_shingle", "roughness": 0.95 },
+          "metal": { "slot": "trim", "graph": "metal_painted", "roughness": 0.85 },
+          "glass": { "slot": "window", "localRef": "palette:#ffffff", "roughness": 0.78 },
+          "door": { "slot": "door", "graph": "wood_plain", "roughness": 0.95 }
+        },
+        "errorMeters": 0.19
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": { "slot": "wall", "graph": "stucco", "roughness": 0.95 },
+          "foundation": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.97 },
+          "trim": { "slot": "trim", "graph": "stone_limestone_raw", "roughness": 0.93 },
+          "shingle": { "slot": "roof", "graph": "wood_painted_shingle", "roughness": 0.95 },
+          "metal": { "slot": "trim", "graph": "metal_painted", "roughness": 0.85 },
+          "glass": { "slot": "window", "localRef": "palette:#ffffff", "roughness": 0.78 },
+          "door": { "slot": "door", "graph": "wood_plain", "roughness": 0.95 }
+        },
+        "errorMeters": 0.065
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": { "slot": "wall", "graph": "stucco", "roughness": 0.95 },
+          "foundation": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.97 },
+          "trim": { "slot": "trim", "graph": "stone_limestone_raw", "roughness": 0.93 },
+          "shingle": { "slot": "roof", "graph": "wood_painted_shingle", "roughness": 0.95 },
+          "metal": { "slot": "trim", "graph": "metal_painted", "roughness": 0.85 },
+          "glass": { "slot": "window", "localRef": "palette:#ffffff", "roughness": 0.78 },
+          "door": { "slot": "door", "graph": "wood_plain", "roughness": 0.95 }
+        },
+        "errorMeters": 0.029
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": { "center": [-1.389929, 8.45, -1.707534] },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "hilltop-church-and-onion-spire",
+      "position": [-42.142938, 17, -26.978083],
+      "lookAt": [-1.389929, 8.45, -1.707534],
+      "fov": 54
+    },
+    {
+      "name": "west-stairs-and-belfry",
+      "position": [-41.273408, 8, 1.376209],
+      "lookAt": [-6.352722, 7.9, -0.979063],
+      "fov": 56
+    },
+    {
+      "name": "nave-and-rectangular-sanctuary",
+      "position": [36.909714, 23, 31.942809],
+      "lookAt": [2.575036, 9.8, -2.370137],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "Exterior. The nave and chancel height, spire profile and individual stair dimensions are estimated from photographs."
+  ],
+  "importOptions": { "optimize": false },
+  "actualBounds": {
+    "min": [-20.893978118896484, -2.1761512756347656, -9.834242820739746],
+    "max": [14.199481010437012, 19.054040908813477, 8.226024627685547]
+  },
+  "size": [35.093459129333496, 21.230192184448242, 18.060267448425293],
+  "mesh": {
+    "triangles": 3648,
+    "vertices": 7050,
+    "materials": 7,
+    "bytes": 301788,
+    "sha256": "sha256:fe646b0ae7b714cdf96f192e858d257465d943636c8d17f6c284b222d9a0ce4f"
+  },
+  "sharedSurfaces": [
+    { "ref": "matgraph:molen.worldgen.material.stucco", "slot": "wall", "uv": "repeats" },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_shingle",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    { "ref": "matgraph:molen.worldgen.material.metal_painted", "slot": "trim", "uv": "repeats" },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    { "ref": "matgraph:molen.worldgen.material.wood_plain", "slot": "door", "uv": "repeats" }
+  ]
+}

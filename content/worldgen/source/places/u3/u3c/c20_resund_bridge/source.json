@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.c20_resund_bridge",
         "output": "assets/places/u3/u3c/c20_resund_bridge/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:954065727c6650b7029e7426cabe4b48987eb3057342a85a06f4b49aa922f8a4"
+        "sha256": "sha256:994b54db1dbd416eb55f8665b592bdefd86920acb1d3ef8d072487a10b5d0ad5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "c20_resund_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

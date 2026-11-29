@@ -1,0 +1,471 @@
+{
+  "id": "chapel_of_saint_catherine_goa",
+  "planId": "chapel_of_saint_catherine_goa",
+  "title": "Chapel of Saint Catherine, Old Goa",
+  "assetId": "molen.worldgen.structure.chapel_of_saint_catherine_goa",
+  "category": "religious",
+  "collectionId": "churches_and_convents_of_goa",
+  "mapFeatureId": "way/201244224",
+  "wikidataId": "Q20047741",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.910407,
+    "latitude": 15.503297
+  },
+  "visualBrief": "Saint Catherine’s small chapel with dark laterite pilasters, limewashed panels, one carved entrance and paired open bell arches around a compact central crown.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/td/tdu/chapel_of_saint_catherine_goa/models/old-goa-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/234/",
+    "https://commons.wikimedia.org/wiki/File:Front_side_Chapel_of_St._Catherine.JPG",
+    "https://www.openstreetmap.org/way/201244224"
+  ],
+  "geographicProposal": {
+    "id": "chapel-of-saint-catherine-goa",
+    "title": "Chapel of Saint Catherine, Old Goa",
+    "asset": "molen.worldgen.structure.chapel_of_saint_catherine_goa",
+    "anchor": [
+      73.910407,
+      15.503297
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 15.375724,
+    "bounds": [
+      73.91032535530654,
+      15.503117334189076,
+      73.91049694469481,
+      15.503413566043342
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q20047741",
+      "names": [
+        "Chapel of Saint Catherine, Old Goa",
+        "Chapel of Saint Catherine of Alexandria",
+        "Capela de Santa Catarina"
+      ],
+      "maxDistance": 26
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.443339,
+          15.473404
+        ],
+        [
+          -0.171631,
+          14.916807
+        ],
+        [
+          0.353988,
+          18.000355
+        ],
+        [
+          7.64829,
+          16.764709
+        ],
+        [
+          3.454066,
+          -7.925949
+        ],
+        [
+          5.299095,
+          -8.237644
+        ],
+        [
+          4.837838,
+          -10.976104
+        ],
+        [
+          3.582789,
+          -10.764597
+        ],
+        [
+          -4.580392,
+          -9.373103
+        ],
+        [
+          -5.545815,
+          -9.206124
+        ],
+        [
+          -4.730569,
+          -4.430516
+        ],
+        [
+          -6.757956,
+          -4.085426
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -6.757956,
+            -4.085426
+          ],
+          [
+            -4.730569,
+            -4.430516
+          ],
+          [
+            -5.545815,
+            -9.206124
+          ],
+          [
+            -4.580392,
+            -9.373103
+          ],
+          [
+            3.582789,
+            -10.764597
+          ],
+          [
+            4.837838,
+            -10.976104
+          ],
+          [
+            5.299095,
+            -8.237644
+          ],
+          [
+            3.454066,
+            -7.925949
+          ],
+          [
+            7.64829,
+            16.764709
+          ],
+          [
+            0.353988,
+            18.000355
+          ],
+          [
+            -0.171631,
+            14.916807
+          ],
+          [
+            -3.443339,
+            15.473404
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/201244224",
+    "note": "Native map outlines determine the exterior footprint and orientation. The authored mask replaces this monument and its modeled attached ranges. Terrarium grades anchor the base.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0222a7fdc034e674985a1a5c72d158a0c77a3023a96bf8e76238ce3f1e454c09"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "laterite": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.97
+      },
+      "carved": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "red": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.95
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "timber": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "shadow": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.5336,
+    "module": "content/worldgen/source/places/td/tdu/chapel_of_saint_catherine_goa/models/old-goa-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "laterite": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.97
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.1392
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "laterite": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.97
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.052199999999999996
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "laterite": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.97
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.0174
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        3.320175,
+        5.630463,
+        5.659705
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "roofscape-and-main-front",
+      "position": [
+        19.849356,
+        24.854063,
+        40.942262
+      ],
+      "lookAt": [
+        3.320175,
+        5.630463,
+        5.659705
+      ],
+      "fov": 58
+    },
+    {
+      "name": "principal-facade",
+      "position": [
+        0.483501,
+        4.658463,
+        30.025133
+      ],
+      "lookAt": [
+        2.102475,
+        6.442463,
+        16.119059
+      ],
+      "fov": 60
+    },
+    {
+      "name": "native-roof-and-side-elevations",
+      "position": [
+        -12.538455,
+        17.834063,
+        -6.244064
+      ],
+      "lookAt": [
+        3.320175,
+        5.282463,
+        5.659705
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "Photograph-based interpretations of upper heights and small architectural details. Exterior only, except visible passages and open courts."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.094112396240234,
+      -2.0119149684906006,
+      -11.100676536560059
+    ],
+    "max": [
+      7.984415054321289,
+      12.28846263885498,
+      18.000354766845703
+    ]
+  },
+  "size": [
+    15.078527450561523,
+    14.300377607345581,
+    29.10103130340576
+  ],
+  "mesh": {
+    "triangles": 3032,
+    "vertices": 6120,
+    "materials": 6,
+    "bytes": 260460,
+    "sha256": "sha256:caa41b6d7153ddbaa6966790b7db931678cb5244fb884c358a5d6bedfa2a3fb0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

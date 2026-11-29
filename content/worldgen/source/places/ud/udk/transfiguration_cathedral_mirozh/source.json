@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.transfiguration_cathedral_mirozh",
+  "kind": "static-structure",
+  "title": "Transfiguration Cathedral, Mirozh Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.transfiguration_cathedral_mirozh",
+        "output": "assets/places/ud/udk/transfiguration_cathedral_mirozh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a8c7f69768a22484bf8d327788ff2a9864901fa0b4c0ad4b456ae67a0c185d96"
+      }
+    ],
+    "generators": [
+      {
+        "id": "transfiguration_cathedral_mirozh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "transfiguration-cathedral-mirozh-model",
+        "path": "models/transfiguration-cathedral-mirozh-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

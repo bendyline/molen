@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spilberk_castle",
+  "kind": "static-structure",
+  "title": "Špilberk Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spilberk_castle",
+        "output": "assets/places/u2/u2e/spilberk_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7e28f415b6cf988756952cdb89db1457b61b8d2f6bf790b5b4cb1da3814144fd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spilberk_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "spilberk-castle-courts-ramparts-and-roofs-model",
+        "path": "models/spilberk-castle-courts-ramparts-and-roofs-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

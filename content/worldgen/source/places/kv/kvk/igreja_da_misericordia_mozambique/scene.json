@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Igreja da Misericórdia and Sacred Art Museum, Mozambique Island",
+  "seed": "igreja_da_misericordia_mozambique",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-25.168700098036588, 8.2, 27.180495066783955],
+    "lookAt": [-5.395567087630504, 5.7, 5.184229225673805],
+    "fov": 48
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.igreja_da_misericordia_mozambique",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.67, 0.69, 0.4],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.83, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [256, 1.18, 256] },
+          "materialRef": "palette:#b2a492",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

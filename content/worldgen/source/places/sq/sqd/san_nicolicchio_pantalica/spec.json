@@ -1,0 +1,287 @@
+{
+  "id": "san_nicolicchio_pantalica",
+  "planId": "san_nicolicchio_pantalica",
+  "title": "San Nicolicchio, Pantalica",
+  "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
+  "category": "religious",
+  "collectionId": "necropolis_of_pantalica",
+  "mapFeatureId": "node/3245887546",
+  "wikidataId": "Q931434",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.026226,
+    "latitude": 37.131841
+  },
+  "visualBrief": "The visible oratory entrance is inset in a short, terrain-fitted limestone face at the mapped site.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/models/san-nicolicchio-pantalica-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.antoniorandazzo.it/provinciasiracusa/sortino-pantalica-san-nicolicchio.html",
+    "https://whc.unesco.org/en/list/1200/",
+    "https://www.openstreetmap.org/node/3245887546"
+  ],
+  "geographicProposal": {
+    "id": "san-nicolicchio-pantalica",
+    "title": "San Nicolicchio, Pantalica",
+    "asset": "molen.worldgen.structure.san_nicolicchio_pantalica",
+    "anchor": [
+      15.026226,
+      37.131841
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 325.393268,
+    "bounds": [
+      15.026128148159307,
+      37.13175271104011,
+      15.02632682784141,
+      37.131912931240734
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q931434",
+      "names": [
+        "San Nicolicchio, Pantalica",
+        "San Nicolicchio, Pantalica"
+      ],
+      "maxDistance": 39.75
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -4.92733,
+          7.828347
+        ],
+        [
+          -0.968753,
+          7.254179
+        ],
+        [
+          2.989824,
+          6.680012
+        ],
+        [
+          6.948401,
+          6.105844
+        ],
+        [
+          5.191447,
+          -6.007402
+        ],
+        [
+          1.23287,
+          -5.433234
+        ],
+        [
+          -2.725706,
+          -4.859066
+        ],
+        [
+          -6.684283,
+          -4.284898
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "The narrow reconstructed cliff patch replaces its coarse elevation surface only while visible."
+    },
+    "source": "https://www.openstreetmap.org/node/3245887546",
+    "note": "Mapped identity anchors the model. Copernicus GLO-30 supplies the local cliff slopes and foundations where Terrarium has missing elevations.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b48157ea5964305256c616424a8929e28eb2bf6180d54f6cab184bf70b0074be"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 1
+      },
+      "soil": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/sq/sqd/san_nicolicchio_pantalica/models/san-nicolicchio-pantalica-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 325.573268,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.3882,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rock-ledge-in-context",
+      "position": [
+        8.388409730931748,
+        16.18,
+        26.06584320880507
+      ],
+      "lookAt": [
+        0,
+        0.5682,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "accessible-limestone-face",
+      "position": [
+        -0.028906110927546802,
+        3.3682,
+        18.192546947493387
+      ],
+      "lookAt": [
+        0,
+        0.5682,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "slope-and-upper-bench",
+      "position": [
+        -3.8188084176782153,
+        18.3,
+        28.846890686329957
+      ],
+      "lookAt": [
+        0,
+        0.5682,
+        0
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "Openings represent the visible cliff or oratory at the mapped site. Individual tomb positions, depths and inaccessible chambers are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.6842827796936035,
+      -7.3409528732299805,
+      -6.007401943206787
+    ],
+    "max": [
+      6.948400974273682,
+      3.938199996948242,
+      7.828347206115723
+    ]
+  },
+  "size": [
+    13.632683753967285,
+    11.279152870178223,
+    13.83574914932251
+  ],
+  "mesh": {
+    "triangles": 132,
+    "vertices": 264,
+    "materials": 2,
+    "bytes": 13084,
+    "sha256": "sha256:b753845767a6dfabdef35a3dcb042a2d6044fc778d0b48f55b7d34566b70a297"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

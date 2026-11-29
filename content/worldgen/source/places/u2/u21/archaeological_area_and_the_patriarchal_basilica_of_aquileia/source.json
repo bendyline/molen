@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_area_and_the_patriarchal_basilica_of_aquileia",
+  "kind": "static-structure",
+  "title": "Archaeological Area and the Patriarchal Basilica of Aquileia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_area_and_the_patriarchal_basilica_of_aquileia",
+        "output": "assets/places/u2/u21/archaeological_area_and_the_patriarchal_basilica_of_aquileia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:463705880337389711853e1491d896d60cd6e7b54bf7c05ca02edf652bee100e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_area_and_the_patriarchal_basilica_of_aquileia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "aquileia-basilica-model",
+        "path": "models/aquileia-basilica-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.giants_causeway_grand_causeway",
+  "kind": "static-structure",
+  "title": "Grand Causeway at Giant’s Causeway",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.giants_causeway_grand_causeway",
+        "output": "assets/places/gc/gcg/giants_causeway_grand_causeway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:03cabd7a13d688adfbb0bd28cf934612a1e9def12d7ffd8fb7d9bb118a226f99"
+      }
+    ],
+    "generators": [
+      {
+        "id": "giants_causeway_grand_causeway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

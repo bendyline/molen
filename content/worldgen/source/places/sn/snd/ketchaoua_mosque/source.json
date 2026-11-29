@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ketchaoua_mosque",
+  "kind": "static-structure",
+  "title": "Ketchaoua Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ketchaoua_mosque",
+        "output": "assets/places/sn/snd/ketchaoua_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3ea8595182a2ac670562374c4daf660d5f9da9d96dbe1f2c2a7f939e08855f67"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ketchaoua_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ketchaoua-model",
+        "path": "models/ketchaoua-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -136,11 +136,20 @@ stainless steel and correct). `.artifacts/medium-fi/report.json` holds the per-m
 
 ### Seattle
 
-The Space Needle, Lumen Field and T-Mobile Park are rebuilt (see the table above). The others
-read as medium-fi studies: Smith Tower, Columbia Center, MoPOP's three colored masses, Climate
-Pledge Arena's roof, the Pacific Science Center arches and the Great Wheel. Two are weak: the
-Central Library is a plain faceted box rather than its stack of offset glass platforms, and Pike
-Place Market is a row of brick halls without its sign and clock.
+The Seattle landmarks A01–A12 have dedicated geometry. The current Central Library has offset
+platforms and diamond-pattern glazing. The current Pike Place Market has the Public Market
+Center sign, clock, and the lower levels that face the waterfront. Both have explicit Earth
+placements.
+
+### Named landmarks from the 100-structure plan
+
+All named entries in the [100-structure plan](../../../examples/world-explorer/STRUCTURE-EXPANSION-PLAN.md)
+have dedicated source generators. The final 42 replacements cover A14–A20, B01–B06,
+B09–B13, B15–B20 and C03–C20. They use their existing asset IDs, four authored levels, and fixed
+placements in the Earth catalog. The original generator still owns the reusable D and E sets.
+
+The bridge profiles follow public map alignments. Their vertical profiles and approach grades
+are exterior approximations. The source bundles record the terrain and map references used.
 
 ### Entities
 
@@ -155,8 +164,8 @@ Place Market is a row of brick halls without its sign and clock.
 1. **Re-author the dense masters.** 27 closeups are still over target, led by the ten above:
    find the helper that emits most triangles, draw repeated frames once (see the medium-fi
    guide's curtain-wall rule), model seat rows as stepped bands, then rebuild their LODs.
-2. **Seattle's remaining weak studies.** The Central Library as its offset platforms under the
-   diamond-grid skin; Pike Place Market with the Public Market Center sign and clock.
+2. **Bridge approach grades.** Check the authored decks against host terrain and approach roads
+   when detailed regional archives are available.
 3. **Placement evidence for the rebuilt stadiums.** Lumen Field and T-Mobile Park are sized and
    oriented from the mapped footprints and the parked roof; record that as their geographic
    review, and confirm T-Mobile's home-plate orientation against imagery.

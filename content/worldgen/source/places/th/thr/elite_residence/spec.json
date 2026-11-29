@@ -1,0 +1,378 @@
+{
+  "id": "elite_residence",
+  "planId": "elite_residence",
+  "title": "Elite Residence",
+  "assetId": "molen.worldgen.structure.elite_residence",
+  "category": "tower",
+  "mapFeatureId": "way/186351080",
+  "wikidataId": "Q1330847",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 55.147896,
+    "latitude": 25.089519
+  },
+  "visualBrief": "Dubai’s Elite Residence with rounded balcony shoulders, warm facade fins, a white open lattice crown and a spired metallic finial.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/th/thr/elite_residence/models/elite-residence-latticed-crown-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.skyscrapercenter.com/dubai/elite-residence/263",
+    "https://korter.ae/elite-residence-dubai",
+    "https://www.openstreetmap.org/way/186351080"
+  ],
+  "geographicProposal": {
+    "id": "elite-residence",
+    "title": "Elite Residence",
+    "asset": "molen.worldgen.structure.elite_residence",
+    "anchor": [
+      55.147896,
+      25.089519
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 3.251523,
+    "bounds": [
+      55.147581361892904,
+      25.08923403514652,
+      55.148211538102295,
+      25.089803865428348
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1330847",
+      "names": [
+        "Elite Residence",
+        "Elite Residence Dubai",
+        "Elite Residences"
+      ],
+      "maxDistance": 379
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -2.248199,
+          -29.711204
+        ],
+        [
+          -29.720585,
+          1.491681
+        ],
+        [
+          2.349015,
+          29.722272
+        ],
+        [
+          29.811319,
+          -1.480549
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -2.248199,
+          -29.711204
+        ],
+        [
+          -29.720585,
+          1.491681
+        ],
+        [
+          2.349015,
+          29.722272
+        ],
+        [
+          29.811319,
+          -1.480549
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Seat the podium at the mapped street-facing footprint."
+    },
+    "source": "https://www.openstreetmap.org/way/186351080",
+    "note": "The mapped parcel anchors the podium and aligns the residential tower to the street. The peak is 380.5 metres using the architectural height reported by CTBUH.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7c77457e01ae69a4394e9b7e68e04a1ac1a82af17d58d586b31885eaf48cf952"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.38,
+        "metallic": 0.11
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68,
+        "metallic": 0.12
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.67,
+        "metallic": 0.23
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.9
+      },
+      "finial": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.6,
+        "metallic": 0.29
+      }
+    },
+    "errorMeters": 5.55,
+    "module": "content/worldgen/source/places/th/thr/elite_residence/models/elite-residence-latticed-crown-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.38,
+            "metallic": 0.11
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.67,
+            "metallic": 0.23
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "finial": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.6,
+            "metallic": 0.29
+          }
+        },
+        "errorMeters": 1.19
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.38,
+            "metallic": 0.11
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.67,
+            "metallic": 0.23
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "finial": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.6,
+            "metallic": 0.29
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.38,
+            "metallic": 0.11
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.67,
+            "metallic": 0.23
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "finial": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.6,
+            "metallic": 0.29
+          }
+        },
+        "errorMeters": 0.078
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.047888,
+        182.721711,
+        0.00555
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "tower-and-open-lattice-crown",
+      "position": [
+        36.936173,
+        178.721711,
+        468.126533
+      ],
+      "lookAt": [
+        0.047888,
+        186.721711,
+        0.00555
+      ],
+      "fov": 56
+    },
+    {
+      "name": "crown-ribs-lattice-and-finial",
+      "position": [
+        1.802259,
+        344.721711,
+        105.466074
+      ],
+      "lookAt": [
+        0.047888,
+        344.721711,
+        0.00555
+      ],
+      "fov": 50
+    },
+    {
+      "name": "wrapped-balconies-and-bronze-panels",
+      "position": [
+        7.84434,
+        282.721711,
+        66.820334
+      ],
+      "lookAt": [
+        -2.595117,
+        283.721711,
+        3.00797
+      ],
+      "fov": 53
+    },
+    {
+      "name": "marina-podium-and-street-edge",
+      "position": [
+        93.408877,
+        11.721711,
+        -13.732195
+      ],
+      "lookAt": [
+        0.047888,
+        17.721711,
+        0.00555
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The map lists 360 metres for the main envelope and 380 metres for the finial. The canopy curve, balcony grouping and crown-frame dimensions are modeled from the exterior photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29.884204864501953,
+      -1.2934279441833496,
+      -29.874813079833984
+    ],
+    "max": [
+      29.974964141845703,
+      380.2217102050781,
+      29.88590431213379
+    ]
+  },
+  "size": [
+    59.859169006347656,
+    381.5151381492615,
+    59.76071739196777
+  ],
+  "mesh": {
+    "triangles": 13766,
+    "vertices": 28080,
+    "materials": 5,
+    "bytes": 1179504,
+    "sha256": "sha256:7cd8f053cf18e0e243daa59d089f588ddc44595404e40c8dad12587294bc5dba"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

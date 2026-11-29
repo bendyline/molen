@@ -1,0 +1,392 @@
+{
+  "id": "igreja_sao_sebastiao_mozambique",
+  "planId": "igreja_sao_sebastiao_mozambique",
+  "title": "Igreja de São Sebastião, Mozambique Island",
+  "assetId": "molen.worldgen.structure.igreja_sao_sebastiao_mozambique",
+  "category": "church",
+  "mapFeatureId": "way/206237222",
+  "wikidataId": "Q34010346",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 40.74342280626297,
+    "latitude": -15.028600353178405
+  },
+  "visualBrief": "The independent garrison church inside Fort São Sebastião, with patchy limewash over coral stone, a shallow gable, two open bell arches and ornamental dark finials.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/kv/kvk/igreja_sao_sebastiao_mozambique/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/599/",
+    "https://mail.hpip.org/pt/heritage/details/39",
+    "https://whc.unesco.org/document/168031",
+    "https://commons.wikimedia.org/wiki/File:Garrison_Church_(33864376606).jpg",
+    "https://commons.wikimedia.org/wiki/File:Igreja_de_S%C3%A3o_Sebasti%C3%A3o_no_Forte_S%C3%A3o_Sebasti%C3%A3o,_Ilha_de_Mo%C3%A7ambique.jpg",
+    "https://www.openstreetmap.org/way/206237222"
+  ],
+  "geographicProposal": {
+    "id": "igreja-sao-sebastiao-mozambique",
+    "title": "Igreja de São Sebastião, Mozambique Island",
+    "asset": "molen.worldgen.structure.igreja_sao_sebastiao_mozambique",
+    "anchor": [
+      40.74342280626297,
+      -15.028600353178405
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 10.96004,
+    "bounds": [
+      40.743284997421256,
+      -15.028747766690271,
+      40.74356190257875,
+      -15.028370833261459
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q34010346",
+      "names": [
+        "Igreja de São Sebastião, Mozambique Island",
+        "Igreja de São Sebastião",
+        "São Sebastião Garrison Church",
+        "Church of Saint Sebastian, Mozambique Island"
+      ],
+      "maxDistance": 12
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -12.81610086,
+          9.890385
+        ],
+        [
+          7.61117455,
+          14.40995863
+        ],
+        [
+          12.95451974,
+          -9.72410935
+        ],
+        [
+          8.77230388,
+          -10.65919267
+        ],
+        [
+          10.83653382,
+          -19.95436416
+        ],
+        [
+          -5.40852573,
+          -23.54998042
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Six independent OSM corners of the church only, within the fort model’s protected courtyard hole."
+    },
+    "source": "https://www.openstreetmap.org/way/206237222",
+    "note": "The mapped church and its photographed principal entrance sit separately inside the fortress in the northwest corner.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c3f00a4be9d36ce10cc3e15203eb2fd643d13d19fced6b798601bf124bf9c9e6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.55,
+    "module": "content/worldgen/source/places/kv/kvk/igreja_sao_sebastiao_mozambique/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.063
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.021
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.4,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "gable-and-twin-bell-arches",
+      "position": [
+        -26,
+        8.1,
+        42
+      ],
+      "lookAt": [
+        -3,
+        3.4,
+        11.8
+      ],
+      "fov": 43
+    },
+    {
+      "name": "courtyard-doors-and-arched-window",
+      "position": [
+        -12,
+        2.78,
+        34
+      ],
+      "lookAt": [
+        -2.5,
+        3.55,
+        11.2
+      ],
+      "fov": 52
+    },
+    {
+      "name": "finials-and-bell-openings",
+      "position": [
+        -9,
+        9.1,
+        28
+      ],
+      "lookAt": [
+        -3.3,
+        7.1,
+        13
+      ],
+      "fov": 47
+    },
+    {
+      "name": "long-nave-and-rear-footprint",
+      "position": [
+        31,
+        23,
+        -34
+      ],
+      "lookAt": [
+        3,
+        2.8,
+        -8
+      ],
+      "fov": 49
+    },
+    {
+      "name": "independent-six-corner-plan",
+      "position": [
+        0,
+        61,
+        0
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "The current model follows the documented 2016–2017 facade and the exact native footprint. Weathering, the less-photographed rear elevations and roof pitch are approximated.",
+    "The coastal fort and the separate shore chapel occupy their own placements. Interiors are outside this exterior model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.850665092468262,
+      -1.590000033378601,
+      -23.54998016357422
+    ],
+    "max": [
+      12.954519271850586,
+      8.84060001373291,
+      14.566180229187012
+    ]
+  },
+  "size": [
+    25.805184364318848,
+    10.430600047111511,
+    38.11616039276123
+  ],
+  "mesh": {
+    "triangles": 4042,
+    "vertices": 9498,
+    "materials": 6,
+    "bytes": 394324,
+    "sha256": "sha256:9ec8ebd3d5bb752ef8e3655a5ecac0e676f9063e47cc9c783ac1c31aeffcfd74"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vat_phou_and_associated_ancient_settlements_within_the_champasak_cultural_landscape",
+  "kind": "static-structure",
+  "title": "Vat Phou and Associated Ancient Settlements within the Champasak Cultural Landscape",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vat_phou_and_associated_ancient_settlements_within_the_champasak_cultural_landscape",
+        "output": "assets/places/w6/w6e/vat_phou_and_associated_ancient_settlements_within_the_champasak_cultural_landscape/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:90c41ca1abea635a07e13514b750ac3e0d27d329d3490b4441a80ebee117c0f3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vat_phou_and_associated_ancient_settlements_within_the_champasak_cultural_landscape",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "vat-phou-axial-precinct-model",
+        "path": "models/vat-phou-axial-precinct-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

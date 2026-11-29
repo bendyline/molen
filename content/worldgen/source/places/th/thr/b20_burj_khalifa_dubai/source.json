@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b20_burj_khalifa_dubai",
         "output": "assets/places/th/thr/b20_burj_khalifa_dubai/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:0bc4149586b1551c7ed800b2b74d702816cd1b56fb8c192d600206766ad48779"
+        "sha256": "sha256:bed57bc7a877bce01e9918437348cbe29a4a153119815dca3fe027e3a5da7615"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b20_burj_khalifa_dubai",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

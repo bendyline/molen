@@ -1,0 +1,394 @@
+{
+  "id": "leon_cathedral_nicaragua",
+  "planId": "leon_cathedral_nicaragua",
+  "title": "León Cathedral, Nicaragua",
+  "assetId": "molen.worldgen.structure.leon_cathedral_nicaragua",
+  "category": "cathedral",
+  "mapFeatureId": "way/660182420",
+  "wikidataId": "Q48605",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -86.87810182571411,
+    "latitude": 12.43498139746228
+  },
+  "visualBrief": "The whitewashed cathedral has two open belfries and a five-part Baroque frontage with red cedar doors. Shallow domes and small windowed lanterns step across the accessible roof, with a taller central lantern, balustrades and an open east cloister.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d4/d44/leon_cathedral_nicaragua/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1236/",
+    "https://whc.unesco.org/uploads/nominations/1236rev.pdf",
+    "https://whc.unesco.org/en/list/1236/maps/",
+    "https://www.openstreetmap.org/way/660182420"
+  ],
+  "geographicProposal": {
+    "id": "leon-cathedral-nicaragua",
+    "title": "León Cathedral, Nicaragua",
+    "asset": "molen.worldgen.structure.leon_cathedral_nicaragua",
+    "anchor": [
+      -86.87810182571411,
+      12.43498139746228
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 105.4,
+    "bounds": [
+      -86.87851844501112,
+      12.434731534277699,
+      -86.87772220209338,
+      12.4352290659321
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q48605",
+      "names": [
+        "León Cathedral, Nicaragua",
+        "Catedral de León",
+        "Cathedral of the Assumption of Mary",
+        "Basílica Catedral de la Asunción de León",
+        "Insigne y Real Basílica Catedral de la Asunción de la Bienaventurada Virgen María"
+      ],
+      "maxDistance": 30
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -39.556063,
+          -20.572132
+        ],
+        [
+          36.463474,
+          -25.570381
+        ],
+        [
+          39.268142,
+          20.437969
+        ],
+        [
+          -36.316563,
+          25.814696
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "OSM way 660182420 and the archived PMTiles cathedral outline identify one attached building complex. The placement preserves all separately mapped buildings and the surrounding square."
+    },
+    "source": "https://www.openstreetmap.org/way/660182420",
+    "note": "León Cathedral in Nicaragua fixed to its individually named city-block footprint. The twin belfries face Plaza Central, and the courtyard and sanctuary sit behind the domed nave.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:aa1e9cddf2b727cb2aea42333e307fc9b33a5a59002df1f5db1405652b749379"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.56
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.88
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.69,
+        "metallic": 0.32
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.91
+      }
+    },
+    "errorMeters": 0.6,
+    "module": "content/worldgen/source/places/d4/d44/leon_cathedral_nicaragua/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.69,
+            "metallic": 0.32
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.26
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.69,
+            "metallic": 0.32
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.69,
+            "metallic": 0.32
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.032
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.6,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -1.9956909646940397,
+        11.4,
+        0.1312157514880461
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front-and-vaulted-roof",
+      "position": [
+        -96.1105071930367,
+        43,
+        62.440134585835416
+      ],
+      "lookAt": [
+        -7.982763858776159,
+        15,
+        0.5248630059521844
+      ],
+      "fov": 49
+    },
+    {
+      "name": "three-red-doors-and-belfries",
+      "position": [
+        -81.80960220626896,
+        11,
+        -9.653444299939432
+      ],
+      "lookAt": [
+        -32.92890091745166,
+        13,
+        2.1650598995527606
+      ],
+      "fov": 59
+    },
+    {
+      "name": "roof-domes-and-east-courtyard",
+      "position": [
+        59.70136000596247,
+        69,
+        -36.99658921358109
+      ],
+      "lookAt": [
+        1.9956909646940397,
+        12,
+        -0.1312157514880461
+      ],
+      "fov": 56
+    },
+    {
+      "name": "sanctuary-and-south-side",
+      "position": [
+        47.90728164365428,
+        26,
+        57.9818278904312
+      ],
+      "lookAt": [
+        3.1247521985291056,
+        13,
+        1.7988673374619706
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The model covers the exterior basilica, attached sanctuary and enclosed Patio del Príncipe. The central square, freestanding monuments and neighboring city blocks remain separate.",
+    "The mapped footprint and archived terrain control placement. Photograph-based heights, sculpture and decorative relief are interpreted at medium-fi scale.",
+    "Accessible roof volumes are visible from above. Interior rooms, passages below the church and visitor navigation are outside this exterior scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -43.243656158447266,
+      -1.7300000190734863,
+      -25.623950958251953
+    ],
+    "max": [
+      39.624053955078125,
+      31.06049919128418,
+      25.73502540588379
+    ]
+  },
+  "size": [
+    82.86771011352539,
+    32.790499210357666,
+    51.35897636413574
+  ],
+  "mesh": {
+    "triangles": 56399,
+    "vertices": 113379,
+    "materials": 7,
+    "bytes": 4762680,
+    "sha256": "sha256:37de748ec9f02e5088623523a90465fe7e2e6b4aeb2348c7e6f0918e49d315f2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "id": "grand_bassam_lighthouse",
+  "planId": "grand_bassam_lighthouse",
+  "title": "Grand-Bassam Lighthouse",
+  "assetId": "molen.worldgen.structure.grand_bassam_lighthouse",
+  "category": "lighthouse",
+  "mapFeatureId": "node/2488875258",
+  "wikidataId": "Q91461663",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.7316797,
+    "latitude": 5.2051248
+  },
+  "visualBrief": "The 17-metre former lighthouse and attached keeper shell, with cream stone plinth, slightly tapered round shaft, salmon wings, stepped cornice and dark lantern cap.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/eb/ebv/grand_bassam_lighthouse/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1322/maps",
+    "https://whc.unesco.org/document/182015",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://commons.wikimedia.org/wiki/File:2021-08-10_Historic_Town_of_Grand-Bassam_by_Benoit_Soubeyran_20.jpg",
+    "https://www.openstreetmap.org/node/2488875258"
+  ],
+  "geographicProposal": {
+    "id": "grand-bassam-lighthouse",
+    "title": "Grand-Bassam Lighthouse",
+    "asset": "molen.worldgen.structure.grand_bassam_lighthouse",
+    "anchor": [
+      -3.7316797,
+      5.2051248
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 13.50339,
+    "bounds": [
+      -3.731785940700328,
+      5.205078833731511,
+      -3.731584759299704,
+      5.20516566627365
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q91461663",
+      "names": [
+        "Grand-Bassam Lighthouse",
+        "Phare de Grand-Bassam",
+        "Grand-Bassam Lighthouse",
+        "Grand-Bassam Lightouse",
+        "Ancien phare de Grand-Bassam"
+      ],
+      "maxDistance": 14
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.64485839,
+          -2.54921639
+        ],
+        [
+          8.52516793,
+          -1.98148696
+        ],
+        [
+          8.3921354,
+          2.24865368
+        ],
+        [
+          2.90454356,
+          2.08167445
+        ],
+        [
+          2.87128543,
+          3.11694567
+        ],
+        [
+          -4.1461805,
+          2.90543865
+        ],
+        [
+          -4.10183633,
+          1.68092429
+        ],
+        [
+          -9.77789092,
+          1.50281311
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Only the native mapped keeper/tower-base outline replaces its procedural footprint. The named tower node fixes the tower center and the surrounding yard remains unchanged."
+    },
+    "source": "https://www.openstreetmap.org/node/2488875258",
+    "note": "The exact lighthouse node sets the tower center and the keeper building’s separate native outline sets its base and entrance direction.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:16b69ad6b26afc160f36e9fcfec2fffeb7c094103fe957164480acb500444a7e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.86
+      }
+    },
+    "errorMeters": 0.45,
+    "module": "content/worldgen/source/places/eb/ebv/grand_bassam_lighthouse/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.052
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.021
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.11214439229332086,
+        6.2,
+        0.09805545754665301
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "keeper-wings-and-cream-tower",
+      "position": [
+        14.888589735776414,
+        8.3,
+        22.3319929320239
+      ],
+      "lookAt": [
+        -0.856670059203509,
+        7.4,
+        1.1684205967921062
+      ],
+      "fov": 47
+    },
+    {
+      "name": "salmon-keeper-shell-and-plinth",
+      "position": [
+        -0.5890323759012682,
+        3.5,
+        16.592375020689907
+      ],
+      "lookAt": [
+        -0.856670059203509,
+        3,
+        1.1684205967921062
+      ],
+      "fov": 49
+    },
+    {
+      "name": "corbelled-cornice-and-dark-lantern",
+      "position": [
+        9.942795861714421,
+        19.5,
+        8.717694457431435
+      ],
+      "lookAt": [
+        0.18965385347644828,
+        15.3,
+        0.060401522157512044
+      ],
+      "fov": 43
+    },
+    {
+      "name": "separate-tower-point-within-keeper-outline",
+      "position": [
+        0.9869300677112912,
+        49.3,
+        0.14317010445390532
+      ],
+      "lookAt": [
+        -0.020431195366948124,
+        0,
+        0.3019885090845147
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rear-cream-plinth-and-shaft-opening",
+      "position": [
+        -1.7308720402690274,
+        6.5,
+        -18.984389899421593
+      ],
+      "lookAt": [
+        -0.2620181822939506,
+        7.5,
+        0.0919034602411184
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The tower follows the documented 17 m historic light height. The 2019 and 2021 records guide materials and external profiles; small doors, shaft openings and mouldings are approximated.",
+    "The exterior is static and the retired lantern remains dark. The surrounding enclosure, grounds and interior stair remain outside this model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.890457153320312,
+      -0.9200000166893005,
+      -2.661661148071289
+    ],
+    "max": [
+      8.637628555297852,
+      17.790000915527344,
+      3.2293057441711426
+    ]
+  },
+  "size": [
+    18.528085708618164,
+    18.710000932216644,
+    5.890966892242432
+  ],
+  "mesh": {
+    "triangles": 4186,
+    "vertices": 8368,
+    "materials": 5,
+    "bytes": 354884,
+    "sha256": "sha256:87637ab997d6d8d3593e525763b25e3ff1850f55d1a46fce57b0d4895ad33d83"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

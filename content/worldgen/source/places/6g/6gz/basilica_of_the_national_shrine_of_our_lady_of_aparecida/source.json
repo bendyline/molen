@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_the_national_shrine_of_our_lady_of_aparecida",
+  "kind": "static-structure",
+  "title": "Basilica of the National Shrine of Our Lady of Aparecida",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_the_national_shrine_of_our_lady_of_aparecida",
+        "output": "assets/places/6g/6gz/basilica_of_the_national_shrine_of_our_lady_of_aparecida/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:43c0b38d6f0d79d97e6af9302644ea8a6baca79ea12053cd74be972f792c89a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_the_national_shrine_of_our_lady_of_aparecida",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "aparecida-basilica-cruciform-naves-dome-and-brasilia-tower-model",
+        "path": "models/aparecida-basilica-cruciform-naves-dome-and-brasilia-tower-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

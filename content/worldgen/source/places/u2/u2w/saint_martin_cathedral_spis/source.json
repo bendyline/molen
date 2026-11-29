@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_martin_cathedral_spis",
+  "kind": "static-structure",
+  "title": "Saint Martin’s Cathedral, Spišská Kapitula",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_martin_cathedral_spis",
+        "output": "assets/places/u2/u2w/saint_martin_cathedral_spis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bbe377d36f9beac1f5edbde875f703ed95a8f2237d9d1fa9da2665c992111db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_martin_cathedral_spis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "spis-saint-martin-model",
+        "path": "models/spis-saint-martin-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

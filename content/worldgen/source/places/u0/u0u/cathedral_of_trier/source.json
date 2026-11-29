@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_trier",
+  "kind": "static-structure",
+  "title": "Cathedral of Trier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_trier",
+        "output": "assets/places/u0/u0u/cathedral_of_trier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d0ae41571ba33b40086c654ce58132092388c9b524de1d2ec11913ad7e520dcf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_trier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "trier-cathedral-model",
+        "path": "models/trier-cathedral-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

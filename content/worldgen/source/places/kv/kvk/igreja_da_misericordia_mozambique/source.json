@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.igreja_da_misericordia_mozambique",
+  "kind": "static-structure",
+  "title": "Igreja da Misericórdia and Sacred Art Museum, Mozambique Island",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.igreja_da_misericordia_mozambique",
+        "output": "assets/places/kv/kvk/igreja_da_misericordia_mozambique/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d79f1e0085a48cc0f7efb5ec538971781b056866bccbdd70f847d838ad45652c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "igreja_da_misericordia_mozambique",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

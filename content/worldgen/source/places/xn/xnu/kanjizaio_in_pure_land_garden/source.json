@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kanjizaio_in_pure_land_garden",
+  "kind": "static-structure",
+  "title": "Kanjizaiō-in Garden",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kanjizaio_in_pure_land_garden",
+        "output": "assets/places/xn/xnu/kanjizaio_in_pure_land_garden/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5d9b28b2d278ee9e3f205db9a982d82cc09e4692f2420ca005fe439d334a9e1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kanjizaio_in_pure_land_garden",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hiraizumi-garden-shore-model",
+        "path": "models/hiraizumi-garden-shore-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

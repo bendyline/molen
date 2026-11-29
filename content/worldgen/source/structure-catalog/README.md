@@ -55,6 +55,10 @@ records work outside the release scope.
 next coverage pass. See [the authoring handoff](IMPORTANT-LANDMARKS.md) for the first targets,
 selection sources, and the cross-device claim workflow.
 
+[World Heritage coverage](WORLD-HERITAGE.md) compares UNESCO properties with current models
+and existing reservations. [The backlog](WORLD-HERITAGE.json) records the initial component
+targets and their claims.
+
 ## Selection method
 
 The pinned [Wikidata snapshot](wikidata-snapshot.json) contains only CC0 structured facts:

@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Janggyeong Panjeon, Haeinsa",
+  "seed": "janggyeong_panjeon_haeinsa",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-21.252352, 41.966649, 84.281015],
+    "lookAt": [1.763377, 2.366649, 8.292357],
+    "fov": 57
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.janggyeong_panjeon_haeinsa",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.57, 0.74, 0.38],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.633351, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [260, 1.18, 260] },
+          "materialRef": "palette:#a7a18a",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

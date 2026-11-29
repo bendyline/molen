@@ -1,0 +1,206 @@
+{
+  "id": "watch_stone_stenness",
+  "planId": "watch_stone_stenness",
+  "title": "Watch Stone",
+  "assetId": "molen.worldgen.structure.watch_stone_stenness",
+  "category": "historic",
+  "mapFeatureId": "node/1293208753",
+  "wikidataId": "Q2248726",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.2103641,
+    "latitude": 58.9952058
+  },
+  "visualBrief": "A narrow sandstone blade stands at the Bridge of Brodgar. Near-parallel sides rise to a rounded, sloping crest above a weathered foot on the bank.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gf/gfm/watch_stone_stenness/models/stone.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/514/",
+    "https://www.nessofbrodgar.co.uk/watching-the-watchstone/",
+    "https://www.openstreetmap.org/node/1293208753"
+  ],
+  "geographicProposal": {
+    "id": "watch-stone-stenness",
+    "title": "Watch Stone",
+    "asset": "molen.worldgen.structure.watch_stone_stenness",
+    "anchor": [
+      -3.2103641,
+      58.9952058
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0.77,
+    "bounds": [
+      -3.2104206033230183,
+      58.99517669500743,
+      -3.210307596676982,
+      58.99523490499257
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q2248726",
+      "names": [
+        "Watch Stone",
+        "Watchstone",
+        "The Watch Stone",
+        "Watch Stone (Orkney)"
+      ],
+      "maxDistance": 2.5
+    },
+    "source": "https://www.openstreetmap.org/node/1293208753",
+    "note": "The named prehistoric stone stands at the exact native OSM point, matched to the PMTiles point within 0.09 m. The photographed orientation is estimated in the local geographic frame; the surrounding host terrain and roads remain intact.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:5cdc5bb3ed7fb35a2507df884c36c9c6ace86a45ff50cea7ea7ee22b847d2c4f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.126,
+    "module": "content/worldgen/source/places/gf/gfm/watch_stone_stenness/models/stone.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.061
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.022
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.006
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0.77,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.296,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "monument-overview",
+      "position": [
+        2.4,
+        2,
+        8
+      ],
+      "lookAt": [
+        0,
+        2.6879999999999997,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "weathered-profile",
+      "position": [
+        -5.9,
+        1.9,
+        4.8
+      ],
+      "lookAt": [
+        0,
+        2.6879999999999997,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "crown-and-ground",
+      "position": [
+        4,
+        7,
+        -6
+      ],
+      "lookAt": [
+        0,
+        2.6879999999999997,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The model places the named surviving upright. The orientation and stone surface contours are estimated from the photographs; the point anchor is directly mapped.",
+    "The vanished companion stone and the independently mapped Bridge of Brodgar remain outside this monument geometry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -0.5607047080993652,
+      -0.5699999928474426,
+      -0.6128739714622498
+    ],
+    "max": [
+      0.5521661043167114,
+      5.722321033477783,
+      0.6127510070800781
+    ]
+  },
+  "size": [
+    1.1128708124160767,
+    6.292321026325226,
+    1.2256249785423279
+  ],
+  "mesh": {
+    "triangles": 208,
+    "vertices": 624,
+    "materials": 1,
+    "bytes": 26476,
+    "sha256": "sha256:5ed9e0b5d45393c5dfabe7dd152b8f42b115561b20d58ef9be9160d541651d16"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

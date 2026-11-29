@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.levoca_kolkaren_bastion",
+  "kind": "static-structure",
+  "title": "Kolkáreň Bastion, Levoča",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.levoca_kolkaren_bastion",
+        "output": "assets/places/u2/u2w/levoca_kolkaren_bastion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bce3219161cce3183d0572c43b69117f8248a98dd79747dae20dd63cd212ded0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "levoca_kolkaren_bastion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "levoca-kolkaren-bastion-fortified-town-model",
+        "path": "models/levoca-kolkaren-bastion-fortified-town-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

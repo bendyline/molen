@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chapel_of_saint_catherine_goa",
+  "kind": "static-structure",
+  "title": "Chapel of Saint Catherine, Old Goa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chapel_of_saint_catherine_goa",
+        "output": "assets/places/td/tdu/chapel_of_saint_catherine_goa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:caa41b6d7153ddbaa6966790b7db931678cb5244fb884c358a5d6bedfa2a3fb0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chapel_of_saint_catherine_goa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "old-goa-model",
+        "path": "models/old-goa-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

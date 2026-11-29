@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.levoca_old_town_hall",
+  "kind": "static-structure",
+  "title": "Levoča Old Town Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.levoca_old_town_hall",
+        "output": "assets/places/u2/u2w/levoca_old_town_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f87c8b9db52feeb07da196ef961944b09fd18c421709e0fca2cf92e825d0bf25"
+      }
+    ],
+    "generators": [
+      {
+        "id": "levoca_old_town_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "levoca-town-hall-model",
+        "path": "models/levoca-town-hall-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

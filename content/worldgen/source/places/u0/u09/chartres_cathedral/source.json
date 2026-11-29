@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chartres_cathedral",
+  "kind": "static-structure",
+  "title": "Chartres Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chartres_cathedral",
+        "output": "assets/places/u0/u09/chartres_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1725e5f40d41c24f817c5d840cc6df759e1a909d2990e040f08e476215e58d61"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chartres_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chartres-cathedral-model",
+        "path": "models/chartres-cathedral-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

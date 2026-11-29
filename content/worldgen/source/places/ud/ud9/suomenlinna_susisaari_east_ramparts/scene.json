@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Susisaari Eastern Ramparts, Suomenlinna",
+  "seed": "suomenlinna_susisaari_east_ramparts",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [92.72858539840001, 225.09810032000004, 91.50246872040002],
+    "lookAt": [-109.5707165, 0.6364909999999999, -38.5470825],
+    "fov": 54
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.suomenlinna_susisaari_east_ramparts",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.49, 0.75, -0.43],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -6.153099999999999, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [892, 1.18, 892] },
+          "materialRef": "palette:#8e9572",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "id": "383_madison_avenue",
+  "planId": "383_madison_avenue",
+  "title": "383 Madison Avenue",
+  "assetId": "molen.worldgen.structure.383_madison_avenue",
+  "category": "skyscraper",
+  "mapFeatureId": "way/42500733",
+  "wikidataId": "Q228242",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.97669,
+    "latitude": 40.755444
+  },
+  "visualBrief": "A Midtown limestone podium steps to an octagonal high-rise with pale fins and a tall glass crown.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/383_madison_avenue/models/madison-avenue-octagon-and-glass-crown-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:383_Madison_Ave_Bear_Stearns_C_R_Flickr_1.jpg",
+    "https://www.openstreetmap.org/way/42500733"
+  ],
+  "geographicProposal": {
+    "id": "383-madison-avenue",
+    "title": "383 Madison Avenue",
+    "asset": "molen.worldgen.structure.383_madison_avenue",
+    "anchor": [
+      -73.97669,
+      40.755444
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 18.551669,
+    "bounds": [
+      -73.97726831779946,
+      40.75507073745451,
+      -73.97622348219443,
+      40.755870564355725
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q228242",
+      "names": [
+        "383 Madison Avenue",
+        "383 Madison Avenue",
+        "Bear Stearns Building"
+      ],
+      "maxDistance": 132.825
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          11.485044,
+          39.551709
+        ],
+        [
+          -18.897197,
+          23.187814
+        ],
+        [
+          -46.766558,
+          8.181978
+        ],
+        [
+          -17.868434,
+          -45.485284
+        ],
+        [
+          34.733403,
+          -17.165485
+        ],
+        [
+          37.339041,
+          -8.471418
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/42500733",
+    "note": "The native building relation fixes the base, shaft, corner turrets and octagonal crown. The highest glass ring reaches the mapped 230 m top.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:82ddaa1860a426b6882ed88fa814830fb1927b1356e5616c021e6e637a695d78"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.56
+      },
+      "greenGlass": {
+        "slot": "window",
+        "graph": "window_grid_emerald",
+        "roughness": 0.54
+      },
+      "goldGlass": {
+        "slot": "window",
+        "graph": "window_grid_gold",
+        "roughness": 0.64
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.74
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 3.25,
+    "module": "content/worldgen/source/places/dr/dr5/383_madison_avenue/models/madison-avenue-octagon-and-glass-crown-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.84
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.064
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 18.721764,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -3.168506,
+        110.570095,
+        -3.045994
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "octagonal-midtown-tower",
+      "position": [
+        186.16749399999998,
+        117.470095,
+        -165.33399400000002
+      ],
+      "lookAt": [
+        -3.168506,
+        110.570095,
+        -3.045994
+      ],
+      "fov": 58
+    },
+    {
+      "name": "tower-podium-and-facade",
+      "position": [
+        -74.168506,
+        12.170095,
+        73.954006
+      ],
+      "lookAt": [
+        -3.168506,
+        46.170095,
+        -3.045994
+      ],
+      "fov": 65
+    },
+    {
+      "name": "glass-crown-and-corner-turrets",
+      "position": [
+        89.831494,
+        207.170095,
+        -75.045994
+      ],
+      "lookAt": [
+        -3.168506,
+        195.670095,
+        -3.045994
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "After-dark crown lighting, interior glazing and lettering are outside the daytime model scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -46.86598205566406,
+      -1.1217889785766602,
+      -45.584712982177734
+    ],
+    "max": [
+      37.45064163208008,
+      230.1700897216797,
+      39.651126861572266
+    ]
+  },
+  "size": [
+    84.31662368774414,
+    231.29187870025635,
+    85.23583984375
+  ],
+  "mesh": {
+    "triangles": 9898,
+    "vertices": 19954,
+    "materials": 5,
+    "bytes": 840540,
+    "sha256": "sha256:a7599554849f7d63fbcb9d9fa973a25b8d4245883923e954e738c52e5a681eb4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

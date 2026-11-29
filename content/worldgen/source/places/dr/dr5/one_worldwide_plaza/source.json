@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.one_worldwide_plaza",
+  "kind": "static-structure",
+  "title": "One Worldwide Plaza",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.one_worldwide_plaza",
+        "output": "assets/places/dr/dr5/one_worldwide_plaza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc8a623683d6959ed878a48b58ebf85054fba69ebe23d4d717365f420974ba21"
+      }
+    ],
+    "generators": [
+      {
+        "id": "one_worldwide_plaza",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "worldwide-plaza-terracotta-facade-and-copper-pyramid-model",
+        "path": "models/worldwide-plaza-terracotta-facade-and-copper-pyramid-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

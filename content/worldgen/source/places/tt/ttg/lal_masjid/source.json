@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lal_masjid",
+  "kind": "static-structure",
+  "title": "Lal Masjid",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lal_masjid",
+        "output": "assets/places/tt/ttg/lal_masjid/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6f1e9667db1b19eb4f6427741ef525116a2788aa7bb3ba1b41fae79a7ea880ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lal_masjid",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "lal-masjid-model",
+        "path": "models/lal-masjid-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

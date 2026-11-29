@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_lima",
+  "kind": "static-structure",
+  "title": "Cathedral of Lima",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_lima",
+        "output": "assets/places/6m/6mc/cathedral_of_lima/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4a11a4d981389811f8654df3e50db2d1edce195a82fea81f09f182d2e7abe6d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_lima",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "lima-cathedral-plaza-front-and-domed-nave-model",
+        "path": "models/lima-cathedral-plaza-front-and-domed-nave-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

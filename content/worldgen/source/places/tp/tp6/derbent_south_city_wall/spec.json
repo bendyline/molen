@@ -1,0 +1,254 @@
+{
+  "id": "derbent_south_city_wall",
+  "planId": "derbent_south_city_wall",
+  "title": "Derbent South City Wall",
+  "assetId": "molen.worldgen.structure.derbent_south_city_wall",
+  "category": "fortification",
+  "collectionId": "citadel_ancient_city_and_fortress_buildings_of_derbent",
+  "mapFeatureId": "way/177896003",
+  "wikidataId": "Q64763166",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 48.288,
+    "latitude": 42.057
+  },
+  "visualBrief": "Derbent South City Wall with photo-based gate profiles, surviving sandstone runs and low seaward remnants.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tp/tp6/derbent_south_city_wall/models/derbent-south-wall-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Derbent.Naryn_Kala_Citadel.139.Southern_City_Wall.Bayat_Kapy_Gate.JPG",
+    "https://russo-travel.ru/info/chto-posmotret-v-derbente/",
+    "https://www.openstreetmap.org/way/177896003"
+  ],
+  "geographicProposal": {
+    "id": "derbent-south-city-wall",
+    "title": "Derbent South City Wall",
+    "asset": "molen.worldgen.structure.derbent_south_city_wall",
+    "anchor": [
+      48.288,
+      42.057
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 22.399484,
+    "bounds": [
+      48.27523270679135,
+      42.05280296928113,
+      48.30515179320982,
+      42.06025845411715
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q64763166",
+      "names": [
+        "Derbent South City Wall",
+        "Derbent South City Wall"
+      ],
+      "maxDistance": 1800
+    },
+    "source": "https://www.openstreetmap.org/way/177896003",
+    "note": "The wall geometry follows surviving native ways and terrain grades. Gate openings align with the mapped crossings, and gaps between ways remain open.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:693b6de0e1745251aded5bc98d7201be4bcca6456eeafd5a3f31b43b834e18d4"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.96
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 7.29,
+    "module": "content/worldgen/source/places/tp/tp6/derbent_south_city_wall/models/derbent-south-wall-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 2.68
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.68
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.18
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        25,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "bayat-kapy-open-passage",
+      "position": [
+        -859.925923,
+        82.673582,
+        425.075866
+      ],
+      "lookAt": [
+        -875.230634,
+        81.333582,
+        407.584566
+      ],
+      "fov": 58
+    },
+    {
+      "name": "orta-kapy-open-passage",
+      "position": [
+        -588.362568,
+        55.646235,
+        337.745654
+      ],
+      "lookAt": [
+        -604.238342,
+        54.306235,
+        320.770967
+      ],
+      "fov": 58
+    },
+    {
+      "name": "seaward-remains-and-gaps",
+      "position": [
+        1007,
+        119,
+        -563
+      ],
+      "lookAt": [
+        1064,
+        -25,
+        -208
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Wall elevations, depth and crenel spacing are photo-based approximations. Low mapped coastal sections use remnant profiles. The host provides surrounding streets, buildings and water."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1049.30908203125,
+      -41.43833541870117,
+      -357.9230041503906
+    ],
+    "max": [
+      1412.03271484375,
+      137.97901916503906,
+      462.6286315917969
+    ]
+  },
+  "size": [
+    2461.341796875,
+    179.41735458374023,
+    820.5516357421875
+  ],
+  "mesh": {
+    "triangles": 1744,
+    "vertices": 3688,
+    "materials": 3,
+    "bytes": 156172,
+    "sha256": "sha256:bd0539e18b63cc964d352deba9f386bd050835ab96967fef24aecabf8d72987f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

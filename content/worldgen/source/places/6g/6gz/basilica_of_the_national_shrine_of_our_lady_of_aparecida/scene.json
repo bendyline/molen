@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Basilica of the National Shrine of Our Lady of Aparecida",
+  "seed": "basilica_of_the_national_shrine_of_our_lady_of_aparecida",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [151, 152.137131, -145],
+    "lookAt": [0, 33.137131, 0],
+    "fov": 60
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.basilica_of_the_national_shrine_of_our_lady_of_aparecida",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.462869, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [990, 1.18, 990] },
+          "materialRef": "palette:#a9a599",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

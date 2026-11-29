@@ -1,0 +1,316 @@
+{
+  "id": "fiat_tagliero_building",
+  "planId": "fiat_tagliero_building",
+  "title": "Fiat Tagliero Building",
+  "assetId": "molen.worldgen.structure.fiat_tagliero_building",
+  "category": "commercial",
+  "mapFeatureId": "way/278139357",
+  "wikidataId": "Q1410651",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 38.925974275,
+    "latitude": 15.328439
+  },
+  "visualBrief": "An aircraft-shaped Futurist service station with long concrete cantilevers, a curved glazed nose and a rising fin bearing raised Fiat lettering.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sf/sfe/fiat_tagliero_building/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1550/",
+    "https://whc.unesco.org/document/156800",
+    "https://whc.unesco.org/en/intassistance/2946/",
+    "https://commons.wikimedia.org/wiki/File:Fiat_Tagliero_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fiat_Tagliero_building_in_Asmara.jpg",
+    "https://www.openstreetmap.org/way/278139357"
+  ],
+  "geographicProposal": {
+    "id": "fiat-tagliero-building",
+    "title": "Fiat Tagliero Building",
+    "asset": "molen.worldgen.structure.fiat_tagliero_building",
+    "anchor": [
+      38.925974275,
+      15.328439
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2334.21,
+    "bounds": [
+      38.92574237099344,
+      15.328267634157122,
+      38.92620642900785,
+      15.328610865951767
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1410651",
+      "names": [
+        "Fiat Tagliero Building",
+        "Fiat Tagliero",
+        "Fiat Tagliero فيات تاغليرو"
+      ],
+      "maxDistance": 35
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -15.435605,
+          17.076404
+        ],
+        [
+          -22.897086,
+          -2.57148
+        ],
+        [
+          15.408765,
+          -17.132076
+        ],
+        [
+          22.923926,
+          2.62714
+        ],
+        [
+          10.684949,
+          7.280294
+        ],
+        [
+          12.649627,
+          12.423252
+        ],
+        [
+          0.689784,
+          16.976216
+        ],
+        [
+          -1.317837,
+          11.710807
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The 1938 service station footprint masks only the mapped canopy and attached front cabin."
+    },
+    "source": "https://www.openstreetmap.org/way/278139357",
+    "note": "The cantilever span follows the long side of the mapped canopy, with the rounded nose toward the southeast forecourt and road. Datum estimated from the Terrarium pixel near the nose.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b0f0d769cef0f7c72d4885d571ff9006cbf967a3df15f21da79e7e17f3653915"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      },
+      "plaster": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.84
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.31,
+        "metallic": 0.14
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.58
+      }
+    },
+    "errorMeters": 1.5,
+    "module": "content/worldgen/source/places/sf/sfe/fiat_tagliero_building/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.31,
+            "metallic": 0.14
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58
+          }
+        },
+        "errorMeters": 0.63
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.31,
+            "metallic": 0.14
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.31,
+            "metallic": 0.14
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58
+          }
+        },
+        "errorMeters": 0.056
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.4,
+        2
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        44,
+        18,
+        43
+      ],
+      "lookAt": [
+        0,
+        5.3,
+        1
+      ],
+      "fov": 50
+    },
+    {
+      "name": "curved-cockpit",
+      "position": [
+        22,
+        7.8,
+        22
+      ],
+      "lookAt": [
+        4.5,
+        6.5,
+        7
+      ],
+      "fov": 58
+    },
+    {
+      "name": "cantilever-and-fin",
+      "position": [
+        -26,
+        9,
+        29
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        4
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "Exterior reconstruction. The wing outline follows mapped overall axes and the photographed tapered chords. Letter spacing and period interior are approximate.",
+    "The forecourt elevation comes from Terrarium. Geographic captures use the flat placement fixture."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -22.81129264831543,
+      -0.699999988079071,
+      -16.899112701416016
+    ],
+    "max": [
+      21.496641159057617,
+      17.8799991607666,
+      15.623797416687012
+    ]
+  },
+  "size": [
+    44.30793380737305,
+    18.579999148845673,
+    32.52291011810303
+  ],
+  "mesh": {
+    "triangles": 3267,
+    "vertices": 6987,
+    "materials": 4,
+    "bytes": 293548,
+    "sha256": "sha256:15bf242d43f70c35ab564ec364e3aa6d740bcce5826582071bd4566ef0345ba5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

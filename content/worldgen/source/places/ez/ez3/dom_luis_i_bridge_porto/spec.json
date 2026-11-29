@@ -1,0 +1,440 @@
+{
+  "id": "dom_luis_i_bridge_porto",
+  "planId": "dom_luis_i_bridge_porto",
+  "title": "Luiz I Bridge, Porto",
+  "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
+  "category": "bridge",
+  "mapFeatureId": "relation/1712632",
+  "wikidataId": "Q1322447",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -8.60944,
+    "latitude": 41.14002
+  },
+  "visualBrief": "The iron arch and open lattice support a low riverside deck and a long upper tramway between Porto and Vila Nova de Gaia.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/755/",
+    "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=74503",
+    "https://servicos.infraestruturasdeportugal.pt/pt-pt/a-descobrir/obras-de-arte/ponte-luiz-i",
+    "https://commons.wikimedia.org/wiki/File:Dom_Lu%C3%ADs_I_Bridge,_Porto_(55247080185).jpg",
+    "https://www.openstreetmap.org/relation/1712632"
+  ],
+  "geographicProposal": {
+    "id": "dom-luis-i-bridge-porto",
+    "title": "Luiz I Bridge, Porto",
+    "asset": "molen.worldgen.structure.dom_luis_i_bridge_porto",
+    "anchor": [
+      -8.60944,
+      41.14002
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -8.610186697782996,
+      41.138322778223916,
+      -8.608822452219947,
+      41.14195916866677
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q1322447",
+      "names": [
+        "Luiz I Bridge, Porto",
+        "Ponte Luiz I",
+        "Ponte de Dom Luís I",
+        "Dom Luís I Bridge"
+      ],
+      "maxDistance": 94
+    },
+    "replaceRoads": {
+      "length": 179.160825,
+      "width": 8.04,
+      "outline": [
+        [
+          -14.758075410034145,
+          -71.90314746076375
+        ],
+        [
+          26.488822589965853,
+          102.44505153923626
+        ],
+        [
+          18.664793410034147,
+          104.29604246076374
+        ],
+        [
+          -22.58210458996585,
+          -70.05215653923626
+        ]
+      ],
+      "deckHeights": [
+        5.3,
+        5.05
+      ],
+      "deckEndpoints": [
+        [
+          -18.67009,
+          -70.977652
+        ],
+        [
+          22.576808,
+          103.370547
+        ]
+      ],
+      "deckProfile": [
+        [
+          -18.67009,
+          5.3,
+          -70.977652
+        ],
+        [
+          22.576808,
+          5.05,
+          103.370547
+        ]
+      ],
+      "bridgeFeatureIds": [
+        35184537749591
+      ],
+      "additionalDecks": [
+        {
+          "length": 408.249982,
+          "width": 11.25,
+          "outline": [
+            [
+              -47.34703267124364,
+              -213.3173604908929
+            ],
+            [
+              47.46214832875636,
+              183.77112750910715
+            ],
+            [
+              36.51972167124364,
+              186.38375049089285
+            ],
+            [
+              -58.289459328756365,
+              -210.70473750910713
+            ]
+          ],
+          "deckHeights": [
+            66.64,
+            65.91
+          ],
+          "deckEndpoints": [
+            [
+              -52.818246,
+              -212.011049
+            ],
+            [
+              41.990935,
+              185.077439
+            ]
+          ],
+          "deckProfile": [
+            [
+              -52.818246,
+              66.64,
+              -212.011049
+            ],
+            [
+              41.990935,
+              65.91,
+              185.077439
+            ]
+          ],
+          "bridgeFeatureIds": [
+            35184470924813,
+            35184611000123,
+            35184403661810
+          ]
+        }
+      ]
+    },
+    "source": "https://www.openstreetmap.org/relation/1712632",
+    "note": "Upper and lower deck axes are separately aligned to their archived paths. Replacement applies only to the corresponding bridge features. The banks, mapped lines beyond the deck and other buildings remain host content.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:86205fcb6623737f82e538b0d4ba6b182e3ad50fd272675d968febc650639e4e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.32
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.53,
+        "metallic": 0.37
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "verge": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 3.2,
+    "module": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.32
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.53,
+            "metallic": 0.37
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "verge": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 1.35
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.32
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.53,
+            "metallic": 0.37
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "verge": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.32
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.53,
+            "metallic": 0.37
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "verge": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.15
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 1.1,
+    "scale": 2.7,
+    "focus": {
+      "center": [
+        4,
+        31,
+        -3
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "douro-arch-and-both-decks",
+      "position": [
+        302,
+        128,
+        85
+      ],
+      "lookAt": [
+        -2,
+        26,
+        -10
+      ],
+      "fov": 51
+    },
+    {
+      "name": "river-level-ribs-and-hangers",
+      "position": [
+        137,
+        18,
+        66
+      ],
+      "lookAt": [
+        7,
+        30,
+        11
+      ],
+      "fov": 59
+    },
+    {
+      "name": "upper-tramway-and-stone-abutment",
+      "position": [
+        45,
+        74,
+        161
+      ],
+      "lookAt": [
+        6,
+        62,
+        32
+      ],
+      "fov": 54
+    },
+    {
+      "name": "north-bank-iron-and-masonry",
+      "position": [
+        73,
+        33,
+        -87
+      ],
+      "lookAt": [
+        -2,
+        24,
+        2
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The plan follows the native relation, upper rail and walking ways, and the lower road. Some mapped endpoints include short terminal approaches beyond the engineering span.",
+    "The bridge geometry depicts the modern exterior. Individual rivets, rail profiles, structural member sizes and deck grades are visual approximations.",
+    "The height fixture preserves the banks and river. It does not resolve every terrace, abutment joint or lane continuation."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -58.289459228515625,
+      -1,
+      -213.32521057128906
+    ],
+    "max": [
+      47.4621467590332,
+      72.15158081054688,
+      191.36683654785156
+    ]
+  },
+  "size": [
+    105.75160598754883,
+    73.15158081054688,
+    404.6920471191406
+  ],
+  "mesh": {
+    "triangles": 21738,
+    "vertices": 44998,
+    "materials": 5,
+    "bytes": 1884180,
+    "sha256": "sha256:b6240f96414e8a59023caa7346b5a552fbbd99bd82095dc229ea55b82fd09924"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

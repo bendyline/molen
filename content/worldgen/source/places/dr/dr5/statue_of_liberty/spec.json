@@ -1,0 +1,459 @@
+{
+  "id": "statue_of_liberty",
+  "planId": "statue_of_liberty",
+  "title": "Statue of Liberty",
+  "assetId": "molen.worldgen.structure.statue_of_liberty",
+  "category": "monument",
+  "mapFeatureId": "way/32965412",
+  "wikidataId": "Q9202",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.04453232884,
+    "latitude": 40.68925275367
+  },
+  "visualBrief": "Bartholdi’s copper figure rises 46.05 m above the granite pedestal and eleven-point Fort Wood. Her raised gold torch, narrow crown rays, tabula ansata and deep drapery folds shape the southeast-facing silhouette.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/statue_of_liberty/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/307/",
+    "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+    "https://www.nps.gov/stli/getinvolved/rehabilitating-the-terreplein-at-fort-wood.htm",
+    "https://www.openstreetmap.org/way/32965412"
+  ],
+  "geographicProposal": {
+    "id": "statue-of-liberty",
+    "title": "Statue of Liberty",
+    "asset": "molen.worldgen.structure.statue_of_liberty",
+    "anchor": [
+      -74.04453232884,
+      40.68925275367
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 4.73,
+    "bounds": [
+      -74.04513059422301,
+      40.68878693869412,
+      -74.04394000576798,
+      40.689692064339745
+    ],
+    "minLevel": 12,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q9202",
+      "names": [
+        "Statue of Liberty",
+        "Liberty Enlightening the World",
+        "Lady Liberty"
+      ],
+      "maxDistance": 85
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -39.81317,
+          3.479142
+        ],
+        [
+          -48.498829,
+          -10.324481
+        ],
+        [
+          -33.988966,
+          -18.729119
+        ],
+        [
+          -35.896604,
+          -29.660729
+        ],
+        [
+          -36.183594,
+          -31.486376
+        ],
+        [
+          -36.33553,
+          -32.45486
+        ],
+        [
+          -36.419938,
+          -33.055988
+        ],
+        [
+          -25.016317,
+          -30.629213
+        ],
+        [
+          -22.450291,
+          -32.443728
+        ],
+        [
+          -20.21346,
+          -33.946548
+        ],
+        [
+          -18.356467,
+          -45.501573
+        ],
+        [
+          -17.461735,
+          -44.900444
+        ],
+        [
+          -5.332198,
+          -37.976333
+        ],
+        [
+          8.831589,
+          -46.904207
+        ],
+        [
+          11.262561,
+          -42.796493
+        ],
+        [
+          15.40703,
+          -36.228608
+        ],
+        [
+          17.407517,
+          -33.033724
+        ],
+        [
+          31.107056,
+          -35.338048
+        ],
+        [
+          28.481944,
+          -19.831185
+        ],
+        [
+          44.452078,
+          -17.181775
+        ],
+        [
+          36.990346,
+          -3.578514
+        ],
+        [
+          47.997246,
+          12.818837
+        ],
+        [
+          34.821041,
+          17.98405
+        ],
+        [
+          33.630878,
+          18.407064
+        ],
+        [
+          33.023135,
+          18.629702
+        ],
+        [
+          32.584209,
+          20.755899
+        ],
+        [
+          27.983933,
+          44.132889
+        ],
+        [
+          2.163298,
+          38.422231
+        ],
+        [
+          -9.89027,
+          49.854675
+        ],
+        [
+          -20.449804,
+          33.635516
+        ],
+        [
+          -35.56741,
+          35.450016
+        ],
+        [
+          -31.937834,
+          20.110247
+        ],
+        [
+          -48.110549,
+          16.191811
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The eleven-point fort footprint surrounds the pedestal, terrace and steps. The modern Statue of Liberty Museum and independent island buildings remain separate."
+    },
+    "source": "https://www.openstreetmap.org/way/32965412",
+    "note": "OpenStreetMap way 32965412 supplies the Fort Wood mask. The pedestal parts in Protomaps locate and align the monument, with the front at the southeast bearing described by the National Park Service.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6308395a6ef943b708a31681ee1a699ab3ecd84793bcfbdee87d15b732e79cdd"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.91
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.88
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "copper": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.66
+      },
+      "gold": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.42,
+        "metallic": 0.48
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.78
+      }
+    },
+    "errorMeters": 3,
+    "module": "content/worldgen/source/places/dr/dr5/statue_of_liberty/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.66
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.48
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 1.14
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.66
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.48
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.47
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        39,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "harbor-overview",
+      "position": [
+        107.829,
+        39,
+        105.536
+      ],
+      "lookAt": [
+        0,
+        43,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "statue-front",
+      "position": [
+        45.427,
+        68,
+        46.919
+      ],
+      "lookAt": [
+        0,
+        67,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "robe-and-tablet",
+      "position": [
+        3.315,
+        75,
+        44.17
+      ],
+      "lookAt": [
+        0,
+        69,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "crown-detail",
+      "position": [
+        17.375,
+        87,
+        19.751
+      ],
+      "lookAt": [
+        0,
+        81,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "fort-from-overhead",
+      "position": [
+        65.703,
+        103,
+        60.068
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The sculpture is an original interpretation from photographs and measured principal dimensions. Fine hammered seams, hand tooling and the interior structure are outside this exterior model.",
+    "Approach steps and parapet profiles approximate the mapped stair runs and the historic stone terrace. The geographic rendering fixture uses flat terrain."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -48.49883270263672,
+      -1.149999976158142,
+      -46.904212951660156
+    ],
+    "max": [
+      47.99725341796875,
+      92.98999786376953,
+      49.854679107666016
+    ]
+  },
+  "size": [
+    96.49608612060547,
+    94.13999783992767,
+    96.75889205932617
+  ],
+  "mesh": {
+    "triangles": 16731,
+    "vertices": 44617,
+    "materials": 6,
+    "bytes": 1810756,
+    "sha256": "sha256:0b24fcf1d40514cb6b2db13bdb0674fdbe759326bdf2d019434effe5f909a6b1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

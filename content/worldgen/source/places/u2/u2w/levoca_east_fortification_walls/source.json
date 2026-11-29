@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.levoca_east_fortification_walls",
+  "kind": "static-structure",
+  "title": "Eastern Fortification Walls, Levoča",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.levoca_east_fortification_walls",
+        "output": "assets/places/u2/u2w/levoca_east_fortification_walls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd35d8a93763c1851393f63060a6ad75b43be2545514906fb9d9b5098469560e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "levoca_east_fortification_walls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "levoca-east-fortification-walls-model",
+        "path": "models/levoca-east-fortification-walls-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

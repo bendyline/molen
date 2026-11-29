@@ -1,0 +1,415 @@
+{
+  "id": "eurasia",
+  "planId": "eurasia",
+  "title": "Eurasia",
+  "assetId": "molen.worldgen.structure.eurasia",
+  "category": "skyscraper",
+  "mapFeatureId": "relation/20250742",
+  "wikidataId": "Q1374287",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.535304,
+    "latitude": 55.748823
+  },
+  "visualBrief": "Moscow’s 309 m Eurasia tower with a bowed glass envelope, narrower crown and mapped podium.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/uc/ucf/eurasia/models/eurasia-moscow-steel-and-glass-tower-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://bc-moscow-city.com/towers/bashnya-evraziya",
+    "https://eurasia-city-tower.ru/photogallery",
+    "https://www.openstreetmap.org/relation/20250742"
+  ],
+  "geographicProposal": {
+    "id": "eurasia",
+    "title": "Eurasia",
+    "asset": "molen.worldgen.structure.eurasia",
+    "anchor": [
+      37.535304,
+      55.748823
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 125.198112,
+    "bounds": [
+      37.533779978172404,
+      55.748539438233685,
+      37.53590182183125,
+      55.74939776291451
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1374287",
+      "names": [
+        "Eurasia",
+        "Eurasia Tower",
+        "Steel Peak",
+        "Башня «Евразия»"
+      ],
+      "maxDistance": 211
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -0.062653,
+          -34.197482
+        ],
+        [
+          27.122505,
+          -55.426328
+        ],
+        [
+          16.534139,
+          -61.983135
+        ],
+        [
+          -62.847273,
+          -18.590395
+        ],
+        [
+          -72.408128,
+          -13.592131
+        ],
+        [
+          -84.932472,
+          -4.029767
+        ],
+        [
+          -91.310552,
+          4.40825
+        ],
+        [
+          -93.484613,
+          9.617993
+        ],
+        [
+          -93.428225,
+          13.536429
+        ],
+        [
+          -90.784267,
+          16.386198
+        ],
+        [
+          -86.768206,
+          17.321278
+        ],
+        [
+          -81.687044,
+          16.809211
+        ],
+        [
+          -73.022128,
+          14.41585
+        ],
+        [
+          -21.99122,
+          15.094897
+        ],
+        [
+          -19.203159,
+          18.846349
+        ],
+        [
+          -6.641223,
+          27.662805
+        ],
+        [
+          6.967019,
+          29.566356
+        ],
+        [
+          21.383485,
+          7.970468
+        ],
+        [
+          35.45536,
+          -13.113456
+        ],
+        [
+          27.64879,
+          -23.633192
+        ],
+        [
+          13.620773,
+          -31.993339
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/relation/20250742",
+    "note": "The podium follows the complete mapped relation. The rising tower follows the bowed eastern portion of that footprint.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e8ad3dcbc861e10fcdcf30cebaf20c1e8dff9e306c2c4dd060e62050781e99e9"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.58
+      },
+      "facade": {
+        "slot": "window",
+        "graph": "glass_frit_triangular",
+        "roughness": 0.55
+      },
+      "capping": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.69
+      },
+      "terrace": {
+        "slot": "roof",
+        "graph": "concrete_panel",
+        "roughness": 0.91
+      },
+      "podium": {
+        "slot": "wall",
+        "graph": "stone_travertine",
+        "roughness": 0.93
+      },
+      "dark": {
+        "slot": "door",
+        "localRef": "recessed-entrance",
+        "roughness": 0.63
+      }
+    },
+    "errorMeters": 3.21,
+    "module": "content/worldgen/source/places/uc/ucf/eurasia/models/eurasia-moscow-steel-and-glass-tower-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "facade": {
+            "slot": "window",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.55
+          },
+          "capping": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.69
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          },
+          "podium": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.93
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "recessed-entrance",
+            "roughness": 0.63
+          }
+        },
+        "errorMeters": 0.89
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "facade": {
+            "slot": "window",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.55
+          },
+          "capping": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.69
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          },
+          "podium": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.93
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "recessed-entrance",
+            "roughness": 0.63
+          }
+        },
+        "errorMeters": 0.26
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "facade": {
+            "slot": "window",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.55
+          },
+          "capping": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.69
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          },
+          "podium": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.93
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "recessed-entrance",
+            "roughness": 0.63
+          }
+        },
+        "errorMeters": 0.084
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 124.940615,
+    "scale": 1,
+    "focus": {
+      "center": [
+        3.0380463000000018,
+        139.742503,
+        0.4830658000000023
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "bowed-glass-shaft-and-crown",
+      "position": [
+        -485.945226,
+        168.742503,
+        -11.236983
+      ],
+      "lookAt": [
+        3.038046,
+        150.742503,
+        0.483066
+      ],
+      "fov": 63
+    },
+    {
+      "name": "podium-entry-and-corner-fin",
+      "position": [
+        -16.830878,
+        10.742503,
+        -88.546288
+      ],
+      "lookAt": [
+        1.341491,
+        13.742503,
+        -0.576037
+      ],
+      "fov": 60
+    },
+    {
+      "name": "high-faceted-crown",
+      "position": [
+        -50.35029,
+        298.742503,
+        -133.048524
+      ],
+      "lookAt": [
+        3.038046,
+        278.742503,
+        0.483066
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The elevation of the crown transitions and the curtain-wall module artwork are photo-derived estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -93.53960418701172,
+      -8.519144058227539,
+      -62.031394958496094
+    ],
+    "max": [
+      35.49528503417969,
+      308.74249267578125,
+      29.613893508911133
+    ]
+  },
+  "size": [
+    129.0348892211914,
+    317.2616367340088,
+    91.64528846740723
+  ],
+  "mesh": {
+    "triangles": 2235,
+    "vertices": 4517,
+    "materials": 6,
+    "bytes": 193196,
+    "sha256": "sha256:92c3c731d936349ec23f003ef4f20adc8d9671264886dec3ef24ad081fb2fe3a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.glass_frit_triangular",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

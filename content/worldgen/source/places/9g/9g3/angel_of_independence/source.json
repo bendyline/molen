@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.angel_of_independence",
+  "kind": "static-structure",
+  "title": "Angel of Independence",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.angel_of_independence",
+        "output": "assets/places/9g/9g3/angel_of_independence/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:48c2f5fdd6c70f58f2bf85ba4a42952a057a4b3c9276ce8a5a291ee6e49aee23"
+      }
+    ],
+    "generators": [
+      {
+        "id": "angel_of_independence",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "angel-of-independence-column-and-winged-victory-model",
+        "path": "models/angel-of-independence-column-and-winged-victory-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

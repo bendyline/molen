@@ -1,0 +1,335 @@
+{
+  "id": "pantalica_south_necropolis",
+  "planId": "pantalica_south_necropolis",
+  "title": "South Necropolis, Pantalica",
+  "assetId": "molen.worldgen.structure.pantalica_south_necropolis",
+  "category": "ruins",
+  "collectionId": "necropolis_of_pantalica",
+  "mapFeatureId": "node/11494691424",
+  "wikidataId": "Q931434",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.026277,
+    "latitude": 37.132557
+  },
+  "visualBrief": "A terrain-fitted limestone cliff follows the mapped cemetery sector, with staggered rows of recessed tomb mouths.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sqd/pantalica_south_necropolis/models/pantalica-south-necropolis-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Pantalica1770.jpg",
+    "https://whc.unesco.org/en/list/1200/",
+    "https://www.openstreetmap.org/node/11494691424"
+  ],
+  "geographicProposal": {
+    "id": "pantalica-south-necropolis",
+    "title": "South Necropolis, Pantalica",
+    "asset": "molen.worldgen.structure.pantalica_south_necropolis",
+    "anchor": [
+      15.026277,
+      37.132557
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 352.479389,
+    "bounds": [
+      15.025963741033141,
+      37.13232055636475,
+      15.026610713066708,
+      37.13276001928712
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q931434",
+      "names": [
+        "South Necropolis, Pantalica",
+        "South Necropolis, Pantalica"
+      ],
+      "maxDistance": 54.75
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -13.725763,
+          24.320959
+        ],
+        [
+          -9.132176,
+          22.079885
+        ],
+        [
+          -4.538588,
+          19.838811
+        ],
+        [
+          0.054999,
+          17.597737
+        ],
+        [
+          4.648587,
+          15.356663
+        ],
+        [
+          9.242174,
+          13.115589
+        ],
+        [
+          13.835761,
+          10.874516
+        ],
+        [
+          18.429349,
+          8.633442
+        ],
+        [
+          23.022936,
+          6.392368
+        ],
+        [
+          27.616523,
+          4.151294
+        ],
+        [
+          15.541033,
+          -20.600153
+        ],
+        [
+          10.947445,
+          -18.359079
+        ],
+        [
+          6.353858,
+          -16.118005
+        ],
+        [
+          1.760271,
+          -13.876931
+        ],
+        [
+          -2.833317,
+          -11.635858
+        ],
+        [
+          -7.426904,
+          -9.394784
+        ],
+        [
+          -12.020491,
+          -7.15371
+        ],
+        [
+          -16.614079,
+          -4.912636
+        ],
+        [
+          -21.207666,
+          -2.671562
+        ],
+        [
+          -25.801253,
+          -0.430488
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "The narrow reconstructed cliff patch replaces its coarse elevation surface only while visible."
+    },
+    "source": "https://www.openstreetmap.org/node/11494691424",
+    "note": "Mapped identity anchors the model. Copernicus GLO-30 supplies the local cliff slopes and foundations where Terrarium has missing elevations.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9e2095d8f1f0aff1172de40d164987ade611e50ff58ecbedbe5ed13a26f7e4cf"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 1
+      },
+      "soil": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/sq/sqd/pantalica_south_necropolis/models/pantalica-south-necropolis-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 352.65938900000003,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.277431,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rock-ledge-in-context",
+      "position": [
+        28.618654136244665,
+        16.279999999999998,
+        18.794590589582057
+      ],
+      "lookAt": [
+        0,
+        0.457431,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "accessible-limestone-face",
+      "position": [
+        0.182742783119636,
+        3.257431,
+        23.45477787307349
+      ],
+      "lookAt": [
+        0,
+        0.457431,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "slope-and-upper-bench",
+      "position": [
+        -15.008721699203086,
+        35.64,
+        38.476848532018195
+      ],
+      "lookAt": [
+        0,
+        0.457431,
+        0
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "Openings represent the visible cliff or oratory at the mapped site. Individual tomb positions, depths and inaccessible chambers are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.801252365112305,
+      -7.516364097595215,
+      -20.60015296936035
+    ],
+    "max": [
+      27.61652374267578,
+      5.797666549682617,
+      24.320959091186523
+    ]
+  },
+  "size": [
+    53.417776107788086,
+    13.314030647277832,
+    44.921112060546875
+  ],
+  "mesh": {
+    "triangles": 324,
+    "vertices": 648,
+    "materials": 2,
+    "bytes": 29216,
+    "sha256": "sha256:ba63dfa2508147ba0a383603233e0749be8bf328d092591424c385c7677c1b48"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

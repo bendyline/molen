@@ -1,0 +1,382 @@
+{
+  "id": "nativitat_de_durro",
+  "planId": "nativitat_de_durro",
+  "title": "Nativitat de Durro",
+  "assetId": "molen.worldgen.structure.nativitat_de_durro",
+  "category": "church",
+  "collectionId": "catalan_romanesque_churches_of_the_vall_de_boi",
+  "mapFeatureId": "way/219372719",
+  "wikidataId": "Q977148",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 0.82071234,
+    "latitude": 42.49818566
+  },
+  "visualBrief": "A square multi-stage tower meets the nave and its long sheltered arcade. Broad roof planes and a stout rectangular rear preserve the village massing.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/sp8/nativitat_de_durro/models/nativitat-de-durro-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://redescubriendomibarcelona.blogspot.com/2018/10/08092018-lleida-esglesia-de-la.html",
+    "https://whc.unesco.org/en/list/988/",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://www.openstreetmap.org/way/219372719"
+  ],
+  "geographicProposal": {
+    "id": "nativitat-de-durro",
+    "title": "Nativitat de Durro",
+    "asset": "molen.worldgen.structure.nativitat_de_durro",
+    "anchor": [
+      0.82071234,
+      42.49818566
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1382.728694,
+    "bounds": [
+      0.8204718322566555,
+      42.49806723472251,
+      0.8208937677371104,
+      42.498290265525995
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q977148",
+      "names": [
+        "Nativitat de Durro",
+        "Nativitat de Durro"
+      ],
+      "maxDistance": 93.75
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.824834,
+          -7.819085
+        ],
+        [
+          -17.739846,
+          3.813805
+        ],
+        [
+          4.190786,
+          11.183147
+        ],
+        [
+          10.33005,
+          9.947503
+        ],
+        [
+          12.890812,
+          2.344388
+        ],
+        [
+          7.252211,
+          0.440825
+        ],
+        [
+          9.016839,
+          -4.813456
+        ],
+        [
+          -5.35462,
+          -9.644727
+        ],
+        [
+          -6.758115,
+          -5.447978
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -13.824834,
+            -7.819085
+          ],
+          [
+            -17.739846,
+            3.813805
+          ],
+          [
+            4.190786,
+            11.183147
+          ],
+          [
+            10.33005,
+            9.947503
+          ],
+          [
+            12.890812,
+            2.344388
+          ],
+          [
+            7.252211,
+            0.440825
+          ],
+          [
+            9.016839,
+            -4.813456
+          ],
+          [
+            -5.35462,
+            -9.644727
+          ],
+          [
+            -6.758115,
+            -5.447978
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/219372719",
+    "note": "The native church footprint sets the local orientation, roofline and foundation. The stone walls and bell openings follow the exterior photograph.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:8bd65ac91793407619a5e9d618896ffdcfdb268c0646e3345eef0308e8fbb9ef"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.98
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.94
+      },
+      "opening": {
+        "slot": "window",
+        "localRef": "palette:#342e28",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/sp/sp8/nativitat_de_durro/models/nativitat-de-durro-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#342e28",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#342e28",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#342e28",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 1382.838771,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.0003647777777776584,
+        10.347305819999999,
+        0.0004913333333333991
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "romanesque-church-and-bell-profile",
+      "position": [
+        30.195935,
+        40.778262999999995,
+        54.88044
+      ],
+      "lookAt": [
+        0.000365,
+        12.28407884,
+        0.000491
+      ],
+      "fov": 58
+    },
+    {
+      "name": "stone-entry-and-masonry",
+      "position": [
+        -25.348892,
+        6.510077000000001,
+        -26.912877
+      ],
+      "lookAt": [
+        -10.048987,
+        5.110077,
+        -3.376388
+      ],
+      "fov": 64
+    },
+    {
+      "name": "slate-roof-and-apse-composition",
+      "position": [
+        20.365138,
+        14.110077,
+        30.332536
+      ],
+      "lookAt": [
+        12.328577,
+        6.110077,
+        4.143136
+      ],
+      "fov": 65
+    }
+  ],
+  "limitations": [
+    "Roof pitch, tower height and minor window details are photo-fitted. Interior furnishings, mural paintings and neighboring buildings remain map context."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.758398056030273,
+      -5.854170799255371,
+      -9.724953651428223
+    ],
+    "max": [
+      12.971016883850098,
+      27.778263092041016,
+      11.267443656921387
+    ]
+  },
+  "size": [
+    30.72941493988037,
+    33.63243389129639,
+    20.99239730834961
+  ],
+  "mesh": {
+    "triangles": 4699,
+    "vertices": 9213,
+    "materials": 5,
+    "bytes": 391340,
+    "sha256": "sha256:d98f5befb2bcf892ff9ba1d31d30b82e029d60003d52dcfabf8f8c900b995fc9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

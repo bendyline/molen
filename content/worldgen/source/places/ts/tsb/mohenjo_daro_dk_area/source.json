@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mohenjo_daro_dk_area",
+  "kind": "static-structure",
+  "title": "D.K. Excavations, Mohenjo-daro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mohenjo_daro_dk_area",
+        "output": "assets/places/ts/tsb/mohenjo_daro_dk_area/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2a15309e834aa4dcd197c943162289ad68aaec817ce1929cf80a9f21509b2b45"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mohenjo_daro_dk_area",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mohenjo-daro-dk-area-brick-remains",
+        "path": "models/mohenjo-daro-dk-area-brick-remains.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shobak_castle",
+  "kind": "static-structure",
+  "title": "Shobak Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shobak_castle",
+        "output": "assets/places/sv/sv3/shobak_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5921dd900780cc03f898890fe46ff7b05c4da16442c3095ce007cd9133ed0038"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shobak_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "shobak-castle-circuit-and-ruins-model",
+        "path": "models/shobak-castle-circuit-and-ruins-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

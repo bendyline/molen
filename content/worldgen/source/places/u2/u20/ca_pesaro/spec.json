@@ -1,0 +1,418 @@
+{
+  "id": "ca_pesaro",
+  "planId": "ca_pesaro",
+  "title": "Ca' Pesaro",
+  "assetId": "molen.worldgen.structure.ca_pesaro",
+  "category": "palace",
+  "mapFeatureId": "relation/2382783",
+  "wikidataId": "Q756807",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.331441,
+    "latitude": 45.44094
+  },
+  "visualBrief": "Ca’ Pesaro’s twin canal portals, Istrian stone window orders, terracotta roof and open courtyard.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u20/ca_pesaro/models/ca-pesaro-canal-palace-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://capesaro.visitmuve.it/en/building-and-history/",
+    "https://www.giornalesentire.it/it/musei-civici-venezia-muve-ca-pesaro",
+    "https://commons.wikimedia.org/wiki/File:(Venice)_Ca'_Pesaro.jpg",
+    "https://www.openstreetmap.org/relation/2382783"
+  ],
+  "geographicProposal": {
+    "id": "ca-pesaro",
+    "title": "Ca' Pesaro",
+    "asset": "molen.worldgen.structure.ca_pesaro",
+    "anchor": [
+      12.331441,
+      45.44094
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 8.318288,
+    "bounds": [
+      12.331104493989917,
+      45.44065333687415,
+      12.331932806010311,
+      45.44128736418608
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q756807",
+      "names": [
+        "Ca' Pesaro",
+        "Ca' Pesaro",
+        "Galleria Internazionale d'Arte Moderna"
+      ],
+      "maxDistance": 140
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -24.283362,
+          15.139433
+        ],
+        [
+          -16.839797,
+          6.122569
+        ],
+        [
+          -13.559317,
+          4.308063
+        ],
+        [
+          -11.005229,
+          1.402625
+        ],
+        [
+          -7.131138,
+          -3.172606
+        ],
+        [
+          -8.388656,
+          -4.241274
+        ],
+        [
+          -9.646173,
+          -5.29881
+        ],
+        [
+          2.257283,
+          -20.237916
+        ],
+        [
+          15.308906,
+          -36.401579
+        ],
+        [
+          15.69944,
+          -36.668747
+        ],
+        [
+          15.94157,
+          -36.624219
+        ],
+        [
+          36.413327,
+          -18.790758
+        ],
+        [
+          30.602191,
+          -12.200628
+        ],
+        [
+          19.323589,
+          1.413757
+        ],
+        [
+          15.566658,
+          6.623506
+        ],
+        [
+          0.952901,
+          29.911476
+        ],
+        [
+          -6.998357,
+          24.356657
+        ],
+        [
+          -9.450906,
+          22.62008
+        ],
+        [
+          -11.973752,
+          20.493885
+        ],
+        [
+          -13.785826,
+          22.85385
+        ],
+        [
+          -18.605007,
+          19.258242
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/relation/2382783",
+    "note": "The native palace multipolygon controls the outside walls and open courtyard. The dressed water facade faces the mapped Grand Canal.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6f31bb3f66aaa9054f567e4ecf89e864a55f0b5df918098a642ab9b30b35bbde"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.88
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.96
+      },
+      "tiles": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.96
+      },
+      "shade": {
+        "slot": "door",
+        "localRef": "canal-window-shadow",
+        "roughness": 0.58
+      },
+      "mooring": {
+        "slot": "trim",
+        "graph": "wood_painted_lap",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.24,
+    "module": "content/worldgen/source/places/u2/u20/ca_pesaro/models/ca-pesaro-canal-palace-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "tiles": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "door",
+            "localRef": "canal-window-shadow",
+            "roughness": 0.58
+          },
+          "mooring": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.38
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "tiles": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "door",
+            "localRef": "canal-window-shadow",
+            "roughness": 0.58
+          },
+          "mooring": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "tiles": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "door",
+            "localRef": "canal-window-shadow",
+            "roughness": 0.58
+          },
+          "mooring": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.038
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 1.19,
+    "scale": 1,
+    "focus": {
+      "center": [
+        26.177449,
+        2.8717119999999996,
+        -27.707488
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "grand-canal-facade",
+      "position": [
+        43.403103,
+        4.871712,
+        -65.75058
+      ],
+      "lookAt": [
+        26.177449,
+        3.871712,
+        -27.707488
+      ],
+      "fov": 55
+    },
+    {
+      "name": "water-entry-and-rusticated-base",
+      "position": [
+        44.689747,
+        -4.128288,
+        -36.779137
+      ],
+      "lookAt": [
+        26.177449,
+        -2.128288,
+        -27.707488
+      ],
+      "fov": 62
+    },
+    {
+      "name": "open-courtyard-and-pitched-roofs",
+      "position": [
+        25.718627,
+        31.871712,
+        -65.241333
+      ],
+      "lookAt": [
+        19.608966,
+        3.871712,
+        -20.16726
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Facade heights, the individual carvings and the roof pitches are estimates based on exterior photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -24.283361434936523,
+      -10.168288230895996,
+      -37.13259506225586
+    ],
+    "max": [
+      36.89255905151367,
+      18.141712188720703,
+      29.911476135253906
+    ]
+  },
+  "size": [
+    61.175920486450195,
+    28.3100004196167,
+    67.04407119750977
+  ],
+  "mesh": {
+    "triangles": 14515,
+    "vertices": 28369,
+    "materials": 6,
+    "bytes": 1199188,
+    "sha256": "sha256:d0da53284bb908ef286dcc5db59d651fe51fc6b4e08763a78306ce63586e9a87"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

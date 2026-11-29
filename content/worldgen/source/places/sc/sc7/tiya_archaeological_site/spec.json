@@ -1,0 +1,231 @@
+{
+  "id": "tiya_archaeological_site",
+  "planId": "tiya_archaeological_site",
+  "title": "Tiya archaeological site",
+  "assetId": "molen.worldgen.structure.tiya_archaeological_site",
+  "category": "archaeological",
+  "mapFeatureId": "node/3778290884",
+  "wikidataId": "Q6130080",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 38.6105756,
+    "latitude": 8.4313453
+  },
+  "visualBrief": "A group of 36 weathered monuments with blade, crescent and ring motifs, placed around the mapped Tiya site.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sc/sc7/tiya_archaeological_site/models/tiya-stelae-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/12/",
+    "https://timelessethiopia.com/wp-content/uploads/2023/05/day_tours002.jpg",
+    "https://destegnaethiopiatours.com/wp-content/uploads/2020/04/Tiya.jpg",
+    "https://www.openstreetmap.org/node/3778290884"
+  ],
+  "geographicProposal": {
+    "id": "tiya-archaeological-site",
+    "title": "Tiya archaeological site",
+    "asset": "molen.worldgen.structure.tiya_archaeological_site",
+    "anchor": [
+      38.6105756,
+      8.4313453
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2325.055998,
+    "bounds": [
+      38.6104766138177,
+      8.431144975950774,
+      38.61067367805218,
+      8.43153394596564
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q6130080",
+      "names": [
+        "Tiya archaeological site",
+        "Tiya",
+        "Tiya Megalithic Steles",
+        "Les Stèles de Tiya"
+      ],
+      "maxDistance": 48
+    },
+    "source": "https://www.openstreetmap.org/node/3778290884",
+    "note": "The Wikidata-matched monument point corrects the catalog location. Nearby mapped footpaths constrain the group extent. Individual stela positions are interpreted from photographs.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ccf743d6f597b47967427723c3fe782e2c989d98925236d3be08b61db8137e17"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.98
+      },
+      "incision": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 0.75,
+    "module": "content/worldgen/source/places/sc/sc7/tiya_archaeological_site/models/tiya-stelae-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "incision": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "incision": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.072
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "incision": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.031
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stelae-field-and-approach",
+      "position": [
+        -34,
+        24,
+        28
+      ],
+      "lookAt": [
+        0,
+        1.5,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "sword-and-crescent-carvings",
+      "position": [
+        -8.5,
+        2.2,
+        4
+      ],
+      "lookAt": [
+        -0.95,
+        1.67,
+        3.1
+      ],
+      "fov": 62
+    },
+    {
+      "name": "standing-and-fallen-monuments",
+      "position": [
+        -9.6,
+        3.3,
+        15.5
+      ],
+      "lookAt": [
+        0.85,
+        0.8,
+        11.4
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "The group is located at the mapped site. Individual positions, exact profiles and motifs are representative, based on ground-level photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2.3330039978027344,
+      -0.5231890082359314,
+      -13.056302070617676
+    ],
+    "max": [
+      3.2246761322021484,
+      3.3678789138793945,
+      15.343198776245117
+    ]
+  },
+  "size": [
+    5.557680130004883,
+    3.891067922115326,
+    28.399500846862793
+  ],
+  "mesh": {
+    "triangles": 8588,
+    "vertices": 21398,
+    "materials": 2,
+    "bytes": 875388,
+    "sha256": "sha256:73d4c14ddf9381aed3623c26027994e884fb23074fe3045f3071e4c6649cc034"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "id": "kobe_mosque",
+  "planId": "kobe_mosque",
+  "title": "Kobe Mosque",
+  "assetId": "molen.worldgen.structure.kobe_mosque",
+  "category": "mosque",
+  "mapFeatureId": "way/214017646",
+  "wikidataId": "Q1334137",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.18791,
+    "latitude": 34.696182
+  },
+  "visualBrief": "Kobe’s Muslim Mosque with a green dome, twin street minarets, pierced balcony railings and a deep pointed entrance surround.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn0/kobe_mosque/models/kobe-muslim-mosque-portal-and-minarets-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Kobe_mosque01_2816.jpg",
+    "https://hardcandy.exblog.jp/8215229/",
+    "https://www.openstreetmap.org/way/214017646"
+  ],
+  "geographicProposal": {
+    "id": "kobe-mosque",
+    "title": "Kobe Mosque",
+    "asset": "molen.worldgen.structure.kobe_mosque",
+    "anchor": [
+      135.18791,
+      34.696182
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 28.786316,
+    "bounds": [
+      135.18780184801835,
+      34.696091934268,
+      135.18801725198588,
+      34.69627176579532
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1334137",
+      "names": [
+        "Kobe Mosque",
+        "Kobe Muslim Mosque",
+        "神戸ムスリムモスク",
+        "神戸回教寺院"
+      ],
+      "maxDistance": 46
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          1.684058,
+          -7.992743
+        ],
+        [
+          7.816225,
+          2.315445
+        ],
+        [
+          -1.757278,
+          8.026132
+        ],
+        [
+          -7.898597,
+          -2.293182
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          1.684058,
+          -7.992743
+        ],
+        [
+          7.816225,
+          2.315445
+        ],
+        [
+          -1.757278,
+          8.026132
+        ],
+        [
+          -7.898597,
+          -2.293182
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Put the mosque plinth at the mapped corners while keeping Pearl Street and the sidewalk surface."
+    },
+    "source": "https://www.openstreetmap.org/way/214017646",
+    "note": "The mosque rectangle follows its native footprint. The portal and tall minaret pair face the mapped Pearl Street approach. Dome, balcony and minaret proportions follow the photographs.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:48b6a95ab78e6d054a84a30ad368df1351d9e708a81c73cfe82aaa715bf9ddc2"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.81,
+        "metallic": 0.1
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.56
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.9
+      },
+      "screen": {
+        "slot": "trim",
+        "graph": "metal_perforated_round_open",
+        "roughness": 0.9
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.78
+      }
+    },
+    "errorMeters": 0.83,
+    "module": "content/worldgen/source/places/xn/xn0/kobe_mosque/models/kobe-muslim-mosque-portal-and-minarets-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.9
+          },
+          "screen": {
+            "slot": "trim",
+            "graph": "metal_perforated_round_open",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.29
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.9
+          },
+          "screen": {
+            "slot": "trim",
+            "graph": "metal_perforated_round_open",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.093
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.9
+          },
+          "screen": {
+            "slot": "trim",
+            "graph": "metal_perforated_round_open",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -1.573692,
+        9.425219,
+        -2.564564
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "pearl-street-portal-and-twin-minarets",
+      "position": [
+        -32.009147,
+        9.425219,
+        -26.348656
+      ],
+      "lookAt": [
+        -2.084885,
+        9.625219,
+        -3.42403
+      ],
+      "fov": 54
+    },
+    {
+      "name": "pointed-portal-and-pierced-panels",
+      "position": [
+        -9.997149,
+        4.225219,
+        -19.661212
+      ],
+      "lookAt": [
+        -3.030591,
+        7.325219,
+        -5.014043
+      ],
+      "fov": 57
+    },
+    {
+      "name": "copper-dome-and-minaret-balconies",
+      "position": [
+        -8.679652,
+        15.925219,
+        16.787577
+      ],
+      "lookAt": [
+        -1.410774,
+        12.125219,
+        -0.334439
+      ],
+      "fov": 56
+    },
+    {
+      "name": "side-window-arches-and-roofline",
+      "position": [
+        19.031062,
+        10.425219,
+        -9.002273
+      ],
+      "lookAt": [
+        -0.040115,
+        7.925219,
+        0.013835
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "Facade calligraphy, hand-carved details and exact heights are approximated. Surrounding walls and nearby streets stay in host data."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.994842529296875,
+      -0.9374909996986389,
+      -8.089003562927246
+    ],
+    "max": [
+      7.91248083114624,
+      20.430309295654297,
+      8.122319221496582
+    ]
+  },
+  "size": [
+    15.907323360443115,
+    21.367800295352936,
+    16.211322784423828
+  ],
+  "mesh": {
+    "triangles": 15244,
+    "vertices": 29880,
+    "materials": 7,
+    "bytes": 1262852,
+    "sha256": "sha256:a5267e35b50f2ade55a42c54dbdc85c38335fc14d63d10162792252547e03022"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_perforated_round_open",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

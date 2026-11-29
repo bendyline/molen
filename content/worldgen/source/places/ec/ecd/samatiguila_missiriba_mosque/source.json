@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.samatiguila_missiriba_mosque",
+  "kind": "static-structure",
+  "title": "Mosque of Samatiguila (Missiriba)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.samatiguila_missiriba_mosque",
+        "output": "assets/places/ec/ecd/samatiguila_missiriba_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8b5c8f42c919593b47ed7f7973055dc1dfb9f20a528d8c915742edae0ad264d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "samatiguila_missiriba_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "samatiguila-missiriba-mosque-model",
+        "path": "models/samatiguila-missiriba-mosque-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

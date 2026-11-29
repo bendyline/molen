@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ananuri",
+  "kind": "static-structure",
+  "title": "Ananuri",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ananuri",
+        "output": "assets/places/sz/szr/ananuri/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:95d24b01ecbc66ab21e6c6421a7cee62839289bbfde85c288345369ef975c102"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ananuri",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ananuri-walled-fortress-and-two-churches-model",
+        "path": "models/ananuri-walled-fortress-and-two-churches-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

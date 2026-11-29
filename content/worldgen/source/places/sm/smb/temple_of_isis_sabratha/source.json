@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_isis_sabratha",
+  "kind": "static-structure",
+  "title": "Temple of Isis, Sabratha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_isis_sabratha",
+        "output": "assets/places/sm/smb/temple_of_isis_sabratha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd667d9445999a44644326391d26147e1eba36043044b3097efddb2ceaf4a248"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_isis_sabratha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "isis-temple-model",
+        "path": "models/isis-temple-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

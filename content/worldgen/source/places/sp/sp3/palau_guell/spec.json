@@ -1,0 +1,448 @@
+{
+  "id": "palau_guell",
+  "planId": "palau_guell",
+  "title": "Palau Güell",
+  "assetId": "molen.worldgen.structure.palau_guell",
+  "category": "palace",
+  "mapFeatureId": "way/166565579",
+  "wikidataId": "Q597051",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.17439,
+    "latitude": 41.37882
+  },
+  "visualBrief": "Gaudí’s Palau Güell on Carrer Nou de la Rambla, with twin parabolic wrought-iron gates, a raised stone bay, and a roof terrace of varied mosaic chimneys around the central lantern.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/sp3/palau_guell/models/palau-guell-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_Palau_Guell-Barcelona.Catalunya.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gaudi%27s_chimneys,_Palau_Guell,_Barcelona.jpg",
+    "https://www.openstreetmap.org/way/166565579"
+  ],
+  "geographicProposal": {
+    "id": "palau-guell",
+    "title": "Palau Güell",
+    "asset": "molen.worldgen.structure.palau_guell",
+    "anchor": [
+      2.17439,
+      41.37882
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 22.911041,
+    "bounds": [
+      2.1740151562711847,
+      41.37863343534554,
+      2.174452343726874,
+      41.37899206516672
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q597051",
+      "names": [
+        "Palau Güell",
+        "Palau Güell",
+        "Palacio Güell",
+        "Güell Palace"
+      ],
+      "maxDistance": 65
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -0.877056,
+          -6.445401
+        ],
+        [
+          -0.576351,
+          -5.24315
+        ],
+        [
+          3.207521,
+          -2.437897
+        ],
+        [
+          -1.010703,
+          3.495431
+        ],
+        [
+          -4.844693,
+          8.849894
+        ],
+        [
+          -9.397034,
+          5.565972
+        ],
+        [
+          -12.044909,
+          9.28404
+        ],
+        [
+          -7.492568,
+          12.56796
+        ],
+        [
+          -7.876803,
+          13.113424
+        ],
+        [
+          -9.07127,
+          14.783213
+        ],
+        [
+          -11.90291,
+          18.768442
+        ],
+        [
+          -13.640317,
+          17.466007
+        ],
+        [
+          -16.497015,
+          15.317546
+        ],
+        [
+          -16.19631,
+          14.894533
+        ],
+        [
+          -14.70949,
+          12.846258
+        ],
+        [
+          -18.184305,
+          10.118935
+        ],
+        [
+          -18.74395,
+          9.673657
+        ],
+        [
+          -20.539828,
+          8.282165
+        ],
+        [
+          -23.505114,
+          5.966722
+        ],
+        [
+          -28.475101,
+          2.070542
+        ],
+        [
+          -29.310393,
+          1.413757
+        ],
+        [
+          -21.366767,
+          -8.861037
+        ],
+        [
+          -14.943372,
+          -17.154354
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/166565579",
+    "note": "The named building outline supplies the party walls and street alignment. The paired portal recesses follow the long, straight street edge. The rooftop features stay within the mapped outline.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:fd720a72cbd9f86ea0cbbc28f10e52fac5c0aee5caa99d348f5d8c835b6d6cf6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.66
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.9
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_glazed",
+        "roughness": 0.78
+      }
+    },
+    "errorMeters": 0.64,
+    "module": "content/worldgen/source/places/sp/sp3/palau_guell/models/palau-guell-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.66
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.26
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.66
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.076
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.66
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.029
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -19.000832,
+        13,
+        -5.373988
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "street-facade-and-chimney-roof",
+      "position": [
+        -49.177217,
+        23,
+        -28.469999
+      ],
+      "lookAt": [
+        -19.000832,
+        13,
+        -5.373988
+      ],
+      "fov": 55
+    },
+    {
+      "name": "twin-parabolic-portals",
+      "position": [
+        -30.083738,
+        3.35,
+        -14.581549
+      ],
+      "lookAt": [
+        -21.848052,
+        3.9,
+        -7.577017
+      ],
+      "fov": 67
+    },
+    {
+      "name": "lantern-and-mosaic-chimneys",
+      "position": [
+        -56.209196,
+        36,
+        0.227584
+      ],
+      "lookAt": [
+        -14.377854,
+        20,
+        -1.544095
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "Exterior. Rooftop chimney positions, individual tile fragments and ironwork motifs are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29.510765075683594,
+      -1.4792640209197998,
+      -17.30988311767578
+    ],
+    "max": [
+      3.2123284339904785,
+      26.290077209472656,
+      18.77145767211914
+    ]
+  },
+  "size": [
+    32.72309350967407,
+    27.769341230392456,
+    36.08134078979492
+  ],
+  "mesh": {
+    "triangles": 6433,
+    "vertices": 15055,
+    "materials": 7,
+    "bytes": 623348,
+    "sha256": "sha256:d780238b74975bac9528dc966dc442ea4441739d371b2a54455ca2c55f740bbd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xochicalco_feathered_serpent_temple",
+  "kind": "static-structure",
+  "title": "Temple of the Feathered Serpent, Xochicalco",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xochicalco_feathered_serpent_temple",
+        "output": "assets/places/9g/9g3/xochicalco_feathered_serpent_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:480edf8dc41044fbab64689a48ffb7867358ee1d6ca90bf74d5bb6e8ba4bcf9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "xochicalco_feathered_serpent_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple",
+        "path": "models/temple.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

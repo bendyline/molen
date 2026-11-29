@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
         "output": "assets/places/u2/u20/c18_rialto_bridge_venice/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:6ab34dde09a763d00c82e72c9b680df98d84d4e42bb9c2b9b4d643d7183d1ad5"
+        "sha256": "sha256:506ce29185ee4ca3fcbbe872d5448983a4484fbd00d2c9d90643b64b5ed55f0e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "c18_rialto_bridge_venice",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

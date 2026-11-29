@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.su_nuraxi_di_barumini",
+  "kind": "static-structure",
+  "title": "Su Nuraxi di Barumini",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.su_nuraxi_di_barumini",
+        "output": "assets/places/sp/spn/su_nuraxi_di_barumini/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:215d02e37d37fdb6386204d15a29d3f884f60a2da9f5e122382a91dc318b38c7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "su_nuraxi_di_barumini",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "su-nuraxi-model",
+        "path": "models/su-nuraxi-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

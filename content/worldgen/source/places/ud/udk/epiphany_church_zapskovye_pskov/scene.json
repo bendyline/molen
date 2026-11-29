@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Church of the Epiphany from Zapskovye",
+  "seed": "epiphany_church_zapskovye_pskov",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-42.668819062136706, 29.766381000000003, -18.068585584670593],
+    "lookAt": [0.008299599999999518, 7.326380999999999, 0.04006269999999934],
+    "fov": 61
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.epiphany_church_zapskovye_pskov",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.51, 0.78, 0.4],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.41361899999999996, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [232, 1.18, 232] },
+          "materialRef": "palette:#aaa99b",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

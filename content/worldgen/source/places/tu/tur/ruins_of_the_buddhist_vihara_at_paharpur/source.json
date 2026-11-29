@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ruins_of_the_buddhist_vihara_at_paharpur",
+  "kind": "static-structure",
+  "title": "Ruins of the Buddhist Vihara at Paharpur",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ruins_of_the_buddhist_vihara_at_paharpur",
+        "output": "assets/places/tu/tur/ruins_of_the_buddhist_vihara_at_paharpur/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa334a950758b43ae8fa77298052e432aefc53a0cc8e5019e98023bffca64bee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ruins_of_the_buddhist_vihara_at_paharpur",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "vihara-model",
+        "path": "models/vihara-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

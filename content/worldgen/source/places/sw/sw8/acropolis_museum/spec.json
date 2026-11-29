@@ -1,0 +1,420 @@
+{
+  "id": "acropolis_museum",
+  "planId": "acropolis_museum",
+  "title": "Acropolis Museum",
+  "assetId": "molen.worldgen.structure.acropolis_museum",
+  "category": "museum",
+  "mapFeatureId": "way/983921252",
+  "wikidataId": "Q421084",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.728472,
+    "latitude": 37.968417
+  },
+  "visualBrief": "Athens’ Acropolis Museum with the rotated glazed Parthenon Gallery, broad projecting concrete plates, folded fins, dark glazing, and the covered northwest entrance walk.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/acropolis_museum/models/acropolis-museum-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.theacropolismuseum.gr/en",
+    "https://commons.wikimedia.org/wiki/File:View_of_the_Acropolis_Museum_from_the_Acropolis_in_Athens.jpg",
+    "https://commons.wikimedia.org/wiki/File:New_Acropolis_Museum_building_in_Athens,_Greece.jpg",
+    "https://www.openstreetmap.org/way/983921252"
+  ],
+  "geographicProposal": {
+    "id": "acropolis-museum",
+    "title": "Acropolis Museum",
+    "asset": "molen.worldgen.structure.acropolis_museum",
+    "anchor": [
+      23.728472,
+      37.968417
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 81.739285,
+    "bounds": [
+      23.727844010241114,
+      37.96808133666505,
+      23.729132589755437,
+      37.96896406448819
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q421084",
+      "names": [
+        "Acropolis Museum",
+        "Μουσείο Ακρόπολης",
+        "New Acropolis Museum",
+        "Museo de la Acrópolis"
+      ],
+      "maxDistance": 112
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -31.54926,
+          -58.365017
+        ],
+        [
+          -26.31884,
+          -58.54313
+        ],
+        [
+          -15.568397,
+          -58.899355
+        ],
+        [
+          -7.038249,
+          -29.655566
+        ],
+        [
+          -2.351934,
+          -29.688962
+        ],
+        [
+          19.77204,
+          -29.867074
+        ],
+        [
+          39.824908,
+          -34.509115
+        ],
+        [
+          40.851685,
+          -30.034054
+        ],
+        [
+          48.618331,
+          3.539959
+        ],
+        [
+          55.972512,
+          35.366126
+        ],
+        [
+          -23.238509,
+          21.250863
+        ],
+        [
+          -27.503583,
+          21.150676
+        ],
+        [
+          -33.778332,
+          22.597825
+        ],
+        [
+          -34.383867,
+          19.981824
+        ],
+        [
+          -49.899609,
+          17.332426
+        ],
+        [
+          -53.111578,
+          16.786962
+        ],
+        [
+          -40.597184,
+          -29.388398
+        ],
+        [
+          -39.39489,
+          -29.39953
+        ],
+        [
+          -34.445298,
+          -47.578089
+        ],
+        [
+          -34.190798,
+          -48.613366
+        ],
+        [
+          -33.971401,
+          -49.414871
+        ],
+        [
+          -33.006055,
+          -52.977117
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/983921252",
+    "note": "The mapped museum envelope and tagged PMTiles building parts set the orientation, height and proportions of each level. The replacement mask keeps adjoining buildings intact.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:484618917ccfedd2941099cc7c819391f171a60d3dc7c27f3c3d560b027c428a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_boardformed",
+        "roughness": 0.93
+      },
+      "deck": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "cladding": {
+        "slot": "wall",
+        "graph": "metal_standing_seam",
+        "roughness": 0.8
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.47
+      }
+    },
+    "errorMeters": 1.125,
+    "module": "content/worldgen/source/places/sw/sw8/acropolis_museum/models/acropolis-museum-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.93
+          },
+          "deck": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.47
+          }
+        },
+        "errorMeters": 0.36
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.93
+          },
+          "deck": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.47
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.93
+          },
+          "deck": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.47
+          }
+        },
+        "errorMeters": 0.038
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        9,
+        -5
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rotated-parthenon-gallery",
+      "position": [
+        71,
+        62,
+        -111
+      ],
+      "lookAt": [
+        0,
+        9,
+        -5
+      ],
+      "fov": 60
+    },
+    {
+      "name": "projecting-slabs-and-folded-fins",
+      "position": [
+        88,
+        5.2,
+        23
+      ],
+      "lookAt": [
+        25,
+        11,
+        -2
+      ],
+      "fov": 53
+    },
+    {
+      "name": "covered-walk-from-the-acropolis",
+      "position": [
+        -64,
+        7.1,
+        -91
+      ],
+      "lookAt": [
+        -16,
+        7,
+        -28
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "Exterior interpretation. The galleries and excavation are represented by their visible architectural envelope. Artifacts and interior exhibits are omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -53.093387603759766,
+      -2.4294440746307373,
+      -58.9094352722168
+    ],
+    "max": [
+      55.890899658203125,
+      23.7450008392334,
+      35.311302185058594
+    ]
+  },
+  "size": [
+    108.98428726196289,
+    26.174444913864136,
+    94.22073745727539
+  ],
+  "mesh": {
+    "triangles": 3366,
+    "vertices": 6870,
+    "materials": 6,
+    "bytes": 291480,
+    "sha256": "sha256:8de3a6a348d622e291fc3b768ae88a2250dd57883689e79350ec630d7731615e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

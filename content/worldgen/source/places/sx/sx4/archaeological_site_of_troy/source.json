@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_site_of_troy",
+  "kind": "static-structure",
+  "title": "Archaeological Site of Troy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_site_of_troy",
+        "output": "assets/places/sx/sx4/archaeological_site_of_troy/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c2e8935e4789e2623a41bcd0ab31fd05ba8d1a5818f6eef79200fa7af5cce7f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_site_of_troy",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "troy-hisarlik-ruins-model",
+        "path": "models/troy-hisarlik-ruins-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "id": "palace_of_mafra",
+  "planId": "palace_of_mafra",
+  "title": "Palace of Mafra",
+  "assetId": "molen.worldgen.structure.palace_of_mafra",
+  "category": "palace",
+  "mapFeatureId": "relation/2124974",
+  "wikidataId": "Q599223",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -9.326395,
+    "latitude": 38.936922
+  },
+  "visualBrief": "The Palace of Mafra and convent in Portugal, with its long ochre west façade, paired royal pavilions, pale Baroque basilica, open carillons, ribbed dome and open courtyards.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ey/eyc/palace_of_mafra/models/mafra-palace-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1573",
+    "https://commons.wikimedia.org/wiki/File:2025-12-30_Mafra_National_Palace.jpg",
+    "https://commons.wikimedia.org/wiki/File:Europa_-_Portugal_-_Lisboa_-_Mafra_-_Palacio.jpg",
+    "https://www.openstreetmap.org/relation/2124974"
+  ],
+  "geographicProposal": {
+    "id": "palace-of-mafra",
+    "title": "Palace of Mafra",
+    "asset": "molen.worldgen.structure.palace_of_mafra",
+    "anchor": [
+      -9.326395,
+      38.936922
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 242.427565,
+    "bounds": [
+      -9.327182838594616,
+      38.9358764485111,
+      -9.324648602267457,
+      38.93791426600283
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q599223",
+      "names": [
+        "Palace of Mafra",
+        "Palácio Nacional de Mafra",
+        "Mafra National Palace",
+        "Convento e Basílica de Mafra"
+      ],
+      "maxDistance": 205
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -59.131332,
+          114.39108
+        ],
+        [
+          -35.13764,
+          114.001467
+        ],
+        [
+          -35.423382,
+          96.257377
+        ],
+        [
+          -29.258276,
+          96.179454
+        ],
+        [
+          59.44305,
+          95.077405
+        ],
+        [
+          59.347803,
+          87.53003
+        ],
+        [
+          140.85362,
+          86.505902
+        ],
+        [
+          149.218075,
+          86.639484
+        ],
+        [
+          147.06202,
+          -86.161756
+        ],
+        [
+          57.39956,
+          -85.037417
+        ],
+        [
+          57.304313,
+          -92.874398
+        ],
+        [
+          37.233083,
+          -92.629492
+        ],
+        [
+          -31.223837,
+          -91.994963
+        ],
+        [
+          -36.774164,
+          -91.928171
+        ],
+        [
+          -36.973318,
+          -108.459325
+        ],
+        [
+          -61.685694,
+          -108.147626
+        ],
+        [
+          -61.373975,
+          -83.16723
+        ],
+        [
+          -47.147474,
+          -83.345343
+        ],
+        [
+          -47.069544,
+          -76.955539
+        ],
+        [
+          -46.766484,
+          -52.643163
+        ],
+        [
+          -46.281588,
+          -22.20827
+        ],
+        [
+          -46.290247,
+          -14.683054
+        ],
+        [
+          -46.264271,
+          -12.657036
+        ],
+        [
+          -46.212318,
+          -8.360098
+        ],
+        [
+          -46.151706,
+          -3.350717
+        ],
+        [
+          -46.056458,
+          4.163348
+        ],
+        [
+          -45.943893,
+          13.002106
+        ],
+        [
+          -45.89194,
+          16.998468
+        ],
+        [
+          -45.839987,
+          21.395577
+        ],
+        [
+          -45.822669,
+          22.542165
+        ],
+        [
+          -45.73608,
+          29.722248
+        ],
+        [
+          -45.069349,
+          83.311067
+        ],
+        [
+          -44.991419,
+          89.578286
+        ],
+        [
+          -59.52098,
+          89.812054
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/relation/2124974",
+    "note": "The west-facing palace, basilica and convent use separate footprint geometry from the OpenStreetMap multipolygon and PMTiles. The matched palace name identifies the building despite the relation linking to the municipality in Wikidata. The near models retain the ten mapped open courts. The terrain, plaza, Cerco Garden, and other buildings remain host features.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e1bd96b5cf41fe2b517fb7b6bc4fc5c98e227422b345ec84774aec4ec6fb22ab"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "bell": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.64,
+        "metallic": 0.26
+      },
+      "window": {
+        "slot": "window",
+        "name": "mafra-window-recess",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.64
+      }
+    },
+    "errorMeters": 1.5,
+    "module": "content/worldgen/source/places/ey/eyc/palace_of_mafra/models/mafra-palace-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "bell": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.26
+          },
+          "window": {
+            "slot": "window",
+            "name": "mafra-window-recess",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.48
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "bell": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.26
+          },
+          "window": {
+            "slot": "window",
+            "name": "mafra-window-recess",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "bell": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.26
+          },
+          "window": {
+            "slot": "window",
+            "name": "mafra-window-recess",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.052
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -6.388295,
+    "scale": 1,
+    "focus": {
+      "center": [
+        3.030487,
+        14,
+        7.242073
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front-and-royal-pavilions",
+      "position": [
+        -215.360805,
+        104,
+        161.544593
+      ],
+      "lookAt": [
+        3.030487,
+        14,
+        7.242073
+      ],
+      "fov": 56
+    },
+    {
+      "name": "basilica-steps-and-twin-carillons",
+      "position": [
+        -124.962473,
+        14,
+        8.586585
+      ],
+      "lookAt": [
+        -36.000981,
+        19,
+        4.451905
+      ],
+      "fov": 61
+    },
+    {
+      "name": "open-courtyards-and-convent-roofs",
+      "position": [
+        110.358665,
+        152,
+        133.121664
+      ],
+      "lookAt": [
+        60.027352,
+        15,
+        6.643345
+      ],
+      "fov": 60
+    },
+    {
+      "name": "royal-pavilion-stonework-and-shaped-roof",
+      "position": [
+        -103.350266,
+        18,
+        -123.647747
+      ],
+      "lookAt": [
+        -38.78657,
+        14,
+        -70.322973
+      ],
+      "fov": 52
+    },
+    {
+      "name": "dome-lantern-and-carillon-stages",
+      "position": [
+        -74.606022,
+        82,
+        -52.945764
+      ],
+      "lookAt": [
+        -14.031602,
+        37,
+        1.420971
+      ],
+      "fov": 53
+    },
+    {
+      "name": "front-entrance-from-the-forecourt",
+      "position": [
+        -73.070373,
+        3.5,
+        -1.959073
+      ],
+      "lookAt": [
+        -46.998275,
+        8,
+        4.767438
+      ],
+      "fov": 70
+    }
+  ],
+  "limitations": [
+    "Exterior only. Window and statue detail, low-pitched roofs and stair profiles are photo-fit. The heritage landscape beyond the modeled palace and its forecourt steps remains part of the host map."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -62.70791244506836,
+      -13,
+      -108.68521881103516
+    ],
+    "max": [
+      149.3218994140625,
+      62.54999923706055,
+      114.60215759277344
+    ]
+  },
+  "size": [
+    212.02981185913086,
+    75.54999923706055,
+    223.2873764038086
+  ],
+  "mesh": {
+    "triangles": 42044,
+    "vertices": 82902,
+    "materials": 7,
+    "bytes": 3493188,
+    "sha256": "sha256:e94c835832f11448ca50c8789b9cbe8e8cd392660c278cf2df4ac822b94be369"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

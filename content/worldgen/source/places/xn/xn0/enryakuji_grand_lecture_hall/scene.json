@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Grand Lecture Hall, Enryaku-ji",
+  "seed": "enryakuji_grand_lecture_hall",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-26.214458, 24.180366, -26.225173],
+    "lookAt": [0.02935755555555497, 6.590366, 0.03338944444444403],
+    "fov": 60
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.enryakuji_grand_lecture_hall",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.51, 0.79, 0.43],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.41963399999999995, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [200, 1.18, 200] },
+          "materialRef": "palette:#8d8d70",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

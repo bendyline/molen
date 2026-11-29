@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spis_podhradie_old_town_hall",
+  "kind": "static-structure",
+  "title": "Old Town Hall and adjoining burgher houses, Spišské Podhradie",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spis_podhradie_old_town_hall",
+        "output": "assets/places/u2/u2w/spis_podhradie_old_town_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7ed080b110a65649908e44c3abf9e43cf286202bb5dea4cc7e60a8d7fa5dd66f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spis_podhradie_old_town_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "spis-podhradie-old-town-hall-model",
+        "path": "models/spis-podhradie-old-town-hall-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

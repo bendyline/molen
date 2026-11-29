@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.to_ji_temple",
+  "kind": "static-structure",
+  "title": "Tō-ji Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.to_ji_temple",
+        "output": "assets/places/xn/xn0/to_ji_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d7499f86e3a8d273ed12edaed78ccf10c456e042cb180e5ff1653a3e0056cf78"
+      }
+    ],
+    "generators": [
+      {
+        "id": "to_ji_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "toji-temple-model",
+        "path": "models/toji-temple-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

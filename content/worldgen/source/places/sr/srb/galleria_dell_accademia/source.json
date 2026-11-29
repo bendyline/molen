@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.galleria_dell_accademia",
+  "kind": "static-structure",
+  "title": "Galleria dell'Accademia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.galleria_dell_accademia",
+        "output": "assets/places/sr/srb/galleria_dell_accademia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:deaa53c98faf5c0d8be95ca605bb620467783154bbfaa09b3216d1b38c95b5fc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "galleria_dell_accademia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "accademia-model",
+        "path": "models/accademia-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

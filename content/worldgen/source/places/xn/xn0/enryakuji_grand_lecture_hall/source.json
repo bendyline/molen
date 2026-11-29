@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.enryakuji_grand_lecture_hall",
+  "kind": "static-structure",
+  "title": "Grand Lecture Hall, Enryaku-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.enryakuji_grand_lecture_hall",
+        "output": "assets/places/xn/xn0/enryakuji_grand_lecture_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:691d8c0b61e8c7389b3112ad630af177588773197990b4c7b1f8f9fcba926056"
+      }
+    ],
+    "generators": [
+      {
+        "id": "enryakuji_grand_lecture_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "enryakuji-grand-lecture-hall-model",
+        "path": "models/enryakuji-grand-lecture-hall-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

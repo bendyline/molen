@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hospicio_cabanas_guadalajara",
+  "kind": "static-structure",
+  "title": "Hospicio Cabañas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hospicio_cabanas_guadalajara",
+        "output": "assets/places/9e/9ew/hospicio_cabanas_guadalajara/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fccd3b9490f398c3b025cdbc745c16704cac2fd80e67dba1dcb79a10e2800f2c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hospicio_cabanas_guadalajara",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hospice",
+        "path": "models/hospice.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

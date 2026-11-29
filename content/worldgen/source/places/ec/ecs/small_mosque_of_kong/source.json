@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.small_mosque_of_kong",
+  "kind": "static-structure",
+  "title": "Small Mosque of Kong",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.small_mosque_of_kong",
+        "output": "assets/places/ec/ecs/small_mosque_of_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5482418422623ad108e62b748e8f1051343c5326f0f41f0e80b863c379cc2df"
+      }
+    ],
+    "generators": [
+      {
+        "id": "small_mosque_of_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "small-mosque-of-kong-model",
+        "path": "models/small-mosque-of-kong-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

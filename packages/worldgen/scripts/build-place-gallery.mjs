@@ -47,6 +47,14 @@ export async function buildPlaceGallery() {
   const directory = resolve(content, 'source/places');
   const ledger = await readOptionalJson(resolve(root, 'content/earth/structures/readiness.json'));
   const project = await readOptionalJson(resolve(content, 'project.json'));
+  const worldHeritage = await readOptionalJson(
+    resolve(content, 'source/structure-catalog/WORLD-HERITAGE.json'),
+  );
+  const heritageReviews = new Map(
+    (worldHeritage?.targets ?? [])
+      .filter((target) => target.status === 'reviewed')
+      .map((target) => [target.assetId, target]),
+  );
   const reviews = new Map();
   for (const record of ledger?.candidates ?? []) {
     for (const model of record.collection?.members ?? [record]) reviews.set(model.asset, model);
@@ -63,6 +71,17 @@ export async function buildPlaceGallery() {
     const sidecar = await readOptionalJson(resolve(content, sidecarPath));
     if (sidecar?.id !== asset) continue;
     const reviewed = reviews.get(asset);
+    const heritage = heritageReviews.get(asset);
+    const heritageQa = heritage && (await readOptionalJson(resolve(dir, 'qa.json')));
+    const heritagePassed =
+      heritageQa?.assetId === asset &&
+      heritageQa.sourceHash === sidecar.sourceHash &&
+      heritageQa.runtimeHash === sidecar.hash &&
+      heritageQa.runtimeLodReview?.status === 'passed' &&
+      heritageQa.runtimeLodReview.recipeHash === sidecar.runtimeLods?.recipeHash &&
+      heritageQa.visualReview?.status === 'passed' &&
+      heritageQa.geographicReview?.status === 'passed' &&
+      heritageQa.geographicReview.placementId === heritage.placementId;
     const link = (path) => relative(directory, resolve(dir, path)).replaceAll('\\', '/');
     entries.push({
       id: entry.candidateId ?? spec.planId ?? spec.id,
@@ -89,9 +108,11 @@ export async function buildPlaceGallery() {
               ? reviewed.geographic?.appearance?.representedDate
                 ? `Historical placement · ${reviewed.geographic.appearance.representedDate}`
                 : 'Exterior, rendering and placement reviewed'
-              : reviewed?.geographic?.activePlacement
-                ? 'World-viewer preview · further review pending'
-                : 'Imported model · review pending',
+              : heritagePassed
+                ? 'World Heritage feature · rendering and placement reviewed'
+                : reviewed?.geographic?.activePlacement
+                  ? 'World-viewer preview · further review pending'
+                  : 'Imported model · review pending',
       preview: link(
         reviewed?.geographic?.placementKind === 'native-water'
           ? 'native-preview.webp'

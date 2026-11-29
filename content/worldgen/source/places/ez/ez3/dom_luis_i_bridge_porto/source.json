@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dom_luis_i_bridge_porto",
+  "kind": "static-structure",
+  "title": "Luiz I Bridge, Porto",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
+        "output": "assets/places/ez/ez3/dom_luis_i_bridge_porto/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b6240f96414e8a59023caa7346b5a552fbbd99bd82095dc229ea55b82fd09924"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dom_luis_i_bridge_porto",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

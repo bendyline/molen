@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kizhi_transfiguration_church",
+  "kind": "static-structure",
+  "title": "Church of the Transfiguration at Kizhi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kizhi_transfiguration_church",
+        "output": "assets/places/ug/ug1/kizhi_transfiguration_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ddb8c56cd960e4c7e0c4b8415cc1c35ad27ce7252ecd91402e5879f6c1e01ff1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kizhi_transfiguration_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b13_sagrada_familia_barcelona",
         "output": "assets/places/sp/sp3/b13_sagrada_familia_barcelona/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:60c87116d1125e4e9d77fc235901aa70f2572486566b560934ff6c9179933fa0"
+        "sha256": "sha256:aa076923c543102079b5412b2c9eb433b07aa4e788b864de54f5756cb1e91d3e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b13_sagrada_familia_barcelona",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pammakaristos_church",
+  "kind": "static-structure",
+  "title": "Pammakaristos Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pammakaristos_church",
+        "output": "assets/places/sx/sxk/pammakaristos_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7aa8e8ce37dcae1058b12b0a48de9281fb935bdd29c2963c283598424e3c4f0b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pammakaristos_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "pammakaristos-model",
+        "path": "models/pammakaristos-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

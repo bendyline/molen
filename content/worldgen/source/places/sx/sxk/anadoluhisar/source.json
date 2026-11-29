@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anadoluhisar",
+  "kind": "static-structure",
+  "title": "Anadoluhisarı",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anadoluhisar",
+        "output": "assets/places/sx/sxk/anadoluhisar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:241796207311be7bb1a6aca9ba9d9112e208b9168df007f804a4d3d119c2aa03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anadoluhisar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "anadoluhisari-bosphorus-keep-and-native-ramparts-model",
+        "path": "models/anadoluhisari-bosphorus-keep-and-native-ramparts-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

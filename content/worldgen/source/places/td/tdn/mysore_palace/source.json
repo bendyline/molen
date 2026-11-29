@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mysore_palace",
+  "kind": "static-structure",
+  "title": "Mysore Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mysore_palace",
+        "output": "assets/places/td/tdn/mysore_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:67175a94a47f97257749f6d983aed3c5ecf282bc6e89fc653697e026009f0fab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mysore_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mysore-amba-vilas-model",
+        "path": "models/mysore-amba-vilas-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

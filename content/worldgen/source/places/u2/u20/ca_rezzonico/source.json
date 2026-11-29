@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ca_rezzonico",
+  "kind": "static-structure",
+  "title": "Ca' Rezzonico",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ca_rezzonico",
+        "output": "assets/places/u2/u20/ca_rezzonico/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:92693f8fbb0b671869df5ff54f870f4347f1d81eab011793c4cf7f6164200df1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ca_rezzonico",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ca-rezzonico-canal-palace-model",
+        "path": "models/ca-rezzonico-canal-palace-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

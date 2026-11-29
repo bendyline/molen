@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oura_cathedral_nagasaki",
+  "kind": "static-structure",
+  "title": "Ōura Cathedral, Nagasaki",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oura_cathedral_nagasaki",
+        "output": "assets/places/wv/wvu/oura_cathedral_nagasaki/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31314af56e152e7bac02ba7e9abef0a0a18a7f99c87cdc7a1ec79cedf4d15124"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oura_cathedral_nagasaki",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

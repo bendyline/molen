@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.crypt_of_the_original_sin_matera",
+  "kind": "static-structure",
+  "title": "Crypt of the Original Sin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.crypt_of_the_original_sin_matera",
+        "output": "assets/places/sr/sr5/crypt_of_the_original_sin_matera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c00369c8ab2b1a4d026e75a6e33ba1261b8740c72bbefb3cbfb4bc092512512"
+      }
+    ],
+    "generators": [
+      {
+        "id": "crypt_of_the_original_sin_matera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "crypt-of-the-original-sin-matera-limestone-model",
+        "path": "models/crypt-of-the-original-sin-matera-limestone-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

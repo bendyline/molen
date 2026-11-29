@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nambira_historic_mosque",
+  "kind": "static-structure",
+  "title": "Mosque of Nambira",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nambira_historic_mosque",
+        "output": "assets/places/ec/ecg/nambira_historic_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:089883f65bee62797cf89b6c72396b4d07dfbd525f72165b633f94d233bff5d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nambira_historic_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "nambira-historic-mosque-model",
+        "path": "models/nambira-historic-mosque-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

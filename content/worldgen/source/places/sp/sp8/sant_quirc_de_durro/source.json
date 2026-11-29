@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sant_quirc_de_durro",
+  "kind": "static-structure",
+  "title": "Sant Quirc de Durro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sant_quirc_de_durro",
+        "output": "assets/places/sp/sp8/sant_quirc_de_durro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55297fb090ec60a4fe1045fcd22c449c48b1ff1b050d885dc235718a993ae017"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sant_quirc_de_durro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sant-quirc-de-durro-model",
+        "path": "models/sant-quirc-de-durro-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

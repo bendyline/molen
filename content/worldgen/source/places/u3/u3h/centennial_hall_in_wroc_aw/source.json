@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.centennial_hall_in_wroc_aw",
+  "kind": "static-structure",
+  "title": "Centennial Hall in Wrocław",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.centennial_hall_in_wroc_aw",
+        "output": "assets/places/u3/u3h/centennial_hall_in_wroc_aw/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:855b35ffa71808323fe66623fe961419c86d4c549ff53e13db6e7036c3151aee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "centennial_hall_in_wroc_aw",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "centennial-hall-model",
+        "path": "models/centennial-hall-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

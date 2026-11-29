@@ -1,0 +1,428 @@
+{
+  "id": "curutchet_house",
+  "planId": "curutchet_house",
+  "title": "Casa Curutchet, La Plata",
+  "assetId": "molen.worldgen.structure.curutchet_house",
+  "category": "residence",
+  "mapFeatureId": "way/1175788098",
+  "wikidataId": "Q2982737",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -57.94177383184433,
+    "latitude": -34.91136346385604
+  },
+  "visualBrief": "At the edge of Plaza Rivadavia, Le Corbusier’s house and clinic use pale sunshades, deep open terraces and slim round pilotis. An entry promenade bends up beside the tree in the open court, with the private residence set behind the clinic.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/69/69y/curutchet_house/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1321/maps/",
+    "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/casa-curutchet",
+    "https://commons.wikimedia.org/wiki/File:Casa_Curutchet_La_Plata.jpg",
+    "https://commons.wikimedia.org/wiki/File:Casa_Curutchet_y_edificio_lindero.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rampa_de_dentrada_a_la_Casa_Curutchet.jpg",
+    "https://commons.wikimedia.org/wiki/File:Casa_Curuchet,_vista_desde_la_terraza-jard%C3%ADn_de_la_casa,_hacia_plaza_Rivadavia_y_avenida_1.jpg",
+    "https://www.openstreetmap.org/way/1175788098"
+  ],
+  "geographicProposal": {
+    "id": "curutchet-house",
+    "title": "Casa Curutchet, La Plata",
+    "asset": "molen.worldgen.structure.curutchet_house",
+    "anchor": [
+      -57.94177383184433,
+      -34.91136346385604
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 26.546,
+    "bounds": [
+      -57.941940709103264,
+      -34.911465566970634,
+      -57.941643890896735,
+      -34.911267933149155
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2982737",
+      "names": [
+        "Casa Curutchet, La Plata",
+        "Casa Curutchet",
+        "Curutchet House",
+        "Maison du docteur Curutchet",
+        "Casa del Dr. Curutchet"
+      ],
+      "maxDistance": 19
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -2.635265836492181,
+          -8.63436487922445
+        ],
+        [
+          -13.233600108884275,
+          -5.851379815489054
+        ],
+        [
+          -9.956423534080386,
+          -2.9125466672703624
+        ],
+        [
+          3.7365148020908237,
+          9.365997502580285
+        ],
+        [
+          9.86182255204767,
+          2.8649348905310035
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Only the exact mapped house outline is replaced. Both side parcels, both avenues and the adjacent plaza stay supplied by the host."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -2.635265836492181,
+          -8.63436487922445
+        ],
+        [
+          -13.233600108884275,
+          -5.851379815489054
+        ],
+        [
+          -9.956423534080386,
+          -2.9125466672703624
+        ],
+        [
+          3.7365148020908237,
+          9.365997502580285
+        ],
+        [
+          9.86182255204767,
+          2.8649348905310035
+        ]
+      ],
+      "minHeight": -0.73,
+      "preservePaving": true,
+      "basis": "Cap elevation interpolation only inside the native house footprint at 0.12 m below the undercroft floor. Preserve sidewalk and adjacent lots."
+    },
+    "source": "https://www.openstreetmap.org/way/1175788098",
+    "note": "Match the named PMTiles courtyard point, the short front edge and the distinct Casa Curutchet polygon. The exact footprint cap keeps the open pilotis and ramp clear. The host retains all adjacent structures, roads and public paving.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1ff92209a59b9f0c468459681c82677113d6ad8c9fde65f23df8d7221df56050"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "render": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.97
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.96
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      },
+      "panel": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.41
+      },
+      "foliage": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      },
+      "bark": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      },
+      "timber": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 1.83,
+    "module": "content/worldgen/source/places/69/69y/curutchet_house/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "panel": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.41
+          },
+          "foliage": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "bark": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.62
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "panel": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.41
+          },
+          "foliage": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "bark": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "panel": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.41
+          },
+          "foliage": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "bark": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.038
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 26.546,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -2.351572106972673,
+        4.1,
+        0.10054166155430289
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "plaza-facing-brise-soleil-and-roof-shade",
+      "position": [
+        -11.835091955383353,
+        5.4,
+        -27.39234744244494
+      ],
+      "lookAt": [
+        -2.9879752048431847,
+        4.73,
+        -2.4411686085238613
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entry-portal-and-open-pilotis",
+      "position": [
+        -8.933769461510682,
+        1.65,
+        -17.091452928542353
+      ],
+      "lookAt": [
+        -5.744584066190804,
+        1.78,
+        -5.4186856253584885
+      ],
+      "fov": 56
+    },
+    {
+      "name": "garden-terrace-and-open-court",
+      "position": [
+        -25.439650777377175,
+        24,
+        -18.13350954242153
+      ],
+      "lookAt": [
+        -0.5705867350467528,
+        4.45,
+        0.9769497314543294
+      ],
+      "fov": 58
+    },
+    {
+      "name": "skewed-lot-and-rear-residence",
+      "position": [
+        -0.7862792179920883,
+        35,
+        -4.96303989419325
+      ],
+      "lookAt": [
+        0.043176068368305,
+        4.2,
+        0.16442574956574
+      ],
+      "fov": 54
+    },
+    {
+      "name": "ramp-and-courtyard-tree",
+      "position": [
+        0.9580003528711933,
+        2.79,
+        0.026498493358939168
+      ],
+      "lookAt": [
+        -2.738598226402402,
+        3.52,
+        -3.6383223799819504
+      ],
+      "fov": 66
+    }
+  ],
+  "limitations": [
+    "The parcel outline and street bearing follow the exact mapped house. Adjacent protected houses stay separate. Interior rooms and the rear garden beyond the archived footprint are outside the modeled scope.",
+    "The exterior, shaded undercroft, open courtyard and visible ramp follow street, terrace and aerial photographs. Individual glazing widths, column lengths and seasonal foliage are visual approximations.",
+    "Terrarium places the anchor at 26.546 m. The photo-led undercroft floor is 25.936 m. A cap 0.12 m below that constructed surface applies only within the native polygon to keep the open entry clear, with the sidewalk and neighboring building parcels preserved."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.133977890014648,
+      -2.0371832847595215,
+      -8.585896492004395
+    ],
+    "max": [
+      9.768383979797363,
+      12.96142864227295,
+      9.255256652832031
+    ]
+  },
+  "size": [
+    22.90236186981201,
+    14.99861192703247,
+    17.841153144836426
+  ],
+  "mesh": {
+    "triangles": 6984,
+    "vertices": 16358,
+    "materials": 6,
+    "bytes": 676336,
+    "sha256": "sha256:993ef00742ad4f9bdfd2aa3bf3166a2822eea8b02c61043f443fdd164c583ccb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

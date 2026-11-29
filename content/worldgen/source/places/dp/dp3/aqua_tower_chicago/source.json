@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aqua_tower_chicago",
+  "kind": "static-structure",
+  "title": "Aqua Tower, Chicago",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aqua_tower_chicago",
+        "output": "assets/places/dp/dp3/aqua_tower_chicago/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54ada1393638613e52dda9a2353c345b7dc65936f8e148340dc6401dec56b82b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aqua_tower_chicago",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "aqua-chicago-sculpted-balcony-floorplates-model",
+        "path": "models/aqua-chicago-sculpted-balcony-floorplates-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pont_vieux_albi",
+  "kind": "static-structure",
+  "title": "Pont Vieux, Albi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pont_vieux_albi",
+        "output": "assets/places/sp/spc/pont_vieux_albi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13f1b3df57a7bbf67946e8c2f3cc186d6077849b66392ae7a52ee244ee5f855e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pont_vieux_albi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "terrain-preview.png"
+    ]
+  }
+}

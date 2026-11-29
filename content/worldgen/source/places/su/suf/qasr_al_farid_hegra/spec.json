@@ -1,0 +1,256 @@
+{
+  "id": "qasr_al_farid_hegra",
+  "planId": "qasr_al_farid_hegra",
+  "title": "Qasr al-Farid",
+  "assetId": "molen.worldgen.structure.qasr_al_farid_hegra",
+  "category": "archaeological_site",
+  "collectionId": "hegra_archaeological_site_al_hijr_mada_in_salih",
+  "mapFeatureId": "way/639423413",
+  "wikidataId": "Q20403473",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.96121616,
+    "latitude": 26.77399004
+  },
+  "visualBrief": "Hegra’s isolated sandstone monolith carries the 22 m rock-cut façade, stepped crown, four pilasters and dark chamber entrance.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/su/suf/qasr_al_farid_hegra/models/qasr-al-farid-carved-sandstone-monolith-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://archeologie.culture.gouv.fr/fr/hegra",
+    "https://whc.unesco.org/en/list/1293/",
+    "https://www.openstreetmap.org/way/639423413"
+  ],
+  "geographicProposal": {
+    "id": "qasr-al-farid-hegra",
+    "title": "Qasr al-Farid",
+    "asset": "molen.worldgen.structure.qasr_al_farid_hegra",
+    "anchor": [
+      37.96121616,
+      26.77399004
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 793.689964,
+    "bounds": [
+      37.96104047623822,
+      26.77379253470212,
+      37.96137032376811,
+      26.774178165607093
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q20403473",
+      "names": [
+        "Qasr al-Farid",
+        "The Lonely Castle",
+        "Qasr Al Fareed",
+        "القصر الفريد"
+      ],
+      "maxDistance": 60
+    },
+    "source": "https://www.openstreetmap.org/way/639423413",
+    "note": "The sandstone outcrop follows its named map polygon. The broad carved panel faces the western arc of the mapped visitor path.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f26896b06b9fa76a71b3b4ca637084519b2fa72f0af157123234bc5aac5cf50b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.99
+      },
+      "face": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.93
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.91
+      }
+    },
+    "errorMeters": 1.92,
+    "module": "content/worldgen/source/places/su/suf/qasr_al_farid_hegra/models/qasr-al-farid-carved-sandstone-monolith-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "face": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.57
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "face": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "face": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.058
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 792.778814,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -13.65152,
+        10.08885,
+        0.087941
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "western-carved-face-and-rough-stone",
+      "position": [
+        -62.777762,
+        7.08885,
+        -13.462422
+      ],
+      "lookAt": [
+        -12.651562,
+        10.08885,
+        0.078777
+      ],
+      "fov": 58
+    },
+    {
+      "name": "stepped-merlons-and-cornices",
+      "position": [
+        -42.522002,
+        18.08885,
+        14.353117
+      ],
+      "lookAt": [
+        -12.651562,
+        14.08885,
+        0.078777
+      ],
+      "fov": 65
+    },
+    {
+      "name": "monolith-and-visitor-side",
+      "position": [
+        18.044715,
+        22.08885,
+        -33.20393
+      ],
+      "lookAt": [
+        -9.651688,
+        10.08885,
+        0.051284
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "Natural stone profile and relief are photo-fitted. The doorway is represented as a dark exterior recess without a reconstruction of the occupied chamber."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.136199951171875,
+      -2.811150074005127,
+      -20.083330154418945
+    ],
+    "max": [
+      14.889513969421387,
+      25.100589752197266,
+      21.182010650634766
+    ]
+  },
+  "size": [
+    29.02571392059326,
+    27.911739826202393,
+    41.26534080505371
+  ],
+  "mesh": {
+    "triangles": 767,
+    "vertices": 1833,
+    "materials": 3,
+    "bytes": 77668,
+    "sha256": "sha256:0e3b0dffbfd38a88b8998219edcadcc2a1c8146655593b64c0172f79de83b41f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

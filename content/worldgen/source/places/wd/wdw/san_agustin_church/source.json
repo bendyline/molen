@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_agustin_church",
+  "kind": "static-structure",
+  "title": "San Agustin Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_agustin_church",
+        "output": "assets/places/wd/wdw/san_agustin_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:22f169260904524f8b137b9cd7ae8b7a03233b12a1d60ef6d3095ac59c6444b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_agustin_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-agustin-manila-model",
+        "path": "models/san-agustin-manila-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

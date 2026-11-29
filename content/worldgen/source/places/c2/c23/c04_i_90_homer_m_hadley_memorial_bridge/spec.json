@@ -1,13 +1,361 @@
 {
+  "id": "c04_i_90_homer_m_hadley_memorial_bridge",
   "planId": "C04",
-  "id": "molen.worldgen.structure.c04_i_90_homer_m_hadley_memorial_bridge",
   "title": "I-90 Homer M. Hadley Memorial Bridge",
-  "visualBrief": "Floating pontoon",
-  "size": [
-    1900,
-    170,
-    33
+  "assetId": "molen.worldgen.structure.c04_i_90_homer_m_hadley_memorial_bridge",
+  "category": "bridge",
+  "mapFeatureId": "relation/3373575",
+  "wikidataId": "Q1626028",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.269421,
+    "latitude": 47.589841
+  },
+  "visualBrief": "Wide north I-90 pontoon ribbon supporting the roadway and rail alignment, with shallow ramps and the broad intermediate float joints.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/c2/c23/c04_i_90_homer_m_hadley_memorial_bridge/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/relation/3373575",
+    "https://www.openstreetmap.org/relation/3373575"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "c04-i-90-homer-m-hadley-memorial-bridge",
+    "title": "I-90 Homer M. Hadley Memorial Bridge",
+    "asset": "molen.worldgen.structure.c04_i_90_homer_m_hadley_memorial_bridge",
+    "anchor": [
+      -122.269421,
+      47.589841
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -122.28205466555069,
+      47.5895800890308,
+      -122.25731293444609,
+      47.59043620975377
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q1626028",
+      "names": [
+        "I-90 Homer M. Hadley Memorial Bridge"
+      ],
+      "maxDistance": 150
+    },
+    "replaceRoads": {
+      "length": 1854,
+      "width": 28.6,
+      "outline": [
+        [
+          -945.509951,
+          -64.25908
+        ],
+        [
+          907.044173,
+          -3.088824
+        ],
+        [
+          906.049179,
+          27.044754
+        ],
+        [
+          -946.504945,
+          -34.125502
+        ]
+      ],
+      "deckHeight": 7.1,
+      "bridgeFeatureIds": [
+        465797046
+      ]
+    },
+    "source": "https://www.openstreetmap.org/relation/3373575",
+    "note": "Deck geometry follows the public OpenStreetMap alignment and nearby Protomaps traces. Approximate elevations are recorded in the editable site profile.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:38bbbc8628e79624f4d645e0127b8f8cbd5a435c4525da823a06106a315ccdca"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.34
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "paving": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.87
+      },
+      "stripe": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.11
+      }
+    },
+    "errorMeters": 10,
+    "module": "content/worldgen/source/places/c2/c23/c04_i_90_homer_m_hadley_memorial_bridge/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 2.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.76
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.25
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -19.730385999999953,
+        4.45,
+        -18.607163
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        146.95039607372348,
+        394.452,
+        1674.9560176600228
+      ],
+      "lookAt": [
+        -19.730385999999953,
+        2.0589999999999997,
+        -18.607163
+      ],
+      "fov": 48
+    },
+    {
+      "name": "span-detail",
+      "position": [
+        251.89411859956098,
+        12.331,
+        446.13777881682404
+      ],
+      "lookAt": [
+        -19.730385999999953,
+        2.272,
+        -18.607163
+      ],
+      "fov": 52
+    },
+    {
+      "name": "deck-level",
+      "position": [
+        -413.1290245399358,
+        16.1,
+        137.20899139923085
+      ],
+      "lookAt": [
+        -19.730385999999953,
+        8.549999999999999,
+        -18.607163
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Bridge architecture and alignment are modeled at landmark scale. Entry grades and clearance heights are approximate and the asset represents a fixed span."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -946.4793701171875,
+      -1.850000023841858,
+      -63.484500885009766
+    ],
+    "max": [
+      907.0186157226562,
+      8.359992980957031,
+      26.27017593383789
+    ]
+  },
+  "size": [
+    1853.4979858398438,
+    10.20999300479889,
+    89.75467681884766
+  ],
+  "mesh": {
+    "triangles": 4782,
+    "vertices": 9642,
+    "materials": 4,
+    "bytes": 407332,
+    "sha256": "sha256:93a3c2a1fb2bd06cc9509cf58374bda6a964bd897b663bcfd6742d122d2dda39"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
 }

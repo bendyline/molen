@@ -1,0 +1,5 @@
+# Boukoleon Palace
+
+Boukoleon Palace’s surviving Istanbul sea wall, large brick opening and mapped tower remains. [Reference observations](reference-observations.json)
+
+The source generator rebuilds the master GLB. Four authored detail levels use the shared material library. [Site controls](site-controls.json)

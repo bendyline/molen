@@ -1,13 +1,415 @@
 {
+  "id": "c17_ponte_vecchio_florence",
   "planId": "C17",
-  "id": "molen.worldgen.structure.c17_ponte_vecchio_florence",
   "title": "Ponte Vecchio, Florence",
-  "visualBrief": "Inhabited stone arch",
-  "size": [
-    135,
-    170,
-    15
+  "assetId": "molen.worldgen.structure.c17_ponte_vecchio_florence",
+  "category": "bridge",
+  "mapFeatureId": "way/24999532",
+  "wikidataId": "Q47446",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.25316,
+    "latitude": 43.76799
+  },
+  "visualBrief": "Three stone segmental arches carry colored shop houses and terracotta roofs. The central opening breaks the roofline over the Arno.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srb/c17_ponte_vecchio_florence/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/24999532",
+    "https://www.openstreetmap.org/way/24999532"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "c17-ponte-vecchio-florence",
+    "title": "Ponte Vecchio, Florence",
+    "asset": "molen.worldgen.structure.c17_ponte_vecchio_florence",
+    "anchor": [
+      11.25316,
+      43.76799
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      11.25270150525224,
+      43.767545654732494,
+      11.253591094747646,
+      43.768484747592
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q47446",
+      "names": [
+        "Ponte Vecchio, Florence"
+      ],
+      "maxDistance": 150
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -34.85794081901448,
+          37.02652359502812
+        ],
+        [
+          13.00567818098552,
+          -53.07551040497188
+        ],
+        [
+          32.65528181901448,
+          -42.637331595028115
+        ],
+        [
+          -15.208337180985517,
+          47.46470240497188
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -34.85794081901448,
+            37.02652359502812
+          ],
+          [
+            13.00567818098552,
+            -53.07551040497188
+          ],
+          [
+            32.65528181901448,
+            -42.637331595028115
+          ],
+          [
+            -15.208337180985517,
+            47.46470240497188
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "replaceRoads": {
+      "length": 102,
+      "width": 20.7,
+      "outline": [
+        [
+          -34.857941,
+          37.026524
+        ],
+        [
+          13.005678,
+          -53.07551
+        ],
+        [
+          32.655282,
+          -42.637332
+        ],
+        [
+          -15.208337,
+          47.464702
+        ]
+      ],
+      "deckHeight": 6.35,
+      "bridgeFeatureIds": [
+        24999532,
+        774705951,
+        774705941
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/24999532",
+    "note": "Deck geometry follows the public OpenStreetMap alignment and nearby Protomaps traces. Approximate elevations are recorded in the editable site profile.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1056e0f61762429bc02ebe07d247d6c5d09cb06b87f574096c821c195c4060cb"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.34
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "paving": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.87
+      },
+      "stripe": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.11
+      }
+    },
+    "errorMeters": 5,
+    "module": "content/worldgen/source/places/sr/srb/c17_ponte_vecchio_florence/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 2.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.76
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.25
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -1.1013294999999985,
+        6.35,
+        -2.805404000000003
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        86.61280615463193,
+        29.3328,
+        29.929904252112596
+      ],
+      "lookAt": [
+        -1.1013294999999985,
+        3.187099999999999,
+        -2.805404000000003
+      ],
+      "fov": 48
+    },
+    {
+      "name": "span-detail",
+      "position": [
+        28.433716582144978,
+        14.703899999999999,
+        -4.983542481725383
+      ],
+      "lookAt": [
+        -1.1013294999999985,
+        3.5167999999999995,
+        -2.805404000000003
+      ],
+      "fov": 52
+    },
+    {
+      "name": "deck-level",
+      "position": [
+        -2.9194366089339514,
+        15.35,
+        20.402627637785308
+      ],
+      "lookAt": [
+        -1.1013294999999985,
+        7.8,
+        -2.805404000000003
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Bridge architecture and alignment are modeled at landmark scale. Entry grades and clearance heights are approximate and the asset represents a fixed span."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -34.17351531982422,
+      -4,
+      -52.71193313598633
+    ],
+    "max": [
+      31.970857620239258,
+      13.326333045959473,
+      47.10112380981445
+    ]
+  },
+  "size": [
+    66.14437294006348,
+    17.326333045959473,
+    99.81305694580078
+  ],
+  "mesh": {
+    "triangles": 3016,
+    "vertices": 6104,
+    "materials": 6,
+    "bytes": 259668,
+    "sha256": "sha256:bd102a2062b7201e8aa4e33f46f3e47602c0dbf0665c1fbed54470e39afe8f99"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
 }

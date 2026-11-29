@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.elite_residence",
+  "kind": "static-structure",
+  "title": "Elite Residence",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.elite_residence",
+        "output": "assets/places/th/thr/elite_residence/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7cd8f053cf18e0e243daa59d089f588ddc44595404e40c8dad12587294bc5dba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "elite_residence",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "elite-residence-latticed-crown-model",
+        "path": "models/elite-residence-latticed-crown-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

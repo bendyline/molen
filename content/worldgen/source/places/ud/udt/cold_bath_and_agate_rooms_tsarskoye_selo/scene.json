@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Cold Bath and Agate Rooms",
+  "seed": "cold_bath_and_agate_rooms_tsarskoye_selo",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [51.34491605882352, 50.993356, 61.03353252941176],
+    "lookAt": [0.008916058823529777, 6.403356, 0.025532529411764482],
+    "fov": 61
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.cold_bath_and_agate_rooms_tsarskoye_selo",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.446644, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [248, 1.18, 248] },
+          "materialRef": "palette:#a19d8e",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

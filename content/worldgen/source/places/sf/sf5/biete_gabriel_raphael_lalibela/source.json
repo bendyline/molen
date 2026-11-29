@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.biete_gabriel_raphael_lalibela",
+  "kind": "static-structure",
+  "title": "Biete Gabriel Raphael",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.biete_gabriel_raphael_lalibela",
+        "output": "assets/places/sf/sf5/biete_gabriel_raphael_lalibela/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba7e390ed1c8b04b90d34b44cf9cffa648a60ce6a91be8e6ad99abb37a3d4813"
+      }
+    ],
+    "generators": [
+      {
+        "id": "biete_gabriel_raphael_lalibela",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "biete-gabriel-raphael-lalibela-rock-cut-model",
+        "path": "models/biete-gabriel-raphael-lalibela-rock-cut-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.istana_nurul_iman",
+  "kind": "static-structure",
+  "title": "Istana Nurul Iman",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.istana_nurul_iman",
+        "output": "assets/places/w8/w8c/istana_nurul_iman/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a449da24d843207e873338e8661b83c144fda16654a10b87004b3b1791924088"
+      }
+    ],
+    "generators": [
+      {
+        "id": "istana_nurul_iman",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "brunei-istana-nurul-iman-palace-exterior-model",
+        "path": "models/brunei-istana-nurul-iman-palace-exterior-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

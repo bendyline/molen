@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_martin_s_church",
+  "kind": "static-structure",
+  "title": "St Martin's Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_martin_s_church",
+        "output": "assets/places/u1/u10/st_martin_s_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b449ac5f5ac5d2ad6043af530da66e363413eceb2046a5ecf8ba86b4f4c73ea2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_martin_s_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "canterbury-st-martin-model",
+        "path": "models/canterbury-st-martin-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

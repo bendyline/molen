@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.koh_ker_prasat_chen",
+  "kind": "static-structure",
+  "title": "Prasat Chen at Koh Ker",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.koh_ker_prasat_chen",
+        "output": "assets/places/w6/w66/koh_ker_prasat_chen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bce9767120e97d8287c82b873505e0de6d82b65ff58d6063f8a881c1e184a7a8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "koh_ker_prasat_chen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

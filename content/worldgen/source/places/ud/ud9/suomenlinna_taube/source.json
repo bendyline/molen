@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_taube",
+  "kind": "static-structure",
+  "title": "Bastion Taube, Suomenlinna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_taube",
+        "output": "assets/places/ud/ud9/suomenlinna_taube/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9f4b56bbc8985207f8c20e1323bffb8fd0e0c5be43e609e3c7f8d45baea47ac5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_taube",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-taube-model",
+        "path": "models/suomenlinna-taube-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.torre_ejecutiva_pemex",
+  "kind": "static-structure",
+  "title": "Torre Ejecutiva Pemex",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.torre_ejecutiva_pemex",
+        "output": "assets/places/9g/9g3/torre_ejecutiva_pemex/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:356a3d1ba3b71eee5cca37124f8fbb75ab438c360629a5205ed67998fbc1bf43"
+      }
+    ],
+    "generators": [
+      {
+        "id": "torre_ejecutiva_pemex",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "pemex-executive-tower-and-open-machinery-crown-model",
+        "path": "models/pemex-executive-tower-and-open-machinery-crown-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

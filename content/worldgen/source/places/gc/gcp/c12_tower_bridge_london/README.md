@@ -1,13 +1,7 @@
-# Tower Bridge, London — C12 structure asset
+# Tower Bridge, London
 
-![Lit Molen preview](preview.png)
+![Molen preview](preview.png)
 
-Original stylized geometry generated from the [100-structure plan](../../../../../../../examples/world-explorer/STRUCTURE-EXPANSION-PLAN.md) by `packages/worldgen/scripts/generate-structure-catalog.mjs`. Visual brief: Towered bascule and suspension sides.
+Two stone Gothic towers and the elevated paired walkways span the closed blue bascule leaves, with suspension members on both outer sides. [Reference observations](reference-observations.json)
 
-Provisional dimensions: 244 × 72 × 25 meters (X × Y × Z). These dimensions are artistic working values and require measured terrain/footprint alignment before geographic placement. +Y is up; the model is centered at ground or water datum. The runtime asset ID is `molen.worldgen.structure.c12_tower_bridge_london`.
-
-Source: `spec.json`, `models/source.glb`; the imported runtime GLB and sidecar are under `content/worldgen/assets/places/gc/gcp/c12_tower_bridge_london`. `source.json` pins the source hash. There are no third-party meshes, bitmap textures or texture-generation prompts. The preview is rendered by Molen from `scene.json`.
-
-Rebuild and re-import from the repository root using `node packages/worldgen/scripts/generate-structure-catalog.mjs` and `node packages/worldgen/scripts/import-structure-catalog.mjs`. Verify with `node packages/worldgen/scripts/generate-structure-catalog.mjs --check`, `node scripts/check-source-bundles.mjs`, and `molen asset inspect molen.worldgen.structure.c12_tower_bridge_london --project content/worldgen/project.json --verify`.
-
-The full-span design master needs tile-sized sections, measured approach transitions and segmented driveable collision before Earth placement.
+The source generator rebuilds the master GLB. Four authored detail levels share material graphs with other structures. [Site controls](site-controls.json) · [Placement review](placement-report.json) · [Model review](qa.json)

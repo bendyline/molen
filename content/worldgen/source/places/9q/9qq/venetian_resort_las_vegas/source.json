@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.venetian_resort_las_vegas",
+  "kind": "static-structure",
+  "title": "The Venetian Resort, Las Vegas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.venetian_resort_las_vegas",
+        "output": "assets/places/9q/9qq/venetian_resort_las_vegas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3d09bedb8fe2e7560d0ef4e4138de296832da88918c56fd5ca4179428d188ef0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "venetian_resort_las_vegas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "las-vegas-venetian-towers-campanile-and-rialto-model",
+        "path": "models/las-vegas-venetian-towers-campanile-and-rialto-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

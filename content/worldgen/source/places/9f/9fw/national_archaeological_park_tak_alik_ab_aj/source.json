@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_archaeological_park_tak_alik_ab_aj",
+  "kind": "static-structure",
+  "title": "National Archaeological Park Tak’alik Ab’aj",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_archaeological_park_tak_alik_ab_aj",
+        "output": "assets/places/9f/9fw/national_archaeological_park_tak_alik_ab_aj/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c8834323c3b38c00e8f141251a11a1b1af0b8f8614299273a280b30d5c2fa07b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_archaeological_park_tak_alik_ab_aj",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "takalik-abaj-central-terrace-model",
+        "path": "models/takalik-abaj-central-terrace-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

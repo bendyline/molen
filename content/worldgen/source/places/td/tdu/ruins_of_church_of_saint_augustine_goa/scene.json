@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Ruins of the Church of Saint Augustine, Old Goa",
+  "seed": "ruins_of_church_of_saint_augustine_goa",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-40.227599, 77.536454, 64.17329],
+    "lookAt": [-1.203867, 19.856454, 3.665679],
+    "fov": 58
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.ruins_of_church_of_saint_augustine_goa",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.48, 0.84, 0.28],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.343546, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [692, 1.18, 692] },
+          "materialRef": "palette:#92947b",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

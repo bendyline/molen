@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.koh_ker_prasat_prang",
+  "kind": "static-structure",
+  "title": "Prasat Prang at Koh Ker",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.koh_ker_prasat_prang",
+        "output": "assets/places/w6/w66/koh_ker_prasat_prang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e75b33e3417a81ab2beb6d28146734026bd8870a82f6386d7f92d197f965fc6e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "koh_ker_prasat_prang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

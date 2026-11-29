@@ -1,0 +1,406 @@
+{
+  "id": "house_of_slaves_goree",
+  "planId": "house_of_slaves_goree",
+  "title": "House of Slaves, Gorée",
+  "assetId": "molen.worldgen.structure.house_of_slaves_goree",
+  "category": "historic",
+  "mapFeatureId": "relation/3369038",
+  "wikidataId": "Q691908",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -17.39730912,
+    "latitude": 14.66762857
+  },
+  "visualBrief": "The House of Slaves museum and memorial on Gorée has weathered salmon walls, a two-sided colonnade and two curved staircases around an open courtyard. An arched opening beneath the landing leads through the seaward range to the Atlantic-facing doorway.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ed/ede/house_of_slaves_goree/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/26/",
+    "https://www.maisondesesclaves.org/",
+    "https://www.wikidata.org/wiki/Q691908",
+    "https://www.openstreetmap.org/relation/3369038"
+  ],
+  "geographicProposal": {
+    "id": "house-of-slaves-goree",
+    "title": "House of Slaves, Gorée",
+    "asset": "molen.worldgen.structure.house_of_slaves_goree",
+    "anchor": [
+      -17.39730912,
+      14.66762857
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 9.132,
+    "bounds": [
+      -17.397456561245754,
+      14.667494775135246,
+      -17.397137786231212,
+      14.667805755668915
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q691908",
+      "names": [
+        "House of Slaves, Gorée",
+        "Maison des Esclaves",
+        "House of Slaves",
+        "Maison des Esclaves de Gorée",
+        "House of Slaves Museum"
+      ],
+      "maxDistance": 30
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          16.451224213000387,
+          -5.014791378052905
+        ],
+        [
+          -0.5910224847029895,
+          12.89401023555547
+        ],
+        [
+          -4.346093790838495,
+          9.427790570771322
+        ],
+        [
+          -5.501500346697867,
+          10.583197124302387
+        ],
+        [
+          -7.81231345818378,
+          8.561235652072355
+        ],
+        [
+          -11.567384764319286,
+          4.806164347333834
+        ],
+        [
+          -10.411978208692744,
+          3.650757791707292
+        ],
+        [
+          -13.87819787627086,
+          0.4733897615224123
+        ],
+        [
+          3.1640488216653466,
+          -17.72426349320449
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact PMTiles building polygon which matches the museum’s named multipolygon, excluding independent neighbors."
+    },
+    "source": "https://www.openstreetmap.org/relation/3369038",
+    "note": "OpenStreetMap relation/3369038 supplies the exact named museum and courtyard. The stair geometry follows the pair of step lines in archived PMTiles, and the door, approach and shore remain aligned to the photographed site.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:5377f0ae27cb60f9f623748d31856070447c020bb9f2c17cc176007a3fdabc1c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.89
+      },
+      "clay": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.93
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "dark": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.61,
+    "module": "content/worldgen/source/places/ed/ede/house_of_slaves_goree/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "dark": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "dark": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.075
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "dark": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.027
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 9.132,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.9586956039518848,
+        3.4,
+        -1.2964963320284912
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "courtyard-twin-curved-stairs",
+      "position": [
+        -3.886434287705888,
+        3.17,
+        3.935292686363244
+      ],
+      "lookAt": [
+        1.3762811725692516,
+        3.55,
+        -1.2854377207906287
+      ],
+      "fov": 65
+    },
+    {
+      "name": "terrace-columns-and-bowed-stair",
+      "position": [
+        -5.15409287327023,
+        4.6,
+        -0.7799529817271273
+      ],
+      "lookAt": [
+        1.3597016339397634,
+        3.51,
+        -0.8040593676225272
+      ],
+      "fov": 63
+    },
+    {
+      "name": "seaward-wall-and-open-door",
+      "position": [
+        24.445397384404195,
+        7.35,
+        -9.860656505454628
+      ],
+      "lookAt": [
+        8.854056614030121,
+        4.17,
+        -10.528109112065165
+      ],
+      "fov": 57
+    },
+    {
+      "name": "through-the-arched-passage",
+      "position": [
+        -1.7425421235172225,
+        2.09,
+        2.2209338008522654
+      ],
+      "lookAt": [
+        1.947680904511963,
+        2.06,
+        -1.6388529812644765
+      ],
+      "fov": 57
+    },
+    {
+      "name": "coast-and-courtyard-plan",
+      "position": [
+        -31.551376204527024,
+        38.2,
+        -6.02251273144409
+      ],
+      "lookAt": [
+        1.2414546226583403,
+        2.6,
+        -1.3033765456997601
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The current house, its courtyard, connected ranges and visitor passage are in scope. The museum contents and separate adjacent homes and seawalls remain outside this model.",
+    "The mapped stairs, perimeter and courtyard supply the plan. Photos supply building heights, shutters, walls and landing profiles. The elevation at the doorway follows the available terrain raster and may differ from the actual rocky threshold."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.774500846862793,
+      -1.7869677543640137,
+      -17.867252349853516
+    ],
+    "max": [
+      16.673267364501953,
+      8.6899995803833,
+      12.84599781036377
+    ]
+  },
+  "size": [
+    30.447768211364746,
+    10.476967334747314,
+    30.713250160217285
+  ],
+  "mesh": {
+    "triangles": 5686,
+    "vertices": 11380,
+    "materials": 6,
+    "bytes": 481776,
+    "sha256": "sha256:78a5474314d107e71f165f7b1f80616189705ead79ab4a62ef946ed99d9c48d8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

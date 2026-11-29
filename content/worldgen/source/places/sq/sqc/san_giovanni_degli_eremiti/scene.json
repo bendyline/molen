@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "San Giovanni degli Eremiti",
+  "seed": "san_giovanni_degli_eremiti",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-58.46854700000001, 35.190695000000005, 10.53377733333333],
+    "lookAt": [-0.02554699999999993, 3.3156950000000003, 0.046377333333333826],
+    "fov": 58
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.san_giovanni_degli_eremiti",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.32889999999999997, 0.77, 0.16909999999999997],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.389305, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [264, 1.18, 264] },
+          "materialRef": "palette:#b4a490",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

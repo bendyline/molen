@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_kustaanmiekka_outer_works",
+  "kind": "static-structure",
+  "title": "Kustaanmiekka Outer Works, Suomenlinna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_kustaanmiekka_outer_works",
+        "output": "assets/places/ud/ud9/suomenlinna_kustaanmiekka_outer_works/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0721607c308089bb3d9c1f3e2b8c80e42b589052fc28a3cc5039db05770dbbd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_kustaanmiekka_outer_works",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-kustaanmiekka-outer-works-model",
+        "path": "models/suomenlinna-kustaanmiekka-outer-works-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

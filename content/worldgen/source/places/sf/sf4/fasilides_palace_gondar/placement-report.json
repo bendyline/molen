@@ -1,0 +1,142 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "candidateId": "fasilides_palace_gondar",
+  "assetId": "molen.worldgen.structure.fasilides_palace_gondar",
+  "placementId": "fasilides-palace-gondar",
+  "placementHash": "sha256:fb0c1adf9c77afd14b2e9d0efa4bfbfd3019eaa854b45398dc330cf13aae6d4c",
+  "runtimeShard": "structures/placements/cells/sf.json",
+  "anchor": [
+    37.470005271428576,
+    12.607406323809519
+  ],
+  "heading": 0,
+  "datum": "sea-level",
+  "elevation": 2230.654,
+  "mapIdentity": {
+    "name": "Fasilides Palace",
+    "featureIds": [
+      "way/267159704"
+    ]
+  },
+  "archive": "https://build.protomaps.com/20261128.pmtiles",
+  "tiles": [
+    {
+      "zoom": 15,
+      "x": 19794,
+      "y": 15226,
+      "hash": "sha256:692a89e3a5a80a2227f797e0bce0f8a684996178fb1a9e1e5cc04f44adb25543"
+    },
+    {
+      "zoom": 15,
+      "x": 19794,
+      "y": 15227,
+      "hash": "sha256:3f4c313cf9872b35abca684625ff165815f4b6d3e2dc07ac4fb4eb2230811f1a"
+    }
+  ],
+  "terrain": [
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19794/15226.png",
+      "tile": {
+        "zoom": 15,
+        "x": 19794,
+        "y": 15226,
+        "hash": "sha256:45d58bb989caec3655dabc85264dbc7121e4a1f8936180f04da6ba25a9a3f57c"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19794/15227.png",
+      "tile": {
+        "zoom": 15,
+        "x": 19794,
+        "y": 15227,
+        "hash": "sha256:3d67f26646c61f1c8b1e98315256a2428cf525232bdf58675c44ee71e3dfd126"
+      }
+    }
+  ],
+  "replacementTest": {
+    "removed": [
+      35184639248536
+    ],
+    "preservedNeighbors": [
+      35184639248505,
+      35184639248539
+    ],
+    "originalCount": 62,
+    "preservedCount": 61,
+    "minimumCoverage": 0.84
+  },
+  "geometryFit": {
+    "keepTriangles": 319,
+    "keepOutsideM2": 0,
+    "overlaps": [
+      {
+        "id": 267159673,
+        "summedProjectionOverlapM2": 0
+      },
+      {
+        "id": 267159707,
+        "summedProjectionOverlapM2": 0
+      }
+    ]
+  },
+  "sourceFrames": {
+    "buildings": [
+      {
+        "id": 267159704,
+        "pmBuildingId": 35184639248536,
+        "pmCoverage": 0.9889740838780449,
+        "areaM2": 706.1158207554502
+      },
+      {
+        "id": 267159673,
+        "pmBuildingId": 35184639248505,
+        "pmCoverage": 0.9939339071855217,
+        "areaM2": 109.89327064384999
+      },
+      {
+        "id": 267159707,
+        "pmBuildingId": 35184639248539,
+        "pmCoverage": 0.983528469507383,
+        "areaM2": 134.0905441443
+      }
+    ],
+    "overlap": [
+      {
+        "name": "Water Cistern",
+        "areaM2": 0
+      },
+      {
+        "areaM2": 0
+      }
+    ],
+    "poi": {
+      "layer": "pois",
+      "id": 17595348929229,
+      "properties": {
+        "name": "Fasilidas' Palace",
+        "kind": "castle",
+        "min_zoom": 16
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.470014691352844,
+          12.607383016230884
+        ]
+      }
+    }
+  },
+  "mediumFiTerrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:a060f5d4f74bee91660fa1d0f34daac191ae1b5b0b7eb35beffc79be973f6c12"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:f50db87e34badf19d4a50c8464b3bde7987186a49e1e2ad346e946a1ff2ed3f3"
+    }
+  },
+  "groundRestoration": true,
+  "rendererUnloadPassed": true,
+  "notes": "The exact native castle and stair ring matches the archived outline at 98.897 percent by native area. The named Palace point is inside the ring. The terrain heights place the first stair treads against the north slope. The exported geometry clears the separately mapped east cistern and nearby ruin, and the viewer retains all 61 other archived building fragments."
+}

@@ -1,0 +1,422 @@
+{
+  "id": "bargello_national_museum",
+  "planId": "bargello_national_museum",
+  "title": "Bargello National Museum",
+  "assetId": "molen.worldgen.structure.bargello_national_museum",
+  "category": "museum",
+  "mapFeatureId": "way/43837065",
+  "wikidataId": "Q388448",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.258008,
+    "latitude": 43.770398
+  },
+  "visualBrief": "The medieval Palazzo del Bargello in Florence with its 57 m Volognana Tower, battlemented halls, and open stone court with an exterior staircase.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srb/bargello_national_museum/models/bargello-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://bargellomusei.it/en/museum/museo-nazionale-del-bargello/",
+    "https://www.openstreetmap.org/way/43837065"
+  ],
+  "geographicProposal": {
+    "id": "bargello-national-museum",
+    "title": "Bargello National Museum",
+    "asset": "molen.worldgen.structure.bargello_national_museum",
+    "anchor": [
+      11.258008,
+      43.770398
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 67.11575,
+    "bounds": [
+      11.25779051997485,
+      43.770179635851825,
+      11.258704080021364,
+      43.77060216488464
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q388448",
+      "names": [
+        "Bargello National Museum",
+        "Museo Nazionale del Bargello",
+        "Palazzo del Bargello"
+      ],
+      "maxDistance": 52
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.802243,
+          -20.727721
+        ],
+        [
+          -9.21221,
+          -14.126458
+        ],
+        [
+          -15.482301,
+          17.966942
+        ],
+        [
+          3.480704,
+          21.117274
+        ],
+        [
+          52.130177,
+          22.308389
+        ],
+        [
+          53.954934,
+          -13.759103
+        ],
+        [
+          12.395487,
+          -18.657173
+        ],
+        [
+          -1.141478,
+          -20.260178
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -8.802243,
+            -20.727721
+          ],
+          [
+            -9.21221,
+            -14.126458
+          ],
+          [
+            -15.482301,
+            17.966942
+          ],
+          [
+            3.480704,
+            21.117274
+          ],
+          [
+            52.130177,
+            22.308389
+          ],
+          [
+            53.954934,
+            -13.759103
+          ],
+          [
+            12.395487,
+            -18.657173
+          ],
+          [
+            -1.141478,
+            -20.260178
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/43837065",
+    "note": "The museum occupies the native palace multipolygon, with distinct mapped rings for the tower, western hall, main court and east lightwell. Adjacent Badia Fiorentina and street surfaces are outside the replacement.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a0f4097c8c8ca77b8dda8dbb1f706a6466ea73459146c656513961ac215212d2"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.93
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "brick",
+        "roughness": 0.97
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.9
+      },
+      "timber": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.96
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.56
+      }
+    },
+    "errorMeters": 2.91,
+    "module": "content/worldgen/source/places/sr/srb/bargello_national_museum/models/bargello-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.97
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 0.69
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.97
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.97
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 0.075
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        10.915384,
+        12.218467,
+        -3.267254
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "tower-and-two-open-courts",
+      "position": [
+        93.159671,
+        117.218467,
+        89.192913
+      ],
+      "lookAt": [
+        18.898944,
+        18.218467,
+        -2.754622
+      ],
+      "fov": 49
+    },
+    {
+      "name": "piazza-san-firenze-and-west-wall",
+      "position": [
+        -42.826606,
+        7.1784669999999995,
+        53.405496
+      ],
+      "lookAt": [
+        -8.494124,
+        22.518467,
+        2.5008600000000003
+      ],
+      "fov": 72
+    },
+    {
+      "name": "staircase-and-courtyard-loggia",
+      "position": [
+        9.691925129999998,
+        4.148467,
+        -4.96914997
+      ],
+      "lookAt": [
+        21.64573737,
+        6.2984670000000005,
+        4.406107449999999
+      ],
+      "fov": 74
+    }
+  ],
+  "limitations": [
+    "Exterior and open court model. The tracery, lower embrasures and stair geometry approximate the visible medieval fabric."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15.678589820861816,
+      -2.9855639934539795,
+      -20.927349090576172
+    ],
+    "max": [
+      54.15467834472656,
+      59.212520599365234,
+      22.508329391479492
+    ]
+  },
+  "size": [
+    69.83326816558838,
+    62.198084592819214,
+    43.435678482055664
+  ],
+  "mesh": {
+    "triangles": 17108,
+    "vertices": 33344,
+    "materials": 7,
+    "bytes": 1409892,
+    "sha256": "sha256:657488c2561a4032ab47a44007b2587954fc9289199ee77d84316e6b03909935"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

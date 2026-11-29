@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.antonine_temple_sabratha",
+  "kind": "static-structure",
+  "title": "Antonine Temple, Sabratha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.antonine_temple_sabratha",
+        "output": "assets/places/sm/smb/antonine_temple_sabratha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df5e782d7218ed39abdc53eb99a7d93d09bda78d6cc60f76162c95ef91d29c59"
+      }
+    ],
+    "generators": [
+      {
+        "id": "antonine_temple_sabratha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "antonine-temple-model",
+        "path": "models/antonine-temple-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

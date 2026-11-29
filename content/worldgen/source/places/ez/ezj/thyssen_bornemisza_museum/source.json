@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thyssen_bornemisza_museum",
+  "kind": "static-structure",
+  "title": "Thyssen-Bornemisza Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thyssen_bornemisza_museum",
+        "output": "assets/places/ez/ezj/thyssen_bornemisza_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a85f84137172abe3d0c94044f9e4c9e8e4aa00b3a748f1746741d49193b4f5f4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "thyssen_bornemisza_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "thyssen-museum-model",
+        "path": "models/thyssen-museum-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

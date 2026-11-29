@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.torre_mayor",
+  "kind": "static-structure",
+  "title": "Torre Mayor",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.torre_mayor",
+        "output": "assets/places/9g/9g3/torre_mayor/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94efbcd0578bf8544a99dc76bed43e20f9883e0e58a3243b9f9feeadecdbd41c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "torre_mayor",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "torre-mayor-curved-curtain-wall-and-braces-model",
+        "path": "models/torre-mayor-curved-curtain-wall-and-braces-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

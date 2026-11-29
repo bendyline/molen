@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.los_angeles_county_museum_of_art",
+  "kind": "static-structure",
+  "title": "Los Angeles County Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.los_angeles_county_museum_of_art",
+        "output": "assets/places/9q/9q5/los_angeles_county_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a25eda112ca3612c40f8ae6b0e64051cb8b68ce045176c64c605e264cc0c5ff3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "los_angeles_county_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "lacma-campus-model",
+        "path": "models/lacma-campus-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

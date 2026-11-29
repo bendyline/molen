@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Twin Temples and Doric Peristyle, Cyrene",
+  "seed": "twin_temples_and_doric_peristyle_cyrene",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [91.08725675000001, 77.836584, 95.1622595],
+    "lookAt": [-0.03274324999999978, 2.216584, 0.022259499999999877],
+    "fov": 61
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.twin_temples_and_doric_peristyle_cyrene",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.48341599999999996, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [536, 1.18, 536] },
+          "materialRef": "palette:#ac9d80",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mercedes_benz_stadium",
+  "kind": "static-structure",
+  "title": "Mercedes-Benz Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mercedes_benz_stadium",
+        "output": "assets/places/dn/dn5/mercedes_benz_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:89aaaa3de9e5e8c3451a87953ffea67205f08a19ad9aed174e1cd93553d382d3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mercedes_benz_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mercedes-benz-model",
+        "path": "models/mercedes-benz-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

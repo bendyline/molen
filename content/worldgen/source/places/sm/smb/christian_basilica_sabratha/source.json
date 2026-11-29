@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.christian_basilica_sabratha",
+  "kind": "static-structure",
+  "title": "Christian Basilica, Sabratha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.christian_basilica_sabratha",
+        "output": "assets/places/sm/smb/christian_basilica_sabratha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f4adcf131852da51d69a35703564c90382498fe08313d4d9d386a771b0d3e0d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "christian_basilica_sabratha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "christian-basilica-sabratha-masonry",
+        "path": "models/christian-basilica-sabratha-masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

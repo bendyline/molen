@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.victoria_falls_first_gorge",
+  "kind": "static-structure",
+  "title": "Victoria Falls and the First Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.victoria_falls_first_gorge",
+        "output": "assets/places/ks/ksf/victoria_falls_first_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e36d3f5045290d887f952917f9cfb4d5c86d5cb51ca12fa8fa6d3378ee3f8814"
+      }
+    ],
+    "generators": [
+      {
+        "id": "victoria_falls_first_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

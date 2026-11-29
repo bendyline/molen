@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_giovanni_degli_eremiti",
+  "kind": "static-structure",
+  "title": "San Giovanni degli Eremiti",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_giovanni_degli_eremiti",
+        "output": "assets/places/sq/sqc/san_giovanni_degli_eremiti/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:82bbffe572a5813175d62a916702df3c9e2e59751b8d6937786d0bb35600251c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_giovanni_degli_eremiti",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-giovanni-degli-eremiti-model",
+        "path": "models/san-giovanni-degli-eremiti-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

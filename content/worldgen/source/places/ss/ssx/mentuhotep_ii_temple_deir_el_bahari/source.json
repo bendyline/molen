@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mentuhotep_ii_temple_deir_el_bahari",
+  "kind": "static-structure",
+  "title": "Mortuary Temple of Mentuhotep II",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mentuhotep_ii_temple_deir_el_bahari",
+        "output": "assets/places/ss/ssx/mentuhotep_ii_temple_deir_el_bahari/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b5f514eb4dbf438d49f0a6017d63fa2f437cb70911ee84fa6a7b7c072f5c8cf0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mentuhotep_ii_temple_deir_el_bahari",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mentuhotep-ii-temple-deir-el-bahari-remains-model",
+        "path": "models/mentuhotep-ii-temple-deir-el-bahari-remains-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "id": "san_gimignano_torre_grossa",
+  "planId": "san_gimignano_torre_grossa",
+  "title": "Torre Grossa, San Gimignano",
+  "assetId": "molen.worldgen.structure.san_gimignano_torre_grossa",
+  "category": "tower",
+  "mapFeatureId": "way/182529612",
+  "wikidataId": "Q3995190",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.042922735214,
+    "latitude": 43.467629559076
+  },
+  "visualBrief": "San Gimignano’s 54-metre Torre Grossa stands over Via Costarella with an open stone vault, a limestone shaft and a terracotta-roofed bell shelter above a corbelled terrace.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/spx/san_gimignano_torre_grossa/models/tower.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/550/maps/",
+    "https://visualizzatore.comune.sangimignano.si.it/AttiVisualizzatore/download/allegati/862479?fId=862485&sbustato=true",
+    "https://leggereisitiunesco.it/en/unesco-site/historic-centre-of-san-gimignano",
+    "https://www.openstreetmap.org/way/182529612"
+  ],
+  "geographicProposal": {
+    "id": "san-gimignano-torre-grossa",
+    "title": "Torre Grossa, San Gimignano",
+    "asset": "molen.worldgen.structure.san_gimignano_torre_grossa",
+    "anchor": [
+      11.042922735214,
+      43.467629559076
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 333.5,
+    "bounds": [
+      11.042835844946579,
+      43.4675563343253,
+      11.04301075505342,
+      43.46770326572167
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q3995190",
+      "names": [
+        "Torre Grossa, San Gimignano",
+        "Torre Grossa",
+        "Torre Grossa (San Gimignano)",
+        "Torre del Palazzo Comunale"
+      ],
+      "maxDistance": 9.2
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          3.729726227466017,
+          6.151409389451146
+        ],
+        [
+          -3.3880124021088704,
+          5.238590340130031
+        ],
+        [
+          -5.0200024174991995,
+          5.0938751101493835
+        ],
+        [
+          -4.018186764558777,
+          -6.205054135993123
+        ],
+        [
+          -2.3296426401939243,
+          -5.993546913377941
+        ],
+        [
+          5.1112623292719945,
+          -5.069594378117472
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Retire the exact Torre Grossa footprint while retaining its shared boundaries with the Palazzo Comunale and museum. Preserve the Via Costarella tunnel and paths."
+    },
+    "source": "https://www.openstreetmap.org/way/182529612",
+    "note": "Fit the independent tower footprint exactly and align its open stone passage with the mapped Via Costarella.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d7bfa455cc68233aeff83cd40520d4db97c4656b4f2314a5aa77c6d343f89282"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.97
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.9
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.82
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Dark recessed tower openings",
+        "roughness": 0.77
+      }
+    },
+    "errorMeters": 0.83,
+    "module": "content/worldgen/source/places/sp/spx/san_gimignano_torre_grossa/models/tower.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.97
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.82
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark recessed tower openings",
+            "roughness": 0.77
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.97
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.82
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark recessed tower openings",
+            "roughness": 0.77
+          }
+        },
+        "errorMeters": 0.092
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.97
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.82
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark recessed tower openings",
+            "roughness": 0.77
+          }
+        },
+        "errorMeters": 0.028
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.55,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        26.8,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "medieval-masonry-shaft-and-crown",
+      "position": [
+        32.52112679126529,
+        26,
+        -43.36330605738505
+      ],
+      "lookAt": [
+        0,
+        26.8,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "via-costarella-true-pedestrian-vault",
+      "position": [
+        5.610997851240609,
+        3.64,
+        -14.121940486823092
+      ],
+      "lookAt": [
+        0.7757876419683449,
+        2.67,
+        0.24627938315903558
+      ],
+      "fov": 61
+    },
+    {
+      "name": "reverse-tiled-bell-shelter-and-pinnacle",
+      "position": [
+        -18.68109527865957,
+        48,
+        20.881012408157876
+      ],
+      "lookAt": [
+        -0.41406876807832343,
+        47.7,
+        0.09026103977962821
+      ],
+      "fov": 46
+    },
+    {
+      "name": "corbelled-terrace-and-bronze-bell",
+      "position": [
+        -14.758034118112123,
+        58.5,
+        14.360115910696495
+      ],
+      "lookAt": [
+        0.25806600071338587,
+        48.8,
+        0.031653424392926725
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The tower and pedestrian route match archived map geometry. The exact masonry courses, corbel details and belfry framing use photographic proportions.",
+    "The adjacent Palazzo Comunale, civic museum, collegiate church and interior stair are separate features."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.880044460296631,
+      -1.3200000524520874,
+      -6.6424689292907715
+    ],
+    "max": [
+      5.558772563934326,
+      54.290000915527344,
+      6.63328742980957
+    ]
+  },
+  "size": [
+    11.438817024230957,
+    55.61000096797943,
+    13.275756359100342
+  ],
+  "mesh": {
+    "triangles": 10920,
+    "vertices": 22856,
+    "materials": 7,
+    "bytes": 958088,
+    "sha256": "sha256:8dfcd00aa0760f667cf63a2b6a113f71e1eaf11a9cf0c3c5ac28d95a1975b51f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

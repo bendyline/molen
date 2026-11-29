@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sant_feliu_de_barruera",
+  "kind": "static-structure",
+  "title": "Sant Feliu de Barruera",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sant_feliu_de_barruera",
+        "output": "assets/places/sp/sp8/sant_feliu_de_barruera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e82871c95e0b238e0471481631f02cef23b8caa7595b014ae9692234f0e808b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sant_feliu_de_barruera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sant-feliu-de-barruera-model",
+        "path": "models/sant-feliu-de-barruera-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

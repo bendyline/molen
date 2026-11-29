@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_our_lady_of_the_rosary_goa",
+  "kind": "static-structure",
+  "title": "Church of Our Lady of the Rosary, Old Goa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_our_lady_of_the_rosary_goa",
+        "output": "assets/places/td/tdu/church_of_our_lady_of_the_rosary_goa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4e3043f1606e4656b0627a4c00875e0f5a6259e0296a43e271eacde84f9575ba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_our_lady_of_the_rosary_goa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "old-goa-model",
+        "path": "models/old-goa-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,461 @@
+{
+  "id": "ruins_of_leon_viejo",
+  "planId": "ruins_of_leon_viejo",
+  "title": "Ruins of León Viejo",
+  "assetId": "molen.worldgen.structure.ruins_of_leon_viejo",
+  "category": "ruins",
+  "mapFeatureId": "relation/18344582",
+  "wikidataId": "Q1422898",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -86.616336,
+    "latitude": 12.40047
+  },
+  "visualBrief": "The exposed brick and stone foundations of León Viejo, including the cathedral, church and convent of La Merced, the Foundry and the mapped civic and residential wall traces.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d4/d44/ruins_of_leon_viejo/models/leon-viejo-exposed-masonry-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/613/",
+    "https://www.openstreetmap.org/relation/18344582"
+  ],
+  "geographicProposal": {
+    "id": "ruins-of-leon-viejo",
+    "title": "Ruins of León Viejo",
+    "asset": "molen.worldgen.structure.ruins_of_leon_viejo",
+    "anchor": [
+      -86.616336,
+      12.40047
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 57.822221,
+    "bounds": [
+      -86.61953749546154,
+      12.397939850656417,
+      -86.61533050453596,
+      12.402819272228344
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1422898",
+      "names": [
+        "Ruins of León Viejo",
+        "León Viejo",
+        "Ruinas de León Viejo",
+        "León de Nagrando"
+      ],
+      "maxDistance": 421
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -284.776752,
+          -259.52029
+        ],
+        [
+          -321.459711,
+          -117.598148
+        ],
+        [
+          -346.074477,
+          -22.330698
+        ],
+        [
+          -228.230198,
+          24.879896
+        ],
+        [
+          -250.637898,
+          183.309226
+        ],
+        [
+          -219.130127,
+          198.181413
+        ],
+        [
+          -226.088365,
+          276.727802
+        ],
+        [
+          -74.692333,
+          279.655477
+        ],
+        [
+          68.353813,
+          -37.013754
+        ],
+        [
+          94.675522,
+          -96.747931
+        ],
+        [
+          107.319945,
+          -125.457337
+        ],
+        [
+          0.53274,
+          -193.407128
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -11.763771,
+            -122.440566
+          ],
+          [
+            8.795647,
+            -120.336619
+          ],
+          [
+            5.46874,
+            -87.842343
+          ],
+          [
+            -15.090678,
+            -89.946288
+          ]
+        ],
+        [
+          [
+            -96.012808,
+            157.371937
+          ],
+          [
+            -82.531223,
+            158.963797
+          ],
+          [
+            -85.020967,
+            180.170036
+          ],
+          [
+            -98.513425,
+            178.578177
+          ]
+        ],
+        [
+          [
+            -121.508226,
+            231.198529
+          ],
+          [
+            -100.655258,
+            233.00189
+          ],
+          [
+            -103.166747,
+            262.111689
+          ],
+          [
+            -124.019715,
+            260.319461
+          ]
+        ],
+        [
+          [
+            -180.751097,
+            118.332377
+          ],
+          [
+            -162.442234,
+            119.044819
+          ],
+          [
+            -164.366622,
+            168.726462
+          ],
+          [
+            -182.686357,
+            168.014021
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/relation/18344582",
+    "note": "The visible protected roofs and low masonry follow mapped marks for the cathedral, La Merced, the foundry, the cabildo and houses across the open grounds.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:03bff98a801910d41fd58502f8792d669dcb00210e3aafc79e7f4ee9f9a3c20f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.98
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.97
+      },
+      "wash": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "cover": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.93
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.89,
+        "metallic": 0.12
+      },
+      "dust": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 3.4,
+    "module": "content/worldgen/source/places/d4/d44/ruins_of_leon_viejo/models/leon-viejo-exposed-masonry-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.97
+          },
+          "wash": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "cover": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.89,
+            "metallic": 0.12
+          },
+          "dust": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.85
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.97
+          },
+          "wash": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "cover": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.89,
+            "metallic": 0.12
+          },
+          "dust": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.26
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.97
+          },
+          "wash": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "cover": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.89,
+            "metallic": 0.12
+          },
+          "dust": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.071
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -107,
+        -1.2158540000000002,
+        -8
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "cathedral-cover-and-nave-piers",
+      "position": [
+        -39,
+        4,
+        -135
+      ],
+      "lookAt": [
+        0,
+        -0.6,
+        -108
+      ],
+      "fov": 65
+    },
+    {
+      "name": "la-merced-shelter-and-convent",
+      "position": [
+        -56,
+        11,
+        183
+      ],
+      "lookAt": [
+        -95,
+        0.7,
+        176
+      ],
+      "fov": 61
+    },
+    {
+      "name": "foundry-and-open-cell-walls",
+      "position": [
+        -111,
+        8,
+        25
+      ],
+      "lookAt": [
+        -87,
+        0.9,
+        -18
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "Wall heights, cover trusses and the spacing of isolated nave piers use photograph-based estimates. Unexcavated remains and the historic town above the surviving walls are outside this reconstruction."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -321.4915466308594,
+      -5.694375991821289,
+      -170.33926391601562
+    ],
+    "max": [
+      68.15038299560547,
+      5.177891254425049,
+      262.4056091308594
+    ]
+  },
+  "size": [
+    389.64192962646484,
+    10.872267246246338,
+    432.744873046875
+  ],
+  "mesh": {
+    "triangles": 14828,
+    "vertices": 29660,
+    "materials": 6,
+    "bytes": 1249552,
+    "sha256": "sha256:f9cc79ec6d8f18913c4b6ac9270572645bdaec30a092a329f0ea24ae424e000b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

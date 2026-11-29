@@ -1,13 +1,361 @@
 {
+  "id": "c15_akashi_kaikyo_bridge",
   "planId": "C15",
-  "id": "molen.worldgen.structure.c15_akashi_kaikyo_bridge",
   "title": "Akashi Kaikyō Bridge",
-  "visualBrief": "Long suspension",
-  "size": [
-    2000,
-    170,
-    33
+  "assetId": "molen.worldgen.structure.c15_akashi_kaikyo_bridge",
+  "category": "bridge",
+  "mapFeatureId": "way/undefined",
+  "wikidataId": "Q208640",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.0205,
+    "latitude": 34.6162
+  },
+  "visualBrief": "The long sea crossing has two pale portal towers with diagonal bracing, a stiffening truss and long suspension catenaries.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn0/c15_akashi_kaikyo_bridge/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://build.protomaps.com/20261128.pmtiles",
+    "https://build.protomaps.com/20261128.pmtiles"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "c15-akashi-kaikyo-bridge",
+    "title": "Akashi Kaikyō Bridge",
+    "asset": "molen.worldgen.structure.c15_akashi_kaikyo_bridge",
+    "anchor": [
+      135.0205,
+      34.6162
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      135.00791346194708,
+      34.6017872245816,
+      135.03294651837555,
+      34.63069431632607
+    ],
+    "minLevel": 12,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q208640",
+      "names": [
+        "Akashi Kaikyō Bridge"
+      ],
+      "maxDistance": 150
+    },
+    "replaceRoads": {
+      "length": 3911,
+      "width": 35.5,
+      "outline": [
+        [
+          -1151.093594,
+          1581.031249
+        ],
+        [
+          1108.022101,
+          -1611.509632
+        ],
+        [
+          1138.265937,
+          -1590.108396
+        ],
+        [
+          -1120.849758,
+          1602.432485
+        ]
+      ],
+      "deckHeight": 68,
+      "bridgeFeatureIds": [
+        26809178
+      ]
+    },
+    "source": "https://build.protomaps.com/20261128.pmtiles",
+    "note": "Deck geometry follows the archived Protomaps centerline. Approximate elevations are recorded in the editable site profile.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:fd1db4584d12a834b41c1ee9f695c6b176561a11581f22619263551299aeeae4"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.34
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "paving": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.87
+      },
+      "stripe": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.11
+      }
+    },
+    "errorMeters": 10,
+    "module": "content/worldgen/source/places/xn/xn0/c15_akashi_kaikyo_bridge/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 2.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.76
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.25
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -6.413828499999909,
+        68,
+        -4.538573499999984
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3169.8922565838784,
+        1025.07,
+        1668.151803216244
+      ],
+      "lookAt": [
+        -6.413828499999909,
+        82.07,
+        -4.538573499999984
+      ],
+      "fov": 48
+    },
+    {
+      "name": "span-detail",
+      "position": [
+        1127.478663968875,
+        180.63,
+        56.64007847029683
+      ],
+      "lookAt": [
+        -6.413828499999909,
+        90.56,
+        -4.538573499999984
+      ],
+      "fov": 52
+    },
+    {
+      "name": "deck-level",
+      "position": [
+        -188.72552329100057,
+        77,
+        869.239761131114
+      ],
+      "lookAt": [
+        -6.413828499999909,
+        69.45,
+        -4.538573499999984
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Bridge architecture and alignment are modeled at landmark scale. Entry grades and clearance heights are approximate and the asset represents a fixed span."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1150.4609375,
+      -3,
+      -1611.06201171875
+    ],
+    "max": [
+      1137.63330078125,
+      278.4953918457031,
+      1601.98486328125
+    ]
+  },
+  "size": [
+    2288.09423828125,
+    281.4953918457031,
+    3213.046875
+  ],
+  "mesh": {
+    "triangles": 8120,
+    "vertices": 17596,
+    "materials": 4,
+    "bytes": 733700,
+    "sha256": "sha256:6a5b7934c1ab8342ee18da94edaa07e8b16d007112e2f237b4c71138df930e1f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
 }

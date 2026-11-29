@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.383_madison_avenue",
+  "kind": "static-structure",
+  "title": "383 Madison Avenue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.383_madison_avenue",
+        "output": "assets/places/dr/dr5/383_madison_avenue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a7599554849f7d63fbcb9d9fa973a25b8d4245883923e954e738c52e5a681eb4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "383_madison_avenue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "madison-avenue-octagon-and-glass-crown-model",
+        "path": "models/madison-avenue-octagon-and-glass-crown-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

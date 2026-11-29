@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cameron_gallery_tsarskoye_selo",
+  "kind": "static-structure",
+  "title": "Cameron Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cameron_gallery_tsarskoye_selo",
+        "output": "assets/places/ud/udt/cameron_gallery_tsarskoye_selo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bce3a1aa7aa5854a549d71ced48352e3ce0cca275450acf73864f56a56744515"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cameron_gallery_tsarskoye_selo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cameron-gallery-tsarskoye-selo-model",
+        "path": "models/cameron-gallery-tsarskoye-selo-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

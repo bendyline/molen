@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chuson_ji_temple",
+  "kind": "static-structure",
+  "title": "Chūson-ji Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chuson_ji_temple",
+        "output": "assets/places/xn/xnu/chuson_ji_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:68010975d26899266e4a79306cb3134a85bbac3b9ac1e0a061632e4ab22742d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chuson_ji_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hiraizumi-timber-halls-model",
+        "path": "models/hiraizumi-timber-halls-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

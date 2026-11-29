@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.levoca_pracharen_bastion",
+  "kind": "static-structure",
+  "title": "Pracháreň Bastion, Levoča",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.levoca_pracharen_bastion",
+        "output": "assets/places/u2/u2w/levoca_pracharen_bastion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:045f15e28009055f39637fdd2bbe788474fd64e38b8c2c843c452506d3d1836d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "levoca_pracharen_bastion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "levoca-pracharen-bastion-model",
+        "path": "models/levoca-pracharen-bastion-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

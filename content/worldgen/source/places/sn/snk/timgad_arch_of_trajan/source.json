@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.timgad_arch_of_trajan",
+  "kind": "static-structure",
+  "title": "Arch of Trajan at Timgad",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.timgad_arch_of_trajan",
+        "output": "assets/places/sn/snk/timgad_arch_of_trajan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a52004c0b60981b21ff5f9f2527ae07ad9497274ea3fdea21d91058966165015"
+      }
+    ],
+    "generators": [
+      {
+        "id": "timgad_arch_of_trajan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shirley_heights_officers_quarters_antigua",
+  "kind": "static-structure",
+  "title": "Shirley Heights Officers’ Quarters",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shirley_heights_officers_quarters_antigua",
+        "output": "assets/places/de/deh/shirley_heights_officers_quarters_antigua/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a5828db886d5d54e48a67d15a43dbe223b9af1b5cdcac20ff0e25398078a038"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shirley_heights_officers_quarters_antigua",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "shirley-heights-officers-quarters-antigua-coastal-model",
+        "path": "models/shirley-heights-officers-quarters-antigua-coastal-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

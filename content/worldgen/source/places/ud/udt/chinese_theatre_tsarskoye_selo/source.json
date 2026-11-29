@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chinese_theatre_tsarskoye_selo",
+  "kind": "static-structure",
+  "title": "Chinese Theatre, Tsarskoye Selo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chinese_theatre_tsarskoye_selo",
+        "output": "assets/places/ud/udt/chinese_theatre_tsarskoye_selo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11e98b8ed9d1f816746f3d9e132c515c9fe8524d59a1a797f11eb18a4df5cd39"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chinese_theatre_tsarskoye_selo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chinese-theatre-tsarskoye-selo-model",
+        "path": "models/chinese-theatre-tsarskoye-selo-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

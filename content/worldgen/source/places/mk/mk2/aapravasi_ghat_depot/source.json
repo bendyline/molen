@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aapravasi_ghat_depot",
+  "kind": "static-structure",
+  "title": "Aapravasi Ghat Immigration Depot",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aapravasi_ghat_depot",
+        "output": "assets/places/mk/mk2/aapravasi_ghat_depot/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0fa2330761c81c09e0d6cb36657e066bbcf259cf76586417afd5704e23cd52cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aapravasi_ghat_depot",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

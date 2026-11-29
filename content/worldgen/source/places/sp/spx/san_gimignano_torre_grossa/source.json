@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_gimignano_torre_grossa",
+  "kind": "static-structure",
+  "title": "Torre Grossa, San Gimignano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_gimignano_torre_grossa",
+        "output": "assets/places/sp/spx/san_gimignano_torre_grossa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8dfcd00aa0760f667cf63a2b6a113f71e1eaf11a9cf0c3c5ac28d95a1975b51f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_gimignano_torre_grossa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "tower",
+        "path": "models/tower.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

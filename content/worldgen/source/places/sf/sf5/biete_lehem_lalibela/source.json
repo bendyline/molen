@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.biete_lehem_lalibela",
+  "kind": "static-structure",
+  "title": "Biete Lehem",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.biete_lehem_lalibela",
+        "output": "assets/places/sf/sf5/biete_lehem_lalibela/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a8912046568319c3ad96b6234574b63313d343efb101970534996131db5f7de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "biete_lehem_lalibela",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "biete-lehem-lalibela-rock-cut-model",
+        "path": "models/biete-lehem-lalibela-rock-cut-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

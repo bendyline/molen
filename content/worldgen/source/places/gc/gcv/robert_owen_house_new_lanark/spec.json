@@ -1,0 +1,387 @@
+{
+  "id": "robert_owen_house_new_lanark",
+  "planId": "robert_owen_house_new_lanark",
+  "title": "Robert Owen’s House",
+  "assetId": "molen.worldgen.structure.robert_owen_house_new_lanark",
+  "category": "residential",
+  "mapFeatureId": "way/59197838",
+  "wikidataId": "Q17571748",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.78163265,
+    "latitude": 55.66391935
+  },
+  "visualBrief": "The detached three-bay Georgian house at New Lanark has warm rubble sandstone, pale dressed corners, white twelve-pane sashes, a central stone stair and canted dormers in a slate roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcv/robert_owen_house_new_lanark/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/429/",
+    "https://newlanark.org/your-visit/what-to-see/robert-owens-house/",
+    "https://portal.historicenvironment.scot/apex/f?p=1505:300:::::VIEWTYPE,VIEWREF:designation,LB37047",
+    "https://www.openstreetmap.org/way/59197838"
+  ],
+  "geographicProposal": {
+    "id": "robert-owen-house-new-lanark",
+    "title": "Robert Owen’s House",
+    "asset": "molen.worldgen.structure.robert_owen_house_new_lanark",
+    "anchor": [
+      -3.78163265,
+      55.66391935
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 132.9,
+    "bounds": [
+      -3.7818172152221186,
+      55.66381219047459,
+      -3.7814690953399035,
+      55.664003512231794
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q17571748",
+      "names": [
+        "Robert Owen’s House",
+        "Robert Owen's House",
+        "Robert Owen's House New Lanark",
+        "Robert Owen House, New Lanark",
+        "1 and 3 Rosedale Street"
+      ],
+      "maxDistance": 14
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.72026783,
+          -6.81832415
+        ],
+        [
+          7.70739032,
+          -0.92951785
+        ],
+        [
+          7.43111727,
+          -0.39518421
+        ],
+        [
+          3.72026783,
+          6.81831347
+        ],
+        [
+          -7.70111139,
+          0.9406496
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The exact named detached house footprint in OSM and matching PMTiles building."
+    },
+    "source": "https://www.openstreetmap.org/way/59197838",
+    "note": "The detached museum house replaces the named building at OSM 59197838. The southwest garden façade, uphill street wall, and stair align to the rotated footprint. The neighboring row, bank paths and slope remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f82b2032438a200f54ad83c141398375edfa356b84530c223359b932e3487f13"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.92
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.86
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.87
+      },
+      "sash": {
+        "slot": "window",
+        "graph": "wood_plain",
+        "roughness": 0.74
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Shaded sash glass",
+        "roughness": 0.34,
+        "metallic": 0.06
+      }
+    },
+    "errorMeters": 0.72,
+    "module": "content/worldgen/source/places/gc/gcv/robert_owen_house_new_lanark/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.86
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.87
+          },
+          "sash": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.74
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Shaded sash glass",
+            "roughness": 0.34,
+            "metallic": 0.06
+          }
+        },
+        "errorMeters": 0.28
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.86
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.87
+          },
+          "sash": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.74
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Shaded sash glass",
+            "roughness": 0.34,
+            "metallic": 0.06
+          }
+        },
+        "errorMeters": 0.094
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.86
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.87
+          },
+          "sash": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.74
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Shaded sash glass",
+            "roughness": 0.34,
+            "metallic": 0.06
+          }
+        },
+        "errorMeters": 0.031
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 132.9,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.9,
+        0.5
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden-facade",
+      "position": [
+        -18.694097474,
+        7.8,
+        10.953571207000001
+      ],
+      "lookAt": [
+        0.1155591541,
+        4.85,
+        0.0595489882
+      ],
+      "fov": 55
+    },
+    {
+      "name": "stair-and-sashes",
+      "position": [
+        1.0947637930000003,
+        3.4,
+        12.938759336
+      ],
+      "lookAt": [
+        -1.7003001599999998,
+        3.36,
+        3.7361717649999995
+      ],
+      "fov": 56
+    },
+    {
+      "name": "street-and-slate",
+      "position": [
+        16.692204113,
+        9.9,
+        -8.160289439
+      ],
+      "lookAt": [
+        0.22903457,
+        5.3,
+        -0.444458285
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "The model covers the historic exterior of the house museum. The adjacent properties, terrace walls and garden are separate.",
+    "Rear masonry and stair-window proportions follow the listing description. Vertical dimensions and ground levels are estimated from photos and Terrarium."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.997889041900635,
+      -1.6399999856948853,
+      -7.196916103363037
+    ],
+    "max": [
+      7.994257926940918,
+      12.020000457763672,
+      7.551445007324219
+    ]
+  },
+  "size": [
+    15.992146968841553,
+    13.660000443458557,
+    14.748361110687256
+  ],
+  "mesh": {
+    "triangles": 5418,
+    "vertices": 10846,
+    "materials": 7,
+    "bytes": 459708,
+    "sha256": "sha256:84ae2546980d9c5362dcde4fe3b849869242da69634e494a60e6b1fdebee1bad"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

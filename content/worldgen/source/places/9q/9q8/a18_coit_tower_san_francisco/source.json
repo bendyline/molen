@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.a18_coit_tower_san_francisco",
         "output": "assets/places/9q/9q8/a18_coit_tower_san_francisco/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:fb99db6d841b95958f26a3d897b8cf64d4341a18f76273e7288c2c095244f5c7"
+        "sha256": "sha256:2727b749ba4be61f4ec74246db837bc41d04a9b3a4a80ec63e36c67bd683f5cc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "a18_coit_tower_san_francisco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

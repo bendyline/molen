@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.voronet_monastery",
+  "kind": "static-structure",
+  "title": "Voroneț Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.voronet_monastery",
+        "output": "assets/places/u8/u86/voronet_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8a11e17deab7c6b0452c6895c4c62e336e24f1cf5f21d6ae90ac73d203d5c70"
+      }
+    ],
+    "generators": [
+      {
+        "id": "voronet_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "voronet-monastery-blue-fresco-and-timber-roof-model",
+        "path": "models/voronet-monastery-blue-fresco-and-timber-roof-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

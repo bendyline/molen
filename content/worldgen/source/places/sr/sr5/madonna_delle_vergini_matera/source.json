@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.madonna_delle_vergini_matera",
+  "kind": "static-structure",
+  "title": "Madonna delle Vergini",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.madonna_delle_vergini_matera",
+        "output": "assets/places/sr/sr5/madonna_delle_vergini_matera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:14e51190a2f4844250945a6827299eefad1f59c5ef26074a744d23adf7d4a744"
+      }
+    ],
+    "generators": [
+      {
+        "id": "madonna_delle_vergini_matera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "madonna-delle-vergini-matera-limestone-model",
+        "path": "models/madonna-delle-vergini-matera-limestone-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

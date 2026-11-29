@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tsitsernakaberd_memorial",
+  "kind": "static-structure",
+  "title": "Tsitsernakaberd Memorial",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tsitsernakaberd_memorial",
+        "output": "assets/places/sz/szp/tsitsernakaberd_memorial/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b61a97f1d4d7dc2e9bd3323a1cc202744393e6344f5c8f4f1192ca8b48005706"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tsitsernakaberd_memorial",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "tsitsernakaberd-model",
+        "path": "models/tsitsernakaberd-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

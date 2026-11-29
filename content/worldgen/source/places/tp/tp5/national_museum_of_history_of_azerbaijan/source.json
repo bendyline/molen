@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_history_of_azerbaijan",
+  "kind": "static-structure",
+  "title": "National Museum of History of Azerbaijan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_history_of_azerbaijan",
+        "output": "assets/places/tp/tp5/national_museum_of_history_of_azerbaijan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d79e04c1fe1f7f78b45340cef730b2ebf28aa550a00f5906b6e995bfdd0d2b48"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_history_of_azerbaijan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "azer-history-model",
+        "path": "models/azer-history-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

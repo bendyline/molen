@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thimlich_ohinga_archaeological_site",
+  "kind": "static-structure",
+  "title": "Thimlich Ohinga Archaeological Site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thimlich_ohinga_archaeological_site",
+        "output": "assets/places/kz/kzb/thimlich_ohinga_archaeological_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd2bb8df5a1900461824f1acc16ee629e627b92dd4f9a0e8039fd6f1af99905f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "thimlich_ohinga_archaeological_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "thimlich-ohinga-four-dry-stone-enclosures-model",
+        "path": "models/thimlich-ohinga-four-dry-stone-enclosures-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

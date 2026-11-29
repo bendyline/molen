@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spis_northern_gate",
+  "kind": "static-structure",
+  "title": "Northern Gate, Spišská Kapitula",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spis_northern_gate",
+        "output": "assets/places/u2/u2w/spis_northern_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3516a422ab4d9a1b70dbd3b09c02a46f93add0ad9be6e4c56aa77aca6ed9d1a8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spis_northern_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "spis-northern-gate-fortified-town-model",
+        "path": "models/spis-northern-gate-fortified-town-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

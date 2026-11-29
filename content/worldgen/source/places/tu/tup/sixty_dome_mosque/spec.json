@@ -1,0 +1,304 @@
+{
+  "id": "sixty_dome_mosque",
+  "planId": "sixty_dome_mosque",
+  "title": "Sixty Dome Mosque",
+  "assetId": "molen.worldgen.structure.sixty_dome_mosque",
+  "category": "mosque",
+  "mapFeatureId": "way/447800259",
+  "wikidataId": "Q2834259",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 89.7418215,
+    "latitude": 22.67450085
+  },
+  "visualBrief": "Historic brick prayer hall with eleven recessed east arches, seven bays along each side, four domed corner towers and a roof of seventy low domes around seven central chauchala vaults.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tu/tup/sixty_dome_mosque/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/321/",
+    "https://whc.unesco.org/document/162466",
+    "https://www.cyark.org/projects/Mosque-City-of-Bagerhat/overview",
+    "https://commons.wikimedia.org/wiki/File:1._%E0%A6%B7%E0%A6%BE%E0%A6%9F_%E0%A6%97%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A7%81%E0%A6%9C_%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sixty_domed_mosque_of_bagerhat.jpg",
+    "https://www.openstreetmap.org/way/447800259"
+  ],
+  "geographicProposal": {
+    "id": "sixty-dome-mosque",
+    "title": "Sixty Dome Mosque",
+    "asset": "molen.worldgen.structure.sixty_dome_mosque",
+    "anchor": [
+      89.7418215,
+      22.67450085
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 9,
+    "bounds": [
+      89.74161562875581,
+      22.674244634832213,
+      89.74202737124419,
+      22.674757065581012
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2834259",
+      "names": [
+        "Sixty Dome Mosque",
+        "Shait-Gumbad Mosque",
+        "Shat Gambuj Mosque",
+        "Sixty Dom Mosque",
+        "ষাট গম্বুজ মসজিদ"
+      ],
+      "maxDistance": 60
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -14.236379,
+          -26.521892
+        ],
+        [
+          19.146184,
+          -23.226829
+        ],
+        [
+          14.236379,
+          26.521846
+        ],
+        [
+          -19.146184,
+          23.226794
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Suppress the generic mapped mosque hall only. Leave the separate perimeter entrance and neighboring buildings in place."
+    },
+    "source": "https://www.openstreetmap.org/way/447800259",
+    "note": "The eastern prayer hall facade faces the mapped approach. Anchor, footprint and axes come from OpenStreetMap way 447800259 and the matching Protomaps feature.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ca11025efb2c6b3387c41eb4f9d9a39224ffc515766d25bc5ba2d3fcef865f48"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.89
+      },
+      "mold": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.86
+      },
+      "cap": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "shadow": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.65,
+    "module": "content/worldgen/source/places/tu/tup/sixty_dome_mosque/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.89
+          },
+          "mold": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.86
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "shadow": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.74
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.89
+          },
+          "mold": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.86
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "shadow": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.89
+          },
+          "mold": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.86
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "shadow": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.075
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4,
+        0
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        65,
+        32,
+        39
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "east-arcade",
+      "position": [
+        43,
+        6.1,
+        -25
+      ],
+      "lookAt": [
+        0,
+        3.65,
+        -3
+      ],
+      "fov": 58
+    },
+    {
+      "name": "domes-and-chauchala",
+      "position": [
+        22,
+        36,
+        18
+      ],
+      "lookAt": [
+        0,
+        6.5,
+        0
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "Exterior reconstruction with recessed openings. Decorative terracotta and historical interiors are outside this scope.",
+    "Exterior footprint and east orientation follow the mapped hall. Dome and tower heights come from photographed proportions.",
+    "The World Viewer placement capture uses flat terrain. The modeled foundation datum comes from the Terrarium estimate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.421323776245117,
+      -1.350000023841858,
+      -26.868511199951172
+    ],
+    "max": [
+      19.699724197387695,
+      10.25,
+      27.14691162109375
+    ]
+  },
+  "size": [
+    39.12104797363281,
+    11.600000023841858,
+    54.01542282104492
+  ],
+  "mesh": {
+    "triangles": 27115,
+    "vertices": 55283,
+    "materials": 4,
+    "bytes": 2318488,
+    "sha256": "sha256:a9cf95c8d56a00464906d0351064cdd52e0dc8d483d5e280a0c66c7f0f2bbbc0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

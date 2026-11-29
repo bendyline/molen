@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kadriorg_palace",
+  "kind": "static-structure",
+  "title": "Kadriorg Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kadriorg_palace",
+        "output": "assets/places/ud/ud9/kadriorg_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4fd966b229a44c0fb3553920fdf9ddfe194fb24f47ecaa5c1f5b933643ec82a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kadriorg_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "kadriorg-palace-pink-baroque-and-copper-roofs-model",
+        "path": "models/kadriorg-palace-pink-baroque-and-copper-roofs-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

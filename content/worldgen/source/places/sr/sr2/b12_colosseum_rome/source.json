@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b12_colosseum_rome",
         "output": "assets/places/sr/sr2/b12_colosseum_rome/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:7a07a406517a18b38469e0183e33be0b5024f3bd2ef99cc502dbbe38d15600f3"
+        "sha256": "sha256:1e33883d77fa4584aad25f22b6159b2f3395d85f9415dd110f497df21972b692"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b12_colosseum_rome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

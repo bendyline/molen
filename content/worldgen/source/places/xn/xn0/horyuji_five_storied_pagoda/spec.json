@@ -1,0 +1,347 @@
+{
+  "id": "horyuji_five_storied_pagoda",
+  "planId": "horyuji_five_storied_pagoda",
+  "title": "Hōryū-ji Five-Storied Pagoda",
+  "assetId": "molen.worldgen.structure.horyuji_five_storied_pagoda",
+  "category": "temple",
+  "mapFeatureId": "way/43549771",
+  "wikidataId": "Q107020505",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.73411215,
+    "latitude": 34.61422345
+  },
+  "visualBrief": "Hōryū-ji’s five-story timber pagoda rises above a low stone platform. Diminishing swept tile eaves, muted vermilion railings and white plaster panels lead from the skirt canopy to a slender nine-ring finial.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn0/horyuji_five_storied_pagoda/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/660/",
+    "https://www.pref.nara.lg.jp/n037/71423.html",
+    "https://japanheritage.jp/nara/heritage/horyuji/five-storied-pagoda",
+    "https://www.openstreetmap.org/way/43549771"
+  ],
+  "geographicProposal": {
+    "id": "horyuji-five-storied-pagoda",
+    "title": "Hōryū-ji Five-Storied Pagoda",
+    "asset": "molen.worldgen.structure.horyuji_five_storied_pagoda",
+    "anchor": [
+      135.73411215,
+      34.61422345
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 63.36,
+    "bounds": [
+      135.73400616961533,
+      34.61413043428849,
+      135.73421813038468,
+      34.614316465779325
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q107020505",
+      "names": [
+        "Hōryū-ji Five-Storied Pagoda",
+        "Five-storied pagoda",
+        "五重塔",
+        "Horyuji Five-Storied Pagoda"
+      ],
+      "maxDistance": 9
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.709438133984804,
+          -6.406438913661987
+        ],
+        [
+          -5.5289909821003675,
+          8.35452400939539
+        ],
+        [
+          7.709438135847449,
+          6.4064344759099185
+        ],
+        [
+          6.591729935258627,
+          -1.1410248489119112
+        ],
+        [
+          5.528990987688303,
+          -8.354531559161842
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replaces the independent pagoda envelope only. The Golden Hall, cloister, pathways and walls retain their own map geometry."
+    },
+    "source": "https://www.openstreetmap.org/way/43549771",
+    "note": "Substitutes one pagoda and its attached stone stair platform, preserving adjacent temple buildings, courtyard surface and host terrain.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:242febed0269ba9a526dce7dc4f7d5a13ba035d1022119d14a5770eeea499510"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.89
+      },
+      "wood": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.94
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.98
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.86
+      }
+    },
+    "errorMeters": 0.7,
+    "module": "content/worldgen/source/places/xn/xn0/horyuji_five_storied_pagoda/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.89
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.98
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.89
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.98
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.89
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.98
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.26,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        16.2,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "five-curved-eaves-and-bronze-finial",
+      "position": [
+        -37.15516148881856,
+        19,
+        42.866000218586
+      ],
+      "lookAt": [
+        0,
+        16.2,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-stairs-and-ground-floor-grilles",
+      "position": [
+        12.775424151411912,
+        2.65,
+        11.260041640754325
+      ],
+      "lookAt": [
+        0.20382095961406954,
+        4.2,
+        1.3850837579085244
+      ],
+      "fov": 52
+    },
+    {
+      "name": "tile-ridges-and-nine-ring-spire",
+      "position": [
+        13.354559866498008,
+        25.8,
+        -19.14825659876431
+      ],
+      "lookAt": [
+        0,
+        25.42,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "northwest-balustrades-and-bracket-set",
+      "position": [
+        -24.998261960633595,
+        10.4,
+        -25.63370630532268
+      ],
+      "lookAt": [
+        -0.9893455413632318,
+        13.9,
+        0.1455863997243354
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The bottom eaves follow a native and archived footprint traced from orthographic imagery. Foundation datum is chosen against mixed open-ground DEM samples, and upper tier shape and spacing are interpreted from exterior photographs.",
+    "The five primary roof tiers and short ground-floor canopy are distinct. The Golden Hall, cloister, gates and interior tableaux remain independent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.795724391937256,
+      -0.9200000166893005,
+      -8.424171447753906
+    ],
+    "max": [
+      7.795724391937256,
+      33.36000061035156,
+      8.424171447753906
+    ]
+  },
+  "size": [
+    15.591448783874512,
+    34.28000062704086,
+    16.848342895507812
+  ],
+  "mesh": {
+    "triangles": 62004,
+    "vertices": 155032,
+    "materials": 5,
+    "bytes": 6328624,
+    "sha256": "sha256:4df1b2db641ccb56b26ae7bfa0a7042312a0021b4806e5ad5c3eceaedfa53655"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

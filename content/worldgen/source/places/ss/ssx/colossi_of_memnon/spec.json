@@ -1,0 +1,271 @@
+{
+  "id": "colossi_of_memnon",
+  "planId": "colossi_of_memnon",
+  "title": "Colossi of Memnon",
+  "assetId": "molen.worldgen.structure.colossi_of_memnon",
+  "category": "landmark",
+  "collectionId": "theban_necropolis",
+  "mapFeatureId": "way/115780911",
+  "wikidataId": "Q750209",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.6104,
+    "latitude": 25.72042
+  },
+  "visualBrief": "Two distinct seated quartzite Colossi of Memnon on separate eroded plinths, with hands resting on their knees, surviving attendant figures, and the north colossus’s later repair courses.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ss/ssx/colossi_of_memnon/models/colossi-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/87/",
+    "https://commons.wikimedia.org/wiki/File:Colossi_of_Memnon%2C_Luxor%2C_Egypt.jpg",
+    "https://www.openstreetmap.org/way/115780911"
+  ],
+  "geographicProposal": {
+    "id": "colossi-of-memnon",
+    "title": "Colossi of Memnon",
+    "asset": "molen.worldgen.structure.colossi_of_memnon",
+    "anchor": [
+      32.6104,
+      25.72042
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 79.607995,
+    "bounds": [
+      32.61016985787741,
+      25.720215834697974,
+      32.61071364212564,
+      25.720782665279906
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q750209",
+      "names": [
+        "Colossi of Memnon",
+        "Memnon Colossi",
+        "Memnonkolosse",
+        "عملاق ممنون"
+      ],
+      "maxDistance": 45
+    },
+    "source": "https://www.openstreetmap.org/way/115780911",
+    "note": "The mapped monument and two sculpture nodes identify the pair. The model uses the two visible plinth centers and their southeast-facing alignment from the map-registered aerial image, plus individual Terrarium ground samples. The adjacent road and architectural remains keep their mapped positions.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0cec80c5135f38d6afef9d6ae5bafd2466fb3321182f9a321ca02266a41f5134"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "quartzite": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "repair": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "fracture": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 2.5,
+    "module": "content/worldgen/source/places/ss/ssx/colossi_of_memnon/models/colossi-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "quartzite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "repair": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "fracture": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.74
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "quartzite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "repair": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "fracture": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "quartzite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "repair": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "fracture": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.055
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        8.897025,
+        8,
+        -6.593618
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "paired-colossi-and-open-forecourt",
+      "position": [
+        60.310725,
+        8,
+        15.959234
+      ],
+      "lookAt": [
+        8.897025,
+        8,
+        -6.593618
+      ],
+      "fov": 49
+    },
+    {
+      "name": "south-monolith-and-attendants",
+      "position": [
+        13.034405,
+        6.5,
+        30.620384
+      ],
+      "lookAt": [
+        3.888043,
+        8.5,
+        3.991753
+      ],
+      "fov": 58
+    },
+    {
+      "name": "north-repair-courses-and-folded-arms",
+      "position": [
+        42.341017,
+        13,
+        -22.887766
+      ],
+      "lookAt": [
+        14.744235,
+        10.2,
+        -16.624576
+      ],
+      "fov": 55
+    },
+    {
+      "name": "plinth-alignment-and-thrones",
+      "position": [
+        -23.648709,
+        41,
+        -54.246266
+      ],
+      "lookAt": [
+        8.897025,
+        6,
+        -6.593618
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The individual stone profiles, eroded surface and remaining reliefs are approximate visual reconstructions. They reproduce the present ruins at exterior scale.",
+    "This asset covers the gateway pair. The rest of the Amenhotep III precinct is a separate site scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2.2432823181152344,
+      -1.490182876586914,
+      -22.851123809814453
+    ],
+    "max": [
+      20.20611572265625,
+      18.258562088012695,
+      9.281030654907227
+    ]
+  },
+  "size": [
+    22.449398040771484,
+    19.74874496459961,
+    32.13215446472168
+  ],
+  "mesh": {
+    "triangles": 23368,
+    "vertices": 70104,
+    "materials": 3,
+    "bytes": 2806676,
+    "sha256": "sha256:03c656c2d820289f3a6277a8176ac8661cbe47503ca271ef86c76d06262e89a7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

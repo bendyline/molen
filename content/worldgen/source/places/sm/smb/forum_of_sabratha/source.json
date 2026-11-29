@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.forum_of_sabratha",
+  "kind": "static-structure",
+  "title": "Forum of Sabratha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.forum_of_sabratha",
+        "output": "assets/places/sm/smb/forum_of_sabratha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:edb59364a53895d24cb2f92d1fd6c4176eb6ff14a27ba327c5a90aafcbe58c2e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "forum_of_sabratha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "forum-of-sabratha-masonry",
+        "path": "models/forum-of-sabratha-masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

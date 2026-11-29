@@ -1,0 +1,317 @@
+{
+  "id": "great_mosque_of_kilwa",
+  "planId": "great_mosque_of_kilwa",
+  "title": "Great Mosque of Kilwa",
+  "assetId": "molen.worldgen.structure.great_mosque_of_kilwa",
+  "category": "religious",
+  "mapFeatureId": "way/682012903",
+  "wikidataId": "Q2035513",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 39.49828795,
+    "latitude": -8.95919625
+  },
+  "visualBrief": "Pale coral-stone walls divide the medieval mosque into an open northern prayer hall and a roofed southern arcade. The surviving pointed arches support clusters of low lime-domes, barrel vaults and broken rim fragments. An angled southwestern annex retains low wall traces.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ky/kyk/great_mosque_of_kilwa/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/144/",
+    "https://www.zamaniproject.org/site-tanzania-kilwa-kisiwani.html",
+    "https://www.archnet.org/sites/3779?media_content_id=1618",
+    "https://www.openstreetmap.org/way/682012903"
+  ],
+  "geographicProposal": {
+    "id": "great-mosque-of-kilwa",
+    "title": "Great Mosque of Kilwa",
+    "asset": "molen.worldgen.structure.great_mosque_of_kilwa",
+    "anchor": [
+      39.49828795,
+      -8.95919625
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 9.67,
+    "bounds": [
+      39.498143808082126,
+      -8.959373457270695,
+      39.498454512980295,
+      -8.958975091344904
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2035513",
+      "names": [
+        "Great Mosque of Kilwa",
+        "Great Mosque",
+        "Great Mosque of Kilwa Kisiwani",
+        "Msikiti Mkuu wa Kilwa"
+      ],
+      "maxDistance": 29
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          8.70344,
+          -10.491861
+        ],
+        [
+          8.868382,
+          -0.461976
+        ],
+        [
+          6.317279,
+          -0.005566
+        ],
+        [
+          6.075364,
+          8.922258
+        ],
+        [
+          -6.91107,
+          10.491863
+        ],
+        [
+          -7.856738,
+          -0.384052
+        ],
+        [
+          -8.868382,
+          -9.378666
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the already-mapped Great Mosque building only. Keep the surrounding archaeology, separately mapped coastal buildings and paths."
+    },
+    "source": "https://www.openstreetmap.org/way/682012903",
+    "note": "The surviving vaulted southern hall follows named OpenStreetMap way 682012903 and its Protomaps footprint. Unroofed walls are aligned to the west wall from the Zamani overhead plan. The site remains one model, replacing only the vaulted hall map extrusion.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:84237c3069288864af4710f905b951a5f8a7764d734582c1a78538be93954353"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "coral": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.91
+      },
+      "plaster": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 1.7,
+    "module": "content/worldgen/source/places/ky/kyk/great_mosque_of_kilwa/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "coral": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "plaster": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.65
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "coral": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "plaster": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "coral": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "plaster": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.065
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 9.67,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.000007901900001883178,
+        2.5,
+        -1.9854512736999974
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "ruin-overview",
+      "position": [
+        24.495174128499997,
+        22,
+        22.8793797047
+      ],
+      "lookAt": [
+        0.7248833871999985,
+        2.1,
+        -2.0423422737999974
+      ],
+      "fov": 49
+    },
+    {
+      "name": "vaulted-aisle",
+      "position": [
+        -3.3827202299000003,
+        1.49,
+        0.534404893100003
+      ],
+      "lookAt": [
+        -4.0033493219,
+        2.56,
+        -7.373500078899998
+      ],
+      "fov": 61
+    },
+    {
+      "name": "open-prayer-hall",
+      "position": [
+        7.956092282199997,
+        6.8,
+        -20.578547760999996
+      ],
+      "lookAt": [
+        -0.963148073000001,
+        2,
+        -11.723018345199995
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "Covers the Great Mosque and attached low wall traces. Other monuments in the UNESCO property require their own assets.",
+    "Vault curvature, wall scars, masked mortar and scattered rubble are inferred from references. The northern hall and damaged bays remain roofless.",
+    "Terrarium elevation is approximate, and the photo-plan estimates ruin alignment beyond the exactly mapped southern roof polygon."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.49670124053955,
+      -0.5,
+      -23.251035690307617
+    ],
+    "max": [
+      16.263622283935547,
+      5.869999885559082,
+      17.396915435791016
+    ]
+  },
+  "size": [
+    29.760323524475098,
+    6.369999885559082,
+    40.64795112609863
+  ],
+  "mesh": {
+    "triangles": 22280,
+    "vertices": 54088,
+    "materials": 4,
+    "bytes": 2217504,
+    "sha256": "sha256:4e9457a8062d3ce6759fd7b1795e415e59fdf1bcd1764aa4cea2b08413458e16"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

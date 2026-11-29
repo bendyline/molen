@@ -1,0 +1,393 @@
+{
+  "id": "minsheng_bank_building",
+  "planId": "minsheng_bank_building",
+  "title": "Minsheng Bank Building",
+  "assetId": "molen.worldgen.structure.minsheng_bank_building",
+  "category": "tower",
+  "mapFeatureId": "way/220230357",
+  "wikidataId": "Q1357656",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.267786,
+    "latitude": 30.596805
+  },
+  "visualBrief": "Wuhan’s Minsheng Bank Building with a rectangular glazed shaft, stepped pyramidal crown, and tapered open lattice spire.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wt/wt3/minsheng_bank_building/models/wuhan-minsheng-stepped-glass-tower-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/minsheng-bank-building/374",
+    "https://www.openstreetmap.org/way/220230357"
+  ],
+  "geographicProposal": {
+    "id": "minsheng-bank-building",
+    "title": "Minsheng Bank Building",
+    "asset": "molen.worldgen.structure.minsheng_bank_building",
+    "anchor": [
+      114.267786,
+      30.596805
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 29.797189,
+    "bounds": [
+      114.26737862764998,
+      30.596263737902557,
+      114.2681647723603,
+      30.597236964964228
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1357656",
+      "names": [
+        "Minsheng Bank Building",
+        "Wuhan Minsheng Bank Building",
+        "Wuhan International Securities Building",
+        "武汉民生银行大厦"
+      ],
+      "maxDistance": 362
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -37.034632,
+          -34.29759
+        ],
+        [
+          -3.324972,
+          -46.086368
+        ],
+        [
+          -0.689908,
+          -38.550009
+        ],
+        [
+          4.551475,
+          -40.386787
+        ],
+        [
+          14.143109,
+          -12.957597
+        ],
+        [
+          28.257472,
+          27.38456
+        ],
+        [
+          34.294166,
+          44.627892
+        ],
+        [
+          -4.656877,
+          58.253332
+        ],
+        [
+          -10.703153,
+          40.987759
+        ],
+        [
+          -24.807934,
+          0.667917
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -37.034632,
+          -34.29759
+        ],
+        [
+          -3.324972,
+          -46.086368
+        ],
+        [
+          -0.689908,
+          -38.550009
+        ],
+        [
+          4.551475,
+          -40.386787
+        ],
+        [
+          14.143109,
+          -12.957597
+        ],
+        [
+          28.257472,
+          27.38456
+        ],
+        [
+          34.294166,
+          44.627892
+        ],
+        [
+          -4.656877,
+          58.253332
+        ],
+        [
+          -10.703153,
+          40.987759
+        ],
+        [
+          -24.807934,
+          0.667917
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Seat the podium in its mapped footprint and leave the neighboring roads and buildings intact."
+    },
+    "source": "https://www.openstreetmap.org/way/220230357",
+    "note": "The podium and 331.3-metre tower share the mapped axes. The glass crown setbacks and spire profile follow the exterior photos.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6f5a5560ea01a7ad4fa0418bdaa1005fdd82a473aa8cd936d7d23bf0903af3d8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.43,
+        "metallic": 0.12
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.85
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.81
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.11
+      }
+    },
+    "errorMeters": 3.88,
+    "module": "content/worldgen/source/places/wt/wt3/minsheng_bank_building/models/wuhan-minsheng-stepped-glass-tower-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.43,
+            "metallic": 0.12
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.89
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.43,
+            "metallic": 0.12
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.43,
+            "metallic": 0.12
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.722373,
+        167.193679,
+        14.02066
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "steel-spire-and-full-glass-tower",
+      "position": [
+        444.077452,
+        174.193679,
+        200.412679
+      ],
+      "lookAt": [
+        0.401607,
+        163.193679,
+        10.245004
+      ],
+      "fov": 57
+    },
+    {
+      "name": "stepped-glass-crown-and-open-mast",
+      "position": [
+        120.163971,
+        278.193679,
+        89.124508
+      ],
+      "lookAt": [
+        1.722373,
+        282.193679,
+        14.02066
+      ],
+      "fov": 56
+    },
+    {
+      "name": "podium-and-curtain-wall-bays",
+      "position": [
+        57.37732,
+        23.193679,
+        -72.191445
+      ],
+      "lookAt": [
+        0.214962,
+        26.193679,
+        -2.402729
+      ],
+      "fov": 52
+    },
+    {
+      "name": "setback-roofs-and-metal-braces",
+      "position": [
+        -27.409662,
+        320.193679,
+        97.311263
+      ],
+      "lookAt": [
+        1.722373,
+        282.193679,
+        14.02066
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The stepped floor widths, lobby mullions, and spire brace counts are estimated visually. The review terrain clamps isolated elevation outliers below the surrounding street grade. The neighboring Bank of China and office wings remain host features."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -37.196048736572266,
+      -4.668130874633789,
+      -46.24778366088867
+    ],
+    "max": [
+      34.455562591552734,
+      332.4936828613281,
+      58.41474151611328
+    ]
+  },
+  "size": [
+    71.651611328125,
+    337.1618137359619,
+    104.66252517700195
+  ],
+  "mesh": {
+    "triangles": 4670,
+    "vertices": 9384,
+    "materials": 4,
+    "bytes": 396796,
+    "sha256": "sha256:b658d0d762f57473a143ad6b07f3bd639443909b03702855933c43687f2b39f8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

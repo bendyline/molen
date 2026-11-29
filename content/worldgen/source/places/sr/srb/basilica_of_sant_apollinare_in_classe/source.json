@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_sant_apollinare_in_classe",
+  "kind": "static-structure",
+  "title": "Basilica of Sant'Apollinare in Classe",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_sant_apollinare_in_classe",
+        "output": "assets/places/sr/srb/basilica_of_sant_apollinare_in_classe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7154e92bc1c3bfd86dd8be280748e29548493b88eccd4feb55d6e8fd97eb6310"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_sant_apollinare_in_classe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "classe-basilica-model",
+        "path": "models/classe-basilica-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

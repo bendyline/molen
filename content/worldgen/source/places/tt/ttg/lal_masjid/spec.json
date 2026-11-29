@@ -1,0 +1,372 @@
+{
+  "id": "lal_masjid",
+  "planId": "lal_masjid",
+  "title": "Lal Masjid",
+  "assetId": "molen.worldgen.structure.lal_masjid",
+  "category": "mosque",
+  "mapFeatureId": "way/25315033",
+  "wikidataId": "Q915851",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.0869722,
+    "latitude": 33.7128611
+  },
+  "visualBrief": "Islamabad’s Lal Masjid, with its low red-trimmed sandstone prayer hall, single teal dome, two slender white minarets, courtyard entrance and covered courts.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tt/ttg/lal_masjid/models/lal-masjid-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Red_Mosque_Islamabad_1.jpg",
+    "https://scholarinsightjournal.com/index.php/sij/en/article/download/117/218",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/way/25315033"
+  ],
+  "geographicProposal": {
+    "id": "lal-masjid",
+    "title": "Lal Masjid",
+    "asset": "molen.worldgen.structure.lal_masjid",
+    "anchor": [
+      73.0869722,
+      33.7128611
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 555.169385,
+    "bounds": [
+      73.08647640145968,
+      33.71226633909151,
+      73.08788859853817,
+      33.713352864747115
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q915851",
+      "names": [
+        "Lal Masjid",
+        "Lal Masjid",
+        "Markazi Jāmi Masjid Islamabad",
+        "لال مسجد"
+      ],
+      "maxDistance": 88
+    },
+    "source": "https://www.openstreetmap.org/way/25315033",
+    "note": "The Lal Masjid point in Protomaps PMTiles and the matching OpenStreetMap compound identify the site. Overhead imagery sets the hall, dome and minaret placement within it, independently of the angle of Masjid Road. The viewer retains native roads, terrain and surrounding shops.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:01d1931ec891c671c947c5b7ecb81db4bd8a812cb590c6c5d53cd506575740c0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "red": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.94
+      },
+      "white": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.85
+      },
+      "court": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "lal-masjid-recess",
+        "roughness": 0.63
+      }
+    },
+    "errorMeters": 0.95,
+    "module": "content/worldgen/source/places/tt/ttg/lal_masjid/models/lal-masjid-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "red": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.94
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "lal-masjid-recess",
+            "roughness": 0.63
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "red": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.94
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "lal-masjid-recess",
+            "roughness": 0.63
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "red": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.94
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "lal-masjid-recess",
+            "roughness": 0.63
+          }
+        },
+        "errorMeters": 0.039
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.46,
+    "scale": 1,
+    "focus": {
+      "center": [
+        9.177969,
+        7.62,
+        -1.953593
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "masjid-road-cornice-and-minarets",
+      "position": [
+        28.872989,
+        15.2,
+        -58.855328
+      ],
+      "lookAt": [
+        9.177969,
+        7.62,
+        -1.953593
+      ],
+      "fov": 55
+    },
+    {
+      "name": "road-facing-sandstone-arcades",
+      "position": [
+        -1.635126,
+        6.54,
+        -26.18492
+      ],
+      "lookAt": [
+        3.221371,
+        4.89,
+        -13.725827
+      ],
+      "fov": 58
+    },
+    {
+      "name": "courtyard-portal-and-recessed-entrance",
+      "position": [
+        33.124701,
+        2.35,
+        -4.524655
+      ],
+      "lookAt": [
+        25.02172,
+        4.58,
+        -1.534381
+      ],
+      "fov": 68
+    },
+    {
+      "name": "dome-and-two-minarets",
+      "position": [
+        57.228501,
+        57.1,
+        -60.419038
+      ],
+      "lookAt": [
+        12.396089,
+        5.92,
+        5.063944
+      ],
+      "fov": 58
+    },
+    {
+      "name": "western-hall-and-garden-wing",
+      "position": [
+        -29.71355,
+        17.4,
+        51.273291
+      ],
+      "lookAt": [
+        6.955369,
+        4.99,
+        15.354635
+      ],
+      "fov": 62
+    },
+    {
+      "name": "covered-courtyards-and-entrance-steps",
+      "position": [
+        80.970874,
+        26.3,
+        7.609514
+      ],
+      "lookAt": [
+        32.182644,
+        3.65,
+        1.253593
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "Exterior only. Minaret heights, small roof extensions and courtyard levels are photo-fit estimates. The portal detail represents architectural ornament without reproducing inscriptions."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -43.441890716552734,
+      -1.399999976158142,
+      -52.366233825683594
+    ],
+    "max": [
+      63.78370666503906,
+      18.43000030517578,
+      63.57982635498047
+    ]
+  },
+  "size": [
+    107.2255973815918,
+    19.830000281333923,
+    115.94606018066406
+  ],
+  "mesh": {
+    "triangles": 16598,
+    "vertices": 32776,
+    "materials": 6,
+    "bytes": 1382856,
+    "sha256": "sha256:6f1e9667db1b19eb4f6427741ef525116a2788aa7bb3ba1b41fae79a7ea880ff"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

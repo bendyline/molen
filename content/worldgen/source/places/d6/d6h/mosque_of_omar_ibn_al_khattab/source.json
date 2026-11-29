@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mosque_of_omar_ibn_al_khattab",
+  "kind": "static-structure",
+  "title": "Mosque of Omar Ibn Al-Khattab",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mosque_of_omar_ibn_al_khattab",
+        "output": "assets/places/d6/d6h/mosque_of_omar_ibn_al_khattab/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a2dff27a850531f9f820f28d0255b32eaecd51b8af0b610f5d954193229715d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mosque_of_omar_ibn_al_khattab",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "maicao-mosque-model",
+        "path": "models/maicao-mosque-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

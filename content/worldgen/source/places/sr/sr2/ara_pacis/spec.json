@@ -1,0 +1,480 @@
+{
+  "id": "ara_pacis",
+  "planId": "ara_pacis",
+  "title": "Ara Pacis and Museum",
+  "assetId": "molen.worldgen.structure.ara_pacis",
+  "category": "museum",
+  "mapFeatureId": "way/201291264",
+  "wikidataId": "Q623612",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.4755556,
+    "latitude": 41.9063889
+  },
+  "visualBrief": "Richard Meier’s Ara Pacis Museum with its glazed skylit central pavilion, travertine spine, raised southern entrance, stepped plaza and the restored Roman marble altar visible through the hall.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr2/ara_pacis/models/ara-pacis-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://arapacis.it/en/node/2111",
+    "https://www.arapacis.it/sites/default/files/f_file/schede%20descrittive%20%20visita%20tattile_arapacis.pdf",
+    "https://www.openstreetmap.org/way/201291264"
+  ],
+  "geographicProposal": {
+    "id": "ara-pacis",
+    "title": "Ara Pacis and Museum",
+    "asset": "molen.worldgen.structure.ara_pacis",
+    "anchor": [
+      12.4755556,
+      41.9063889
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 22.299668,
+    "bounds": [
+      12.475250259437798,
+      41.905644343657926,
+      12.475697840571994,
+      41.90656416512256
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q623612",
+      "names": [
+        "Ara Pacis and Museum",
+        "Ara Pacis Augustae",
+        "Museo dell’Ara Pacis",
+        "Altar of Augustan Peace"
+      ],
+      "maxDistance": 75
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -17.986321,
+          0.022264
+        ],
+        [
+          -21.813903,
+          -0.423014
+        ],
+        [
+          -19.833833,
+          -17.510577
+        ],
+        [
+          7.191214,
+          -14.404757
+        ],
+        [
+          9.78436,
+          -14.093062
+        ],
+        [
+          9.436398,
+          -11.042902
+        ],
+        [
+          1.350424,
+          58.854371
+        ],
+        [
+          -1.872367,
+          58.475888
+        ],
+        [
+          -4.457227,
+          80.884282
+        ],
+        [
+          -6.213607,
+          80.683909
+        ],
+        [
+          -20.803156,
+          78.991872
+        ],
+        [
+          -23.296883,
+          78.713576
+        ],
+        [
+          -20.678884,
+          56.004615
+        ],
+        [
+          -22.526396,
+          55.715187
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -17.986321,
+          0.022264
+        ],
+        [
+          -21.813903,
+          -0.423014
+        ],
+        [
+          -19.833833,
+          -17.510577
+        ],
+        [
+          7.191214,
+          -14.404757
+        ],
+        [
+          9.78436,
+          -14.093062
+        ],
+        [
+          9.436398,
+          -11.042902
+        ],
+        [
+          1.350424,
+          58.854371
+        ],
+        [
+          -1.872367,
+          58.475888
+        ],
+        [
+          -4.457227,
+          80.884282
+        ],
+        [
+          -6.213607,
+          80.683909
+        ],
+        [
+          -20.803156,
+          78.991872
+        ],
+        [
+          -23.296883,
+          78.713576
+        ],
+        [
+          -20.678884,
+          56.004615
+        ],
+        [
+          -22.526396,
+          55.715187
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "The glass hall floor, stone podium and stepped entrance terrace occupy only the mapped museum footprint."
+    },
+    "source": "https://www.openstreetmap.org/way/201291264",
+    "note": "The modern museum outline fixes the building axis. The mapped inner feature fixes the altar center. Its physical enclosure measures 11.60 by 10.60 metres. The neighboring mausoleum, churches and streets keep their original map representation.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:09b69f2f77539b6bbd4825b11e0d089394bb04eba9297a6d3604be05ae3e6a9e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "travertine": {
+        "slot": "foundation",
+        "graph": "stone_travertine",
+        "roughness": 0.95
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68
+      },
+      "pale": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#dbe9e8",
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          0.83,
+          0.94,
+          1,
+          0.2
+        ],
+        "doubleSided": true,
+        "roughness": 0.22,
+        "metallic": 0.05
+      },
+      "water": {
+        "slot": "foundation",
+        "localRef": "palette:#7a9690",
+        "roughness": 0.48
+      }
+    },
+    "errorMeters": 2.06,
+    "module": "content/worldgen/source/places/sr/sr2/ara_pacis/models/ara-pacis-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "travertine": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "pale": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#dbe9e8",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.83,
+              0.94,
+              1,
+              0.2
+            ],
+            "doubleSided": true,
+            "roughness": 0.22,
+            "metallic": 0.05
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#7a9690",
+            "roughness": 0.48
+          }
+        },
+        "errorMeters": 0.55
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "travertine": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "pale": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#dbe9e8",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.83,
+              0.94,
+              1,
+              0.2
+            ],
+            "doubleSided": true,
+            "roughness": 0.22,
+            "metallic": 0.05
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#7a9690",
+            "roughness": 0.48
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "travertine": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "pale": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#dbe9e8",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.83,
+              0.94,
+              1,
+              0.2
+            ],
+            "doubleSided": true,
+            "roughness": 0.22,
+            "metallic": 0.05
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#7a9690",
+            "roughness": 0.48
+          }
+        },
+        "errorMeters": 0.044
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -4.46137,
+        6.77,
+        26.463369
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "travertine-entry-stairs-and-glazed-pavilion",
+      "position": [
+        12.714444,
+        7.77,
+        86.837127
+      ],
+      "lookAt": [
+        -5.955291,
+        6.77,
+        39.377244
+      ],
+      "fov": 62
+    },
+    {
+      "name": "altar-marble-steps-and-relief-panels",
+      "position": [
+        -6.968719,
+        4.67,
+        42.481348
+      ],
+      "lookAt": [
+        -4.46137,
+        4.12,
+        26.463369
+      ],
+      "fov": 65
+    },
+    {
+      "name": "tiber-front-and-skylights",
+      "position": [
+        -49.959947,
+        23.77,
+        2.073228
+      ],
+      "lookAt": [
+        -4.576287,
+        8.77,
+        27.456744
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "The altar’s reliefs are interpreted in shallow geometry. The museum’s exact floor heights and internal gallery subdivision are estimated. Its lower exhibition floors are outside this model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.29688262939453,
+      -8.338379859924316,
+      -17.5854549407959
+    ],
+    "max": [
+      9.7843599319458,
+      13.890000343322754,
+      80.88428497314453
+    ]
+  },
+  "size": [
+    33.08124256134033,
+    22.22838020324707,
+    98.46973991394043
+  ],
+  "mesh": {
+    "triangles": 4528,
+    "vertices": 10114,
+    "materials": 6,
+    "bytes": 422092,
+    "sha256": "sha256:485018d1ce125b98c5a503faceff572bda5f4879c827944715b8162d4cd26345"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

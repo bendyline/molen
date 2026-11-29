@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spis_bishops_palace",
+  "kind": "static-structure",
+  "title": "Bishop’s Palace, Spišská Kapitula",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spis_bishops_palace",
+        "output": "assets/places/u2/u2w/spis_bishops_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bfaeb967a3f544197f72475c986effa3e7a552c0e867a3e51225f31143be24f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spis_bishops_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "spis-bishops-palace-model",
+        "path": "models/spis-bishops-palace-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

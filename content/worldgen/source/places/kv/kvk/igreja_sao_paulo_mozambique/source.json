@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.igreja_sao_paulo_mozambique",
+  "kind": "static-structure",
+  "title": "Igreja de São Paulo, Mozambique Island",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.igreja_sao_paulo_mozambique",
+        "output": "assets/places/kv/kvk/igreja_sao_paulo_mozambique/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f46f4983c9e324cda177f7f64879f3a85fedb710b9eecd503fc1e061a126c382"
+      }
+    ],
+    "generators": [
+      {
+        "id": "igreja_sao_paulo_mozambique",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

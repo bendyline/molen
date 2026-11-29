@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_jupiter_leptis_magna",
+  "kind": "static-structure",
+  "title": "Temple of Jupiter, Leptis Magna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_jupiter_leptis_magna",
+        "output": "assets/places/sm/smf/temple_of_jupiter_leptis_magna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3acc707108e6e0dd0a358c1b7f4308da5468f752784cf8776f3bb36505c05329"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_jupiter_leptis_magna",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple-of-jupiter-leptis-magna-ruins",
+        "path": "models/temple-of-jupiter-leptis-magna-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

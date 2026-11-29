@@ -1,13 +1,371 @@
 {
+  "id": "c13_forth_bridge_scotland",
   "planId": "C13",
-  "id": "molen.worldgen.structure.c13_forth_bridge_scotland",
   "title": "Forth Bridge, Scotland",
-  "visualBrief": "Cantilever rail truss",
-  "size": [
-    2500,
-    170,
-    34
+  "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
+  "category": "bridge",
+  "mapFeatureId": "relation/10070597",
+  "wikidataId": "Q275",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.3886,
+    "latitude": 56.0004
+  },
+  "visualBrief": "Three vermilion cantilever groups rise from masonry foundations, with deep triangulated arms carrying the railway between the approach viaducts.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/relation/10070597",
+    "https://www.openstreetmap.org/relation/10070597"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "c13-forth-bridge-scotland",
+    "title": "Forth Bridge, Scotland",
+    "asset": "molen.worldgen.structure.c13_forth_bridge_scotland",
+    "anchor": [
+      -3.3886,
+      56.0004
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -3.3936511114790506,
+      55.98943917252256,
+      -3.383099848018948,
+      56.01061703044661
+    ],
+    "minLevel": 12,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q275",
+      "names": [
+        "Forth Bridge, Scotland"
+      ],
+      "maxDistance": 150
+    },
+    "replaceRoads": {
+      "length": 2430,
+      "width": 22.6,
+      "outline": [
+        [
+          -289.09792,
+          -1135.369342
+        ],
+        [
+          340.375798,
+          1211.91421
+        ],
+        [
+          317.049984,
+          1218.16952
+        ],
+        [
+          -312.423734,
+          -1129.114032
+        ]
+      ],
+      "deckHeight": 46,
+      "bridgeFeatureIds": [
+        235169139,
+        727707332,
+        727707331,
+        727707328,
+        727707329,
+        4074158
+      ]
+    },
+    "source": "https://www.openstreetmap.org/relation/10070597",
+    "note": "Deck geometry follows the public OpenStreetMap alignment and nearby Protomaps traces. Approximate elevations are recorded in the editable site profile.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ddbe1a87e8c5447a6dabefbea1f6692d370c6050dd1f6a157aea0d8d101ff3bc"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.34
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "paving": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.87
+      },
+      "stripe": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.11
+      }
+    },
+    "errorMeters": 10,
+    "module": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 2.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.76
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.25
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        13.976031999999975,
+        46,
+        41.40008899999998
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2046.3272314292453,
+        583.74,
+        895.8172662049066
+      ],
+      "lookAt": [
+        13.976031999999975,
+        29.58,
+        41.40008899999998
+      ],
+      "fov": 48
+    },
+    {
+      "name": "span-detail",
+      "position": [
+        -465.32823463500245,
+        70.22,
+        559.1393233907138
+      ],
+      "lookAt": [
+        13.976031999999975,
+        32.64,
+        41.40008899999998
+      ],
+      "fov": 52
+    },
+    {
+      "name": "deck-level",
+      "position": [
+        -331.34412334402685,
+        55,
+        -392.5646676498658
+      ],
+      "lookAt": [
+        13.976031999999975,
+        47.45,
+        41.40008899999998
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Bridge architecture and alignment are modeled at landmark scale. Entry grades and clearance heights are approximate and the asset represents a fixed span."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -311.6751708984375,
+      -4,
+      -1135.1685791015625
+    ],
+    "max": [
+      339.62725830078125,
+      104.36991882324219,
+      1217.96875
+    ]
+  },
+  "size": [
+    651.3024291992188,
+    108.36991882324219,
+    2353.1373291015625
+  ],
+  "mesh": {
+    "triangles": 6712,
+    "vertices": 13456,
+    "materials": 4,
+    "bytes": 567868,
+    "sha256": "sha256:0ffcfcebd370515f48e91b67a010a7bcebe5079154a743e99b43433eb4e006f0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
 }

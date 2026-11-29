@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.se_cathedral_goa",
+  "kind": "static-structure",
+  "title": "Sé Cathedral, Old Goa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.se_cathedral_goa",
+        "output": "assets/places/td/tdu/se_cathedral_goa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:265efa363aff5e5b514da0acfdd3e1c67d611bb7c3ed8813f2c45a21d7c5e04c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "se_cathedral_goa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "old-goa-model",
+        "path": "models/old-goa-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

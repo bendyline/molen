@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Kustaanmiekka Outer Works, Suomenlinna",
+  "seed": "suomenlinna_kustaanmiekka_outer_works",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [154.8043479076, 174.13022468000003, 221.7350625232],
+    "lookAt": [12.528570000000002, -6.778414, 90.9951585],
+    "fov": 54
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.suomenlinna_kustaanmiekka_outer_works",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.49, 0.75, -0.43],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -13.571288000000001, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [760, 1.18, 760] },
+          "materialRef": "palette:#8e9572",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

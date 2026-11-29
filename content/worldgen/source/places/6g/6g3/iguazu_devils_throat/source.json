@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iguazu_devils_throat",
+  "kind": "static-structure",
+  "title": "Devil’s Throat at Iguazú Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iguazu_devils_throat",
+        "output": "assets/places/6g/6g3/iguazu_devils_throat/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bfbfea8f57020fcacaac4e4eedb9061a68f035da16ddfe3d628b2077122a071a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "iguazu_devils_throat",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "gorge-plan.json",
+      "rim-samples.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

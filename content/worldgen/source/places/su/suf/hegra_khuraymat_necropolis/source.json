@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hegra_khuraymat_necropolis",
+  "kind": "static-structure",
+  "title": "Khuraymat Necropolis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hegra_khuraymat_necropolis",
+        "output": "assets/places/su/suf/hegra_khuraymat_necropolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c1eaaf0b5b66df518e80f87d93d11b3f645adc62afdf5f53926a88b09a35e89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hegra_khuraymat_necropolis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hegra-khuraymat-necropolis-sandstone-model",
+        "path": "models/hegra-khuraymat-necropolis-sandstone-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      "terrain-review.height.png"
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}
