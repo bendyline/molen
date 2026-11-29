@@ -1,7 +1,10 @@
 import { z } from 'zod';
 import { COLOR_RE, MODEL_REF_RE } from './schema-common';
 import type {
+  BoardFace,
+  BoardRequest,
   BuildingAppearance,
+  BuildingSignage,
   ModelPlacementRequest,
   StorefrontRequest,
   StorefrontSign,
@@ -12,14 +15,126 @@ export const buildingAppearanceSchema: z.ZodType<BuildingAppearance> = z.strictO
   wall: z.string().regex(COLOR_RE).optional(),
   trim: z.string().regex(COLOR_RE).optional(),
 });
+const signFont = z.string().min(1).max(100).optional().describe('Glyph atlas role or face id.');
+const signSpacing = z.number().min(-0.1).max(0.5).optional();
+const signIcon = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9_-]*$/)
+  .max(40);
 const storefrontSignSchema: z.ZodType<StorefrontSign> = z.strictObject({
   text: z.string().min(1).max(64).describe('The name as shown; it may break over two lines.'),
   plate: z.string().regex(COLOR_RE),
   ink: z.string().regex(COLOR_RE),
   stripe: z.string().regex(COLOR_RE).optional(),
-  font: z.string().min(1).max(100).optional().describe('Glyph atlas role or face id.'),
-  letterSpacing: z.number().min(-0.1).max(0.5).optional(),
+  font: signFont,
+  letterSpacing: signSpacing,
+  style: z
+    .enum(['plate', 'framed', 'cabinet', 'pill', 'letters'])
+    .optional()
+    .describe(
+      'A flat board (the default), a board with a painted line, a deeper box in a dark case, a board with round ends, or letters mounted on the fascia with no board.',
+    ),
+  trim: z
+    .string()
+    .regex(COLOR_RE)
+    .optional()
+    .describe('Frame line, cabinet case, letter shadow and projecting sign edges.'),
+  second: z
+    .strictObject({
+      text: z.string().min(1).max(48),
+      above: z.boolean().optional(),
+      font: signFont,
+      letterSpacing: signSpacing,
+      ink: z.string().regex(COLOR_RE).optional(),
+      rules: z.boolean().optional(),
+    })
+    .optional()
+    .describe('A second, smaller line set apart from the name.'),
+  icon: z
+    .strictObject({
+      name: signIcon,
+      side: z.enum(['left', 'right', 'both']).optional(),
+      color: z.string().regex(COLOR_RE).optional(),
+    })
+    .optional()
+    .describe('A pictogram from the glyph atlas set beside the name.'),
+  blade: z
+    .strictObject({
+      icon: signIcon.optional(),
+      text: z.string().min(1).max(32).optional(),
+      color: z.string().regex(COLOR_RE).optional(),
+      form: z
+        .enum(['square', 'vertical'])
+        .optional()
+        .describe('A small square board, or a tall one up the wall with the name set down it.'),
+    })
+    .optional()
+    .describe('A projecting sign at the end of the bay: an icon, or text (default the name).'),
 });
+const signLine = z.strictObject({
+  text: z.string().min(1).max(48),
+  above: z.boolean().optional(),
+  font: signFont,
+  letterSpacing: signSpacing,
+  ink: z.string().regex(COLOR_RE).optional(),
+  rules: z.boolean().optional(),
+});
+export const buildingSignageSchema: z.ZodType<BuildingSignage> = z.strictObject({
+  baysPerEdge: z
+    .int()
+    .min(1)
+    .max(12)
+    .optional()
+    .describe('Bays an edge holds; storefronts past them, by rank, take none of their own.'),
+  stack: z
+    .boolean()
+    .optional()
+    .describe('Storefronts past the bays hang their names in a column of boards up the wall.'),
+  wallEdge: z
+    .int()
+    .min(0)
+    .optional()
+    .describe('Outline edge whose wall carries a large sign naming the first storefront.'),
+  roof: z.boolean().optional().describe('A sign on posts on the flat roof over the frontage.'),
+});
+const boardFaceSchema: z.ZodType<BoardFace> = z.strictObject({
+  plate: z.string().regex(COLOR_RE),
+  ink: z.string().regex(COLOR_RE),
+  text: z.string().min(1).max(64).optional(),
+  font: signFont,
+  letterSpacing: signSpacing,
+  second: signLine.optional(),
+  icon: z
+    .strictObject({
+      name: signIcon,
+      side: z.enum(['left', 'right', 'both']).optional(),
+      color: z.string().regex(COLOR_RE).optional(),
+    })
+    .optional(),
+  foot: z
+    .strictObject({
+      text: z.string().min(1).max(48),
+      plate: z.string().regex(COLOR_RE),
+      ink: z.string().regex(COLOR_RE),
+      font: signFont,
+    })
+    .optional()
+    .describe('A strip across the panel foot: directions or a telephone number.'),
+  accent: z.string().regex(COLOR_RE).optional().describe('A band across the panel top.'),
+  art: signIcon.optional().describe('A picture-only panel: one large pictogram.'),
+});
+export const boardRequestSchema: z.ZodType<BoardRequest> = z.strictObject({
+  identity: z.string().min(1),
+  at: point.describe('Where the structure stands, local meters.'),
+  yaw: z.number().finite().describe('The way the first face looks, radians (+Z at 0).'),
+  mount: z.enum(['pole', 'posts', 'pylon', 'stand']),
+  width: z.number().positive().max(40),
+  height: z.number().positive().max(20),
+  clearance: z.number().nonnegative().max(40).describe("The panel's lower edge above the ground."),
+  frame: z.string().regex(COLOR_RE).describe("The structure's color."),
+  faces: z.union([z.tuple([boardFaceSchema]), z.tuple([boardFaceSchema, boardFaceSchema])]),
+  rows: z.array(boardFaceSchema).max(8).optional().describe("A pylon's tenant panels."),
+}) as z.ZodType<BoardRequest>;
 export const storefrontSchema: z.ZodType<StorefrontRequest> = z.strictObject({
   identity: z.string().min(1),
   at: point.describe(
@@ -29,6 +144,11 @@ export const storefrontSchema: z.ZodType<StorefrontRequest> = z.strictObject({
   signSize: z.tuple([z.number().positive(), z.number().positive()]).optional(),
   accent: z.string().regex(COLOR_RE),
   width: z.number().positive().max(100).optional(),
+  rank: z
+    .number()
+    .finite()
+    .optional()
+    .describe('Order for the bays of an edge with more storefronts than bays (lowest first).'),
   sign: storefrontSignSchema
     .optional()
     .describe(

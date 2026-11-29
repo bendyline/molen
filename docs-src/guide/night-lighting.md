@@ -107,6 +107,29 @@ height and length.
 Traffic lenses are two instanced batches, capped at 512 cars, and all artificial lighting fades
 out at dawn. No light changes the deterministic simulation.
 
+## Aircraft
+
+Every aircraft type carries its own lamps (`spec.visual.lights`, see
+[aircraft](aircraft.md#lights)): red and green position lights seen from their certified
+sectors, white tail lights, beacons and strobes flashing in their own patterns, landing, taxi,
+runway turnoff and logo lights, a flood over the flight deck and, on airliners, lit cabin windows.
+The aircraft visual draws the lamps themselves, one additive mesh per aircraft; at night their
+glare is larger and brighter, and far off it never shrinks below a pixel or two, so an aircraft
+kilometres away is still its lights. By day they are small, and only strobes stand out.
+
+The light they throw is the lamp field's, beside the street lamps and car beams. The flown
+aircraft's landing, taxi and logo lights light the runway and its own fin, its strobes and beacons
+flash on its wings and the ground, and, seen from its seat, a dim flood lights the panel. Two
+other aircraft near the ground light it with their landing lights. The flown aircraft keeps the
+beams it could use whether or not each lamp is lit, so a flashing strobe never takes a car's beam
+for a frame; cars take the beams left, both of a car's or neither.
+
+Which lamps are on is the aircraft's switches (`navLights`, `beaconLights`, `strobeLights`,
+`landingLights`, `taxiLights`, `logoLights`, `cabinLights` actuators). Hosts that fly an
+aircraft run a crew (`AircraftLightCrew`) that works them by flight phase; ambient traffic is lit
+the same way. Pass the night factor to the aircraft host (`EarthAircraft.setNightFactor`) and to
+the ambient renderer (`setNightFactor`), and to an aircraft visual as its `night` signal.
+
 `details.maxStreetlightsPerTile` gives lamps their own budget (default
 1.5 × `maxFixturesPerTile`, normally 240), so block lighting does not take parking spaces away.
 Worker and direct surface generation produce the same placement and light pools. Fresh tiles
@@ -131,7 +154,9 @@ coordinates (normally the terrain stream object) and `lampField` is the renderer
 pools and lenses. Pass `vehicleHeights` from the ambient content catalog for matching traffic
 model heights. Call `update({ camera, direction, factor, drivenVehicleId })` each frame and
 dispose it before its root. `TerrainSurfaceRenderer.visitStreetLights` exposes only attached,
-visible source tiles.
+visible source tiles. For aircraft light, also pass `aircraftLights` (an aircraft entity's
+`AircraftVisual.lights`, so the light its strobes throw flashes with their glow) and
+`aircraftSpec` (an ambient aircraft type's spec, for traffic's landing lights).
 
 The lamp field is the renderer's, for its lifetime: on WebGL a hook on three's lit shader chunks
 (the one cloud shadows use) adds it to every standard, physical, Lambert, Phong and toon material;
@@ -139,4 +164,9 @@ on WebGPU a light node in the scene does. Any host can write to it: `setLamps(la
 fadeTo)` with x, y, z and strength per lamp measured from an anchor, `setView({ frame, anchor,
 eye, focus, intensity })` each frame, `setBeams(beams)` after it, and `clear()`. `frame` is the
 object the positions are in; the renderer places the anchor from its matrix just before drawing,
-so a floating-origin shift never leaves the lamps a frame behind.
+so a floating-origin shift never leaves the lamps a frame behind. The field holds 12 beams
+(`LAMP_FIELD_MAX_BEAMS`), most important first. Each takes its own linear `color`, `reach`,
+`cone` (the cosine where it has faded out; -1 or less lights all round, as a strobe's flash on a
+wing does) and `near` distance, inside which it stops brightening: a landing light bright enough
+for the runway 300 m ahead is no brighter than at 22 m on the gear leg beside it. Without them a
+beam takes the field's `beamColor`, `beamReach` and `beamCone`, as car headlights do.

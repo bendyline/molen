@@ -349,11 +349,23 @@ describe('procedural vegetation', () => {
       expect(meshes.length).toBeGreaterThan(0);
       // Every level: a car meets whichever one is drawn.
       for (const mesh of meshes) expect(mesh.userData.walkSoft).toBe(true);
+      // Driven through whole, so no trunk either.
+      expect((await library.prepare(ref)).trunk).toBeUndefined();
+      for (const mesh of meshes) expect(mesh.userData.walkTrunk).toBeUndefined();
     }
     for (const ref of ['test.plant.oak', 'builtin:tree.deciduous.oak']) {
       expect((await library.prepare(ref)).soft).toBeUndefined();
       for (const mesh of await meshesOf(ref)) expect(mesh.userData.walkSoft).toBeUndefined();
     }
+    // The oak's batches, every level of them, carry its near trunk for a car to strike; the
+    // builtin oak has none and collides as drawn.
+    const trunk = (await library.prepare('test.plant.oak')).trunk;
+    expect(trunk?.isBufferGeometry).toBe(true);
+    for (const mesh of await meshesOf('test.plant.oak'))
+      expect(mesh.userData.walkTrunk).toBe(trunk);
+    expect((await library.prepare('builtin:tree.deciduous.oak')).trunk).toBeUndefined();
+    for (const mesh of await meshesOf('builtin:tree.deciduous.oak'))
+      expect(mesh.userData.walkTrunk).toBeUndefined();
     library.dispose();
   });
 

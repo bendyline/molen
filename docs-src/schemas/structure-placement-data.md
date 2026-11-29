@@ -851,6 +851,219 @@ Geographic placement data with authoring explanations omitted.
             "type": "string",
             "pattern": "^[a-z0-9][a-z0-9.-]*$"
           },
+          "portals": {
+            "minItems": 1,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$",
+                  "description": "Unique within its placement, e.g. `elevator`."
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "elevator",
+                    "stairs",
+                    "door"
+                  ],
+                  "description": "What kind of passage this is."
+                },
+                "title": {
+                  "description": "What a prompt calls it, e.g. \"Elevator\".",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "stops": {
+                  "minItems": 2,
+                  "maxItems": 16,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]*$",
+                        "description": "Unique within its portal, e.g. `base` or `deck`."
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "What a prompt calls this stop, e.g. \"Observation deck\"."
+                      },
+                      "position": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "description": "Where the walker stands: native model X, floor Y and Z metres."
+                      },
+                      "facing": {
+                        "description": "The direction the walker looks on arrival, a native model X/Z vector.",
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "reach": {
+                        "description": "How near in metres the walker must be to use the portal here (default 2).",
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 6
+                      },
+                      "snap": {
+                        "description": "`ground`: stand on the drawn ground at this X/Z; Y is ignored.",
+                        "type": "string",
+                        "const": "ground"
+                      },
+                      "area": {
+                        "type": "object",
+                        "properties": {
+                          "circle": {
+                            "description": "A round floor.",
+                            "type": "object",
+                            "properties": {
+                              "center": {
+                                "description": "Centre in native model X/Z metres; defaults to the model origin.",
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "radius": {
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "description": "Radius in metres."
+                              }
+                            },
+                            "required": [
+                              "radius"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "outline": {
+                            "description": "A simple polygon floor in native model X/Z metres.",
+                            "minItems": 3,
+                            "maxItems": 512,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          },
+                          "rail": {
+                            "description": "Height in metres of an invisible wall round the edge; omitted, the edge is open.",
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 4
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The floor round an elevated stop, at its height. While the walker is on it, a collision floor holds them up even if the model is not drawn in full detail."
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "title",
+                      "position"
+                    ],
+                    "additionalProperties": false,
+                    "description": "One end or level of a portal."
+                  },
+                  "description": "Lowest first. With two the interact key toggles; with more it goes up and wraps."
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "stops"
+              ],
+              "additionalProperties": false,
+              "description": "A door or lift that moves a walker between stops on this structure."
+            },
+            "description": "Doors and lifts a walker can use to reach other parts of the structure."
+          },
+          "guideways": {
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "top": {
+                  "type": "number",
+                  "description": "The beams' running surface (their top), native model Y metres."
+                },
+                "outline": {
+                  "minItems": 3,
+                  "maxItems": 128,
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "description": "Where mapped monorail track runs level at `top`: native model X/Z metres."
+                }
+              },
+              "required": [
+                "top",
+                "outline"
+              ],
+              "additionalProperties": false,
+              "description": "A stretch of monorail guideway this structure carries at a fixed height."
+            },
+            "description": "Monorail guideways the structure carries (a station): the host holds mapped monorail track level inside each outline."
+          },
           "source": {
             "type": "string",
             "format": "uri"

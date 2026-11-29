@@ -19,6 +19,11 @@ export interface WindField {
    * is the terrain gradient [dh/dx, dh/dz] there, from {@link terrainSlope}.
    */
   at(position: Vec3, time: number, ground?: number, slope?: [number, number]): Vec3;
+  /**
+   * The steady part of the wind at `position`: the mean wind with its profile over the ground,
+   * without turbulence, gusts or slope flow. What a pilot trims for, as against what bumps.
+   */
+  steady(position: Vec3, ground?: number): Vec3;
   /** False when the field is the uniform mean wind (no shear, turbulence, gusts or terrain). */
   readonly structured: boolean;
   /** Whether slope flow is on, so a caller knows a terrain gradient is worth sampling. */
@@ -129,13 +134,21 @@ export function windField(weather: WeatherData): WindField {
   const { referenceHeight, shear, turbulence, gusts, terrain } = resolved.wind;
   const { modes, norm, gusts: gustModes, patch } = modesFor(resolved.seed);
   const structured = shear > 0 || turbulence > 0 || gusts > 0 || terrain > 0;
+  const profileAt = (position: Vec3, ground?: number): number => {
+    const agl = m.max(0, position[1] - (ground ?? 0));
+    return shear > 0 ? m.pow(m.clamp(agl, 1, SHEAR_TOP) / referenceHeight, shear) : 1;
+  };
   const field: WindField = {
     structured,
     terrain: terrain > 0,
+    steady(position, ground) {
+      const profile = profileAt(position, ground);
+      return [mean[0] * profile, mean[1], mean[2] * profile];
+    },
     at(position, time, ground, slope) {
       if (!structured) return [mean[0], mean[1], mean[2]];
       const agl = m.max(0, position[1] - (ground ?? 0));
-      const profile = shear > 0 ? m.pow(m.clamp(agl, 1, SHEAR_TOP) / referenceHeight, shear) : 1;
+      const profile = profileAt(position, ground);
       const wx = mean[0] * profile;
       const wz = mean[2] * profile;
       const speed = m.hypot(wx, wz);

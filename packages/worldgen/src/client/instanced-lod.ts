@@ -810,7 +810,9 @@ function detailParts(
  * `models` are the near, medium and far models and, optionally, a horizon model: see
  * `ScreenSpaceLodPolicy.horizonPixelError`. A near model that is near detail only (ground cover)
  * leaves its batches out of collision (`userData.walkIgnore`); a soft one (`PreparedModel.soft`)
- * marks them `userData.walkSoft`, which vehicle collision skips.
+ * marks them `userData.walkSoft`, which vehicle collision skips, and a tree's trunk
+ * (`PreparedModel.trunk`) rides on them as `userData.walkTrunk`, which vehicle collision meets in
+ * place of the whole tree.
  */
 export function createInstancedPlacementLod(
   set: PlacementSet,
@@ -1063,9 +1065,14 @@ export function createInstancedPlacementLod(
   }
   // Shrubs, hedges and saplings (`PreparedModel.soft`): a walker stops at them, but a car drove
   // into a kerbside bush as into a wall. Collision that asks for it (`ignoreSoft`) skips them.
-  if (models[0].soft === true)
+  // A tree's batches carry its trunk (`PreparedModel.trunk`): a car stopped dead under a branch
+  // over the kerb, and collision that asks for it (`ignoreBranches`) meets the trunk alone.
+  const { soft, trunk } = models[0];
+  if (soft === true || trunk !== undefined)
     group.traverse((object) => {
-      if ((object as THREE.Mesh).isMesh) object.userData.walkSoft = true;
+      if (!(object as THREE.Mesh).isMesh) return;
+      if (soft === true) object.userData.walkSoft = true;
+      if (trunk !== undefined) object.userData.walkTrunk = trunk;
     });
   return group;
 }

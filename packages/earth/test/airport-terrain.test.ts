@@ -52,6 +52,7 @@ const pyramid: TerrainPyramidDescriptor = {
 };
 const airports: EarthAirports = {
   layouts: [],
+  layoutsIn: async () => [],
   attribution: [],
   at: async () => [sydney],
   inBounds: async () => [sydney],
@@ -169,7 +170,11 @@ describe('airport terrain grading', () => {
     expect(await grade(globe, raw)).toBe(globe.heightfield);
   });
 
-  it('levels mapped aerodrome grounds beyond the runway corridors', async () => {
+  // A full layout maps the airfield; an apron layout only its aprons, where aircraft park.
+  it.each([
+    'aerodrome',
+    'apron',
+  ])('levels a layout’s mapped %s ground beyond the runway corridors', async (ground) => {
     const center: [number, number] = [hill[0] - 400, hill[1]];
     const outer: [number, number][] = [
       [-80, -80],
@@ -179,27 +184,24 @@ describe('airport terrain grading', () => {
     ].map(([x, z]) =>
       webMercatorToWgs84((center[0] + (x as number)) / scale, (center[1] + (z as number)) / scale),
     );
-    const grade = createAirportTerrainGrading({
-      ...airports,
-      layouts: [
-        {
-          id: sydney.id,
-          bounds: [
-            Math.min(...outer.map((p) => p[0])),
-            Math.min(...outer.map((p) => p[1])),
-            Math.max(...outer.map((p) => p[0])),
-            Math.max(...outer.map((p) => p[1])),
-          ],
-          tile: {
-            format: 'molen/terrain-semantics@1',
-            landcover: [{ class: 'aerodrome', polygons: [{ outer }] }],
-            water: [],
-            buildings: [],
-            transportation: [],
-          },
-        },
-      ],
-    });
+    const layout = {
+      id: sydney.id,
+      bounds: [
+        Math.min(...outer.map((p) => p[0])),
+        Math.min(...outer.map((p) => p[1])),
+        Math.max(...outer.map((p) => p[0])),
+        Math.max(...outer.map((p) => p[1])),
+      ] as [number, number, number, number],
+      tile: {
+        format: 'molen/terrain-semantics@1' as const,
+        landcover: [{ class: ground, polygons: [{ outer }] }],
+        water: [],
+        buildings: [],
+        transportation: [],
+      },
+    };
+    // Read lazily, the way a sharded layout arrives.
+    const grade = createAirportTerrainGrading({ ...airports, layoutsIn: async () => [layout] });
     const c = context(center);
     c.heightfield = new Heightfield(new Float32Array(129 * 129).fill(0.8), 129, 129, {
       origin: c.origin,

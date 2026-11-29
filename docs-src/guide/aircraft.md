@@ -44,7 +44,7 @@ streaming and floating-origin changes. Reloading starts a fresh session.
 | F | Toggle airplane flaps |
 | J | Cycle powered-lift lever: forward, 22.5°, 45°, 67.5°, vertical; Osprey/Harrier only |
 | M | Assisted or direct controls. Helicopter: a cyclic that levels itself and feet that hold the heading, or the swashplate and tail rotor themselves. Airplane: the assist that holds the flight path, or the stick and pedals straight on the elevator, ailerons and rudder (not on fly-by-wire types) |
-| V | Cockpit / chase; World Explorer: cockpit, chase, flyby in turn (F5 toggles flyby directly) |
+| V | Cockpit, chase and flyby in turn (the Earth view's `flyby: false` keeps cockpit / chase; World Explorer's F5 toggles flyby directly) |
 | Mouse | Look around the cockpit |
 | Backspace | Recover at the airfield after an impact |
 
@@ -153,6 +153,23 @@ KTAS from equivalent airspeed (KEAS), shows local Mach, and flags
 airframe/surface overspeed and developed departures. A fighter's throttle reads 0–100% up to
 military power, `MIL` at the detent and `AB n%` past it, marked `lighting` until the afterburner
 has caught up, and the fuel readout adds the burn in kg/h. KEAS is not calibrated indicated airspeed.
+
+The fighters' own head-up displays work from the seat. Each draws flight symbology on its combiner
+glass: a pitch ladder, a horizon line and a flight path marker held on the world, plus the
+waterline, speed, altitude, heading, Mach, g, angle of attack and radar altitude. The symbols are
+collimated, drawn as if at infinity, so they stay put against the world while the pilot's head
+moves. Leaning brings the part of the field beyond the glass's edge into view, as on the real
+displays. Four shared profiles set the look:
+- US fourth generation (F-14D, F-15C, F-16, F/A-18C, AV-8B);
+- US fifth generation (F-22A);
+- European canards (Typhoon, Rafale, Gripen), with bent rungs below the horizon;
+- Soviet (MiG-29), in km/h and meters with a fixed aircraft symbol.
+
+The F-35A has no HUD: its helmet display shows the same symbols in a 40° by 30° window that turns
+with the head. A type declares its display in `visual.hud`: the combiner's outline, profile and
+field of view. The symbology is original and shows only what the simulation knows: no weapons,
+targets or navigation.
+
 Propellers, both helicopter
 rotors, controls, gear, flaps, ailerons, elevators and rudder animate from simulation state. A
 rotor turning too fast for a display to sample fades from blades into a translucent disc, so a
@@ -256,7 +273,9 @@ bypass walking physics. Only the occupied pilot seat can submit flight intent.
 The render half is `@bendyline/molen-client/aircraft`: `createAircraftVisual(loadedGlb, spec)` takes
 ownership of a loaded GLB and animates the nodes named by `spec.visual` from aircraft state, and
 `aircraftCameraPose(transform, spec, options)` returns the cockpit or chase pose from the same
-`VehicleCameraOptions` that `@bendyline/molen-client/vehicles` exports. The chase view aims at
+`VehicleCameraOptions` that `@bendyline/molen-client/vehicles` exports; `FlybyCamera` in
+`@bendyline/molen-client/navigation` gives the third, a camera beside the path ahead (`AIRCRAFT_FLYBY`
+for aircraft, `VEHICLE_FLYBY` and `WALKER_FLYBY` on the ground). The chase view aims at
 the center of mass, the point the airframe turns about in flight, so a roll or a loop turns the
 aircraft about the middle of the frame. The gear and flaps follow
 `aircraftState.gearPosition` and `flapPosition` as they travel, and the gear legs ride on their
@@ -399,6 +418,8 @@ moments only.
 `aircraftInput.controlMode` picks who works the surfaces. `assisted` (the default) flies as
 airplanes here always have: the elevator is worked so the nose follows the path-holding
 response, a turn coordinator holds the rudder against sideslip and a yaw damper steadies it.
+The coordinator answers the sideslip the airplane makes itself, against the steady wind; the
+slip a gust puts on it is left to the airframe to weathervane out, as a pilot's feet do.
 Where the tail cannot give what the assist asks, the airplane does what its tail can. `direct`
 puts the stick, pedals and trim straight on the surfaces: `pitch` moves the elevator about
 `aircraftState.elevatorTrim`, which `pitchTrim` (-1..1) moves at a quarter of its travel per
@@ -900,6 +921,51 @@ fly undrawn for a few seconds: call `stage(type)` each frame until it reports `'
 from the first frame; `mountedDrawn` says whether the flown aircraft is drawn. To start from a real
 runway, ask `view.airfields` for one and spawn at its `threshold` placement; see
 [Airfields](earth-view.md#airfields).
+
+## Lights
+
+Each aircraft type lists the lamps it carries in `spec.visual.lights`, in model coordinates
+(+Z forward, +X left), and lights its cabin windows through `spec.visual.cabinLights` (the window
+glass materials). A lamp's `kind` gives its defaults, so a type usually writes only an id, a kind
+and a position:
+
+| Kind | Colour | Seen from | Flashes | Switch |
+| --- | --- | --- | --- | --- |
+| `navLeft`, `navRight` | red, green | ahead round to 110° on its side | no | `navLights` |
+| `navTail` | white | 70° either side of astern | no | `navLights` |
+| `beacon` | red | its own hemisphere, a little past level | about once a second | `beaconLights` |
+| `strobe` | white | all round on its side | a double flash | `strobeLights` |
+| `landing` | white | a narrow cone ahead; lights the ground | no | `landingLights` |
+| `taxi`, `turnoff` | white | a wide cone ahead, or angled out | no | `taxiLights` |
+| `logo` | white | lights the fin | no | `logoLights` |
+| `formation` | pale green | the sides | no | `navLights` |
+| `cockpit` | warm white | lights the flight deck, unseen | no | `cabinLights` |
+
+The sectors are the certification rules' (14 CFR 25.1385–1401), with the spill into the next
+sector they allow, so both wingtips show dimly from dead ahead. A lamp may override `direction`,
+`color`, `intensity`, `radius` (glare at night), `halfAngle`, `azimuth`, `pattern` (period, flash
+length and count, gap, phase, or a rotating beacon's `sweep`; `false` for steady), `beam` (the
+light it throws: candela, reach, cone, near), `withGear` (lit only with the gear down) and `part`
+(the collision part it leaves with). Each switch group a type's lamps use is an actuator the spec
+declares (`{ "seconds": 0 }`); validation names any that is missing. `resolveAircraftLight`,
+`aircraftLightVisibility`, `aircraftLightFlash` and `automaticAircraftLights` in
+`@bendyline/molen-schema` are the shared rules.
+
+`createAircraftVisual` draws the lamps (`visual.lights`) and the lit cabin (pass the night factor
+as the `night` signal of `update`). A crew works the switches by flight phase in `EarthAircraft`
+and World Explorer (`AircraftLightCrew` from `@bendyline/molen-client/aircraft`): position lights
+and the beacon with the engine, strobes and landing lights for the takeoff and landing roll and
+below 10,000 ft, taxi lights moving on the ground and on final with the gear down, logo and cabin
+lights at night. **L** switches the landing lights with the taxi lights; the other switches are
+rows on the controls screen with no key. A switch the pilot uses stays as set until the engine is
+shut down; `autoLights: false` (`mountEarthView`, `EarthAircraft`) leaves every switch to the
+pilot. `view.vehicleStatus().lights` reports each group on or off.
+
+The shipped types' lamps live in content/entities/lights/aircraft-lights.json, placed from each
+model by `packages/entities/scripts/update-aircraft-lights.mjs`: on the model's own lens parts
+where it has them, otherwise on its skin by family (transports, light aircraft, helicopters,
+fighters, heritage types), with a few types checked by hand. `generate-models.mjs` merges them
+into the catalog; no model or source bundle changes.
 
 ## Engine sound
 

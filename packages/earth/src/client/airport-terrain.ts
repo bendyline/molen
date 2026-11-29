@@ -123,7 +123,11 @@ export function createAirportTerrainGrading(airports: EarthAirports): Grading {
       (origin[0] + tileSize + margin) / scale,
       (origin[1] + tileSize + margin) / scale,
     );
-    const records = (await airports.inBounds([nw[0], se[1], se[0], nw[1]])).filter(
+    const [catalog, layouts] = await Promise.all([
+      airports.inBounds([nw[0], se[1], se[0], nw[1]]),
+      airports.layoutsIn([nw[0], se[1], se[0], nw[1]]),
+    ]);
+    const records = catalog.filter(
       (a) =>
         a.runways.some(
           ({ ends: [start, end] }) =>
@@ -131,23 +135,29 @@ export function createAirportTerrainGrading(airports: EarthAirports): Grading {
             Math.max(start[0], end[0]) >= nw[0] &&
             Math.min(start[1], end[1]) <= nw[1] &&
             Math.max(start[1], end[1]) >= se[1],
-        ) ||
-        airports.layouts.some(
-          (l) =>
-            l.id === a.id &&
-            l.bounds[0] <= se[0] &&
-            l.bounds[2] >= nw[0] &&
-            l.bounds[1] <= nw[1] &&
-            l.bounds[3] >= se[1],
-        ),
+        ) || layouts.some((l) => l.id === a.id),
     );
     if (signal.aborted) return heightfield;
+    // A layout's mapped airfield ground, or without one its aprons: what parked aircraft stand on.
+    const groundPolygons = (airport: EarthAirport) =>
+      layouts
+        .filter((l) => l.id === airport.id)
+        .flatMap((l) => {
+          const aerodrome = l.tile.landcover.filter((f) => f.class === 'aerodrome');
+          return aerodrome.length
+            ? aerodrome
+            : l.tile.landcover.filter((f) => (f.subclass ?? f.class) === 'apron');
+        })
+        .flatMap((f) => f.polygons);
     const project = (p: Point): Point => {
       const [x, z] = wgs84ToWebMercator(...p);
       return [x * scale, z * scale];
     };
     const groundFor = (airport: EarthAirport): AirportGround => {
-      const key = `${scale}:${airport.id}:${airport.runways.map((r) => r.ends.flat().join(',')).join(';')}`;
+      const mapped = groundPolygons(airport);
+      // Whether the layout was read is part of the key: an airport graded without it once (a
+      // tile beside its runways but clear of its aprons) is not stuck without its aprons.
+      const key = `${scale}:${airport.id}:${airport.runways.map((r) => r.ends.flat().join(',')).join(';')}:${mapped.length}`;
       const found = cache.get(key);
       if (found) return found;
       const strips = airport.runways.map((r) => ({
@@ -155,11 +165,9 @@ export function createAirportTerrainGrading(airports: EarthAirports): Grading {
         b: project(r.ends[1]),
         radius: Math.min(150, r.width) / 2 + SHOULDER,
       }));
-      const polygons = airports.layouts
-        .filter((l) => l.id === airport.id)
-        .flatMap((l) => l.tile.landcover.filter((f) => f.class === 'aerodrome'))
-        .flatMap((f) => f.polygons)
-        .map((p) => [p.outer, ...(p.holes ?? [])].map((ring) => ring.map(project)));
+      const polygons = mapped.map((p) =>
+        [p.outer, ...(p.holes ?? [])].map((ring) => ring.map(project)),
+      );
       const rings = polygons.flat();
       const edges = new Float64Array(rings.reduce((sum, ring) => sum + ring.length, 0) * 4);
       const edgeRings = new Uint32Array(edges.length / 4);

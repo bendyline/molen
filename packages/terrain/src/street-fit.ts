@@ -40,8 +40,8 @@
  *
  * Left as mapped: a road with a mapped width or lane count, a bridge or a road graded to one, a
  * tunnel, a road on another layer, a ramp, a motorway, a service road, a path or a rail; a
- * building raised off the ground (a skybridge, an arcade's upper floors); a tile whose
- * footprints are generalized (merged blocks, not walls).
+ * building raised off the ground (a skybridge, an arcade's upper floors) or underground (a
+ * negative `layer`); a tile whose footprints are generalized (merged blocks, not walls).
  *
  * Where it runs: package-semantic-client.ts fits a feature tile after road grading, on its way
  * to the layer's renderer, so the grading keeps solving the plain road tiles it caches and
@@ -139,8 +139,16 @@ function fittable(feature: TerrainTransportationFeature): boolean {
   );
 }
 
+/**
+ * Whether a footprint is a wall at street level: not raised off the ground, and not underground
+ * (a negative `layer`: a concourse or garage the streets run over, which is not drawn either).
+ */
 function standing(feature: TerrainBuildingFeature): boolean {
-  return !((feature.minHeight ?? 0) > RAISED) && feature.polygons.length > 0;
+  return (
+    !((feature.minHeight ?? 0) > RAISED) &&
+    !((feature.layer ?? 0) < 0) &&
+    feature.polygons.length > 0
+  );
 }
 
 /** A uniform grid over boxes, as compressed rows: the items whose box touches each cell. */
@@ -711,8 +719,26 @@ function pushedRing(
   return out ?? ring;
 }
 
+/**
+ * Points per world unit of the grid the clipper's input is rounded to (a millimetre).
+ * polygon-clipping 0.15.7 can loop forever on edges that nearly coincide: a strip is noted from
+ * the stations at both of its ends, so each comes twice, its corners differing in the last bits,
+ * and strips round a bend overlap. One footprint under 2 km of Lower Manhattan streets with 719
+ * such strips never returned, and the page froze (2026-11-28). On a millimetre grid the
+ * near-coincident corners coincide exactly, which the clipper handles: the same cut took 67 ms.
+ */
+const CLIP_GRID = 1000;
+
+/** A world-unit coordinate on the clipper's grid. */
+function onClipGrid(value: number): number {
+  return Math.round(value * CLIP_GRID) / CLIP_GRID;
+}
+
 function closedRing(ring: TerrainSemanticRing, scale: number): [number, number][] {
-  const out = ring.map((point): [number, number] => [point[0] * scale, point[1] * scale]);
+  const out = ring.map((point): [number, number] => [
+    onClipGrid(point[0] * scale),
+    onClipGrid(point[1] * scale),
+  ]);
   const first = out[0];
   const last = out.at(-1);
   if (first !== undefined && last !== undefined && (first[0] !== last[0] || first[1] !== last[1]))
@@ -752,15 +778,13 @@ function clippedPolygons(
       tz = bz + dz * half * 0.5;
     const nx = -dz * half,
       nz = dx * half;
-    clips.push([
-      [
-        [sx + nx, sz + nz],
-        [tx + nx, tz + nz],
-        [tx - nx, tz - nz],
-        [sx - nx, sz - nz],
-        [sx + nx, sz + nz],
-      ],
-    ]);
+    const corners = [
+      [sx + nx, sz + nz],
+      [tx + nx, tz + nz],
+      [tx - nx, tz - nz],
+      [sx - nx, sz - nz],
+    ].map(([x, z]): [number, number] => [onClipGrid(x as number), onClipGrid(z as number)]);
+    clips.push([[...corners, corners[0] as [number, number]]]);
   }
   try {
     const subject = feature.polygons.map(

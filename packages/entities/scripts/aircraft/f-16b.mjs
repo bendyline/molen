@@ -2,6 +2,7 @@
  * Main axle datum; +Z forward and +X pilot left. General-arrangement dimensions,
  * separate tandem-canopy photograph, and distinct front/rear panel references.
  */
+
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
 import { cockpitBulkhead } from './cockpit-fit.mjs';
 import {
@@ -14,6 +15,7 @@ import {
   stickGeometry,
   tube,
 } from './cockpit-parts.mjs';
+import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -268,9 +270,11 @@ export function buildF16B(s) {
       false,
     );
   cd.finish();
-  // The hood's painted skin wears the airframe livery, as panels extracted from it do.
+  // The hood's painted skin wears the airframe livery, as panels extracted from it do. Match by
+  // name: prepareSurface swaps in a smooth-shaded copy of `paint`, so identity never matched and
+  // the fairing kept the bare base gray under every livery.
   for (const mesh of cd.root.children)
-    if (mesh.material === paint)
+    if (mesh.material.name === paint.name)
       mesh.userData.liverySourceNodes = ['F16-airframe-F16-light-gray', 'F16-airframe'];
   // The canopy nose and its shoulder quads leave a crescent under the skin's forward opening
   // edge; this coaming closes it (head-on the panel top showed through), below the line of sight.
@@ -769,7 +773,11 @@ export function buildF16B(s) {
   md.add(new T.SphereGeometry(1, 12, 8).scale(0.015, 0.065, 0.23), dark);
   md.finish();
   d.finish();
-  const { stations: controlStations, ...interior } = f16Cockpits(root, {
+  const {
+    stations: controlStations,
+    hud,
+    ...interior
+  } = f16Cockpits(root, {
     paint,
     upper,
     dark,
@@ -810,6 +818,7 @@ export function buildF16B(s) {
       ailerons,
       animation: { bindings: [...bindings, ...nozzleBindings] },
       interior,
+      hud,
     },
     modelSignals: {
       sources: interior.sources,
@@ -820,6 +829,7 @@ export function buildF16B(s) {
 }
 
 function f16Cockpits(root, m) {
+  let hudOutline;
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'F16-cabin'),
     pt = panelTools(d),
@@ -1153,19 +1163,27 @@ function f16Cockpits(root, m) {
           m.dark,
           at(734 + j * 12, 615, -0.078),
         );
-      const hud = [
-        [665, 371],
-        [668, 45],
-        [685, 34],
-        [854, 34],
-        [871, 45],
-        [876, 371],
-      ].map(([u, v]) => at(u, v, 0.11));
+      // The combiner is wider than it is tall: a rounded pillow of glass in a heavy frame, held by
+      // a bracket at each lower corner (Marconi's in-flight photograph from the seat; the A/B HUD's
+      // instantaneous field is 13.4° by 9°). About 0.30 by 0.235 m, 19° by 15° from the eye, its top
+      // 4° above the boresight. Open below it between the brackets, over the projector.
+      const hud = Array.from({ length: 28 }, (_, i) => {
+        const t = (i / 28) * 2 * Math.PI,
+          c = Math.cos(t),
+          s = Math.sin(t);
+        return at(
+          770.5 + 187.5 * Math.sign(c) * Math.abs(c) ** 0.55,
+          64 + 147 * Math.sign(s) * Math.abs(s) ** 0.55,
+          0.11,
+        );
+      });
       sheet(d, hud, m.glass, [0, 0, -1]);
-      // Side rails only: a frame across the top would sit on the horizon line.
-      outline(d, hud.slice(0, 3), 0.007, m.dark, false);
-      outline(d, hud.slice(3), 0.007, m.dark, false);
+      hudOutline = [d.root, hud];
+      outline(d, hud, 0.008, m.dark);
+      for (const side of [-1, 1])
+        d.box([0.016, 0.16, 0.022], at(770.5 + side * 180, 250, 0.11), m.dark);
       d.box([0.09, 0.035, 0.12], at(769, 360, 0.08), m.dark);
+      d.box([0.27, 0.05, 0.1], at(770.5, 335, 0.1), m.dark);
       // The glare shield wraps the panel and closes the forward cockpit well.
       sheet(
         d,
@@ -1588,5 +1606,12 @@ function f16Cockpits(root, m) {
       labelHeight: 0.0065,
     },
   ];
-  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    sources,
+    derived,
+    bindings,
+    stations,
+    hud: hudSpec(...hudOutline, { profile: 'us-gen4', field: [20, 20], round: true, center: -6.3 }),
+  };
 }

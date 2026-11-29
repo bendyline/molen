@@ -7029,6 +7029,333 @@ Required: `kind`, `spec`
                 "additionalProperties": false
               }
             },
+            "hud": {
+              "description": "Collimated head-up display the client draws for the pilot: flight symbology at optical infinity, seen through the combiner glass or on a helmet visor.",
+              "type": "object",
+              "properties": {
+                "profile": {
+                  "type": "string",
+                  "enum": [
+                    "us-gen4",
+                    "us-gen5",
+                    "euro",
+                    "soviet"
+                  ],
+                  "description": "Symbology family; several types share each."
+                },
+                "display": {
+                  "description": "combiner (default): symbols show only through the combiner glass. helmet: on a visor whose window turns with the head.",
+                  "type": "string",
+                  "enum": [
+                    "combiner",
+                    "helmet"
+                  ]
+                },
+                "combiner": {
+                  "description": "The combiner glass's outline in model coordinates (m): a convex, planar polygon in order round it.",
+                  "minItems": 3,
+                  "type": "array",
+                  "items": {
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "field": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 90
+                    },
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 90
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Total field of view, degrees wide and high."
+                },
+                "round": {
+                  "description": "A round field, field[0] across, instead of a rectangle.",
+                  "type": "boolean"
+                },
+                "center": {
+                  "description": "Elevation of the field's center from the boresight (model +Z), degrees; default the boresight 6 degrees below the field's top.",
+                  "type": "number",
+                  "minimum": -45,
+                  "maximum": 45
+                }
+              },
+              "required": [
+                "profile",
+                "field"
+              ],
+              "additionalProperties": false
+            },
+            "lights": {
+              "description": "External lights setting.",
+              "maxItems": 64,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$",
+                    "description": "Unique lamp id within the type."
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "navLeft",
+                      "navRight",
+                      "navTail",
+                      "beacon",
+                      "strobe",
+                      "landing",
+                      "taxi",
+                      "turnoff",
+                      "logo",
+                      "formation",
+                      "cockpit"
+                    ],
+                    "description": "navLeft (red, left wingtip), navRight (green), navTail (white), beacon, strobe, landing, taxi, turnoff, logo, formation or cockpit (flight-deck flood). Supplies every default."
+                  },
+                  "position": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "description": "Lens centre in model coordinates (+Z forward, +X left), meters."
+                  },
+                  "direction": {
+                    "description": "Where the lamp points, model axes. Default from its kind and side.",
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "group": {
+                    "description": "Switch group: nav, beacon, strobe, landing, taxi, logo or cabin. Default from its kind.",
+                    "type": "string",
+                    "enum": [
+                      "nav",
+                      "beacon",
+                      "strobe",
+                      "landing",
+                      "taxi",
+                      "logo",
+                      "cabin"
+                    ]
+                  },
+                  "color": {
+                    "description": "sRGB colour. Default from its kind.",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "intensity": {
+                    "description": "Glow brightness as a multiple of its kind’s. Default 1.",
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "radius": {
+                    "description": "Glare radius at night, meters. Default from its kind.",
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "halfAngle": {
+                    "description": "Seen within this many degrees of its direction. Default from its kind.",
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 180
+                  },
+                  "azimuth": {
+                    "description": "Seen from these bearings, degrees from the nose toward the left wing. Position lights default to their certified sectors.",
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 360
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 360
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "pattern": {
+                    "description": "Flash pattern, or false for a steady lamp. Beacons and strobes flash by default.",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "period": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "description": "Seconds from one flash sequence to the next."
+                          },
+                          "on": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "description": "Seconds each flash lasts (a sweep: rises and falls through)."
+                          },
+                          "flashes": {
+                            "description": "Flashes in each sequence. Default 1.",
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 4
+                          },
+                          "gap": {
+                            "description": "Seconds between flashes. Default 0.",
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "phase": {
+                            "description": "Seconds into the period the first flash starts. Default 0.",
+                            "type": "number"
+                          },
+                          "sweep": {
+                            "description": "Rise and fall through each flash, as a rotating beacon does. Default false.",
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "period",
+                          "on"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "boolean",
+                        "const": false
+                      }
+                    ]
+                  },
+                  "withGear": {
+                    "description": "Lit only with the landing gear down. Default false.",
+                    "type": "boolean"
+                  },
+                  "part": {
+                    "description": "Collision part id the lamp leaves with when that part breaks off.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "beam": {
+                    "description": "Light thrown on the world, or false for none. Default from its kind.",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "candela": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "description": "Light on the axis, in the lamp field’s candela."
+                          },
+                          "reach": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "description": "Meters past which it lights nothing."
+                          },
+                          "cone": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 180,
+                            "description": "Degrees either side of the direction where it has faded out; 180 lights all round."
+                          },
+                          "near": {
+                            "description": "Meters closer than which it stops brightening. Default a tenth of the reach, at most 20.",
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          }
+                        },
+                        "required": [
+                          "candela",
+                          "reach",
+                          "cone"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "boolean",
+                        "const": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "position"
+                ],
+                "additionalProperties": false,
+                "description": "One lamp on the airframe."
+              }
+            },
+            "cabinLights": {
+              "description": "External cabinLights setting.",
+              "type": "object",
+              "properties": {
+                "materials": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "Model material names of the cabin window glass."
+                },
+                "color": {
+                  "description": "sRGB colour; omitted mixes warm and neutral whites.",
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "occupancy": {
+                  "description": "Share of panes lit. Default 0.9.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "materials"
+              ],
+              "additionalProperties": false
+            },
             "gearNodes": {
               "type": "array",
               "items": {
@@ -12421,6 +12748,10 @@ Required: `leader`, `offset`
       "type": "number",
       "exclusiveMinimum": 0,
       "description": "Distance in meters along the track from the leader's centre back to this car's centre."
+    },
+    "turned": {
+      "description": "The car runs turned around, its front toward the rear of the train (the far cab of a push-pull set or an articulated unit).",
+      "type": "boolean"
     }
   },
   "required": [
@@ -15685,6 +16016,10 @@ Required: `style`, `outline`
             "exclusiveMinimum": 0,
             "maximum": 100
           },
+          "rank": {
+            "description": "Order for the bays of an edge with more storefronts than bays (lowest first).",
+            "type": "number"
+          },
           "sign": {
             "description": "A name set from the batch glyph atlas in place of the sign model text; without an atlas holding every character the sign model shows.",
             "type": "object",
@@ -15717,6 +16052,114 @@ Required: `style`, `outline`
                 "type": "number",
                 "minimum": -0.1,
                 "maximum": 0.5
+              },
+              "style": {
+                "description": "A flat board (the default), a board with a painted line, a deeper box in a dark case, a board with round ends, or letters mounted on the fascia with no board.",
+                "type": "string",
+                "enum": [
+                  "plate",
+                  "framed",
+                  "cabinet",
+                  "pill",
+                  "letters"
+                ]
+              },
+              "trim": {
+                "description": "Frame line, cabinet case, letter shadow and projecting sign edges.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "second": {
+                "description": "A second, smaller line set apart from the name.",
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 48
+                  },
+                  "above": {
+                    "type": "boolean"
+                  },
+                  "font": {
+                    "description": "Glyph atlas role or face id.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "letterSpacing": {
+                    "type": "number",
+                    "minimum": -0.1,
+                    "maximum": 0.5
+                  },
+                  "ink": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "rules": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "icon": {
+                "description": "A pictogram from the glyph atlas set beside the name.",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 40,
+                    "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                  },
+                  "side": {
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "right",
+                      "both"
+                    ]
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "blade": {
+                "description": "A projecting sign at the end of the bay: an icon, or text (default the name).",
+                "type": "object",
+                "properties": {
+                  "icon": {
+                    "type": "string",
+                    "maxLength": 40,
+                    "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "form": {
+                    "description": "A small square board, or a tall one up the wall with the name set down it.",
+                    "type": "string",
+                    "enum": [
+                      "square",
+                      "vertical"
+                    ]
+                  }
+                },
+                "additionalProperties": false
               }
             },
             "required": [

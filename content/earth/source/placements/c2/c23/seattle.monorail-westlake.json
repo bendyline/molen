@@ -1,0 +1,68 @@
+{
+  "id": "seattle.monorail-westlake",
+  "title": "Westlake Center Monorail Station",
+  "asset": "molen.worldgen.structure.westlake_monorail_station",
+  "anchor": [-122.33679, 47.611857],
+  "heading": 2.125528,
+  "datum": "sea-level",
+  "elevation": 36.37,
+  "bounds": [-122.3373266, 47.6116667, -122.3365609, 47.6123205],
+  "replaceFootprint": true,
+  "buildingCutout": {
+    "outline": [
+      [-13.5, 2.6],
+      [46.6, 2.6],
+      [46.6, -4.6],
+      [-4.6, -4.6],
+      [-4.6, -10.3],
+      [-13.5, -10.3]
+    ],
+    "basis": "The mapped Westlake Center mall part 35184408958146 (OSM way 36869314) has its Fifth Avenue front 1.73 m from the west monorail track, so a platform 1.60 m from the track lies inside it, as the mapped platform 333355316 does. The mask opens the mall 4.6 m deep behind that front from the end concourse to the platforms' north end (x = 46.6, short of the tower part 35184703395981), takes the mall's Fifth and Pine corner for the stair and lift tower, and covers the mapped station strip 35184705444144 (OSM way 333355312), which the model replaces. The model closes the opening with a shopfront below the platform and the mall's wall behind it."
+  },
+  "minLevel": 12,
+  "status": "preview",
+  "portals": [
+    {
+      "id": "elevator",
+      "kind": "elevator",
+      "title": "Elevator",
+      "stops": [
+        {
+          "id": "street",
+          "title": "Street",
+          "position": [-11.35, 0, -0.5],
+          "facing": [1, 0],
+          "snap": "ground"
+        },
+        {
+          "id": "platform",
+          "title": "Monorail platform",
+          "position": [-8.8, 10.18, -3],
+          "facing": [1, 0],
+          "area": {
+            "outline": [
+              [-9.95, -4.4],
+              [-9.95, -6.1],
+              [-6.4, -6.1],
+              [-6.4, -10.1],
+              [-4.8, -10.1],
+              [-4.8, -4.6],
+              [46.3, -4.6],
+              [46.3, -1.437],
+              [-1.4, -1.554],
+              [-1.4, 3.886],
+              [46.3, 4.059],
+              [46.3, 6.059],
+              [-4.6, 5.875],
+              [-4.6, -1.6],
+              [-9.95, -1.6]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "guideways": [{ "top": 9.23, "outline": [[-1, -1.3], [51.3, -1.3], [51.3, 3.9], [-1, 3.9]] }],
+  "source": "https://www.openstreetmap.org/way/333355312",
+  "note": "Anchor and heading are the model frame in the bundle's footprint.json: the west monorail track's buffer stop on the Fifth Avenue sidewalk, +X north-north-west along the mapped station strip 35184705444144 (OSM way 333355312). Sea-level datum: the origin stands at the region DEM there (36.37 m), so the beams' running surface (guideway top 9.23) is world 45.60 m and the platforms (10.18) are world 46.55 m. The guideway outline holds both gauntlet tracks of OSM way 293623338 (beam ends at x = 0.03 and -0.18, 2.25 m apart) level from 1 m past their buffer stops to 5 m beyond the platforms' north end, over the sidewalk; the model's T-piers on the sidewalk carry the beams there. Bounds and the building cutout let every overlapping tile open the mall (see buildingCutout.basis). The lift runs from the Fifth Avenue sidewalk at the Pine Street corner (snapped to the ground) to the tower's top floor; the platform stop's area is the whole platform level (top floor, end concourse, west and east platforms) less the lift shaft, open along both tracks for boarding. The switchback stair in the tower is walked, not a portal."
+}

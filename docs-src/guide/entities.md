@@ -184,7 +184,9 @@ its auxiliary motor.
 locomotives `ge_es44ac`, `emd_gp38_2` and `mpi_mp36ph_3c`; passenger cars
 `bombardier_bilevel_coach` and `bombardier_bilevel_cab_car`; and freight cars `boxcar_50ft`,
 `covered_hopper`, `tank_car_dot117`, `well_car_double_stack`, `autorack_enclosed`,
-`gondola_52ft` and `centerbeam_flatcar`. Each `vehicle.spec` has a `rail` block (truck centres,
+`gondola_52ft` and `centerbeam_flatcar`; and the two cars of an Alweg straddle-beam monorail,
+`alweg_monorail_cab` and `alweg_monorail_car`, made up cab + car + car + cab with the rear cab
+coupled turned round. Each `vehicle.spec` has a `rail` block (truck centres,
 length over couplers, power at the rail, gauge) and a `bodyStyle` of `locomotive`,
 `passenger-car` or `freight-car`. The model origin is on the track centreline at the top of
 rail, midway between the trucks; `truck-front` and `truck-rear` pivot under each truck centre,
@@ -193,7 +195,10 @@ live throttle and brake handles and seat a `driver` and a `conductor`; the coach
 passengers on both levels; freight cars have no seats. `vehicle.color` repaints
 `rail-livery-body`, and the well car's two containers take `container-lower` and
 `container-upper`. Names identify the real types; liveries are generic and the only lettering is
-the fictional `MLN` / `MLNX` reporting mark. See the
+the fictional `MLN` / `MLNX` reporting mark. The monorail cars keep the same node contract with
+y = 0 at the top of the 0.90 × 1.50 m guideway beam they straddle: their skirts reach to
+y = -1.15 either side of the channel the beam runs in, the floor is at y = +0.95 (platform
+height), and their doors' entries and exits are at the floor, onto a platform. See the
 [rail roster](https://github.com/bendyline/molen/blob/main/content/entities/RAIL.md).
 
 The id helpers `MOLEN_CYCLE_ENTITY_IDS`, `MOLEN_WATERCRAFT_ENTITY_IDS` and

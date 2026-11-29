@@ -1,6 +1,7 @@
 /** F-22A clean airframe. USAF three-view, Lockheed dimensions, NMUSAF EMD cockpit.
  * +Z forward, +X pilot left; ground datum. References and limits are in reference-review.json.
  */
+
 import { cockpitText } from './cockpit-lettering.mjs';
 import {
   bar,
@@ -13,6 +14,7 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
+import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -870,11 +872,11 @@ export function buildF22A(s) {
       ]);
   }
   d.finish();
-  const { stations: controlStations, ...interior } = f22Cockpit(
-    root,
-    { paint, metal, glass },
-    fore,
-  );
+  const {
+    stations: controlStations,
+    hud,
+    ...interior
+  } = f22Cockpit(root, { paint, metal, glass }, fore);
   Object.assign(interior.derived, {
     pitchDeflection: { op: 'multiply', args: ['pitchInput', 0.32] },
     rollDeflection: { op: 'multiply', args: ['rollInput', 0.13] },
@@ -896,6 +898,7 @@ export function buildF22A(s) {
       ailerons: [],
       animation: { bindings },
       interior,
+      hud,
     },
     modelSignals: {
       sources: interior.sources,
@@ -1180,25 +1183,37 @@ function f22Cockpit(root, m, fore) {
     d.box([0.061, 0.032, 0.1], [side * 0.18, 2.7615, z - 0.05], black);
     txt(side === 1 ? 'WARN' : 'CAUT', side * 0.18, 2.7615, 0.007, amber, -0.1015);
   }
-  // HUD optical combiner: geometry only, no invented conformal targeting symbology.
+  // HUD optical combiner: geometry only; the client draws the flight symbology (visual.hud).
   // The mount sits 0.097 m lower (0.088 in the 1.1-scaled dashboard), so the view over the nose
   // stays clear down to the panel; the taller combiner still crosses the horizon line, its top
   // under the canopy.
   const hud = group(dashboard, 'F22-HUD', [0, 2.739, 8.3]);
-  beveledBox(d, [0.23, 0.04, 0.22], [0, 2.722, 8.26], black, 0.008);
+  beveledBox(d, [0.27, 0.04, 0.22], [0, 2.722, 8.26], black, 0.008);
   hud.rotation.x = -0.12;
   const ud = detailKit(hud, hud.name);
+  // One glass in a heavy black frame, its top arched like a tombstone over near-vertical sides
+  // (USAF and DVIDS head-on and side views; no seat photo found, so its size is a judgement).
+  // About 22.5° across and 18° high from the eye (a 30° by 25° field); a taller arch showed through
+  // the canopy from outside. The foot stays inside the WARN and CAUT boxes either side.
   const hc = [
-    [-0.1, 0, 0],
-    [-0.105, 0.17, 0],
-    [-0.08, 0.21, 0],
-    [0.08, 0.21, 0],
-    [0.105, 0.17, 0],
-    [0.1, 0, 0],
+    [-0.1242, 0, 0],
+    [-0.144, 0.19, 0],
+    [-0.1152, 0.217, 0],
+    [-0.0864, 0.226, 0],
+    [-0.0576, 0.2312, 0],
+    [-0.0288, 0.2341, 0],
+    [0.0, 0.235, 0],
+    [0.0288, 0.2341, 0],
+    [0.0576, 0.2312, 0],
+    [0.0864, 0.226, 0],
+    [0.1152, 0.217, 0],
+    [0.144, 0.19, 0],
+    [0.1242, 0, 0],
   ];
   sheet(ud, hc, m.glass, [0, 0, -1]);
   outline(ud, hc, 0.005, black);
-  ud.box([0.23, 0.03, 0.18], [0, -0.015, 0.05], black);
+  const hudOutline = [hud, hc];
+  ud.box([0.27, 0.03, 0.18], [0, -0.015, 0.05], black);
   ud.finish();
   // Floor, side ledges and ACES-II inspired seat preserve actual depth around the panel.
   const tub = detailKit(cabin, 'F22-cockpit-tub');
@@ -1514,7 +1529,14 @@ function f22Cockpit(root, m, fore) {
       labelAt: [0, 0.035, -0.002],
     },
   ];
-  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    sources,
+    derived,
+    bindings,
+    stations,
+    hud: hudSpec(...hudOutline, { profile: 'us-gen5', field: [30, 25], center: -4.3 }),
+  };
 }
 
 /** F-22 side-stick: a squared pistol grip, raked forward, whose head overhangs the trigger; the

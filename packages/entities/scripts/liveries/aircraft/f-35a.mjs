@@ -6,8 +6,9 @@
  *
  * Model frame: +Z nose, +X the aircraft's left, +Y up. The fins cant out 19 degrees from a
  * root at x 1.42, y 2.18; fixed-fin leading edge z -2.40 at the root to -4.38 at the 2.33 m
- * tip, rudder hinge z -4.23 to -5.37. The forward fuselage side below the canopy is at
- * x 0.92 (z 4.8 to 5.4); the intake lip is at z 4.6.
+ * tip, rudder hinge z -4.23 to -5.37. The forward fuselage side below the canopy, over the
+ * intake bump, is about 0.85 m out at z 5.0 to 5.4; the intake's outer top corner, its
+ * foremost point, is at z 4.86.
  */
 import { cantedFin, leanLivery, sector, textGraphic } from '../art-fighters-b.mjs';
 

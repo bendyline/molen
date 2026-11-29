@@ -443,6 +443,64 @@ export function kitRudderPedals(): KitControl {
 }
 
 /**
+ * An airplane's toe brakes: a pair of pedals on arms rising from the rudder bar, each pad hinged
+ * at its foot so its top tips forward when pressed, as most airplanes' pedals brake. Reads
+ * `brake` (the wheel brakes, also set by the parking brake); `preview` 1 presses them.
+ */
+export function kitToeBrakes(): KitControl {
+  const root = new THREE.Group();
+  const width = 0.075;
+  const height = 0.095;
+  const spacing = 0.1;
+  // The rudder bar the pedals stand on, across both.
+  root.add(
+    new THREE.Mesh(
+      new THREE.CylinderGeometry(0.0075, 0.0075, spacing + width + 0.02, 14).rotateZ(Math.PI / 2),
+      materials.alloy,
+    ),
+  );
+  const toes: THREE.Group[] = [];
+  for (const x of [spacing / 2, -spacing / 2]) {
+    const pedal = new THREE.Group();
+    pedal.position.x = x;
+    // Leaning forward from the bar like the rudder pedals.
+    pedal.rotation.x = PEDAL_LEAN;
+    const arm = 0.03;
+    pedal.add(box([0.013, arm, 0.007], [0, arm / 2, 0.004], materials.grey));
+    // The pad on a hinge pin across its foot, treaded as the kit's other pedals.
+    const hinge = new THREE.Group();
+    hinge.position.set(0, arm, 0);
+    hinge.add(
+      new THREE.Mesh(
+        new THREE.CylinderGeometry(0.0045, 0.0045, width * 0.7, 12).rotateZ(Math.PI / 2),
+        materials.grey,
+      ),
+    );
+    const corner = width * 0.24;
+    const pad = plate(width, height, corner, 0.012);
+    pad.material = materials.alloy;
+    pad.position.set(0, height / 2, -0.006);
+    const tread = plate(width * 0.76, height * 0.7, corner * 0.75, 0.003);
+    tread.material = materials.tread;
+    tread.position.set(0, height * 0.49, -0.0095);
+    const lip = box([width * 0.86, 0.006, 0.012], [0, height - 0.005, -0.012], materials.alloy);
+    hinge.add(pad, tread, lip);
+    pedal.add(hinge);
+    root.add(pedal);
+    toes.push(hinge);
+  }
+  return {
+    root,
+    moving: toes,
+    pose(signals, preview) {
+      const pressed = Math.max(0, Math.min(1, preview ?? signals.brake ?? 0));
+      for (const toe of toes) toe.rotation.x = pressed * 0.42;
+    },
+    dispose: own(root),
+  };
+}
+
+/**
  * A car's accelerator and brake pedals. Reads `throttle` (-1..1: forward presses the
  * accelerator) and `brake`; `preview` 1 presses the brake.
  */

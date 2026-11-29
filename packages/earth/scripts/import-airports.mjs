@@ -100,6 +100,10 @@ for (const [key, entries] of [...cells].sort(([a], [b]) => a.localeCompare(b, 'e
   paths[key] = `airports/cells/${key}.json`;
   await writeFile(resolve('content/earth', paths[key]), `${JSON.stringify(entries)}\n`);
 }
+// Layouts are built by the other airport scripts: keep what they last wrote.
+const previous = await readFile(`${out}/index.json`, 'utf8')
+  .then((text) => JSON.parse(text))
+  .catch(() => ({}));
 await writeFile(
   `${out}/index.json`,
   `${JSON.stringify(
@@ -107,7 +111,10 @@ await writeFile(
       format: 'molen/airports@1',
       level: 4,
       cells: paths,
-      layouts: ['airports/layouts/kbfi.json'],
+      layouts: previous.layouts ?? ['airports/layouts/kbfi.json'],
+      ...(previous.layoutCells
+        ? { layoutLevel: previous.layoutLevel, layoutCells: previous.layoutCells }
+        : {}),
       attribution: [
         {
           text: 'OurAirports; runway endpoints and dimensions',

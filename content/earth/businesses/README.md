@@ -62,20 +62,85 @@ Architectural styles: `big_box`, `warehouse`, `restaurant`, `department_store`, 
 
 A recognized place's sign shows its name, set from the glyph atlases (`fonts/signs.glyphs.json`,
 plus any region glyph pack) in a look from [sign-looks.json](sign-looks.json)
-(`molen/sign-looks@1`):
+(`molen/sign-looks@2`):
 
 - A chain in the catalog shows one display name on every branch: its first alias, a `display`
   from the looks document, or the alias the map wrote in another script (マクドナルド). Its plate,
   letters and accent band take its descriptor sign's palette (`background`, `foreground`, `mark`);
   the looks document's `chains` can override any of them, as it does for Safeway's white on red.
+  A chain's sign is a plain plate with no icon, second line or projecting sign unless its entry
+  asks otherwise.
 - Any other named place shows its own mapped name, cleaned (store numbers, a trailing
   parenthesized branch and decorative symbols go), in a look its category's family picks by the
   name, so branches of a local chain match.
 - A name the atlases cannot set falls back to the map's English name, then to the descriptor sign;
   so does a place with no name.
 
-A look is plate, letter and band colors, a font role (`bold`, `sans`, `serif`), case and letter
-spacing. It never carries a logo, emblem or brand typeface, and a named sign has no emblem.
+A family is three lists, and a place takes one entry of each by its own hash of the name:
+
+- `palettes`: plate and letter colors, with an optional band (`stripe`), `trim` (frame line,
+  cabinet case, letter shadow), `accent` (the storefront's fascia, canopy and pilasters),
+  `iconInk` and `secondInk`.
+- `lettering`: a font role (`bold`, `sans`, `serif`, `script`, `slab`, `condensed`, `round`,
+  `display`, `brush`, `geometric`), `case` (`upper`, or `title` to give a name mapped in capitals
+  its lower case back) and letter spacing; with a `second` line, a descriptor at the end or start
+  of the name (Lee's **Kitchen**, **Pizzeria** Pulcinella) is set small under or over it.
+- `styles`: `plate`, `framed`, `cabinet`, `pill` or `letters`; list one more than once to favor
+  it.
+
+`icons` and `blades` are the shares of places that show a matched pictogram beside the name and
+that hang a projecting sign. The document's `icons` rules say which words (whole words, without
+case or accents; anywhere in a name written without spaces) and which mapped classes call for
+which pictogram, most specific first; `descriptors` are the words a second line may take.
+
+A look never carries a logo, emblem or brand typeface. The pictograms are Molen's own generic
+drawings of a category (a burger, a cup, scissors), chosen by a word of the name and never by the
+business; a catalog chain's sign shows none. The cross is never red on a light plate: there it is
+drawn green.
+
+To see a change, run `node scripts/sign-sheet.mjs --signs` from the repository root (after
+`tsdown` in `packages/worldgen-earth`): it draws sample names through the real looks and sign
+mesh into `.artifacts/signs/`.
+
+## Signs by region and billboards
+
+[signage.json](signage.json) (`molen/signage@1`) says how each region signs: its storefront
+forms (projecting and tall vertical boards, stacked tenants, side-wall and roof signs) and the
+free-standing boards by its roads, with their sizes, densities and content. Profiles are bound to
+the world atlas's architectural regions; `areas` override them where a city or state has rules of
+its own. Every profile's `notes` say what its numbers rest on and its `sources` link to them; a
+profile whose notes call it an estimate was drawn from street imagery, not from rules that were
+checked. Sources were read on 2026-11-28:
+
+| Profile | What it rests on |
+| --- | --- |
+| `north_american` | 23 U.S.C. 131 (billboards by Interstate and primary highways only in commercial or industrial areas); OAAA bulletin and poster sizes |
+| `no_billboards` | Hawaii HRS 445-112, Vermont 10 V.S.A. 488, Maine 23 M.R.S. 1908, Alaska AS 19.25.075 |
+| `british` | Control of Advertisements Regulations 2007, Schedule 3; 48-, 96- and 6-sheet sizes from the operators |
+| `french` | Code de l'environnement L581-7 (no advertising outside built-up areas) |
+| `german` | Grossflaeche and City-Light-Poster formats (a marketplace's format sheet) |
+| `mediterranean_south`, `iberian` | Codice della Strada art. 23; Ley 37/2015 de carreteras art. 37 |
+| `nordic` | Norway's Veglova, Sweden's LGS and Denmark's Naturbeskyttelsesloven |
+| `east_asian_dense` | Tokyo's outdoor advertising guide (projecting, rooftop and wall signs) |
+| `kyoto` | Kyoto City's ordinance: no rooftop signs, projecting signs in one column |
+| `chinese` | Beijing's 2017 removal of rooftop signs |
+| `hong_kong` | Buildings Department signboard rules |
+| `southeast_asian` | Singapore URA conservation guidelines for shophouse signs |
+| `south_asian`, `lutyens_delhi` | NDMC outdoor advertising policy 2017; ORF and Sahapedia |
+| `clean_city` | São Paulo Lei 14.223 (Cidade Limpa) |
+| `australian` | an operator's format list |
+
+[advertisers.json](advertisers.json) (`molen/advertisers@1`) is the invented roster boards may
+show: names built from the publisher's own marks (Bendy, Molen, Qualla), their colors, pictogram
+and slogans by language. A board for a real place shows its name in its own look and only facts
+from the map (its street, distance and direction), never a slogan or a number. Telephone numbers
+appear only on invented advertisers and generic offers, drawn from the `phones` ranges that
+regulators set aside for fiction; a region whose range could not be checked at its source (the
+United Kingdom, Australia) shows none.
+
+Copy and slogans must be settable in the shipped atlases: Japanese lines use only letters the
+Kyoto atlas holds (it carries the letters of the region's mapped names). `signage.test.ts` checks
+this, the bindings, the areas and the phone ranges.
 
 ## Source identities and trademarks
 

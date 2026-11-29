@@ -399,6 +399,35 @@ describe('lazy interior lifecycle', () => {
       stream.dispose();
     });
 
+    it('names a building by identity, says whether its rooms are built and who stands in them', () => {
+      const { stream, step, region } = setup();
+      // Registered but far: enterable, not built, nobody in it.
+      const far = stream.site('shop');
+      expect(far).toMatchObject({ identity: 'shop', profile: expect.any(String), loaded: false });
+      expect(far?.doors).toHaveLength(1);
+      expect(far?.doors[0]).toMatchObject({ id: 'shop#door0', open: false, locked: false });
+      // Into the building, from its front wall at z = 0.
+      expect(far?.doors[0]?.inward[0]).toBeCloseTo(0, 6);
+      expect(far?.doors[0]?.inward[1]).toBeCloseTo(1, 6);
+      far?.doors[0]?.position.forEach((value, i) => {
+        expect(value).toBeCloseTo([10, 0.04, 0][i] as number, 6);
+      });
+      expect(stream.site('nowhere')).toBeUndefined();
+      expect(stream.occupant(inside)).toBeUndefined();
+      step(inside, 0.5);
+      expect(stream.site('shop')?.loaded).toBe(true);
+      expect(stream.occupant(inside)).toBe('shop');
+      expect(stream.occupant([10, 0.2, 10])).toBe('shop');
+      expect(stream.occupant(outside)).toBeUndefined();
+      expect(stream.occupant([10, 30, 10])).toBeUndefined();
+      expect(stream.setDoor('shop#door0', true, outside)).toBe(true);
+      expect(stream.site('shop')?.doors[0]?.open).toBe(true);
+      // A hidden region is no way in.
+      region.visible = false;
+      expect(stream.site('shop')).toBeUndefined();
+      stream.dispose();
+    });
+
     it('stays shut when its rooms cannot be built', () => {
       const { stream, step } = setup(fixture('vault'), { maxBytes: 64 });
       step(outside, 0.5);

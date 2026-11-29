@@ -1,6 +1,7 @@
 /** Rafale C, clean configuration. Reference scope and uncertainty: reference-review.json.
  * Metres, +Z forward, +X pilot left. Geometry authored from separate C photos and B arrangement.
  */
+
 import { cockpitBulkhead, skinSection, wallAt } from './cockpit-fit.mjs';
 import {
   bar,
@@ -13,6 +14,7 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
+import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -749,7 +751,7 @@ export function buildRafaleC(s) {
     );
   }
   d.finish();
-  const { stations: controlStations, ...interior } = rafaleCockpit(root, { metal, glass });
+  const { stations: controlStations, hud, ...interior } = rafaleCockpit(root, { metal, glass });
   Object.assign(interior.derived, {
     pitchDeflection: { op: 'multiply', args: ['pitchInput', 0.28] },
     rollDeflection: { op: 'multiply', args: ['rollInput', 0.24] },
@@ -771,6 +773,7 @@ export function buildRafaleC(s) {
       ailerons: [],
       animation: { bindings },
       interior,
+      hud,
     },
     modelSignals: {
       sources: interior.sources,
@@ -1005,26 +1008,42 @@ function rafaleCockpit(root, m) {
       );
     }
   ld.finish();
-  // Wide chamfered HUD glass with two supports. No falsely collimated painted flight marks.
+  // Wide chamfered HUD glass with two supports. No painted marks: the client draws collimated
+  // symbology through it (visual.hud).
   const hud = group(cabin, 'Rafale-HUD', [0, 2.72, 4.83]),
     ud = detailKit(hud, hud.name);
   hud.rotation.x = -0.12;
+  // About 26.5° by 22.5° from the eye, from 5.5° above the boresight to 18.5° below (EC 1/7
+  // in-flight photograph from the front seat, scaled by its pitch ladder; the refuelling probe
+  // stands just outside the right edge). A narrow top, long upper chamfers to the widest point
+  // 40% down, near-vertical sides below, held by heavy black brackets along the lower sides.
   const hc = [
-    [-0.17, 0, 0],
-    [-0.21, 0.25, 0],
-    [-0.13, 0.37, 0],
-    [0.13, 0.37, 0],
-    [0.21, 0.25, 0],
-    [0.17, 0, 0],
+    [-0.138, 0.025, 0],
+    [-0.175, 0.22, 0],
+    [-0.096, 0.35, 0],
+    [0.096, 0.35, 0],
+    [0.175, 0.22, 0],
+    [0.138, 0.025, 0],
   ];
   sheet(ud, hc, m.glass, [0, 0, -1]);
-  // A hairline edge: the combiner has no frame of its own, only the two posts.
+  const hudOutline = [hud, hc];
+  // A hairline edge: the combiner has no frame of its own, only the brackets.
   outline(ud, hc, 0.0012, button);
-  for (const side of [-1, 1])
-    ud.rod([side * 0.15, -0.12, -0.15], [side * 0.17, 0.02, 0], 0.012, button);
-  // Put the projector forward of the panel, under the windscreen coaming.
-  // A housing below the combiner's rear edge obscures the HLD from the pilot eye.
-  beveledBox(ud, [0.27, 0.07, 0.26], [0, -0.025, 0.29], black, 0.01);
+  for (const side of [-1, 1]) {
+    const plate = [
+      [side * 0.135, 0.022, -0.003],
+      [side * 0.162, 0.17, -0.003],
+      [side * 0.186, 0.165, -0.003],
+      [side * 0.158, -0.005, -0.003],
+    ];
+    sheet(ud, plate, black, [0, 0, -1]);
+    sheet(ud, [...plate].reverse(), black, [0, 0, 1]);
+    ud.rod([side * 0.13, -0.12, -0.15], [side * 0.145, 0.01, 0], 0.012, button);
+  }
+  // Put the projector forward of the panel, under the windscreen coaming, low enough that the
+  // eye does not see it through the glass. Its housing below the combiner's rear edge obscures
+  // the HLD from the pilot eye.
+  beveledBox(ud, [0.27, 0.07, 0.26], [0, -0.075, 0.29], black, 0.01);
   ud.finish();
   // Floor, front bulkhead and side walls stay inside the forebody and below the sill bridges;
   // full-width boxes used to show through the belly and along the canopy rail.
@@ -1459,7 +1478,14 @@ function rafaleCockpit(root, m) {
       labelAt: [0, -0.045, -0.002],
     },
   ];
-  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    sources,
+    derived,
+    bindings,
+    stations,
+    hud: hudSpec(...hudOutline, { profile: 'euro', field: [30, 22], center: -6.1 }),
+  };
 }
 
 /** Sidewall liners from `yFrom` up to the canopy sill, `inset` inside the skin. Each station's

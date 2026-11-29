@@ -7,13 +7,29 @@
 // neighbourhood of its own for roofs and walls near the ground. The earth view makes one per
 // ejection in the current metric frame and drops it when the frame is rebuilt or the canopy has
 // lain on the ground for a while. Controls are the walk profile's: forward/back trim the glide
-// (W full glide, S brakes), left/right pull the toggles, jump (Space) flares.
+// (W full glide, S brakes), left/right pull the toggles, jump (Space) flares. The pilot is the
+// viewer's own figure when the view has one (setFigure), else a suited stand-in.
 //
 // Ported from the World Explorer sample (examples/world-explorer/src/world-parachute.ts), which
 // keeps its own copy. Related: earth-view.ts (eject, the parachute frame), aircraft.ts (bailOut).
 
 import { WalkCollision } from '@bendyline/molen-client/navigation';
 import type { VehicleCameraPose } from '@bendyline/molen-client/vehicles';
+import {
+  applyPose,
+  createFigureMaterial,
+  evaluatePose,
+  type FigureData,
+  FigureGeometryCache,
+  type FigureMesh,
+  type FigurePose,
+  type FigureRig,
+  type FigureStateData,
+  figureBodyToSkinnedMesh,
+  figureSeed,
+  type ResolvedFigureDescriptor,
+  resolveFigureDescriptor,
+} from '@bendyline/molen-figures/client';
 import * as THREE from 'three';
 
 const GRAVITY = 9.81;
@@ -46,10 +62,32 @@ const COLLISION_SPEED = 40;
 /** Seconds a landed canopy stays on the ground. */
 const LANDED_TIME = 45;
 const STEP = 1 / 120;
-/** Harness risers above the pilot's feet, and the line length from them to the canopy (m). */
-const RISER_HEIGHT = 1.95;
-const LINE_LENGTH = 6.2;
-const PIVOT = RISER_HEIGHT + LINE_LENGTH;
+/**
+ * The stand-in's risers (m from its feet: across, up, forward) and the canopy's height above the
+ * pilot's feet, where they swing from. A figure's lines run down to its own raised hands.
+ */
+const STAND_IN_RISER = new THREE.Vector3(0.22, 1.95, 0);
+const PIVOT = 8.15;
+/** The figure's pelvis strapped in the seat, in the seat's frame (m). */
+const SEAT_PELVIS = new THREE.Vector3(0, 0.9, -0.14);
+/** The stand-in's seat pan, under its outstretched legs, from back to front edge (m). */
+const STAND_IN_PAN: readonly [number, number] = [-0.2, 0.4];
+/** The backrest's face, where a figure's pan starts, and its shortest pan (m). */
+const BACKREST = -0.28;
+const SHORTEST_PAN = 0.2;
+/** Room left in front of the pan for a seated figure's shins (m). */
+const SHIN_CLEARANCE = 0.08;
+/** Seconds the figure takes, once the seat lets go, to drop its legs and reach for the risers. */
+const REACH_TIME = 0.8;
+/** Share of the arm's length out to the wrist on the risers: elbows a little bent. */
+const ARM_REACH = 0.94;
+/** Arm directions (rad above straight ahead): hands on the thighs in the seat, up on the risers. */
+const ARM_DOWN = -0.9;
+const ARM_UP = 1.45;
+/** How far out (per unit up) the raised arms spread toward the risers. */
+const ARM_SPREAD = 0.3;
+/** Shared with the walker's avatar, so the figure breathes and glances as it does on foot. */
+const AVATAR_ID = 'world-player';
 const CELLS = 7;
 const SPAN = 8.4;
 const CHORD = 3;
@@ -108,6 +146,75 @@ export interface EarthParachuteEnvironment {
 const approach = (value: number, target: number, step: number): number =>
   value < target ? Math.min(target, value + step) : Math.max(target, value - step);
 
+/** The viewer's figure as the pilot: its body, and how it holds on (figure space, feet at 0). */
+interface PilotBody {
+  figure: FigureData;
+  /** Geometry cache key, released with the body. */
+  key: string;
+  mesh: FigureMesh;
+  rig: FigureRig;
+  seed: number;
+  pose: FigurePose | undefined;
+  /** Rest height of the pelvis: where it hangs from once out of the seat. */
+  hips: number;
+  /** Each shoulder (upper arm joint), and the arm's reach to the wrist. */
+  arms: { effector: 'hand.l' | 'hand.r'; shoulder: THREE.Vector3; reach: number }[];
+  /** Where the lines meet the left riser, in the raised left hand (x mirrored for the right). */
+  riser: THREE.Vector3;
+  /** Hip to knee (m): the seat pan ends short of the knees, so the shins hang clear of it. */
+  thigh: number;
+}
+
+/** Which way an arm points: `pitch` up from straight ahead, spreading out to its side. */
+function armDirection(side: number, pitch: number, out = new THREE.Vector3()): THREE.Vector3 {
+  const up = Math.sin(pitch);
+  return out.set(side * ARM_SPREAD * Math.max(0, up), up, Math.cos(pitch)).normalize();
+}
+
+/**
+ * How a biped fits the seat and hangs under the canopy: its pelvis height, thighs, shoulders and
+ * reach at rest, and where its raised left hand holds the riser. Undefined for a rig without
+ * arms to hold on with.
+ */
+function pilotFit(
+  rig: FigureRig,
+): Pick<PilotBody, 'hips' | 'arms' | 'riser' | 'thigh'> | undefined {
+  // Rest positions in figure space, parents first.
+  const positions: THREE.Vector3[] = [];
+  const rotations: THREE.Quaternion[] = [];
+  for (const joint of rig.joints) {
+    const parentPosition = positions[joint.parent] ?? new THREE.Vector3();
+    const parentRotation = rotations[joint.parent] ?? new THREE.Quaternion();
+    positions.push(
+      new THREE.Vector3(...joint.bindPos).applyQuaternion(parentRotation).add(parentPosition),
+    );
+    rotations.push(parentRotation.clone().multiply(new THREE.Quaternion(...joint.bindRot)));
+  }
+  const hips = positions[rig.index.hips ?? -1];
+  const thigh = rig.joints[rig.index['upperLeg.l'] ?? -1]?.length;
+  if (hips === undefined || thigh === undefined) return undefined;
+  const arms: PilotBody['arms'] = [];
+  let riser: THREE.Vector3 | undefined;
+  for (const side of ['l', 'r'] as const) {
+    const upperIndex = rig.index[`upperArm.${side}`] ?? -1;
+    const shoulder = positions[upperIndex];
+    const upper = rig.joints[upperIndex];
+    const lower = rig.joints[rig.index[`foreArm.${side}`] ?? -1];
+    const hand = rig.joints[rig.index[`hand.${side}`] ?? -1];
+    if (shoulder === undefined || upper === undefined || lower === undefined || hand === undefined)
+      return undefined;
+    const reach = ARM_REACH * (upper.length + lower.length);
+    arms.push({ effector: `hand.${side}`, shoulder, reach });
+    if (side === 'l') {
+      // The lines meet the riser in the middle of the fist, past the wrist.
+      const up = armDirection(Math.sign(shoulder.x) || 1, ARM_UP);
+      riser = shoulder.clone().addScaledVector(up, reach + 0.5 * hand.length);
+      riser.x = Math.abs(riser.x);
+    }
+  }
+  return riser === undefined ? undefined : { hips: hips.y, arms, riser, thigh };
+}
+
 /**
  * The ride down after an ejection: a seat rocket clears the aircraft, the seat falls away, and a
  * steerable ram-air canopy opens and glides to a landing on terrain, a roof or water. A
@@ -157,12 +264,25 @@ export class EarthParachute {
   private readonly chute = new THREE.Group();
   private readonly canopy = new THREE.Group();
   private readonly seat = new THREE.Group();
+  /** The seat pan, fitted to the figure's thighs (`setFigure`). */
+  private pan!: THREE.Mesh;
+  /** The suited stand-in, drawn while there is no figure. */
+  private readonly suit = new THREE.Group();
+  private readonly lines = new THREE.LineSegments(
+    new THREE.BufferGeometry(),
+    new THREE.LineBasicMaterial({ color: '#34363a' }),
+  );
+  /** Where the lines meet the left riser, from the pilot's feet (x mirrored for the right). */
+  private readonly riser = STAND_IN_RISER.clone();
+  private readonly figures = new FigureGeometryCache();
+  private readonly figureMaterial = createFigureMaterial();
+  private body: PilotBody | undefined;
 
   constructor(
     private readonly root: THREE.Object3D,
     private readonly env: EarthParachuteEnvironment,
     /** Shader warm-up (`renderer.prepareObject`), so the first ejection does not hitch. */
-    prepare?: (object: THREE.Object3D) => Promise<void>,
+    private readonly prepare?: (object: THREE.Object3D) => Promise<void>,
   ) {
     this.object.name = 'earth:parachute';
     this.object.visible = false;
@@ -174,6 +294,35 @@ export class EarthParachute {
   /** In the air: the host follows the pilot here, not the walker. */
   get active(): boolean {
     return this.phase === 'seat' || this.phase === 'canopy';
+  }
+
+  /** Whether the pilot is drawn as a figure (`setFigure`) rather than the suited stand-in. */
+  get hasFigure(): boolean {
+    return this.body !== undefined;
+  }
+
+  /**
+   * The viewer's own body for the pilot (the figure `EarthWalker.setAvatar` gives the walker):
+   * strapped in the seat, then hanging from the risers by both hands. Undefined, or a figure
+   * with no arms to hold on with (an animal), draws the suited stand-in.
+   */
+  setFigure(figure: FigureData | undefined): void {
+    if (figure === this.body?.figure) return;
+    this.dropBody();
+    this.body = figure === undefined ? undefined : this.buildBody(figure);
+    this.suit.visible = this.body === undefined;
+    this.rigLines(this.body?.riser ?? STAND_IN_RISER);
+    // A figure's pan ends short of its knees, so its shins hang clear in front.
+    const [back, front] =
+      this.body === undefined
+        ? STAND_IN_PAN
+        : [
+            BACKREST,
+            Math.max(BACKREST + SHORTEST_PAN, SEAT_PELVIS.z + this.body.thigh - SHIN_CLEARANCE),
+          ];
+    this.pan.scale.z = (front - back) / (STAND_IN_PAN[1] - STAND_IN_PAN[0]);
+    this.pan.position.z = (front + back) / 2;
+    this.render();
   }
 
   /** Fire the seat. */
@@ -337,6 +486,10 @@ export class EarthParachute {
   }
 
   dispose(): void {
+    // The figure's geometry belongs to its cache.
+    this.dropBody();
+    this.figures.dispose();
+    this.figureMaterial.dispose();
     this.object.traverse((object) => {
       if (object instanceof THREE.Mesh || object instanceof THREE.LineSegments) {
         object.geometry.dispose();
@@ -483,14 +636,14 @@ export class EarthParachute {
       const settle = Math.min(1, this.landedTime / 2.5);
       const fall = settle * settle * (Math.PI / 2);
       this.swing.rotation.z = 0;
-      this.chute.position.y = THREE.MathUtils.lerp(RISER_HEIGHT, 0.25, settle) - PIVOT;
+      this.chute.position.y = THREE.MathUtils.lerp(this.riser.y, 0.25, settle) - PIVOT;
       this.chute.rotation.x = fall;
       this.chute.scale.set(1, 1, 1);
       this.canopy.rotation.x = -fall;
       this.canopy.scale.set(1, THREE.MathUtils.lerp(1, 0.25, settle), 1);
     } else {
       this.swing.rotation.z = (this.turnRate / TURN_RATE) * TURN_BANK;
-      this.chute.position.y = RISER_HEIGHT - PIVOT;
+      this.chute.position.y = this.riser.y - PIVOT;
       this.chute.rotation.x = 0;
       // A streaming bag above the pilot that spreads into the full wing.
       this.chute.scale.set(
@@ -501,6 +654,110 @@ export class EarthParachute {
       this.canopy.rotation.x = 0;
       this.canopy.scale.set(1, 1, 1);
     }
+    this.poseBody();
+  }
+
+  /**
+   * The figure strapped in the seat, hands on its thighs; once the seat lets go, its legs drop
+   * and its arms swing up to the risers. Held by the pelvis, which the seated and the hanging
+   * poses leave in the same place.
+   */
+  private poseBody(): void {
+    const body = this.body;
+    if (body === undefined || !this.pilot.visible) return;
+    const tickRate = 1 / STEP;
+    const seated = this.phase === 'seat';
+    const t = seated ? 0 : THREE.MathUtils.clamp((this.time - SEPARATION) / REACH_TIME, 0, 1);
+    const reach = t * t * (3 - 2 * t);
+    const still = { speed: 0, strideRate: 0, phaseAt: 0, phaseAtTick: 0 };
+    const state: FigureStateData = seated
+      ? { mode: 'sit', ...still, modeAtTick: 0 }
+      : { mode: 'idle', prevMode: 'sit', ...still, modeAtTick: SEPARATION * tickRate };
+    const pitch = THREE.MathUtils.lerp(ARM_DOWN, ARM_UP, reach);
+    const ik: Partial<Record<'hand.l' | 'hand.r', [number, number, number]>> = {};
+    const direction = new THREE.Vector3();
+    for (const arm of body.arms) {
+      armDirection(Math.sign(arm.shoulder.x) || 1, pitch, direction);
+      ik[arm.effector] = arm.shoulder.clone().addScaledVector(direction, arm.reach).toArray();
+    }
+    body.pose = evaluatePose(
+      body.rig,
+      state,
+      this.time * tickRate,
+      {
+        tickRate,
+        seed: body.seed,
+        blendTicks: REACH_TIME * tickRate,
+        anchor: 'pelvis',
+        ik,
+      },
+      body.pose,
+    );
+    applyPose(body.pose, body.mesh.bones);
+    body.mesh.root.position.lerpVectors(SEAT_PELVIS, new THREE.Vector3(0, body.hips, 0), reach);
+  }
+
+  private buildBody(figure: FigureData): PilotBody | undefined {
+    let descriptor: ResolvedFigureDescriptor;
+    try {
+      descriptor = resolveFigureDescriptor(figure);
+    } catch {
+      return undefined;
+    }
+    if (descriptor.archetype !== 'biped') return undefined;
+    const rig = this.figures.rigFor(descriptor);
+    const fit = pilotFit(rig);
+    if (fit === undefined) return undefined;
+    const cached = this.figures.acquire(descriptor, 0);
+    const mesh = figureBodyToSkinnedMesh(cached.body, cached.geometry, this.figureMaterial);
+    mesh.mesh.castShadow = true;
+    mesh.mesh.receiveShadow = true;
+    // Never an obstacle, like the rest of the parachute.
+    mesh.root.traverse((object) => {
+      object.userData.walkIgnore = true;
+    });
+    this.pilot.add(mesh.root);
+    void this.prepare?.(mesh.root).catch(() => {});
+    return {
+      figure,
+      key: cached.key,
+      mesh,
+      rig,
+      seed: figureSeed(descriptor.seed, AVATAR_ID),
+      pose: undefined,
+      ...fit,
+    };
+  }
+
+  private dropBody(): void {
+    const body = this.body;
+    if (body === undefined) return;
+    body.mesh.dispose();
+    this.figures.release(body.key);
+    this.body = undefined;
+  }
+
+  /** The lines from the canopy down to the risers at `riser` (and its mirror) above the feet. */
+  private rigLines(riser: THREE.Vector3): void {
+    this.riser.copy(riser);
+    const lineLength = PIVOT - riser.y;
+    this.canopy.position.y = lineLength;
+    const points: number[] = [];
+    for (let i = 0; i <= CELLS; i++) {
+      const angle = (i - CELLS / 2) * CELL_ARC;
+      const x = (ARC_RADIUS - THICKNESS / 2) * Math.sin(angle);
+      const y = lineLength + (ARC_RADIUS - THICKNESS / 2) * Math.cos(angle) - ARC_RADIUS;
+      const side = Math.sign(x) * riser.x;
+      for (const z of [CHORD * 0.4, -CHORD * 0.4]) points.push(side, 0, riser.z, x, y, z);
+    }
+    const geometry = this.lines.geometry;
+    const position = geometry.getAttribute('position');
+    if (position instanceof THREE.BufferAttribute && position.array.length === points.length) {
+      // Rewritten in place: a replaced attribute would leave its GPU buffer behind.
+      position.copyArray(points);
+      position.needsUpdate = true;
+    } else geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+    geometry.computeBoundingSphere();
   }
 
   private build(): void {
@@ -533,31 +790,24 @@ export class EarthParachute {
     this.swing.add(this.pilot, this.chute);
     this.pilot.position.y = -PIVOT;
 
-    // The pilot, feet at the origin, facing +Z, hands up on the risers.
+    // The stand-in pilot, feet at the origin, facing +Z, hands up on the risers.
+    this.pilot.add(this.suit);
     this.hips.position.y = 0.88;
-    this.pilot.add(this.hips);
+    this.suit.add(this.hips);
     for (const side of [-1, 1]) {
       add(this.hips, new THREE.BoxGeometry(0.15, 0.84, 0.17), suit, side * 0.1, -0.44, 0);
       add(this.hips, new THREE.BoxGeometry(0.14, 0.1, 0.27), dark, side * 0.1, -0.84, 0.05);
-      const arm = add(
-        this.pilot,
-        new THREE.BoxGeometry(0.1, 0.62, 0.1),
-        suit,
-        side * 0.27,
-        1.62,
-        0,
-      );
+      const arm = add(this.suit, new THREE.BoxGeometry(0.1, 0.62, 0.1), suit, side * 0.27, 1.62, 0);
       arm.rotation.z = -side * 0.12;
     }
-    add(this.pilot, new THREE.BoxGeometry(0.42, 0.62, 0.26), suit, 0, 1.18, 0);
-    add(this.pilot, new THREE.BoxGeometry(0.44, 0.1, 0.28), dark, 0, 0.92, 0);
-    add(this.pilot, new THREE.BoxGeometry(0.38, 0.46, 0.14), dark, 0, 1.2, -0.2);
-    add(this.pilot, new THREE.IcosahedronGeometry(0.14, 1), helmet, 0, 1.62, 0);
-    add(this.pilot, new THREE.BoxGeometry(0.2, 0.07, 0.06), dark, 0, 1.63, 0.12);
+    add(this.suit, new THREE.BoxGeometry(0.42, 0.62, 0.26), suit, 0, 1.18, 0);
+    add(this.suit, new THREE.BoxGeometry(0.44, 0.1, 0.28), dark, 0, 0.92, 0);
+    add(this.suit, new THREE.BoxGeometry(0.38, 0.46, 0.14), dark, 0, 1.2, -0.2);
+    add(this.suit, new THREE.IcosahedronGeometry(0.14, 1), helmet, 0, 1.62, 0);
+    add(this.suit, new THREE.BoxGeometry(0.2, 0.07, 0.06), dark, 0, 1.63, 0.12);
 
     // A seven-cell ram-air canopy on an arc, its lines gathered to the two risers.
     this.chute.add(this.canopy);
-    this.canopy.position.y = LINE_LENGTH;
     const cellWidth = (SPAN / CELLS) * 1.02;
     for (let i = 0; i < CELLS; i++) {
       const angle = (i - (CELLS - 1) / 2) * CELL_ARC;
@@ -571,26 +821,20 @@ export class EarthParachute {
       );
       cell.rotation.z = -angle;
     }
-    const points: number[] = [];
-    for (let i = 0; i <= CELLS; i++) {
-      const angle = (i - CELLS / 2) * CELL_ARC;
-      const x = (ARC_RADIUS - THICKNESS / 2) * Math.sin(angle);
-      const y = LINE_LENGTH + (ARC_RADIUS - THICKNESS / 2) * Math.cos(angle) - ARC_RADIUS;
-      const riser = Math.sign(x) * 0.22;
-      for (const z of [CHORD * 0.4, -CHORD * 0.4]) points.push(riser, 0, 0, x, y, z);
-    }
-    const lines = new THREE.LineSegments(
-      new THREE.BufferGeometry().setAttribute(
-        'position',
-        new THREE.Float32BufferAttribute(points, 3),
-      ),
-      new THREE.LineBasicMaterial({ color: '#34363a' }),
-    );
-    lines.userData.walkIgnore = true;
-    this.chute.add(lines);
+    this.lines.userData.walkIgnore = true;
+    this.chute.add(this.lines);
+    this.rigLines(STAND_IN_RISER);
 
     // The seat: pan, back and headbox, strapped under the pilot until it separates.
-    add(this.seat, new THREE.BoxGeometry(0.62, 0.14, 0.6), seatMetal, 0, 0.74, 0.1);
+    const [panBack, panFront] = STAND_IN_PAN;
+    this.pan = add(
+      this.seat,
+      new THREE.BoxGeometry(0.62, 0.14, panFront - panBack),
+      seatMetal,
+      0,
+      0.74,
+      (panBack + panFront) / 2,
+    );
     add(this.seat, new THREE.BoxGeometry(0.62, 1.1, 0.16), seatMetal, 0, 1.25, -0.36);
     add(this.seat, new THREE.BoxGeometry(0.5, 0.36, 0.26), dark, 0, 1.95, -0.36);
   }

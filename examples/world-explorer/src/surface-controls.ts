@@ -76,6 +76,8 @@ export function createSurfaceControls(
     style: regional ? { ...TERRAIN_SURFACE_STYLES[style], ...regional } : style,
     details: {
       ...details,
+      // The explorer draws monorail guideways itself (ExplorerTrains.guideways).
+      monorails: 'host' as const,
       maxFixturesPerTile: Math.round(budgets.maxFixturesPerTile * performanceScale),
       maxDetailElements: Math.round(budgets.maxDetailElements * performanceScale),
       inferParking: inferParking.checked,

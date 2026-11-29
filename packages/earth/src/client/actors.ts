@@ -422,6 +422,11 @@ export class EarthActorDirector {
     return this.avatar !== undefined;
   }
 
+  /** The viewer's own figure, resolved (a parachute hangs it under the canopy). */
+  get avatarFigure(): FigureData | undefined {
+    return this.avatar;
+  }
+
   private applyAvatar(): void {
     const world = this.stack?.world;
     if (world === undefined) return;

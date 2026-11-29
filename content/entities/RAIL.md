@@ -2,12 +2,13 @@
 
 ![The rail family on three tracks](rail-preview.png)
 
-Twelve North American locomotives, passenger cars and freight cars for track-guided consists.
-Each is a deterministic, polygonal interpretation built by one shared generator: no downloaded
-meshes, no bitmap textures. Real model names identify what each interpretation depicts; the
-geometry and liveries carry no railroad or manufacturer logos, heralds, wordmarks or real
-reporting marks. Locomotives letter the fictional `MLN` with a plain number, cars `MLNX`
-(see [NOTICE.md](NOTICE.md)). Dimensions are rounded authoring targets from public
+Twelve North American locomotives, passenger cars and freight cars for track-guided consists,
+and the two cars of the 1962 Alweg straddle-beam monorail at Seattle Center. Each is a
+deterministic, polygonal interpretation built by one shared generator: no downloaded meshes, no
+bitmap textures. Real model names identify what each interpretation depicts; the geometry and
+liveries carry no railroad, operator or manufacturer logos, heralds, wordmarks or real reporting
+marks. Locomotives letter the fictional `MLN` with a plain number, cars `MLNX`, the monorail
+cars a plain car number only (see [NOTICE.md](NOTICE.md)). Dimensions are rounded authoring targets from public
 specification sheets; running data (mass, tractive effort, power, speeds) is gameplay tuning.
 
 The full ID prefix is `molen.entities.rail.`; `MOLEN_RAIL_ENTITY_IDS` enumerates them, and the
@@ -27,6 +28,8 @@ types ship in the pack's `types/rail.types.json`.
 | [89 ft enclosed autorack](source/rail/autorack-enclosed/README.md) | Bi-level, perforated sides, end doors | `autorack_enclosed` | 28.0 × 3.25 × 5.94 m | 19.5 m | 36 in |
 | [52 ft mill gondola](source/rail/gondola-52ft/README.md) | Fixed ends, scrap load (`load`) | `gondola_52ft` | 17.0 × 3.2 × 2.6 m | 12.7 m | 36 in |
 | [73 ft centerbeam flatcar](source/rail/centerbeam-flatcar/README.md) | Wrapped lumber load (`load`) | `centerbeam_flatcar` | 23.3 × 3.2 × 4.6 m | 18.6 m | 36 in |
+| [Alweg Monorail Cab Car](source/rail/alweg-monorail-cab/README.md) | Straddle-beam end car, streamlined nose and cab, powered | `alweg_monorail_cab` | 10.6 × 3.05 × 3.05 m (4.2 m to the skirts) | 6.0 m | 1.0 m rubber |
+| [Alweg Monorail Car](source/rail/alweg-monorail-car/README.md) | Straddle-beam intermediate car | `alweg_monorail_car` | 8.0 × 3.05 × 3.05 m (4.2 m to the skirts) | 5.0 m | 1.0 m rubber |
 
 Corrected from the first brief: the 53 ft well car needs 19.1 m truck centres and 22.9 m over
 couplers (not 17.6 m and 21.6 m) so that both trucks clear a 16.2 m well; the gondola's 2.6 m is
@@ -47,12 +50,37 @@ the car height, and its scrap load peaks at about 3.0 m.
 - Locomotive cabs, the cab car's cab and the coach saloon are under `close-detail`. Locomotives
   and the cab car bind `throttle-handle` (rotation about X from `throttle`) and `brake-handle`
   (rotation about Y from `brake`).
-- Every `vehicle.spec` carries `rail: { truckCenters, couplerLength, power, gauge: 1.435 }`;
+- Every `vehicle.spec` carries `rail: { truckCenters, couplerLength, power, gauge: 1.435, profile }`;
   `wheelbase` equals the truck centres, `engineForce` is the starting tractive effort (1 N on
   unpowered cars) and `power` the power at the rail (0 on cars). Freight cars have no
   `mountable`. Locomotives seat a `driver` at `driverEye` and a `conductor`, boarding at the
   front corner steps or cab doors; the coaches seat passengers at seated eye height on both
   levels (`upper-left-1`, `lower-right-1`, …, `vestibule`) and board at the four side doors.
+
+## Monorail contract
+
+The Alweg cars keep the contract above with one change of datum: **y = 0 is the top of the
+guideway beam** (0.90 m wide, 1.50 m deep, concrete, drawn by the host), the running surface of
+the rubber load wheels. The body straddles it: side skirts reach to y = -1.15 either side of an
+open channel 1.10 m wide (|x| < 0.55) that rises to y = +0.30; beyond the cab's trucks, where
+its overhangs swing furthest off the beam on curves, the channel widens to 1.24 m. Nothing comes
+inside |x| < 0.475 below the beam top, where the horizontal guide wheels (y -0.30) and
+stabilising wheels (y -1.0) bear on the beam's sides. The passenger floor is at y = +0.95,
+platform height (platform edges 1.60 m from the beam centreline), and nothing stands outboard
+of |x| = 1.55. Each truck's two tandem load wheels are `axle-n` (centre y = wheel radius 0.5)
+inside wheel-housing humps under back-to-back benches.
+
+A train is cab + car + car + cab, about 37.2 m over the articulation faces; the rear cab is the
+same type coupled turned round (the kernel's `Coupled.turned`), never a separate rear-facing
+type. Ends meet at dark gangway bellows round the whole section, 0.2 m from each body end. Both
+are `passenger-car` with `profile: 'coach'`; the cab is a powered passenger car (it drives the
+train; no locomotive leads it), seats a `driver` on the centreline in the nose
+(`throttle-handle`, `brake-handle`) and lists its two headlamp lenses in `spec.headlamps`; the
+car's `spec.headlamps` is empty. Seats (`left-1`, `right-2`, `hump-left-1`, …) put seated eyes
+1.2 m above the floor; `entries` and `exits` are the same four points, at floor height 1.95 m
+out from each door, so riders board from and alight onto the platform. `rail-aluminium` is the
+upper body and roof; `rail-livery-body` (the lower body and nose) takes `vehicle.color`, and
+`rail-livery-stripe` is the sill stripe.
 
 ## Authoring
 
@@ -68,10 +96,11 @@ node packages/entities/scripts/model-sheet.mjs --ids=ge-es44ac,boxcar-50ft --out
 
 `generate-rail.mjs` (registered in `asset-build.json` as `entities-rail`) reads each bundle's
 `models/recipe.json`, builds it with the builders in `rail-freight.mjs`,
-`rail-locomotives.mjs` and `rail-passenger.mjs` over the shared parts in `rail-geometry.mjs`
+`rail-locomotives.mjs`, `rail-passenger.mjs` and `rail-monorail.mjs` over the shared parts in
+`rail-geometry.mjs`
 (trucks, wheelsets, couplers and draft gear, ladders, grabs, sill steps, brake gear, lettering),
 writes `models/source.glb` and the bundle's `entity.types.json`, and pins the master's hash in
 `source.json`. `--out-dir=<dir>` writes review candidates only; `--check` fails on stale output.
 
 Triangle counts (drawn, runtime GLB): ES44AC 24.7k, GP38-2 21.3k, MP36PH-3C 19.2k, BiLevel coach
-15.6k, cab car 19.7k, freight cars 9.2k–12.0k.
+15.6k, cab car 19.7k, freight cars 9.2k–12.0k, Alweg monorail cab car 12.6k and car 8.4k.

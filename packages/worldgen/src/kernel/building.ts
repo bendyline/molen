@@ -6,6 +6,7 @@
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import type { ArchStyleDoc } from './archstyle-types';
 import { buildBuildingAccess } from './building-access';
+import { buildingSigns } from './building-signs';
 import { buildYardFence } from './building-yard';
 import { buildCrowns } from './crowns';
 import {
@@ -394,6 +395,8 @@ export function generateBuilding(
     bounds,
     tier: input.tier,
   };
+  if (input.request.interiorLabels?.length)
+    record.interiorLabels = [...input.request.interiorLabels];
   if (recipe.box) {
     record.roof = 'box';
     // A stand-in shows the building's mean colors, glass and textures included: the wall tint
@@ -472,6 +475,15 @@ export function generateBuilding(
   const party = outlineEdgesFor(input.request.partyEdges, input.request, outline);
   const closed: ReadonlySet<number> | undefined =
     party === undefined ? seams : new Set([...(seams ?? []), ...party]);
+  // A wall that carries a large sign takes no windows, at every detail tier, so none appear or
+  // vanish behind the sign as the building is drawn nearer or farther.
+  const signage = input.request.signage;
+  const signWall =
+    signage?.wallEdge !== undefined
+      ? outlineEdgesFor([signage.wallEdge], input.request, outline)
+      : undefined;
+  const blind: ReadonlySet<number> | undefined =
+    signWall === undefined ? party : new Set([...(party ?? []), ...signWall]);
   const partyAxis = party !== undefined ? partyWallAxis(analysis, outline, party) : undefined;
   let kind = wingRoofKind(recipe);
   // Between party walls a roof is gabled: a hip would slope down onto the neighbours.
@@ -947,7 +959,7 @@ export function generateBuilding(
             }
           : {}),
         ...(seams !== undefined ? { seamEdges: seams } : {}),
-        ...(party !== undefined ? { blindEdges: party } : {}),
+        ...(blind !== undefined ? { blindEdges: blind } : {}),
         ...(recipe.facade.paint !== undefined ? { paint: recipe.facade.paint } : {}),
       },
       out,
@@ -966,12 +978,36 @@ export function generateBuilding(
           out,
           site !== undefined,
           signs,
+          signage !== undefined
+            ? {
+                signage,
+                groundFloorHeight: recipe.groundFloorHeight,
+                floorHeight: recipe.floorHeight,
+                floors: recipe.floors,
+              }
+            : undefined,
         )
       : [];
   // A deck is too small and too high for what stands on a flat roof or lines its edge.
   const visible = (input.simplified === true ? [] : visibleProps(recipe, input.tier)).filter(
     (prop) => deck === undefined || (prop.anchor !== 'roof-flat' && prop.anchor !== 'roof-edge'),
   );
+  if (signs !== undefined && signage !== undefined && input.tier <= 1)
+    signs.push(
+      ...buildingSigns(input.request, outline, signs, signWall, {
+        base: wallBase,
+        topAt: topFn,
+        groundFloorHeight: recipe.groundFloorHeight,
+        // A flat roof bare of anything along its edge carries a sign over the frontage.
+        roof:
+          signage.roof === true &&
+          record.roof === 'flat' &&
+          deck === undefined &&
+          !visible.some((prop) => prop.anchor === 'roof-edge')
+            ? { parapet: recipe.roof.parapet?.height ?? 0 }
+            : undefined,
+      }),
+    );
   if (visible.length > 0) {
     placeProps(
       visible,

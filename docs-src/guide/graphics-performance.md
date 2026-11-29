@@ -215,7 +215,11 @@ every lamp within 300 m, and the beams, in one float texture and a short uniform
 lit shader reads: a fragment adds only the few lamps its grid cell lists, diffuse only. In one
 page, the same view measured 33 ms of GPU with the old lights and 27 ms with the field (minimums
 30 and 23), and 21 ms at noon; the field's own cost was under the noise of a shared machine.
-Nightfall compiles nothing, since every shader carries the field from the start.
+Nightfall compiles nothing, since every shader carries the field from the start. Its 12 beams
+(car headlights, and a flown aircraft's landing, taxi and logo lights and strobe flashes) cost a
+few instructions in each fragment within their reach and nothing past the first empty slot.
+Aircraft lamps themselves are one additive mesh per aircraft, a draw each, rewritten on the CPU
+like the afterburner flame, with no light of their own.
 
 An instanced detail switch (the level-of-detail batch for plants and props) chooses its level
 again only once the camera could have reached a handover: each choice keeps how far the

@@ -12,7 +12,9 @@ import {
   aircraftDeck,
   type ConsoleItem,
   type ConsoleLayoutItem,
+  type ConsoleOnFootSubject,
   type ConsoleSubject,
+  consoleUseLabel,
   itemTip,
   keyName,
   layoutConsole,
@@ -20,7 +22,7 @@ import {
   subjectButtons,
 } from '../src/console';
 import { PEDAL_LEAN, PEDAL_VIEW } from '../src/console/camera';
-import { kitCarPedals, kitRudderPedals } from '../src/console/kit';
+import { kitCarPedals, kitRudderPedals, kitToeBrakes } from '../src/console/kit';
 import { leanPedals, pedalLean } from '../src/console/pedals';
 import { placeTip } from '../src/console/tooltip';
 import { navigationInputProfiles, TouchLever } from '../src/navigation';
@@ -57,7 +59,7 @@ const phoneItems: ConsoleLayoutItem[] = [
   { id: 'speed', side: 'middle', size: [84, 84], priority: 5 },
   { id: 'altitude', side: 'middle', size: [84, 84], priority: 5 },
   { id: 'engine', side: 'right', size: [52, 76], priority: 6 },
-  { id: 'brakes', side: 'right', size: [56, 56], priority: 7 },
+  { id: 'brakes', side: 'right', size: [60, 56], priority: 7 },
   { id: 'parking-brake', side: 'right', size: [52, 76], priority: 8 },
   { id: 'mixture', side: 'right', size: [58, 120], priority: 10, drawer: true },
   { id: 'propeller', side: 'right', size: [58, 120], priority: 11, drawer: true },
@@ -466,6 +468,28 @@ describe('pedals', () => {
     expect(pedalLean(accelerator)).toBeCloseTo(PEDAL_LEAN);
     expect(pedalLean(brake)).toBeGreaterThan(PEDAL_LEAN + 0.2);
   });
+  it('gives an airplane toe brakes held like the car brake pedal, tipping forward when pressed', () => {
+    const { items } = flying(false);
+    const brakes = item(items, 'brakes');
+    expect(brakes.button).toBeUndefined();
+    expect(brakes.zone).toEqual({ kind: 'hold', action: 'nav-jump' });
+    const toes = kitToeBrakes();
+    const tops = (): number[] => {
+      toes.root.updateMatrixWorld(true);
+      // The forward reach (+Z) of each toe plate's top edge.
+      return toes.moving.map((toe) => toe.localToWorld(new THREE.Vector3(0, 0.06, 0)).z);
+    };
+    toes.pose({ brake: 0 });
+    const rest = tops();
+    toes.pose({ brake: 0 }, 1);
+    const pressed = tops();
+    expect(rest).toHaveLength(2);
+    for (const [index, z] of pressed.entries())
+      expect(z).toBeGreaterThan((rest[index] as number) + 0.01);
+    // The wheel brakes held from a key press them too.
+    toes.pose({ brake: 1 });
+    expect(tops()).toEqual(pressed);
+  });
 });
 
 describe('on foot', () => {
@@ -473,6 +497,14 @@ describe('on foot', () => {
     expect(onFootDeck({ kind: 'walk' }).map((entry) => entry.id)).toEqual(['stick', 'jump', 'use']);
     expect(onFootDeck({ kind: 'free' }).map((entry) => entry.id)).toEqual(['stick', 'up', 'down']);
     expect(onFootDeck({ kind: 'walk' })[0]?.part).toBeUndefined();
+  });
+  it('names the Use button after what it would do, and Use otherwise', () => {
+    const use = (subject: ConsoleOnFootSubject) =>
+      onFootDeck(subject).find((entry) => entry.id === 'use')?.button?.label;
+    expect(use({ kind: 'walk' })).toBe('Use');
+    expect(use({ kind: 'walk', use: 'Departures' })).toBe('Departures');
+    expect(use({ kind: 'walk', use: '  ' })).toBe('Use');
+    expect(consoleUseLabel({ kind: 'walk', use: 'Check in' })).toBe('Check in');
   });
   it('offers the view and leaving at the top when mounted, the view on foot, nothing when free', () => {
     const actions = (subject: ConsoleSubject) => subjectButtons(subject).map((b) => b.action);
@@ -502,7 +534,6 @@ describe('tooltips', () => {
     expect(keysOf(item(items, 'gear'), 'pilot')).toEqual(['G']);
     expect(keysOf(item(items, 'flaps'), 'pilot')).toEqual(['F']);
     expect(keysOf(item(items, 'engine'), 'pilot')).toEqual(['I']);
-    // A button's tooltip comes from the button.
     expect(tip('brakes')).toMatchObject({ label: 'Brakes', actions: ['nav-jump'] });
     expect(keysOf(item(items, 'brakes'), 'pilot')).toEqual(['Space']);
     // No key works the parking brake or the mixture: their tooltips list none.

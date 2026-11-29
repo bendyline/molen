@@ -693,6 +693,23 @@ export function stepAircraft(
       s.stalled = !s.grounded && wing.speed > 1 && m.abs(alpha) > airplane.stallAngle;
       const sideslip = m.asin(m.clamp(lateral / m.max(0.01, s.airspeed), -1, 1));
       s.sideslip = sideslip;
+      // The sideslip the airplane makes itself, against the steady wind: what the assist's feet
+      // answer. A gust's slip is the airframe's to weathervane out: chased with the rudder, it
+      // wags the airplane at about a second in rough air.
+      const steadyWind = env.wind
+        ? windAt(com)
+        : field
+          ? (field.steady(com, ground).map((v) => v / travelScale) as Vec3)
+          : wind;
+      const steadyAir = s.velocity.map((v, i) => v - (steadyWind[i] ?? 0));
+      const ownSlip = m.asin(
+        m.clamp(
+          dot(steadyAir as Vec3, left) /
+            m.max(0.01, m.hypot(steadyAir[0] ?? 0, steadyAir[1] ?? 0, steadyAir[2] ?? 0)),
+          -1,
+          1,
+        ),
+      );
       // An airplane with surfaces flies on them once it is off the wheels: its wing as four
       // panels, each in its own airflow, in place of one force at the center of mass.
       const surfaces = poweredLift ? undefined : airplane.surfaces;
@@ -1132,7 +1149,7 @@ export function stepAircraft(
             ? feet * held
             : m.clamp(
                 pedal * held -
-                  TURN_COORDINATION * sideslip +
+                  TURN_COORDINATION * ownSlip +
                   YAW_DAMPER * ((s.yawRate ?? 0) - pathYaw),
                 -1,
                 1,

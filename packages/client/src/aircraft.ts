@@ -4,11 +4,18 @@ import type {
   AircraftStateData,
   LiveryData,
 } from '@bendyline/molen-schema';
+import { aircraftLightGroupOn } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { type AircraftCockpit, createAircraftCockpit } from './aircraft-controls';
 import { createAircraftDamageVisual } from './aircraft-damage';
 import { createAircraftExhaust, jetNozzleOpening, NOZZLE_RESPONSE } from './aircraft-exhaust';
 import { type AircraftGearVisual, createAircraftGearVisual } from './aircraft-gear';
+import { type AircraftHud, createAircraftHud } from './aircraft-hud';
+import {
+  type AircraftLightsVisual,
+  createAircraftCabinLights,
+  createAircraftLights,
+} from './aircraft-lights';
 import { createAircraftPropellers } from './aircraft-propellers';
 
 export * from './aircraft-cockpit-pointer';
@@ -16,7 +23,10 @@ export * from './aircraft-collision';
 export * from './aircraft-controls';
 export * from './aircraft-exhaust';
 export * from './aircraft-gear';
+export * from './aircraft-hud';
 export * from './aircraft-instruments';
+export * from './aircraft-light-state';
+export * from './aircraft-lights';
 export * from './pilot-motion';
 
 import { applyLivery } from './livery';
@@ -62,6 +72,17 @@ export interface AircraftVisual {
    * separate legs (gear that is part of the shell, skids).
    */
   gear?: AircraftGearVisual;
+  /**
+   * The glow of the lamps in `spec.visual.lights`, lit by their switch groups' actuators; absent
+   * when the type has none. `update` poses it: pass the night factor as the `night` signal (0 by
+   * day to 1 at night, `earthNightFactor`), which makes the glows larger and brighter.
+   */
+  lights?: AircraftLightsVisual;
+  /**
+   * The collimated head-up display of `spec.visual.hud`, drawn while the camera is at the pilot's
+   * eye (`updateView` first, then `update`); absent when the type has none.
+   */
+  hud?: AircraftHud;
   /**
    * The readings the cockpit and exterior were last posed with: telemetry, pilot input and the
    * host's own signals, before derived expressions. A copy of a cockpit part posed from them (the
@@ -154,6 +175,12 @@ export function createAircraftVisual(
   let propellers = createAircraftPropellers(model, spec);
   // Afterburner flames and tailpipe glow at the spec's nozzle exits, posed in update().
   const exhaust = createAircraftExhaust(model, spec);
+  // The lamps' glow, posed in update() after the damage, which hides parts that broke off; and
+  // the cabin windows lit from inside.
+  const lights = createAircraftLights(model, spec);
+  const cabinLights = createAircraftCabinLights(model, spec);
+  // Head-up display symbology, posed in update() from the camera updateView last gave.
+  const hud = createAircraftHud(model, spec);
   // Each variable nozzle's opening as its actuators carry it, and when that was last read.
   const nozzles: Record<string, number | undefined> = Object.create(null);
   let nozzleTime: number | undefined;
@@ -244,6 +271,8 @@ export function createAircraftVisual(
     interior,
     animation,
     ...(struts ? { gear: struts } : {}),
+    ...(lights ? { lights } : {}),
+    ...(hud ? { hud } : {}),
     get signals() {
       return lastSignals;
     },
@@ -395,25 +424,33 @@ export function createAircraftVisual(
       interior?.update(telemetry, timeSeconds);
       animation?.update(telemetry, timeSeconds);
       struts?.update(state, gear);
-      if (exhaust) {
-        const camera = viewer
+      const camera =
+        viewer && (exhaust || lights || hud)
           ? localViewer
               .fromArray(viewer)
               .sub(model.position)
               .applyQuaternion(inverseTurn.copy(model.quaternion).invert())
               .divide(model.scale)
           : undefined;
+      const time = timeSeconds ?? performance.now() / 1000;
+      if (exhaust) {
         const density = signals?.airDensity ?? 1.225 * Math.exp(-Math.max(0, altitude) / 8500);
-        exhaust.update(
-          state,
-          nozzles,
-          camera,
-          density / 1.225,
-          timeSeconds ?? performance.now() / 1000,
-        );
+        exhaust.update(state, nozzles, camera, density / 1.225, time);
       }
       propellers.update(state, !shadowsOut);
       damage.update(state);
+      lights?.update({ state, input, camera, night: signals?.night ?? 0, time });
+      hud?.update({
+        state,
+        eye: camera,
+        altitude,
+        heading: signals?.trueHeading ?? Math.PI - state.yaw,
+        night: signals?.night ?? 0,
+      });
+      cabinLights?.update(
+        aircraftLightGroupOn('cabin', state.actuators, input.actuators),
+        signals?.night ?? 0,
+      );
     },
     updateShadows(texel) {
       const out =

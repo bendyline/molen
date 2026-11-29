@@ -562,7 +562,9 @@ most one tile every 200 ms. In the engine repository,
 
 - Map data has no turn restrictions or speed limits. Speeds follow the road class, and lane
   counts follow the width when OSM does not give them.
-- Aircraft fly straight lines. They do not taxi, circle or land beyond the approach.
+- Aircraft fly straight lines. They do not taxi, circle or land beyond the approach. A host that
+  needs an aircraft to take off from or land on a particular runway stages it: see
+  [Earth staging](earth-staging.md#runway-departures-and-arrivals).
 - Pedestrians keep to their lane and follow the walker ahead. They do not step around each other.
 - Agents do not open doors, board, or park. A walker can take a stopped car out of traffic (see
   [Taking a stopped car](#taking-a-stopped-car)); a parked car in the Earth view is a separate

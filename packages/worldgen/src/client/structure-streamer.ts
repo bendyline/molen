@@ -133,6 +133,10 @@ interface Job {
 }
 const aborted = () => new DOMException('Landmark request cancelled', 'AbortError');
 
+/** The detail levels a viewer can hold a landmark at with `StructureLodStreamer.pin`. */
+export type StructurePinLevel = 'district' | 'street' | 'closeup';
+const PIN_LEVELS: Record<StructurePinLevel, number> = { district: 1, street: 2, closeup: 3 };
+
 /**
  * Instances of `slot` the renderer draws: none of their ancestors is hidden. The terrain's warm
  * cache keeps regions that left the view resident but hidden, each with its landmark instances,
@@ -216,6 +220,8 @@ export class StructureLodStreamer implements StructureModelSource {
   private publishing = false;
   private requestId = 0;
   private lastSkylineReady = -Infinity;
+  /** Held detail levels by asset ref, one entry per `pin` still held. */
+  private readonly pins = new Map<string, number[]>();
 
   constructor(
     private readonly manifest: (ref: string) => Promise<StructureLodManifest>,
@@ -237,6 +243,44 @@ export class StructureLodStreamer implements StructureModelSource {
       if (!job) throw new Error('Missing landmark load request');
       return load(job.slot.ref, this.level(job.slot, job.level), job.controller.signal);
     }, options);
+  }
+
+  /** The finest level `slot` is pinned at, or 0. */
+  private pinned(slot: Slot): number {
+    const held = this.pins.get(slot.ref);
+    return held?.length ? Math.max(...held) : 0;
+  }
+
+  /**
+   * Hold the landmark `ref` at `level` or finer, as for a viewer standing on one of its upper
+   * floors, where the coarser levels have no floor or rail. Every instance draws that level once
+   * it is resident, whatever the draw-call and triangle budgets and the skyline upgrade delay
+   * would choose; the memory budget still applies, so a host must not rely on the pin alone.
+   * Returns the release; a level wanted by no other pin then follows the view again.
+   */
+  pin(ref: string, level: StructurePinLevel = 'street'): () => void {
+    const index = PIN_LEVELS[level];
+    let held = this.pins.get(ref);
+    if (!held) {
+      held = [];
+      this.pins.set(ref, held);
+    }
+    held.push(index);
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      const list = this.pins.get(ref);
+      const at = list?.indexOf(index) ?? -1;
+      if (list && at >= 0) list.splice(at, 1);
+      if (list && !list.length) this.pins.delete(ref);
+    };
+  }
+
+  /** The detail level now drawn for `ref` (`skyline` while only that is resident), if acquired. */
+  levelOf(ref: string): AssetRuntimeLod['name'] | undefined {
+    const slot = this.slots.get(ref);
+    return slot?.manifest && slot.handle ? this.level(slot, slot.current).name : undefined;
   }
 
   private level(slot: Slot, index: number): AssetRuntimeLod {
@@ -525,7 +569,7 @@ export class StructureLodStreamer implements StructureModelSource {
     // budget. Its footprint is replaced either way, so falling back to the resident skyline
     // beats leaving an empty lot; update() then spends the detail budget nearest-first again.
     const skyline = slot.ready.get(0);
-    if (this.overBudget() && slot.current !== 0 && skyline) {
+    if (this.overBudget() && slot.current !== 0 && skyline && this.pinned(slot) === 0) {
       slot.job?.controller.abort();
       slot.publication?.abort();
       slot.desired = 0;
@@ -585,6 +629,7 @@ export class StructureLodStreamer implements StructureModelSource {
         drawn = drawnInstances(slot);
       if (
         ready.level > slot.current &&
+        ready.level > this.pinned(slot) &&
         ((totals.triangles + (next.triangles - old.triangles) * drawn) * 2 >
           this.budget.maxTriangles ||
           (totals.drawCalls + (next.drawCalls - old.drawCalls) * drawn) * 2 >
@@ -645,10 +690,16 @@ export class StructureLodStreamer implements StructureModelSource {
     const waitingForSkyline =
       [...this.slots.values()].some((slot) => slot.refs > 0 && !slot.handle) ||
       now - this.lastSkylineReady < this.budget.upgradeDelayMs;
+    // Pinned landmarks spend the detail budget first: someone is standing on one.
     for (const slot of [...this.slots.values()]
       .filter((slot) => slot.refs && slot.manifest && slot.handle)
-      .sort((a, b) => this.distance(a) - this.distance(b))) {
+      .sort(
+        (a, b) =>
+          Number(this.pinned(b) > 0) - Number(this.pinned(a) > 0) ||
+          this.distance(a) - this.distance(b),
+      )) {
       const count = counts.get(slot) ?? 1;
+      const floor = this.pinned(slot);
       triangles -= this.level(slot, 0).triangles * 2 * count;
       calls -= this.level(slot, 0).drawCalls * 2 * count;
       const scale = Math.max(
@@ -666,8 +717,9 @@ export class StructureLodStreamer implements StructureModelSource {
           (view.maxPixelError ?? 2) * (desired < slot.current ? 1 / 1.2 : 1)
       )
         desired++;
+      desired = Math.max(desired, floor);
       while (
-        desired > 0 &&
+        desired > floor &&
         (triangles + this.level(slot, desired).triangles * 2 * count > this.budget.maxTriangles ||
           calls + this.level(slot, desired).drawCalls * 2 * count > this.budget.maxDrawCalls)
       )
@@ -687,12 +739,13 @@ export class StructureLodStreamer implements StructureModelSource {
         this.publications.some((item) => item.slot === slot)
       )
         continue;
+      const held = desired <= floor;
       if (
         desired > slot.current &&
-        (waitingForSkyline || (!slot.ready.has(desired) && !this.fits(slot, desired)))
+        ((waitingForSkyline && !held) || (!slot.ready.has(desired) && !this.fits(slot, desired)))
       )
         continue;
-      if (desired > slot.current) {
+      if (desired > slot.current && !held) {
         const totals = this.stats(),
           old = this.level(slot, slot.current),
           next = this.level(slot, desired);

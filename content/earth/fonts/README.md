@@ -18,13 +18,46 @@ root, after materials/client builds) regenerates the glyph meshes and `build.jso
   `e7db6ca603fd4862010383ff17ffd6cc4ffac1c0`, `ofl/librebaskerville/LibreBaskerville[wght].ttf`.
   See `LibreBaskerville-OFL.txt`.
 
-`signs.glyphs.json` and `signs.glyphs.0.r8` are the storefront sign atlas (`molen/glyph-atlas@1`):
-Overpass semibold (`bold`), Overpass regular (`sans`) and Molen Sign Serif (`serif`) as signed
-distance fields, 48 texels to the em with a 4-texel range, on one 2048 × 880 page of raw bytes.
-The same build writes them from the same sources; `build.json` records their hashes.
+`signs.glyphs.json` and its pages `signs.glyphs.0.r8` and `signs.glyphs.1.r8` are the storefront
+sign atlas (`molen/glyph-atlas@1`): ten faces and a face of pictograms as signed distance fields,
+48 texels to the em with a 4-texel range, on two pages of raw bytes 2048 wide (2048 and 816 rows).
+The same build writes them; `build.json` records their hashes.
+
+| Role | Face id | Source |
+| --- | --- | --- |
+| `bold` | `overpass.semibold` | Overpass SemiBold (above) |
+| `sans` | `overpass.regular` | Overpass Regular (above) |
+| `serif` | `sign.serif` | Molen Sign Serif (above) |
+| `script` | `pacifico.regular` | Pacifico, `ofl/pacifico/Pacifico-Regular.ttf` |
+| `slab` | `sign.slab` | Molen Sign Slab, from `ofl/alfaslabone/AlfaSlabOne-Regular.ttf` |
+| `condensed` | `anton.regular` | Anton, `ofl/anton/Anton-Regular.ttf` |
+| `round` | `sign.round` | Molen Sign Round, from `ofl/lilitaone/LilitaOne-Regular.ttf` |
+| `display` | `sign.display` | Molen Sign Display, from `ofl/abrilfatface/AbrilFatface-Regular.ttf` |
+| `brush` | `caveat-brush.regular` | Caveat Brush, `ofl/caveatbrush/CaveatBrush-Regular.ttf` |
+| `geometric` | `poppins.semibold` | Poppins SemiBold, `ofl/poppins/Poppins-SemiBold.ttf` |
+
+The seven display faces are in the atlas only (no vector font). Their TTFs and OFL texts were
+taken on 2026-11-28 from [Google Fonts](https://github.com/google/fonts) at revision
+`5026800714d07231937d92eb4cceabf06e05d74e`, the paths above, all SIL OFL 1.1, and live in
+`../source/sign-fonts/`, apart from `../source/fonts/` because the asset build reads that
+directory as an input and these faces are no part of any model. `build.json` records each file's
+SHA-256 under `signFaces`. Copyright lines: 2018 The Pacifico Project Authors; 2016 The Alfa Slab
+One Project Authors; 2020 The Anton Project Authors; 2011 Juan Montoreano; 2011 TypeTogether;
+2015 Google Inc.; 2020 The Poppins Project Authors. Alfa Slab One ("Alfa Slab"), Lilita One
+("Lilita") and Abril Fatface ("Abril", "Abril Fatface") reserve their font names, so their
+distance fields ship as Molen Sign Slab, Molen Sign Round and Molen Sign Display; the other four
+state no reserved name and keep theirs. See the `*-OFL.txt` beside this file for each.
+
+The pictogram face (`sign.icons`, "Molen Sign Icons") is not a font: its 51 drawings are Molen's
+own, written as signed distance functions in `scripts/sign-icons.mjs` and sampled straight into
+the atlas, one private-use character each (U+E000 onward, in declaration order; append new icons
+so existing ones keep their characters). `icons.glyphs` in the document names them. Review them
+with `node scripts/sign-sheet.mjs --icons`.
 
 The subset retains available Basic Latin, Latin-1, Latin Extended-A, typographic punctuation
-and arrows. Unsupported characters use a visible replacement glyph. More scripts require
+and arrows (Molen Sign Round has no Latin Extended-A, and the display faces no arrows; a sign
+name with a letter its face lacks is set in the default face). Unsupported characters in a
+vector font use a visible replacement glyph. More scripts require
 additional fonts and, for connected/complex scripts, a shaping stage; the current engine lays
 out Unicode characters left to right with pair kerning. The original sources and compiled
 font derivatives retain their OFL licenses; engine code is MIT.

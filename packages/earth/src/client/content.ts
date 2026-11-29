@@ -305,18 +305,24 @@ interface GlyphAtlasSource {
 /**
  * What sets mapped names on storefront signs: the Earth pack's sign looks, and the glyph atlases
  * of every open pack (the Earth pack's Latin faces first, then, in the order opened, any a region
- * pack adds for its own scripts). Absent, or unreadable, signs keep their descriptor text.
+ * pack adds for its own scripts). Absent, or unreadable, signs keep their descriptor text. With
+ * them, the pack's regional signage and invented advertisers, when it has them.
  */
 async function readSignContent(
   earth: Pack,
   opened: readonly Pack[],
   warn: (message: string) => void,
-): Promise<{ signLooks: unknown; glyphs: GlyphAtlasSource[] } | undefined> {
+): Promise<
+  | { signLooks: unknown; glyphs: GlyphAtlasSource[]; signage?: unknown; advertisers?: unknown }
+  | undefined
+> {
   const looksPath = earth.manifest.provides['sign-looks']?.[0];
   if (looksPath === undefined) return undefined;
+  const signagePath = earth.manifest.provides.signage?.[0];
+  const advertisersPath = earth.manifest.provides.advertisers?.[0];
   try {
     const packs = [earth, ...opened.filter((pack) => pack !== earth)];
-    const [signLooks, glyphs] = await Promise.all([
+    const [signLooks, glyphs, signage, advertisers] = await Promise.all([
       earth.readJson(looksPath),
       Promise.all(
         packs.flatMap((pack) =>
@@ -329,8 +335,17 @@ async function readSignContent(
           ),
         ),
       ),
+      signagePath !== undefined ? earth.readJson(signagePath) : undefined,
+      advertisersPath !== undefined ? earth.readJson(advertisersPath) : undefined,
     ]);
-    return glyphs.length > 0 ? { signLooks, glyphs } : undefined;
+    return glyphs.length > 0
+      ? {
+          signLooks,
+          glyphs,
+          ...(signage !== undefined ? { signage } : {}),
+          ...(advertisers !== undefined ? { advertisers } : {}),
+        }
+      : undefined;
   } catch (error) {
     warn(`storefront names unavailable: ${(error as Error).message}`);
     return undefined;
@@ -397,19 +412,39 @@ async function readWorldgen(
     landmarks: { catalog, models },
     businesses,
     ...(signs !== undefined
-      ? { signLooks: signs.signLooks, glyphs: signs.glyphs.map((source) => source.doc) }
+      ? {
+          signLooks: signs.signLooks,
+          glyphs: signs.glyphs.map((source) => source.doc),
+          ...(signs.signage !== undefined ? { signage: signs.signage } : {}),
+          ...(signs.advertisers !== undefined ? { advertisers: signs.advertisers } : {}),
+        }
       : {}),
   };
   let places: PlacesContent;
   try {
     places = createPlacesContent(placesDocs);
   } catch (error) {
-    // Bad sign content costs the names, not the buildings.
     if (signs === undefined) throw error;
-    warn(`storefront names unavailable: ${(error as Error).message}`);
-    delete placesDocs.signLooks;
-    delete placesDocs.glyphs;
-    places = createPlacesContent(placesDocs);
+    // A bad signage document costs the regional sign forms and boards; bad looks or glyphs, the
+    // names. Neither costs the buildings.
+    let recovered: PlacesContent | undefined;
+    if (placesDocs.signage !== undefined) {
+      delete placesDocs.signage;
+      delete placesDocs.advertisers;
+      try {
+        recovered = createPlacesContent(placesDocs);
+        warn(`regional signage unavailable: ${(error as Error).message}`);
+      } catch {
+        recovered = undefined;
+      }
+    }
+    if (recovered === undefined) {
+      warn(`storefront names unavailable: ${(error as Error).message}`);
+      delete placesDocs.signLooks;
+      delete placesDocs.glyphs;
+      recovered = createPlacesContent(placesDocs);
+    }
+    places = recovered;
   }
   const glyphSet = places.signs?.glyphs;
   let pixels: Promise<{ width: number; height: number; data: Uint8Array }> | undefined;

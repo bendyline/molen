@@ -165,11 +165,15 @@ export type {
 } from './kernel/stylepack-types';
 export { readTurfRow, sampleTurfCover, turfCoverArea } from './kernel/turf';
 export type {
+  BoardFace,
+  BoardMount,
+  BoardRequest,
   BuildingAppearance,
   BuildingApproach,
   BuildingCrown,
   BuildingRecord,
   BuildingRequest,
+  BuildingSignage,
   BuildingYard,
   HeightSampler,
   MaterialSlot,
@@ -185,6 +189,8 @@ export type {
   ScatterRequest,
   StorefrontRequest,
   StorefrontSign,
+  StorefrontSignLine,
+  StorefrontSignStyle,
   TurfCover,
   TurfRequest,
   TurfSward,
@@ -217,6 +223,7 @@ export {
   queueBuildings,
   worldgenTransferables,
 } from './kernel/batch';
+export { buildBoardMesh } from './kernel/boards';
 export { DEFAULT_WORLDGEN_BUDGETS, normalizeBudgets } from './kernel/budgets';
 export type { BoxPlacement, BuildingGenerateInput, BuildingResult } from './kernel/building';
 export { GABLE_BOX_EAVE, generateBuilding } from './kernel/building';

@@ -28,6 +28,7 @@ import {
   terrainPyramidTileOrigin,
   terrainPyramidTileSize,
 } from './pyramid-types';
+import { isTerrainMonorail } from './rail-features';
 import {
   beginRoadEarthworks,
   clipRoadLine,
@@ -88,6 +89,12 @@ export interface TerrainRoadGradingOptions {
   earthworks?: boolean;
   /** Coarsest rendered grid (meters between vertices) whose ground is leveled (default 28). */
   maxSpacing?: number;
+  /**
+   * `host` when the host draws monorail guideways itself (the surface detail `monorails: 'host'`):
+   * monorail ways are then neither graded as bridges nor leveled, so no embankment rises where a
+   * guideway meets its station. Default `bridge`, graded like any railway.
+   */
+  monorails?: 'bridge' | 'host';
 }
 
 export interface TerrainRoadGrading extends TerrainTunnelPortalSource {
@@ -250,6 +257,8 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
   const gradedTiles = new WeakMap<TerrainSemanticTile, Promise<TerrainSemanticTile>>();
 
   /** One tile's roads, kept for the tiles around it; failures and gaps are asked for again. */
+  /** Monorails the host draws as guideways take no part in grading. */
+  const guideways = options.monorails === 'host';
   const roadsOf = (address: TerrainPyramidTileAddress): Promise<TileRoads | undefined> => {
     const count = terrainPyramidTileCount(address.level);
     if (address.x < 0 || address.z < 0 || address.x >= count || address.z >= count)
@@ -261,7 +270,17 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     const pending = options.features
       .load(address, NEVER)
       .then((tile) =>
-        tile ? { transportation: tile.transportation, water: tile.water } : undefined,
+        tile
+          ? {
+              // A tile with a guideway is graded on its own, the guideway skipped in place
+              // (see `gradeTile`: its roads differ from these); the rest keep shared solves.
+              transportation:
+                guideways && tile.transportation.some(isTerrainMonorail)
+                  ? tile.transportation.filter((feature) => !isTerrainMonorail(feature))
+                  : tile.transportation,
+              water: tile.water,
+            }
+          : undefined,
       )
       .catch(() => undefined);
     void pending.then((value) => {
@@ -440,7 +459,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     const sent: number[] = [];
     let bridges = false;
     own.transportation.forEach((feature, f) => {
-      if (feature.tunnel) return;
+      if (feature.tunnel || (guideways && isTerrainMonorail(feature))) return;
       feature.lines.forEach((line, l) => {
         for (const [u, v] of line) buffer = Math.max(buffer, -u, u - 1, -v, v - 1);
         for (const piece of clipRoadLine(line, square)) {

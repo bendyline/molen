@@ -114,7 +114,11 @@ const round = (value, places = 6) => {
  * Build a glyph atlas document and its pages.
  *
  * faces: [{ id, font (opentype.Font), family, weight, style?, characters (string), kerning?
- * (string of characters whose pairs keep their kerning) }]
+ * (string of characters whose pairs keep their kerning) }], or, for a face of drawings rather
+ * than a font's letters, [{ id, family, weight, drawings: [{ char, draw }] }]: each `draw(emSize,
+ * distanceRange, padding)` returns `{ size, image }`, a square distance field of the unit em box
+ * with `padding` texels around it (scripts/sign-icons.mjs). `icons` names such a face and its
+ * drawings (`{ face, glyphs: { name: char } }`) in the document.
  * Returns { doc, pages: Uint8Array[] }; `doc.pages[i].path` is `${pagePrefix}.${i}.r8`.
  */
 export function buildGlyphAtlas({
@@ -127,11 +131,40 @@ export function buildGlyphAtlas({
   pagePrefix,
   defaultFace,
   roles,
+  icons,
 }) {
   const padding = Math.ceil(distanceRange) + 1;
   const glyphs = [];
   const docFaces = {};
   for (const spec of faces) {
+    if (spec.drawings !== undefined) {
+      // A drawing fills its em box: one em tall from the baseline, one em wide, no kerning.
+      docFaces[spec.id] = {
+        family: spec.family,
+        weight: spec.weight,
+        style: 'normal',
+        ascent: 1,
+        descent: 0,
+        lineHeight: 1.2,
+        capHeight: 1,
+        glyphs: { ' ': [0.5] },
+      };
+      for (const { char, draw } of spec.drawings) {
+        const { size, image } = draw(emSize, distanceRange, padding);
+        if (size !== emSize + 2 * padding) throw new Error(`drawing ${char} is not an em box`);
+        glyphs.push({
+          face: spec.id,
+          char,
+          advance: 1,
+          x0: -padding,
+          y0: -emSize - padding,
+          w: size,
+          h: size,
+          image,
+        });
+      }
+      continue;
+    }
     const { font } = spec;
     const upm = font.unitsPerEm;
     const capGlyph = font.charToGlyph('H');
@@ -274,6 +307,7 @@ export function buildGlyphAtlas({
     defaultFace,
     faces: docFaces,
     ...(roles ? { roles } : {}),
+    ...(icons ? { icons } : {}),
   };
   return { doc, pages: images };
 }

@@ -226,7 +226,10 @@ function reviewScene(assetId, title, box, camera) {
  * @param {string} model.title
  * @param {string} model.brief one-paragraph visual brief: what the model shows
  * @param {string} [model.wikidataId]
- * @param {Record<string, {slot: string, graph?: string, localRef?: string, roughness: number, metallic: number, doubleSided?: boolean}>} model.surfaces
+ * @param {Record<string, {slot: string, graph?: string, localRef?: string, roughness: number, metallic: number, doubleSided?: boolean, alphaMode?: 'OPAQUE' | 'MASK' | 'BLEND', baseColorFactor?: [number, number, number, number]}>} model.surfaces
+ *   `alphaMode: 'BLEND'` with a `baseColorFactor` alpha draws see-through glass. Walking collision
+ *   is one-sided, so author such glass facing both ways (two windings, `doubleSided` false) where
+ *   a walker must not pass it from either side.
  * @param {(out: MeshBufferBuilder) => void} model.build geometry in metres, slots = surface names
  * @param {Record<string, number>} [model.smooth] surface name -> max smoothing angle (degrees)
  * @param {{fact: string, source: string}[]} model.dimensions sourced controls the recipe follows
@@ -234,9 +237,13 @@ function reviewScene(assetId, title, box, camera) {
  * @param {{position: number[], lookAt: number[]}} [model.camera] review-scene camera
  * @param {string[]} [model.modules] other recipe files in the bundle's models/ (e.g. a model
  *   module the generator and a runtime overlay both import)
- * @param {{module: string, export: string, errorMeters: number}} [model.runtimeLodOverlay]
+ * @param {{module: string, export: string, errorMeters: number, authoredLevels?: Record<string, {export: string, errorMeters: number}>}} [model.runtimeLodOverlay]
  *   a hand-authored skyline level: `export` of models/`module` builds it (≤ 1,000 triangles,
- *   one palette material, quads/triangles/convex polygons only); see source-runtime-lods.mjs
+ *   one palette material, quads/triangles/convex polygons only); see source-runtime-lods.mjs.
+ *   `authoredLevels` replaces derived district/street/closeup levels with exports of the same
+ *   module, drawn with the master's surfaces. Author one where simplification loses what the
+ *   level must show: the derived levels weld by position and simplify positions only, so
+ *   color bands on a straight member (a painted mast, a striped chimney) merge into one color.
  */
 export async function emitPlaceMaster(model) {
   const generatorPath = fileURLToPath(model.generator);
@@ -270,6 +277,9 @@ export async function emitPlaceMaster(model) {
         roughness: surface.roughness,
         metallic: surface.metallic,
         ...(surface.doubleSided ? { doubleSided: true } : {}),
+        // Clear glass a viewer looks out through (an observation deck's): see the surfaces doc.
+        ...(surface.alphaMode ? { alphaMode: surface.alphaMode } : {}),
+        ...(surface.baseColorFactor ? { baseColorFactor: surface.baseColorFactor } : {}),
         ...(surface.graph ? { sharedSurface: { ref, slot, uv: 'repeats' } } : {}),
       })),
       model.title,
@@ -319,6 +329,20 @@ export async function emitPlaceMaster(model) {
             module: `${sourcePath}/models/${model.runtimeLodOverlay.module}`,
             export: model.runtimeLodOverlay.export,
             errorMeters: model.runtimeLodOverlay.errorMeters,
+            ...(model.runtimeLodOverlay.authoredLevels
+              ? {
+                  authoredLevels: Object.fromEntries(
+                    Object.entries(model.runtimeLodOverlay.authoredLevels).map(([name, level]) => [
+                      name,
+                      {
+                        export: level.export,
+                        surfaces: model.surfaces,
+                        errorMeters: level.errorMeters,
+                      },
+                    ]),
+                  ),
+                }
+              : {}),
           },
         }
       : {}),

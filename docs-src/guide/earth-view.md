@@ -161,8 +161,8 @@ lays out around it with the `--molen-console-height` CSS property it sets on the
   mouse-look with pointer lock, and Space to jump. The camera is first person until the host gives the walker a body; then V
   switches to a camera behind it (see [Walking](#walking-place-pose-avatar-and-third-person)).
 - **drive**: while walking, press R (or `setMode('drive')`) next to a parked car to get in. W/S
-  drive, A/D steer (Q/E lean a cycle or a board the same way), Space brakes, V switches between
-  cockpit and chase views, and R gets out. A car
+  drive, A/D steer (Q/E lean a cycle or a board the same way), Space brakes, V steps through the
+  cockpit, chase and flyby views (see **Flyby view** below), and R gets out. A car
   at rest with no throttle holds itself, even on a slope. Cars come from the entities content
   pack. `message` events explain when entering or leaving is blocked, for example "Move closer to
   the door". From any mode, `setMode('drive', { vehicle: true })` puts the viewer in a car in the
@@ -172,8 +172,8 @@ lays out around it with the `--molen-console-height` CSS property it sets on the
   running, gear up, heading the way the view faced. From orbit it starts a little behind the view,
   flying toward it, at a height matched to the orbit camera; `airborne: { altitude, speed }`
   chooses meters above the ground and m/s, and `airborne: false` parks it on the ground with the
-  engine off. The `pilot` input profile flies it (see [navigation](navigation.md)); V switches
-  cockpit and chase views, Backspace recovers after an impact (`view.recover()`), and R leaves once it
+  engine off. The `pilot` input profile flies it (see [navigation](navigation.md)); V steps
+  through the cockpit, chase and flyby views, Backspace recovers after an impact (`view.recover()`), and R leaves once it
   has landed, stopped and shut down, or after a crash (see below). Ctrl+R ejects (see **Ejecting**).
   See [aircraft](aircraft.md) for the flight model.
 
@@ -206,7 +206,10 @@ water, where the walker takes over. The walk profile flies it: forward and back 
 glide, brakes), left and right pull the toggles, jump flares before touchdown, and the view key
 switches between a chase camera and the pilot's eyes. The aircraft flies on without a pilot,
 running its own ejection mechanism if it has one (a helicopter's blades), until it comes down, and
-stays where it does. `view.parachute()` reports the descent for a HUD (`EarthParachuteStatus`:
+stays where it does. The pilot is the walker's avatar (`walker.setAvatar`), strapped in the seat and
+then hanging from the risers by both hands, the lines running down to its fists whatever its
+height; without an avatar, or with one that has no arms (an animal), a suited stand-in rides down
+instead. `view.parachute()` reports the descent for a HUD (`EarthParachuteStatus`:
 phase, height above the landing surface, ground speed, sink rate, compass heading, whether the
 canopy is still opening or the ground below has not streamed) and is undefined once down; a
 `message` says "Landed" or "Hard landing". Any mode switch, or `walker.place`, takes the viewer out
@@ -216,7 +219,19 @@ Ctrl+R from reloading the page (Ctrl+Shift+R still does), and in flight R's refu
 action: `mountEarthView({ ejectKey: false })` leaves the chord to the host, which can still call
 `eject()` (a game whose passengers would ride the wreck down might offer neither). The pieces are
 exported for hosts with their own aircraft: `EarthAircraft.eject()`/`climbOut()`/`ejectable` and
-`EarthParachute`.
+`EarthParachute` (`setFigure` gives it the pilot's body).
+
+**Flyby view.** While driving or flying, V steps cockpit → chase → flyby → cockpit. The flyby is a
+camera standing beside the path ahead that turns to watch the car, ride, boat or aircraft come and
+go by, then moves on ahead to wait again on the other side: an aircraft's a few seconds of flight
+ahead (up to 600 m) and a little below its path, a road vehicle's at a bystander's eye height at
+the roadside, in front of facades, walls and cut slopes rather than behind them. The vehicle is
+drawn whole with its driver aboard, as in the chase view, and heard from where it is, approaching
+and passing. `vehicleStatus().view` says `'flyby'`, so a HUD can name it and keep the dials it
+shows beside a chase view. A mode switch, or boarding another vehicle, ends it. On foot and under a
+parachute V keeps its own views. `mountEarthView({ flyby: false })` keeps V to cockpit and chase.
+The camera is exported for hosts with their own vehicles: `FlybyCamera` in
+`@bendyline/molen-client/navigation`, with tunings for aircraft, road vehicles and walkers.
 
 **Crash camera.** `mountEarthView({ crashCam: true })` (off by default; `{ seconds }` sets the
 shortest shot, 4 by default, half as long again for an aircraft) cuts to a camera beside the
@@ -290,7 +305,9 @@ automatically.
 
 A game built on the view needs to know where the viewer is every frame, put the walker somewhere,
 give it a body, keep a few vehicles and characters of its own, and hear the interact key. These are
-the generic pieces; what they mean (missions, scores, dialogue) stays in the host.
+the generic pieces; what they mean (missions, scores, dialogue) stays in the host. Short scripted
+scenes played over the map while the walker waits (an airliner taking off, a cut between cameras)
+are [staged sequences](earth-staging.md), `view.stage`.
 
 ### Per-frame hook and coordinates
 
@@ -304,7 +321,12 @@ view.on('frame', ({ dt, now, mode, viewer }) => {
 const [x, z] = view.toWorld(47.6205, -122.3493); // world meters in the current frame
 view.toGeo(x, z);                                 // { latitude, longitude }
 view.groundHeight(47.6205, -122.3493);           // m ASL, or undefined until that ground has streamed
+view.waterAt(47.6205, -122.3493);                // water's surface (m ASL), null on dry land, undefined until streamed
 ```
+
+`waterAt` answers from the water the view draws (or the `waterAt` option), the same water a walker
+swims in, so a host can keep a walk start, a picnic or a parked car out of a lake. It reads the
+drawn surfaces: ask a few dozen places when choosing a spot, not every frame.
 
 `frame` fires once per rendered frame, after the world has stepped and before the camera is set,
 so markers and objects placed from it appear in the frame being drawn. World meters are relative to
@@ -318,18 +340,25 @@ view.setMode('walk', { at: { latitude, longitude, heading } }); // start here, f
 view.walker.place({ latitude, longitude });                       // teleport (enters walk mode if needed)
 view.walker.pose();   // { latitude, longitude, altitude, heading, speed, grounded, swimming } | undefined
 view.walker.ready;    // placed on streamed ground or water
+await view.walker.whenPlaced({ signal, timeoutMs: 30_000 });   // the pose, once standing
 ```
 
 A place inside the current frame drops the walker at once (it lands when the ground there has
 streamed, as a walk start always does). A place more than about a degree of latitude away, or in
 another terrain region with `terrainSource`, re-anchors first: the mode is `walk` immediately, the
 orbit camera holds over the destination while the frame rebuilds, and the walker lands when it is
-done.
+done. `whenPlaced` resolves with the pose on the frame the walker lands (at once when they already
+stand), across that re-anchor; it rejects when `signal` aborts or after `timeoutMs` (60 s) of wall
+time, whether or not frames are drawn.
 
 Walking into deep water automatically starts surface swimming; reaching shallow ground returns
 to walking. The same movement controls apply, with Shift swimming faster. The camera stays above
 the water, and `view.walker.pose()?.swimming` reports the transition without changing the `walk`
-navigation mode. Water coverage comes from rendered water surfaces or the `waterAt` option,
+navigation mode. A bank never keeps a swimmer in: swimming into it, or the jump key facing it,
+climbs out onto the shore's ground however high the bank stands (the shore wall the view draws
+where a lake's bank stands above it is often taller than a jump, metres tall where the elevation
+runs over a forest canopy), and onto a jetty, deck or boat up to 3 m over the water. A walk start
+on dry ground is never moved into the water to make room. Water coverage comes from rendered water surfaces or the `waterAt` option,
 including lakes above sea level.
 
 ```ts
@@ -348,8 +377,8 @@ it, and calling `setAvatar` again re-dresses the body on screen. In the third-pe
 front of any wall between it and the walker. Mouse-look turns the walker's heading and the camera
 with it; vertical look tilts the camera and eases back. Movement stays relative to the camera, and
 the body faces the way it walks (the camera's heading while standing). The avatar is drawn on foot
-in the third-person view and seated at the wheel in a car's or aircraft's chase view; never in first
-person or a cockpit. Seated, its eye is at the seat's and its feet rest on the floor of the car or
+in the third-person view, seated at the wheel in a car's or aircraft's chase view, and under the
+canopy after an ejection (see **Ejecting**); never in first person or a cockpit. Seated, its eye is at the seat's and its feet rest on the floor of the car or
 cockpit, however tall it is.
 
 ### Owned vehicles
@@ -453,7 +482,7 @@ walker. `actors.adopt(pedestrianId)` turns an ambient pedestrian into an actor (
 ```ts
 const view = await mountEarthView({ /* … */ interaction: { reach: 2.5, pedestrians: true } });
 view.setInteraction({ pedestrians: false }); // change it later, e.g. only while a game runs
-view.interactable();   // { kind: 'actor' | 'vehicle' | 'pedestrian' | 'elevator' | 'door' | 'none', id?, distance?, open? }
+view.interactable();   // { kind: 'actor' | 'vehicle' | 'pedestrian' | 'elevator' | 'door' | 'portal' | 'host' | 'none', id?, distance?, open?, title?, to? }
 view.on('interact', (interaction) => {
   if (interaction.kind === 'actor') {
     interaction.claim();   // the view does nothing else with this press
@@ -464,6 +493,9 @@ view.on('interact', (interaction) => {
   } else if (interaction.kind === 'door' && !interaction.open && !hasKey) {
     interaction.claim();   // keep this door shut until the player finds the key
     say('Locked.');
+  } else if (interaction.kind === 'portal' && !ticket) {
+    interaction.claim();   // no ride up without a ticket
+    say('Tickets at the kiosk.');
   }
 });
 ```
@@ -471,14 +503,92 @@ view.on('interact', (interaction) => {
 The interact key (R, or F, or the right mouse button) emits `interact` first with what it found. On
 foot that is the nearest of: a car or aircraft within reach of its door (aircraft can be boarded on
 foot too), a building's door within 1.8 m and in front of the walker (`open` says whether it is
-open), an interactable actor within `interaction.reach` (2.5 m) of the walker's eyes and in
-sight, and, with `interaction.pedestrians`, an ambient pedestrian. Standing in a lift, it is the
-`elevator`. Aboard, it is the vehicle the viewer is in; otherwise `none`. A handler that calls
-`claim()` synchronously takes the press, and nothing else happens. Unclaimed, the view boards or
-leaves a vehicle as it always did (or explains why there is nothing to board), opens or shuts a
-door (away from the walker, so it never swings into them), takes a lift up a floor, and does
-nothing for an actor or a pedestrian. A door opens onto rooms that are built, waiting for them
-if need be; see [Doors](building-interiors.md#doors).
+open), a landmark's [portal](#portals-landmark-doors-and-lifts) stop the walker stands at (`title`
+says where it goes, e.g. "Elevator to Observation level"), an interactable actor within
+`interaction.reach` (2.5 m) of the walker's eyes and in sight, and, with
+`interaction.pedestrians`, an ambient pedestrian. Standing in a lift, it is the `elevator`. Aboard,
+it is the vehicle the viewer is in; otherwise `none`. A handler that calls `claim()` synchronously
+takes the press, and nothing else happens. Unclaimed, the view boards or leaves a vehicle as it
+always did (or explains why there is nothing to board), opens or shuts a door (away from the
+walker, so it never swings into them), takes a lift up a floor, takes a portal to its next stop,
+and does nothing for an actor or a pedestrian. A door opens onto rooms that are built, waiting for
+them if need be; see [Doors](building-interiors.md#doors).
+
+#### The host's own offer
+
+```ts
+view.on('buildingchange', ({ building }) => {
+  const terminal = building?.use === 'terminal' && building.where !== 'beside';
+  view.setInteraction({ offer: terminal ? { id: 'departures', title: 'Departures' } : null });
+});
+view.on('interactablechange', (found) => {
+  prompt.textContent = found.kind === 'host' ? `R · ${found.title}` : '';
+});
+view.on('interact', (interaction) => {
+  if (interaction.kind === 'host' && interaction.id === 'departures') {
+    interaction.claim();
+    openDeparturesBoard();
+  }
+});
+```
+
+`interaction.offer` is something the host offers on the interact key: `{ id, title }`, set at mount
+or with `setInteraction` and withdrawn with `null`. While walking with nothing else in reach, the
+key's target is `{ kind: 'host', id, title }`: it is the lowest priority, so a door, a lift, a
+portal, a vehicle, an actor or a pedestrian within reach wins. The `interact` event carries it like
+any other kind, and unclaimed a press does nothing (no "No car within reach"). On a touch device
+the vehicle console's Use button takes the offer's title (its label and tooltip) while the offer is
+the target, and is "Use" again otherwise.
+
+`interactablechange` reports a change of what the key would act on (its `kind`, `id`, door state
+or `title`), looked at up to ten times a second while a handler listens, in every mode: on foot,
+and aboard (where it is the vehicle). Call `interactable()` for the state when you start listening.
+
+> [!WARNING]
+> `kind` gained `'host'`. A `switch` over `EarthInteractable['kind']` that the TypeScript compiler
+> checks for exhaustiveness (a `never` default) no longer compiles until it handles `'host'`; one
+> without a default falls through as it did for `'none'`.
+
+### Portals: landmark doors and lifts
+
+A landmark placement can declare `portals`: a door or lift with two or more stops, such as the Space
+Needle's elevator from its north entrance to the 520 ft observation room. On foot, R at a stop takes
+the walker to the next one (with two stops, the other; with more, up a level, wrapping). The touch
+console's **Use** button and the gamepad's interact button do the same.
+
+```ts
+const view = await mountEarthView({ /* … */ portals: { shade: shadeElement } });
+view.portals.list();   // [{ id: 'seattle.space-needle/elevator', landmark, kind, title, stops }]
+view.portals.travel('seattle.space-needle/elevator', 'observation');   // from anywhere near it
+view.on('transit', ({ transit, outcome }) => {
+  // transit: { id, title, from?, to, phase: 'out' | 'wait' | 'in', shade, elapsed } while under way
+  // outcome on the end: 'arrived' | 'cancelled'
+});
+```
+
+The walker is never moved before the destination can hold them. The trip darkens `shade` (an
+element over the canvas whose `style.opacity` the view sets; without one the view cuts), pins the
+landmark at its street level of detail and waits until its floor is drawn at the stop, then sets the
+walker on it facing the stop's `facing` and lifts the shade. A destination still not there after
+`portals.timeout` seconds (10) is called off with a `message`, and the walker stays where they were.
+The interact key does nothing during a trip, and `view.portals.cancel()` calls one off.
+
+While the walker stands on an elevated stop's `area`, a collision-only floor just under the authored
+one (and, with `rail`, an invisible wall round its edge) holds them up if the model is swapped for a
+coarser level or hidden for a moment, and the pin keeps its street level drawn. Both are let go once
+the walker leaves the area, takes the portal down, or is placed elsewhere. The sun's shadow map
+centres on the walker's feet while they are more than 20 m above the ground there.
+
+Stops are in native model metres, so they follow the placement's anchor, heading, scale and
+resolved elevation; the fields are in [structure placements](../schemas/structure-placements.md).
+`snap: 'ground'` stands a stop on the drawn ground at its X/Z. A stop more than 3 m up needs an
+`area`, and must stand inside it. `{ id: 'observation', title: 'Observation level', position: [0, 158.5, -3],
+facing: [0, -1], area: { circle: { radius: 17.6 }, rail: 1.5 } }` is the Needle's.
+
+`EarthPortals` in `@bendyline/molen-earth/client` is the same machinery for a host that runs its own
+walk loop (World Explorer does): `bind` it to the stream's root and the worldgen renderers'
+`structureFrames` and `pinStructure`, call `reach` for a prompt, `use` on the interact key, and
+`update(dt, walker)` before walking each frame.
 
 ### Where am I: streets and places
 
@@ -533,6 +643,77 @@ their tiles leave, so a city still names its outskirts once only finer tiles, wh
 the city's label, are loaded. A lookup takes well under a millisecond in a dense city, but it reads
 map data: call it on a timer or a key press, not every frame. The view's frame changes on a
 re-anchor; the remembered labels start again with it.
+
+### Buildings: what stands here, and where the walker is
+
+```ts
+view.buildingAt({ latitude, longitude, radius: 6 });   // the nearest building or landmark, or undefined
+view.buildings({ latitude, longitude, radius: 300, match: ['terminal', 'aeroway=terminal'], minArea: 1000 });
+view.walker.building();   // { …hit, where: 'inside' | 'footprint' | 'beside' } | undefined
+view.on('buildingchange', ({ building, previous }) => {
+  if (building?.use === 'terminal' && building.where !== 'beside') showPrompt('R · Departures');
+  else hidePrompt();
+});
+```
+
+A hit (`EarthBuildingHit`) is the mapped footprint or placed landmark: `kind`, `id` (the map
+feature's, stable while its tile streams), `name`, `class` (the map's finer class when it has one),
+`outlines` and `bounds` in `[longitude, latitude]`, `height`, `levels`, `distance` (meters from the
+place asked about; 0 inside the footprint) and:
+
+- `area`: the plan area in square meters, courtyards excluded, every piece of a footprint a tile edge
+  cut counted.
+- `tags`: the map tags the footprint kept, such as `building`, `building:use`, `aeroway`, `amenity`
+  and `shop` (molen's own `molen:` tags are left out).
+- `use`: what worldgen argued the building is for, from the map around it: `station`, `terminal`,
+  `mall`, `hotel`, `school`, `office` and the other uses of the
+  [building generator](worldgen.md). It is there once the building's tile has been generated.
+- `interior`: present only where a walker can go in, with the `profile` its rooms are laid out by,
+  whether they are `loaded` (built as a walker comes near), and the `door` nearest the place asked
+  about (`id`, `latitude`, `longitude`, `heading` of the way in, `open`, `locked`). See
+  [Building interiors](building-interiors.md#asking-about-a-building).
+
+`view.buildings(query)` keeps the buildings within `radius` meters (default 30, at most 2,000) whose
+class, use or a tag value is one of `match` (case-insensitive; `key=value` matches a tag exactly; a
+landmark matches by its title), at least `minArea` square meters, and enterable or not with
+`enterable`, nearest first or largest first (`sort: 'area'`), at most `limit` (16). Answers come
+from the tiles streamed now: before the map round a place has streamed, and without content packs,
+they are empty.
+
+`view.walker.building({ reach })` is the building the walker is in or beside, within `reach` meters
+of their feet (6): `where` is `inside` in its rooms, `footprint` within its mapped plan where there
+are no rooms (or they are not built yet), `beside` outside it. It is synchronous and cheap: each
+tile's footprints are indexed the first time a tile is asked about, and the index goes with the tile.
+While a handler listens, `buildingchange` looks about four times a second on foot and reports a
+change of building, or of where the walker is in it, once, with the `previous` one; leaving walk
+mode reports `building: undefined`.
+
+#### Finding buildings before they stream
+
+```ts
+const [terminal] = await view.findBuildings(
+  { latitude, longitude, radius: 2_000, match: ['terminal'], sort: 'area', limit: 1 },
+  { signal, timeoutMs: 15_000 },
+);
+```
+
+`view.findBuildings(query, { signal, timeoutMs })` answers the same query as `buildings`, but for
+the map round a place the view has not built yet, such as an airport's terminal a kilometer or two
+from where the camera is. It reads the terrain package's `features.buildingDetail` tiles round the
+place itself (through the byte cache when the view has one, decoded on the semantic worker), finds
+each building's plan area and tags, argues its `use` with the same rules the generated buildings
+get (a `terminal` among them, from the land use in the package's feature tiles), and joins the
+pieces a tile edge cut by their map id. Buildings the view has already generated at that level
+come from the view, with their `interior`; the others have none, since doors and rooms exist only
+once a building is generated. Without a building-detail level it answers as `buildings` does.
+
+It waits out a re-anchor and answers for the view's current terrain region: after a far
+`walker.place`, ask once `whenPlaced` (or `whenIdle`) resolves. A radius of 2 km reads a few dozen
+tiles; the search rejects when `signal` aborts and after `timeoutMs` (20 s) of wall time, with a
+`TimeoutError`.
+
+A view that lacks an event never fires it: `view.on('buildingchange', …)` on an older engine
+subscribes to nothing and returns its unsubscribe, so a host can listen without checking the version.
 
 ### Overrides: replacing mapped places
 
@@ -628,9 +809,9 @@ turned.
 
 `view.buildingAt({ latitude, longitude, radius })` answers "what building is here": the mapped
 footprint or landmark at a place, or the nearest within `radius` meters (default 6), with its
-outline, bounds, name and class. Use its `bounds` to size the rectangle that replaces it. It reads
-map data, so call it on a key press, not every frame. A building an override placed comes back
-with `override` set to that override's id.
+outline, bounds, name and class (see [Buildings](#buildings-what-stands-here-and-where-the-walker-is)
+for the rest of a hit). Use its `bounds` to size the rectangle that replaces it. A building an
+override placed comes back with `override` set to that override's id.
 
 Overrides are plain data apart from `scene.load`, and `molen/map-overrides@1` documents hold them:
 `{ "format": "molen/map-overrides@1", "overrides": [ … ] }` validates with `molen validate` (see
@@ -909,6 +1090,11 @@ if (runway !== undefined) {
   centre facing from `a` to `b`, and `beside` is the threshold moved `options.offsetM` (default
   40) metres to the right of the runway, facing parallel to it. It returns `undefined` once no
   registered tile carries that runway.
+- `runway(id)` is the runway with that id, or `undefined` once no registered tile carries it.
+
+An airliner taking off from or landing on a runway, watched from beside it, is a staged sequence:
+`view.stage.runwayDeparture({ runway: runway.id })` writes one and `view.stage.play` plays it (see
+[Earth staging](earth-staging.md)).
 
 Runways exist only for the tiles the ambient layer has registered: those within its activity
 radius plus 250 m of the viewer. Move the camera to the airport first (`flyTo` or `jumpTo`) and
@@ -1167,6 +1353,11 @@ neighboring footprints, so there a polygon the model covers less than half of mu
 ring the anchor, and is suppressed only when neither side exceeds the loaded model's horizontal
 extent by more than 1.6 times plus 12 meters; a larger polygon is a merged block of other
 buildings and keeps its procedural shell. Neighbouring tiles' footprints apply in exact data only.
+A loaded `replaceFootprint` model also replaces the mapped footbridges that lie wholly on its own
+footprint: an entry bridge or skybridge mapped inside a building's outline is the model's to draw
+at the floor it serves, where the road painter would grade it down to the ground under the model.
+A footbridge that reaches past the model, a road bridge, and any path at grade stay. Roads in a tile
+with a footbridge within 250 m of such an anchor wait for the model before they are painted.
 An Earth pack without a placement document still loads.
 
 For unsurveyed orientation, `orientation: 'mapped'` requires an explicit
@@ -1621,8 +1812,10 @@ vegetation and buildings on the airfield. Aircraft traffic uses the runway appro
 corridors and remains simulated, rather than live aviation tracking.
 
 The runway snapshot covers 10,746 airports with complete endpoint and width records. Detailed
-aprons, taxiways and hangars are currently bundled for Boeing Field; elsewhere these depend on
-the map's coverage. Building heights and untagged taxiway widths are interpreted. Runways with
+aprons, taxiways and hangars are bundled for Boeing Field. For the snapshot's other large and
+medium airports the pack carries their mapped OpenStreetMap aprons, which the basemap lacks:
+drawn as pavement and graded level, read lazily per map cell. Their taxiways and buildings
+come from the map. Building heights and untagged taxiway widths are interpreted. Runways with
 missing endpoints, closed runways and water runways are omitted. Supplemental airports also
 render when the basemap has no tile, such as an airport outside a package's street-detail
 coverage. The bundled Seattle and Kyoto street detail include Boeing Field and Osaka Itami and
@@ -1631,10 +1824,12 @@ No airport data is fetched without a supplied pack. Hosts composing their own
 terrain renderer can use `withEarthAirports`
 around semantic renderers and observers, passing `content.airports` from `loadEarthContent`.
 
-Mapped layouts also populate their aprons with boardable aircraft. Fleet profiles distinguish
-general aviation, regional service, airline hubs and mixed operations; Boeing Field uses a mix
-of light aircraft, business aircraft and larger jets. Aircraft are fitted inside apron polygons
-with clearance from buildings, taxiways, runways, other aircraft and reserved diorama areas.
+Mapped aprons are also populated with boardable aircraft. Fleet profiles distinguish
+general aviation, regional service, airline hubs and mixed operations; large airports park
+airliners, medium ones light aircraft, and Boeing Field a mix of light aircraft, business
+aircraft and larger jets. Aircraft are fitted inside apron polygons with clearance from
+buildings, taxiways, runways, other aircraft and reserved diorama areas: the fleet in turn first,
+then the space left with the largest airframe that fits.
 The fleet and parking positions are simulated, not live aircraft tracking or exact stand assignments.
 
 Walk to an aircraft's door and press **R** to board, **I** to start, and **Z/C** to adjust
@@ -1645,6 +1840,8 @@ Set `airportTraffic: false` on `mountEarthView`, or `?airportTraffic=0` in World
 disable automatic parking. Hosts composing their own loop can use `planAirportApron` and
 `EarthAirportPopulation` with callbacks into their aircraft world.
 
-Detailed apron population currently ships for Boeing Field. Runway-only catalog records do
-not invent parking ground. The **Living places** picker also offers flight-school briefing and
-cargo handling there; these ground scenes reserve space beside the boardable fleet.
+Apron population ships for Boeing Field and the large and medium airports whose aprons
+OpenStreetMap maps. Small airports, and airports without mapped aprons, keep their runways only:
+catalog records never invent parking ground. The **Living places** picker also offers
+flight-school briefing and cargo handling at Boeing Field; these ground scenes reserve space
+beside the boardable fleet.

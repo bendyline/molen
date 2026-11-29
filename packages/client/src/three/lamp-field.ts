@@ -15,10 +15,13 @@
 // light, with the falloff of a three point light with the same reach (decay 2, windowed to zero
 // at the reach), and the lamps fade out with distance from the camera (and the point it looks
 // at), so none switches on. Beams, which move every frame, are a short uniform array beside it
-// (setBeams). Each renderer keeps one field for its lifetime, and every lit shader it builds reads
-// it; a strength of 0 skips it, so nightfall rebuilds no shader. On WebGL a hook on three's
-// lighting chunks adds it (installed with the cloud shadows); on WebGPU a light node in the scene
-// does (three/webgpu-lamp-field.ts).
+// (setBeams): car headlights, an aircraft's landing and taxi lights, the wash of a strobe on its
+// own wing. Each beam has its own colour, reach, cone (all round for a lamp without one) and a
+// near distance inside which it stops brightening, so a landing light bright enough for the
+// runway 300 m ahead does not burn white on the gear leg beside it. Each renderer keeps one field
+// for its lifetime, and every lit shader it builds reads it; a strength of 0 skips it, so
+// nightfall rebuilds no shader. On WebGL a hook on three's lighting chunks adds it (installed
+// with the cloud shadows); on WebGPU a light node in the scene does (three/webgpu-lamp-field.ts).
 
 import * as THREE from 'three';
 
@@ -28,8 +31,14 @@ export const LAMP_FIELD_CELLS = 48;
 export const LAMP_FIELD_SLOTS = 16;
 /** Lamps the field holds. */
 export const LAMP_FIELD_MAX_LAMPS = 1024;
-/** Beams the field holds. */
-export const LAMP_FIELD_MAX_BEAMS = 8;
+/**
+ * Beams the field holds: four cars' pairs of headlights, or a flown aircraft's landing, taxi and
+ * strobe light with a few cars' beams beside them. A beam costs a few instructions in each lit
+ * fragment within its reach and nothing elsewhere; the list ends at the first empty slot.
+ */
+export const LAMP_FIELD_MAX_BEAMS = 12;
+/** Vectors each beam takes in `molenLampBeams`. */
+export const LAMP_FIELD_BEAM_VECTORS = 3;
 /** Texels a cell's list takes (four indices each). */
 export const LAMP_FIELD_CELL_TEXELS: number = LAMP_FIELD_SLOTS / 4;
 /** Texture width: one row of cells. Lamps fill the rows below the grid, this many to a row. */
@@ -53,12 +62,11 @@ export interface LampFieldUniforms {
   /** The lamps' light color, linear. */
   molenLampColor: { value: THREE.Color };
   /**
-   * Beams, two vectors each: position from the anchor and intensity in candela (0 ends the
-   * list); direction and the cosine of the cone's edge.
+   * Beams, three vectors each: position from the anchor and the near distance, m (0 ends the
+   * list); direction and the cosine of the cone's edge (-1 or less: all round); linear colour
+   * times candela on the axis, and the reach, m.
    */
   molenLampBeams: { value: THREE.Vector4[] };
-  /** The beams' color, linear, and their reach (w), m. */
-  molenLampBeamColor: { value: THREE.Vector4 };
 }
 
 export interface LampFieldBeam {
@@ -68,7 +76,21 @@ export interface LampFieldBeam {
   direction: readonly [number, number, number];
   /** Candela on the axis. */
   intensity: number;
+  /** Linear colour; default the field's `beamColor`. */
+  color?: readonly [number, number, number];
+  /** Meters past which it lights nothing; default the field's `beamReach`. */
+  reach?: number;
+  /**
+   * Cosine of the angle off the axis where it has faded to nothing, -1 or less to light all
+   * round; default the field's `beamCone`.
+   */
+  cone?: number;
+  /** Meters closer than which it stops brightening; default 0.1. */
+  near?: number;
 }
+
+/** A beam's default near distance: three's floor on a point light's squared distance, 0.01. */
+const BEAM_NEAR = 0.1;
 
 export interface LampFieldView {
   /**
@@ -109,6 +131,8 @@ export class LampField {
   private readonly data: Float32Array;
   private readonly texture: THREE.DataTexture;
   private readonly beamCone: number;
+  private readonly beamReach: number;
+  private readonly beamColor: [number, number, number];
   /** Where the fade begins, as a share of where it ends. */
   private readonly fadeShare: number;
   private lampCount = 0;
@@ -130,6 +154,7 @@ export class LampField {
     this.fadeTo = options.fadeTo ?? 300;
     this.focusWeight = options.focusWeight ?? 1.2;
     this.beamCone = options.beamCone ?? 0.5;
+    this.beamReach = options.beamReach ?? 55;
     const fadeFrom = options.fadeFrom ?? this.fadeTo * 0.7;
     this.fadeShare = fadeFrom / this.fadeTo;
     if (
@@ -137,7 +162,8 @@ export class LampField {
       !(this.fadeTo > fadeFrom) ||
       !(fadeFrom >= 0) ||
       !(this.focusWeight > 0) ||
-      !(this.beamCone >= -1 && this.beamCone < 1)
+      !(this.beamCone >= -1 && this.beamCone < 1) ||
+      !(this.beamReach > BEAM_NEAR)
     )
       throw new RangeError('Lamp field reach, fade and beam cone must be positive and ordered');
     this.data = new Float32Array(LAMP_FIELD_WIDTH * LAMP_FIELD_HEIGHT * 4);
@@ -155,6 +181,7 @@ export class LampField {
     this.clearCells();
     this.texture.needsUpdate = true;
     const color = new THREE.Color(options.beamColor ?? '#fff1dc');
+    this.beamColor = [color.r, color.g, color.b];
     this.uniforms = {
       molenLampData: { value: this.texture },
       molenLampAnchor: { value: new THREE.Vector4() },
@@ -163,10 +190,10 @@ export class LampField {
       molenLampFade: { value: new THREE.Vector4(fadeFrom, this.fadeTo, this.focusWeight, 0) },
       molenLampColor: { value: new THREE.Color(options.color ?? '#ffe1a1') },
       molenLampBeams: {
-        value: Array.from({ length: LAMP_FIELD_MAX_BEAMS * 2 }, () => new THREE.Vector4()),
-      },
-      molenLampBeamColor: {
-        value: new THREE.Vector4(color.r, color.g, color.b, options.beamReach ?? 55),
+        value: Array.from(
+          { length: LAMP_FIELD_MAX_BEAMS * LAMP_FIELD_BEAM_VECTORS },
+          () => new THREE.Vector4(),
+        ),
       },
     };
   }
@@ -301,26 +328,45 @@ export class LampField {
   }
 
   /**
-   * Replace the beams (at most LAMP_FIELD_MAX_BEAMS; the rest are dropped). Positions are in the
-   * frame of the latest setView, whose anchor they are measured against.
+   * Replace the beams (at most LAMP_FIELD_MAX_BEAMS; the rest are dropped, so list them most
+   * important first). Positions are in the frame of the latest setView, whose anchor they are
+   * measured against. A beam without a colour, reach or cone takes the field's.
    */
   setBeams(beams: readonly LampFieldBeam[]): void {
     const anchor = this.anchorAt;
     const slots = this.uniforms.molenLampBeams.value;
+    const stride = LAMP_FIELD_BEAM_VECTORS;
     let n = 0;
     for (const beam of beams) {
       if (n === LAMP_FIELD_MAX_BEAMS) break;
       if (!(beam.intensity > 0)) continue;
       const [x, y, z] = beam.position;
       const [dx, dy, dz] = beam.direction;
-      if (![x, y, z, dx, dy, dz, beam.intensity].every(Number.isFinite))
+      const [r, g, b] = beam.color ?? this.beamColor;
+      const reach = beam.reach ?? this.beamReach;
+      const cone = beam.cone ?? this.beamCone;
+      const near = beam.near ?? BEAM_NEAR;
+      if (![x, y, z, dx, dy, dz, beam.intensity, r, g, b, reach, cone, near].every(Number.isFinite))
         throw new RangeError('Beam must be finite');
+      if (!(near > 0 && reach > near) || !(cone < 1) || !(r >= 0 && g >= 0 && b >= 0))
+        throw new RangeError('Beam reach must pass its near distance, and its cone be open');
       const length = Math.hypot(dx, dy, dz) || 1;
-      (slots[n * 2] as THREE.Vector4).set(x - anchor.x, y - anchor.y, z - anchor.z, beam.intensity);
-      (slots[n * 2 + 1] as THREE.Vector4).set(dx / length, dy / length, dz / length, this.beamCone);
+      (slots[n * stride] as THREE.Vector4).set(x - anchor.x, y - anchor.y, z - anchor.z, near);
+      (slots[n * stride + 1] as THREE.Vector4).set(
+        dx / length,
+        dy / length,
+        dz / length,
+        Math.max(-1, cone),
+      );
+      (slots[n * stride + 2] as THREE.Vector4).set(
+        r * beam.intensity,
+        g * beam.intensity,
+        b * beam.intensity,
+        reach,
+      );
       n++;
     }
-    for (let i = n; i < LAMP_FIELD_MAX_BEAMS; i++) (slots[i * 2] as THREE.Vector4).w = 0;
+    for (let i = n; i < LAMP_FIELD_MAX_BEAMS; i++) (slots[i * stride] as THREE.Vector4).w = 0;
   }
 
   /** Light nothing: no lamps, no beams, strength 0. */
@@ -367,14 +413,13 @@ uniform vec4 molenLampGrid;
 uniform vec4 molenLampView;
 uniform vec4 molenLampFade;
 uniform vec3 molenLampColor;
-uniform vec4 molenLampBeams[ ${LAMP_FIELD_MAX_BEAMS * 2} ];
-uniform vec4 molenLampBeamColor;
+uniform vec4 molenLampBeams[ ${LAMP_FIELD_MAX_BEAMS * LAMP_FIELD_BEAM_VECTORS} ];
 // A point light's falloff with its reach (three's getDistanceAttenuation, decay 2), from the
-// squared distance.
-float molenLampFalloff( float distanceSquared, float reach ) {
+// squared distance, and no brighter than at the squared near distance.
+float molenLampFalloff( float distanceSquared, float reach, float nearSquared ) {
 	float ratio = distanceSquared / ( reach * reach );
 	float window = clamp( 1.0 - ratio * ratio, 0.0, 1.0 );
-	return window * window / max( distanceSquared, 0.01 );
+	return window * window / max( distanceSquared, nearSquared );
 }
 // Light (irradiance) from the street lamps and beams near a view-space point facing a view-space
 // normal.
@@ -402,27 +447,28 @@ vec3 molenLampLight( vec3 viewPosition, vec3 viewNormal ) {
 				vec2 fromFocus = ( lamp.xz - molenLampView.zw ) * molenLampFade.z;
 				float away = sqrt( min( dot( fromEye, fromEye ), dot( fromFocus, fromFocus ) ) );
 				float facing = max( dot( normal, toLamp ), 0.0 ) * inversesqrt( max( distanceSquared, 0.0001 ) );
-				lamps += lamp.w * facing * molenLampFalloff( distanceSquared, molenLampGrid.w ) *
+				lamps += lamp.w * facing * molenLampFalloff( distanceSquared, molenLampGrid.w, 0.01 ) *
 					( 1.0 - smoothstep( molenLampFade.x, molenLampFade.y, away ) );
 			}
 		}
 		light += lamps * molenLampAnchor.w * molenLampColor;
 	}
-	float beams = 0.0;
 	for ( int b = 0; b < ${LAMP_FIELD_MAX_BEAMS}; b ++ ) {
-		vec4 beam = molenLampBeams[ b * 2 ];
+		vec4 beam = molenLampBeams[ b * ${LAMP_FIELD_BEAM_VECTORS} ];
 		if ( beam.w <= 0.0 ) break;
 		vec3 toLamp = beam.xyz - local;
 		float distanceSquared = dot( toLamp, toLamp );
-		if ( distanceSquared >= molenLampBeamColor.w * molenLampBeamColor.w ) continue;
-		vec4 axis = molenLampBeams[ b * 2 + 1 ];
+		vec4 tint = molenLampBeams[ b * ${LAMP_FIELD_BEAM_VECTORS} + 2 ];
+		if ( distanceSquared >= tint.w * tint.w ) continue;
+		vec4 axis = molenLampBeams[ b * ${LAMP_FIELD_BEAM_VECTORS} + 1 ];
 		float inverse = inversesqrt( max( distanceSquared, 0.0001 ) );
-		// three's spot cone with a full penumbra: smoothstep( cos( angle ), 1, cos( off axis ) ).
-		float cone = smoothstep( axis.w, 1.0, - dot( toLamp, axis.xyz ) * inverse );
+		// three's spot cone with a full penumbra: smoothstep( cos( angle ), 1, cos( off axis ) );
+		// a lamp without a cone lights all round.
+		float cone = axis.w <= -1.0 ? 1.0 : smoothstep( axis.w, 1.0, - dot( toLamp, axis.xyz ) * inverse );
 		float facing = max( dot( normal, toLamp ), 0.0 ) * inverse;
-		beams += beam.w * cone * facing * molenLampFalloff( distanceSquared, molenLampBeamColor.w );
+		light += tint.rgb * ( cone * facing * molenLampFalloff( distanceSquared, tint.w, beam.w * beam.w ) );
 	}
-	return light + beams * molenLampBeamColor.rgb;
+	return light;
 }
 `;
 

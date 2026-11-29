@@ -89,6 +89,75 @@ describe('placement source checks', () => {
     ]);
   });
 
+  it('keeps portals for runtime and refuses ones a walker could not use', () => {
+    const base = { id: 'base', title: 'Ground', position: [22, 0, 0], snap: 'ground' };
+    const deck = {
+      id: 'deck',
+      title: 'Observation level',
+      position: [15, 158.5, 0],
+      facing: [1, 0],
+      area: { circle: { radius: 17.6 }, rail: 1.5 },
+    };
+    const elevator = { id: 'elevator', kind: 'elevator', title: 'Elevator', stops: [base, deck] };
+    const tower = { ...hall, portals: [elevator] };
+    expect(placementSourceIssues(tower)).toEqual([]);
+    expect(runtimePlacement(tower).portals).toEqual([elevator]);
+    expect(() =>
+      createStructureIndex({
+        format: 'molen/structure-placement-data@1',
+        title: 'Portals',
+        entries: [runtimePlacement(tower)],
+      }),
+    ).not.toThrow();
+    const issues = (stops, extra = {}) =>
+      placementSourceIssues({ ...hall, portals: [{ ...elevator, ...extra, stops }] });
+    expect(issues([base, { ...deck, lift: 2 }])).toEqual([
+      'portals.0.stops.1: Unrecognized key: "lift"',
+    ]);
+    expect(issues([base, { ...deck, id: 'base' }])).toEqual([
+      'portals.0.stops.1.id: duplicate stop base',
+    ]);
+    const { area: _area, ...floating } = deck;
+    expect(issues([base, floating])).toEqual([
+      'portals.0.stops.1: a stop above 3 m needs an area to stand on',
+    ]);
+    expect(issues([base, { ...deck, position: [30, 158.5, 0] }])).toEqual([
+      'portals.0.stops.1: the stop must stand inside its area',
+    ]);
+    expect(issues([{ ...base, area: deck.area }, deck])).toEqual([
+      'portals.0.stops.0.area: a ground stop has no area',
+    ]);
+    expect(
+      issues([
+        base,
+        {
+          ...deck,
+          area: {
+            ...deck.area,
+            outline: [
+              [0, 0],
+              [1, 0],
+              [0, 1],
+            ],
+          },
+        },
+      ]),
+    ).toEqual(['portals.0.stops.1.area: give exactly one of circle or outline']);
+    expect(issues([base, { ...deck, facing: [0, 0] }])).toEqual([
+      'portals.0.stops.1.facing: facing must be a nonzero [x, z] direction',
+    ]);
+    // The runtime index refuses the same records the schema does.
+    expect(() =>
+      createStructureIndex({
+        format: 'molen/structure-placement-data@1',
+        title: 'Portals',
+        entries: [
+          runtimePlacement({ ...tower, portals: [{ ...elevator, stops: [base, floating] }] }),
+        ],
+      }),
+    ).toThrow(/invalid portals placement-check-hall: portals\.0\.stops\.1: a stop above 3 m/);
+  });
+
   it('lists every failing record by its description', () => {
     expect(() =>
       checkPlacementSources(

@@ -17,6 +17,7 @@ import {
   normalWorld,
   positionWorld,
   renderGroup,
+  select,
   smoothstep,
   sqrt,
   textureLoad,
@@ -26,6 +27,7 @@ import {
 } from 'three/tsl';
 import { LightingNode, type Node, type NodeBuilder, type WebGPURenderer } from 'three/webgpu';
 import {
+  LAMP_FIELD_BEAM_VECTORS,
   LAMP_FIELD_CELL_TEXELS,
   LAMP_FIELD_CELLS,
   LAMP_FIELD_MAX_BEAMS,
@@ -74,15 +76,14 @@ export function installWebGpuLampField(
   const view = uniform(u.molenLampView.value).setGroup(renderGroup) as unknown as V4;
   const fade = uniform(u.molenLampFade.value).setGroup(renderGroup) as unknown as V4;
   const color = uniform(u.molenLampColor.value).setGroup(renderGroup) as unknown as V3;
-  const beamColor = uniform(u.molenLampBeamColor.value).setGroup(renderGroup) as unknown as V4;
   const beams = uniformArray(u.molenLampBeams.value, 'vec4').setGroup(renderGroup) as unknown as {
     element(index: unknown): V4;
   };
   const data = u.molenLampData.value;
-  const falloff = (distanceSquared: F, reach: F): F => {
+  const falloff = (distanceSquared: F, reach: F, nearSquared: F | number): F => {
     const ratio = distanceSquared.div(reach.mul(reach));
     const window = ratio.mul(ratio).oneMinus().clamp(0, 1);
-    return window.mul(window).div(max(distanceSquared, 0.01)) as F;
+    return window.mul(window).div(max(distanceSquared, nearSquared)) as F;
   };
   const light = Fn(() => {
     const total = vec3(0).toVar();
@@ -128,7 +129,7 @@ export function installWebGpuLampField(
               lamps.addAssign(
                 lamp.w
                   .mul(facing)
-                  .mul(falloff(distanceSquared as unknown as F, grid.w))
+                  .mul(falloff(distanceSquared as unknown as F, grid.w, 0.01))
                   .mul(smoothstep(fade.x, fade.y, away).oneMinus()),
               );
             });
@@ -137,29 +138,36 @@ export function installWebGpuLampField(
         },
       );
     });
-    const glow = float(0).toVar();
     Loop(LAMP_FIELD_MAX_BEAMS, ({ i: b }: { i: Node<'int'> }) => {
-      const beam = beams.element(b.mul(2)).toVar() as V4;
+      const first = b.mul(LAMP_FIELD_BEAM_VECTORS);
+      const beam = beams.element(first).toVar() as V4;
       If(beam.w.lessThanEqual(0), () => {
         Break();
       });
       const toLamp = beam.xyz.sub(local).toVar();
       const distanceSquared = dot(toLamp, toLamp).toVar();
-      If(distanceSquared.lessThan(beamColor.w.mul(beamColor.w)), () => {
-        const axis = beams.element(b.mul(2).add(1));
+      const tint = beams.element(first.add(2)).toVar() as V4;
+      If(distanceSquared.lessThan(tint.w.mul(tint.w)), () => {
+        const axis = beams.element(first.add(1)).toVar() as V4;
         const inverse = inverseSqrt(max(distanceSquared, 0.0001)).toVar();
-        // three's spot cone with a full penumbra: smoothstep( cos( angle ), 1, cos( off axis ) ).
-        const cone = smoothstep(axis.w, 1, dot(toLamp, axis.xyz).negate().mul(inverse));
+        // three's spot cone with a full penumbra: smoothstep( cos( angle ), 1, cos( off axis ) );
+        // a lamp without a cone lights all round.
+        const cone = select(
+          axis.w.lessThanEqual(-1),
+          float(1),
+          smoothstep(axis.w, 1, dot(toLamp, axis.xyz).negate().mul(inverse)),
+        );
         const facing = max(dot(normal, toLamp), 0).mul(inverse);
-        glow.addAssign(
-          beam.w
-            .mul(cone)
-            .mul(facing)
-            .mul(falloff(distanceSquared as unknown as F, beamColor.w)),
+        total.addAssign(
+          tint.xyz.mul(
+            cone
+              .mul(facing)
+              .mul(falloff(distanceSquared as unknown as F, tint.w, beam.w.mul(beam.w) as F)),
+          ),
         );
       });
     });
-    return total.add(beamColor.xyz.mul(glow));
+    return total;
   });
   class LampFieldNode extends LightingNode {
     constructor(readonly light: THREE.Light | null = null) {

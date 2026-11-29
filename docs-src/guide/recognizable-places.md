@@ -29,7 +29,7 @@ and 大垣書店 on Kyoto's Karasuma-dori.
   cleaned of store numbers, a trailing parenthesized branch (`(Downtown)`) and decorative symbols.
   It takes a look from its category's family in the
   [sign looks](https://github.com/bendyline/molen/blob/main/content/earth/businesses/sign-looks.json)
-  (`molen/sign-looks@1`), picked by the name, so every branch of a local chain matches.
+  (`molen/sign-looks@2`), picked by the name, so every branch of a local chain matches.
 - **Fallbacks.** A name the loaded faces cannot set falls back to the map's English name, then to
   the descriptor sign. So does a place without a name, and every place when the host passes
   `signNames: 'generic'`.
@@ -37,9 +37,55 @@ and 大垣書店 on Kyoto's Karasuma-dori.
 Names are set from glyph atlases (see [Fonts and lettering](typography.md#glyph-atlases)): the Earth
 pack's Latin faces, plus any region pack that adds its scripts, such as the Kyoto pack's Japanese.
 A tile's named signs are one mesh, two triangles a letter, drawn with one shared texture and
-material: on Seattle's University Way the 149 storefronts of one tile are 5,322 triangles, where
-their descriptor models were 59,233. Letters are drawn while they are a few pixels tall and plates
-until they are under two, then neither.
+material: about 60 triangles a sign over the review sheet's sample names, where a descriptor model
+is about 400. Letters are drawn while they are a few pixels tall and plates until they are under
+two, then neither.
+
+### Sign looks
+
+A family in the looks document is three lists, and a place draws one entry from each by its own
+hash of the place's name: a **palette** (plate and letter colors, optional band, trim and icon
+colors), a **lettering** (a font role, case and letter spacing) and a **style**. The restaurant
+family's 16 palettes, 14 letterings and 5 styles make over a thousand looks, and no two axes move
+together, so a street does not repeat itself.
+
+| Style | Built as |
+| --- | --- |
+| `plate` | a flat board, the storefront's fascia in its color so sign and band read as one |
+| `framed` | a board with a painted line inside its edge |
+| `cabinet` | a deeper box with a dark case round its face, like a lit sign |
+| `pill` | a board with round ends |
+| `letters` | no board: letters mounted on the fascia, each over its own shadow |
+
+Behind a board with a shape of its own (`framed`, `cabinet`, `pill`) the fascia, canopy and
+pilasters take the letter color, so the board stands out; a palette's `accent` sets another.
+
+- **A second line.** A lettering with a `second` line sets a descriptor apart from the name:
+  *Lee's* over a small KITCHEN, *Samir's* over MEDITERRANEAN GRILL, PIZZERIA over *Pulcinella*,
+  optionally between thin rules. The document's `descriptors` list the words (kitchen, burgers,
+  café, boulangerie, warung); a run of them at the end or the start of the name is taken, never
+  where that would leave a name under three letters, a name ending on *of* or *the*, or a name
+  shorter than ten letters in pieces. Other names wrap onto two lines as before where that sets
+  them larger.
+- **Icons.** The document's `icons` rules map words to the atlas's pictograms: *burger*,
+  *burgers* and ハンバーガー to a burger, *coffee*, *café*, *espresso* and 珈琲 to a cup, and so on
+  for 51 icons. Words match whole and without case or accents (Barbershop is not a bar); a word in
+  a script written without spaces matches anywhere in the name. The first rule that matches wins,
+  so rules run from specific (hot dog) to general (restaurant, shop). With no word to go by, a
+  rule's `classes` match the place's mapped class at half the rate. A family's `icons` share
+  decides how many matched places show theirs: before the name, after it, or either side of a
+  short one. A catalog chain shows no icon.
+- **Projecting signs.** A family's `blades` share of places also hang a small board edge-on to
+  the wall at the end of the bay, with the icon (or a short name) on both faces, for someone
+  walking along the street. Frontages 14 m and wider take none.
+- **No red cross.** A red cross on a light ground is a protected emblem, so where a look would
+  draw the cross icon that way it is drawn in pharmacy green instead.
+- **Case.** `upper` capitalizes; `title` gives a name mapped all in capitals its lower case back
+  (PHO BAC as Pho Bac) for script and brush faces, which do not read in capitals.
+
+In the engine repository, `node scripts/sign-sheet.mjs --signs` draws a sheet of sample names
+through the real looks, atlas and sign mesh without a browser; edit the looks, rebuild the atlas
+if icons changed (`node scripts/build-fonts.mjs`), and run it again.
 
 Nine generic treatments cover grocery, restaurant, cafe, pharmacy, shop, department store, shopping
 mall, outlet center and strip mall. These also support unnamed points with known categories.
@@ -77,6 +123,66 @@ own building, or 600 m² and more). See
 Measured footprints/heights remain authoritative. Frontage is estimated
 from the POI and nearby access lines; exact entrance location, sign location and tenant width are
 generally absent from the archive.
+
+## Signs by region and billboards
+
+How a street signs depends on where it is: tall projecting signs and a column of tenants' boards
+up the wall in Osaka, a fascia and one hanging sign on a British high street, pole signs and
+bulletins along an American highway, and next to nothing by the road in Hawaii, Vermont or Kyoto.
+The Earth pack's
+[signage document](https://github.com/bendyline/molen/blob/main/content/earth/businesses/signage.json)
+(`molen/signage@1`) holds about twenty-five profiles of this, each with the rules and formats it
+is drawn from and links to its sources. A place takes the profile of the first **area** that holds
+it (Kyoto city, Hong Kong, the US states without billboards, central New Delhi, São Paulo), else
+the one **bound** to its architectural region (`jp`, `library.britain`, `us.pnw`, …), else the
+default. A tile takes one profile, by its middle.
+
+A profile's `storefront` part changes how storefronts sign:
+
+| Field | Effect |
+| --- | --- |
+| `projecting` | multiplies the sign look family's share of projecting signs (0 for none) |
+| `vertical` | share of projecting signs that are tall boards up the wall, the name set down them |
+| `baysPerEdge` | on an edge too short for every tenant to have a bay a sign fits (3.6 m), the best-ranked take this many |
+| `stack` | tenants past the bays hang their names in a column of boards up the wall, one a floor |
+| `wall` | share of shop buildings with a free side wall facing a street that carry a large sign on it |
+| `roof` | share of flat-roofed shop buildings with a sign on posts on the roof |
+
+A tall board sets Chinese, Japanese and Korean names one letter under another, turning the long
+marks (ー, brackets) to run down the line; a short Latin name stacks in capitals; a longer one is
+turned to read top to bottom. A wall that carries a sign takes no windows at any detail tier.
+
+Its `roadside` part stands free-standing boards. Each `boards` kind (a bulletin on a mast, a
+poster board on two posts, a street panel) has a size from the region's standard formats, the
+road classes it stands by (`motorway`, `trunk`, `primary`, `secondary`, `street`), how many stand
+along a kilometer, its setback and the land it may stand on. Boards stand at stations fixed on the
+world grid along each road, so neighbouring tiles agree on them, each owned by the tile it stands
+in; one that would stand at a junction, on another road, in a building or on water tries a little
+way along the road, then gives up. A board by a fast road looks back along it at the traffic
+coming; a poster board faces its street; a street panel stands across the pavement. `pylons` is
+the share of free-standing shops with a forecourt on a main road that have their own pole sign:
+their name in their storefront's look, a strip mall's tenants listed under the first. A point the
+map tags `advertising=billboard` (or `poster_box`, `board`, `screen`, `totem`) stands a board
+there whatever the profile, and seeded boards keep clear of it.
+
+What a board's faces show is drawn by the profile's `content` weights:
+
+- **place**: a mapped business in the same tile, its name in its storefront look and only facts
+  from the map under it: its street, how far and which way (`Main Street · 350 m →`). Never a
+  slogan or a number.
+- **invented**: an advertiser from the
+  [invented roster](https://github.com/bendyline/molen/blob/main/content/earth/businesses/advertisers.json)
+  (`molen/advertisers@1`), every name built from the publisher's own marks, with a slogan in the
+  profile's language and, where the region has one, a telephone number from a range set aside for
+  fiction (the document's `phones`: NANP 555-01xx, ARCEP 01 99 00, the Bundesnetzagentur's Berlin
+  drama numbers). An invented name the map gives a place in the tile is not shown.
+- **service**, **vacant**, **abstract**: an offer with no name (`FRESH BREAD DAILY`), an empty
+  board, a picture.
+
+Boards are a second sign mesh per tile, drawn with the same atlas and material as the storefront
+names but switching on their own, larger letters, and their panels cast shadows. With
+`signNames: 'generic'`, or without the signage document, no board stands and every storefront signs
+as before.
 
 ## External model manifests
 
@@ -161,7 +267,8 @@ and category matching stay in the Earth adapter. Custom scenes can supply those 
 `worldgenBuilding`. Each storefront supplies an identity, local anchor, accent, model reference,
 optional native sign size, and desired width. Canonical signs are 4 × 1.35 m, front +Z, base Y=0.
 Signs and outdoor objects use shared instanced geometry and a shared vertex-color material. A
-storefront may also carry a `sign` (text, plate, ink, optional band, font role, letter spacing):
+storefront may also carry a `sign` (text, plate, ink, optional band, font role, letter spacing,
+and optionally a `style`, a `second` line, an `icon` and a projecting `blade`):
 with a glyph atlas set on the batch (`glyphs`), it is set as a name in the batch's sign mesh
 (`WorldgenBatchOutput.signs`); without one, or when the atlas lacks a letter, the sign model shows.
 

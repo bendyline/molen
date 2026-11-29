@@ -160,7 +160,10 @@ Roads overlap wherever they meet: at a junction, at the corners of their sidewal
 median. Their paving never shares a plane there, or which road drew on top would change pixel by
 pixel as the camera moved: the widest road keeps its nominal heights, and each road overlapping
 another sits one or more 2 mm steps lower, asphalt, sidewalks, curbs and paint alike
-(`SurfaceNetwork.stackRoads`). A mapped line that would lie on itself becomes separate roads: where
+(`SurfaceNetwork.stackRoads`). There are four levels; where a crowded road finds them all held, it
+shares the one whose roads lie beside the fewest meters of it, so a busway mapped down an avenue's
+median lane shares a level with a side street at one crossing, never with the avenue along its
+length. A mapped line that would lie on itself becomes separate roads: where
 it doubles back more sharply than a band can miter, as two one-way carriageways joined where a
 divided road narrows do, and at the vertex its own end returns to, as a cul-de-sac mapped up the
 street and round a loop back to its middle does. A stall line two parking bays share is painted once.
@@ -218,6 +221,11 @@ hydrants (1,200 boxes) and mailboxes and bins (4,800) have
 per-tile budgets of their own, enough to furnish every street of a dense suburban tile.
 Placement is fixed per road, skips junctions, buildings and other roads, and draws in the same
 instanced box batch as the lights (`streetFurniture` in the surface stats).
+
+Lamps and utility poles stand on the ground, so none is placed where a deck would pass through
+it: under a bridge's slab lower than the lamp's head (a mast arm stands about 7.5 m, a post-top
+5 m, a pole 9 m), or inside the solid fill of an approach ramp beside the road. Lines are not
+strung through a deck between two poles either. Lamps under a high viaduct stay.
 
 `TERRAIN_SURFACE_STYLES` provides immutable presets. Pass a custom `TerrainSurfaceStyle` to
 change colors, inferred road widths, sidewalk width, and defaults for each detail class:
@@ -358,7 +366,11 @@ decks, slabs, barriers and supports, at heights that clear whatever they cross (
 descent to the roads joined to it there, which climb on retaining walls with a parapet along
 any drop of a meter or more. Curved profiles follow distance along the mapped road. Barriers
 sit outside paved shoulders and open at merges where the adjoining carriageway is at the same
-height; edge paint also clears these openings. Traffic uses the same grading samples.
+height; edge paint also clears these openings. They also open wherever another way, a footpath
+or stair included, meets the deck across its edge at the deck's height (more than 25° to it),
+so walkways joining a footbridge pass through its rail, and their own rails stop at its edge.
+Footbridges mapped side by side at one height are one wide walkway, with no rail between them;
+a sidewalk mapped alongside a road bridge leaves the road's rail whole. Traffic uses the same grading samples.
 Surveyed deck heights and authored bridge connections take precedence. Inferred grades depend
 on the available tile geometry and terrain, so they are not surveyed engineering profiles.
 Crossing paint, inferred sidewalks, signal placement and parking occupancy are decorative,
@@ -501,6 +513,13 @@ the terrain, everything draped on it and everything that drives on it agree:
   and 21 m; at Ultra, half as much.
 - **Between roads** the nearest one decides. Two streets on one slope each keep their own
   bench and the block between them takes up the difference, as a graded city block does.
+- **Triangles.** Each cell of the ground grid is drawn as two triangles split along whichever
+  diagonal joins the closer heights, so a bench's edge or a bluff running diagonally across the
+  grid lies along triangle edges. With one diagonal everywhere, the edge zigzagged through every
+  cell it crossed, and a road or track beside it rode a sawtooth: the BNSF tracks along the
+  foot of Seattle's waterfront bluff rose and fell by 1-3 m every 13 m. The mesh, the draped
+  roads and land cover, and every height query (`renderedGroundSampler`, the stream's
+  `sampleSurfaceHeight`) make the same choice.
 - Bridges and tunnels are not graded for (the ground under a deck is the river's or the lower
   road's), nor are footpaths, which take the ground as they find it. Mapped water keeps its
   bed beside a road. No point moves more than 12 m.
@@ -781,6 +800,12 @@ tile draws the same railway on every load and neighboring tiles agree.
   main-line gauge (1.067 m for Japan's conventional lines, 1.676 m for India's); light rail,
   trams, subways and lines named as Shinkansen stay standard gauge, and lines mapped as
   `narrow_gauge` are 1 m.
+- **Monorails.** A monorail line is drawn like a light railway: a bridge deck where it is mapped
+  as a bridge, a track bed elsewhere. A host that draws the guideway beams itself sets the detail
+  `monorails: 'host'`, and the painter leaves those lines out altogether (`isTerrainMonorail`
+  picks them). Pass `monorails: 'host'` to the road grading too, so it neither grades them as
+  bridges nor raises embankments where a guideway meets its station. The Earth package's
+  `EarthGuideways` is such a host (see [monorails](vehicles.md#monorails)).
 - **Rails in 3D.** On the finest tiles each rail is also modeled: a 72 mm polished steel head on a
   rusty web 0.17 m deep, its head `TERRAIN_RAIL_HEIGHT` (0.21 m) above the ballast top. Rails run
   on unbroken through level crossings and over bridges and stay out of walking and driving

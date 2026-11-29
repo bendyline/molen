@@ -147,7 +147,14 @@ const SPENT_OPEN = 0.2;
  * speed, a curb, a landing), the body is lifted and tipped by the least that opens the strut to
  * its stop, and stops closing on it: from there the road carries that corner directly, as it
  * would a car with no springs. `road` and `roadRate` are as `WheelsInput`'s `bump` and
- * `roadRate`. Mutates `state`; returns whether any strut was closed solid.
+ * `roadRate`.
+ *
+ * The road rises under a wheel because the wheel is rolling onto it, so what lifts the body
+ * also pushes the wheel back: the edge meets the tire on a face tilted by `slope`, the road's
+ * rise per meter the wheel covers. Without that push the blow was free height: a car met a
+ * 28 cm edge at 20 km/h, was thrown half a meter up, and drove on at the speed it came.
+ * Mutates `state`; returns the impulse (N s) the road takes back along the car's travel, or
+ * `undefined` when no strut was closed solid.
  */
 export function restOnStops(
   state: WheelsState,
@@ -155,9 +162,11 @@ export function restOnStops(
   mass: number,
   road: Readonly<Four>,
   roadRate?: Readonly<Four>,
-): boolean {
+  slope?: Readonly<Four>,
+): number | undefined {
   const limit = SOLID_STOP * geometry.travel;
   let solid = false;
+  let back = 0;
   // Two struts usually close together (an axle at the foot of a ramp). Answered one after
   // the other, the first would take the whole blow and roll the car by it; each is answered
   // against the same body instead and they share the result, a few times over.
@@ -169,6 +178,7 @@ export function restOnStops(
     let heaveRate = 0;
     let pitchRate = 0;
     let rollRate = 0;
+    let pushed = 0;
     for (let i = 0; i < 4; i++) {
       const x = geometry.x[i] ?? 0;
       const z = geometry.z[i] ?? 0;
@@ -190,9 +200,11 @@ export function restOnStops(
       heaveRate += blow / mass;
       pitchRate -= (blow * z) / geometry.pitchInertia;
       rollRate += (blow * x) / geometry.rollInertia;
+      pushed += blow * m.max(0, slope?.[i] ?? 0);
     }
     if (closed === 0) break;
     solid = true;
+    back += pushed / closed;
     state.heave += heave / closed;
     state.pitch += pitch / closed;
     state.roll += roll / closed;
@@ -200,7 +212,7 @@ export function restOnStops(
     state.pitchRate += pitchRate / closed;
     state.rollRate += rollRate / closed;
   }
-  return solid;
+  return solid ? back : undefined;
 }
 
 /** A car standing on its wheels: rolling at `speed`, body level. */

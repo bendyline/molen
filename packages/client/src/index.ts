@@ -117,6 +117,7 @@ export type {
   LampFieldView,
 } from './three/lamp-field';
 export {
+  LAMP_FIELD_BEAM_VECTORS,
   LAMP_FIELD_MAX_BEAMS,
   LAMP_FIELD_MAX_LAMPS,
   LampField,

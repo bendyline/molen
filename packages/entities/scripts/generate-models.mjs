@@ -4,6 +4,7 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promise
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { liverySchema, validate } from '@bendyline/molen-schema';
+import { applyAircraftLights } from './aircraft-lights.mjs';
 import { stringifyWithCompactOutlines } from './livery-json.mjs';
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,6 +19,11 @@ for (const [id, livery] of Object.entries(liveries)) {
   if (!checked.success)
     throw new Error(`Invalid livery catalog for ${id}: ${checked.error.message}`);
 }
+// Each aircraft's lamps, placed from its model by update-aircraft-lights.mjs. Kept beside the
+// source bundles rather than in them: they are not asset inputs, so placing lamps rebuilds no model.
+const aircraftLights = JSON.parse(
+  await readFile(resolve(root, 'lights/aircraft-lights.json'), 'utf8'),
+).types;
 const biome = resolve(packageRoot, 'node_modules/@biomejs/biome/bin/biome');
 
 function formatJson(value, path) {
@@ -139,6 +145,8 @@ function aggregateTypes(bundles, kind, doc) {
     const definition = structuredClone(bundle.definition.types[bundle.manifest.id]);
     const livery = liveries[bundle.manifest.id];
     if (livery) definition.components.livery = livery;
+    const lights = kind === 'aircraft' ? aircraftLights[bundle.manifest.id] : undefined;
+    if (lights) applyAircraftLights(definition.components, lights);
     if (definition.scripts !== undefined) {
       definition.scripts = definition.scripts.map((script) => {
         const owned = bundle.manifest.files.scripts.find((entry) => entry.id === script.id);
@@ -369,7 +377,7 @@ await emit(
   aggregateTypes(
     bundles,
     'rail',
-    'North American locomotives, passenger cars and freight cars for track-guided consists.',
+    'North American locomotives, passenger cars and freight cars for track-guided consists, and the Alweg straddle-beam monorail.',
   ),
 );
 await emit('project.json', projectDocument(bundles));

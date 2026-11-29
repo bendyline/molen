@@ -532,6 +532,18 @@ it in about five seconds. They leave the slip alone while the stick is pushed or
 flare at 17° nose up a roll turns the heading, and chasing that rolled the H145 27°. This is the
 assisted pedal turn at speed the owner declined on 2026-11-19, asked for now in other words.
 
+**Airplanes wagging in rough air (2026-11-28).** The owner saw most airplanes shimmy in
+Seattle. In the default weather's turbulence the assist's turn coordinator (rudder against
+sideslip, gain 3) answered every gust's slip, which stiffened the airplane in yaw and drove a
+wag at about one second: yaw rate twice the bare airframe's (PA-28 2.8°/s RMS against 1.5 in the
+partly-cloudy preset). Slowing the coordinator down destabilized the Dutch roll; lower gains
+let a twin with an engine out roll past 100°. It now answers only the slip against the steady
+wind (`WindField.steady`: the mean wind and its shear profile, no turbulence, gusts or slope
+flow), so turns and engine-outs are unchanged in still and steady air, and the one-second energy
+falls below the bare airframe's (0.6 to 1 Hz: 0.68/0.82/0.62 to 0.19/0.13/0.06 °/s). The gusts
+still rock the airplane, more slowly. Probes: `.artifacts/dynamics-v2/shimmy.mjs`,
+`shimmy-matrix.mjs`, `coordination.mjs`.
+
 **Tail rotors at full power.** Above 2,000 m the AW139 and the 407 ran out of tail rotor, and the
 H145 spun at full power at sea level. The 407's tail rotor turns at 2,500 rpm (the class figure
 was slower), the H145's fan shares its thrust with its duct and its blades turn further, and the
@@ -720,6 +732,109 @@ Left as found, each the owner's call:
   published to fit it.
 - The idle line is the F100's for every engine without a bypass ratio, and its quadratic drag
   overshoots the table past Mach 0.8 (-24 kN against -16 kN at Mach 1).
+
+### Curbs at low speed (2026-11-28)
+
+Asked after a RAV4 that hit a curb at low speed flew off at 135 km/h, and because curbs stopped
+cars dead or played as crashes. Measured on the collision triangles of a University Way block
+captured from the World Explorer and replayed through the Earth host's own support and contact
+code (`.artifacts/curb/`: `capture.mjs`, `bundle-host.mjs`, `fuzz.mjs`, `curb-drive.mjs`,
+`step-probe.mjs`). Three causes:
+
+- **An energy pump in the planar contact.** A part contact on a car on its wheels was answered by
+  the horizontal part of its normal alone, sized to stop the whole approach, vertical included.
+  A door probe brushing the road as the body rolled (normal 0.04 off vertical) turned the plane's
+  sinking onto it into sideways speed divided by that 0.04: 3, 13, 46, 166 m/s in four substeps.
+  Now the horizontal motion's approach is answered by the horizontal share of the whole impulse
+  (`applyPlanarContactImpulse`, `resolveVehiclePartContacts`): a wall as before, a 45° face takes
+  half, a surface the panel lies on next to nothing. Landing and joint loads still read the whole
+  approach.
+- **Wheels climbed an edge in a set time.** `TIRE_FOLLOW` (75 rad/s) lagged the road under a wheel
+  in time, not distance, so at 1 m/s a 15 cm curb rose under the wheel at about 3 m/s, the strut
+  closed solid and the car left the road heaving up at 1.9 m/s. Below about 10 m/s a wheel now
+  follows at `TIRE_SETTLE` + speed / `TIRE_CLIMB` (3 rad/s + speed / 0.14 m).
+- **A thrown car stopped dead against the curb that threw it.** Off its plane, wheel contacts low
+  on the tire were dropped only with three wheels down; a car hopping on one or two met the curb
+  edge as a wall. Now whenever the body is upright (cosine over 0.9).
+
+Results. Flat ground is bit-identical (`.artifacts/suspension/flat-ab.mjs`, 369 drives), so no
+fit moved. A raw 15 cm step: before, free body at every speed from 1 m/s; after, on its wheels up
+to 4 m/s square on and at 30° (heave rate 0.6-1.0 m/s), free above. On the captured block, 200
+random drives at 0.5-4 m/s: 18 launches to 0, 29 free-body runs to 11; 120 drives at 1-6 m/s:
+15 launches to 1 (a 21 cm step at 6 m/s), no energy gain (one before, at 166 m/s). Stops there
+are walls, low walls and buildings (`canOccupy`, 0.8-20 m tall), unchanged. Tests:
+`vehicle-damage.test.ts` "slides a panel over a surface it lies on", `vehicle-wheels.test.ts`
+"rolls up a curb at walking pace".
+
+Left as found:
+
+- The solid-stop blow (`restOnStops`) gives a corner the road's rise rate without taking any
+  forward speed, so a curb climbed fast adds energy. A 21 cm step at 22 km/h still hops the car
+  about 0.4 m.
+- The drawn wheel follows the slower climb: at walking pace it sits into the curb's lip for a
+  moment, up to about 0.4 m past the edge.
+- An edge above 0.6 of the wheel's radius is a wall. The captured block has steps of about
+  21 cm (one beyond a sidewalk, one the 6 m/s hop above) where the generator draws 15 cm curbs;
+  which surfaces make them was not traced. (Answered the same day, below.)
+
+### Edges taller than the step limit (2026-11-28)
+
+Asked after a Silverado stood stuck at a curb in Sammamish (47.6311, -122.0645) at any throttle.
+A capture of that street (`.artifacts/curb/sammamish-t3.json`) shows where the tall edges come
+from. The street is graded above the ground beside it:
+
+- road 0.47 m, curb top 0.67 m, sidewalk 0.64 m (as drawn);
+- the planting strip between curb and sidewalk at 0.38 m, the lawns at 0.31 to 0.42 m.
+
+So the curb's top stands 29 cm above the strip, and a sidewalk's outer edge 27 cm above the
+lawn. The terrain under a graded street is graded on a grid meters apart, so edges like these
+are everywhere a road is cut or filled. Of 75 up-steps the host's support shows within 20 m,
+about half are 20 to 33 cm.
+
+A tire met any edge above `maxStepHeight` (18 cm for the pickup, 16 to 18 for most cars) as a
+wall. Now:
+
+- **A car on struts climbs an edge up to `WHEEL_CLIMB`** (0.75) of its wheel probe's radius above
+  the bottom of the tire, whatever its `maxStepHeight` (`withoutClimbableWheelContacts`). That is
+  about 30 cm for the pickup, 27 for a RAV4, 24 for a sedan. Cycles and cars without struts keep
+  min(`maxStepHeight`, 0.6 r). `maxStepHeight` still caps the mean rise of the ground under all
+  four wheels in one step.
+- **The solid-stop blow takes forward speed** (`restOnStops`' `slope`, its return value). The edge
+  that lifts a corner pushes the car back by the blow times the road's rise per meter there. A
+  28 cm edge at 6 m/s leaves the pickup at 4 m/s instead of 5.2.
+
+Results. Flat ground is bit-identical (369 drives). On the kernel test's edge (sphere-vs-corner
+contacts, `.artifacts/curb/edge-sweep.mjs`):
+
+- **The pickup climbs 25 and 28 cm at 1 to 8 m/s.** Before, it stopped dead at every speed. At
+  1 to 2 m/s it stays on its wheels. From 3 m/s it hops, the body 0.1 to 0.3 m over the step at
+  3 to 4 m/s and up to 0.8 m at 8 m/s.
+- **32 cm is still a wall.**
+- **The sedan is unchanged.** Its sills sit 15 cm up and meet a 21 cm edge as a panel.
+
+On the captured street, from a standstill square to each found step and at 35° (`climb.mjs`,
+throttle 0.3 and 1):
+
+| Vehicle | Steps of 22 cm and more, climbed | All steps, climbed |
+| --- | --- | --- |
+| Pickup | 8 → 12 of 16 | 51 → 55 of 68 |
+| RAV4 | 8 → 16 of 26 | 126 → 135 of 152 |
+
+There were no launches. What still stops them is `canOccupy` (poles, walls and fences beyond the
+step) and, for the RAV4, a 28 cm edge 26 cm up its rear tire. The owner's pose (front wheels in
+the planting strip, curb top 23 cm up the tire) climbs out at both throttles, where before it was
+stuck at 0.3. Random slow drives, 160 per car on each capture: no launches or energy gain either
+way. The pickup's stops in Sammamish went 80 → 73; the others are within two of before. Test: `vehicle-wheels.test.ts` "pulls up an edge from a
+standstill on its tires, taller than its step limit, but not a wall".
+
+Left as found:
+
+- A tall edge taken at a run still hops the car: the blow gives the corner the road's rise rate,
+  and only its forward share is now paid for.
+- The drawn wheel goes on sinking into a tall edge: the host's support (`TIRE_RINGS`, a fixed
+  0.33 m tire) sees the edge 0.15 m ahead of the axle, a large wheel's probe 0.34 m.
+- The world's edges themselves. Planting strips and lawns 13 to 30 cm below a graded street are
+  the terrain grid's, not the curb generator's.
 
 ## Where v1 stood
 

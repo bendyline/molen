@@ -109,8 +109,16 @@ water height in world meters, `null` on dry land, or `undefined` while water cov
 The walker wades on shallow ground, floats with its eyes 45 cm above deep water, and resumes
 walking when its capsule meets the shore. `walker.swimming` reports this state; the walk input
 profile stays active, with Shift swimming faster and jumping available again on land. Solid
-walls and bridges still collide normally. Water also supports initial placement without a
-rendered lake bed. Earth view and world explorer supply this callback from their boat water
+walls and bridges still collide normally. In the water (swimming or wading), pushing into a bank
+or a jump press facing one climbs out onto the walkable surface ahead: the ground (a surface at
+the `sampleHeight` the walker is given) however high the bank, or anything else, such as a jetty,
+deck or boat, up to `CLIMB_OUT_RISE` (3 m) above the surface. It takes the lowest upward-facing
+surface there with room for the body (the ground under a crown overhanging the bank, never the
+crown's inside), and nothing overhead may be in the way: a jetty is climbed from its edge, never
+up through its deck. A swimmer is held by the water, so the recovery that lifts a walker onto
+finer ground streamed in above them leaves swimmers alone. Water also supports initial placement
+without a rendered lake bed, and `place` keeps a walker asked onto dry ground out of the water
+nearby unless no dry spot fits. Earth view and world explorer supply this callback from their boat water
 coverage automatically, excluding tunnels beneath water.
 
 An aircraft can pass `instanceBounds: true`, which collides with each instance of an instanced mesh
@@ -129,6 +137,18 @@ and height. It eases after turns and bumps instead of welding to them. Look inpu
 around the subject, and it drifts back behind the subject after the input stops. Call `reset()`
 after a teleport. For the cockpit and chase views of a mounted vehicle, see
 [vehicles](vehicles.md) (`vehicleCameraPose`).
+
+## Flyby
+
+`FlybyCamera` stands a camera beside the path ahead of an aircraft, a vehicle or a walker and
+turns it to follow the subject as it approaches and goes by; once the subject is farther than when
+the camera was placed (it has passed, or turned off), the camera moves ahead again to the other side
+of the path. `pose(transform, velocity, size, groundHeight, sight?)` returns an absolute pose each
+frame from the subject's base pose, velocity and `{ length, span, height }`. `AIRCRAFT_FLYBY`,
+`VEHICLE_FLYBY` and `WALKER_FLYBY` tune where it waits. A `FlybySight` keeps a ground subject's
+camera in front of walls and facades: `collisionObstruction(walkCollision)` is its ray against a
+`WalkCollision` that `prepare` builds round the way ahead. Call `reset()` when the view is left
+or its subject changes. The [Earth view](earth-view.md)'s V cycle uses it.
 
 ## Input
 

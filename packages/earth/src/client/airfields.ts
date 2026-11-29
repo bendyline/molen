@@ -302,6 +302,11 @@ export class EarthAirfields {
     });
   }
 
+  /** The runway with that id, or undefined when no registered tile carries it now. */
+  runway(runwayId: string): EarthRunway | undefined {
+    return this.snapshot().find((candidate) => candidate.runway.id === runwayId)?.runway;
+  }
+
   /**
    * A place on the runway with that id (see `runwayPlacement`), or undefined when no registered
    * tile carries it any more.

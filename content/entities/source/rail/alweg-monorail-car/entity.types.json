@@ -1,0 +1,242 @@
+{
+  "format": "molen/types@1",
+  "namespace": "molen.entities",
+  "owner": "@bendyline/molen-entities",
+  "types": {
+    "molen.entities.rail.alweg_monorail_car": {
+      "doc": "Alweg straddle-beam monorail intermediate car, after the 1962 Seattle Center trains: the window band and roof in aluminium over a livery-coloured lower body (vehicle.color) with a sill stripe, two sliding double doors a side over the trucks, back-to-back benches on the wheel-housing humps, a bay of transverse seat pairs between them, and dark gangway bellows at both articulated ends. A train is cab + car + car + cab. y = 0 is the top of the 0.90 x 1.50 m guideway beam it straddles: rubber load wheels run on it, guide and stabilising wheels on its sides, the skirts reach to y = -1.15 either side of an open channel 1.10 m wide rising to y = +0.30, and the floor is at y = +0.95, platform height. Unpowered: the cab cars drive the train; passengers board through the side doors from the platform.",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.entities.rail.alweg_monorail_car",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        },
+        "vehicle": {
+          "kind": "molen.entities.rail.alweg_monorail_car",
+          "color": "#b3262c",
+          "spec": {
+            "label": "Alweg Monorail Car",
+            "bodyStyle": "passenger-car",
+            "genericLabel": "Monorail car",
+            "width": 3.05,
+            "length": 7.6,
+            "height": 3.05,
+            "centerOfMass": [
+              0,
+              1,
+              0
+            ],
+            "wheelbase": 5,
+            "wheelTrack": 1.5,
+            "wheelRadius": 0.5,
+            "mass": 12000,
+            "engineForce": 1,
+            "maxSpeed": 20,
+            "reverseSpeed": 20,
+            "brakeDeceleration": 1.2,
+            "maxSteer": 0,
+            "grip": 3,
+            "driverEye": [
+              0,
+              2.5,
+              0
+            ],
+            "steeringRate": 1,
+            "steeringFadeSpeed": 18,
+            "rollingResistance": 0.012,
+            "aerodynamicResistance": 0.00001,
+            "terrainAlignRate": 2,
+            "supportTolerance": 0.1,
+            "maxStepHeight": 0.4,
+            "maxSlope": 0.07,
+            "drive": "all",
+            "rollStiffness": 0,
+            "pitchStiffness": 0,
+            "rail": {
+              "truckCenters": 5,
+              "couplerLength": 8,
+              "power": 0,
+              "gauge": 1.435,
+              "profile": "coach"
+            },
+            "headlamps": []
+          },
+          "visual": {
+            "wheelNodes": [
+              "axle-1",
+              "axle-2",
+              "axle-3",
+              "axle-4"
+            ],
+            "frontWheelNodes": [
+              "axle-1"
+            ],
+            "paintMaterial": "rail-livery-body",
+            "interior": {
+              "nodes": [
+                "close-detail"
+              ],
+              "bindings": []
+            }
+          }
+        },
+        "vehicleInput": {
+          "throttle": 0,
+          "steering": 0,
+          "brake": true
+        },
+        "vehicleState": {
+          "speed": 0,
+          "steer": 0,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "vy": 0,
+          "wheelAngle": 0,
+          "grounded": true,
+          "waitingForTerrain": false
+        },
+        "mountable": {
+          "seats": [
+            {
+              "id": "left-1",
+              "role": "passenger",
+              "position": [
+                1.15,
+                2.15,
+                -0.78
+              ]
+            },
+            {
+              "id": "right-1",
+              "role": "passenger",
+              "position": [
+                -1.15,
+                2.15,
+                -0.78
+              ]
+            },
+            {
+              "id": "left-2",
+              "role": "passenger",
+              "position": [
+                1.15,
+                2.15,
+                0.78
+              ]
+            },
+            {
+              "id": "right-2",
+              "role": "passenger",
+              "position": [
+                -1.15,
+                2.15,
+                0.78
+              ]
+            },
+            {
+              "id": "hump-left-1",
+              "role": "passenger",
+              "position": [
+                0.36,
+                2.16,
+                -2.5
+              ]
+            },
+            {
+              "id": "hump-right-1",
+              "role": "passenger",
+              "position": [
+                -0.36,
+                2.16,
+                -2.5
+              ]
+            },
+            {
+              "id": "hump-left-2",
+              "role": "passenger",
+              "position": [
+                0.36,
+                2.16,
+                2.5
+              ]
+            },
+            {
+              "id": "hump-right-2",
+              "role": "passenger",
+              "position": [
+                -0.36,
+                2.16,
+                2.5
+              ]
+            }
+          ],
+          "entries": [
+            [
+              1.95,
+              0.95,
+              2.5
+            ],
+            [
+              -1.95,
+              0.95,
+              2.5
+            ],
+            [
+              1.95,
+              0.95,
+              -2.5
+            ],
+            [
+              -1.95,
+              0.95,
+              -2.5
+            ]
+          ],
+          "exits": [
+            [
+              1.95,
+              0.95,
+              2.5
+            ],
+            [
+              -1.95,
+              0.95,
+              2.5
+            ],
+            [
+              1.95,
+              0.95,
+              -2.5
+            ],
+            [
+              -1.95,
+              0.95,
+              -2.5
+            ]
+          ],
+          "reach": 3
+        }
+      },
+      "assets": [
+        "molen.entities.rail.alweg_monorail_car"
+      ]
+    }
+  }
+}

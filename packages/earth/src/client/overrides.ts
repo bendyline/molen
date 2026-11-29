@@ -133,6 +133,46 @@ export interface EarthBuildingHit {
   override?: string;
   /** For a landmark: where it is anchored, `[longitude, latitude]`. */
   anchor?: [longitude: number, latitude: number];
+  /** Plan area, square meters: the footprint less its courtyards, or a landmark's extent. */
+  area?: number;
+  /**
+   * The map tags the footprint kept (`building`, `building:use`, `aeroway`, `amenity`…; see the
+   * Earth view guide), without molen's own `molen:` ones.
+   */
+  tags?: Readonly<Record<string, string>>;
+  /**
+   * What the generated building is for, as worldgen argued it from the map (`station`, `mall`,
+   * `hotel`, `school`, `terminal`…): absent until its tile's buildings are generated, and where
+   * nothing argued for one.
+   */
+  use?: string;
+  /** Present only when a walker can go in: the building's rooms (see the Building interiors guide). */
+  interior?: EarthBuildingInterior;
+}
+
+/** The rooms of a building a walker can enter: see {@link EarthBuildingHit.interior}. */
+export interface EarthBuildingInterior {
+  /** The interior catalog profile its rooms are laid out by (`station`, `supermarket`…). */
+  profile: string;
+  /** Its rooms are built and drawn now (they are built as a walker comes near). */
+  loaded: boolean;
+  /** The door nearest the place asked about; absent where the way in is an open doorway. */
+  door?: EarthBuildingDoor;
+}
+
+/** A building's door: see {@link EarthBuildingInterior.door}. */
+export interface EarthBuildingDoor {
+  /** What the interact key's `door` reports, and `interactable()` names. */
+  id: string;
+  /** The middle of its threshold. */
+  latitude: number;
+  longitude: number;
+  /** Compass heading of the way in (radians): a walker facing it walks through the door. */
+  heading: number;
+  /** Open or opening. */
+  open: boolean;
+  /** Its rooms could not be built, so it stays shut. */
+  locked: boolean;
 }
 
 /** Map tiles within this many world units of a changed override are built again. */

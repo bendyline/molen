@@ -7,11 +7,14 @@ import {
   type AircraftCameraPose,
   type AircraftCockpitSession,
   type AircraftInstrumentSource,
+  AircraftLightCrew,
+  type AircraftLightsVisual,
   AircraftPointerAxes,
   AircraftThrottleRamp,
   AircraftTrimWheel,
   type AircraftVisual,
   aircraftCameraPose,
+  aircraftLightSituation,
   aircraftObstacleContacts,
   aircraftReheatDetent,
   aircraftThrottleReading,
@@ -22,7 +25,11 @@ import {
   pilotMotionSample,
 } from '@bendyline/molen-client/aircraft';
 import type { ConsoleAircraftSubject } from '@bendyline/molen-client/console';
-import { type NavigationInput, WalkCollision } from '@bendyline/molen-client/navigation';
+import {
+  FlybyCamera,
+  type NavigationInput,
+  WalkCollision,
+} from '@bendyline/molen-client/navigation';
 import { findCockpitMapDisplay } from '@bendyline/molen-client/vehicles';
 import { EarthMapScreen, type EarthMovingMap } from '@bendyline/molen-earth/client';
 import {
@@ -47,20 +54,22 @@ import {
   type TransformData,
   type World,
 } from '@bendyline/molen-kernel/world';
-import type {
-  AircraftData,
-  AircraftInputData,
-  AircraftStateData,
-  ComponentMap,
-  LiveryData,
-  VehicleSpec,
+import {
+  AIRCRAFT_LIGHT_GROUPS,
+  type AircraftData,
+  type AircraftInputData,
+  type AircraftStateData,
+  aircraftLightGroupOn,
+  aircraftLightGroups,
+  type ComponentMap,
+  type LiveryData,
+  type VehicleSpec,
 } from '@bendyline/molen-schema';
 import { sampleAirportPavement } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { OBB } from 'three/addons/math/OBB.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { AirportStart } from './airport-start.js';
-import { FlybyCamera } from './flyby-camera.js';
 import type { EjectionSeat } from './world-parachute.js';
 
 const PLAYER = 'world-player';
@@ -170,6 +179,12 @@ export class WorldAircraft {
     instanceBounds: true,
   });
   private inputs: AircraftInputData = { ...IDLE_AIRCRAFT_INPUT };
+  /** Works the flown aircraft's light switches by flight phase; the pilot's switching wins. */
+  readonly lightCrew: AircraftLightCrew = new AircraftLightCrew();
+  /** The aircraft the crew is working, so a change of seat (or none) is noticed. */
+  private crewed: AircraftChoice | undefined;
+  /** Artificial-light factor, 0 by day to 1 at night (`setNightFactor`). */
+  private night = 0;
   private readonly aircraftTypes = new Map<string, AircraftData>();
   private readonly componentTypes = new Map<string, ComponentMap>();
   private carsTick = -1;
@@ -757,8 +772,44 @@ export class WorldAircraft {
       this.message = '';
     }
   }
+  /** How dark it is, 0 by day to 1 at night (`earthNightFactor`): lamps and the crew follow it. */
+  setNightFactor(factor: number): void {
+    this.night = Number.isFinite(factor) ? Math.max(0, Math.min(1, factor)) : 0;
+  }
+  /** An aircraft entity's lamps as drawn, for the light they throw (`EarthNightLighting`). */
+  lightsOf(id: string): AircraftLightsVisual | undefined {
+    return id.startsWith('aircraft-')
+      ? this.visuals.get(id.slice('aircraft-'.length) as AircraftChoice)?.lights
+      : undefined;
+  }
+  /**
+   * The crew follows the pilot: a new aircraft starts afresh, and one the pilot has left keeps
+   * the switches a crew would leave with nobody aboard (a parked aircraft goes dark).
+   */
+  private followCrew(kind: AircraftChoice | undefined): void {
+    if (kind === this.crewed) return;
+    const left = this.crewed;
+    this.crewed = kind;
+    if (left !== undefined) {
+      const id = `aircraft-${left}`;
+      const spec = this.world.get(id, Aircraft)?.spec;
+      const state = this.world.get(id, AircraftState);
+      const input = this.world.get(id, AircraftInput);
+      if (spec && state && input) {
+        const actuators = this.lightCrew.leave(
+          spec,
+          input.actuators,
+          aircraftLightSituation(spec, state, input, { occupied: false, night: this.night }),
+        );
+        if (actuators !== undefined && actuators !== input.actuators)
+          this.world.set(id, AircraftInput, { ...input, actuators });
+      }
+    }
+    this.lightCrew.reset();
+  }
   input(dt: number, controls: NavigationInput): void {
     const kind = this.mountedKind;
+    this.followCrew(kind);
     if (!kind) {
       // Obstacles follow an aircraft left in flight, so it still hits what it flies into.
       const id = `aircraft-${this.abandoned}`;
@@ -822,6 +873,19 @@ export class WorldAircraft {
       yaw: pilot?.yaw || this.pointerAxes.yaw,
       brake: controls.jump || this.cockpitBrake,
     };
+    // The crew works the light switches the pilot has not taken over.
+    const flown = this.world.get(`aircraft-${kind}`, AircraftState);
+    if (flown) {
+      const actuators = this.lightCrew.apply(
+        flownSpec,
+        this.inputs.actuators,
+        aircraftLightSituation(flownSpec, flown, this.inputs, {
+          occupied: true,
+          night: this.night,
+        }),
+      );
+      if (actuators !== undefined) this.inputs.actuators = actuators;
+    }
     flyAircraft(this.world, PLAYER, this.inputs);
   }
   /**
@@ -876,6 +940,8 @@ export class WorldAircraft {
           ...readModelSignals(channels?.animation?.sources, (name) =>
             this.world.get(`aircraft-${kind}`, { name }),
           ),
+          // Lamps glow larger and brighter in the dark.
+          night: this.night,
         },
         this.world.tick / this.world.tickRate,
       );
@@ -1039,7 +1105,14 @@ export class WorldAircraft {
       spec.fuel === undefined
         ? ''
         : `Fuel ${Math.round(((s.fuel ?? spec.fuel.capacity) / spec.fuel.capacity) * 100)}% ${Math.round(aircraftTotalFuelFlow(spec, s, this.inputs.power) * 3600).toLocaleString('en-US')} kg/h · `;
-    return `${spec.label} · ${(s.airspeed * 1.94384).toFixed(0)} KTAS · ${airData}${(s.altitudeAGL * 3.28084).toFixed(0)} ft AGL · ${(s.verticalSpeed * 196.85).toFixed(0)} ft/min · ${load}${airplane ? `Throttle ${throttle}` : `Collective ${(this.inputs.power * 100).toFixed(0)}%`} · RPM ${(s.rpm * 100).toFixed(0)}% · ${this.inputs.engine ? 'Engine on' : 'Engine off'} · ${fuel}${airplane ? `Gear ${gear} · Flaps ${flaps} · ` : ''}${spec.poweredLift ? `Vector ${Math.round((s.thrustVectorPosition ?? 0) * 90)}° · ` : ''}${spec.model === 'helicopter' ? `Cyclic ${this.inputs.cyclicMode === 'direct' ? 'direct' : 'assisted'} · ` : ''}${this.inputs.controlMode === 'direct' ? 'Direct controls · ' : ''}${alert}`;
+    // The light switch groups that are on, in panel order; a star marks one the pilot holds.
+    const groups = aircraftLightGroups(spec);
+    const lit = AIRCRAFT_LIGHT_GROUPS.filter(
+      (group) =>
+        groups.includes(group) && aircraftLightGroupOn(group, s.actuators, this.inputs.actuators),
+    ).map((group) => `${group}${this.lightCrew.overridden.has(group) ? '*' : ''}`);
+    const lights = groups.length === 0 ? '' : `Lights ${lit.length ? lit.join(' ') : 'off'} · `;
+    return `${spec.label} · ${(s.airspeed * 1.94384).toFixed(0)} KTAS · ${airData}${(s.altitudeAGL * 3.28084).toFixed(0)} ft AGL · ${(s.verticalSpeed * 196.85).toFixed(0)} ft/min · ${load}${airplane ? `Throttle ${throttle}` : `Collective ${(this.inputs.power * 100).toFixed(0)}%`} · RPM ${(s.rpm * 100).toFixed(0)}% · ${this.inputs.engine ? 'Engine on' : 'Engine off'} · ${fuel}${airplane ? `Gear ${gear} · Flaps ${flaps} · ` : ''}${lights}${spec.poweredLift ? `Vector ${Math.round((s.thrustVectorPosition ?? 0) * 90)}° · ` : ''}${spec.model === 'helicopter' ? `Cyclic ${this.inputs.cyclicMode === 'direct' ? 'direct' : 'assisted'} · ` : ''}${this.inputs.controlMode === 'direct' ? 'Direct controls · ' : ''}${alert}`;
   }
   /** Why the exit key (R) did nothing, and in the air the way out that remains. */
   exitHint(): void {

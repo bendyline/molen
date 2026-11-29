@@ -539,6 +539,7 @@ function add407Cockpit(root, m) {
     seat = mat('407-upholstery', '#b3a58b', { roughness: 0.92 }),
     belt = mat('407-belts', '#5b6263'),
     bindings = [],
+    derived = {},
     parts = partPalette();
   // Line the painted skin inside the cabin: the nose round the footwells and chin windows and the
   // walls round the doors in dark gray trim, the roof in a warm headliner. Without it the
@@ -603,7 +604,16 @@ function add407Cockpit(root, m) {
   outline(fk, face.slice(0, 6), 0.024, m.trim, false);
   // Two GX displays: navigation on the left, pilot flight display on the right.
   for (const x of [-0.29, 0.29]) {
-    glassDisplay(fk, x, 1.23, z - 0.012, 0.43, 0.29, x < 0 ? 'attitude' : 'map');
+    glassDisplay(
+      fk,
+      x,
+      1.23,
+      z - 0.012,
+      0.43,
+      0.29,
+      x < 0 ? 'attitude' : 'map',
+      x < 0 ? { parent: faceGroup, name: '407-pfd', bindings, derived } : undefined,
+    );
     for (const edge of [-1, 1]) {
       for (let i = 0; i < 5; i++)
         fk.box([0.013, 0.012, 0.01], [x + edge * 0.245, 1.31 - i * 0.047, z - 0.025], m.trim);
@@ -618,23 +628,6 @@ function add407Cockpit(root, m) {
     for (let i = 0; i < 9; i++)
       fk.box([0.028, 0.009, 0.012], [x + (i - 4) * 0.045, 1.025, z - 0.028], m.trim);
   }
-  const h = group(faceGroup, '407-flight-horizon', [-0.29, 1.21, z - 0.028]),
-    hd = detailKit(h, '407-flight-horizon');
-  hd.box([0.19, 0.003, 0.002], [0, 0, 0], hd.amber);
-  hd.box([0.003, 0.05, 0.002], [0, -0.015, 0], hd.amber);
-  hd.finish();
-  bindings.push(
-    { node: h.name, source: 'roll', property: 'rotation', axis: 'z', scale: -1 },
-    {
-      node: h.name,
-      source: 'pitch',
-      property: 'position',
-      axis: 'y',
-      scale: -0.09,
-      min: -0.065,
-      max: 0.065,
-    },
-  );
   for (const [x, source] of [
     [0.13, 'airspeed'],
     [-0.046, 'altitude'],
@@ -841,5 +834,5 @@ function add407Cockpit(root, m) {
       labelHeight: 0.0055,
     },
   ];
-  return { nodes: ['cockpit'], bindings, stations };
+  return { nodes: ['cockpit'], bindings, derived, stations };
 }

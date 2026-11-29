@@ -1,6 +1,11 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { FlybyCamera, type FlybySight, VEHICLE_FLYBY, WALKER_FLYBY } from './flyby-camera';
+import {
+  FlybyCamera,
+  type FlybySight,
+  VEHICLE_FLYBY,
+  WALKER_FLYBY,
+} from '../src/navigation/flyby-camera';
 
 const SPEC = { length: 10, span: 11, height: 3 };
 const LEVEL: [number, number, number, number] = [0, 0, 0, 1];

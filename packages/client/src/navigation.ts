@@ -23,6 +23,15 @@ export {
 } from './navigation/controls';
 export { FlyController, type FlyControllerOptions } from './navigation/fly';
 export {
+  AIRCRAFT_FLYBY,
+  collisionObstruction,
+  FlybyCamera,
+  type FlybySight,
+  type FlybyTuning,
+  VEHICLE_FLYBY,
+  WALKER_FLYBY,
+} from './navigation/flyby-camera';
+export {
   FollowController,
   type FollowControllerOptions,
   type FollowSubject,
@@ -73,6 +82,7 @@ export {
 } from './navigation/touch-lever';
 export { WalkCollision, type WalkCollisionOptions } from './navigation/walk-collision';
 export {
+  CLIMB_OUT_RISE,
   RUN_SPEED,
   SWIM_SPEED,
   WALK_EYE_HEIGHT,

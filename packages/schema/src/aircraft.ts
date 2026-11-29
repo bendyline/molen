@@ -1,4 +1,5 @@
 import type { ActuatorInputs, ActuatorPositions, ActuatorSpecs } from './actuators';
+import type { AircraftCabinLightsSpec, AircraftLightSpec } from './aircraft-lights';
 import type { JsonObject } from './json';
 import type { ModelSignalSpec } from './model-signals';
 import type { VehicleInteriorSpec } from './vehicle-interior';
@@ -523,10 +524,47 @@ export interface AircraftExhaustSpec extends JsonObject {
   aspect?: number;
 }
 
+/** The symbology family a head-up display draws; several types share each. */
+export type AircraftHudProfile = 'us-gen4' | 'us-gen5' | 'euro' | 'soviet';
+
+/**
+ * A head-up display the client draws for the pilot (`aircraft-hud.ts`): flight symbology at
+ * optical infinity, so it holds still against the world while the head moves behind the glass. The
+ * model carries only the physical combiner. Model coordinates (+Z forward, +X left), meters.
+ */
+export interface AircraftHudSpec extends JsonObject {
+  profile: AircraftHudProfile;
+  /**
+   * `combiner` (default): symbols show only through the `combiner` glass. `helmet`: on a visor
+   * whose window turns with the head (the F-35's), with no combiner.
+   */
+  display?: 'combiner' | 'helmet';
+  /** The combiner glass's outline: a convex, planar polygon in order round it. */
+  combiner?: [number, number, number][];
+  /** Total field of view, degrees wide and high: no symbol is drawn outside it. */
+  field: [number, number];
+  /** A round field, `field[0]` across, instead of a rectangle. */
+  round?: boolean;
+  /**
+   * Elevation of the field's center from the boresight (model +Z), degrees. Default: the boresight
+   * 6° below the field's top; a helmet's field is centered on the view.
+   */
+  center?: number;
+}
+
 export interface AircraftVisualSpec extends JsonObject {
   rotors: AircraftRotorBinding[];
+  /** Collimated head-up display drawn for the pilot; omit for none. */
+  hud?: AircraftHudSpec;
   /** Jet nozzle exits for the afterburner flame and tailpipe glow; omit for none. */
   exhausts?: AircraftExhaustSpec[];
+  /**
+   * The lamps the aircraft carries (`aircraft-lights.ts`), each wired to a switch group whose
+   * actuator `actuators` declares; omit for none.
+   */
+  lights?: AircraftLightSpec[];
+  /** Cabin windows lit at night while the cabin lights are on; omit for none. */
+  cabinLights?: AircraftCabinLightsSpec;
   /** Legacy unrigged gear hides when fully up; position/rotation-bound nodes keep their pose. */
   gearNodes: string[];
   /** Turn by `multiplier` radians at full flap travel, in proportion to the flap position. */

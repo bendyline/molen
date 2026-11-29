@@ -1,8 +1,10 @@
 /** Single-seat Typhoon, clean configuration. Dimensions and reference limits in reference-review.
  * +Z forward, +X pilot left. Three-display cockpit, not the proposed large-area-display upgrade.
  */
+
 import { cockpitBulkhead, skinSection, wallAt } from './cockpit-fit.mjs';
 import { bar, leverGeometry, pedalGeometry, stickGeometry } from './cockpit-parts.mjs';
+import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -760,7 +762,7 @@ export function buildTyphoon(s) {
     );
   }
   d.finish();
-  const { stations: controlStations, ...interior } = typhoonCockpit(root, { metal, glass });
+  const { stations: controlStations, hud, ...interior } = typhoonCockpit(root, { metal, glass });
   Object.assign(interior.derived, {
     pitchDeflection: { op: 'multiply', args: ['pitchInput', 0.28] },
     rollDeflection: { op: 'multiply', args: ['rollInput', 0.24] },
@@ -782,6 +784,7 @@ export function buildTyphoon(s) {
       ailerons: [],
       animation: { bindings },
       interior,
+      hud,
     },
     modelSignals: {
       sources: interior.sources,
@@ -976,18 +979,31 @@ function typhoonCockpit(root, m) {
     for (let i = 0; i < 3; i++)
       cd.box([0.013, 0.012, 0.006], [side * 0.102, 0.012 - i * 0.022, -0.043], black);
   cd.finish();
-  // HUD optics only. A true collimated flight HUD requires a separate optical/rendering model.
+  // HUD optics only; the client draws the collimated symbology through the combiner (visual.hud).
   const hud = group(cabin, 'Typhoon-HUD', [0, 2.9, 5.72]),
     ud = detailKit(hud, hud.name);
   hud.rotation.x = -0.15;
+  // A rounded cushion of clear glass, about 1.25:1, its foot on the projector over the up-front
+  // panel and its top just under the windscreen arch (Ninetalis walkaround and RAF video frames;
+  // no seat photo found). Clear-edged; thin black struts rise from near the foot's centre to
+  // clamps at half height.
   const hc = Array.from({ length: 32 }, (_, i) => {
-    const a = (i * Math.PI) / 16;
-    return [Math.sin(a) * 0.165, 0.115 + Math.cos(a) * 0.125, 0];
+    const t = (i * Math.PI) / 16,
+      c = Math.cos(t),
+      s = Math.sin(t);
+    return [
+      0.195 * Math.sign(c) * Math.abs(c) ** 0.67,
+      0.0925 + 0.1575 * Math.sign(s) * Math.abs(s) ** 0.67,
+      0,
+    ];
   });
   sheet(ud, hc, m.glass, [0, 0, -1]);
-  outline(ud, hc, 0.0028, black);
-  for (const side of [-1, 1])
-    ud.rod([side * 0.13, -0.1, -0.08], [side * 0.164, 0.1, 0], 0.007, button);
+  outline(ud, hc, 0.0022, mat('Typhoon-HUD-edge', '#b9bec0', { roughness: 0.4 }));
+  const hudOutline = [hud, hc];
+  for (const side of [-1, 1]) {
+    ud.rod([side * 0.045, -0.07, -0.015], [side * 0.191, 0.09, -0.004], 0.004, black);
+    ud.box([0.012, 0.022, 0.01], [side * 0.192, 0.09, -0.004], black);
+  }
   beveledBox(ud, [0.25, 0.065, 0.21], [0, -0.1, 0.04], black, 0.008);
   ud.finish();
   const keypad = group(cabin, 'Typhoon-left-keypad', [0.364, 2.68, z - 0.012]),
@@ -1323,7 +1339,14 @@ function typhoonCockpit(root, m) {
       labelAt: [0, -0.045, -0.002],
     },
   ];
-  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    sources,
+    derived,
+    bindings,
+    stations,
+    hud: hudSpec(...hudOutline, { profile: 'euro', field: [35, 25], center: -9.1 }),
+  };
 }
 
 /** Sidewall liners from `yFrom` up to the canopy sill, `inset` inside the skin. Each station's

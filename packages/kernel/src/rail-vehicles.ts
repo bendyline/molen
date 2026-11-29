@@ -48,6 +48,14 @@ export interface TrackGuide {
    */
   readonly railTop?: number;
   /**
+   * Absolute height of the rail head (where rail vehicle models stand) at X/Z where the track runs
+   * on a structure the guide itself models, such as a monorail's beam, meters. Undefined where the
+   * track lies on the surface {@link VehicleEnvironment.groundHeight} reports (then rail heads are
+   * {@link railTop} above it), and NaN on such a structure whose height is not known yet: the
+   * vehicle holds the height it has. Optional; without it every track lies on the ground.
+   */
+  elevation?(x: number, z: number): number | undefined;
+  /**
    * The nearest point on a track within `radius` meters (default 4), keeping the travel sense of
    * `pose.yaw` (the returned yaw is the track direction closest to it). Undefined off the rails.
    */
@@ -73,6 +81,8 @@ export interface VehicleTrackState extends JsonObject {
 export interface CoupledData extends JsonObject {
   leader: string;
   offset: number;
+  /** The car runs turned around: its front faces the rear of the train. */
+  turned?: boolean;
 }
 export const Coupled: ComponentType<CoupledData> = defineComponent<CoupledData>('coupled');
 
@@ -119,6 +129,8 @@ export interface ConsistCar {
   id: string;
   offset: number;
   spec: VehicleSpec;
+  /** Coupled turned around (see {@link CoupledData.turned}). */
+  turned?: boolean;
 }
 export interface RailStepEnv {
   track: TrackGuide;
@@ -133,8 +145,8 @@ export interface RailStepResult<S extends RailStepState> {
   state: S;
   /** Speed of a stop against the end of the track, m/s (0 otherwise). */
   impact: number;
-  /** Where each coupled car now stands. */
-  cars: { id: string; transform: TransformData; yaw: number; pitch: number }[];
+  /** Where each coupled car now stands; `turned` cars face the rear of the train. */
+  cars: { id: string; transform: TransformData; yaw: number; pitch: number; turned?: boolean }[];
 }
 
 function forward(yaw: number): [number, number] {
@@ -147,7 +159,10 @@ function forward(yaw: number): [number, number] {
  */
 function railHeight(env: RailStepEnv): (x: number, z: number, y: number) => number {
   const top = env.track.railTop ?? 0;
+  const carried = env.track.elevation?.bind(env.track);
   return (x, z, y) => {
+    const structure = carried?.(x, z);
+    if (structure !== undefined) return Number.isFinite(structure) ? structure : y;
     const ground = env.groundHeight(x, z, y - top + 1);
     return ground === undefined ? y : ground + top;
   };
@@ -543,11 +558,15 @@ export function stepRailVehicle<S extends RailStepState>(
     impact,
     cars: cars.map((car) => {
       const pose = carOnTrail(trail, car.offset, car.spec);
+      // A turned car faces back along the trail: its yaw half a turn round, its pitch reversed.
+      const yaw = car.turned ? pose.yaw + m.PI : pose.yaw;
+      const pitch = car.turned ? -pose.pitch : pose.pitch;
       return {
         id: car.id,
-        transform: { ...t, pos: pose.pos, rot: railRotation(pose.yaw, pose.pitch) },
-        yaw: pose.yaw,
-        pitch: pose.pitch,
+        transform: { ...t, pos: pose.pos, rot: railRotation(yaw, pitch) },
+        yaw,
+        pitch,
+        ...(car.turned ? { turned: true } : {}),
       };
     }),
   };
@@ -572,7 +591,7 @@ export function consistsOf(
     const spec = specOf(id);
     if (!spec) continue;
     const list = consists.get(coupled.leader) ?? [];
-    list.push({ id, offset: coupled.offset, spec });
+    list.push({ id, offset: coupled.offset, spec, ...(coupled.turned ? { turned: true } : {}) });
     consists.set(coupled.leader, list);
   }
   for (const list of consists.values())

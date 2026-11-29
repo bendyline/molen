@@ -35,17 +35,83 @@ const LEAF = 0.35;
 const CLUMP = 2.2;
 const TIER = 1.5;
 /**
- * A foliage mass (see `SCATTER_MASS_UV`) is drawn as clumps of leaves this far apart, model
- * meters, with sprays a finer size among them nearer the camera: each lit across its face in a
- * tone of its own, more toward its top, and shaded along the gap where it meets the next. A
- * crown that is one solid at its far level otherwise shades as a smooth ball; with them it reads
- * as foliage at the distances that level is seen from.
+ * A foliage mass (see `SCATTER_MASS_UV`) is drawn, near the camera, as a grain of leaves, sprays
+ * this size and single leaves this size among them, model meters, over clusters this size with
+ * gaps of shade between them; past the sprays, as clumps (see `PUFF`). A near crown of leaf cards
+ * seen from a far level's distance is a speckle of leaves over a crown lit as a whole. The grain
+ * is as coarse as it is so that it still shows there (a pixel is 0.1 to 0.3 m at the far level's
+ * distances in the explorer). The clusters are a smooth noise field cut at a level, so the gaps
+ * are irregular patches: the clumps, each outlined by its gap and domed in its normal, with a
+ * finer lattice of them among them, read up close as a brain or a cauliflower (owner, 11-28).
+ */
+const FOLIAGE_CLUSTER = 1.5;
+const FOLIAGE_SPRAY = 0.8;
+const FOLIAGE_LEAF = 0.35;
+/** Share of the grain from single leaves; the rest is from sprays. */
+const FOLIAGE_LEAF_SHARE = 0.5;
+/** Footprints, as shares of a grain's size, over which the grain fades out. */
+const FOLIAGE_GRAIN_FADE: readonly [number, number] = [0.7, 1.4];
+/**
+ * Half the span of noise over which the grain goes from one leaf's tone to the next's: a value
+ * noise taken as it is was a soft mottle, more lichen than leaves.
+ */
+const FOLIAGE_GRAIN_EDGE = 0.22;
+/**
+ * Field levels between which a gap turns into a cluster: about a third of the surface lies in
+ * gaps (by sampling: see `.artifacts/tree-lod/foliage-stats.mjs`).
+ */
+const FOLIAGE_GAP_FROM = 0.3;
+const FOLIAGE_GAP_TO = 0.46;
+/** Light left in a gap, against a cluster's: deep gaps were patches of camouflage paint. */
+const FOLIAGE_GAP_LIGHT = 0.55;
+/** How far the grain moves a cluster's edge, in field levels: leaves, not a clean rim. */
+const FOLIAGE_RAGGED = 0.45;
+/** How far a leaf's tone lies from the next's, either way. */
+const FOLIAGE_GRAIN = 0.3;
+/**
+ * How far sprays and leaves stand proud of the crown's surface, model meters. The normal follows
+ * them, so leaves turn every way and the sunlit side is a dapple of lit and shaded ones. Only
+ * the grain tilts it, and mostly the single leaves: domed at the scale of clusters, every crown
+ * was a cauliflower, and sprays as high as this many times over made a crown near the camera a
+ * pumice stone. The sprays mark out the crown by their tone instead.
+ */
+const FOLIAGE_SPRAY_RELIEF = 0.05;
+const FOLIAGE_LEAF_RELIEF = 0.08;
+/**
+ * How much lighter a cluster is where the field falls away upward (its upper side, under the
+ * sky) and darker where it rises (under the cluster above), at its full slope: the light, not a
+ * tilted normal, so a cluster does not round into a lump with a sunlit side and a shaded one.
+ */
+const FOLIAGE_LIFT = 0.25;
+/** The field's slope, per cell, that counts as full: about one and a half times its RMS. */
+const FOLIAGE_SLOPE = 0.5;
+/** How flat a cluster is: its width over its height. Leaves lie in sprays, more wide than tall. */
+const FOLIAGE_FLAT = 1.35;
+/**
+ * What a mass settles to once a pixel covers more than one cluster, so a crown neither brightens
+ * nor darkens as the pattern fades out with distance. The pattern is scaled to it. Measured
+ * against the near tree (the tree-lod page's `view=measure`), the far crown is as light as it
+ * at this mean; at the clump lattice's 0.805 it was 6% lighter, since a shallower relief than
+ * the clumps' darkens a lit crown less.
+ */
+const FOLIAGE_MEAN = 0.75;
+/**
+ * The pattern's own mean, by sampling (`foliage-stats.mjs`): the same to three places with both
+ * grains, with sprays alone and with neither, so it holds as each fades out.
+ */
+const FOLIAGE_SAMPLED_MEAN = 0.877;
+/**
+ * Once the sprays are past seeing, a crown is a few dozen pixels across, and the grain and the
+ * clusters as shallow and flat as near the camera left a smooth potato where the tree it stands
+ * for is still clumps of leaves in sun and shade. There the mass takes over a lattice of clumps
+ * this far apart, model meters, as the sprays fade: each lit across its face in a tone of its
+ * own, more toward its top, shaded along the gap where it meets the next, and domed in its
+ * normal. Near the camera, where a clump is many pixels across, that lattice was a cauliflower
+ * (and a finer one among it a brain), so it never shows there.
  */
 const PUFF = 2.3;
-const PUFF_FINE = 0.95;
-/** Light left in the gap between two clumps, and between two sprays. */
+/** Light left in the gap between two clumps. */
 const PUFF_GAP = 0.6;
-const PUFF_FINE_GAP = 0.78;
 /** How far from the line where two clumps meet their relief falls away, in cells. */
 const PUFF_GAP_WIDTH = 0.32;
 /**
@@ -58,11 +124,6 @@ const PUFF_SHADE_TOP = 0.45;
 const PUFF_LIFT = 0.16;
 /** How far one clump's tone lies from the next's, either way. */
 const PUFF_TONE = 0.1;
-/**
- * How much of that marking out (top from underside, tone from tone) a spray gets, as a share of
- * a clump's: sprays are a grain on the clumps, and marked out as strongly they hid them.
- */
-const PUFF_FINE_MARK = 0.3;
 /** How flat a clump is: its width over its height. */
 const PUFF_FLAT = 1.15;
 /**
@@ -73,31 +134,39 @@ const PUFF_FLAT = 1.15;
 const PUFF_BEND = 0.35;
 const PUFF_BEND_RATE = 1.9;
 /**
- * How far a clump and a spray stand proud of the crown's surface at their middles, model meters.
- * The surface normal follows that relief, so each clump has a sunlit side and a shaded one: the
- * shading, more than the tone, is what stops a solid crown reading as a ball.
+ * How far a clump stands proud of the crown's surface at its middle, model meters. The surface
+ * normal follows that relief, so each clump has a sunlit side and a shaded one.
  */
 const PUFF_RELIEF = 0.5;
-const PUFF_FINE_RELIEF = 0.2;
-/**
- * A mass's mean brightness under its clumps and under its sprays: what each settles to once a
- * pixel covers more than one of them, so a crown neither brightens nor darkens as they fade
- * out with distance.
- */
+/** The clumps' mean brightness, which the lattice is scaled from to `FOLIAGE_FAR_MEAN`. */
 const PUFF_MEAN = 0.87;
-const PUFF_FINE_MEAN = 0.925;
+/**
+ * What the clumps are scaled to: as `FOLIAGE_MEAN`, measured against the near tree from 300 m,
+ * where they show. Their relief darkens a lit crown more than the grain's does.
+ */
+const FOLIAGE_FAR_MEAN = 0.8;
 /** Sunlit share of a crown's lower part among its neighbours: sun on the horizon, and overhead. */
 const STAND_SHADE_LOW = 0.12;
 const STAND_SHADE_HIGH = 0.7;
 
 /**
- * Leaf-card atlas, texels: a leaf sprig in the left square, a fir spray beside it, and an opaque
- * white block at the right, each with clear margins so mip levels do not bleed between them.
+ * Leaf-card atlas, texels: a leaf sprig in the left square, a fir spray beside it, a column of
+ * blossoms, and an opaque white block at the right, each with clear margins so mip levels do not
+ * bleed between them.
  */
 const ATLAS_WIDTH = 512;
 const ATLAS_HEIGHT = 256;
 const SPRAY_FROM = 264;
 const SPRAY_TO = 440;
+/**
+ * The blossom column: cells this many texels square, one above the next. It starts on a multiple
+ * of 16 texels, so the fir spray's edge samples no blossom down to the mip level where a bough
+ * card is a few texels wide.
+ */
+const BLOSSOM_FROM = 448;
+const BLOSSOM_SIZE = 28;
+const BLOSSOM_PITCH = 42;
+const BLOSSOM_KINDS = 6;
 const SOLID_FROM = 480;
 /** Twigs fan out about a golden angle apart. */
 const TWIG_TURN = 2.39996;
@@ -117,6 +186,30 @@ export const SCATTER_SPRAY_UVS: readonly (readonly [number, number])[] = [
   [SPRAY_TO / ATLAS_WIDTH, 1],
   [SPRAY_FROM / ATLAS_WIDTH, 1],
 ];
+
+/**
+ * Atlas coordinates of each blossom card's corners, one set per kind of flower: five broad
+ * petals, six narrow ones, a truss of three florets, four broad bracts, a head of small florets,
+ * and five cupped petals. Each is pale petals round a darker eye; the vertex color gives the hue.
+ */
+export const SCATTER_BLOSSOM_UVS: readonly (readonly (readonly [number, number])[])[] = Array.from(
+  { length: BLOSSOM_KINDS },
+  (_, kind) => {
+    const left = BLOSSOM_FROM / ATLAS_WIDTH,
+      right = (BLOSSOM_FROM + BLOSSOM_SIZE) / ATLAS_WIDTH;
+    const bottom = (6 + kind * BLOSSOM_PITCH) / ATLAS_HEIGHT,
+      top = (6 + kind * BLOSSOM_PITCH + BLOSSOM_SIZE) / ATLAS_HEIGHT;
+    return [
+      [left, bottom],
+      [right, bottom],
+      [right, top],
+      [left, top],
+    ];
+  },
+);
+
+/** Share of a blossom card's half extent that its petals reach. */
+export const SCATTER_BLOSSOM_FILL = 0.95;
 
 /** Share of a leaf card's half extent that its sprig of leaves reaches; the corners are clear. */
 export const SCATTER_CARD_FILL = 0.92;
@@ -284,6 +377,58 @@ function leafAtlas(): THREE.DataTexture {
           tone,
         );
   }
+  // Blossoms: petals from a darker eye, lighter toward their tips; a truss or head is several
+  // small florets. Kinds as listed at SCATTER_BLOSSOM_UVS.
+  const column: [number, number] = [BLOSSOM_FROM, BLOSSOM_FROM + BLOSSOM_SIZE];
+  const floret = (
+    center: readonly [number, number],
+    petals: number,
+    length: number,
+    width: number,
+    turn: number,
+    shade = 1,
+  ): void => {
+    for (let i = 0; i < petals; i++)
+      paint(
+        center,
+        turn + (i * Math.PI * 2) / petals,
+        length,
+        width,
+        shade * (0.9 + 0.1 * unit01(17, i + petals * 7)),
+        true,
+        column,
+      );
+    for (let i = 0; i < 6; i++)
+      paint(center, i * TWIG_TURN, Math.max(1.2, length * 0.22), 2.2, 0.42, false, column);
+  };
+  for (let kind = 0; kind < BLOSSOM_KINDS; kind++) {
+    const c: [number, number] = [
+      BLOSSOM_FROM + BLOSSOM_SIZE / 2,
+      6 + kind * BLOSSOM_PITCH + BLOSSOM_SIZE / 2,
+    ];
+    const reach = BLOSSOM_SIZE / 2 - 1;
+    if (kind === 0) floret(c, 5, reach, reach * 0.9, 0.3);
+    else if (kind === 1) floret(c, 6, reach, reach * 0.48, 0.1);
+    else if (kind === 3) floret(c, 4, reach, reach * 1.05, 0.78);
+    else if (kind === 5) {
+      // Cupped: the inner petals a step darker, under the outer ones' tips.
+      floret(c, 5, reach * 0.7, reach * 0.8, 0.9, 0.82);
+      floret(c, 5, reach, reach * 0.62, 0.3);
+    } else
+      for (let i = 0, count = kind === 2 ? 3 : 6; i < count; i++) {
+        const angle = i * TWIG_TURN + 0.4;
+        const out = kind === 2 ? reach * 0.45 : reach * (i === count - 1 ? 0 : 0.58);
+        const size = kind === 2 ? reach * 0.55 : reach * 0.4;
+        floret(
+          [c[0] + Math.cos(angle) * out, c[1] + Math.sin(angle) * out],
+          5,
+          size,
+          size * 0.9,
+          angle,
+          0.88 + 0.12 * unit01(19, i + kind * 10),
+        );
+      }
+  }
   let width = ATLAS_WIDTH,
     height = ATLAS_HEIGHT;
   // Clear texels take the tone of the leaves beside them (a few rings, then their region's mean),
@@ -442,6 +587,63 @@ const GLSL = /* glsl */ `
       mix(scatterHash(i + vec2(0.0, 1.0)), scatterHash(i + vec2(1.0, 1.0)), u.x), u.y);
   }
 
+  float scatterCorner(vec3 c) {
+    return scatterHash(vec2(c.x + c.z * 37.0, c.y - c.z * 17.0));
+  }
+
+  // Value noise on a 3D lattice, 0 to 1, and how it changes along the lattice, per cell.
+  float scatterValue(vec3 p, out vec3 slope) {
+    vec3 i = floor(p);
+    vec3 f = p - i;
+    vec3 u = f * f * (3.0 - 2.0 * f);
+    // The corners, as the terms of the blend: a, then what each axis and each pair of axes and
+    // all three add.
+    float a = scatterCorner(i);
+    float x = scatterCorner(i + vec3(1.0, 0.0, 0.0)) - a;
+    float y = scatterCorner(i + vec3(0.0, 1.0, 0.0)) - a;
+    float z = scatterCorner(i + vec3(0.0, 0.0, 1.0)) - a;
+    float xy = scatterCorner(i + vec3(1.0, 1.0, 0.0)) - a - x - y;
+    float yz = scatterCorner(i + vec3(0.0, 1.0, 1.0)) - a - y - z;
+    float zx = scatterCorner(i + vec3(1.0, 0.0, 1.0)) - a - z - x;
+    float xyz = scatterCorner(i + 1.0) - a - x - y - z - xy - yz - zx;
+    slope = 6.0 * f * (1.0 - f) * vec3(x + xy * u.y + zx * u.z + xyz * u.y * u.z,
+      y + yz * u.z + xy * u.x + xyz * u.z * u.x, z + zx * u.x + yz * u.y + xyz * u.x * u.y);
+    return a + x * u.x + y * u.y + z * u.z + xy * u.x * u.y + yz * u.y * u.z + zx * u.z * u.x +
+      xyz * u.x * u.y * u.z;
+  }
+
+  // A share of one grain of leaves at a point of its own lattice, faded toward 0.5 by fade; its
+  // relief's slope there, per cell, in slope.
+  float scatterGrain(vec3 p, float fade, out vec3 slope) {
+    float raw = scatterValue(p, slope);
+    return mix(0.5, smoothstep(${(0.5 - FOLIAGE_GRAIN_EDGE).toFixed(2)}, ${(0.5 + FOLIAGE_GRAIN_EDGE).toFixed(2)}, raw), fade);
+  }
+
+  // A foliage mass at a point of its cluster lattice (cells FOLIAGE_CLUSTER meters across): its
+  // light. Clusters of leaves, lighter on their upper sides (up: which way that is in the
+  // lattice), with patches of shade between them, under a grain of sprays and leaves
+  // (sprays, leaves: how much of each shows, 0 to 1, by distance). tilt: how the grain's relief
+  // changes there, along the lattice, meters a meter.
+  float scatterFoliage(vec3 c, vec3 up, float sprays, float leaves, out vec3 tilt) {
+    vec3 slope;
+    vec3 spraySlope = vec3(0.0);
+    vec3 leafSlope = vec3(0.0);
+    float field = scatterValue(c, slope);
+    float spray = 0.5;
+    float leaf = 0.5;
+    if (sprays > 0.0)
+      spray = scatterGrain(c * ${(FOLIAGE_CLUSTER / FOLIAGE_SPRAY).toFixed(3)} + vec3(31.0, 17.0, 5.0), sprays, spraySlope);
+    if (leaves > 0.0)
+      leaf = scatterGrain(c * ${(FOLIAGE_CLUSTER / FOLIAGE_LEAF).toFixed(3)} + vec3(13.0, 29.0, 3.0), leaves, leafSlope);
+    tilt = spraySlope * (sprays * ${(FOLIAGE_SPRAY_RELIEF / FOLIAGE_SPRAY).toFixed(4)}) +
+      leafSlope * (leaves * ${(FOLIAGE_LEAF_RELIEF / FOLIAGE_LEAF).toFixed(4)});
+    float grain = mix(spray, leaf, ${FOLIAGE_LEAF_SHARE.toFixed(2)});
+    float cluster = smoothstep(${FOLIAGE_GAP_FROM.toFixed(2)}, ${FOLIAGE_GAP_TO.toFixed(2)}, field + ${FOLIAGE_RAGGED.toFixed(2)} * (grain - 0.5));
+    float top = clamp(-dot(slope, up) / ${FOLIAGE_SLOPE.toFixed(2)}, -1.0, 1.0);
+    return ${(FOLIAGE_MEAN / FOLIAGE_SAMPLED_MEAN).toFixed(4)} * mix(${FOLIAGE_GAP_LIGHT.toFixed(2)}, 1.0, cluster) *
+      (1.0 + ${FOLIAGE_LIFT.toFixed(2)} * top * cluster) * (1.0 + ${FOLIAGE_GRAIN.toFixed(2)} * (2.0 * grain - 1.0));
+  }
+
   // The two nearest of the eight clump centers round a point of a clump lattice: their
   // distances in cells (x the nearer) and the vectors to them, and a number of the nearer one's
   // own. Each cell holds one center, kept to its middle, so the nearest is among the eight.
@@ -475,13 +677,12 @@ const GLSL = /* glsl */ `
   }
 
   // A clump at a point of its lattice. Returned: its light, in its own tone across its face and
-  // down to gapLight on the line where it meets the next clump. That shade reaches a little way
+  // down to PUFF_GAP on the line where it meets the next clump. That shade reaches a little way
   // into a clump's upper side and well into its underside (up: which way that is in the
   // lattice), so each reads as a mass of leaves under the sky; shaded the same all round it was
-  // a stone in mortar. mark: how strongly its top is told from its underside and its tone from
-  // its neighbours'. slope: how its relief changes there, per cell; the relief is 1 at a
+  // a stone in mortar. slope: how its relief changes there, per cell; the relief is 1 at a
   // clump's middle, falls toward its rim and is 0 in the gap.
-  float scatterClumps(vec3 q, float gapLight, vec3 up, float mark, out vec3 slope) {
+  float scatterClumps(vec3 q, vec3 up, out vec3 slope) {
     vec3 a;
     vec3 b;
     float seed;
@@ -500,21 +701,33 @@ const GLSL = /* glsl */ `
     // That was along the bent lattice; back to the lattice itself.
     slope += slope.zxy * ${(PUFF_BEND * PUFF_BEND_RATE).toFixed(3)} * cos(bend + vec3(5.2, 1.3, 2.9));
     // 1 at the clump's top, -1 at its underside, 0 through its middle.
-    float side = mark * dot(nearer, up) * min(d.x / 0.25, 1.0);
+    float side = dot(nearer, up) * min(d.x / 0.25, 1.0);
     float s = clamp(gap / mix(${PUFF_GAP_WIDTH.toFixed(3)}, ${(PUFF_GAP_WIDTH * PUFF_SHADE_TOP).toFixed(3)}, 0.5 + 0.5 * side), 0.0, 1.0);
     float lit = (1.0 + ${PUFF_LIFT.toFixed(2)} * side) *
-      (1.0 + ${PUFF_TONE.toFixed(2)} * mark * (2.0 * fract(seed * 419.0) - 1.0));
-    return mix(gapLight, lit, s * s * (3.0 - 2.0 * s));
+      (1.0 + ${PUFF_TONE.toFixed(2)} * (2.0 * fract(seed * 419.0) - 1.0));
+    return mix(${PUFF_GAP.toFixed(2)}, lit, s * s * (3.0 - 2.0 * s));
   }
 
-  // How the relief of a foliage mass's clumps changes at this fragment, along the model's axes
+  // A point of the model on a foliage lattice: flattened (squash: width over height) and turned
+  // off the model's axes; and a slope along that lattice back on the model's axes.
+  vec3 scatterTurn(vec3 q, float squash) {
+    vec3 squat = q * vec3(1.0, squash, 1.0);
+    return vec3(dot(squat, vec3(0.8, 0.36, -0.48)), dot(squat, vec3(-0.6, 0.48, -0.64)),
+      dot(squat, vec3(0.0, 0.8, 0.6)));
+  }
+  vec3 scatterUnturn(vec3 slope, float squash) {
+    return (slope.x * vec3(0.8, 0.36, -0.48) + slope.y * vec3(-0.6, 0.48, -0.64) +
+      slope.z * vec3(0.0, 0.8, 0.6)) * vec3(1.0, squash, 1.0);
+  }
+
+  // How the relief of a foliage mass's leaves changes at this fragment, along the model's axes
   // (meters of height a meter): set by scatterFactor, read where the normal is found.
   vec3 scatterSlope = vec3(0.0);
 
-  // The normal of a foliage mass under its clumps: tilted down the slope of their relief, so
-  // each clump has a sunlit side and a shaded one. The slope is known along the model's axes
-  // and the normal in view, so the pixel's own two edges, known in both, carry it across: no
-  // tangents, and no grain, since the slope itself is exact at every pixel.
+  // The normal of a foliage mass under its leaves: tilted down the slope of their relief, so the
+  // sunlit side is a dapple of leaves turned to the sun and away from it. The slope is known
+  // along the model's axes and the normal in view, so the pixel's own two edges, known in both,
+  // carry it across: no tangents, and no grain, since the slope itself is exact at every pixel.
   vec3 scatterBump(vec3 normal, vec3 viewPosition, vec3 slope) {
     vec3 a = dFdx(vScatterLocal);
     vec3 b = dFdy(vScatterLocal);
@@ -556,35 +769,36 @@ const GLSL = /* glsl */ `
     }
     float occlusion = mix(1.0, mix(0.5, 1.08, smoothstep(0.0, 0.95, height)) * (1.0 - 0.16 * tier),
       plant);
-    float puffs = 1.0;
+    float foliage = 1.0;
     if (mass > 0.5) {
-      // Each lattice is turned off the model's axes, and the two differently, so neither their
-      // rows nor their sum line up with the crown.
-      vec3 squat = q * vec3(1.0, ${PUFF_FLAT.toFixed(2)}, 1.0);
-      vec3 turned = vec3(dot(squat, vec3(0.8, 0.36, -0.48)), dot(squat, vec3(-0.6, 0.48, -0.64)),
-        dot(squat, vec3(0.0, 0.8, 0.6)));
-      float broadFade = 1.0 - smoothstep(0.3, 0.8, footprint / ${PUFF.toFixed(2)});
-      float fineFade = 1.0 - smoothstep(0.3, 0.8, footprint / ${PUFF_FINE.toFixed(2)});
-      vec3 slope;
-      vec3 lattice = vec3(0.0);
-      float broad = ${PUFF_MEAN.toFixed(2)};
-      if (broadFade > 0.0) {
-        broad = mix(broad, scatterClumps(turned / ${PUFF.toFixed(2)}, ${PUFF_GAP.toFixed(2)}, vec3(0.36, 0.48, 0.8), 1.0,
-          slope), broadFade);
-        lattice += slope * (broadFade * ${(PUFF_RELIEF / PUFF).toFixed(4)});
+      // The grain fades out while it still spans a couple of pixels (the footprint, over all
+      // three axes and both of the pixel's, is two or three times a pixel's width): faded
+      // sooner, a crown at a far level's distance had none of it left. Past the sprays the
+      // clump lattice takes over (far), for as long as its clumps show.
+      float sprayFade = 1.0 - smoothstep(${FOLIAGE_GRAIN_FADE[0].toFixed(2)}, ${FOLIAGE_GRAIN_FADE[1].toFixed(2)}, footprint / ${FOLIAGE_SPRAY.toFixed(2)});
+      float singleFade = 1.0 - smoothstep(${FOLIAGE_GRAIN_FADE[0].toFixed(2)}, ${FOLIAGE_GRAIN_FADE[1].toFixed(2)}, footprint / ${FOLIAGE_LEAF.toFixed(2)});
+      float far = 1.0 - sprayFade;
+      float puffFade = 1.0 - smoothstep(0.3, 0.8, footprint / ${PUFF.toFixed(2)});
+      // Each lattice is turned off the model's axes, so its rows do not line up with the crown;
+      // the model's up, turned with it, is (0.36, 0.48, 0.8).
+      vec3 up = vec3(0.36, 0.48, 0.8);
+      float leafy = ${FOLIAGE_MEAN.toFixed(3)};
+      vec3 leafyTilt = vec3(0.0);
+      if (sprayFade > 0.0)
+        leafy = scatterFoliage(scatterTurn(q, ${FOLIAGE_FLAT.toFixed(2)}) / ${FOLIAGE_CLUSTER.toFixed(2)}, up, sprayFade,
+          singleFade, leafyTilt);
+      float clumps = ${FOLIAGE_FAR_MEAN.toFixed(3)};
+      vec3 clumpTilt = vec3(0.0);
+      if (far > 0.0 && puffFade > 0.0) {
+        vec3 slope;
+        clumps = mix(clumps, scatterClumps(scatterTurn(q, ${PUFF_FLAT.toFixed(2)}) / ${PUFF.toFixed(2)}, up, slope) *
+          ${(FOLIAGE_FAR_MEAN / PUFF_MEAN).toFixed(4)}, puffFade);
+        clumpTilt = slope * (puffFade * ${(PUFF_RELIEF / PUFF).toFixed(4)});
       }
-      float fine = ${PUFF_FINE_MEAN.toFixed(2)};
-      if (fineFade > 0.0) {
-        fine = mix(fine, scatterClumps(turned.zxy / ${PUFF_FINE.toFixed(2)} + 7.3, ${PUFF_FINE_GAP.toFixed(2)},
-          vec3(0.8, 0.36, 0.48), ${PUFF_FINE_MARK.toFixed(2)}, slope), fineFade);
-        lattice += slope.yzx * (fineFade * ${(PUFF_FINE_RELIEF / PUFF_FINE).toFixed(4)});
-      }
-      puffs = broad * fine;
-      // Back through the turn and the flattening to the model's own axes.
-      scatterSlope = (lattice.x * vec3(0.8, 0.36, -0.48) + lattice.y * vec3(-0.6, 0.48, -0.64) +
-        lattice.z * vec3(0.0, 0.8, 0.6)) * vec3(1.0, ${PUFF_FLAT.toFixed(2)}, 1.0);
+      foliage = mix(leafy, clumps, far);
+      scatterSlope = mix(scatterUnturn(leafyTilt, ${FOLIAGE_FLAT.toFixed(2)}), scatterUnturn(clumpTilt, ${PUFF_FLAT.toFixed(2)}), far);
     }
-    return (1.0 + leaf * mix(0.12, 0.4, plant)) * occlusion * puffs;
+    return (1.0 + leaf * mix(0.12, 0.4, plant)) * occlusion * foliage;
   }
 
   // The sun a crown gets where the shadow map is not read (a tree's distant levels): its top
@@ -635,7 +849,7 @@ export function createScatterMaterial(): THREE.MeshStandardMaterial {
         `#include <color_fragment>
        diffuseColor.rgb *= scatterFactor( step( 0.94, vMapUv.x ) * step( 0.7, vMapUv.y ) );`,
       )
-      // A foliage mass's clumps tilt its normal; elsewhere the relief is zero and this is the
+      // A foliage mass's leaves tilt its normal; elsewhere the relief is zero and this is the
       // normal unchanged.
       .replace(
         '#include <normal_fragment_maps>',
@@ -650,7 +864,7 @@ export function createScatterMaterial(): THREE.MeshStandardMaterial {
         `vDirectionalShadowCoord[ i ] ) : mix( 1.0, scatterStandShade( dot( directLight.direction, normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ) ) ), directionalLightShadow.shadowIntensity );`,
       );
   };
-  material.customProgramCacheKey = (): string => 'worldgen-scatter@5';
+  material.customProgramCacheKey = (): string => 'worldgen-scatter@6';
   return enableSnowCover(material, SCATTER_SNOW, SCATTER_SNOW_FACING);
 }
 
@@ -719,14 +933,78 @@ export async function createScatterMaterialAsync(
   };
   const q = varying(positionGeometry).toVar() as unknown as V3;
   const canopy = varying(attribute(SCATTER_CANOPY_ATTRIBUTE, 'float')) as unknown as F;
+  // Value noise on a 3D lattice, 0 to 1, and how it changes along the lattice, per cell: as
+  // scatterValue in GLSL.
+  const valueNoise = (p: V3): { value: F; slope: V3 } => {
+    const i = floor(p).toVar();
+    const f = p.sub(i).toVar();
+    const u = f.mul(f).mul(f.mul(-2).add(3)).toVar();
+    const corner = (x: number, y: number, z: number): F => {
+      const c = i.add(vec3(x, y, z));
+      return hash(vec2(c.x.add(c.z.mul(37)), c.y.sub(c.z.mul(17))) as unknown as V2);
+    };
+    // The corners, as the terms of the blend: a, then what each axis and each pair of axes and
+    // all three add.
+    const a = corner(0, 0, 0).toVar();
+    const x = corner(1, 0, 0).sub(a).toVar();
+    const y = corner(0, 1, 0).sub(a).toVar();
+    const z = corner(0, 0, 1).sub(a).toVar();
+    const xy = corner(1, 1, 0).sub(a).sub(x).sub(y).toVar();
+    const yz = corner(0, 1, 1).sub(a).sub(y).sub(z).toVar();
+    const zx = corner(1, 0, 1).sub(a).sub(z).sub(x).toVar();
+    const xyz = corner(1, 1, 1).sub(a).sub(x).sub(y).sub(z).sub(xy).sub(yz).sub(zx).toVar();
+    const slope = f
+      .mul(f.oneMinus())
+      .mul(6)
+      .mul(
+        vec3(
+          x.add(xy.mul(u.y)).add(zx.mul(u.z)).add(xyz.mul(u.y).mul(u.z)),
+          y.add(yz.mul(u.z)).add(xy.mul(u.x)).add(xyz.mul(u.z).mul(u.x)),
+          z.add(zx.mul(u.x)).add(yz.mul(u.y)).add(xyz.mul(u.x).mul(u.y)),
+        ),
+      );
+    const value = a
+      .add(x.mul(u.x))
+      .add(y.mul(u.y))
+      .add(z.mul(u.z))
+      .add(xy.mul(u.x).mul(u.y))
+      .add(yz.mul(u.y).mul(u.z))
+      .add(zx.mul(u.z).mul(u.x))
+      .add(xyz.mul(u.x).mul(u.y).mul(u.z));
+    return { value: value as unknown as F, slope: slope as unknown as V3 };
+  };
+  // One grain of leaves at a point of its own lattice, faded toward 0.5, and its relief's slope
+  // there, per cell: as scatterGrain in GLSL.
+  const grainOf = (at: V3, fade: F): { value: F; slope: V3 } => {
+    const raw = valueNoise(at);
+    return {
+      value: mix(
+        0.5,
+        smoothstep(0.5 - FOLIAGE_GRAIN_EDGE, 0.5 + FOLIAGE_GRAIN_EDGE, raw.value),
+        fade,
+      ) as unknown as F,
+      slope: raw.slope,
+    };
+  };
+  // A point of the model on a foliage lattice, and a slope along it back on the model's axes:
+  // as scatterTurn and scatterUnturn in GLSL.
+  const turn = (at: V3, squash: number): V3 => {
+    const squat = at.mul(vec3(1, squash, 1));
+    return vec3(
+      dot(squat, vec3(0.8, 0.36, -0.48)),
+      dot(squat, vec3(-0.6, 0.48, -0.64)),
+      dot(squat, vec3(0, 0.8, 0.6)),
+    ) as unknown as V3;
+  };
+  const unturn = (along: V3, squash: number): V3 =>
+    vec3(0.8, 0.36, -0.48)
+      .mul(along.x)
+      .add(vec3(-0.6, 0.48, -0.64).mul(along.y))
+      .add(vec3(0, 0.8, 0.6).mul(along.z))
+      .mul(vec3(1, squash, 1)) as unknown as V3;
   // A clump at a point of its lattice, as scatterPuff and scatterClumps in GLSL: its light, and
   // how its relief changes there.
-  const clumps = (
-    at: V3,
-    gapLight: number,
-    up: readonly [number, number, number],
-    mark: number,
-  ): { light: F; slope: V3 } => {
+  const clumps = (at: V3, up: readonly [number, number, number]): { light: F; slope: V3 } => {
     // The lattice bent before it is read, so clumps do not stand in rows.
     const bend = at.mul(PUFF_BEND_RATE).toVar();
     const bent = at.add(sin(bend.yzx.add(vec3(1.3, 2.9, 5.2))).mul(PUFF_BEND)).toVar();
@@ -779,7 +1057,6 @@ export async function createScatterMaterialAsync(
     // 1 at the clump's top, -1 at its underside, 0 through its middle.
     const side = dot(nearer, vec3(...up))
       .mul(min(d1.div(0.25), 1))
-      .mul(mark)
       .toVar();
     const s = clamp(
       gap.div(mix(PUFF_GAP_WIDTH, PUFF_GAP_WIDTH * PUFF_SHADE_TOP, side.mul(0.5).add(0.5))),
@@ -789,15 +1066,9 @@ export async function createScatterMaterialAsync(
     const lit = side
       .mul(PUFF_LIFT)
       .add(1)
-      .mul(
-        fract(seed.mul(419))
-          .mul(2)
-          .sub(1)
-          .mul(PUFF_TONE * mark)
-          .add(1),
-      );
+      .mul(fract(seed.mul(419)).mul(2).sub(1).mul(PUFF_TONE).add(1));
     return {
-      light: mix(gapLight, lit, s.mul(s).mul(s.mul(-2).add(3))) as unknown as F,
+      light: mix(PUFF_GAP, lit, s.mul(s).mul(s.mul(-2).add(3))) as unknown as F,
       slope: slope as unknown as V3,
     };
   };
@@ -854,46 +1125,74 @@ export async function createScatterMaterialAsync(
       mix(0.5, 1.08, smoothstep(0, 0.95, height)).mul(tier.mul(0.16).oneMinus()),
       plant,
     );
-    const puffs = float(1).toVar();
-    // How the clumps' relief changes here, along the model's axes: scatterSlope in GLSL.
+    const foliage = float(1).toVar();
+    // How the leaves' relief changes here, along the model's axes: scatterSlope in GLSL.
     const slope = vec3(0).toVar();
     If(mass.greaterThan(0.5), () => {
-      // Each lattice is turned off the model's axes, and the two differently.
-      const squat = q.mul(vec3(1, PUFF_FLAT, 1));
-      const turned = vec3(
-        dot(squat, vec3(0.8, 0.36, -0.48)),
-        dot(squat, vec3(-0.6, 0.48, -0.64)),
-        dot(squat, vec3(0, 0.8, 0.6)),
-      ).toVar();
-      const broadFade = smoothstep(0.3, 0.8, footprint.div(PUFF)).oneMinus().toVar();
-      const fineFade = smoothstep(0.3, 0.8, footprint.div(PUFF_FINE)).oneMinus().toVar();
-      const lattice = vec3(0).toVar();
-      const broad = float(PUFF_MEAN).toVar();
-      If(broadFade.greaterThan(0), () => {
-        const clump = clumps(turned.div(PUFF) as unknown as V3, PUFF_GAP, [0.36, 0.48, 0.8], 1);
-        broad.assign(mix(broad, clump.light, broadFade));
-        lattice.addAssign(clump.slope.mul(broadFade.mul(PUFF_RELIEF / PUFF)));
-      });
-      const fine = float(PUFF_FINE_MEAN).toVar();
-      If(fineFade.greaterThan(0), () => {
-        const spray = clumps(
-          turned.zxy.div(PUFF_FINE).add(7.3) as unknown as V3,
-          PUFF_FINE_GAP,
-          [0.8, 0.36, 0.48],
-          PUFF_FINE_MARK,
+      // As scatterFactor in GLSL: leaves near the camera, clumps past the sprays.
+      const [fadeFrom, fadeTo] = FOLIAGE_GRAIN_FADE;
+      const sprayFade = smoothstep(fadeFrom, fadeTo, footprint.div(FOLIAGE_SPRAY))
+        .oneMinus()
+        .toVar();
+      const singleFade = smoothstep(fadeFrom, fadeTo, footprint.div(FOLIAGE_LEAF))
+        .oneMinus()
+        .toVar();
+      const far = sprayFade.oneMinus().toVar();
+      const puffFade = smoothstep(0.3, 0.8, footprint.div(PUFF)).oneMinus().toVar();
+      const leafy = float(FOLIAGE_MEAN).toVar();
+      const leafyTilt = vec3(0).toVar();
+      If(sprayFade.greaterThan(0), () => {
+        const c = turn(q, FOLIAGE_FLAT).div(FOLIAGE_CLUSTER).toVar() as unknown as V3;
+        const field = valueNoise(c);
+        const spray = float(0.5).toVar();
+        const leaves = float(0.5).toVar();
+        const tilt = vec3(0).toVar();
+        If(sprayFade.greaterThan(0), () => {
+          const grain = grainOf(
+            c.mul(FOLIAGE_CLUSTER / FOLIAGE_SPRAY).add(vec3(31, 17, 5)) as unknown as V3,
+            sprayFade as unknown as F,
+          );
+          spray.assign(grain.value);
+          tilt.addAssign(grain.slope.mul(sprayFade.mul(FOLIAGE_SPRAY_RELIEF / FOLIAGE_SPRAY)));
+        });
+        If(singleFade.greaterThan(0), () => {
+          const grain = grainOf(
+            c.mul(FOLIAGE_CLUSTER / FOLIAGE_LEAF).add(vec3(13, 29, 3)) as unknown as V3,
+            singleFade as unknown as F,
+          );
+          leaves.assign(grain.value);
+          tilt.addAssign(grain.slope.mul(singleFade.mul(FOLIAGE_LEAF_RELIEF / FOLIAGE_LEAF)));
+        });
+        const grain = mix(spray, leaves, FOLIAGE_LEAF_SHARE).toVar();
+        const cluster = smoothstep(
+          FOLIAGE_GAP_FROM,
+          FOLIAGE_GAP_TO,
+          field.value.add(grain.sub(0.5).mul(FOLIAGE_RAGGED)),
+        ).toVar();
+        const top = clamp(
+          dot(field.slope, vec3(0.36, 0.48, 0.8))
+            .negate()
+            .div(FOLIAGE_SLOPE),
+          -1,
+          1,
         );
-        fine.assign(mix(fine, spray.light, fineFade));
-        lattice.addAssign(spray.slope.yzx.mul(fineFade.mul(PUFF_FINE_RELIEF / PUFF_FINE)));
+        leafy.assign(
+          mix(FOLIAGE_GAP_LIGHT, 1, cluster)
+            .mul(top.mul(cluster).mul(FOLIAGE_LIFT).add(1))
+            .mul(grain.mul(2).sub(1).mul(FOLIAGE_GRAIN).add(1))
+            .mul(FOLIAGE_MEAN / FOLIAGE_SAMPLED_MEAN),
+        );
+        leafyTilt.assign(tilt);
       });
-      puffs.assign(broad.mul(fine));
-      // Back through the turn and the flattening to the model's own axes.
-      slope.assign(
-        vec3(0.8, 0.36, -0.48)
-          .mul(lattice.x)
-          .add(vec3(-0.6, 0.48, -0.64).mul(lattice.y))
-          .add(vec3(0, 0.8, 0.6).mul(lattice.z))
-          .mul(vec3(1, PUFF_FLAT, 1)),
-      );
+      const distant = float(FOLIAGE_FAR_MEAN).toVar();
+      const clumpTilt = vec3(0).toVar();
+      If(far.greaterThan(0).and(puffFade.greaterThan(0)), () => {
+        const clump = clumps(turn(q, PUFF_FLAT).div(PUFF) as unknown as V3, [0.36, 0.48, 0.8]);
+        distant.assign(mix(distant, clump.light.mul(FOLIAGE_FAR_MEAN / PUFF_MEAN), puffFade));
+        clumpTilt.assign(clump.slope.mul(puffFade.mul(PUFF_RELIEF / PUFF)));
+      });
+      foliage.assign(mix(leafy, distant, far));
+      slope.assign(mix(unturn(leafyTilt, FOLIAGE_FLAT), unturn(clumpTilt, PUFF_FLAT), far));
     });
     return vec4(
       slope,
@@ -901,7 +1200,7 @@ export async function createScatterMaterialAsync(
         .mul(mix(0.12, 0.4, plant))
         .add(1)
         .mul(occlusion)
-        .mul(puffs),
+        .mul(foliage),
     );
   })().toVar() as unknown as Node<'vec4'>;
   const factor = shade.w as unknown as F;
@@ -909,7 +1208,7 @@ export async function createScatterMaterialAsync(
   material.name = 'worldgen:models';
   const color = materialColor as unknown as Node<'vec4'>;
   material.colorNode = vec4(color.rgb.mul(factor), color.a);
-  // The normal of a foliage mass under its clumps, as scatterBump in GLSL: tilted down the slope
+  // The normal of a foliage mass under its leaves, as scatterBump in GLSL: tilted down the slope
   // of their relief, carried from the model's axes into view by the pixel's own two edges.
   material.normalNode = Fn(() => {
     const a = dFdx(q).toVar();

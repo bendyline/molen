@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { polygonArea } from '../src/polygon';
 import {
@@ -228,7 +229,7 @@ describe('streets fitted between their walls', () => {
     expect(terrainStreetWidthFloor('residential', 6)).toBe(3);
   });
 
-  it('leaves roads the map measures or that are not streets, and raised buildings', () => {
+  it('leaves roads the map measures or that are not streets, and raised or underground buildings', () => {
     const houses = row(-450, 450, 3);
     const roads = [
       street('trunk', -400, 400, { width: 12 }),
@@ -246,6 +247,35 @@ describe('streets fitted between their walls', () => {
     const skybridge = { ...house(box(-20, 20, -10, 10)), minHeight: 6 };
     const raised = tileOf([street('trunk')], [skybridge]);
     expect(withTerrainStreetsFitted(raised, SIZE)).toBe(raised);
+    // A concourse or garage the street runs over: mapped across the line, but no wall.
+    const concourse = { ...house(box(-20, 20, -10, 10)), layer: -1 };
+    const below = tileOf([street('trunk')], [concourse]);
+    expect(withTerrainStreetsFitted(below, SIZE)).toBe(below);
+  });
+
+  it('leaves a Brooklyn station concourse under its streets, and cuts it promptly above ground', () => {
+    // Real data (fixtures/README.md): a `layer` -2 footprint under 2 km of streets. Fitted as a
+    // wall, its cut never returned (polygon-clipping looping on near-coincident strips) and froze
+    // the page. A regression here hangs the run rather than failing it.
+    const fixture = JSON.parse(
+      readFileSync(new URL('./fixtures/brooklyn-street-fit-clip.json', import.meta.url), 'utf8'),
+    ) as {
+      tileSize: number;
+      footprint: TerrainBuildingFeature;
+      roads: TerrainTransportationFeature[];
+    };
+    const underground = tileOf(fixture.roads, [fixture.footprint]);
+    expect(withTerrainStreetsFitted(underground, fixture.tileSize)).toBe(underground);
+    // The same footprint at street level takes the clipping path, and comes through it cut.
+    const surface: TerrainBuildingFeature = { ...fixture.footprint, layer: 0 };
+    const fitted = withTerrainStreetsFitted(tileOf(fixture.roads, [surface]), fixture.tileSize);
+    const area = (feature: TerrainBuildingFeature) =>
+      feature.polygons.reduce((sum, polygon) => sum + polygonArea(polygon), 0);
+    const cut = fitted.buildings[0] as TerrainBuildingFeature;
+    expect(cut).not.toBe(surface);
+    expect(cut.id).toBe(fixture.footprint.id);
+    expect(area(cut)).toBeLessThan(area(surface));
+    expect(area(cut)).toBeGreaterThanOrEqual(area(surface) * 0.5);
   });
 
   it('leaves tiles without footprints, or with generalized ones', () => {

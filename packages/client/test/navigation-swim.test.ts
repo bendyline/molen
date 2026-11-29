@@ -115,6 +115,163 @@ describe('walking and swimming transitions', () => {
     expect(walker.feet.y).toBeCloseTo(1.1);
   });
 
+  it('climbs out over a bank taller than it can jump, pushing into it or on a jump press', () => {
+    for (const input of [{ forward: 1 }, { jump: true }] as Partial<WalkInput>[]) {
+      // A lake (x < 6) with its surface at 0 and no bed, then a bank face up to a shore 1.4 m above it.
+      const root = new THREE.Group();
+      const shore = new THREE.Mesh(new THREE.BoxGeometry(20, 4, 20));
+      shore.position.set(16, -0.6, 0);
+      root.add(shore);
+      const collision = new WalkCollision();
+      collision.update(root, 4, 0);
+      const walker = new WalkController();
+      walker.sampleWaterHeight = (x) => (x < 6 ? 0 : null);
+      walker.reset(5, 0);
+      expect(walker.place(collision, () => undefined)).toBe(true);
+      expect(walker.swimming).toBe(true);
+      // A metre off the bank, treading water: nothing happens by itself.
+      advance(walker, collision, 0.5, {}, 60, () => undefined);
+      expect(walker.swimming).toBe(true);
+      // Swimming into the bank (gently, on a stick) or a jump press facing it: out and up.
+      advance(walker, collision, 2, input.jump ? input : { forward: 0.4 }, 60, () => undefined);
+      expect(walker.swimming).toBe(false);
+      expect(walker.grounded).toBe(true);
+      expect(walker.feet.y).toBeCloseTo(1.42, 1);
+      expect(walker.feet.x).toBeGreaterThan(6);
+    }
+  });
+
+  /**
+   * A lake (x < 6, surface 0, no bed) against a bank whose top is `top`; `ground` is the terrain
+   * height the walker samples beyond it (undefined: a structure, not the shore's ground). A
+   * swimmer starts a metre off the bank and swims into it for four seconds.
+   */
+  function swimIntoBank(top: number, ground: number | undefined, extra: THREE.Mesh[] = []) {
+    const root = new THREE.Group();
+    const bank = new THREE.Mesh(new THREE.BoxGeometry(20, top + 4, 20));
+    bank.position.set(16, top - (top + 4) / 2, 0);
+    root.add(bank, ...extra);
+    const collision = new WalkCollision();
+    collision.update(root, 4, 0);
+    const walker = new WalkController();
+    walker.sampleWaterHeight = (x) => (x < 6 ? 0 : null);
+    const sample = (x: number) => (x >= 6 ? ground : undefined);
+    walker.reset(5, 0);
+    expect(walker.place(collision, sample)).toBe(true);
+    expect(walker.swimming).toBe(true);
+    advance(walker, collision, 4, { forward: 1 }, 60, sample);
+    return walker;
+  }
+
+  it('climbs the shore’s ground however high its bank stands', () => {
+    // Elevation over a canopy can leave a pond's bank metres high.
+    const walker = swimIntoBank(5, 5);
+    expect(walker.swimming).toBe(false);
+    expect(walker.grounded).toBe(true);
+    expect(walker.feet.y).toBeCloseTo(5.02, 1);
+  });
+
+  it('keeps a swimmer in the water at a quay too high to haul out onto', () => {
+    // Not the shore's ground: a structure 4 m above the surface, past CLIMB_OUT_RISE.
+    const walker = swimIntoBank(4, undefined);
+    expect(walker.swimming).toBe(true);
+    expect(walker.feet.x).toBeLessThan(6);
+  });
+
+  it('climbs onto the ground under a crown overhanging the bank, never into the crown', () => {
+    // A crown from 2.5 m to 6 m over a low bank: the search ray starts inside it.
+    const high = new THREE.Mesh(new THREE.BoxGeometry(4, 3.5, 6));
+    high.position.set(7.2, 4.25, 0);
+    const out = swimIntoBank(0.6, 0.6, [high]);
+    expect(out.swimming).toBe(false);
+    expect(out.grounded).toBe(true);
+    expect(out.feet.y).toBeCloseTo(0.62, 1);
+    // A crown from 1.9 m: no room under it to stand, and its inside is no floor.
+    const low = new THREE.Mesh(new THREE.BoxGeometry(4, 4.1, 6));
+    low.position.set(7.2, 3.95, 0);
+    const kept = swimIntoBank(0.6, 0.6, [low]);
+    expect(kept.swimming).toBe(true);
+    expect(kept.feet.y).toBeLessThan(0);
+  });
+
+  it('is never lifted from the water onto something overhead by the ground under the lake', () => {
+    // The elevation under a lake (not its bed) stands above a swimmer's feet; a branch hangs low.
+    const root = new THREE.Group();
+    const branch = new THREE.Mesh(new THREE.BoxGeometry(4, 0.3, 4));
+    branch.position.set(0, 1.5, 0);
+    root.add(branch);
+    const collision = new WalkCollision();
+    collision.update(root, 0, 0);
+    const walker = new WalkController();
+    walker.sampleWaterHeight = () => 0;
+    walker.reset(5, 0);
+    expect(walker.place(collision, () => undefined)).toBe(true);
+    // Drifted in under the branch.
+    walker.feet.x = 0;
+    advance(walker, collision, 1, {}, 60, () => 0.5);
+    expect(walker.swimming).toBe(true);
+    expect(walker.feet.y).toBeCloseTo(-1.25, 2);
+  });
+
+  it('climbs onto a jetty from its edge, never up through it from below', () => {
+    const root = new THREE.Group();
+    // A deck 1.2 m above the water, from x = 8 to 16, open water all around and under it.
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(8, 0.2, 6));
+    deck.position.set(12, 1.1, 0);
+    root.add(deck);
+    const collision = new WalkCollision();
+    collision.update(root, 10, 0);
+    const walker = new WalkController();
+    walker.sampleWaterHeight = () => 0;
+    walker.reset(6, 0);
+    expect(walker.place(collision, () => undefined)).toBe(true);
+    expect(walker.swimming).toBe(true);
+    // Swum in under the deck: a jump press does not lift the swimmer up through it.
+    walker.feet.x = 11;
+    advance(walker, collision, 0.1, {}, 60, () => undefined);
+    advance(walker, collision, 0.2, { jump: true }, 60, () => undefined);
+    expect(walker.swimming).toBe(true);
+    expect(walker.feet.y).toBeLessThan(0);
+    // Back out past its end, a jump press facing it climbs on.
+    walker.feet.x = 7.2;
+    advance(walker, collision, 0.1, {}, 60, () => undefined);
+    expect(walker.swimming).toBe(true);
+    advance(walker, collision, 0.2, { jump: true }, 60, () => undefined);
+    expect(walker.swimming).toBe(false);
+    expect(walker.grounded).toBe(true);
+    expect(walker.feet.y).toBeCloseTo(1.22, 1);
+    expect(walker.feet.x).toBeGreaterThan(8);
+  });
+
+  it('is not moved into water to make room when asked onto dry ground', () => {
+    // Dry ground east of x = 0, water to the west over a shelf shallow enough to wade; a tall
+    // thicket on the shore fills the requested spot and the nearest ring of dry spots, but not
+    // the shallows beside it.
+    const root = new THREE.Group();
+    const land = new THREE.Mesh(new THREE.BoxGeometry(40, 1, 40));
+    land.position.set(20, -0.5, 0);
+    root.add(land);
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(6, 1, 40));
+    shelf.position.set(-3, -1, 0);
+    root.add(shelf);
+    const thicket = new THREE.Mesh(new THREE.BoxGeometry(3, 4, 6));
+    thicket.position.set(1.5, 2, 0);
+    root.add(thicket);
+    const collision = new WalkCollision();
+    collision.update(root, 0.5, 0);
+    const walker = new WalkController();
+    walker.sampleWaterHeight = (x) => (x < 0 ? 0.1 : null);
+    walker.reset(0.5, 0);
+    expect(walker.place(collision, () => 0)).toBe(true);
+    expect(walker.swimming).toBe(false);
+    expect(walker.grounded).toBe(true);
+    expect(walker.feet.x).toBeGreaterThan(3);
+    // Asked into the water (out past the shelf), it still swims there.
+    walker.reset(-10, 0);
+    expect(walker.place(collision, () => 0)).toBe(true);
+    expect(walker.swimming).toBe(true);
+  });
+
   it('pauses when swimming coverage unloads and resumes when it returns', () => {
     const { walker, collision } = beach();
     advance(walker, collision, 6, { forward: 1 });

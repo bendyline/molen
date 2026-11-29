@@ -138,7 +138,9 @@ MOLEN_PACKS=content/worldgen:content/earth molen worldgen preview --out preview.
 - `node content/sounds/tools/fetch.mjs` then `node content/sounds/tools/build.mjs` rebuild
   `sounds/audio/`, `sounds.soundbank.json` and `NOTICE.md` from `sounds/sources.json` (needs ffmpeg);
   see [sounds/README.md](sounds/README.md).
-- `node scripts/build-fonts.mjs` writes `earth/fonts/` (vector fonts and the sign glyph atlas) and
+- `node scripts/build-fonts.mjs` writes `earth/fonts/` (vector fonts and the sign glyph atlas,
+  with its display faces and the pictograms of `scripts/sign-icons.mjs`) and
   each `glyphs-*/glyphs/` region atlas; `node scripts/build-glyph-charset.mjs kyoto
   content/glyphs-kyoto/source/charset.json` first refreshes Kyoto's character set from its map
-  extract. Both take `--check`.
+  extract. Both take `--check`. `node scripts/sign-sheet.mjs --icons` and `--signs` draw review
+  sheets of the pictograms and of sample storefront signs into `.artifacts/signs/`.

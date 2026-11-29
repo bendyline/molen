@@ -180,6 +180,7 @@ export {
 } from './pyramid-types';
 export { placeTerrainYardCars, type TerrainYardCarInput } from './rail-cars';
 export {
+  isTerrainMonorail,
   TERRAIN_RAIL_HEIGHT,
   type TerrainRailElectrification,
   type TerrainRailMode,
@@ -189,7 +190,12 @@ export {
   terrainRailOffset,
   terrainRailTrack,
 } from './rail-features';
-export { type RenderedGroundSource, renderedGroundSampler } from './rendered-ground';
+export {
+  type RenderedGroundSource,
+  renderedGroundSampler,
+  terrainCellHeight,
+  terrainCellSplitNwSe,
+} from './rendered-ground';
 export {
   beginRoadEarthworks,
   clipRoadLine,

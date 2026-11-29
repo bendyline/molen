@@ -116,6 +116,17 @@ export function terrainRailTrack(
   return { mode, service, disused, gauge, concrete, bed, prism, rank };
 }
 
+/**
+ * Whether a mapped way is monorail track (in any state but abandoned or planned): a guideway
+ * beam, not rails on ballast. A host that draws guideways itself sets the surface detail
+ * `monorails: 'host'`, and the surface painter leaves these ways out.
+ */
+export function isTerrainMonorail(
+  feature: Pick<TerrainTransportationFeature, 'class' | 'subclass'>,
+): boolean {
+  return /monorail/.test(`${feature.class} ${feature.subclass ?? ''}`.toLowerCase());
+}
+
 /** Whether a track carries overhead catenary under an electrification policy. */
 export function terrainRailElectrified(
   track: TerrainRailTrack,

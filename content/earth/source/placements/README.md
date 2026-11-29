@@ -18,6 +18,12 @@ the compiler's check and writes nothing if the record does not match the publish
 fields; everything else must be a defined field. The local `structures/placements/authoring.json` aggregate is generated for existing
 review fixtures; it is neither authoritative nor included in a content pack.
 
+A record may declare `portals`: doors and lifts a walker uses to reach other parts of the model,
+such as `c2/c22/seattle.space-needle.json`'s elevator from the north entrance to the observation
+level. Stops are native model metres, like the cutouts; a stop more than 3 m up needs an `area` (the
+floor that holds a walker there, with an optional `rail`). See the Earth view guide's "Portals"
+section. Adding portals to a landmark whose model already has the floors needs no model change.
+
 After building the library packages, regenerate runtime data with:
 
 ```sh

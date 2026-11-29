@@ -28,6 +28,8 @@ const viewerState = vi.hoisted(() => ({
   scene: undefined as WeakRef<{ traverse(visit: (object: object) => void): void }> | undefined,
   /** The latest camera orientation the view set, as a quaternion. */
   cameraRotation: undefined as [number, number, number, number] | undefined,
+  /** The latest camera position the view set. */
+  cameraPosition: undefined as [number, number, number] | undefined,
 }));
 
 vi.mock('@bendyline/molen-client', async (importOriginal) => {
@@ -84,6 +86,7 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
           if (pose.lookAt !== undefined) camera.lookAt(new THREE.Vector3().fromArray(pose.lookAt));
           else if (pose.rotation !== undefined) camera.quaternion.fromArray(pose.rotation);
           camera.updateMatrixWorld();
+          viewerState.cameraPosition = camera.position.toArray() as [number, number, number];
           viewerState.cameraRotation = camera.quaternion.toArray() as [
             number,
             number,
@@ -588,6 +591,11 @@ describe('mountEarthView', () => {
     });
     try {
       await pump(10);
+      // The host can ask where the water is before anyone walks into it.
+      expect(view.waterAt(47.6, -122.33)).toBe(104);
+      wet = false;
+      expect(view.waterAt(47.6, -122.33)).toBeNull();
+      wet = true;
       expect(view.setMode('walk')).toBe(true);
       await pump(30);
       expect(view.walker.ready).toBe(true);
@@ -715,10 +723,13 @@ describe('mountEarthView', () => {
       expect(Math.abs(flight().roll)).toBeGreaterThan(0.5);
       // Behind the aircraft the horizon stays level in an ordinary bank.
       expect(Math.abs(cameraBank())).toBeLessThan(0.02);
-      view.input.map.setVirtual('test', 'nav-view', 1);
-      await pump(1);
-      view.input.map.setVirtual('test', 'nav-view', 0);
-      await pump(1);
+      // V twice: past the flyby to the seat.
+      for (let press = 0; press < 2; press++) {
+        view.input.map.setVirtual('test', 'nav-view', 1);
+        await pump(1);
+        view.input.map.setVirtual('test', 'nav-view', 0);
+        await pump(1);
+      }
       expect(flight().view).toBe('cockpit');
       // In the seat the head goes with the airframe: rolling right puts the view's right side
       // down by the bank, less a little for the head leaning toward the horizon.
@@ -727,6 +738,94 @@ describe('mountEarthView', () => {
       expect(Math.abs(bank - Math.abs(flight().roll))).toBeLessThan(0.15);
     } finally {
       view.dispose();
+    }
+  });
+
+  it('steps the view key through cockpit, chase and the flyby beside the path', async () => {
+    const mountFlying = async (flyby?: boolean) => {
+      const content = {
+        packs: {
+          readBytes: async () => {
+            throw new Error('no models in unit tests');
+          },
+        },
+        types: ENTITY_TYPES,
+        parkedVehicles: [],
+        assets: { load: async () => new Uint8Array(), loadText: async () => '' },
+        stars: async () => [],
+      } as unknown as EarthContent;
+      const view = await mountEarthView({
+        canvas: fakeCanvas() as unknown as HTMLCanvasElement,
+        terrain: earth,
+        archives: { elevation: archive },
+        content,
+        audio: false,
+        ambient: false,
+        camera: { latitude: 47.6, longitude: -122.33, range: 2_000, heading: Math.PI / 2 },
+        style: { sky: false },
+        ...(flyby !== undefined ? { flyby } : {}),
+        onError: () => {},
+      });
+      await pump(10);
+      expect(view.setMode('fly')).toBe(true);
+      await pump(60);
+      return view;
+    };
+    const flight = (view: Awaited<ReturnType<typeof mountFlying>>) => {
+      const status = view.vehicleStatus();
+      if (status?.kind !== 'aircraft') throw new Error('not flying');
+      return status;
+    };
+    const pressView = async (view: Awaited<ReturnType<typeof mountFlying>>) => {
+      view.input.map.setVirtual('test', 'nav-view', 1);
+      await pump(1);
+      view.input.map.setVirtual('test', 'nav-view', 0);
+      await pump(1);
+    };
+    const camera = () => viewerState.cameraPosition as [number, number, number];
+    const apart = (a: readonly number[], b: readonly number[]) =>
+      Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+    const view = await mountFlying();
+    try {
+      expect(flight(view).view).toBe('chase');
+      const chase = [...camera()];
+      await pump(10);
+      // Behind the aircraft, the chase camera travels with it.
+      expect(apart(camera(), chase)).toBeGreaterThan(5);
+      await pressView(view);
+      expect(flight(view).view).toBe('flyby');
+      // The flyby camera stands still beside the path ahead while the aircraft flies toward it.
+      const standing = [...camera()];
+      const before = view.getCamera();
+      await pump(10);
+      expect(apart(camera(), standing)).toBeLessThan(1e-6);
+      expect(view.getCamera()).not.toEqual(before);
+      await pressView(view);
+      expect(flight(view).view).toBe('cockpit');
+      await pressView(view);
+      expect(flight(view).view).toBe('chase');
+      // Leaving the aircraft ends the flyby: the next flight starts in its own view.
+      await pressView(view);
+      expect(flight(view).view).toBe('flyby');
+      expect(view.setMode('orbit', { force: true })).toBe(true);
+      expect(view.setMode('fly')).toBe(true);
+      await pump(60);
+      expect(flight(view).view).not.toBe('flyby');
+    } finally {
+      view.dispose();
+    }
+
+    // Without the flyby, V keeps to the cockpit and chase views.
+    const plain = await mountFlying(false);
+    try {
+      expect(flight(plain).view).toBe('chase');
+      await pressView(plain);
+      expect(flight(plain).view).toBe('cockpit');
+      await pressView(plain);
+      expect(flight(plain).view).toBe('chase');
+    } finally {
+      plain.dispose();
     }
   });
 
@@ -1089,6 +1188,130 @@ describe('mountEarthView game hooks', () => {
     view.dispose();
   });
 
+  it('waits for the walker to stand, across a re-anchor, and settles every wait', async () => {
+    const { view } = await mount();
+    await pump(10);
+    // An event a view lacks is a no-op to subscribe to, so a host can feature-detect events.
+    const off = view.on('no-such-event' as never, () => {});
+    expect(typeof off).toBe('function');
+    off();
+    // No walker yet: an abort and a deadline settle the wait without a frame.
+    const abort = new AbortController();
+    const aborted = view.walker.whenPlaced({ signal: abort.signal });
+    abort.abort();
+    await expect(aborted).rejects.toMatchObject({ name: 'AbortError' });
+    await expect(view.walker.whenPlaced({ timeoutMs: 5 })).rejects.toMatchObject({
+      name: 'TimeoutError',
+    });
+    // A far start re-anchors the frame first, then lands: the wait resolves with the pose there.
+    const placed = view.walker.whenPlaced();
+    let pose: Awaited<typeof placed> | undefined;
+    void placed.then((value) => {
+      pose = value;
+    });
+    view.walker.place({ latitude: 40.7, longitude: -74, heading: Math.PI });
+    for (let i = 0; i < 400 && pose === undefined; i++) await pump(1);
+    expect(pose?.latitude).toBeCloseTo(40.7, 5);
+    expect(pose?.longitude).toBeCloseTo(-74, 5);
+    expect(view.walker.ready).toBe(true);
+    // Standing already: at once.
+    expect((await view.walker.whenPlaced()).longitude).toBeCloseTo(-74, 5);
+    // Without content packs there are no buildings to stand in.
+    const changes: unknown[] = [];
+    view.on('buildingchange', (change) => changes.push(change));
+    await pump(30);
+    expect(changes).toEqual([]);
+    expect(view.walker.building()).toBeUndefined();
+    expect(view.buildings({ latitude: 40.7, longitude: -74, radius: 500 })).toEqual([]);
+    // Waiting in another mode, the wait goes on until the view goes.
+    view.setMode('orbit');
+    const pending = view.walker.whenPlaced({ timeoutMs: Number.POSITIVE_INFINITY });
+    view.dispose();
+    await expect(pending).rejects.toThrow(/disposed/);
+  });
+
+  it('plays a staged sequence over the map, holding the walker, and gives the camera back', async () => {
+    const { view } = await mount();
+    await pump(10);
+    view.setMode('walk', { at: { latitude: 47.6, longitude: -122.33, heading: 0 } });
+    for (let i = 0; i < 200 && !view.walker.ready; i++) await pump(1);
+    expect(view.walker.ready).toBe(true);
+    const feet = view.walker.pose();
+    const events: string[] = [];
+    view.on('stage', (event) => events.push(event.marker ?? event.state));
+    const messages: string[] = [];
+    view.on('message', ({ text }) => messages.push(text));
+    expect(typeof view.stage.runwayDeparture).toBe('function');
+    const playback = view.stage.play({
+      format: 'molen/earth-sequence@1',
+      name: 'Overhead',
+      length: 1,
+      cast: [
+        {
+          id: 'jet',
+          type: 'molen.entities.aircraft.airbus_a320neo',
+          path: [
+            { t: 0, latitude: 47.6, longitude: -122.335, altitude: 80 },
+            { t: 1, latitude: 47.6, longitude: -122.325, altitude: 80 },
+          ],
+        },
+      ],
+      shots: [
+        {
+          at: 0,
+          kind: 'spectator',
+          on: 'jet',
+          from: { latitude: 47.598, longitude: -122.33, altitude: 30 },
+        },
+      ],
+      markers: [{ at: 0.5, name: 'overhead' }],
+    });
+    let altitude: number | undefined;
+    for (let i = 0; i < 200 && playback.state !== 'completed'; i++) {
+      await pump(1);
+      if (playback.state === 'playing') altitude ??= view.getCamera().altitude;
+    }
+    expect(await playback.finished).toBe('completed');
+    // The shot's camera stood 30 m over the 100 m ground.
+    expect(altitude).toBeCloseTo(130, 0);
+    expect(events).toEqual(['preparing', 'playing', 'overhead', 'completed']);
+    // Without content packs there is no model to draw: it says so and plays on.
+    expect(messages.some((text) => text.includes('airbus_a320neo'))).toBe(true);
+    await pump(3);
+    expect(view.getCamera().altitude).toBeLessThan(105);
+    expect(view.walker.pose()?.latitude).toBeCloseTo(feet?.latitude as number, 7);
+    expect(view.stage.playback).toBeUndefined();
+    expect(() => view.stage.play({ format: 'molen/earth-sequence@1' } as never)).toThrow(
+      /earth sequence|failed validation/,
+    );
+    view.dispose();
+  });
+
+  it('offers no portal and refuses a trip where no landmark declares one', async () => {
+    const { view } = await mount();
+    await pump(10);
+    const trips: unknown[] = [];
+    view.on('transit', (event) => trips.push(event));
+    // Not walking: no trip.
+    expect(view.portals.travel('seattle.space-needle/elevator', 'observation')).toBe(false);
+    view.setMode('walk', { at: { latitude: 47.605, longitude: -122.335 } });
+    await pump(30);
+    expect(view.walker.ready).toBe(true);
+    // This view has no landmark models: nothing to list, nothing in reach, no trip started.
+    expect(view.portals.list()).toEqual([]);
+    expect(view.interactable().kind).not.toBe('portal');
+    expect(view.portals.travel('seattle.space-needle/elevator', 'observation')).toBe(false);
+    expect(view.portals.transit).toBeUndefined();
+    // The interact key still does what it did on foot (nothing to board here).
+    const messages: string[] = [];
+    view.on('message', ({ text }) => messages.push(text));
+    view.input.map.press('KeyR');
+    await pump(2);
+    expect(view.walker.ready).toBe(true);
+    expect(trips).toEqual([]);
+    view.dispose();
+  });
+
   it('keeps owned vehicles where the host parks them, through drives and a long hop', async () => {
     const { view } = await mountWithContent();
     await pump(10);
@@ -1272,6 +1495,54 @@ describe('mountEarthView game hooks', () => {
     view.input.map.release('KeyR');
     await pump(1);
     expect(view.mode).toBe('walk');
+    view.dispose();
+  });
+
+  it('offers the host’s own action on the interact key when nothing else is in reach', async () => {
+    const { view } = await mountWithContent();
+    await pump(10);
+    view.setMode('walk', { at: { latitude: 47.6, longitude: -122.33, heading: 0 } });
+    await pump(30);
+    const changes: string[] = [];
+    view.on('interactablechange', (found) => changes.push(`${found.kind}:${found.title ?? ''}`));
+    view.setInteraction({ offer: { id: 'departures', title: 'Departures' } });
+    expect(view.interactable()).toEqual({ kind: 'host', id: 'departures', title: 'Departures' });
+    await pump(10);
+    expect(changes).toEqual(['host:Departures']);
+    // Unclaimed, a press does nothing: no car is boarded and nothing is explained.
+    const messages: string[] = [];
+    view.on('message', ({ text }) => messages.push(text));
+    const presses: string[] = [];
+    const off = view.on('interact', (interaction) => presses.push(interaction.kind));
+    view.input.map.press('KeyR');
+    view.input.map.release('KeyR');
+    await pump(2);
+    expect(presses).toEqual(['host']);
+    expect(messages).toEqual([]);
+    expect(view.mode).toBe('walk');
+    off();
+    // Lowest priority: a car within reach of its door wins.
+    const here = view.walker.pose();
+    if (here === undefined) throw new Error('not walking');
+    view.vehicles.spawn({
+      id: 'car-3',
+      type: SEDAN,
+      latitude: here.latitude + 1.8 / 111_320,
+      longitude: here.longitude,
+      heading: 0,
+    });
+    await pump(10);
+    expect(view.interactable().kind).toBe('vehicle');
+    view.vehicles.remove('car-3');
+    await pump(10);
+    expect(view.interactable().kind).toBe('host');
+    // Withdrawn: none again, announced once each way.
+    view.setInteraction({ offer: null });
+    await pump(10);
+    expect(view.interactable()).toEqual({ kind: 'none' });
+    expect(changes).toEqual(['host:Departures', 'vehicle:', 'host:Departures', 'none:']);
+    // Without building-detail tiles (and content's buildings), a search finds what is drawn.
+    await expect(view.findBuildings({ ...here, radius: 500 })).resolves.toEqual([]);
     view.dispose();
   });
 });

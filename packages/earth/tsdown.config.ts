@@ -23,6 +23,11 @@ export default defineConfig({
       groups: [
         { name: 'vehicles', test: /[/\\]client[/\\](vehicles|aircraft|trains)\.ts$/ },
         { name: 'harbors', test: /[/\\]client[/\\]harbor[a-z-]*\.ts$/ },
+        // Staging (sequences, their player, cast and cameras) and the building queries.
+        {
+          name: 'stage',
+          test: /[/\\]client[/\\](stage[a-z-]*|buildings|building-search|frame-waiters)\.ts$/,
+        },
       ],
     },
   },

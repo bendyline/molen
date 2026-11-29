@@ -227,6 +227,8 @@ const STRUCTURE_TAGS = [
   'denomination',
   'location',
   'lit',
+  // What a mapped billboard or poster stand is (OSM advertising=*), for hosts that carry it.
+  'advertising',
 ] as const;
 
 function structureIdentity(properties: MvtProperties): TerrainStructureIdentity {

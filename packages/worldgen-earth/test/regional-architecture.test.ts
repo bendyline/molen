@@ -219,6 +219,15 @@ describe('ordinary regional architecture', () => {
         /\.commercial$/,
       );
       expect(selected(region, ['place_of_worship', 'building'])).toMatch(/\.worship$/);
+      // A park's buildings are its pavilions, cafes and museums at any size, not houses.
+      expect(selected(region, ['building'], { context: 'park' })).toMatch(/\.civic$/);
+      expect(selected(region, ['yes'], { context: 'theme_park', areaM2: 30 })).toMatch(/\.civic$/);
+      expect(selected(region, ['building'], { context: 'zoo', areaM2: 2000 })).toMatch(/\.civic$/);
+      expect(selected(region, ['building', 'attached'], { context: 'recreation_ground' })).toMatch(
+        /\.civic$/,
+      );
+      // A park keeper's lodge the map types as a house stays one.
+      expect(selected(region, ['house'], { context: 'park' })).toMatch(/\.detached$/);
       expect(selected(region, ['yes'], { context: 'industrial' })).toMatch(/\.industrial$/);
       expect(selected(region, ['yes'], { context: 'farmyard' })).toMatch(/\.farm$/);
       expect(selected(region, ['cowshed'])).toMatch(/\.farm$/);

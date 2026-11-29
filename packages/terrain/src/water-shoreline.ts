@@ -105,12 +105,14 @@ export function buildTerrainWaterBanks(
         const ex = edge(sx),
           ez = edge(sz);
         if ((ex >= 0 && ex === edge(tx)) || (ez >= 0 && ez === edge(tz))) continue;
-        // Split at every grid edge and cell diagonal so the upper edge follows actual triangles.
+        // Split at every grid edge and cell diagonal so the upper edge follows actual triangles
+        // (both diagonals: each cell is split along whichever joins its closer heights).
         cuts.length = 0;
         cuts.push(t0, t1);
         addCuts(ax, bx);
         addCuts(az, bz);
         addCuts(ax + az, bx + bz);
+        addCuts(ax - az, bx - bz);
         cuts.sort((left, right) => left - right);
         let pt = cuts[0] as number;
         let px = ax + (bx - ax) * pt,

@@ -127,4 +127,43 @@ describe('shipped airport geometry', () => {
     expect(await airports.augment(tile, context(-122, 48, 200_000))).toBe(tile);
     expect(paths).toHaveLength(before);
   });
+
+  it('reads apron layout cells only near the view, once, and draws Belém’s aprons beside the basemap’s own buildings', async () => {
+    const index = await read<EarthAirportIndex>('airports/index.json');
+    expect(index.layoutLevel).toBeDefined();
+    const paths: string[] = [];
+    const airports = await createEarthAirports(index, async <T>(path: string) => {
+      paths.push(path);
+      return read<T>(path);
+    });
+    const shards = () => paths.filter((p) => p.startsWith('airports/layouts/cells/'));
+    expect(shards()).toEqual([]);
+    expect(await airports.layoutsIn([-140.1, 29.9, -139.9, 30.1])).toEqual([]);
+    // Belém Val de Cans: west of the terminal, at the north end of runway 03/21.
+    const view = context(-48.484, -1.372, 1500);
+    const basemap = createEmptyTerrainSemanticTile();
+    basemap.buildings.push({
+      id: 'basemap-hangar',
+      class: 'hangar',
+      height: 10,
+      polygons: [
+        {
+          outer: [
+            [0.5, 0.5],
+            [0.52, 0.5],
+            [0.52, 0.52],
+            [0.5, 0.52],
+          ],
+        },
+      ],
+    });
+    const tile = await airports.augment(basemap, view);
+    expect(shards()).toHaveLength(1);
+    expect(tile.landcover.filter((f) => f.class === 'apron').length).toBeGreaterThan(0);
+    expect(tile.buildings.map((b) => b.id)).toEqual(['basemap-hangar']);
+    expect(tile.transportation.some((f) => f.id === 'airport:SBBE:03/21')).toBe(true);
+    await airports.augment(createEmptyTerrainSemanticTile(), view);
+    await airports.layoutsIn([-48.5, -1.41, -48.45, -1.35]);
+    expect(shards()).toHaveLength(1);
+  });
 });

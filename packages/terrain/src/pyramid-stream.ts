@@ -31,6 +31,7 @@ import {
   neighborTileIndices,
   refreshChunkEdgeNormals,
   type TerrainNeighborHeightSampler,
+  terrainCellIndexedNwSe,
 } from './mesh';
 import { TerrainCameraTrack } from './pyramid-motion';
 import {
@@ -44,6 +45,7 @@ import {
   terrainPyramidTileOrigin,
   terrainPyramidTileSize,
 } from './pyramid-types';
+import { terrainCellHeight } from './rendered-ground';
 import { retireTerrainObjects } from './retire';
 import type { RoadEarthworksRequest } from './road-earthworks';
 import type { RoadSeparationRequest, RoadSeparationResult } from './road-separation';
@@ -2337,7 +2339,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       if (tile === undefined) continue;
       // Read the live grid so queries follow both reduced resolution and in-progress morphs.
       // Cutouts replace its topology; the original grid remains the terrain anchoring surface.
-      const position = terrainGroundSourceGeometry(tile.surface).getAttribute('position');
+      const source = terrainGroundSourceGeometry(tile.surface);
+      const position = source.getAttribute('position');
       const cells = tile.surfaceResolution - 1;
       const size = terrainPyramidTileSize(this.descriptor, level);
       const origin = terrainPyramidTileOrigin(this.descriptor, address);
@@ -2348,14 +2351,19 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       const u = gx - col;
       const v = gz - row;
       const nw = row * tile.surfaceResolution + col;
-      const ne = position.getY(nw + 1);
-      const sw = position.getY(nw + tile.surfaceResolution);
-      const height =
-        u + v <= 1
-          ? position.getY(nw) * (1 - u - v) + ne * u + sw * v
-          : position.getY(nw + tile.surfaceResolution + 1) * (u + v - 1) +
-            ne * (1 - v) +
-            sw * (1 - u);
+      // On the mesh's own triangles: its heights move during a morph, its split does not.
+      const index = source.getIndex()?.array;
+      const height = terrainCellHeight(
+        position.getY(nw),
+        position.getY(nw + 1),
+        position.getY(nw + tile.surfaceResolution),
+        position.getY(nw + tile.surfaceResolution + 1),
+        u,
+        v,
+        index === undefined
+          ? undefined
+          : terrainCellIndexedNwSe(index, tile.surfaceResolution, row, col),
+      );
       if (this.displayed.has(key)) return height;
       fallback ??= height;
     }

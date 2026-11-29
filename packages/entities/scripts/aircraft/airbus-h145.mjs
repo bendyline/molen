@@ -604,6 +604,7 @@ function cockpit(root, m, shell, apertures) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'H145-cockpit'),
     bindings = [],
+    derived = {},
     // Neutral near-black panel and cabin trim (H145 and UH-72B cockpit photographs), not the
     // blue slate it was.
     face = mat('H145-panel', '#303437'),
@@ -683,6 +684,7 @@ function cockpit(root, m, shell, apertures) {
     // Rolled lip along the aft edge.
     outline(d, sections.at(-1), 0.012, visor, false);
   }
+  const pfd = (name) => ({ parent: cabin, name, bindings, derived });
   const screen = (u, v, w, h, kind) => {
     const x = px(u),
       y = py(v);
@@ -718,7 +720,17 @@ function cockpit(root, m, shell, apertures) {
         );
       }
       d.text('ENG 1   ENG 2', [x, y - h * 0.43, z - 0.047], 0.013, Math.PI, d.ivory);
-    } else glassDisplay(d, x, y, z - 0.018, w, h, kind);
+    } else
+      glassDisplay(
+        d,
+        x,
+        y,
+        z - 0.018,
+        w,
+        h,
+        kind,
+        kind === 'attitude' ? pfd(`H145-pfd-${u}`) : undefined,
+      );
     for (const side of [-1, 1])
       for (let i = 0; i < 11; i++)
         d.box(
@@ -736,16 +748,19 @@ function cockpit(root, m, shell, apertures) {
     pt.knob(x - w * 0.48, y - h * 0.56, z - 0.04, 0.011);
     return [x, y];
   };
-  for (const u of [339, 980]) {
-    const [x, y] = screen(u, 866, 0.239 * fit, 0.323 * fit, 'attitude');
-    const g = group(cabin, `H145-horizon-${u}`, [x, y + 0.057 * fit, z - 0.062]),
-      dd = detailKit(g, 'horizon');
-    dd.box([0.061 * fit, 0.0014, 0.001], [0, 0, 0], dd.amber);
-    dd.finish();
-    bindings.push({ node: g.name, source: 'roll', property: 'rotation', axis: 'z', scale: -1 });
-  }
+  // Pilot and copilot flight displays either side of the engine display, and the standby.
+  for (const u of [339, 980]) screen(u, 866, 0.239 * fit, 0.323 * fit, 'attitude');
   screen(720, 866, 0.239 * fit, 0.323 * fit, 'engine');
-  glassDisplay(d, px(522), py(811), z - 0.018, 0.092 * fit, 0.094 * fit, 'attitude');
+  glassDisplay(
+    d,
+    px(522),
+    py(811),
+    z - 0.018,
+    0.092 * fit,
+    0.094 * fit,
+    'attitude',
+    pfd('H145-standby'),
+  );
   d.box([0.46 * fit, 0.066 * fit, 0.025], at(675, 675, -0.006), m.trim);
   for (const u of [515, 780]) {
     d.box([0.031 * fit, 0.035 * fit, 0.013], at(u, 678, -0.025), d.red);
@@ -1098,7 +1113,7 @@ function cockpit(root, m, shell, apertures) {
     [0, 0, 1],
   );
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  return { nodes: ['cockpit'], bindings, derived };
 }
 
 /** An engine main switch from its pivot, in a mount turned so local +X points at the crew and

@@ -9396,6 +9396,101 @@
       ]
     },
     {
+      "id": "worldgen-place-c23-mcmahon-hall",
+      "command": [
+        "node",
+        "content/worldgen/source/places/c2/c23/mcmahon_hall_seattle/models/generate-mcmahon-hall.mjs"
+      ],
+      "implementation": [
+        "content/worldgen/source/places/c2/c23/mcmahon_hall_seattle/models/generate-mcmahon-hall.mjs",
+        "packages/worldgen/scripts/authored-structure-mesh.mjs",
+        "packages/worldgen/scripts/deterministic-math.mjs",
+        "packages/worldgen/scripts/deterministic-pow.mjs",
+        "packages/worldgen/scripts/format-json.mjs",
+        "packages/worldgen/scripts/install-deterministic-math.mjs",
+        "packages/worldgen/scripts/joined-path.mjs",
+        "packages/worldgen/scripts/landmark-model-helpers.mjs",
+        "packages/worldgen/scripts/place-master-emitter.mjs",
+        "packages/worldgen/scripts/place-recipe-kit.mjs",
+        "packages/worldgen/scripts/standard-materials.mjs",
+        "packages/worldgen/scripts/structure-asset-paths.mjs",
+        "packages/worldgen/scripts/structure-mesh.mjs",
+        "packages/worldgen/scripts/structure-source-paths.mjs"
+      ]
+    },
+    {
+      "id": "worldgen-place-c22-seattle-center-monorail-station",
+      "command": [
+        "node",
+        "content/worldgen/source/places/c2/c22/seattle_center_monorail_station/models/generate-seattle-center-monorail-station.mjs"
+      ],
+      "implementation": [
+        "content/worldgen/source/places/c2/c22/seattle_center_monorail_station/models/generate-seattle-center-monorail-station.mjs",
+        "content/worldgen/source/places/c2/c22/seattle_center_monorail_station/models/seattle-center-monorail-station-model.mjs",
+        "packages/worldgen/scripts/authored-structure-mesh.mjs",
+        "packages/worldgen/scripts/deterministic-math.mjs",
+        "packages/worldgen/scripts/deterministic-pow.mjs",
+        "packages/worldgen/scripts/format-json.mjs",
+        "packages/worldgen/scripts/install-deterministic-math.mjs",
+        "packages/worldgen/scripts/joined-path.mjs",
+        "packages/worldgen/scripts/landmark-model-helpers.mjs",
+        "packages/worldgen/scripts/place-master-emitter.mjs",
+        "packages/worldgen/scripts/place-recipe-kit.mjs",
+        "packages/worldgen/scripts/standard-materials.mjs",
+        "packages/worldgen/scripts/structure-asset-paths.mjs",
+        "packages/worldgen/scripts/structure-mesh.mjs",
+        "packages/worldgen/scripts/structure-source-paths.mjs"
+      ]
+    },
+    {
+      "id": "worldgen-place-c23-westlake-monorail-station",
+      "command": [
+        "node",
+        "content/worldgen/source/places/c2/c23/westlake_monorail_station/models/generate-westlake-monorail-station.mjs"
+      ],
+      "implementation": [
+        "content/worldgen/source/places/c2/c23/westlake_monorail_station/models/generate-westlake-monorail-station.mjs",
+        "content/worldgen/source/places/c2/c23/westlake_monorail_station/models/westlake-monorail-station-model.mjs",
+        "packages/worldgen/scripts/authored-structure-mesh.mjs",
+        "packages/worldgen/scripts/deterministic-math.mjs",
+        "packages/worldgen/scripts/deterministic-pow.mjs",
+        "packages/worldgen/scripts/format-json.mjs",
+        "packages/worldgen/scripts/install-deterministic-math.mjs",
+        "packages/worldgen/scripts/joined-path.mjs",
+        "packages/worldgen/scripts/landmark-model-helpers.mjs",
+        "packages/worldgen/scripts/place-master-emitter.mjs",
+        "packages/worldgen/scripts/place-recipe-kit.mjs",
+        "packages/worldgen/scripts/standard-materials.mjs",
+        "packages/worldgen/scripts/structure-asset-paths.mjs",
+        "packages/worldgen/scripts/structure-mesh.mjs",
+        "packages/worldgen/scripts/structure-source-paths.mjs"
+      ]
+    },
+    {
+      "id": "worldgen-place-9q8-sutro-tower",
+      "command": [
+        "node",
+        "content/worldgen/source/places/9q/9q8/sutro_tower/models/generate-sutro-tower.mjs"
+      ],
+      "implementation": [
+        "content/worldgen/source/places/9q/9q8/sutro_tower/models/generate-sutro-tower.mjs",
+        "content/worldgen/source/places/9q/9q8/sutro_tower/models/sutro-tower-model.mjs",
+        "packages/worldgen/scripts/authored-structure-mesh.mjs",
+        "packages/worldgen/scripts/deterministic-math.mjs",
+        "packages/worldgen/scripts/deterministic-pow.mjs",
+        "packages/worldgen/scripts/format-json.mjs",
+        "packages/worldgen/scripts/install-deterministic-math.mjs",
+        "packages/worldgen/scripts/joined-path.mjs",
+        "packages/worldgen/scripts/landmark-model-helpers.mjs",
+        "packages/worldgen/scripts/place-master-emitter.mjs",
+        "packages/worldgen/scripts/place-recipe-kit.mjs",
+        "packages/worldgen/scripts/standard-materials.mjs",
+        "packages/worldgen/scripts/structure-asset-paths.mjs",
+        "packages/worldgen/scripts/structure-mesh.mjs",
+        "packages/worldgen/scripts/structure-source-paths.mjs"
+      ]
+    },
+    {
       "id": "worldgen-lighthouses",
       "command": [
         "node",
@@ -9613,6 +9708,7 @@
       "implementation": [
         "packages/worldgen/scripts/architectural-material-catalog.mjs",
         "packages/worldgen/scripts/bridge-pattern-materials.mjs",
+        "packages/worldgen/scripts/building-materials.mjs",
         "packages/worldgen/scripts/deterministic-math.mjs",
         "packages/worldgen/scripts/deterministic-pow.mjs",
         "packages/worldgen/scripts/format-json.mjs",
@@ -104377,6 +104473,27 @@
       ]
     },
     {
+      "assetId": "molen.worldgen.structure.mcmahon_hall_seattle",
+      "candidateId": "mcmahon_hall_seattle",
+      "title": "McMahon Hall, Seattle",
+      "sourceBundle": "content/worldgen/source/places/c2/c23/mcmahon_hall_seattle/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.mcmahon_hall_seattle",
+          "output": "assets/places/c2/c23/mcmahon_hall_seattle/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:82f9d083c55e52e12ee42a06b6bf1c8f05030a6857f9bc51671f35c0218fee9e"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-place-c23-mcmahon-hall"
+      ],
+      "recipes": [
+        "content/worldgen/source/places/c2/c23/mcmahon_hall_seattle/models/generate-mcmahon-hall.mjs"
+      ]
+    },
+    {
       "assetId": "molen.worldgen.structure.mecklenburg_castle",
       "candidateId": "mecklenburg_castle",
       "title": "Mecklenburg Castle",
@@ -125077,6 +125194,28 @@
       ]
     },
     {
+      "assetId": "molen.worldgen.structure.seattle_center_monorail_station",
+      "candidateId": "seattle_center_monorail_station",
+      "title": "Seattle Center Monorail Station",
+      "sourceBundle": "content/worldgen/source/places/c2/c22/seattle_center_monorail_station/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.seattle_center_monorail_station",
+          "output": "assets/places/c2/c22/seattle_center_monorail_station/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:a5eec10580b49c75339aa66ce27de7f07bd9440b86e076bf80d166cdcc824c77"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-place-c22-seattle-center-monorail-station"
+      ],
+      "recipes": [
+        "content/worldgen/source/places/c2/c22/seattle_center_monorail_station/models/generate-seattle-center-monorail-station.mjs",
+        "content/worldgen/source/places/c2/c22/seattle_center_monorail_station/models/seattle-center-monorail-station-model.mjs"
+      ]
+    },
+    {
       "assetId": "molen.worldgen.structure.segovia_cathedral",
       "candidateId": "segovia_cathedral",
       "title": "Segovia Cathedral",
@@ -128208,7 +128347,7 @@
           "assetId": "molen.worldgen.structure.space_needle",
           "output": "assets/places/c2/c22/space-needle/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:b383752e08d8659480323b1c5b72d783fc039e455357e1137c355cc24c8ec3af"
+          "sha256": "sha256:d170bd3b485b44856fc2cfd27cacb8b581c7bd56e4de3377ac15cd3f2049093e"
         }
       ],
       "generatorCandidates": [
@@ -131199,6 +131338,29 @@
       "recipes": [
         "content/worldgen/source/places/wz/wz0/supung_dam/models/dam-model.mjs",
         "packages/worldgen/scripts/generate-supung-dam.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.sutro_tower",
+      "candidateId": "sutro_tower",
+      "title": "Sutro Tower",
+      "sourceBundle": "content/worldgen/source/places/9q/9q8/sutro_tower/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.sutro_tower",
+          "output": "assets/places/9q/9q8/sutro_tower/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:71e91f04f290a59657ff07dda6b64746a18a9d9eddae80c14b2730d0c6e2d7f8"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-place-9q8-sutro-tower",
+        "worldgen-runtime-lods"
+      ],
+      "recipes": [
+        "content/worldgen/source/places/9q/9q8/sutro_tower/models/generate-sutro-tower.mjs",
+        "content/worldgen/source/places/9q/9q8/sutro_tower/models/sutro-tower-model.mjs"
       ]
     },
     {
@@ -138967,6 +139129,28 @@
       ],
       "recipes": [
         "content/worldgen/source/places/rc/rck/western_springs_pumping_station_auckland/models/western-springs-pumping-station-auckland-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.westlake_monorail_station",
+      "candidateId": "westlake_monorail_station",
+      "title": "Westlake Center Monorail Station",
+      "sourceBundle": "content/worldgen/source/places/c2/c23/westlake_monorail_station/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.westlake_monorail_station",
+          "output": "assets/places/c2/c23/westlake_monorail_station/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:0297e0eb3bb66b9f0ac64216512734b038c2a816ac3703185d46117b725ce998"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-place-c23-westlake-monorail-station"
+      ],
+      "recipes": [
+        "content/worldgen/source/places/c2/c23/westlake_monorail_station/models/generate-westlake-monorail-station.mjs",
+        "content/worldgen/source/places/c2/c23/westlake_monorail_station/models/westlake-monorail-station-model.mjs"
       ]
     },
     {

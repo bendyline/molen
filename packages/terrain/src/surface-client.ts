@@ -22,6 +22,7 @@ import {
 } from './linear-features';
 import { normalizeRing, pointInPolygon, polygonBounds } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
+import { isTerrainMonorail } from './rail-features';
 import { renderedGroundSampler } from './rendered-ground';
 import { DEFAULT_ROAD_SIGN_PROFILE, type TerrainRoadSignProfile } from './road-sign-styles';
 import { keepTerrainSemanticTile } from './semantic-packet';
@@ -33,6 +34,9 @@ import type {
 import {
   appendBridgeApproachSupport,
   appendBridgeStructure,
+  approachSupportHalfWidth,
+  bridgeDeckDepth,
+  bridgeDeckHalfWidth,
   bridgeDeckProfile,
 } from './surface-bridges';
 import { incomingArm, surfaceJunctionControls } from './surface-controls';
@@ -364,7 +368,12 @@ export function createTerrainSurfaceObject(
     context.tileSize,
     context.surfaceResolution,
   );
-  const graded = gradeHighwayBridges(tile.transportation, context.tileSize, (x, z) =>
+  // Monorails the host draws as guideways are not roads, rails or bridges here.
+  const transportation =
+    details.monorails === 'host'
+      ? tile.transportation.filter((feature) => !isTerrainMonorail(feature))
+      : tile.transportation;
+  const graded = gradeHighwayBridges(transportation, context.tileSize, (x, z) =>
     renderedGround(context.origin[0] + x, context.origin[1] + z),
   );
   const network = new SurfaceNetwork(
@@ -664,11 +673,17 @@ export function createTerrainSurfaceObject(
     context.heightfield.sampleHeight(context.origin[0] + x, context.origin[1] + z) + road.elevation;
   const covered = (road: SurfaceRoad, x: number, z: number): boolean =>
     network.overlappingPavement(x, z, road, heightOnRoad);
+  // A barrier opens where another carriageway's pavement runs into it, and where any way, a
+  // footpath or stair included, meets the deck across its edge at the deck's height.
+  const opening =
+    (road: SurfaceRoad) =>
+    (x: number, z: number, dx: number, dz: number): boolean =>
+      covered(road, x, z) || network.joinsAcross(x, z, road, dx, dz, heightOnRoad);
   for (const [road, profile] of bridgeProfiles) {
     if (road.feature.bridge)
       appendBridgeStructure(bridges, road, profile, detailed ? 6 : 16, {
         shoulder: detailed ? shoulder(road) : 0.3,
-        covered: (x, z) => covered(road, x, z),
+        covered: opening(road),
         supportBlocked: (x, z) => network.pavementBelow(x, z, road, heightOnRoad),
       });
     else
@@ -679,7 +694,7 @@ export function createTerrainSurfaceObject(
         detailed ? 2 : 6,
         detailed ? shoulder(road) : 0,
         // Parapets are street detail: a few decimeters wide, for the finest tiles only.
-        detailed ? { covered: (x, z) => covered(road, x, z) } : undefined,
+        detailed ? { covered: opening(road) } : undefined,
       );
   }
   const bridgeMesh = bridges.mesh('surfaces:bridges', roadMaterial);
@@ -693,6 +708,28 @@ export function createTerrainSurfaceObject(
     supportMesh.receiveShadow = true;
     group.add(supportMesh);
   }
+  // How far a deck's structure reaches from its line, plus the half width of a lamp head.
+  const deckReach = (road: SurfaceRoad): number =>
+    (road.feature.bridge
+      ? bridgeDeckHalfWidth(road, shoulder(road))
+      : approachSupportHalfWidth(road, shoulder(road))) + 0.3;
+  /**
+   * Whether a deck's structure occupies any height from `from` to `to` over a point: a bridge's
+   * slab, or a raised approach, which is solid from its pavement down to the ground. Lamps,
+   * poles and their wires stand on the ground beside the roads, so where a road passes under an
+   * overpass or alongside a ramp climbing to one, they stood up through its pavement (a mast-arm
+   * lamp through a flyover ramp at Castanheira, Belém).
+   */
+  const deckThrough = (x: number, z: number, from: number, to: number): boolean => {
+    for (const road of network.roadsWithin(x, z, deckReach)) {
+      const profile = bridgeProfiles.get(road);
+      if (profile === undefined) continue;
+      const top = profile(x, z);
+      const bottom = road.feature.bridge ? top - bridgeDeckDepth(road) : -Infinity;
+      if (top > from && bottom < to) return true;
+    }
+    return false;
+  };
   const fixtures: TerrainBoxPlacement[] = [];
   const signalHeads: TerrainSignalHead[] = [];
   const streetLights: TerrainStreetLight[] = [];
@@ -701,7 +738,10 @@ export function createTerrainSurfaceObject(
     road.kind === 'motorway' ||
     /^(trunk|primary)/.test(road.feature.subclass ?? road.feature.class) ||
     laneCount(road) >= 4;
-  /** A lamp standing at `x, z` on `ground`; `dx, dz` (unit) is the way its arm would reach. */
+  /**
+   * A lamp standing at `x, z` on `ground`; `dx, dz` (unit) is the way its arm would reach. False,
+   * with nothing placed, where a deck passes through the pole, the arm or the head.
+   */
   const streetLamp = (
     x: number,
     z: number,
@@ -711,7 +751,12 @@ export function createTerrainSurfaceObject(
     arm: boolean,
     groundLift: number,
     footing = false,
-  ): void => {
+  ): boolean => {
+    // From just above its footing (a ramp starting from the ground beside it is not over it) to
+    // a little over the top of the head; out along the arm to the head's far end.
+    const top = ground + (arm ? 7.45 : 5.1) + 0.2;
+    const reach = arm ? [0, 0.9, 1.8, 2.25] : [0];
+    if (reach.some((r) => deckThrough(x + dx * r, z + dz * r, ground + 0.5, top))) return false;
     const yaw = Math.atan2(dx, dz);
     fixtures.push(
       arm
@@ -726,7 +771,7 @@ export function createTerrainSurfaceObject(
         { x, z, y: ground + 5.04, yaw, size: [0.5, 0.08, 0.5], color: '#667078' },
       );
       streetLights.push({ x, z, y: ground + 4.75, yaw, groundLift, post: true });
-      return;
+      return true;
     }
     fixtures.push(
       {
@@ -747,6 +792,7 @@ export function createTerrainSurfaceObject(
       },
     );
     streetLights.push({ x: x + dx * 1.8, z: z + dz * 1.8, y: ground + 7.2, yaw, groundLift });
+    return true;
   };
   const vehicles: VehiclePlacement[] = [];
   group.userData.vehicles = vehicles;
@@ -1035,16 +1081,18 @@ export function createTerrainSurfaceObject(
           context.heightfield.sampleHeight(context.origin[0] + p.x, context.origin[1] + p.z) +
           elevation;
         // Toward the road: the arm, where there is one, reaches over it.
-        streetLamp(
-          p.x,
-          p.z,
-          ground,
-          side * p.dz,
-          -side * p.dx,
-          mastArmRoad(road),
-          Math.max(0.5, elevation + 0.06),
-        );
-        stats.streetlights++;
+        if (
+          streetLamp(
+            p.x,
+            p.z,
+            ground,
+            side * p.dz,
+            -side * p.dx,
+            mastArmRoad(road),
+            Math.max(0.5, elevation + 0.06),
+          )
+        )
+          stats.streetlights++;
       }
     }
     if (sidewalked(road)) {
@@ -1139,6 +1187,26 @@ export function createTerrainSurfaceObject(
           }
           const ground = groundAt(p.x, p.z);
           const top = ground + 9;
+          // Never up through a deck; nor are lines strung through one between two poles.
+          if (deckThrough(p.x, p.z, ground + 0.5, top + 0.2)) {
+            previous = undefined;
+            continue;
+          }
+          if (previous !== undefined) {
+            const from = previous;
+            const steps = Math.ceil(Math.hypot(p.x - from.x, p.z - from.z) / 4);
+            const sag = (top + from.top) / 2 - 0.75;
+            for (let k = 1; k < steps && previous !== undefined; k++)
+              if (
+                deckThrough(
+                  from.x + ((p.x - from.x) * k) / steps,
+                  from.z + ((p.z - from.z) * k) / steps,
+                  sag - 0.5,
+                  sag + 0.5,
+                )
+              )
+                previous = undefined;
+          }
           const along = Math.atan2(p.dx, p.dz);
           const across = Math.atan2(-p.dz, p.dx);
           fixtures.push(
@@ -1668,9 +1736,7 @@ export function createTerrainSurfaceObject(
         style.streetlights &&
         !mappedLampNearby &&
         streetLights.length < maxStreetlights &&
-        arms.some((arm) => arm.road.feature.tags?.lit !== 'no')
-      ) {
-        stats.streetlights++;
+        arms.some((arm) => arm.road.feature.tags?.lit !== 'no') &&
         // A corner touching an arterial keeps the mast arm, reaching into the junction.
         streetLamp(
           x,
@@ -1681,8 +1747,9 @@ export function createTerrainSurfaceObject(
           arms.some((arm) => mastArmRoad(arm.road)),
           Math.max(0.5, a.road.elevation + a.road.stack + 0.06),
           true,
-        );
-      }
+        )
+      )
+        stats.streetlights++;
       // A curbside mast reaches across the approach, with heads facing arriving traffic.
       const approach = side === 1 ? a : b;
       const approachIndex = side === 1 ? i : (i + 1) % arms.length;

@@ -1,5 +1,11 @@
 import { z } from 'zod';
 import { actuatorInputsSchema, actuatorPositionsSchema, actuatorSpecsSchema } from './actuators';
+import {
+  AIRCRAFT_LIGHT_ACTUATORS,
+  AIRCRAFT_LIGHT_DEFAULTS,
+  aircraftCabinLightsSchema,
+  aircraftLightsSchema,
+} from './aircraft-lights';
 import { audioEnvironmentSchema, audioSourceSchema, audioZoneSchema } from './audio';
 import { boatInputSchema, boatSpecSchema, boatStateSchema, waterSettingsSchema } from './boats';
 import { ENVIRONMENT_PRESET_NAMES, type EnvironmentPresetName } from './environment-presets';
@@ -2562,6 +2568,12 @@ registerComponent(
       .describe(
         "Distance in meters along the track from the leader's centre back to this car's centre.",
       ),
+    turned: z
+      .boolean()
+      .optional()
+      .describe(
+        'The car runs turned around, its front toward the rear of the train (the far cab of a push-pull set or an articulated unit).',
+      ),
   }),
   {
     description:
@@ -3453,6 +3465,55 @@ const aircraftSpecSchema = z
             .describe(
               'Jet nozzle exits the client draws the afterburner flame and tailpipe glow at.',
             ),
+          hud: z
+            .strictObject(
+              describedFields({
+                profile: z
+                  .enum(['us-gen4', 'us-gen5', 'euro', 'soviet'])
+                  .describe('Symbology family; several types share each.'),
+                display: z
+                  .enum(['combiner', 'helmet'])
+                  .optional()
+                  .describe(
+                    'combiner (default): symbols show only through the combiner glass. helmet: on a visor whose window turns with the head.',
+                  ),
+                combiner: z
+                  .array(vec3)
+                  .min(3)
+                  .optional()
+                  .describe(
+                    "The combiner glass's outline in model coordinates (m): a convex, planar polygon in order round it.",
+                  ),
+                field: z
+                  .tuple([num.positive().max(90), num.positive().max(90)])
+                  .describe('Total field of view, degrees wide and high.'),
+                round: z
+                  .boolean()
+                  .optional()
+                  .describe('A round field, field[0] across, instead of a rectangle.'),
+                center: num
+                  .min(-45)
+                  .max(45)
+                  .optional()
+                  .describe(
+                    "Elevation of the field's center from the boresight (model +Z), degrees; default the boresight 6 degrees below the field's top.",
+                  ),
+              }),
+            )
+            .superRefine((hud, ctx) => {
+              if ((hud.display ?? 'combiner') === 'combiner' && hud.combiner === undefined)
+                ctx.addIssue({
+                  code: 'custom',
+                  path: ['combiner'],
+                  message: 'A combiner display needs its combiner outline.',
+                });
+            })
+            .optional()
+            .describe(
+              'Collimated head-up display the client draws for the pilot: flight symbology at optical infinity, seen through the combiner glass or on a helmet visor.',
+            ),
+          lights: aircraftLightsSchema.optional(),
+          cabinLights: aircraftCabinLightsSchema.optional(),
           gearNodes: z
             .array(z.string().min(1))
             .describe('Nodes hidden while the landing gear is fully up.'),
@@ -3580,6 +3641,39 @@ const aircraftSpecSchema = z
         });
     }
     exclusiveAnimationChannels(value.visual, ctx, ['visual']);
+    const lightIds = new Set<string>();
+    for (const [index, light] of (value.visual.lights ?? []).entries()) {
+      if (lightIds.has(light.id))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['visual', 'lights', index, 'id'],
+          message: 'Light ids must be unique.',
+        });
+      lightIds.add(light.id);
+      const actuator =
+        AIRCRAFT_LIGHT_ACTUATORS[light.group ?? AIRCRAFT_LIGHT_DEFAULTS[light.kind].group];
+      if (value.actuators?.[actuator] === undefined)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['visual', 'lights', index, 'group'],
+          message: `A light's switch group needs its actuator: declare actuators.${actuator}.`,
+        });
+      if (
+        light.part !== undefined &&
+        !(value.collisionParts ?? []).some((part) => part.id === light.part)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['visual', 'lights', index, 'part'],
+          message: `Unknown collision part ${light.part}.`,
+        });
+    }
+    if (value.visual.cabinLights !== undefined && value.actuators?.cabinLights === undefined)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['visual', 'cabinLights'],
+        message: 'Cabin windows need their switch: declare actuators.cabinLights.',
+      });
     const partIds = new Set<string>();
     const partNodes = new Set<string>();
     let detachedMass = 0;

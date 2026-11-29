@@ -1,5 +1,30 @@
-import type { AircraftCameraPose } from '@bendyline/molen-client/aircraft';
+/**
+ * The flyby view: a camera fixed in the world beside the path ahead of an aircraft, a vehicle or
+ * a walker, turning to follow it as it approaches and goes by, then moving on ahead to wait again
+ * on the other side of the path. The broadcast or the spectator at the runway's edge, where a
+ * chase camera is the camera crew riding behind.
+ *
+ * `FlybyCamera.pose` takes the subject's base pose, velocity and size each frame and returns an
+ * absolute camera pose (the subject's own frame: what `aircraftCameraPose` and `vehicleCameraPose`
+ * return). The tunings say where it waits: `AIRCRAFT_FLYBY` a few seconds of flight ahead and a
+ * little below the path, `VEHICLE_FLYBY` at the roadside at a bystander's eye height,
+ * `WALKER_FLYBY` a few steps ahead of someone on foot. With a `FlybySight` the camera keeps in
+ * front of facades, walls and cut slopes rather than inside or behind them; `collisionObstruction`
+ * makes the sight's ray from a `WalkCollision` kept around the way ahead.
+ *
+ * Hosts: the Earth view's V cycle (cockpit, chase, flyby) and the World Explorer sample.
+ *
+ * Gotchas: a new placement happens only once the subject is farther from the camera than it was
+ * when placed (it has passed, or turned off), so `reset()` whenever the view is left or its
+ * subject changes, or the next return starts from an old anchor. Ground subjects need the sight to
+ * stand clear of buildings; an aircraft's camera asks only the ground.
+ *
+ * Related: walk-collision.ts (the collision the sight reads), ../aircraft.ts and
+ * ../vehicle-camera.ts (the cockpit and chase views beside it).
+ */
 import * as THREE from 'three';
+import type { AircraftCameraPose } from '../aircraft';
+import type { WalkCollision } from './walk-collision';
 
 /** Height (m) of the camera above the ground: a spectator's eye beside a runway. */
 const GROUND_CLEARANCE = 1.7;
@@ -10,6 +35,9 @@ const PADDING = 0.4;
 /** Space (m) kept short of a wall across the path ahead. */
 const WALL_PADDING = 1.5;
 const UP = new THREE.Vector3(0, 1, 0);
+/** Surfaces looked through on the way back from the far end of a line, and the step past each (m). */
+const MAX_BACK_HOPS = 8;
+const BACK_STEP = 1e-3;
 
 type Vec3 = [number, number, number];
 type Pose = { pos: Vec3; rot: [number, number, number, number] };
@@ -284,4 +312,33 @@ export class FlybyCamera {
     }
     return seen;
   }
+}
+
+/**
+ * The distance from one world point to the first surface between it and another. Collision rays
+ * pass through the back of a surface and building shells have only one side, so the line is also
+ * walked back from its far end.
+ */
+export function collisionObstruction(
+  collision: WalkCollision,
+): (from: Vec3, to: Vec3) => number | undefined {
+  return (from, to) => {
+    const start = new THREE.Vector3().fromArray(from).sub(collision.origin);
+    const direction = new THREE.Vector3().fromArray(to).sub(collision.origin).sub(start);
+    const length = direction.length();
+    if (length < 1e-6) return undefined;
+    direction.divideScalar(length);
+    const first = collision.octree.rayIntersect(new THREE.Ray(start, direction));
+    let nearest = first && first.distance < length ? first.distance : length;
+    const back = direction.clone().negate();
+    for (let at = nearest, hops = 0; hops < MAX_BACK_HOPS; hops++) {
+      const point = start.clone().addScaledVector(direction, at);
+      const hit = collision.octree.rayIntersect(new THREE.Ray(point, back));
+      if (!hit || hit.distance >= at) break;
+      nearest = at - hit.distance;
+      at = nearest - BACK_STEP;
+      if (at <= 0) break;
+    }
+    return nearest < length ? nearest : undefined;
+  };
 }

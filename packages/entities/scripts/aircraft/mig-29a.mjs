@@ -2,6 +2,7 @@
  * sections from the cited three-view, analog cabin from IrasD's period photos.
  * +Y up, +Z forward, +X pilot left. Ground-contact datum.
  */
+
 import { cockpitBulkhead } from './cockpit-fit.mjs';
 import {
   bar,
@@ -15,6 +16,7 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
+import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -906,7 +908,7 @@ export function buildMiG29A(s) {
     d.rod([side * 1.7, 2.12, -4.1], [side * 1.7, 2.12, -4.5], 0.007, metal);
   }
   d.finish();
-  const { stations: controlStations, ...interior } = mig29Cockpit(root, { metal, glass });
+  const { stations: controlStations, hud, ...interior } = mig29Cockpit(root, { metal, glass });
   Object.assign(interior.derived, {
     tailPitch: { op: 'multiply', args: ['pitchInput', 0.29] },
     tailRoll: { op: 'multiply', args: ['rollInput', 0.13] },
@@ -928,6 +930,7 @@ export function buildMiG29A(s) {
       ailerons: [],
       animation: { bindings },
       interior,
+      hud,
     },
     modelSignals: {
       sources: interior.sources,
@@ -1225,24 +1228,48 @@ function mig29Cockpit(root, m) {
       [side, 0, 0],
     );
   d.box([0.21, 0.02, 0.13], [-0.235, 2.765, z - 0.09], trim);
-  // HUD projector, large curved-top combiner and the offset control box.
+  // ILS-31 HUD (Ukrainian Air Force in-flight frames from the seat, CC BY 4.0): one glass a little
+  // wider than tall, about 21° by 19° from the eye, between heavy lattice side frames under a wide
+  // curved black hood that droops past the frames. The projector's round lens shows below the
+  // glass. The offset control box stands in the windscreen beside it.
   const hud = group(cabin, 'MiG29-HUD', [0, 2.73, 5.04]),
     hd = detailKit(hud, hud.name);
   hud.rotation.x = -0.14;
   const hp = [
-    [-0.13, 0, 0],
-    [-0.15, 0.3, 0],
-    [-0.12, 0.37, 0],
-    [0, 0.39, 0],
-    [0.12, 0.37, 0],
-    [0.15, 0.3, 0],
-    [0.13, 0, 0],
+    [-0.145, 0.09, 0],
+    [-0.165, 0.11, 0],
+    [-0.165, 0.37, 0],
+    [-0.145, 0.39, 0],
+    [0.145, 0.39, 0],
+    [0.165, 0.37, 0],
+    [0.165, 0.11, 0],
+    [0.145, 0.09, 0],
   ];
   sheet(hd, hp, m.glass, [0, 0, -1]);
-  outline(hd, hp, 0.007, trim);
+  const hudOutline = [hud, hp];
+  outline(hd, hp, 0.006, trim);
   hd.box([0.27, 0.09, 0.28], [0, -0.04, 0.13], trim);
-  for (const side of [-1, 1])
-    hd.rod([side * 0.14, -0.035, 0.04], [side * 0.15, 0.31, 0], 0.011, trim);
+  hd.add(
+    new T.CylinderGeometry(0.105, 0.105, 0.012, 32),
+    mat('MiG29-HUD-lens', '#2f4a40', { metalness: 0.3, roughness: 0.25 }),
+    [0, 0.011, 0.07],
+  );
+  for (const side of [-1, 1]) {
+    hd.rod([side * 0.175, -0.035, 0.04], [side * 0.175, 0.385, 0], 0.013, trim);
+    hd.rod([side * 0.2, -0.035, 0.06], [side * 0.19, 0.33, 0.01], 0.008, trim);
+    hd.rod([side * 0.175, 0.0, 0.035], [side * 0.195, 0.2, 0.03], 0.006, trim);
+  }
+  // The hood: a thick black band arching over the glass, its ends drooping outside the frames.
+  outline(
+    hd,
+    Array.from({ length: 13 }, (_, i) => {
+      const x = -0.25 + (i / 12) * 0.5;
+      return [x, 0.335 + 0.075 * Math.cos((x / 0.25) * (Math.PI / 2)) ** 0.6, -0.005];
+    }),
+    0.022,
+    trim,
+    false,
+  );
   hd.finish();
   // The photographs put this box in the windscreen beside the right combiner post, on a bracket.
   d.box([0.13, 0.18, 0.07], [-0.24, 2.9, z + 0.125], trim);
@@ -1479,7 +1506,14 @@ function mig29Cockpit(root, m) {
       labelAt: [0, -0.045, -0.002],
     },
   ];
-  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    sources,
+    derived,
+    bindings,
+    stations,
+    hud: hudSpec(...hudOutline, { profile: 'soviet', field: [20, 18], center: -5.1 }),
+  };
 }
 
 /** MiG-29 control stick (RUS): a rubber boot, a raked shaft and the Soviet grip: a textured round

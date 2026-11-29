@@ -183,11 +183,41 @@ catalog recognizes, every branch shows one display name instead: the catalog's f
 alias the map wrote in another script (マクドナルド). The catalog contains real company names,
 aliases and stable source IDs to recognize those records and to choose that name.
 
-The name is set in Molen's own lettering, never a brand typeface: Overpass, Molen Sign Serif and,
-for Kyoto, Molen Sign Gothic JP (see §2 and the glyph pack's notice). It stands on a plain plate,
-with an optional plain accent band. A recognized chain's plate, letter and band colors are
-source-inspired palettes taken from its descriptor sign; every other place takes a look from a
-small curated family by category. A named sign carries no emblem, mark or logo-shaped geometry.
+The name is set in Molen's own lettering, never a brand typeface: the ten open-licensed faces of
+the Earth sign atlas (Overpass, Molen Sign Serif and the display faces listed under "Lettering
+fonts" below) and, for Kyoto, Molen Sign Gothic JP (see §2 and the glyph pack's notice). It stands
+on a plain board (flat, framed, cased or round-ended) or as letters on the fascia, with an
+optional plain accent band. A recognized chain's plate, letter and band colors are source-inspired
+palettes taken from its descriptor sign; every other place takes a palette, a lettering and a
+style from a curated family by category, each chosen by a hash of its name.
+
+A sign for a place the catalog does not recognize may also show one of Molen's own generic
+pictograms (`scripts/sign-icons.mjs`: a burger, a cup, a book, scissors) where a word of its
+mapped name or its mapped class calls for one, beside the name or on a small projecting board.
+They are category pictograms drawn for this project, chosen by the word and not by the business:
+none depicts or is derived from any company's mark. A recognized chain's sign shows no pictogram,
+and no sign carries an emblem, mark or logo-shaped geometry of the business it names. The cross
+pictogram is never drawn red on a light plate, which would be the protected red cross emblem;
+there it is drawn green.
+
+Free-standing boards by the road (billboards, poster boards, a shop's own pole sign) follow the
+same rules, set out in `content/earth/businesses/signage.json` and
+`content/earth/businesses/advertisers.json`:
+
+- A board for a real mapped place shows its name in the same look as its storefront sign, and
+  under it only facts read from the map: the street it is on, how far it is and which way. It
+  never carries a slogan, an offer, a telephone number or any other claim about the business.
+  A shop's own pole sign shows its name and nothing else.
+- Every other board is a fiction: an invented advertiser whose name is built from the
+  publisher's own marks (Bendy, Molen, Qualla) and names no real business, a generic offer with
+  no name at all, an empty board or a picture. An invented name that the map gives a place in the
+  same tile is not shown.
+- Telephone numbers appear only on those fictional boards, and only from ranges a regulator sets
+  aside for films and fiction: NANP 555-0100 to 555-0199, ARCEP's numbers for audiovisual works
+  (01 99 00), and the Bundesnetzagentur's Berlin drama numbers (030 23125). Each range's source is
+  cited in the signage document. A region without a range checked at its source shows no numbers.
+  No board carries a web address.
+- With `signNames: 'generic'`, no board is built at all.
 
 The descriptor models remain for places without a name and for hosts that ask for generic signs:
 `mart_store`, `taco_place`, `electronics_store`, `hardware_store` and the rest, whose filenames,
@@ -283,6 +313,9 @@ avoid any operator association can replace a type's `livery` component with its 
 >
 > Storefront signs set mapped names in Molen's own lettering on plain plates, with no source logo,
 > emblem, wordmark or brand typeface; signs without a name use generic text and initial emblems.
+> A roadside board names a real place only with facts from the map (its street, distance and
+> direction); slogans and telephone numbers appear only on invented advertisers named from the
+> publisher's own marks, and numbers only from ranges regulators reserve for fiction.
 > The generated vehicle geometry uses plain badges and fictional plates, not maker emblems or
 > lettering. Aircraft liveries follow real operators' paint schemes: military liveries carry
 > national insignia, titles, codes and unit art redrawn as original vector art, and civil
@@ -496,11 +529,27 @@ WorldCover vintage in §1 and the image model version in §5.
 The Earth content pack includes compiled outline subsets of Overpass and Overpass Mono
 (copyright 2021 The Overpass Project Authors), and Molen Sign Serif, derived from Libre
 Baskerville (copyright 2012 The Libre Baskerville Project Authors), and a distance-field glyph
-atlas of Overpass and Molen Sign Serif for storefront signs (`signs.glyphs.*`). These font assets
-are licensed under SIL OFL 1.1, independently of the engine's MIT license. Full license texts,
-pinned source revisions and generation hashes accompany the assets in `content/earth/fonts/`.
-Original TTF inputs are in `content/earth/source/fonts/`. No font binaries are shipped in npm
-library packages.
+atlas for storefront signs (`signs.glyphs.*`). The atlas holds Overpass and Molen Sign Serif and
+seven display faces that exist only as distance fields in it:
+
+- Pacifico (copyright 2018 The Pacifico Project Authors);
+- Anton (copyright 2020 The Anton Project Authors);
+- Caveat Brush (copyright 2015 Google Inc.);
+- Poppins SemiBold (copyright 2020 The Poppins Project Authors);
+- Molen Sign Slab, rasterized from Alfa Slab One (copyright 2016 The Alfa Slab One Project
+  Authors, reserved font name "Alfa Slab");
+- Molen Sign Round, rasterized from Lilita One (copyright 2011 Juan Montoreano, reserved font
+  name "Lilita");
+- Molen Sign Display, rasterized from Abril Fatface (copyright 2011 TypeTogether, reserved font
+  names "Abril" and "Abril Fatface").
+
+The last three carry names of Molen's own because their licenses reserve the originals. The
+atlas's pictogram face ("Molen Sign Icons") is Molen's own work under MIT, drawn by
+`scripts/sign-icons.mjs`. These font assets are licensed under SIL OFL 1.1, independently of the
+engine's MIT license. Full license texts, pinned source revisions and generation hashes accompany
+the assets in `content/earth/fonts/`. Original TTF inputs are in `content/earth/source/fonts/` and,
+for the seven display faces, `content/earth/source/sign-fonts/`. No font binaries are shipped in
+npm library packages.
 
 The entities pack's models and liveries carry lettering outlined from Overpass, Overpass Mono
 and Jost (copyright 2020 The Jost Project Authors), also under SIL OFL 1.1. This covers exterior

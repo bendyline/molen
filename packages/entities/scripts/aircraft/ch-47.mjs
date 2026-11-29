@@ -852,6 +852,7 @@ function cockpit(root, m, rings) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'CH47-cockpit'),
     bindings = [],
+    derived = {},
     face = mat('CH47-panel', '#51564f'),
     seat = mat('CH47-seat', '#4f564a'),
     belt = mat('CH47-harness', '#b5b5a2'),
@@ -965,7 +966,19 @@ function cockpit(root, m, rings) {
             d.ivory,
           );
         }
-    } else glassDisplay(d, x, y, z - 0.023, w, h, kind);
+    } else
+      glassDisplay(
+        d,
+        x,
+        y,
+        z - 0.023,
+        w,
+        h,
+        kind,
+        kind === 'attitude'
+          ? { parent: cabin, name: `CH47-pfd-${u}`, bindings, derived }
+          : undefined,
+      );
     for (const side of [-1, 1]) {
       for (let i = 0; i < 8; i++)
         d.box(
@@ -981,15 +994,14 @@ function cockpit(root, m, rings) {
         );
     }
     pt.knob(x - w * 0.55, y - h * 0.57, z - 0.053, 0.012);
-    if (kind === 'attitude') {
-      const g = group(cabin, `CH47-horizon-${u}`, [x, y + 0.035, z - 0.07]),
-        dd = detailKit(g, 'horizon');
-      dd.box([0.05, 0.0015, 0.001], [0, 0, 0], dd.amber);
-      dd.finish();
-      bindings.push({ node: g.name, source: 'roll', property: 'rotation', axis: 'z', scale: -1 });
-    }
   }
-  for (const u of [786, 979]) glassDisplay(d, px(u), py(850), z - 0.026, 0.058, 0.06, 'attitude');
+  for (const u of [786, 979])
+    glassDisplay(d, px(u), py(850), z - 0.026, 0.058, 0.06, 'attitude', {
+      parent: cabin,
+      name: `CH47-standby-${u}`,
+      bindings,
+      derived,
+    });
   pt.gauge(px(979), py(916), z - 0.02, 0.034, undefined, false);
   pt.knob(px(979), py(980), z - 0.04, 0.014);
   // Engine fire T-handles at the head of the centre panel (Army cockpit photograph): a plate in a
@@ -1269,7 +1281,7 @@ function cockpit(root, m, rings) {
     };
   }
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  return { nodes: ['cockpit'], bindings, derived };
 }
 
 /** Index of the +X side's upper corner in `section` rings (its mirror is ring length - 5). */

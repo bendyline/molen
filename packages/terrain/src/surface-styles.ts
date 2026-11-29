@@ -145,6 +145,11 @@ export interface TerrainSurfaceDetails {
   railElectrification?: TerrainRailElectrification;
   /** Override the style's heavy-rail gauge, meters. */
   railGauge?: number;
+  /**
+   * How mapped monorail lines are drawn: `bridge` (default) as rail bridges and track beds, as
+   * any light railway; `host` leaves them out for a host that draws the guideway beams itself.
+   */
+  monorails?: 'bridge' | 'host';
   /** Fraction of valid parking bays occupied, [0,1], default 0.7. */
   parkingOccupancy?: number;
   /** Fixture and car count limit per tile, default 160. */

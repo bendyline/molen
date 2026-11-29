@@ -71,6 +71,8 @@
       #hud-toggle { display: none; }
       :focus-visible { outline: 3px solid #bde5c8; outline-offset: 3px; }
       #view:focus-visible { outline-offset: -4px; }
+      /* Darkened by the portals (src/main.ts) while a landmark's lift carries the walker. */
+      #portal-shade { position: fixed; inset: 0; background: #000; opacity: 0; visibility: hidden; pointer-events: none; }
       #hud { max-height: calc(100vh - 60px); }
       #navigation { display: flex; gap: 7px; margin: 10px 0 0; padding: 0; border: 0; pointer-events: auto; }
       #navigation-status { margin: 7px 0 0; color: #bde5c8; font-size: 12px; }
@@ -174,6 +176,7 @@
     <main>
     <h1 id="mobile-title">World explorer</h1>
     <canvas id="view" tabindex="0" aria-label="World view" aria-describedby="help"></canvas>
+    <div id="portal-shade" aria-hidden="true"></div>
     <button id="hud-toggle" type="button" aria-controls="hud" aria-expanded="false">Show controls</button>
     <aside id="hud">
       <div id="hud-titlebar">
@@ -339,6 +342,7 @@
         <button type="button" data-train="freight" title="Drive a freight train on the nearest railway">Drive freight</button>
         <button type="button" data-train="commuter" title="Drive a commuter train on the nearest railway">Drive commuter</button>
         <button type="button" data-train="ride" title="Ride a commuter train on the nearest railway">Ride commuter</button>
+        <button type="button" data-train="monorail" title="Ride the nearest monorail (or walk up to a monorail station: a train waits at the platform)">Ride monorail</button>
       </fieldset>
       <pre id="status"></pre>
       <details>

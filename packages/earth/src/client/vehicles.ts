@@ -282,10 +282,12 @@ export class EarthVehicles {
   private disposed = false;
   // Cars move fast and only ever meet geometry near road level: a wider neighborhood rebuilt every
   // 12 m, a vertical band around the car, and 5 Hz rescans keep the tree cheap at speed. Shrubs,
-  // hedges and saplings are driven through (`ignoreSoft`): a kerbside bush wrecked a car.
+  // hedges and saplings are driven through (`ignoreSoft`): a kerbside bush wrecked a car. A tree
+  // is only its trunk (`ignoreBranches`): a branch over the kerb stopped a car dead in the road.
   private readonly collision = new WalkCollision({
     ignoreVehicles: true,
     ignoreSoft: true,
+    ignoreBranches: true,
     radius: 32,
     rebuildDistance: 12,
     verticalRadius: 24,
@@ -841,12 +843,16 @@ export class EarthVehicles {
       if (id === vehicle) continue;
       if (person.intersectsOBB(this.vehicleBox(t.pos, state.yaw, v.spec))) return false;
     }
-    // Exit paths cannot pass through a wall to the other side of it.
+    // Exit paths cannot pass through a wall to the other side of it. A boat's deck and a rail
+    // car's floor stand above the vehicle's origin (a monorail's high over its beam), so the
+    // path is looked along at the exit's own height, over a platform's edge.
     const t = this.world.get(vehicle, Transform);
     if (t) {
+      const level =
+        this.isBoat(vehicle) || this.world.get(vehicle, Vehicle)?.spec.rail !== undefined;
       const from = new THREE.Vector3(
         t.pos[0] - this.collision.origin.x,
-        (this.isBoat(vehicle) ? pos[1] : t.pos[1]) + 0.8,
+        (level ? pos[1] : t.pos[1]) + 0.8,
         t.pos[2] - this.collision.origin.z,
       );
       const to = start.clone();
@@ -1317,8 +1323,14 @@ export class EarthVehicles {
     return true;
   }
   /**
-   * The seat a viewer takes in `id`: its driver's seat while free, else the free passenger seat
-   * nearest `position` (or the first). Undefined when every seat is taken.
+   * Vehicles a viewer boards as a passenger whenever a passenger seat is free, such as a
+   * monorail's cars: their driver's seat is for the engineer.
+   */
+  readonly passengerFirst: Set<string> = new Set();
+  /**
+   * The seat a viewer takes in `id`: its driver's seat while free (a passenger seat first for
+   * {@link passengerFirst} vehicles), else the free passenger seat nearest `position` (or the
+   * first). Undefined when every seat is taken.
    */
   freeSeat(id: string, position?: readonly number[]): string | undefined {
     const mount = this.world.get(id, Mountable) ?? this.trafficParts(id)?.mount;
@@ -1327,8 +1339,15 @@ export class EarthVehicles {
     for (const [, mounted] of this.world.query(Mounted))
       if (mounted.vehicle === id) taken.add(mounted.seat);
     const free = mount.seats.filter((seat) => !taken.has(seat.id));
-    const driver = free.find((seat) => seat.role === 'driver');
+    const driver =
+      this.passengerFirst.has(id) && free.some((seat) => seat.role === 'passenger')
+        ? undefined
+        : free.find((seat) => seat.role === 'driver');
     if (driver) return driver.id;
+    if (this.passengerFirst.has(id)) {
+      const passengers = free.filter((seat) => seat.role === 'passenger');
+      if (passengers.length) free.splice(0, free.length, ...passengers);
+    }
     const t = this.world.get(id, Transform);
     if (!position || !t) return free[0]?.id;
     const distance = (point: [number, number, number]): number => {
@@ -1825,6 +1844,38 @@ export class EarthVehicles {
         return hit ? hit.distance : undefined;
       },
     });
+  }
+  /**
+   * The driven vehicle or boat as a camera outside it needs it (the Earth view's flyby): its base
+   * pose, its velocity in m/s along its heading (backward in reverse, so a camera waits behind
+   * it) and its size.
+   */
+  flybySubject():
+    | {
+        id: string;
+        transform: { pos: [number, number, number]; rot: [number, number, number, number] };
+        velocity: [number, number, number];
+        size: { length: number; span: number; height: number };
+      }
+    | undefined {
+    const id = this.mountedId;
+    if (!id) return undefined;
+    const transform = this.world.get(id, Transform),
+      vehicle = this.data(id);
+    if (!transform || !vehicle) return undefined;
+    // Local +Z is forward.
+    const [x, y, z, w] = transform.rot;
+    const speed = this.speed;
+    return {
+      id,
+      transform,
+      velocity: [
+        2 * (x * z + w * y) * speed,
+        2 * (y * z - w * x) * speed,
+        (1 - 2 * (x * x + y * y)) * speed,
+      ],
+      size: { length: vehicle.spec.length, span: vehicle.spec.width, height: vehicle.spec.height },
+    };
   }
   /** A vehicle's or boat's entity type id, e.g. `molen.entities.vehicle.sedan`. */
   typeOf(id: string): string | undefined {

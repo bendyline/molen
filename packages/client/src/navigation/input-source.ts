@@ -2,7 +2,7 @@
 // through an InputMap (named actions), plus pointer gestures from a NavigationPointer. Controllers
 // consume the resulting plain `NavigationInput`, so hosts, tests and agents can also synthesize it.
 
-import type { InputProfile } from '@bendyline/molen-schema';
+import { AIRCRAFT_LIGHT_ACTUATORS, type InputProfile } from '@bendyline/molen-schema';
 import { type InputGamepad, InputMap } from '../input';
 import {
   type NavigationGestures,
@@ -139,6 +139,14 @@ const ACTUATOR_KEYS: Readonly<Record<string, string>> = {
 const ACTUATOR_BINDINGS: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(ACTUATOR_KEYS).map(([key, name]) => [key, `nav-actuator-${name}`]),
 );
+/**
+ * Every mechanism with a `nav-actuator-<name>` action: the keyed ones above, and an aircraft's
+ * light switches, which only the landing lights have a key for (L, in the pilot profile) and the
+ * rest wait on the controls screen for a key or button the player chooses.
+ */
+const ACTUATOR_ACTIONS: readonly string[] = [
+  ...new Set([...Object.values(ACTUATOR_KEYS), ...Object.values(AIRCRAFT_LIGHT_ACTUATORS)]),
+];
 
 const A = NAVIGATION_ACTIONS;
 const MOVE_KEYS: Record<string, string> = {
@@ -177,9 +185,11 @@ const STICKS: NonNullable<InputProfile['axes']> = [
  * a stopped vehicle; H (or a gamepad's B) sounds the horn while held. Pilot flies an aircraft: W/S (or ↑/↓) pitch the nose down/up, A/D (or ←/→)
  * bank, Q/E work the rudder or pedals, Z/C (or −/=, numpad −/+, Page Down/Up) lower and raise
  * throttle or collective, and Ctrl stays free for browser shortcuts such as Ctrl+W and for a
- * host's own chords. I toggles the engine, G the gear, F the flaps, M a helicopter's cyclic
- * between assisted and direct, Backspace recovers after an impact, Space brakes, V switches
- * the view and R leaves. T toggles travel boost in walk, drive and pilot. Hosts may replace
+ * host's own chords. I toggles the engine, G the gear, F the flaps, L the landing and taxi
+ * lights, M a helicopter's cyclic between assisted and direct, Backspace recovers after an
+ * impact, Space brakes, V switches the view and R leaves. In a car L is the headlights. The
+ * other light switches have actions (`nav-actuator-navLights`, ...) but no default key. T
+ * toggles travel boost in walk, drive and pilot. Hosts may replace
  * any profile through `InputMap.defineProfile`.
  */
 export function navigationInputProfiles(): Record<NavigationProfileName, InputProfile> {
@@ -212,6 +222,8 @@ export function navigationInputProfiles(): Record<NavigationProfileName, InputPr
   const pilot: InputProfile = {
     bindings: {
       ...ACTUATOR_BINDINGS,
+      // An aircraft's L is its landing lights (the taxi lights follow them), not headlights.
+      KeyL: `nav-actuator-${AIRCRAFT_LIGHT_ACTUATORS.landing}`,
       KeyW: A.forward,
       ArrowUp: A.forward,
       KeyS: A.back,
@@ -448,7 +460,7 @@ export class NavigationInputSource {
     this.lookSpeed = options.gamepadLookSpeed ?? 900;
     this.profile = options.profile ?? 'orbit';
     this.unsubscribe = [
-      ...Object.values(ACTUATOR_KEYS).map((name) =>
+      ...ACTUATOR_ACTIONS.map((name) =>
         this.map.onPress(`nav-actuator-${name}`, () => {
           this.actuatorPresses[name] = (this.actuatorPresses[name] ?? 0) + 1;
         }),

@@ -697,6 +697,61 @@ describe('road grading across tiles', () => {
     expect(westDeck.bridgeApproachProfile?.[0]?.anchor).toBe(1);
   });
 
+  it('leaves a monorail the host draws out of the grading, its street graded as before', async () => {
+    const heights = heightsFor((): number => 3);
+    const monorail = { class: 'rail', subclass: 'monorail', width: 3 };
+    // A monorail on a bridge over a street, ending at grade in a station.
+    const tiles = {
+      '3/3': [
+        way(
+          [
+            [0.1, 0.5],
+            [0.6, 0.5],
+          ],
+          { ...monorail, bridge: true },
+        ),
+        way(
+          [
+            [0.6, 0.5],
+            [0.8, 0.5],
+          ],
+          monorail,
+        ),
+        way(
+          [
+            [0.3, 0],
+            [0.3, 1],
+          ],
+          { class: 'highway', subclass: 'motorway' },
+        ),
+      ],
+    };
+    const graded = async (monorails?: 'host') => {
+      const grading = createTerrainRoadGrading({
+        features: featuresFor(tiles),
+        heights,
+        ...(monorails ? { monorails } : {}),
+      });
+      const tile = tileOf(tiles['3/3']);
+      const address = { level: 3, x: 3, z: 3 };
+      return {
+        tile,
+        result: await grading.gradeTile(tile, {
+          address,
+          pyramid,
+          signal: new AbortController().signal,
+        }),
+      };
+    };
+    const drawn = await graded();
+    expect(drawn.result.transportation[1]?.bridgeApproachProfile?.length).toBeGreaterThan(0);
+    const host = await graded('host');
+    // Nothing of the monorail is graded: no deck, no approach climbing out of the station.
+    for (const feature of host.result.transportation.slice(0, 2))
+      expect(feature.bridgeApproachProfile).toBeUndefined();
+    expect(host.result.transportation[2]?.bridgeApproachProfile).toBeUndefined();
+  });
+
   it('keeps a raised road level where it doubles back near a tile edge', async () => {
     const heights = heightsFor(() => 0);
     // A deck over a street lands on a road that runs east, turns back 20 m short of the next

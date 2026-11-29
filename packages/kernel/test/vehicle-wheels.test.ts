@@ -656,6 +656,78 @@ describe('each wheel on its own road', () => {
     expect(hillside).toBeLessThan(level + 0.04);
   });
 
+  it('rolls up a curb at walking pace on its wheels, without being thrown off it', () => {
+    // A 15 cm curb, met square and at 30 degrees (one wheel at a time), at 1 to 3 m/s. Held to
+    // the tire's own rate, the wheel rose onto it as fast at 1 m/s as at 20 km/h, its strut
+    // closed solid, and the car left the road heaving up at nearly 2 m/s.
+    for (const across of [0, Math.tan(Math.PI / 3)])
+      for (const speed of [1, 2, 3]) {
+        const curb: VehicleEnvironment = {
+          groundHeight: (x, z) => (z - 20 - across * x > 0 ? 0.15 : 0),
+        };
+        let heave = 0;
+        let slowest = speed;
+        const end = drive(30 / speed, holding(speed), rolling(speed), sedan, curb, (result) => {
+          expect(result.state.freeBody).toBeUndefined();
+          heave = Math.max(heave, result.state.bodyHeaveRate ?? 0);
+          slowest = Math.min(slowest, result.state.speed);
+        });
+        // Up onto it with a jolt the springs take, and on at the speed it came.
+        expect(heave).toBeGreaterThan(0.2);
+        expect(heave).toBeLessThan(1.2);
+        expect(slowest).toBeGreaterThan(0.8 * speed);
+        expect(end.transform.pos[2]).toBeGreaterThan(24);
+        expect(end.transform.pos[1]).toBeCloseTo(0.15, 1);
+      }
+  });
+
+  it('pulls up an edge from a standstill on its tires, taller than its step limit, but not a wall', () => {
+    // A pickup parked with its front tires 0.6 m short of an edge: 28 cm, as between a lawn or
+    // a planting strip and the graded street beside it, then 45 cm, a wall at its axles. Its
+    // tires meet the edge as the host reports it, a sphere against the corner of the step.
+    // Held to the pickup's 18 cm step limit, the tire met the 28 cm edge as a wall at any
+    // throttle.
+    const pickup = molenVehicle('molen.entities.vehicle.chevrolet_silverado_1500_2025').spec;
+    const front = Math.max(...(pickup.collisionParts ?? []).map((part) => part.center[2]));
+    const edge = front + 0.6;
+    const step = (height: number): VehicleEnvironment => ({
+      groundHeight: (_x, z) => (z > edge ? height : 0),
+      contacts: (probes) =>
+        probes.flatMap((probe) => {
+          const [x, y, z] = probe.center;
+          // The step's nearest point to the probe's center.
+          const dz = z - Math.max(z, edge);
+          const dy = y - Math.min(y, height);
+          const d = Math.hypot(dz, dy);
+          if (d >= probe.radius || d < 1e-9) return [];
+          const normal: [number, number, number] = [0, dy / d, dz / d];
+          return [
+            {
+              part: probe.part,
+              point: [x, y - normal[1] * probe.radius, z - normal[2] * probe.radius],
+              normal,
+              depth: probe.radius - d,
+            },
+          ];
+        }),
+    });
+    // Pulled up at walking pace.
+    const pull = holding(1.5);
+    let free = 0;
+    let heave = 0;
+    const up = drive(8, pull, rolling(0), pickup, step(0.28), (result) => {
+      if (result.state.freeBody) free++;
+      heave = Math.max(heave, result.state.bodyHeaveRate ?? 0);
+    });
+    expect(free).toBe(0);
+    expect(heave).toBeLessThan(1.5);
+    expect(up.transform.pos[2]).toBeGreaterThan(edge + pickup.wheelbase);
+    expect(up.transform.pos[1]).toBeCloseTo(0.28, 1);
+    const wall = drive(8, pull, rolling(0), pickup, step(0.45));
+    expect(wall.transform.pos[2]).toBeLessThan(edge - front + 0.1);
+    expect(wall.transform.pos[1]).toBeCloseTo(0, 1);
+  });
+
   it('is carried by the road once a strut is closed solid, and opens it again slowly', () => {
     // The foot of a 17 degree ramp, met at 25 m/s: far more than the struts can take up.
     const env: VehicleEnvironment = {

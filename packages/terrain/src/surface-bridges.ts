@@ -83,6 +83,34 @@ export function bridgeDeckProfile(
   );
 }
 
+/** How deep a bridge's slab reaches below its surface, meters. */
+export function bridgeDeckDepth(road: SurfaceRoad): number {
+  return road.kind === 'path' ? 0.45 : 1.1;
+}
+
+/** Half the width of a bridge's slab, barriers included, for a road with `shoulder` meters. */
+export function bridgeDeckHalfWidth(road: SurfaceRoad, shoulder = 0.2): number {
+  return road.width / 2 + shoulder + 0.2;
+}
+
+/** Half the width between a raised approach's retaining walls, for a road with `shoulder` meters. */
+function approachWallHalfWidth(road: SurfaceRoad, shoulder: number): number {
+  return Math.max(0.3, road.width / 2 + shoulder - 0.05);
+}
+
+/** The parapet along the top of a tall retaining wall: a rail beside a footpath, else concrete. */
+function approachGuard(road: SurfaceRoad): { width: number; height: number } {
+  return road.kind === 'path' ? { width: 0.1, height: 1.1 } : { width: 0.3, height: 0.9 };
+}
+
+/**
+ * Half the width of a raised approach's retaining volume with its parapets, for a road with
+ * `shoulder` meters: everything under the ramp, down to the ground, is solid.
+ */
+export function approachSupportHalfWidth(road: SurfaceRoad, shoulder = 0): number {
+  return approachWallHalfWidth(road, shoulder) + approachGuard(road).width;
+}
+
 export function appendBridgeStructure(
   builder: TerrainSurfaceMeshBuilder,
   road: SurfaceRoad,
@@ -90,7 +118,8 @@ export function appendBridgeStructure(
   sampleSpacing = 6,
   options: {
     shoulder?: number;
-    covered?: (x: number, z: number) => boolean;
+    /** Whether the barrier opens at a point (`dx`, `dz`: the deck's direction there). */
+    covered?: (x: number, z: number, dx: number, dz: number) => boolean;
     supportBlocked?: (x: number, z: number) => boolean;
   } = {},
 ): void {
@@ -100,8 +129,8 @@ export function appendBridgeStructure(
   if (road.path.length < 2 && road.feature.bridgeConnections?.length) return;
   const concrete = new THREE.Color('#9b9c94');
   const rail = new THREE.Color('#bfc1b8');
-  const thickness = road.kind === 'path' ? 0.45 : 1.1;
-  const width = road.width + 2 * (options.shoulder ?? 0.2) + 0.4;
+  const thickness = bridgeDeckDepth(road);
+  const width = bridgeDeckHalfWidth(road, options.shoulder) * 2;
   const point = (d: number, offset: number, y: number): [number, number, number] => {
     const p = sampleTerrainLine(road.path, d, offset);
     return [p.x, heightAt(p.x, p.z) + y, p.z];
@@ -165,7 +194,7 @@ export function appendBridgeStructure(
           end: next,
           clear: ![d, (d + next) / 2, next].some((station) => {
             const p = sampleTerrainLine(road.path, station, offset);
-            return options.covered?.(p.x, p.z);
+            return options.covered?.(p.x, p.z, p.dx, p.dz);
           }),
         });
       }
@@ -233,7 +262,7 @@ const PARAPET_PIECE = 6;
  * A lifted ground approach needs a retaining volume, not a road floating above its bank, and
  * where that wall is tall enough to fall from, a parapet along its top: 0.9 m of concrete
  * beside a road, a 1.1 m rail beside a footpath. `parapet.covered` opens it where another
- * carriageway joins at the same height.
+ * carriageway or a footpath joins at the same height.
  */
 export function appendBridgeApproachSupport(
   builder: TerrainSurfaceMeshBuilder,
@@ -241,12 +270,12 @@ export function appendBridgeApproachSupport(
   heightAt: (x: number, z: number) => number,
   sampleSpacing = 2,
   shoulder = 0,
-  parapet?: { covered?: (x: number, z: number) => boolean },
+  parapet?: { covered?: (x: number, z: number, dx: number, dz: number) => boolean },
 ): void {
   const stone = new THREE.Color('#aaa79c');
   const rail = new THREE.Color('#bfc1b8');
-  const halfWidth = Math.max(0.3, road.width / 2 + shoulder - 0.05);
-  const guard = road.kind === 'path' ? { width: 0.1, height: 1.1 } : { width: 0.3, height: 0.9 };
+  const halfWidth = approachWallHalfWidth(road, shoulder);
+  const guard = approachGuard(road);
   /**
    * Where each side has a parapet, found per sample. Each unbroken stretch is drawn afterwards as
    * one rail, in pieces of up to PARAPET_PIECE meters (a piece per 2 m sample made parapets most
@@ -300,7 +329,7 @@ export function appendBridgeApproachSupport(
           !tall ||
           [d, (d + next) / 2, next].some((station) => {
             const p = sampleTerrainLine(road.path, station, outer);
-            return parapet.covered?.(p.x, p.z) === true;
+            return parapet.covered?.(p.x, p.z, p.dx, p.dz) === true;
           });
         guarded[side]?.push({ start: d, end: next, clear: !open });
       }

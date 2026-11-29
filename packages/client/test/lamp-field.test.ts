@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import {
   injectLampField,
+  LAMP_FIELD_BEAM_VECTORS,
   LAMP_FIELD_CELL_TEXELS,
   LAMP_FIELD_CELLS,
   LAMP_FIELD_MAX_BEAMS,
@@ -68,6 +69,38 @@ function lampLight(
   );
   const facing = Math.max(0, normal.dot(to)) / Math.max(distance, 0.01);
   return lamp[3] * facing * falloff(distance, reach) * (1 - smoothstep(fade.x, fade.y, away));
+}
+
+/** The shader's beam sum (LAMP_FIELD_GLSL), linear RGB, read from the uniforms as it reads them. */
+function beamLight(
+  field: LampField,
+  local: THREE.Vector3,
+  normal: THREE.Vector3,
+): [number, number, number] {
+  const slots = field.uniforms.molenLampBeams.value;
+  const light: [number, number, number] = [0, 0, 0];
+  for (let b = 0; b < LAMP_FIELD_MAX_BEAMS; b++) {
+    const beam = slots[b * LAMP_FIELD_BEAM_VECTORS] as THREE.Vector4;
+    if (beam.w <= 0) break;
+    const axis = slots[b * LAMP_FIELD_BEAM_VECTORS + 1] as THREE.Vector4;
+    const tint = slots[b * LAMP_FIELD_BEAM_VECTORS + 2] as THREE.Vector4;
+    const to = new THREE.Vector3(beam.x, beam.y, beam.z).sub(local);
+    const d2 = to.lengthSq();
+    if (d2 >= tint.w * tint.w) continue;
+    const inverse = 1 / Math.sqrt(Math.max(d2, 0.0001));
+    const cone =
+      axis.w <= -1
+        ? 1
+        : smoothstep(axis.w, 1, -to.dot(new THREE.Vector3(axis.x, axis.y, axis.z)) * inverse);
+    const facing = Math.max(0, normal.dot(to)) * inverse;
+    const ratio = d2 / (tint.w * tint.w);
+    const window = Math.max(0, Math.min(1, 1 - ratio * ratio));
+    const fall = (window * window) / Math.max(d2, beam.w * beam.w);
+    light[0] += tint.x * cone * facing * fall;
+    light[1] += tint.y * cone * facing * fall;
+    light[2] += tint.z * cone * facing * fall;
+  }
+  return light;
 }
 
 const litShader = (
@@ -207,17 +240,82 @@ describe('lamp field', () => {
     });
     field.setBeams([beam(101), beam(102, 0), beam(103)]);
     const slots = field.uniforms.molenLampBeams.value;
-    expect(slots[0]?.toArray()).toEqual([1, 0.7, 0, 35]);
-    expect(slots[2]?.toArray()).toEqual([3, 0.7, 0, 35]);
-    expect(slots[1]?.length()).toBeCloseTo(Math.hypot(1, 0.5), 9);
-    expect(slots[1]?.w).toBe(0.5);
-    expect(slots[4]?.w).toBe(0);
+    const at = (beam: number, vector: number) => slots[beam * LAMP_FIELD_BEAM_VECTORS + vector];
+    // Position and near distance; direction and cone; colour times candela, and reach.
+    expect(at(0, 0)?.toArray()).toEqual([1, 0.7, 0, 0.1]);
+    expect(at(1, 0)?.toArray()).toEqual([3, 0.7, 0, 0.1]);
+    expect(new THREE.Vector3().fromArray(at(0, 1)?.toArray() ?? []).length()).toBeCloseTo(1, 6);
+    expect(at(0, 1)?.w).toBe(0.5);
+    const color = new THREE.Color('#fff1dc');
+    expect(at(0, 2)?.x).toBeCloseTo(color.r * 35, 6);
+    expect(at(0, 2)?.w).toBe(55);
+    expect(at(2, 0)?.w).toBe(0);
     field.setBeams(Array.from({ length: LAMP_FIELD_MAX_BEAMS + 3 }, (_, i) => beam(100 + i)));
-    expect(slots.filter((slot, i) => i % 2 === 0 && slot.w > 0)).toHaveLength(LAMP_FIELD_MAX_BEAMS);
+    expect(slots.filter((slot, i) => i % LAMP_FIELD_BEAM_VECTORS === 0 && slot.w > 0)).toHaveLength(
+      LAMP_FIELD_MAX_BEAMS,
+    );
     field.clear();
     expect(slots[0]?.w).toBe(0);
     expect(field.uniforms.molenLampAnchor.value.w).toBe(0);
     expect(field.lamps).toBe(0);
+  });
+
+  it('gives each beam its own colour, reach, cone and near distance', () => {
+    const field = new LampField();
+    field.setView({ anchor: [0, 0, 0], eye: [0, 2, 0], focus: [0, 0, 40], intensity: 0 });
+    const up = new THREE.Vector3(0, 1, 0);
+    // A car's low beam as before: the field's colour, 55 m and 60°.
+    field.setBeams([{ position: [0, 0.7, 0], direction: [0, -6, 18], intensity: 35 }]);
+    const ground = new THREE.Vector3(0, 0, 8);
+    const car = beamLight(field, ground, up);
+    const color = new THREE.Color('#fff1dc');
+    const toLamp = new THREE.Vector3(0, 0.7, 0).sub(ground);
+    const d = toLamp.length();
+    const axis = new THREE.Vector3(0, -6, 18).normalize();
+    const expected =
+      35 *
+      smoothstep(0.5, 1, -toLamp.dot(axis) / d) *
+      (Math.max(0, up.dot(toLamp)) / d) *
+      falloff(d, 55);
+    expect(car[0]).toBeCloseTo(color.r * expected, 6);
+    // A red lamp lighting all round, behind it as well as ahead.
+    field.setBeams([
+      {
+        position: [0, 2, 0],
+        direction: [0, 0, 1],
+        intensity: 10,
+        color: [1, 0, 0],
+        reach: 9,
+        cone: -1,
+      },
+    ]);
+    const behind = beamLight(field, new THREE.Vector3(0, 0, -3), up);
+    const ahead = beamLight(field, new THREE.Vector3(0, 0, 3), up);
+    expect(behind[0]).toBeGreaterThan(0);
+    expect(behind[0]).toBeCloseTo(ahead[0], 9);
+    expect(behind[1]).toBe(0);
+    expect(beamLight(field, new THREE.Vector3(0, 0, -9.5), up)[0]).toBe(0);
+    // A landing light stops brightening inside its near distance.
+    field.setBeams([
+      {
+        position: [0, 2, 0],
+        direction: [0, -0.2, 1],
+        intensity: 2600,
+        reach: 420,
+        cone: Math.cos((13 * Math.PI) / 180),
+        near: 22,
+      },
+    ]);
+    const facing = new THREE.Vector3(0, 0, -1);
+    const close = beamLight(field, new THREE.Vector3(0, 1.9, 3), facing)[0];
+    const twenty = beamLight(field, new THREE.Vector3(0, -2, 20), facing)[0];
+    expect(close).toBeLessThan(2600 / 22 ** 2 + 1e-9);
+    expect(twenty).toBeGreaterThan(0);
+    expect(() =>
+      field.setBeams([
+        { position: [0, 0, 0], direction: [0, 0, 1], intensity: 1, reach: 1, near: 2 },
+      ]),
+    ).toThrow(RangeError);
   });
 
   it('adds the light to the direct diffuse of every lit shader kind, and leaves unlit ones', () => {

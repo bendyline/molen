@@ -2,7 +2,12 @@
 // called, what kind of input suits it, and which controller roles it takes in a recommended
 // mapping. Hosts append their own groups.
 
-import type { ControllerRole } from '@bendyline/molen-schema';
+import {
+  AIRCRAFT_LIGHT_ACTUATORS,
+  AIRCRAFT_LIGHT_GROUPS,
+  AIRCRAFT_LIGHT_LABELS,
+  type ControllerRole,
+} from '@bendyline/molen-schema';
 import {
   NAVIGATION_ACTIONS as A,
   NAVIGATION_ENGINE_LEVERS,
@@ -403,8 +408,22 @@ function pilotMode(): ControlMode {
             advanced: true,
           }),
           button(A.cyclic, 'Helicopter cyclic: assisted / direct', ['cyclic']),
-          ...actuators(['speedBrake', 'tailHook', 'canopy', 'wipers', 'headlights']),
+          ...actuators(['speedBrake', 'tailHook', 'canopy', 'wipers']),
         ],
+      },
+      {
+        id: 'lights',
+        label: 'Lights',
+        // The crew works them by flight phase; a switch the pilot uses stays as set until the
+        // engine is shut down.
+        actions: AIRCRAFT_LIGHT_GROUPS.map((group) =>
+          button(
+            `nav-actuator-${AIRCRAFT_LIGHT_ACTUATORS[group]}`,
+            group === 'landing' ? 'Landing and taxi lights' : AIRCRAFT_LIGHT_LABELS[group],
+            undefined,
+            group === 'landing' ? {} : { advanced: true },
+          ),
+        ),
       },
       {
         id: 'view',

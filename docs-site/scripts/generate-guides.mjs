@@ -91,6 +91,7 @@ const GUIDE_ORDER = [
   'game-samples',
   'terrain',
   'earth-view',
+  'earth-staging',
   'worldgen',
   'regional-world',
   'surface-rendering',

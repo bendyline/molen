@@ -32,6 +32,7 @@ import {
   StructureLodStreamer,
   StructureModelLibrary,
   type StructureModelLibraryOptions,
+  type StructurePinLevel,
   type StructureStreamingOptions,
   type StructureStreamingStats,
   type StructureStreamingView,
@@ -85,6 +86,16 @@ export interface EarthWorldgen extends WorldgenSemanticRenderers {
   prepareMaterials(): Promise<void>;
   updateStructures(view: StructureStreamingView): void;
   structureStats(): StructureStreamingStats | undefined;
+  /**
+   * Hold a landmark model at `level` or finer while a viewer stands on it (see
+   * `StructureLodStreamer.pin`); returns the release. Models drawn at one level ignore it.
+   */
+  pinStructure(ref: string, level?: StructurePinLevel): () => void;
+  /**
+   * The detail level drawn now for a landmark model: `closeup` for one drawn at a single level,
+   * undefined while a streamed one has not loaded.
+   */
+  structureLevel(ref: string): 'skyline' | 'district' | 'street' | 'closeup' | undefined;
 }
 
 export interface CreateEarthWorldgenOptions {
@@ -507,6 +518,14 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     environment,
     prepareMaterials,
     updateStructures: (view) => streamingStructures?.update(view),
+    pinStructure: (ref, level) =>
+      streamingStructures !== undefined && isCatalogModel(ref)
+        ? streamingStructures.pin(ref, level)
+        : () => {},
+    structureLevel: (ref) =>
+      streamingStructures !== undefined && isCatalogModel(ref)
+        ? streamingStructures.levelOf(ref)
+        : 'closeup',
     structureStats: () =>
       streamingStructures
         ? { ...streamingStructures.stats(), sharedTextureBytes: materials.textureBytes ?? 0 }

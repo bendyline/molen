@@ -38,6 +38,7 @@ import {
   pointInPolygon,
   polygonBounds,
   renderedGroundSampler,
+  transportKind,
   transportWidth,
   wgs84ToWorld,
   worldToWgs84,
@@ -60,6 +61,7 @@ import {
   type InteriorDoorQuery,
   type InteriorDoorState,
   type InteriorElevatorStop,
+  type InteriorSiteDoor,
   InteriorStreamer,
   type InteriorStreamingOptions,
   type InteriorStreamingStats,
@@ -68,6 +70,7 @@ import {
   type NearPlacementOptions,
   nearPlacementReach,
   PlacementSetGroup,
+  type PreparedModel,
   type ScreenSpaceLodPolicy,
   type StructureModelSource,
   TEXTURED_SURFACE_MEAN,
@@ -85,6 +88,7 @@ import type {
 } from '@bendyline/molen-worldgen/kernel';
 import * as THREE from 'three';
 import { prepareAgricultureTile } from '../kernel/agriculture';
+import { buildingUseOf } from '../kernel/building-use';
 import { coarseBuildingTile } from '../kernel/coarse-buildings';
 import { distantBuildingLooks } from '../kernel/distant-looks';
 import { withDistrictLevels } from '../kernel/district-heights';
@@ -106,6 +110,14 @@ import {
   worldgenTileBudgetForQuality,
 } from '../kernel/tile-budgets';
 import type { WorldgenTileOutput } from '../kernel/tile-generate';
+import {
+  createTileBuildingIndex,
+  type TileBuildingIndex,
+  tileBuildingDistance,
+  tileBuildingOutlines,
+  tileBuildingParts,
+  tileBuildingsNear,
+} from './building-index';
 import { type WorldgenTileCache, worldgenTileCacheKey } from './cache';
 import { createInThreadWorldgenGenerator, withWorldgenTileCache } from './generators';
 import {
@@ -122,6 +134,7 @@ import {
   polygonWithin,
   type StructureFootprint,
   structureFootprint,
+  withoutLandmarkFootbridges,
   withoutStructureRoads,
 } from './structure-geometry';
 import type { WorldgenGenerateRequest, WorldgenGenerator } from './worker-bridge';
@@ -259,6 +272,12 @@ const FOCUS_DRIVE_REACH = 40;
  */
 const FOCUS_GROUND_REACH = 25;
 const FOOTPRINT_SLACK = 12;
+/**
+ * Meters from a footprint-replacing landmark's anchor within which a mapped footbridge may be
+ * the landmark's own, so a tile's roads wait for the model before they are painted. Farther
+ * footbridges, and tiles with none, paint without waiting.
+ */
+const FOOTBRIDGE_REACH = 250;
 /**
  * Distant shells take a roof and a wall each, so a city seen from an airplane is not one beige
  * block. Each takes its own style's colors where a style is found (see distantBuildingLooks);
@@ -428,6 +447,65 @@ export interface WorldgenBuildingHit {
   override?: string;
   /** For a landmark: where it is anchored, `[longitude, latitude]`. */
   anchor?: [number, number];
+  /**
+   * Plan area in world units squared: a footprint's polygons less their holes (every piece of
+   * one cut by a tile edge), a landmark's extent.
+   */
+  area?: number;
+  /** The map tags the feature kept (`building`, `building:use`, `aeroway`…), without `molen:` ones. */
+  tags?: Readonly<Record<string, string>>;
+  /** What worldgen argued the building is for (`station`, `mall`, `hotel`…), once generated. */
+  use?: string;
+  /** Present when a walker can go in: the building's registered interior. */
+  interior?: WorldgenBuildingInterior;
+}
+
+/** The interior of a building a walker can enter: see `WorldgenBuildingHit.interior`. */
+export interface WorldgenBuildingInterior {
+  /** Its site identity, as `interiorAt` reports it. */
+  identity: string;
+  /** The interior catalog profile its rooms are laid out by. */
+  profile: string;
+  /** Its rooms are built and in the scene. */
+  loaded: boolean;
+  /** Its doors, world coordinates; empty when it has only open doorways. */
+  doors: InteriorSiteDoor[];
+}
+
+/** What `WorldgenSemanticRenderers.buildingsNear` keeps and how it orders them. */
+export interface WorldgenBuildingQuery {
+  /**
+   * Keep buildings whose class, use or a tag value is one of these (case-insensitive), or whose
+   * tag is `key=value` exactly. Landmarks match by their title.
+   */
+  match?: readonly string[];
+  /** Keep buildings of at least this plan area, world units squared. */
+  minArea?: number;
+  /** `true` keeps buildings a walker can enter; `false` those they cannot. */
+  enterable?: boolean;
+  /** Nearest first (default), or largest plan area first. */
+  sort?: 'distance' | 'area';
+  /** At most this many (default all). */
+  limit?: number;
+  /** Only tiles at this pyramid level or finer (coarser ones hold generalized footprints). */
+  minLevel?: number;
+}
+
+/** Where a placed landmark's model stands: see `WorldgenSemanticRenderers.structureFrames`. */
+export interface WorldgenStructureFrame {
+  /** The placement as it was placed (a mapped orientation may have turned it). */
+  entry: StructurePlacement;
+  /** The model origin in metric world units: anchor X, resolved elevation, anchor Z. */
+  position: [number, number, number];
+  /** Rotation about +Y, radians: native model (x, z) to world as three.js `rotation.y`. */
+  heading: number;
+  scale: [number, number, number];
+  /** The drawn landmark level (`skyline` to `closeup`), for a model streamed by detail level. */
+  lod?: string;
+  /** Whether it is drawn now: neither it nor a tile above it is hidden. */
+  drawn: boolean;
+  /** World units from the query point to the anchor, horizontally. */
+  distance: number;
 }
 
 export interface WorldgenSemanticRenderers {
@@ -435,11 +513,31 @@ export interface WorldgenSemanticRenderers {
   humanFeatures: TerrainSemanticTileRenderer;
   stats(): WorldgenRenderStats;
   /**
-   * Mapped buildings and placed landmarks within `radius` world units of a point (default 30),
-   * nearest first, from the detailed tiles in memory. It reads the tiles' kept map data, which
-   * may be decoded afresh: for a key press or a slow poll, not every frame.
+   * Placed landmarks anchored within `radius` world units of a point, nearest first, one per
+   * placement, from the detailed tiles in memory. Where two tiles hold one (a level change), the
+   * drawn copy on the finer tile is reported. Cheap enough for a few calls a second.
    */
-  buildingsNear(x: number, z: number, radius?: number): WorldgenBuildingHit[];
+  structureFrames(x: number, z: number, radius: number): WorldgenStructureFrame[];
+  /**
+   * Mapped buildings and placed landmarks within `radius` world units of a point (default 30),
+   * nearest first, from the detailed tiles in memory; `query` filters, orders and limits them.
+   * Each tile's footprints are indexed the first time it is asked about (the index goes with the
+   * tile), so a few calls a second are cheap; a radius of kilometers still visits every building
+   * in it.
+   */
+  buildingsNear(
+    x: number,
+    z: number,
+    radius?: number,
+    query?: WorldgenBuildingQuery,
+  ): WorldgenBuildingHit[];
+  /**
+   * The identity of the building interior whose rooms hold a position (metric world units), as
+   * `WorldgenBuildingHit.interior.identity` names it; undefined outside every built one.
+   */
+  interiorAt(position: readonly [number, number, number]): string | undefined;
+  /** Whether a tile's buildings at this pyramid address are generated and held now. */
+  hasBuildingTile(address: { level: number; x: number; z: number }): boolean;
   /**
    * Say that the tiles overlapping a world X/Z rectangle `[minX, minZ, maxX, maxZ]` are about
    * to be built again from changed map data (see `withMapOverrides`), before asking the stream
@@ -481,11 +579,13 @@ function now(): number {
 }
 
 /**
- * Mark a soft plant's batch (`PreparedModel.soft`) for vehicles to drive through, as
- * `createInstancedPlacementLod` marks its own.
+ * Mark a plant's batch for vehicles, as `createInstancedPlacementLod` marks its own: a soft plant
+ * (`PreparedModel.soft`) to drive through, and a tree with the trunk it strikes
+ * (`PreparedModel.trunk`).
  */
-function softPlacements<T extends THREE.Object3D>(mesh: T, soft: boolean): T {
-  if (soft) mesh.userData.walkSoft = true;
+function plantPlacements<T extends THREE.Object3D>(mesh: T, prepared: PreparedModel): T {
+  if (prepared.soft === true) mesh.userData.walkSoft = true;
+  if (prepared.trunk !== undefined) mesh.userData.walkTrunk = prepared.trunk;
   return mesh;
 }
 
@@ -581,11 +681,21 @@ export function createWorldgenSemanticRenderers(
     pending?: AbortController;
     /** The landmarks standing on it, for buildingsNear. */
     placed: readonly PlacedStructure[];
+    /** Its footprints for buildingsNear, indexed on the first query (building-index.ts). */
+    index?: TileBuildingIndex;
+    /**
+     * Each mapped building's generated records by its base identity (`f:<id>`): the identities of
+     * its pieces (`f:<id>|poly:1`, `f:<id>|remainder:0`) and the use argued for it.
+     */
+    uses?: ReadonlyMap<string, { identities: string[]; use?: string }>;
   }
   interface PlacedStructure {
     entry: StructurePlacement;
     size: readonly [number, number];
     footprint?: StructureFootprint;
+    /** Its model in the tile, and the model origin's resolved height (see structureFrames). */
+    object?: THREE.Object3D;
+    elevation?: number;
   }
   interface SharedFootprints {
     footprints: readonly StructureFootprint[];
@@ -707,6 +817,7 @@ export function createWorldgenSemanticRenderers(
               identities: places?.businesses.hash ?? null,
               models: places?.landmarks.hash ?? null,
               ...(places?.signs !== undefined ? { signs: places.signs.hash } : {}),
+              ...(places?.signage !== undefined ? { signage: places.signage.hash } : {}),
               environment: environmentHash,
               semantics: tileHash(request.tile),
               geometry: request.geom,
@@ -858,14 +969,14 @@ export function createWorldgenSemanticRenderers(
                 },
                 `${name}:${set.setId}`,
               )
-            : softPlacements(
+            : plantPlacements(
                 createInstancedPlacements(
                   set,
                   prepared.geometry,
                   prepared.material,
                   `${name}:${set.setId}`,
                 ),
-                prepared.soft === true,
+                prepared,
               );
         const built = context.admission
           ? context.admission.run(build, {
@@ -1137,6 +1248,20 @@ export function createWorldgenSemanticRenderers(
           `${name}:signs`,
         ),
       );
+    // Free-standing signs: a mesh of their own, so they keep their letters farther out; their
+    // panels and structures cast shadows, as anything that size standing in the open does.
+    if (output.boards !== undefined && options.signMaterial !== undefined)
+      group.add(
+        createSignMeshObject(
+          output.boards,
+          options.signMaterial,
+          options.lodPolicy,
+          `${name}:boards`,
+          {
+            castShadow: true,
+          },
+        ),
+      );
     // Street props and signs vanish below 1.5 px; plants do not, as a distant forest is their sum.
     for (const object of await instancedProps(output.placements, context, name, PROP_VANISH_PIXELS))
       group.add(object);
@@ -1186,6 +1311,36 @@ export function createWorldgenSemanticRenderers(
    * The structures `group` holds a loaded model for, with each model's world X/Z extent and, for
    * a `replaceFootprint` model, its ground footprint.
    */
+  /**
+   * Whether `tile` maps a footbridge within FOOTBRIDGE_REACH of a landmark that replaces its
+   * mapped building, which the landmark may stand in for (withoutLandmarkFootbridges).
+   */
+  function footbridgesNearLandmarks(
+    tile: TerrainSemanticTile,
+    context: TerrainPyramidTileLayerContext,
+    structures: readonly StructurePlacement[],
+  ): boolean {
+    const anchors = structures
+      .filter((entry) => entry.replaceFootprint && !entry.buildingCutout)
+      .map((entry) => {
+        const [x, z] = wgs84ToWorld(metersPerUnit, entry.anchor[0], entry.anchor[1]);
+        return [
+          (x - context.origin[0]) / context.tileSize,
+          (z - context.origin[1]) / context.tileSize,
+        ] as const;
+      });
+    if (anchors.length === 0) return false;
+    const reach = FOOTBRIDGE_REACH / metersPerUnit / context.tileSize;
+    return tile.transportation.some(
+      (feature) =>
+        feature.bridge === true &&
+        transportKind(feature) === 'path' &&
+        feature.lines.some((line) =>
+          line.some(([u, v]) => anchors.some(([au, av]) => Math.hypot(u - au, v - av) <= reach)),
+        ),
+    );
+  }
+
   function placedStructures(
     group: THREE.Object3D,
     context: TerrainPyramidTileLayerContext,
@@ -1202,12 +1357,15 @@ export function createWorldgenSemanticRenderers(
           ? structureFootprint(object, group, context.origin)
           : undefined;
       const cutoutMask = structureBuildingCutoutMask(entry, metersPerUnit);
+      const elevation = object.userData.structureElevation as number | undefined;
       return [
         {
           entry,
           size: [extent.x, extent.z] as const,
           ...(footprint !== undefined ? { footprint } : {}),
           ...(cutoutMask !== undefined ? { cutoutMask } : {}),
+          object,
+          ...(elevation !== undefined ? { elevation } : {}),
         },
       ];
     });
@@ -1633,6 +1791,28 @@ export function createWorldgenSemanticRenderers(
     disposeWorldgenObject(root);
   }
 
+  /**
+   * A tile's generated buildings by base identity: their pieces' identities (for their rooms) and
+   * the use argued for any of them. Only buildings with a use or rooms are kept.
+   */
+  function recordUses(
+    output: WorldgenTileOutput,
+  ): ReadonlyMap<string, { identities: string[]; use?: string }> | undefined {
+    let uses: Map<string, { identities: string[]; use?: string }> | undefined;
+    for (const record of output.records) {
+      const use = buildingUseOf(record.interiorLabels);
+      if (use === undefined && record.interior === undefined) continue;
+      if (!record.identity.startsWith('f:')) continue;
+      const base = record.identity.split('|')[0] as string;
+      uses ??= new Map();
+      const entry = uses.get(base) ?? { identities: [] };
+      entry.identities.push(record.identity);
+      if (use !== undefined && entry.use === undefined) entry.use = use;
+      uses.set(base, entry);
+    }
+    return uses;
+  }
+
   function registerInteriors(
     root: THREE.Object3D,
     output: WorldgenTileOutput,
@@ -1828,6 +2008,9 @@ export function createWorldgenSemanticRenderers(
             if (generated.focus !== undefined) resident.focus = generated.focus;
             else delete resident.focus;
             registerInteriors(replacement, generated.output, context);
+            const uses = recordUses(generated.output);
+            if (uses !== undefined) resident.uses = uses;
+            else delete resident.uses;
             shareFootprints(root, context, placed);
             replacement = undefined;
           };
@@ -1949,13 +2132,17 @@ export function createWorldgenSemanticRenderers(
         const preset = quality;
         let placed: ReturnType<typeof placedStructures> = [];
         let nearby: StructureFootprint[] = [];
+        // Buildings and roads both read the loaded landmarks' footprints; measure them once.
+        let placedOnce: Promise<ReturnType<typeof placedStructures>> | undefined;
+        const loadedPlacements = () =>
+          (placedOnce ??= structureTask.then(() =>
+            placedStructures(structureGroup, context, structures),
+          ));
         const buildingsTask = (async () => {
           // A failed or cancelled asset keeps its procedural fallback. Only confirmed, loaded
           // structures can remove a footprint; unrelated buildings still start immediately.
-          if (structures.some((entry) => entry.replaceFootprint || entry.buildingCutout)) {
-            await structureTask;
-            placed = placedStructures(structureGroup, context, structures);
-          }
+          if (structures.some((entry) => entry.replaceFootprint || entry.buildingCutout))
+            placed = await loadedPlacements();
           nearby = nearbyFootprints(group, context);
           const mappedTile = withoutReplacedFootprints(tile, context, placed, nearby);
           return generate(
@@ -1995,6 +2182,14 @@ export function createWorldgenSemanticRenderers(
                   structureGroup.getObjectByName(`structure:${entry.id}`)?.userData
                     .structureElevation as number | undefined,
               );
+          }
+          // A footbridge mapped inside a landmark's outline is the landmark's (an entry bridge,
+          // a skybridge). Only a loaded model can claim it; a failed one keeps the map's bridge.
+          if (footbridgesNearLandmarks(roadTile, context, structures)) {
+            const footprints = (await loadedPlacements()).flatMap(({ footprint }) =>
+              footprint !== undefined ? [footprint] : [],
+            );
+            roadTile = withoutLandmarkFootbridges(roadTile, context, footprints);
           }
           if (options.roads?.surfaceRenderer && options.roads.renderTransportation !== false) {
             return options.roads.surfaceRenderer.createTileAsync(roadTile, context);
@@ -2047,6 +2242,10 @@ export function createWorldgenSemanticRenderers(
           // Landmarks that replace nothing were not gathered for the footprint pass above.
           placed:
             placed.length > 0 ? placed : placedStructures(structureGroup, context, structures),
+          ...(() => {
+            const uses = recordUses(output);
+            return uses !== undefined ? { uses } : {};
+          })(),
         });
         shareFootprints(group, context, placed);
         void rebuildResidents();
@@ -2257,6 +2456,14 @@ export function createWorldgenSemanticRenderers(
     requestStorey: (identity, level) => interiors?.requestStorey(identity, level) ?? false,
     doorAt: (position, query) => interiors?.doorAt(position, query),
     setDoor: (id, open, from) => interiors?.setDoor(id, open, from) ?? false,
+    interiorAt: (position) => interiors?.occupant(position),
+    hasBuildingTile(address): boolean {
+      for (const resident of residents.values()) {
+        const at = resident.context.address;
+        if (at.level === address.level && at.x === address.x && at.z === address.z) return true;
+      }
+      return false;
+    },
     setQuality(next): void {
       if (quality === next) return;
       quality = next;
@@ -2282,7 +2489,48 @@ export function createWorldgenSemanticRenderers(
       for (const [root, shared] of sharedFootprints)
         if (reaches(shared.origin, shared.tileSize)) superseded.add(root);
     },
-    buildingsNear(x, z, radius = 30): WorldgenBuildingHit[] {
+    structureFrames(x, z, radius): WorldgenStructureFrame[] {
+      const best = new Map<string, WorldgenStructureFrame & { level: number }>();
+      for (const resident of residents.values()) {
+        const { address } = resident.context;
+        // An extended model is clipped to each tile it reaches, but every tile resolves the same
+        // origin for it (see resolveStructureElevation), so any copy gives its frame.
+        for (const { entry, object, elevation } of resident.placed) {
+          if (object === undefined || elevation === undefined || object.parent === null) continue;
+          const [ax, az] = wgs84ToWorld(metersPerUnit, entry.anchor[0], entry.anchor[1]);
+          const distance = Math.hypot(ax - x, az - z);
+          if (distance > radius) continue;
+          let drawn = true;
+          for (let node: THREE.Object3D | null = object; node; node = node.parent)
+            if (!node.visible) {
+              drawn = false;
+              break;
+            }
+          const known = best.get(entry.id);
+          if (
+            known !== undefined &&
+            (Number(known.drawn) > Number(drawn) ||
+              (known.drawn === drawn && known.level >= address.level))
+          )
+            continue;
+          const lod = object.userData.landmarkLod as string | undefined;
+          best.set(entry.id, {
+            entry,
+            position: [ax, elevation, az],
+            heading: entry.heading ?? 0,
+            scale: entry.scale ?? [1, 1, 1],
+            ...(lod !== undefined ? { lod } : {}),
+            drawn,
+            distance,
+            level: address.level,
+          });
+        }
+      }
+      return [...best.values()]
+        .sort((a, b) => a.distance - b.distance)
+        .map(({ level: _level, ...frame }) => frame);
+    },
+    buildingsNear(x, z, radius = 30, query = {}): WorldgenBuildingHit[] {
       // By address: a tile being replaced and its replacement are both resident for a moment,
       // and the later one, the replacement, is the one to read.
       const tiles = new Map<string, ResidentBuildings>();
@@ -2292,12 +2540,19 @@ export function createWorldgenSemanticRenderers(
           x < origin[0] - radius ||
           x > origin[0] + tileSize + radius ||
           z < origin[1] - radius ||
-          z > origin[1] + tileSize + radius
+          z > origin[1] + tileSize + radius ||
+          (query.minLevel !== undefined && address.level < query.minLevel)
         )
           continue;
         tiles.set(`${address.level}/${address.x}/${address.z}`, resident);
       }
-      const hits = new Map<string, WorldgenBuildingHit & { level: number }>();
+      type Gathered = WorldgenBuildingHit & {
+        level: number;
+        /** Base identities of its records: its own (`f:<id>`) and its folded parts'. */
+        bases?: string[];
+        uses?: ReadonlyMap<string, { identities: string[]; use?: string }>;
+      };
+      const hits = new Map<string, Gathered>();
       const boxDistance = (box: readonly [number, number, number, number]): number =>
         Math.hypot(Math.max(box[0] - x, 0, x - box[2]), Math.max(box[1] - z, 0, z - box[3]));
       // Coarse first, so a finer tile's copy of a building replaces a coarser one's.
@@ -2305,34 +2560,19 @@ export function createWorldgenSemanticRenderers(
         (a, b) => a.context.address.level - b.context.address.level,
       );
       for (const resident of ordered) {
-        const { origin, tileSize, address } = resident.context;
-        const point: [number, number] = [(x - origin[0]) / tileSize, (z - origin[1]) / tileSize];
-        const world = (uv: readonly [number, number]): [number, number] => [
-          origin[0] + uv[0] * tileSize,
-          origin[1] + uv[1] * tileSize,
-        ];
-        const candidates = resident.tile().buildings.flatMap((feature, index) => {
-          const box: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
-          for (const polygon of feature.polygons) {
-            const [minU, minV, maxU, maxV] = polygonBounds(polygon);
-            box[0] = Math.min(box[0], minU);
-            box[1] = Math.min(box[1], minV);
-            box[2] = Math.max(box[2], maxU);
-            box[3] = Math.max(box[3], maxV);
-          }
-          const bounds: [number, number, number, number] = [
-            ...world([box[0], box[1]]),
-            ...world([box[2], box[3]]),
-          ];
-          return boxDistance(bounds) <= radius ? [{ feature, index, bounds }] : [];
-        });
-        for (const { feature, index, bounds } of candidates) {
+        const { address } = resident.context;
+        // Indexed once per tile (building-index.ts): the tile itself may be decoded afresh.
+        resident.index ??= createTileBuildingIndex(resident.tile(), resident.context);
+        const candidates = tileBuildingsNear(resident.index, x, z, radius);
+        /** Parts inside each outline: their records (rooms, an argued use) are the outline's. */
+        const parts = tileBuildingParts(resident.index);
+        for (const { entry, bounds } of candidates) {
           // A part belongs to the outline around it, which is the building to name.
           if (
-            feature.class === 'building_part' &&
+            entry.featureClass === 'building_part' &&
             candidates.some(
               (other) =>
-                other.feature.class !== 'building_part' &&
+                other.entry.featureClass !== 'building_part' &&
                 other.bounds[0] <= bounds[0] &&
                 other.bounds[1] <= bounds[1] &&
                 other.bounds[2] >= bounds[2] &&
@@ -2340,31 +2580,10 @@ export function createWorldgenSemanticRenderers(
             )
           )
             continue;
-          let distance = Infinity;
-          for (const polygon of feature.polygons) {
-            if (pointInPolygon(point, polygon)) {
-              distance = 0;
-              break;
-            }
-            for (let i = 0; i < polygon.outer.length; i++) {
-              const a = world(polygon.outer[i] as [number, number]);
-              const b = world(polygon.outer[(i + 1) % polygon.outer.length] as [number, number]);
-              const dx = b[0] - a[0];
-              const dz = b[1] - a[1];
-              const length = dx * dx + dz * dz;
-              const t =
-                length > 0
-                  ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / length))
-                  : 0;
-              distance = Math.min(distance, Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz));
-            }
-          }
+          const distance = tileBuildingDistance(entry, x, z);
           if (distance > radius) continue;
-          const id =
-            feature.id !== undefined
-              ? String(feature.id)
-              : `${address.level}/${address.x}/${address.z}#${index}`;
-          const outlines = feature.polygons.map((polygon) => polygon.outer.map(world));
+          const id = entry.id;
+          const outlines = tileBuildingOutlines(entry);
           const known = hits.get(id);
           if (known !== undefined && known.level === address.level) {
             // The same footprint cut by a tile edge: its pieces are one building.
@@ -2376,22 +2595,34 @@ export function createWorldgenSemanticRenderers(
               Math.max(known.bounds[3], bounds[3]),
             ];
             known.distance = Math.min(known.distance, distance);
+            known.area = (known.area ?? 0) + entry.area;
             continue;
           }
-          const kind = feature.subclass ?? feature.class;
-          const override = feature.tags?.[MAP_OVERRIDE_TAG];
+          const override = entry.tags?.[MAP_OVERRIDE_TAG];
+          let tags: Record<string, string> | undefined;
+          for (const [key, value] of Object.entries(entry.tags ?? {})) {
+            if (key.startsWith('molen:')) continue;
+            tags ??= {};
+            tags[key] = value;
+          }
           hits.set(id, {
             kind: 'building',
             id,
-            ...(feature.name !== undefined ? { name: feature.name } : {}),
-            ...(kind !== undefined ? { class: kind } : {}),
+            ...(entry.name !== undefined ? { name: entry.name } : {}),
+            ...(entry.class !== undefined ? { class: entry.class } : {}),
             outlines,
             bounds,
-            ...(feature.height !== undefined ? { height: feature.height } : {}),
-            ...(feature.levels !== undefined ? { levels: feature.levels } : {}),
+            ...(entry.height !== undefined ? { height: entry.height } : {}),
+            ...(entry.levels !== undefined ? { levels: entry.levels } : {}),
             distance,
             ...(override !== undefined ? { override } : {}),
+            area: entry.area,
+            ...(tags !== undefined ? { tags } : {}),
             level: address.level,
+            ...(entry.mapped
+              ? { bases: [`f:${id}`, ...(parts.get(id) ?? []).map((part) => `f:${part}`)] }
+              : {}),
+            ...(resident.uses !== undefined ? { uses: resident.uses } : {}),
           });
         }
         for (const { entry, size, footprint } of resident.placed) {
@@ -2422,20 +2653,68 @@ export function createWorldgenSemanticRenderers(
             bounds,
             distance,
             anchor: [entry.anchor[0], entry.anchor[1]],
+            area: (bounds[2] - bounds[0]) * (bounds[3] - bounds[1]),
             level: address.level,
           });
         }
       }
-      return [...hits.values()]
+      // What worldgen made of each building: its use, and its rooms when a walker can go in.
+      const finished: WorldgenBuildingHit[] = [];
+      for (const { level: _level, bases, uses, ...hit } of hits.values()) {
+        // Its own records first, then its parts': a parted building's rooms and use are its
+        // parts' and its remainder's (`f:<id>|remainder:<n>`).
+        const records = (bases ?? []).flatMap((base) => {
+          const record = uses?.get(base);
+          return record !== undefined ? [record] : [];
+        });
+        const use = records.find((record) => record.use !== undefined)?.use;
+        if (use !== undefined) hit.use = use;
+        const identities = [
+          ...(bases?.[0] !== undefined ? [bases[0]] : []),
+          ...records.flatMap((record) => record.identities),
+        ];
+        for (const identity of identities) {
+          const site = interiors?.site(identity);
+          if (site === undefined) continue;
+          hit.interior = {
+            identity: site.identity,
+            profile: site.profile,
+            loaded: site.loaded,
+            doors: site.doors,
+          };
+          break;
+        }
+        finished.push(hit);
+      }
+      const match = query.match?.map((value) => value.toLowerCase());
+      const matches = (hit: WorldgenBuildingHit): boolean => {
+        if (match === undefined || match.length === 0) return true;
+        const words = [hit.class, hit.use, ...(hit.kind === 'landmark' ? [hit.name] : [])].map(
+          (word) => word?.toLowerCase(),
+        );
+        for (const [key, value] of Object.entries(hit.tags ?? {}))
+          words.push(value.toLowerCase(), `${key}=${value}`.toLowerCase());
+        return match.some((wanted) => words.includes(wanted));
+      };
+      const area = (hit: WorldgenBuildingHit): number =>
+        hit.area ?? (hit.bounds[2] - hit.bounds[0]) * (hit.bounds[3] - hit.bounds[1]);
+      const kept = finished
+        .filter(
+          (hit) =>
+            matches(hit) &&
+            (query.minArea === undefined || area(hit) >= query.minArea) &&
+            (query.enterable === undefined || (hit.interior !== undefined) === query.enterable),
+        )
         .sort(
           (a, b) =>
+            (query.sort === 'area' ? area(b) - area(a) : 0) ||
             a.distance - b.distance ||
             // A landmark stands on the mapped footprint it replaced: it is what is there to see.
             Number(b.kind === 'landmark') - Number(a.kind === 'landmark') ||
             (a.bounds[2] - a.bounds[0]) * (a.bounds[3] - a.bounds[1]) -
               (b.bounds[2] - b.bounds[0]) * (b.bounds[3] - b.bounds[1]),
-        )
-        .map(({ level: _level, ...hit }) => hit);
+        );
+      return query.limit !== undefined ? kept.slice(0, Math.max(0, query.limit)) : kept;
     },
     stats: () => ({
       ...stats,

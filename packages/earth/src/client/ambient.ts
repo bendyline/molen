@@ -616,6 +616,11 @@ export class EarthAmbient implements SemanticTileObserver {
     if (!this.disposed) this.renderer.update(camera, dt);
   }
 
+  /** How dark it is, 0 by day to 1 at night: traffic's aircraft lights follow it. */
+  setNightFactor(factor: number): void {
+    if (!this.disposed) this.renderer.setNightFactor(factor);
+  }
+
   setBudget(budget: EarthAmbientBudget): void {
     this.budget = budget;
     this.applyBudget();

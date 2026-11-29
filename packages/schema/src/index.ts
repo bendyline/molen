@@ -5,6 +5,7 @@ import './controllers';
 export * from './actuators';
 export * from './aircraft';
 export * from './aircraft-gear';
+export * from './aircraft-lights';
 export type {
   AssetBounds,
   AssetCollision,

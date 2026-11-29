@@ -37,6 +37,8 @@ export {
   type InteriorDoorQuery,
   type InteriorDoorState,
   type InteriorElevatorStop,
+  type InteriorSiteDoor,
+  type InteriorSiteState,
   InteriorStreamer,
   type InteriorStreamingOptions,
   type InteriorStreamingStats,
@@ -60,7 +62,7 @@ export {
   NightWindowLighting,
   type NightWindowRange,
 } from './client/night-windows';
-export { createPlantGeometry } from './client/plant-geometry';
+export { createPlantGeometry, createPlantModel, type PlantModel } from './client/plant-geometry';
 export {
   createScatterMaterial,
   createScatterMaterialAsync,
@@ -97,6 +99,7 @@ export {
 export {
   type StructureLodManifest,
   StructureLodStreamer,
+  type StructurePinLevel,
   type StructureStreamingBudget,
   type StructureStreamingOptions,
   type StructureStreamingStats,

@@ -7,6 +7,7 @@ import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
 import {
   findTerrainRailCrossings,
   findTerrainRailTurnouts,
+  isTerrainMonorail,
   placeTerrainRailSignals,
   placeTerrainRailSigns,
   TERRAIN_RAILWAY_GROUND,
@@ -431,6 +432,31 @@ describe('railway surfaces', () => {
       expect(Math.abs(position.z - 330)).toBeLessThan(5);
     }
     disposeTerrainSurfaceObject(object);
+  });
+
+  it('leaves monorail guideways to a host that draws them itself', () => {
+    const tile = (): TerrainSemanticTile => ({
+      ...fixture(),
+      transportation: [
+        rail(
+          [
+            [20, 200],
+            [380, 200],
+          ],
+          { subclass: 'monorail', bridge: true },
+        ),
+      ],
+    });
+    const drawn = createTerrainSurfaceObject(tile(), context());
+    expect(drawn.userData.surfaceStats.railTracks).toBe(1);
+    expect(mesh(drawn, 'surfaces:bridges')).toBeDefined();
+    const left = createTerrainSurfaceObject(tile(), context(), { details: { monorails: 'host' } });
+    expect(left.userData.surfaceStats.railTracks).toBe(0);
+    expect(mesh(left, 'surfaces:bridges')).toBeUndefined();
+    expect(isTerrainMonorail({ class: 'rail', subclass: 'monorail' })).toBe(true);
+    expect(isTerrainMonorail({ class: 'rail', subclass: 'light_rail' })).toBe(false);
+    disposeTerrainSurfaceObject(drawn);
+    disposeTerrainSurfaceObject(left);
   });
 
   it('wires main lines only where electrification is all, and none with none or a minimal style', () => {

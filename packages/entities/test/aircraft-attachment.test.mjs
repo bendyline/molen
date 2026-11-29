@@ -15,7 +15,7 @@ import {
 // The most entries either list may still carry as "open": known, not yet seated or closed, and
 // not accepted as intended. Lower a number when the list gets shorter. Never raise one: a new
 // floating part or slit is fixed in its builder, or reviewed and filed as intended with a note.
-const OPEN_FLOATING_PARTS = 290;
+const OPEN_FLOATING_PARTS = 287;
 const OPEN_SLITS = 41;
 
 const where = (slug, at) => `${slug} at [${at.join(', ')}]`;

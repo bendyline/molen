@@ -638,6 +638,7 @@ function cockpit(root, m, shell, apertures) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'AW139-cockpit'),
     bindings = [],
+    derived = {},
     face = mat('AW139-panel', '#3b4244'),
     seat = mat('AW139-seats', '#777d7a'),
     belt = mat('AW139-harness', '#444b4b'),
@@ -706,20 +707,30 @@ function cockpit(root, m, shell, apertures) {
           d.ivory,
         );
       }
-    } else glassDisplay(d, x, y, z - 0.023, w, h, kind);
+    } else
+      glassDisplay(
+        d,
+        x,
+        y,
+        z - 0.023,
+        w,
+        h,
+        kind,
+        kind === 'attitude'
+          ? { parent: cabin, name: `AW139-pfd-${u}`, bindings, derived }
+          : undefined,
+      );
     for (const side of [-1, 1])
       for (let i = 0; i < 6; i++)
         d.box([0.009, 0.014, 0.01], [x + side * 0.092, y + 0.092 - i * 0.037, z - 0.047], face);
-    if (kind === 'attitude') {
-      const g = group(cabin, `AW139-horizon-${u}`, [x, y + 0.04, z - 0.068]),
-        dd = detailKit(g, 'horizon');
-      dd.box([0.056, 0.0015, 0.001], [0, 0, 0], dd.amber);
-      dd.finish();
-      bindings.push({ node: g.name, source: 'roll', property: 'rotation', axis: 'z', scale: -1 });
-    }
   }
   glassDisplay(d, px(648), py(1430), z - 0.023, 0.193, 0.137, 'map');
-  glassDisplay(d, px(744), py(1381), z - 0.023, 0.044, 0.049, 'attitude');
+  glassDisplay(d, px(744), py(1381), z - 0.023, 0.044, 0.049, 'attitude', {
+    parent: cabin,
+    name: 'AW139-standby',
+    bindings,
+    derived,
+  });
   for (const [u, v] of [
     [547, 1503],
     [746, 1503],
@@ -978,7 +989,7 @@ function cockpit(root, m, shell, apertures) {
     }
   od.finish();
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  return { nodes: ['cockpit'], bindings, derived };
 }
 
 /** The AW139 cyclic grip from its base (+Y up, trigger forward +Z, the pilot at -Z). */

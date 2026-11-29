@@ -1,6 +1,7 @@
 /** F-14D, clean airframe. Main-axle datum, +Z forward, +X pilot left.
  * Navy SAC exterior drawing and separate D-model front/RIO panel references.
  */
+
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
 import { cockpitBulkhead } from './cockpit-fit.mjs';
 import {
@@ -14,6 +15,7 @@ import {
   stickGeometry,
   tube,
 } from './cockpit-parts.mjs';
+import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -1095,7 +1097,11 @@ export function buildF14D(s) {
     dd.finish();
   }
   d.finish();
-  const { stations: controlStations, ...interior } = f14Cockpits(root, {
+  const {
+    stations: controlStations,
+    hud,
+    ...interior
+  } = f14Cockpits(root, {
     paint,
     dark,
     metal,
@@ -1134,6 +1140,7 @@ export function buildF14D(s) {
       ailerons: [],
       animation: { bindings },
       interior,
+      hud,
     },
     modelSignals: {
       sources: interior.sources,
@@ -1144,6 +1151,7 @@ export function buildF14D(s) {
 }
 
 function f14Cockpits(root, m) {
+  let hudOutline;
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'F14-cabin'),
     pt = panelTools(d),
@@ -1408,7 +1416,7 @@ function f14Cockpits(root, m) {
     if (!rear) {
       display('FLIGHT', 754, 393, 108, 115, true);
       display('NAV', 866, 390, 111, 111, false);
-      // HUD is physical glass only until a collimated flight-symbol renderer is available.
+      // The HUD is physical glass; the client draws its collimated symbology (visual.hud).
       const hp = [
         [707, 294],
         [707, 185],
@@ -1418,7 +1426,23 @@ function f14Cockpits(root, m) {
         [803, 294],
       ].map((p) => at(...p, -0.12));
       sheet(d, hp, m.glass, [0, 0, -1]);
-      outline(d, hp, 0.012, black);
+      hudOutline = [d.root, hp];
+      // A thin dark rim (a dual combiner from the D's Hornet-derived HUD), black side brackets
+      // and the rear plate's top edge just below the front one's.
+      outline(d, hp, 0.003, black);
+      // The brackets run back from the glass to the HUD body's face, which stands 10 cm aft of it.
+      for (const side of [-1, 1])
+        d.rod(at(755 + side * 52, 300, -0.025), at(755 + side * 52, 190, -0.12), 0.004, black);
+      d.path(
+        [
+          [710, 205],
+          [728, 194],
+          [783, 194],
+          [800, 205],
+        ].map((p) => at(...p, -0.118)),
+        0.0008,
+        black,
+      );
       box(754, 309, 103, 35, black, 0.12);
       text('HUD', 754, 310, 7);
       box(656, 295, 22, 58, black);
@@ -1988,5 +2012,12 @@ function f14Cockpits(root, m) {
       labelHeight: 0.0065,
     },
   ];
-  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    sources,
+    derived,
+    bindings,
+    stations,
+    hud: hudSpec(...hudOutline, { profile: 'us-gen4', field: [20, 18], center: -4.9 }),
+  };
 }

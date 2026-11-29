@@ -163,8 +163,15 @@ export function planarIncoming(body: PlanarBody, arm: Vec3, normal: Vec3): numbe
 
 /**
  * The same impulse for a body held to its plane: what is under its wheels already carries the
- * vertical part, so only the horizontal part of the normal pushes and turns it. Returns the
- * impulse along that horizontal part, in N s per unit of its length; 0 for a level surface.
+ * vertical part, so only the horizontal part of the normal pushes and turns it, by the share of
+ * the whole impulse that part carries. `incoming` is the speed at which the body's own
+ * horizontal motion closes on the obstacle (`planarIncoming` with the normal's vertical part
+ * left out): a wall stops it, a face leaning back to 45° takes half of it, and a surface the
+ * body lies on takes next to nothing. Asked to stop the whole approach with the horizontal part
+ * alone, a nearly level surface (a door brushing the road as the body rolls) gave back the
+ * plane's sinking onto it divided by its tiny horizontal part, as sideways speed: tens of meters
+ * a second. Returns the impulse along that horizontal part, in N s per unit of its length; 0 for
+ * a level surface.
  */
 export function applyPlanarContactImpulse(
   body: PlanarBody,
@@ -179,7 +186,7 @@ export function applyPlanarContactImpulse(
   const lever = arm[2] * nx - arm[0] * nz;
   const j =
     (incoming * response.bounce * (response.joint ?? 1)) /
-    (horizontal / body.mass + (lever * lever) / body.yawInertia);
+    (1 / body.mass + (lever * lever) / body.yawInertia);
   body.velocity[0] += (j * nx) / body.mass;
   body.velocity[2] += (j * nz) / body.mass;
   body.yawRate += (j * lever) / body.yawInertia;

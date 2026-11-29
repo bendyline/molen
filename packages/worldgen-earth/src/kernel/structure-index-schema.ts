@@ -6,6 +6,12 @@ import {
   isStructureViewingDate,
   isStructureViewingDateRange,
 } from './structure-date';
+import { STRUCTURE_GUIDEWAY_LIMITS, structureGuidewayProblems } from './structure-guideways';
+import {
+  STRUCTURE_PORTAL_LIMITS,
+  STRUCTURE_PORTAL_REACH,
+  structurePortalProblems,
+} from './structure-portals';
 
 const finite = z.number().finite();
 const featureIds = z
@@ -74,6 +80,105 @@ const mapIdentityFields = {
 };
 const hasRuntimeIdentity = (identity?: { wikidata?: string; names?: string[] }) =>
   !!identity?.wikidata || !!identity?.names?.length;
+const portalId = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
+const portalPoint = z.tuple([finite, finite]);
+const portalArea = z
+  .strictObject({
+    circle: z
+      .strictObject({
+        center: portalPoint
+          .optional()
+          .describe('Centre in native model X/Z metres; defaults to the model origin.'),
+        radius: finite.positive().describe('Radius in metres.'),
+      })
+      .optional()
+      .describe('A round floor.'),
+    outline: z
+      .array(portalPoint)
+      .min(3)
+      .max(512)
+      .optional()
+      .describe('A simple polygon floor in native model X/Z metres.'),
+    rail: finite
+      .positive()
+      .max(STRUCTURE_PORTAL_LIMITS.rail)
+      .optional()
+      .describe('Height in metres of an invisible wall round the edge; omitted, the edge is open.'),
+  })
+  .describe(
+    'The floor round an elevated stop, at its height. While the walker is on it, a collision ' +
+      'floor holds them up even if the model is not drawn in full detail.',
+  );
+const portalStop = z
+  .strictObject({
+    id: portalId.describe('Unique within its portal, e.g. `base` or `deck`.'),
+    title: z
+      .string()
+      .trim()
+      .min(1)
+      .describe('What a prompt calls this stop, e.g. "Observation deck".'),
+    position: z
+      .tuple([finite, finite, finite])
+      .describe('Where the walker stands: native model X, floor Y and Z metres.'),
+    facing: portalPoint
+      .optional()
+      .describe('The direction the walker looks on arrival, a native model X/Z vector.'),
+    reach: finite
+      .positive()
+      .max(STRUCTURE_PORTAL_LIMITS.reach)
+      .optional()
+      .describe(
+        `How near in metres the walker must be to use the portal here (default ${STRUCTURE_PORTAL_REACH}).`,
+      ),
+    snap: z
+      .literal('ground')
+      .optional()
+      .describe('`ground`: stand on the drawn ground at this X/Z; Y is ignored.'),
+    area: portalArea.optional(),
+  })
+  .describe('One end or level of a portal.');
+const portal = z
+  .strictObject({
+    id: portalId.describe('Unique within its placement, e.g. `elevator`.'),
+    kind: z.enum(['elevator', 'stairs', 'door']).describe('What kind of passage this is.'),
+    title: z.string().trim().min(1).optional().describe('What a prompt calls it, e.g. "Elevator".'),
+    stops: z
+      .array(portalStop)
+      .min(2)
+      .max(STRUCTURE_PORTAL_LIMITS.stops)
+      .describe('Lowest first. With two the interact key toggles; with more it goes up and wraps.'),
+  })
+  .describe('A door or lift that moves a walker between stops on this structure.');
+const portals = z
+  .array(portal)
+  .min(1)
+  .max(STRUCTURE_PORTAL_LIMITS.portals)
+  .superRefine((value, context) => {
+    for (const problem of structurePortalProblems(value))
+      context.addIssue({ code: 'custom', path: problem.path, message: problem.message });
+  })
+  .describe('Doors and lifts a walker can use to reach other parts of the structure.');
+const guideway = z
+  .strictObject({
+    top: finite.describe("The beams' running surface (their top), native model Y metres."),
+    outline: z
+      .array(z.tuple([finite, finite]))
+      .min(3)
+      .max(STRUCTURE_GUIDEWAY_LIMITS.points)
+      .describe('Where mapped monorail track runs level at `top`: native model X/Z metres.'),
+  })
+  .describe('A stretch of monorail guideway this structure carries at a fixed height.');
+const guideways = z
+  .array(guideway)
+  .min(1)
+  .max(STRUCTURE_GUIDEWAY_LIMITS.guideways)
+  .superRefine((value, context) => {
+    for (const problem of structureGuidewayProblems(value))
+      context.addIssue({ code: 'custom', path: problem.path, message: problem.message });
+  })
+  .describe(
+    'Monorail guideways the structure carries (a station): the host holds mapped monorail track level inside each outline.',
+  );
 const placementSchema = (runtime: boolean) =>
   z
     .strictObject({
@@ -264,6 +369,8 @@ const placementSchema = (runtime: boolean) =>
         .string()
         .regex(/^[a-z0-9][a-z0-9.-]*$/)
         .optional(),
+      portals: portals.optional(),
+      guideways: guideways.optional(),
       source: z.string().url(),
       note: runtime ? z.never().optional() : z.string().optional(),
     })
@@ -274,6 +381,10 @@ const placementSchema = (runtime: boolean) =>
     .refine(
       (entry) => !entry.waterCutout || !!entry.bounds,
       'water cutouts require bounds so every overlapping tile receives the placement',
+    )
+    .refine(
+      (entry) => !entry.guideways || entry.datum === 'sea-level',
+      'guideways need the sea-level datum so their height is known before the ground streams in',
     )
     .refine(
       (entry) => !entry.terrainReference || entry.datum !== 'sea-level',

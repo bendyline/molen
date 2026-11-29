@@ -1,14 +1,82 @@
-/** Street lamp and car beam light through the renderer's lamp field, plus batched car lenses. */
+/**
+ * Street lamp, car beam and aircraft light through the renderer's lamp field, plus batched car
+ * lenses. Aircraft draw their own lamps (`createAircraftLights`); here their landing, taxi and
+ * logo lights, the flash of their strobes and beacons and the flight deck's flood light the world
+ * around them, as beams in the field. The flown aircraft comes first, then two others' landing
+ * lights nearby, then cars with the beams left.
+ */
 import type { AmbientAgentData } from '@bendyline/molen-ambient/kernel';
-import type { LampField, LampFieldBeam } from '@bendyline/molen-client';
-import { Vehicle, VehicleInput, VehicleState } from '@bendyline/molen-kernel/vehicles';
+import { LAMP_FIELD_MAX_BEAMS, type LampField, type LampFieldBeam } from '@bendyline/molen-client';
+import type { AircraftLightsVisual } from '@bendyline/molen-client/aircraft';
+import { Aircraft } from '@bendyline/molen-kernel/aircraft';
+import { Coupled, Vehicle, VehicleInput, VehicleState } from '@bendyline/molen-kernel/vehicles';
 import { componentHandle, Transform, type World } from '@bendyline/molen-kernel/world';
+import {
+  type AircraftSpec,
+  automaticAircraftLights,
+  type ResolvedAircraftLight,
+  resolveAircraftLights,
+} from '@bendyline/molen-schema';
 import type { TerrainStreetLight, TerrainSurfaceRenderer } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 
 const Agent = componentHandle('ambientAgent');
 const MAX_CARS = 512;
 const MAX_BEAM_CARS = 4;
+/** Other aircraft whose landing lights light the ground, nearest first. */
+const MAX_BEAM_AIRCRAFT = 2;
+/** Other aircraft farther than this from the view light nothing of it, m. */
+const AIRCRAFT_BEAM_DISTANCE = 1500;
+/** The flight deck's flood lights it only for a camera this close to the pilot's eye, m. */
+const FLOOD_VIEW = 3;
+/**
+ * How a lamp's light joins others on an aircraft: the landing lights as one beam, the taxi and
+ * runway turnoff lights as another, each side's strobes as one, the beacons as one.
+ */
+type AircraftBeamRole =
+  | 'landing'
+  | 'taxi'
+  | 'logo'
+  | 'flood'
+  | 'strobeLeft'
+  | 'strobeRight'
+  | 'strobeTail'
+  | 'beacon';
+function beamRole(light: ResolvedAircraftLight): AircraftBeamRole | undefined {
+  if (light.beam === undefined) return undefined;
+  switch (light.kind) {
+    case 'landing':
+      return 'landing';
+    case 'taxi':
+    case 'turnoff':
+      return 'taxi';
+    case 'logo':
+      return 'logo';
+    case 'cockpit':
+      return 'flood';
+    case 'beacon':
+      return 'beacon';
+    case 'strobe':
+      return light.position[0] > 0.3
+        ? 'strobeLeft'
+        : light.position[0] < -0.3
+          ? 'strobeRight'
+          : 'strobeTail';
+    default:
+      return undefined;
+  }
+}
+
+/** Lamps of one role merged into one beam: their middle, their mean aim, their summed light. */
+interface BeamMerge {
+  weight: number;
+  position: THREE.Vector3;
+  direction: THREE.Vector3;
+  color: THREE.Color;
+  reach: number;
+  cone: number;
+  near: number;
+}
 /**
  * A driven vehicle's switched-on beams never drop below this share of their night strength,
  * so headlights the driver turns on at dusk or by day still visibly light the road ahead.
@@ -61,6 +129,13 @@ export interface EarthNightLightingOptions {
   /** Resolved body heights for ambient proxies and full models of the same type. */
   vehicleHeights?: Readonly<Record<string, number>>;
   sampleHeight: (x: number, z: number) => number | undefined;
+  /**
+   * An aircraft entity's lamps as drawn this frame (`AircraftVisual.lights`), so the light its
+   * strobes throw flashes with their glow. Without it, aircraft entities light nothing around.
+   */
+  aircraftLights?: (id: string) => AircraftLightsVisual | undefined;
+  /** An ambient aircraft type's spec, for the landing lights of traffic low on approach. */
+  aircraftSpec?: (type: string) => AircraftSpec | undefined;
 }
 
 export interface EarthNightLightingFrame {
@@ -133,6 +208,12 @@ export class EarthNightLighting {
     readonly TerrainStreetLight[],
     { center: THREE.Vector3; radius: number }
   >();
+  /** Each ambient aircraft type's lamps, resolved once. */
+  private readonly trafficLamps = new WeakMap<AircraftSpec, readonly ResolvedAircraftLight[]>();
+  private readonly lampColor = new THREE.Color();
+  private readonly lampPoint = new THREE.Vector3();
+  private readonly lampAim = new THREE.Vector3();
+  private readonly aircraftTurn = new THREE.Quaternion();
 
   constructor(private readonly options: EarthNightLightingOptions) {
     this.object.name = 'earth:night-lighting';
@@ -260,7 +341,12 @@ export class EarthNightLighting {
         braking:
           world.get(id, VehicleInput)?.brake === true || (agent !== undefined && agent.speed < 0.5),
         distance: id === frame.drivenVehicleId ? -1 : d,
-        ...(vehicle?.spec.headlamps !== undefined ? { headlamps: vehicle.spec.headlamps } : {}),
+        // A cab coupled turned round at the rear of a train does not light the way behind it.
+        ...(world.get(id, Coupled)?.turned
+          ? { headlamps: [] }
+          : vehicle?.spec.headlamps !== undefined
+            ? { headlamps: vehicle.spec.headlamps }
+            : {}),
         ...(id === frame.drivenVehicleId && switched !== undefined ? { switched } : {}),
       });
     }
@@ -271,6 +357,13 @@ export class EarthNightLighting {
     let fronts = 0,
       rears = 0;
     const beams: LampFieldBeam[] = [];
+    // Aircraft lights first; cars take the beams they leave (a flown aircraft keeps its own
+    // whether or not each lamp is lit this frame, so a strobe never takes a car's beam away).
+    const aircraft =
+      field !== undefined && night > 0
+        ? this.aircraftBeams(frame, night, distance)
+        : { beams: [], reserved: 0 };
+    const carBeams = Math.min(MAX_BEAM_CARS * 2, LAMP_FIELD_MAX_BEAMS - aircraft.reserved);
     const place = (car: Car, x: number, y: number, z: number): void => {
       this.point
         .set(x, y, z)
@@ -303,6 +396,11 @@ export class EarthNightLighting {
       ];
       const strength =
         BEAM_CANDELA * (car.switched === true ? Math.max(night, SWITCHED_BEAM_FLOOR) : night);
+      // Both of a car's beams, or neither: one lit side reads as a fault.
+      const beamed =
+        car.distance < 400 &&
+        i < MAX_BEAM_CARS &&
+        beams.length + Math.min(2, lamps.length) <= carBeams;
       for (const [x, y, z] of lamps.slice(0, 2)) {
         place(car, x, y, z);
         // The switched vehicle's own model shows its lit lenses.
@@ -314,7 +412,7 @@ export class EarthNightLighting {
             this.matrix.compose(this.point, this.rotation, this.scale),
           );
         }
-        if (car.distance < 400 && i < MAX_BEAM_CARS) {
+        if (beamed) {
           // The lens and beam share an origin, including chassis pitch and floating origins.
           // A broad, feathered low beam lights the near road without a detached white hotspot.
           this.aim.set(0, -6, 18).applyQuaternion(this.rotation).normalize();
@@ -330,7 +428,7 @@ export class EarthNightLighting {
         }
       }
     }
-    field?.setBeams(beams);
+    field?.setBeams([...aircraft.beams, ...beams]);
     for (const [mesh, count] of [
       [this.front, fronts],
       [this.rear, rears],
@@ -340,6 +438,169 @@ export class EarthNightLighting {
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
       mesh.computeBoundingSphere();
     }
+  }
+
+  /**
+   * The light aircraft throw on the world at night: the flown aircraft's landing, taxi and logo
+   * lights, its strobes' and beacons' flashes and, seen from its seat, the flight deck's flood;
+   * then the landing lights of the two nearest other aircraft low enough to light the ground.
+   * `reserved` is how many beams the flown aircraft may take, lit or not this frame.
+   */
+  private aircraftBeams(
+    frame: EarthNightLightingFrame,
+    night: number,
+    distance: (x: number, z: number) => number,
+  ): { beams: LampFieldBeam[]; reserved: number } {
+    const { world } = this.options;
+    const beams: LampFieldBeam[] = [];
+    let reserved = 0;
+    const flown = frame.drivenVehicleId;
+    if (flown !== undefined && world.has(flown, Aircraft)) {
+      const visual = this.options.aircraftLights?.(flown);
+      const t = world.get(flown, Transform);
+      const spec = world.get(flown, Aircraft)?.spec;
+      if (visual !== undefined && t !== undefined && spec !== undefined) {
+        const roles = new Set<AircraftBeamRole>();
+        for (const light of visual.lights) {
+          const role = beamRole(light);
+          if (role !== undefined) roles.add(role);
+        }
+        // The flood lights the flight deck for a pilot looking at it, not a chase camera.
+        this.lampPoint.fromArray(spec.pilotEye).applyQuaternion(this.aircraftTurn.fromArray(t.rot));
+        const seated =
+          Math.hypot(
+            t.pos[0] + this.lampPoint.x - frame.camera[0],
+            t.pos[1] + this.lampPoint.y - frame.camera[1],
+            t.pos[2] + this.lampPoint.z - frame.camera[2],
+          ) < FLOOD_VIEW;
+        if (!seated) roles.delete('flood');
+        reserved = roles.size;
+        beams.push(
+          ...this.mergedBeams(
+            visual.lights,
+            (i) => visual.levels[i] ?? 0,
+            t,
+            night,
+            (role) => roles.has(role),
+          ),
+        );
+      }
+    }
+    // Others: landing and taxi lights only, from aircraft low enough to light the ground.
+    const others: { distance: number; beams: LampFieldBeam[] }[] = [];
+    const groundLit = (role: AircraftBeamRole): boolean => role === 'landing' || role === 'taxi';
+    for (const [id, transform] of world.query(Transform)) {
+      if (id === flown) continue;
+      const agent = world.get(id, Agent) as AmbientAgentData | undefined;
+      const entity = agent === undefined && world.has(id, Aircraft);
+      if (!entity && agent?.kind !== 'aircraft') continue;
+      if (agent?.hidden) continue;
+      const d = distance(transform.pos[0], transform.pos[2]);
+      if (d > AIRCRAFT_BEAM_DISTANCE) continue;
+      const ground = this.options.sampleHeight(transform.pos[0], transform.pos[2]);
+      if (ground !== undefined && transform.pos[1] - ground > 450) continue;
+      let lights: readonly ResolvedAircraftLight[] | undefined;
+      let level: (i: number) => number;
+      if (entity) {
+        const visual = this.options.aircraftLights?.(id);
+        if (visual === undefined) continue;
+        lights = visual.lights;
+        level = (i) => visual.levels[i] ?? 0;
+      } else {
+        const spec = agent !== undefined ? this.options.aircraftSpec?.(agent.type) : undefined;
+        if (spec === undefined || agent === undefined) continue;
+        lights = this.trafficLamps.get(spec);
+        if (lights === undefined) {
+          lights = resolveAircraftLights(spec);
+          this.trafficLamps.set(spec, lights);
+        }
+        const descending = agent.air !== undefined && agent.air.y1 < agent.air.y0;
+        const wanted = automaticAircraftLights({
+          engine: true,
+          grounded: false,
+          groundSpeed: agent.speed,
+          altitudeAGL: ground === undefined ? 900 : transform.pos[1] - ground,
+          gearDown: descending,
+          occupied: true,
+          night,
+        });
+        const shown = lights;
+        level = (i) => {
+          const light = shown[i];
+          return light !== undefined && wanted[light.group] && (!light.withGear || descending)
+            ? 1
+            : 0;
+        };
+      }
+      const lit = this.mergedBeams(lights, level, transform, night, groundLit);
+      if (lit.length > 0) others.push({ distance: d, beams: lit });
+    }
+    others.sort((a, b) => a.distance - b.distance);
+    for (const other of others.slice(0, MAX_BEAM_AIRCRAFT)) beams.push(...other.beams);
+    return { beams, reserved: reserved + Math.min(others.length, MAX_BEAM_AIRCRAFT) * 2 };
+  }
+
+  /** An aircraft's lit lamps of the roles wanted, merged by role into beams in the root frame. */
+  private mergedBeams(
+    lights: readonly ResolvedAircraftLight[],
+    level: (index: number) => number,
+    transform: { pos: readonly number[]; rot: readonly number[] },
+    night: number,
+    wanted: (role: AircraftBeamRole) => boolean,
+  ): LampFieldBeam[] {
+    const merges = new Map<AircraftBeamRole, BeamMerge>();
+    this.aircraftTurn.fromArray(transform.rot);
+    for (const [i, light] of lights.entries()) {
+      const role = beamRole(light);
+      const beam = light.beam;
+      const lit = level(i);
+      if (role === undefined || beam === undefined || !(lit > 0) || !wanted(role)) continue;
+      const weight = beam.candela * lit;
+      let merge = merges.get(role);
+      if (merge === undefined) {
+        merge = {
+          weight: 0,
+          position: new THREE.Vector3(),
+          direction: new THREE.Vector3(),
+          color: new THREE.Color(0, 0, 0),
+          reach: 0,
+          cone: 0,
+          near: Number.POSITIVE_INFINITY,
+        };
+        merges.set(role, merge);
+      }
+      this.lampPoint.fromArray(light.position).applyQuaternion(this.aircraftTurn);
+      this.lampAim.fromArray(light.direction).applyQuaternion(this.aircraftTurn);
+      merge.position.addScaledVector(this.lampPoint, weight);
+      merge.direction.addScaledVector(this.lampAim, weight);
+      merge.color.add(this.lampColor.set(light.color).multiplyScalar(weight));
+      merge.weight += weight;
+      merge.reach = Math.max(merge.reach, beam.reach);
+      merge.cone = Math.max(merge.cone, beam.cone);
+      merge.near = Math.min(merge.near, beam.near);
+    }
+    const beams: LampFieldBeam[] = [];
+    for (const merge of merges.values()) {
+      if (!(merge.weight > 0)) continue;
+      merge.position.divideScalar(merge.weight);
+      merge.color.multiplyScalar(1 / merge.weight);
+      if (merge.direction.lengthSq() < 1e-8) merge.direction.set(0, -1, 0);
+      merge.direction.normalize();
+      beams.push({
+        position: [
+          (transform.pos[0] ?? 0) + merge.position.x,
+          (transform.pos[1] ?? 0) + merge.position.y,
+          (transform.pos[2] ?? 0) + merge.position.z,
+        ],
+        direction: [merge.direction.x, merge.direction.y, merge.direction.z],
+        intensity: merge.weight * night,
+        color: [merge.color.r, merge.color.g, merge.color.b],
+        reach: merge.reach,
+        cone: merge.cone >= 180 ? -1 : Math.cos((merge.cone * Math.PI) / 180),
+        near: Math.min(merge.near, merge.reach / 2),
+      });
+    }
+    return beams;
   }
 
   /**

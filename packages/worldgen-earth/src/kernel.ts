@@ -143,6 +143,8 @@ export {
 } from './kernel/regional-content-schema';
 export type { RegionalEnvironment, RegionalEnvironmentDocs } from './kernel/regional-environment';
 export { createRegionalEnvironment } from './kernel/regional-environment';
+export type { RoadsideBoardsInput } from './kernel/roadside-boards';
+export { roadsideBoards, signageRoad } from './kernel/roadside-boards';
 export type {
   SemanticAdapterOptions,
   SemanticBatch,
@@ -156,10 +158,41 @@ export {
   scatterRequestFromTile,
   semanticTileToBatch,
 } from './kernel/semantic-adapter';
-export type { SignLook, SignLooksDoc } from './kernel/sign-looks-schema';
+export type {
+  SignCase,
+  SignFamily,
+  SignIconRule,
+  SignLettering,
+  SignLine,
+  SignLook,
+  SignLooksDoc,
+  SignPalette,
+} from './kernel/sign-looks-schema';
 export { registerSignLooksSchema, validateSignLooks } from './kernel/sign-looks-schema';
-export type { SignNamer } from './kernel/sign-names';
+export type { NamedSign, SignNamer } from './kernel/sign-names';
 export { createSignNamer } from './kernel/sign-names';
+export type { Signage, SignageProfileAt } from './kernel/signage';
+export { createSignage, fictionalNumber } from './kernel/signage';
+export type {
+  Advertiser,
+  AdvertisersDoc,
+  SignageArea,
+  SignageBoardKind,
+  SignageContent,
+  SignageCopy,
+  SignageDoc,
+  SignageLine,
+  SignagePhone,
+  SignageProfile,
+  SignageRoad,
+  SignageRoadside,
+  SignageStorefront,
+} from './kernel/signage-schema';
+export {
+  registerSignageSchemas,
+  validateAdvertisers,
+  validateSignage,
+} from './kernel/signage-schema';
 export {
   type HistoricalStructureAppearance,
   isHistoricalStructureAppearance,
@@ -167,6 +200,14 @@ export {
   isStructureViewingDateInRange,
   isStructureViewingDateRange,
 } from './kernel/structure-date';
+export {
+  guidewayContains,
+  STRUCTURE_GUIDEWAY_LIMITS,
+  type StructureGuideway,
+  type StructureGuidewayProblem,
+  structureGuidewayIssues,
+  structureGuidewayProblems,
+} from './kernel/structure-guideways';
 export type {
   StructureCatalogDoc,
   StructureIndex,
@@ -189,6 +230,18 @@ export {
   orientMappedStructure,
   orientMappedStructures,
 } from './kernel/structure-matching';
+export {
+  portalAreaContains,
+  portalAreaRing,
+  STRUCTURE_PORTAL_LIMITS,
+  STRUCTURE_PORTAL_REACH,
+  type StructurePortal,
+  type StructurePortalArea,
+  type StructurePortalProblem,
+  type StructurePortalStop,
+  structurePortalIssues,
+  structurePortalProblems,
+} from './kernel/structure-portals';
 export type { WorldgenQualityPreset } from './kernel/tile-budgets';
 export { worldgenBuildingCellSize, worldgenTileBudgetForQuality } from './kernel/tile-budgets';
 export type { EdgeDecision } from './kernel/tile-edges';
@@ -224,6 +277,7 @@ import { registerMapOverridesSchema } from './kernel/map-overrides-schema';
 import { registerRegionAtlasSchema } from './kernel/region-atlas-schema';
 import { registerRegionalCatalogSchema } from './kernel/regional-content-schema';
 import { registerSignLooksSchema } from './kernel/sign-looks-schema';
+import { registerSignageSchemas } from './kernel/signage-schema';
 import { registerStructurePlacementsSchema } from './kernel/structure-index-schema';
 import { registerWildlifeRangesSchema } from './kernel/wildlife-ranges';
 
@@ -234,6 +288,7 @@ registerWildlifeRangesSchema();
 registerRegionalCatalogSchema();
 registerBusinessCatalogSchema();
 registerSignLooksSchema();
+registerSignageSchemas();
 registerStructurePlacementsSchema();
 registerMapOverridesSchema();
 

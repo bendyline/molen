@@ -471,6 +471,13 @@ function tire(slip: number, capacity: number, load: number, stiffness: number) {
 }
 
 /**
+ * Share of its wheel's radius, from the bottom of the tire, up to which a car on struts rolls
+ * onto an edge: three quarters, where the edge meets the tire about 75 degrees round from its
+ * contact patch. A pickup's tire climbs a 30 cm step, a sedan's about 24 cm.
+ */
+const WHEEL_CLIMB = 0.75;
+
+/**
  * Drop a wheel's contacts with anything it can roll onto: a touch low on the tire, under
  * `maxStepHeight` above its bottom, is ground that wheel support and the step limit already
  * resolve. A wheel sphere clears its support by a few centimeters, so lane paint, a draped
@@ -478,19 +485,29 @@ function tire(slip: number, capacity: number, load: number, stiffness: number) {
  * wheel, and each horizontal impulse took the car's whole closing speed: cars stalled on open
  * road. No tire mounts a step near its axle, so the band ends at 0.6 of the wheel's radius
  * whatever the step limit: a wall, a tall step or another car still meets the wheel higher up.
+ *
+ * A car on struts (`struts`) climbs more than that. Pushed against an edge, its tire wraps the
+ * corner and its strut takes the rise, so it rolls up an edge to `WHEEL_CLIMB` of its radius
+ * whatever `maxStepHeight` says. `maxStepHeight` is then only the most the ground under all its
+ * wheels together may rise in one step. Held to `maxStepHeight` (16 to 18 cm for most cars), a
+ * pickup stopped dead at the 20 to 30 cm edges between a lawn or planting strip and the graded
+ * street beside it, at any throttle.
  */
 function withoutClimbableWheelContacts(
   contacts: readonly AircraftContact[],
   probes: readonly AircraftCollisionProbe[],
   spec: VehicleSpec,
+  struts: boolean,
 ): readonly AircraftContact[] {
   const ceilings = new Map<string, number>();
   for (const part of spec.collisionParts ?? []) {
     if (part.role !== 'frontWheel' && part.role !== 'rearWheel') continue;
     for (const probe of probes)
       if (probe.part === part.id) {
-        const climbable =
-          probe.center[1] - probe.radius + m.min(spec.maxStepHeight, probe.radius * 0.6);
+        const band = struts
+          ? m.max(m.min(spec.maxStepHeight, probe.radius * 0.6), probe.radius * WHEEL_CLIMB)
+          : m.min(spec.maxStepHeight, probe.radius * 0.6);
+        const climbable = probe.center[1] - probe.radius + band;
         ceilings.set(part.id, m.min(ceilings.get(part.id) ?? Infinity, climbable));
       }
   }
@@ -545,6 +562,16 @@ const TIP_ANGLE = 0.08;
  * of the road at the speed the car crosses it.
  */
 const TIRE_FOLLOW = 75;
+/**
+ * Slower than that, a wheel rolls onto an edge over the ground it covers, not in a set time: it
+ * takes most of a curb's height over about four times this many meters, the way a tire's hub
+ * climbs the edge's corner, and so climbs a curb at walking pace a few times slower than at a
+ * run. Held to the tire's own rate at every speed, a wheel met a curb at walking pace as hard as
+ * at 20 km/h: its strut closed solid and the car was thrown off the curb at 1 m/s. A wheel
+ * standing still settles onto ground that moves under it at `TIRE_SETTLE`, rad/s.
+ */
+const TIRE_CLIMB = 0.14;
+const TIRE_SETTLE = 3;
 
 /** Transform origin of a free car body: the point under its middle at ride height. */
 function bodyOrigin(body: CarBody, spec: VehicleSpec): [number, number, number] {
@@ -1135,9 +1162,13 @@ export function stepVehicle(
         if (env.contacts) {
           const probes = vehiclePartProbes(pose, spec, next);
           const reported = env.contacts(probes, id);
+          // Upright, on its wheels or hopping on them, the car's struts answer for the ground
+          // under its wheels: an edge low on a tire is something it rolls onto. Kept, such an
+          // edge stopped a car thrown up by a curb dead against that curb. Over on its side, a
+          // wheel is a part like any other.
           const touching =
-            out.wheelsDown >= 3 && out.upright > 0.9
-              ? withoutClimbableWheelContacts(reported, probes, spec)
+            out.upright > 0.9
+              ? withoutClimbableWheelContacts(reported, probes, spec, true)
               : reported;
           const gone = new Set(
             spec.collisionParts
@@ -1852,7 +1883,12 @@ export function stepVehicle(
           yawRate: r,
         };
         const probes = vehiclePartProbes(partPose, spec, next);
-        const contacts = withoutClimbableWheelContacts(env.contacts(probes, id), probes, spec);
+        const contacts = withoutClimbableWheelContacts(
+          env.contacts(probes, id),
+          probes,
+          spec,
+          geometry !== undefined,
+        );
         const partImpact = resolveVehiclePartContacts(
           partPose,
           next,
@@ -2000,8 +2036,10 @@ export function stepVehicle(
       const over: [number, number, number, number] = [0, 0, 0, 0];
       // Each wheel follows the road on its tire: where it was and how fast it was rising say
       // where it should be now, and it closes most of what the road under it differs by. A
-      // road that rises steadily it follows exactly; an edge it rolls onto.
-      const lag = m.exp(-TIRE_FOLLOW * h);
+      // road that rises steadily it follows exactly; an edge it rolls onto, over the ground
+      // its wheels cover.
+      const rolling = m.hypot(u, v) * travel + m.abs(r) * 0.5 * m.hypot(spec.wheelbase, span);
+      const lag = m.exp(-m.min(TIRE_FOLLOW, TIRE_SETTLE + rolling / TIRE_CLIMB) * h);
       for (let i = 0; i < 4; i++) {
         const ahead = (i < 2 ? 0.5 : -0.5) * spec.wheelbase;
         const aside = (i % 2 === 0 ? 0.5 : -0.5) * span;
@@ -2029,10 +2067,23 @@ export function stepVehicle(
       roadRising = rising;
       roadFelt = felt;
       roadUnder = over;
-      // Where the road has closed a strut solid it carries that corner itself.
-      if (restOnStops(wheels, geometry, mass, roadUnder, roadFelt)) {
+      // Where the road has closed a strut solid it carries that corner itself, and the edge
+      // that lifted it pushes the car back by as much as it rises per meter there.
+      const ground = m.max(m.hypot(u, v) * travel, 1);
+      const back = restOnStops(
+        wheels,
+        geometry,
+        mass,
+        roadUnder,
+        roadFelt,
+        rising.map((rate) => rate / ground) as [number, number, number, number],
+      );
+      if (back !== undefined) {
         bodyPitchRate = wheels.pitchRate;
         bodyRollRate = wheels.rollRate;
+        const slowed = m.min(m.hypot(u, v), back / (mass * travel)) / m.max(m.hypot(u, v), 1e-9);
+        u -= u * slowed;
+        v -= v * slowed;
       }
       bodyPitch = wheels.pitch;
       bodyRoll = wheels.roll;
@@ -2285,10 +2336,16 @@ export function unmountEntity(
   // A car lying on its side or roof is left beside where it lies, not through its floor.
   const overturned = state?.freeBody !== undefined || wreck;
   const beside: TransformData = overturned ? { ...t, rot: vehicleRotation(yawOf(t.rot)) } : t;
+  // A rail car's doors open at its floor, which may stand above the rails (a monorail's over its
+  // beam, at the platform): the ground beside a door is looked for, and judged, at the door.
+  const rail = spec?.rail !== undefined;
   for (const offset of mount.exits) {
     const pos = vehicleLocalPoint(beside, offset);
-    const ground = env.groundHeight(pos[0], pos[2], t.pos[1]);
-    if (ground === undefined || (!overturned && m.abs(ground - (boat ? pos[1] : t.pos[1])) > 0.6))
+    const ground = env.groundHeight(pos[0], pos[2], rail ? pos[1] : t.pos[1]);
+    if (
+      ground === undefined ||
+      (!overturned && m.abs(ground - (boat || rail ? pos[1] : t.pos[1])) > 0.6)
+    )
       continue;
     pos[1] = ground + 0.02;
     if (env.canExit && !env.canExit(pos, actor, mounted.vehicle)) continue;
@@ -2556,10 +2613,12 @@ function stepRail(
     const carState = w.get(car.id, VehicleState);
     const carSpec = w.get(car.id, Vehicle)?.spec;
     w.set(car.id, Transform, car.transform);
+    // A turned car runs backward along its own front: its speed and wheels the other way.
+    const sense = car.turned ? -1 : 1;
     if (carState && carSpec)
       w.set(car.id, VehicleState, {
         ...carState,
-        speed: result.state.speed,
+        speed: result.state.speed * sense,
         boosted: result.state.boosted ?? false,
         yaw: car.yaw,
         pitch: car.pitch,
@@ -2567,7 +2626,7 @@ function stepRail(
         grounded: true,
         waitingForTerrain: result.state.waitingForTerrain,
         wheelAngle:
-          (carState.wheelAngle + turned * (spec.wheelRadius / carSpec.wheelRadius)) % m.TAU,
+          (carState.wheelAngle + sense * turned * (spec.wheelRadius / carSpec.wheelRadius)) % m.TAU,
       });
   }
   if (result.impact >= 1.5)

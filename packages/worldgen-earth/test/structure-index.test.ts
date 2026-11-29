@@ -66,7 +66,13 @@ describe('geographic structures', () => {
     ).toEqual([]);
     expect(
       index.entries.filter((item) => item.status === 'preview' && item.id.startsWith('seattle.')),
-    ).toHaveLength(13);
+    ).toHaveLength(16);
+    // The monorail's two stations pin its guideway, at absolute heights.
+    for (const id of ['seattle.monorail-seattle-center', 'seattle.monorail-westlake']) {
+      const station = index.entries.find((item) => item.id === id);
+      expect(station?.datum).toBe('sea-level');
+      expect(station?.guideways?.length).toBeGreaterThan(0);
+    }
     expect(new Set(index.entries.map((item) => item.id)).size).toBe(index.entries.length);
     expect(index.entries.every((item) => item.asset && item.anchor.every(Number.isFinite))).toBe(
       true,

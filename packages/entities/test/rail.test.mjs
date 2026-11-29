@@ -31,6 +31,22 @@ const bundles = await Promise.all(
 );
 // Triangle ceilings from the rail brief (drawn triangles, interior included).
 const BUDGET = { 'freight-car': 12500, 'passenger-car': 30000, locomotive: 40000 };
+// The Alweg monorail cars straddle a guideway beam: y = 0 is the beam top, the skirts reach below
+// it, and the cab is a powered passenger car (it drives the train; no locomotive leads it).
+const MONORAIL_CAB = 'molen.entities.rail.alweg_monorail_cab';
+const MONORAIL = [MONORAIL_CAB, 'molen.entities.rail.alweg_monorail_car'];
+/** The runtime model of a rail type, loaded as a host loads it. */
+async function runtimeScene(source) {
+  const bytes = await readFile(
+    new URL(source.files.models[0].output.replace('asset.json', 'model.glb'), root),
+  );
+  const { scene } = await new GLTFLoader().parseAsync(
+    bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+    '',
+  );
+  scene.updateMatrixWorld(true);
+  return scene;
+}
 
 describe('rail rolling stock', () => {
   it('registers every rail bundle as a valid type with a name-free identity', () => {
@@ -59,7 +75,9 @@ describe('rail rolling stock', () => {
       expect(spec.rail.couplerLength).toBeGreaterThan(spec.length);
       // Seats only where people ride: locomotives and passenger cars.
       expect(components.mountable !== undefined, id).toBe(spec.bodyStyle !== 'freight-car');
-      expect((spec.rail.power ?? 0) > 0, id).toBe(spec.bodyStyle === 'locomotive');
+      expect((spec.rail.power ?? 0) > 0, id).toBe(
+        spec.bodyStyle === 'locomotive' || id === MONORAIL_CAB,
+      );
     }
   });
 
@@ -141,7 +159,7 @@ describe('rail rolling stock', () => {
       if (id.endsWith('well_car_double_stack') || id.endsWith('centerbeam_flatcar'))
         expect(loaded.max.y).toBeLessThan(spec.height + 0.06);
     }
-    expect(box.min.y).toBeGreaterThan(-0.03);
+    expect(box.min.y).toBeGreaterThan(MONORAIL.includes(id) ? -1.18 : -0.03);
     expect(box.max.y).toBeLessThan(spec.height + 0.06);
     expect(box.max.z).toBeLessThanOrEqual(spec.rail.couplerLength / 2 + 0.005);
     expect(box.min.z).toBeGreaterThanOrEqual(-spec.rail.couplerLength / 2 - 0.005);
@@ -219,5 +237,107 @@ describe('rail rolling stock', () => {
     for (const exit of exits) expect(exit[1]).toBe(0);
     const driver = seats.find((s) => s.role === 'driver');
     expect(driver !== undefined).toBe(id.endsWith('cab_car'));
+  });
+
+  it.each(MONORAIL)('%s straddles a 0.90 x 1.50 m beam inside a 3.1 m envelope', async (id) => {
+    const scene = await runtimeScene(bundles.find((b) => b.source.id === id).source);
+    const v = new Vector3();
+    let low = 0;
+    const clash = [];
+    const wide = [];
+    scene.traverse((node) => {
+      if (!node.isMesh) return;
+      const position = node.geometry.getAttribute('position');
+      for (let i = 0; i < position.count; i++) {
+        v.fromBufferAttribute(position, i).applyMatrix4(node.matrixWorld);
+        low = Math.min(low, v.y);
+        // The beam's 0.90 m width with 2.5 cm to spare: guide and stabilising tyres bear there.
+        if (v.y < -0.001 && Math.abs(v.x) < 0.47) clash.push(`${node.name} ${v.x} ${v.y}`);
+        // Platforms stand 1.60 m from the beam centreline: nothing outboard of 1.55 m.
+        if (v.y > -1.3 && v.y < 3.3 && Math.abs(v.x) > 1.55) wide.push(`${node.name} ${v.x}`);
+      }
+    });
+    expect(clash.slice(0, 5)).toEqual([]);
+    expect(wide.slice(0, 5)).toEqual([]);
+    // Skirts end 1.15 m down the beam's 1.50 m sides.
+    expect(low).toBeGreaterThan(-1.151);
+    expect(low).toBeLessThan(-1.1);
+    // On a 60 m curve the body is the chord between the truck pivots: its middle stays within the
+    // 0.10 m the channel leaves either side of the beam, its ends within the cab's wider flare.
+    const { spec } = types.component(id, 'vehicle');
+    const R = 60,
+      half = spec.rail.truckCenters / 2,
+      sag = R - Math.sqrt(R * R - half * half);
+    const swing = Math.hypot(R - sag, spec.rail.couplerLength / 2) - R;
+    expect(sag).toBeLessThan(0.1);
+    expect(swing).toBeLessThan(0.17);
+  });
+
+  it.each(MONORAIL)('%s seats passengers and boards at the doors from the platform', (id) => {
+    const { seats, entries, exits } = types.components(id).mountable;
+    const { spec } = types.component(id, 'vehicle');
+    const passengers = seats.filter((s) => s.role === 'passenger');
+    expect(passengers.length).toBeGreaterThanOrEqual(6);
+    for (const name of ['left-1', 'right-1', 'left-2', 'right-2', 'hump-left-1', 'hump-right-1'])
+      expect(
+        passengers.some((s) => s.id === name),
+        name,
+      ).toBe(true);
+    // Floor at +0.95 (platform height) and seated eyes about 1.2 m above it, on the benches too.
+    for (const s of passengers) {
+      expect(s.position[1], s.id).toBeGreaterThan(2.1);
+      expect(s.position[1], s.id).toBeLessThan(2.2);
+      expect(Math.abs(s.position[0]), s.id).toBeLessThan(1.4);
+    }
+    // Two double doors a side: board and alight at floor height just outside each, onto the
+    // platform whose edge is 1.60 m from the beam centreline.
+    expect(entries).toHaveLength(4);
+    expect(exits).toEqual(entries);
+    for (const [x, y, z] of entries) {
+      expect(y).toBe(0.95);
+      expect(Math.abs(x)).toBeCloseTo(1.95, 3);
+      expect(Math.abs(z)).toBeLessThan(spec.length / 2);
+    }
+    const driver = seats.find((s) => s.role === 'driver');
+    expect(driver !== undefined).toBe(id === MONORAIL_CAB);
+    if (driver) {
+      expect(driver.position).toEqual(spec.driverEye);
+      // In the nose, ahead of the front truck, on the centreline.
+      expect(driver.position[0]).toBe(0);
+      expect(driver.position[2]).toBeGreaterThan(spec.rail.truckCenters / 2);
+    }
+    expect(spec.bodyStyle).toBe('passenger-car');
+    expect(types.component(id, 'vehicle').visual.paintMaterial).toBe('rail-livery-body');
+  });
+
+  it('drives the monorail cab under its own power, brakes, reverses and exits', () => {
+    const components = types.components(MONORAIL_CAB);
+    // Beam top at 0 under the car, a platform at floor height from 1.60 m out either side.
+    const station = { groundHeight: (x) => (Math.abs(x) >= 1.6 ? 0.95 : 0) };
+    const world = new World({ tickRate: 60, seed: MONORAIL_CAB });
+    installVehicles(world, station);
+    world.spawnRaw(components, 'cab');
+    world.spawnRaw(
+      { transform: { pos: components.mountable.entries[0], rot: [0, 0, 0, 1] } },
+      'operator',
+    );
+    expect(mountEntity(world, 'operator', 'cab')).toBe(true);
+    driveVehicle(world, 'operator', { throttle: 1, steering: 0, brake: false });
+    world.stepN(120);
+    expect(world.get('cab', Transform).pos[2]).toBeGreaterThan(1);
+    expect(Math.abs(world.get('cab', Transform).pos[0])).toBeLessThan(1e-6);
+    driveVehicle(world, 'operator', { throttle: 0, steering: 0, brake: true });
+    world.stepN(1200);
+    expect(Math.abs(world.get('cab', VehicleState).speed)).toBeLessThan(0.1);
+    driveVehicle(world, 'operator', { throttle: -1, steering: 0, brake: false });
+    world.stepN(120);
+    expect(world.get('cab', VehicleState).speed).toBeLessThan(-0.5);
+    driveVehicle(world, 'operator', { throttle: 0, steering: 0, brake: true });
+    world.stepN(1200);
+    expect(unmountEntity(world, 'operator', station)).toBe(true);
+    // Off at a door, onto the platform.
+    const [x, y] = world.get('operator', Transform).pos;
+    expect(Math.abs(x)).toBeGreaterThan(1.6);
+    expect(y).toBeCloseTo(0.97, 2);
   });
 });

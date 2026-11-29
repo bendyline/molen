@@ -1,5 +1,6 @@
 /** AV-8B II Plus, clean configuration. Public NATOPS Fig1-2 sheet2 and FO-1.
  * Original geometry. Dimensioned layout and estimated transverse sections are kept separate. */
+
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
 import { cockpitBulkhead, cockpitLiner } from './cockpit-fit.mjs';
 import {
@@ -15,6 +16,7 @@ import {
   stickGeometry,
   tube,
 } from './cockpit-parts.mjs';
+import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -1059,7 +1061,11 @@ export function buildAV8B(s) {
     );
   }
   d.finish();
-  const { stations: controlStations, ...interior } = av8Cockpit(root, {
+  const {
+    stations: controlStations,
+    hud,
+    ...interior
+  } = av8Cockpit(root, {
     paint,
     dark,
     metal,
@@ -1077,6 +1083,7 @@ export function buildAV8B(s) {
       ailerons: [],
       animation: { bindings },
       interior,
+      hud,
     },
     modelSignals: {
       sources: interior.sources,
@@ -1722,21 +1729,37 @@ function av8Cockpit(root, m) {
       4.3,
     ]);
   }
-  // Physical combiner and triangulated supports; HUD symbology is not collimated yet.
+  // Dual combiner (two plates read as one glass with a seam) on black X-braced truss brackets
+  // either side of the UFC (DVIDS video 917914 from the canopy rail). NATOPS gives the field as
+  // 22° from 5° above the boresight down to the over-nose line at -17°: about 22.5° by 22° from the
+  // eye, roughly square, flat-topped with chamfered top corners and no frame of its own. The
+  // client draws the symbology (visual.hud).
   const hud = [
-    [430, 4],
-    [438, -262],
-    [470, -283],
-    [602, -283],
-    [634, -262],
-    [642, 4],
+    [407, -61],
+    [407, -285],
+    [440, -316],
+    [632, -316],
+    [665, -285],
+    [665, -61],
   ].map((p) => at(...p, -0.09));
   sheet(d, hud, m.glass, [0, 0, -1]);
   outline(d, hud, 0.004, black);
+  const hudOutline = [d.root, hud];
+  // The upper plate's lower edge.
+  d.rod(at(409, -228, -0.092), at(663, -228, -0.092), 0.0012, black);
   for (const side of [-1, 1]) {
-    d.rod(at(535 + side * 106, 4, -0.1), at(535 + side * 98, -258, -0.1), 0.008, m.metal);
-    d.rod(at(535 + side * 106, 4, 0.1), at(535 + side * 98, -258, -0.1), 0.007, black);
+    const inner = 536 + side * 138,
+      outer = 536 + side * 156;
+    d.rod(at(inner, 4, -0.09), at(inner, -250, -0.09), 0.0045, black);
+    d.rod(at(outer, 4, -0.09), at(outer, -250, -0.09), 0.0045, black);
+    for (let v = 4; v > -250; v -= 64) {
+      const next = Math.max(-250, v - 64);
+      d.rod(at(inner, v, -0.09), at(outer, next, -0.09), 0.0035, black);
+      d.rod(at(outer, v, -0.09), at(inner, next, -0.09), 0.0035, black);
+    }
   }
+  // The projector under the glass, between the brackets.
+  d.box([0.24, 0.06, 0.1], at(536, -27, -0.04), black);
   d.box([0.8, 0.03, 2.2], [0, 1.95, 3.65], black);
   // Aft cockpit bulkhead under the shoulder quads: without it the fan face behind the plenum
   // (turbine disc at z 2.28) showed under the head box, and the lower aft corners let the
@@ -2175,5 +2198,12 @@ function av8Cockpit(root, m) {
       labelHeight: 0.0065,
     },
   ];
-  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    sources,
+    derived,
+    bindings,
+    stations,
+    hud: hudSpec(...hudOutline, { profile: 'us-gen4', field: [22, 22], round: true, center: -6 }),
+  };
 }

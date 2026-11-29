@@ -67,8 +67,9 @@ Molen's own `BENDY` house lettering.
 
 ## Real rail rolling-stock identities
 
-Three locomotives (GE ES44AC, EMD GP38-2, MPI MP36PH-3C) and two passenger cars (Bombardier
-BiLevel coach and cab car) use manufacturer and model names to identify what each original
+Three locomotives (GE ES44AC, EMD GP38-2, MPI MP36PH-3C), two passenger cars (Bombardier
+BiLevel coach and cab car) and the two Alweg monorail cars (cab car and intermediate car, after
+the 1962 Seattle Center trains) use manufacturer and model names to identify what each original
 polygonal interpretation depicts; the seven freight cars use generic class names (boxcar,
 covered hopper, DOT-117 tank car and so on). The names live in asset IDs, labels and documents
 only; the catalog is [RAIL.md](RAIL.md). Dimensions are rounded authoring targets and running
@@ -76,7 +77,8 @@ data is game tuning. **The geometry carries no railroad or manufacturer mark:** 
 heralds, wordmarks, builder's plates, real reporting marks or real liveries. Liveries are
 generic two-tone and commuter schemes; the only lettering is the fictional reporting mark `MLN`
 (locomotives) or `MLNX` (cars) with plain numbers, unbranded containers and lumber wrap, and
-generic stencils such as the DOT-117 class marking.
+generic stencils such as the DOT-117 class marking. The monorail cars carry a plain car number
+and no operator name or emblem; their colour below the windows is the host's `vehicle.color`.
 
 ## Statement
 

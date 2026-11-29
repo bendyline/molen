@@ -1,6 +1,7 @@
 /** JAS 39C: single-seat, RM12, portrait CMFD cockpit. See reference-review.json.
  * Metres, +Y up, +Z forward, +X pilot left. No external stores.
  */
+
 import { cockpitBulkhead, skinSection, wallAt } from './cockpit-fit.mjs';
 import {
   contour,
@@ -12,6 +13,7 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
+import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -766,7 +768,7 @@ export function buildGripenC(s) {
     );
   }
   d.finish();
-  const { stations: controlStations, ...interior } = gripenCockpit(root, { metal, glass });
+  const { stations: controlStations, hud, ...interior } = gripenCockpit(root, { metal, glass });
   Object.assign(interior.derived, {
     pitchDeflection: { op: 'multiply', args: ['pitchInput', 0.28] },
     rollDeflection: { op: 'multiply', args: ['rollInput', 0.24] },
@@ -785,6 +787,7 @@ export function buildGripenC(s) {
       ailerons: [],
       animation: { bindings },
       interior,
+      hud,
     },
     modelSignals: {
       sources: interior.sources,
@@ -983,20 +986,34 @@ function gripenCockpit(root, m) {
   const hud = group(cabin, 'Gripen-HUD', [0, 2.21, 3.95]),
     hd = detailKit(hud, hud.name);
   hud.rotation.x = -0.18;
+  // A shield of glass (Czech pilot's in-flight seat photograph; ADAS 2018 seat view): a gently
+  // arched top with small chamfers, straight sides, the lower 40% tapering to a foot three
+  // quarters as wide, with a thin gold edge and no frame. Black posts rise from the coaming
+  // outboard of the foot to clamps at mid-height. Its top stands 5° above the boresight.
   const hc = [
-    [-0.16, 0, 0],
-    [-0.2, 0.18, 0],
-    [-0.2, 0.23, 0],
-    [-0.14, 0.29, 0],
-    [0.14, 0.29, 0],
-    [0.2, 0.23, 0],
-    [0.2, 0.18, 0],
-    [0.16, 0, 0],
+    [-0.15, 0, 0],
+    [-0.2, 0.145, 0],
+    [-0.2, 0.28, 0],
+    [-0.155, 0.33, 0],
+    [-0.1162, 0.3431, 0],
+    [-0.0775, 0.3525, 0],
+    [-0.0388, 0.3581, 0],
+    [0.0, 0.36, 0],
+    [0.0388, 0.3581, 0],
+    [0.0775, 0.3525, 0],
+    [0.1162, 0.3431, 0],
+    [0.155, 0.33, 0],
+    [0.2, 0.28, 0],
+    [0.2, 0.145, 0],
+    [0.15, 0, 0],
   ];
   sheet(hd, hc, m.glass, [0, 0, -1]);
-  outline(hd, hc, 0.0027, black);
-  for (const side of [-1, 1])
-    hd.rod([side * 0.17, -0.035, 0.015], [side * 0.198, 0.22, 0], 0.01, button);
+  const hudOutline = [hud, hc];
+  outline(hd, hc, 0.0022, mat('Gripen-HUD-edge', '#b08d4a', { metalness: 0.6, roughness: 0.35 }));
+  for (const side of [-1, 1]) {
+    hd.rod([side * 0.17, -0.035, 0.015], [side * 0.205, 0.17, 0], 0.009, button);
+    hd.box([0.014, 0.022, 0.01], [side * 0.203, 0.17, 0], button);
+  }
   hd.finish();
   const lamp = group(panelMount, 'Gripen-gear-lamp', [0.34, 2.02, z - 0.027]),
     ld = detailKit(lamp, lamp.name);
@@ -1229,7 +1246,14 @@ function gripenCockpit(root, m) {
       labelAt: [0, -0.045, -0.002],
     },
   ];
-  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    sources,
+    derived,
+    bindings,
+    stations,
+    hud: hudSpec(...hudOutline, { profile: 'euro', field: [28, 22], center: -6.6 }),
+  };
 }
 
 /** Sidewall liners from `yFrom` up to the canopy sill, `inset` inside the skin. Each station's

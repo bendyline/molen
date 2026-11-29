@@ -9,7 +9,11 @@ import type {
   TerrainPyramidTileLayerContext,
   TerrainSemanticTile,
 } from '@bendyline/molen-terrain/client';
-import { TERRAIN_RAIL_HEIGHT, transportKind } from '@bendyline/molen-terrain/kernel';
+import {
+  isTerrainMonorail,
+  TERRAIN_RAIL_HEIGHT,
+  transportKind,
+} from '@bendyline/molen-terrain/kernel';
 import type * as THREE from 'three';
 import type { SemanticTileObserver } from './ambient-tiles';
 
@@ -45,7 +49,28 @@ export interface EarthRailStop {
 
 /** Light rail and street running (electric, short trains), as opposed to heavy rail. */
 export function isLightRailTrack(tags: Readonly<Record<string, string>>): boolean {
-  return /^(light_rail|tram|subway|monorail|funicular)$/.test(tags.detail ?? '');
+  return /^(light_rail|tram|subway|funicular)$/.test(tags.detail ?? '');
+}
+/** A monorail's guideway: straddle-beam trains only. */
+export function isMonorailTrack(tags: Readonly<Record<string, string>>): boolean {
+  return /monorail/.test(tags.detail ?? '');
+}
+
+/** What the network asks of the monorail guideways it carries trains on (`EarthGuideways`). */
+export interface EarthRailGuideways {
+  /** The beam top at world X/Z, undefined where it is not known yet. */
+  topAt(x: number, z: number): number | undefined;
+  /** The station whose pinned stretch holds world X/Z, if any. */
+  stationAt(x: number, z: number): EarthRailGuidewayStation | undefined;
+  /** Stations within `radius` world units of X/Z. */
+  stationsNear(x: number, z: number, radius: number): readonly EarthRailGuidewayStation[];
+}
+
+/** A station on a guideway: its pinned stretch's outline (world X/Z) and its title. */
+export interface EarthRailGuidewayStation {
+  id: string;
+  title: string;
+  outline: readonly (readonly [number, number])[];
 }
 /** A running line (not a yard, siding, spur or crossover). */
 export function isRunningTrack(tags: Readonly<Record<string, string>>): boolean {
@@ -53,14 +78,39 @@ export function isRunningTrack(tags: Readonly<Record<string, string>>): boolean 
 }
 
 export class EarthRailNetwork implements SemanticTileObserver {
-  /** The live tracks, as a track guide for rail vehicles. */
-  readonly network: TrackNetwork & { readonly railTop: number };
+  /**
+   * The live tracks, as a track guide for rail vehicles. Monorail track rides the guideways'
+   * beams (`elevation`) once {@link carry} has given them.
+   */
+  readonly network: TrackNetwork & {
+    readonly railTop: number;
+    elevation(x: number, z: number): number | undefined;
+  };
+  /** The guideways monorail trains run on, when the host draws them. */
+  guideways: EarthRailGuideways | undefined;
   private readonly groups = new Map<THREE.Object3D, string>();
   private readonly stops = new Map<string, EarthRailStop[]>();
   private sequence = 0;
 
   constructor() {
-    this.network = Object.assign(new TrackNetwork(), { railTop: EARTH_RAIL_TOP });
+    const network = new TrackNetwork();
+    this.network = Object.assign(network, {
+      railTop: EARTH_RAIL_TOP,
+      // On a monorail the rail head is the beam's top, wherever the ground is; NaN (hold the
+      // height) while the beam there has not streamed in.
+      elevation: (x: number, z: number): number | undefined => {
+        const guideways = this.guideways;
+        if (!guideways) return undefined;
+        const near = network.nearest(x, z, 0.75);
+        if (!near || !isMonorailTrack(near.tags)) return undefined;
+        return guideways.topAt(x, z) ?? Number.NaN;
+      },
+    });
+  }
+
+  /** Run monorail trains on these guideways' beams. */
+  carry(guideways: EarthRailGuideways | undefined): void {
+    this.guideways = guideways;
   }
 
   added(
@@ -74,7 +124,9 @@ export class EarthRailNetwork implements SemanticTileObserver {
     const size = context.tileSize;
     const lines: TrackLineInput[] = [];
     for (const feature of tile.transportation) {
-      if (transportKind(feature) !== 'rail' || feature.tunnel) continue;
+      // A monorail's "tunnel" is its passage through a building, still on its beam.
+      if (transportKind(feature) !== 'rail' || (feature.tunnel && !isTerrainMonorail(feature)))
+        continue;
       const detail = feature.subclass ?? feature.class;
       if (NOT_LIVE.test(detail) || NOT_LIVE.test(feature.service ?? '')) continue;
       const tags: EarthTrackTags = {

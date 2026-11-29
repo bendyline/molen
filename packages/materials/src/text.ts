@@ -2,10 +2,12 @@
 import { z } from 'zod';
 
 export {
+  type AtlasIcon,
   type AtlasTextLayout,
   type AtlasTextOptions,
   assembleGlyphAtlasPixels,
   createGlyphAtlasSet,
+  GLYPH_ATLAS_SET_HEIGHT,
   type GlyphAtlasDoc,
   type GlyphAtlasFace,
   type GlyphAtlasGlyph,

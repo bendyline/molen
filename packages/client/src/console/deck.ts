@@ -40,6 +40,7 @@ import {
   kitRudderPedals,
   kitSteeringWheel,
   kitStick,
+  kitToeBrakes,
 } from './kit';
 import { controlFrame, type LiftedControls, liftControls, liftTarget } from './lift';
 import { type ConsolePart, createControlPart, createGaugePart } from './parts';
@@ -84,6 +85,16 @@ export interface ConsoleVehicleSubject {
 /** On foot (`walk`), or a free camera that flies up and down (`free`). */
 export interface ConsoleOnFootSubject {
   kind: 'walk' | 'free';
+  /**
+   * What the Use button is called (default "Use"): what the interact key would do now, such as a
+   * host's offer ("Departures"). A change relabels the button without rebuilding the console.
+   */
+  use?: string;
+}
+
+/** The Use button's label for an on-foot subject. */
+export function consoleUseLabel(subject: ConsoleOnFootSubject): string {
+  return subject.use !== undefined && subject.use.trim() !== '' ? subject.use : 'Use';
 }
 
 export type ConsoleSubject = ConsoleAircraftSubject | ConsoleVehicleSubject | ConsoleOnFootSubject;
@@ -805,15 +816,21 @@ export function aircraftDeck(subject: ConsoleAircraftSubject, context: DeckConte
     });
   }
 
-  // Toe brakes, held, for an airplane on its wheels.
-  if (!helicopter)
+  // Toe brakes, held, for an airplane on its wheels: the tops of a pair of rudder pedals, as the
+  // car's brake pedal (a held zone previews 1, pressed).
+  if (!helicopter) {
+    const samples: ModelSignals[] = [{ brake: 0 }, { brake: 1 }];
     items.push({
       id: 'brakes',
       side: 'right',
-      size: [56, 56],
+      // No wider: a landscape phone's row has 64 px left for it beside the dials.
+      size: [60, 56],
       priority: 7,
-      button: button('Brakes', 'brake', A.jump, 'hold', 'Hold to brake the wheels'),
+      zone: { kind: 'hold', action: A.jump },
+      tip: { label: 'Brakes', hint: 'Hold to press the toe brakes', actions: [A.jump] },
+      part: () => kitPart('brakes', kitToeBrakes(), PEDAL_VIEW, samples),
     });
+  }
 
   // Secondary levers: behind the drawer on a phone.
   const secondary: [
@@ -1063,7 +1080,13 @@ export function onFootDeck(subject: ConsoleOnFootSubject): ConsoleItem[] {
         id: 'use',
         side: 'right',
         size: [56, 56],
-        button: button('Use', 'use', A.interact, 'tap', 'Board a vehicle or open a door'),
+        button: button(
+          consoleUseLabel(subject),
+          'use',
+          A.interact,
+          'tap',
+          'Board a vehicle, open a door or take a lift',
+        ),
       },
     );
   }

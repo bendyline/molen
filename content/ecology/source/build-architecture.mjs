@@ -134,6 +134,10 @@ const civicLand = [
   'government',
   'military',
 ];
+// Public grounds: what stands in a park, a zoo or a playground is the grounds' own building (a
+// pavilion, a museum, a cafe, a comfort station), never a family's house. Whole words, so `park`
+// also reads a theme park, a water park and a dog park.
+const parkLand = ['park', 'recreation_ground', 'zoo', 'playground'];
 // Uses whose streets read by their rhythm get three facade variants (base, compact, open).
 // Sheds, barns, public buildings and places of worship are few to a street and stand alone:
 // one recipe each, which keeps a third of the style documents out of the pack.
@@ -660,17 +664,17 @@ for (const family of architectureFamilies) {
     // A mapped row or block: footprints that share their walls, whatever the land is called.
     use('apartments', {
       class: [attachedLabel],
-      notContextClass: [...workLand, ...civicLand],
+      notContextClass: [...workLand, ...civicLand, ...parkLand],
       levelsMin: 4,
     }),
     use('apartments', {
       class: [attachedLabel],
-      notContextClass: [...workLand, ...civicLand],
+      notContextClass: [...workLand, ...civicLand, ...parkLand],
       heightMin: 12,
     }),
     use('attached', {
       class: [attachedLabel],
-      notContextClass: [...workLand, ...civicLand],
+      notContextClass: [...workLand, ...civicLand, ...parkLand],
       areaMax: 450,
     }),
     use('detached', { class: classes.detached }),
@@ -683,6 +687,9 @@ for (const family of architectureFamilies) {
     use('industrial', { class: untyped, contextClass: ['industrial'] }),
     use('commercial', { class: untyped, contextClass: ['commercial', 'retail'] }),
     use('civic', { class: untyped, contextClass: civicLand, areaMin: 120 }),
+    // At any size: a kiosk or a comfort station drawn as a cottage is as wrong as a museum drawn
+    // as one (Seattle Center's pavilions between the Space Needle and MoPOP, November 2026).
+    use('civic', { class: untyped, contextClass: parkLand }),
     use('detached', { class: untyped, contextClass: ['residential'], areaMax: 400 }),
     use('apartments', { class: untyped, contextClass: ['residential'], areaMin: 400 }),
     // No land use says what these are. Most of the world's towns are mapped this way, so the

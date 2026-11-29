@@ -27,6 +27,13 @@ const TAU = Math.PI * 2;
 /** Share of a foliage normal taken from its volume's rounded surface rather than its facet. */
 const FOLIAGE_BEND = 0.65;
 
+/**
+ * The same for a far crown's corners, toward the clump each belongs to. All of it: a corner is
+ * shared by several facets, and with any of each facet's own normal left, the crown shaded as a
+ * cut stone, a crease along every edge. Its outline is still its few facets'.
+ */
+const HULL_BEND = 1;
+
 const SCRATCH = new THREE.Vector3();
 
 /** Leaf cards' color gain, offsetting the leaf atlas's average tone below white. */
@@ -54,6 +61,21 @@ const MASS_MUTE = 0.07;
  */
 const HORIZON_REACH = 1.2;
 const HORIZON_GAIN = 1.14;
+
+/** A trunk's axis, from the ground up, and its radius at each point of it. */
+interface Stem {
+  points: Point[];
+  radii: number[];
+}
+
+/** Sides of a trunk's collider (`createPlantModel`). */
+const TRUNK_SIDES = 6;
+/**
+ * The least height a trunk's collider stands, meters at scale 1. A tree that forks just above the
+ * ground (a mallee, a Japanese maple, a fruit tree) has a stem a car's body rides over; its
+ * collider rises on, straight up from the fork, into the middle of the crown.
+ */
+const TRUNK_REACH = 2.5;
 
 /** One clump of a broadleaf crown: where it is, how far it reaches, and how it catches the light. */
 interface Lobe {
@@ -211,7 +233,7 @@ class PlantMesh {
           end: first + i + 1,
           center: [lobe.x, lobe.y, lobe.z],
           size: [lobe.reach, lobe.tall, lobe.reach],
-          bend: 0.6,
+          bend: HULL_BEND,
         });
       });
     };
@@ -341,6 +363,15 @@ class PlantMesh {
       );
       this.triangle(top[0] as Point, top[side] as Point, top[side + 1] as Point, hex);
     }
+  }
+
+  /** The trunks drawn so far (`stem`), in the frame they were drawn in. */
+  readonly stems: Stem[] = [];
+
+  /** A trunk: drawn as `tube` draws it, and kept as one of the plant's `stems`. */
+  stem(points: Point[], radii: number[], sides: number, hex: string): void {
+    this.tube(points, radii, sides, hex);
+    this.stems.push({ points, radii });
   }
 
   /** A closed irregular crown; tip rings have one vertex, so no degenerate triangles. */
@@ -563,6 +594,76 @@ class PlantMesh {
 
 /** Generated once per model/LOD and shared by all instances. */
 export function createPlantGeometry(p: PlantPreset, detail: Detail = false): THREE.BufferGeometry {
+  return buildPlant(p, detail).geometry;
+}
+
+/** A plant's geometry at one level, and the trunk a vehicle strikes (see `createPlantModel`). */
+export interface PlantModel {
+  geometry: THREE.BufferGeometry;
+  /**
+   * The plant's trunks alone, as six-sided columns along the drawn stems with no branches,
+   * leaves or end caps, in `geometry`'s frame. Never drawn: collision only.
+   */
+  trunk?: THREE.BufferGeometry;
+}
+
+/**
+ * `createPlantGeometry`, with the trunk of a tree, palm, banana, bamboo clump or snag beside it:
+ * each stem the level draws, raised to at least `TRUNK_REACH` (and at most the plant's height). A
+ * car that met an overhanging branch or a low crown stopped as at a wall; it strikes the trunk.
+ * Plants without a trunk of their own (cacti, rocks, logs, shrubs, ground plants) have none, and
+ * collide as drawn.
+ */
+export function createPlantModel(p: PlantPreset, detail: Detail = false): PlantModel {
+  const { geometry, stems } = buildPlant(p, detail);
+  if (stems.length === 0) return { geometry };
+  return { geometry, trunk: trunkGeometry(stems, p.height) };
+}
+
+/** Columns along `stems`, raised to `TRUNK_REACH` but not past `height`; see `PlantModel.trunk`. */
+function trunkGeometry(stems: readonly Stem[], height: number): THREE.BufferGeometry {
+  const reach = Math.min(TRUNK_REACH, height);
+  const positions: number[] = [];
+  for (const stem of stems) {
+    const points = [...stem.points];
+    const radii = [...stem.radii];
+    const top = points[points.length - 1] as Point;
+    if (top[1] < reach) {
+      points.push([top[0], reach, top[2]]);
+      radii.push(radii[radii.length - 1] as number);
+    }
+    // Rings stay level, so a leaning stem's faces stand as near upright as it does.
+    const ring = (i: number, side: number): Point => {
+      const [x, y, z] = points[i] as Point;
+      const angle = ((side % TRUNK_SIDES) * TAU) / TRUNK_SIDES;
+      return [
+        x + Math.cos(angle) * (radii[i] as number),
+        y,
+        z + Math.sin(angle) * (radii[i] as number),
+      ];
+    };
+    for (let i = 1; i < points.length; i++)
+      for (let side = 0; side < TRUNK_SIDES; side++) {
+        const a = ring(i - 1, side),
+          b = ring(i - 1, side + 1),
+          c = ring(i, side),
+          d = ring(i, side + 1);
+        // Wound to face outward: collision rays meet front faces only.
+        positions.push(...a, ...c, ...b, ...b, ...c, ...d);
+      }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.computeBoundingBox();
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
+/** The plant's geometry, and its trunks normalized with it (`PlantMesh.stem`). */
+function buildPlant(
+  p: PlantPreset,
+  detail: Detail,
+): { geometry: THREE.BufferGeometry; stems: Stem[] } {
   const seed = p.shapeSeed ?? 0;
   const mesh = new PlantMesh(seed);
   const vary = (value: number, amount: number, stream: number): number =>
@@ -576,14 +677,14 @@ export function createPlantGeometry(p: PlantPreset, detail: Detail = false): THR
   const far = detail === 'distant' || horizon,
     medium = detail === true;
   const ground = ['grass', 'fern', 'reed', 'forb', 'vine', 'mat', 'crop'].includes(p.family);
-  if (ground && detail !== false) return mesh.finish();
+  if (ground && detail !== false) return { geometry: mesh.finish(), stems: [] };
   // Understory shrubs project to a pixel or two by the distance their far level would take
   // over, yet drew one batch per species in every distant batch; the ground color carries them.
-  if (far && h < 2.5) return mesh.finish();
+  if (far && h < 2.5) return { geometry: mesh.finish(), stems: [] };
   const trunkTop: Point = [p.lean * h, base, 0];
   const trunk = (top = trunkTop, radius = p.stemRadius, sides = far ? 3 : medium ? 4 : 6): void => {
     const start = mesh.vertexCount;
-    mesh.tube(
+    mesh.stem(
       far ? [[0, 0, 0], top] : [[0, 0, 0], [top[0] * 0.3, top[1] * 0.5, 0], top],
       far ? [radius, radius * 0.42] : [radius, radius * 0.76, radius * 0.42],
       sides,
@@ -598,7 +699,7 @@ export function createPlantGeometry(p: PlantPreset, detail: Detail = false): THR
   } else if (p.leafless === true && (p.family === 'broadleaf' || p.family === 'conifer')) {
     const needle = p.family === 'conifer';
     const top = h * (needle ? 1 : 0.86);
-    mesh.tube(
+    mesh.stem(
       [
         [0, 0, 0],
         [p.lean * h * 0.4, h * 0.4, 0],
@@ -810,7 +911,7 @@ export function createPlantGeometry(p: PlantPreset, detail: Detail = false): THR
         x = Math.cos(angle) * r * 0.3,
         z = Math.sin(angle) * r * 0.3;
       const top = h * (0.7 + (0.3 * (i + 1)) / stems);
-      mesh.tube(
+      mesh.stem(
         [
           [x, 0, z],
           [x + h * 0.035, top, z],
@@ -858,7 +959,7 @@ export function createPlantGeometry(p: PlantPreset, detail: Detail = false): THR
           );
     }
   } else if (p.family === 'deadwood') {
-    mesh.tube(
+    mesh.stem(
       [
         [0, 0, 0],
         [h * p.lean, h, 0],
@@ -1143,14 +1244,16 @@ export function createPlantGeometry(p: PlantPreset, detail: Detail = false): THR
   // Sized by what can be seen, so a card's clear corners do not shrink the crown.
   const box = mesh.extent;
   const size = box.getSize(new THREE.Vector3());
+  const across = p.width / Math.max(size.x, size.z, 0.001),
+    up = p.height / Math.max(size.y, 0.001);
   geometry.translate(0, -box.min.y, 0);
-  geometry.scale(
-    p.width / Math.max(size.x, size.z, 0.001),
-    p.height / Math.max(size.y, 0.001),
-    p.width / Math.max(size.x, size.z, 0.001),
-  );
+  geometry.scale(across, up, across);
   if (ground) geometry.translate(0, 0.15, 0);
   geometry.computeBoundingBox();
   geometry.computeBoundingSphere();
-  return geometry;
+  const stems = mesh.stems.map(({ points, radii }) => ({
+    points: points.map(([x, y, z]): Point => [x * across, (y - box.min.y) * up, z * across]),
+    radii: radii.map((radius) => radius * across),
+  }));
+  return { geometry, stems };
 }

@@ -255,6 +255,14 @@ is connected, as `power` has always been, so the keys keep working without hardw
 The `drive` profile adds `nav-brake-pedal`: `NavigationInput.brakePedal`, braking as hard as the
 pedal is pressed.
 
+An aircraft's light switches are mechanism actions, counted into `NavigationInput.actuators`:
+`nav-actuator-landingLights` (**L** in the `pilot` profile; the taxi lights follow it),
+`nav-actuator-navLights`, `-beaconLights`, `-strobeLights`, `-taxiLights`, `-logoLights` and
+`-cabinLights`, without default keys. The controls screen lists them under Flying, Lights, the
+landing lights among the basic rows and the rest as advanced. In the `drive` profile **L** is still
+`nav-actuator-headlights`. Bind them to a panel's toggle switches as buttons; a crew works every
+switch the pilot leaves alone (see [aircraft](aircraft.md#lights)).
+
 A **switch** binding drives one action in each position (`GamepadButtonBinding.release` names the
 action for the released position). A switch's position when its device appears, or when a profile
 starts, counts only after the switch moves, so plugging in a panel never throws its gear lever or

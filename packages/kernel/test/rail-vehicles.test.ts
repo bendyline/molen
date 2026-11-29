@@ -14,6 +14,7 @@ import {
   refreshRailHeights,
   settleRailConsist,
   trailLength,
+  unmountEntity,
   VehicleInput,
   VehicleState,
   vehicleRotation,
@@ -349,5 +350,102 @@ describe('locked rail vehicles without a guide', () => {
     expect(w.get('loco', VehicleState)?.track).toBeUndefined();
     expect(w.get('loco', Mountable)).toBeDefined();
     expect(along(w, 'loco')[2]).toBeGreaterThan(0);
+  });
+});
+
+describe('turned cars and structure-carried track', () => {
+  it('runs a turned car facing the rear of the train, its speed and wheels reversed', () => {
+    const { w } = train(yard());
+    const coupled = w.get('car-2', Coupled);
+    if (coupled) w.set('car-2', Coupled, { ...coupled, turned: true });
+    for (let i = 0; i < 60 * 10; i++) {
+      driveVehicle(w, 'engineer', { throttle: 1, steering: 0, brake: false });
+      w.step();
+    }
+    const lead = w.get('loco', VehicleState);
+    const last = w.get('car-2', VehicleState);
+    const middle = w.get('car-1', VehicleState);
+    expect(lead?.speed ?? 0).toBeGreaterThan(1);
+    expect(middle?.yaw).toBeCloseTo(lead?.yaw ?? Number.NaN, 6);
+    expect(Math.cos((last?.yaw ?? 0) - (lead?.yaw ?? 0))).toBeCloseTo(-1, 6);
+    expect(last?.speed).toBeCloseTo(-(lead?.speed ?? 0), 6);
+    // Its body still lies on the track behind the others.
+    expect(along(w, 'car-2')[0]).toBeCloseTo(0, 3);
+    expect(along(w, 'car-2')[2]).toBeLessThan(along(w, 'car-1')[2]);
+  });
+
+  it('stands a train on the height the guide carries its track at, holding it where unknown', () => {
+    const network = yard() as TrackNetwork & {
+      elevation?: (x: number, z: number) => number | undefined;
+    };
+    // A beam 8 m up; behind z = -225 the guide can lose its height (a tile not streamed yet).
+    let known = true;
+    network.elevation = (_x, z) => (z > -225 || known ? 8 : Number.NaN);
+    const { w } = train(network);
+    for (const id of ['loco', 'car-1', 'car-2']) expect(along(w, id)[1]).toBeCloseTo(8, 6);
+    // The height goes missing under the last car: refreshing keeps what the trail measured.
+    known = false;
+    refreshRailHeights(w, 'loco', { groundHeight: () => 0, track: network });
+    expect(along(w, 'car-2')[2]).toBeLessThan(-225);
+    expect(along(w, 'car-2')[1]).toBeCloseTo(8, 6);
+    for (let i = 0; i < 60 * 10; i++) {
+      driveVehicle(w, 'engineer', { throttle: 1, steering: 0, brake: false });
+      w.step();
+    }
+    expect(along(w, 'loco')[1]).toBeCloseTo(8, 6);
+    // Without the hook, the same track lies on the ground.
+    delete network.elevation;
+    expect(refreshRailHeights(w, 'loco', { groundHeight: () => 0, track: network })).toBe(true);
+    expect(along(w, 'loco')[1]).toBeCloseTo(0, 6);
+  });
+});
+
+describe('leaving a car whose floor stands above its track', () => {
+  it('steps out onto a platform at floor height, never down to the street beside it', () => {
+    const network = yard() as TrackNetwork & {
+      elevation?: (x: number, z: number) => number | undefined;
+    };
+    network.elevation = () => 8;
+    const w = new World({ tickRate: 60 });
+    // A platform at 8.95 m on the left (+X) side of the track; the street below at 0.
+    let platform = true;
+    const ground = (x: number, _z: number, y?: number): number =>
+      platform && x > 1.55 && (y ?? 0) > 8.9 ? 8.95 : 0;
+    const env = { groundHeight: ground, track: network };
+    installVehicles(w, env);
+    w.spawnRaw(
+      {
+        transform: { pos: [0, 0, -200], rot: vehicleRotation(0) },
+        vehicle: {
+          kind: 'test',
+          color: '#336699',
+          spec: { ...CAR, rail: { truckCenters: 6, couplerLength: 10, power: 0 } },
+          visual: { wheelNodes: ['a'], frontWheelNodes: ['a'], paintMaterial: 'p' },
+        },
+        vehicleState: initialVehicleState(0),
+        vehicleInput: { throttle: 0, steering: 0, brake: true },
+        mountable: {
+          seats: [{ id: 'seat', role: 'passenger', position: [0, 1.5, 0] }],
+          exits: [
+            [1.95, 0.95, 0],
+            [-1.95, 0.95, 0],
+          ],
+          reach: 3,
+        },
+      },
+      'monorail',
+    );
+    expect(settleRailConsist(w, 'monorail', env)).toBe(true);
+    expect(along(w, 'monorail')[1]).toBeCloseTo(8, 6);
+    w.spawnRaw({ transform: { pos: [2, 9, -200], rot: [0, 0, 0, 1] } }, 'rider');
+    expect(mountEntity(w, 'rider', 'monorail', 'seat')).toBe(true);
+    expect(unmountEntity(w, 'rider', env)).toBe(true);
+    const at = along(w, 'rider');
+    expect(at[0]).toBeCloseTo(1.95, 3);
+    expect(at[1]).toBeCloseTo(8.97, 3);
+    // No platform on either side: no way out (not a 9 m drop to the street).
+    expect(mountEntity(w, 'rider', 'monorail', 'seat')).toBe(true);
+    platform = false;
+    expect(unmountEntity(w, 'rider', env)).toBe(false);
   });
 });

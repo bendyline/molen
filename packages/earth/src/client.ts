@@ -95,6 +95,21 @@ export {
 } from './client/audio';
 export { EarthAudioTerrain, type EarthAudioTerrainSample } from './client/audio-terrain';
 export { EarthAvatar, type EarthAvatarFrame, type EarthAvatarOptions } from './client/avatar';
+export {
+  type EarthBuildingSearchOptions,
+  type EarthBuildingSearchSource,
+  type EarthTileSource,
+  findEarthBuildings,
+} from './client/building-search';
+export {
+  BUILDINGS_LIMIT,
+  BUILDINGS_MAX_RADIUS,
+  BUILDINGS_RADIUS,
+  type EarthBuildingChange,
+  type EarthBuildingQuery,
+  type EarthWalkerBuilding,
+  WALKER_BUILDING_REACH,
+} from './client/buildings';
 export { type ClimateQuery, climateTemperatureC } from './client/climate';
 export {
   EARTH_PACK_IDS,
@@ -153,6 +168,14 @@ export type { EarthFleet, EarthFleetContent, EarthFleetOptions } from './client/
 export { createEarthFleet } from './client/fleet';
 export { composeEarthGroundGrading } from './client/ground-grading';
 export {
+  EARTH_GUIDEWAY_BEAM,
+  type EarthGuidewayStation,
+  EarthGuideways,
+  type EarthGuidewaysOptions,
+  earthGuidewayStations,
+  guidewayProfile,
+} from './client/guideway';
+export {
   type EarthHarborBoatType,
   type EarthHarborBudget,
   type EarthHarborStats,
@@ -202,7 +225,9 @@ export {
 export {
   bindMapOverrideEntities,
   bindMapOverrides,
+  type EarthBuildingDoor,
   type EarthBuildingHit,
+  type EarthBuildingInterior,
   type EarthOverride,
   type EarthOverrideActor,
   type EarthOverrideScene,
@@ -248,6 +273,20 @@ export {
   earthWorldgenCacheBytes,
 } from './client/performance';
 export {
+  createPortalFloor,
+  type EarthPortalFrame,
+  type EarthPortalInfo,
+  type EarthPortalReach,
+  type EarthPortalScene,
+  type EarthPortalStopRef,
+  EarthPortals,
+  type EarthPortalsOptions,
+  type EarthPortalTransit,
+  portalModelToWorld,
+  portalPrompt,
+  portalWorldToModel,
+} from './client/portals';
+export {
   createEarthPrefetcher,
   createMotionEstimator,
   type EarthPrefetchArchives,
@@ -266,10 +305,13 @@ export {
 export { createEarthTilePreloader } from './client/preload';
 export {
   EARTH_RAIL_TOP,
+  type EarthRailGuidewayStation,
+  type EarthRailGuideways,
   EarthRailNetwork,
   type EarthRailStop,
   type EarthTrackTags,
   isLightRailTrack,
+  isMonorailTrack,
   isRunningTrack,
 } from './client/rail';
 export { createRegionalGroundColor } from './client/regional-ground';
@@ -288,6 +330,74 @@ export {
   selectSoundscape,
   soundscapeLevel,
 } from './client/soundscape-catalog';
+export {
+  EarthStage,
+  type EarthStageEvent,
+  type EarthStageFrame,
+  type EarthStageHost,
+  type EarthStageOutcome,
+  type EarthStagePlayback,
+  type EarthStagePlayOptions,
+  type EarthStagePreloadPose,
+  type EarthStagePrepareOptions,
+  type EarthStageRunwayOptions,
+  type EarthStageRunwaySource,
+  type EarthStageScene,
+  type EarthStageState,
+  type EarthViewStage,
+  earthViewStage,
+  STAGE_AIRLINERS,
+  stageRunwayOptions,
+} from './client/stage';
+export {
+  StageActor,
+  type StageCastFrame,
+  type StageCastHost,
+} from './client/stage-cast';
+export {
+  createStagePath,
+  type MonotoneCurve,
+  monotoneCurve,
+  type StagePath,
+  type StagePathFrame,
+  type StagePose,
+} from './client/stage-path';
+export {
+  runwayArrivalSequence,
+  runwayDepartureSequence,
+  STAGE_AIRLINER,
+  type StageRunwayOptions,
+} from './client/stage-runway';
+export {
+  EARTH_SEQUENCE_FORMAT,
+  EARTH_SEQUENCE_PRIMER,
+  type EarthSequenceCast,
+  type EarthSequenceDatum,
+  type EarthSequenceDoc,
+  type EarthSequenceFixedShot,
+  type EarthSequenceFlybyShot,
+  type EarthSequenceFollowShot,
+  type EarthSequenceKey,
+  type EarthSequenceMarker,
+  type EarthSequencePlace,
+  type EarthSequenceShot,
+  type EarthSequenceSpectatorShot,
+  type EarthSequenceTrackKey,
+  type EarthSequenceTrackShot,
+  type EarthSequenceValidation,
+  earthSequenceLength,
+  earthSequenceSchema,
+  earthShotEnd,
+  lintEarthSequence,
+  validateEarthSequence,
+} from './client/stage-sequence';
+export {
+  resolveStagePlace,
+  type StageCameraPose,
+  StageShotCamera,
+  type StageShotScene,
+  type StageShotSubject,
+} from './client/stage-shots';
 export {
   StreetLife,
   type TrafficCulture,

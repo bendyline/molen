@@ -49,6 +49,12 @@ const col = {
   concrete: rgb('a9a69d'),
   spire: rgb('4c4e4f'),
   beacon: rgb('c4312b'),
+  clear: rgb('d6e6ea'), // see-through glass of the observation level and its barriers
+  roomFloor: rgb('8f8a82'),
+  ceiling: rgb('ece9e1'),
+  mullion: rgb('d9d6cc'),
+  bench: rgb('7d6248'),
+  sign: rgb('2b2f33'),
 };
 
 const painted = { slot: 'wall', graph: 'metal_painted', roughness: 0.55, metallic: 0.1 };
@@ -66,6 +72,33 @@ export const surfaces = {
   glassRound: glass,
   gold: { slot: 'trim', localRef: REF, roughness: 0.35, metallic: 0.6 },
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
+  // Looked out through from the observation level: authored facing both ways, since walking
+  // collision is one-sided, and never smoothed (the two faces would share positions).
+  clear: {
+    slot: 'window',
+    localRef: 'palette:#eef6f9',
+    roughness: 0.08,
+    metallic: 0.1,
+    alphaMode: 'BLEND',
+    baseColorFactor: [1, 1, 1, 0.3],
+  },
+};
+
+/** The 520 ft observation level: its floor, the head of its glass, and the glass wall's radius. */
+const OBS = 158.5;
+const OBS_HEAD = 161.6;
+const ROOM_R = 13.7;
+/** A doorway's clear height through the room's glass onto the open deck. */
+const DOOR_H = 2.45;
+/** The room's glass and floor: 48 facets, turned so a facet is centred on each lift line. */
+const OBS_SIDES = 48;
+const OBS_ROTATION = 3.75 * deg;
+/** The visitor entrance is on the north side, across from the monorail station. */
+const ENTRANCE = 270 * deg;
+/** Where the walker stands in front of the north lift, up top and at the entrance (model metres). */
+export const PORTAL_STOPS = {
+  deck: [0, OBS, -3.0],
+  base: [0, 0, -22.5],
 };
 
 const frame = JSON.parse(readFileSync(new URL('../footprint.json', import.meta.url), 'utf8'));
@@ -437,24 +470,19 @@ function topHouse(out) {
     ],
     col.white,
   );
+  // The open deck ring, on the room's facets so the two floors meet edge to edge.
   revolve(
     out,
     'concrete',
     [
-      [17.6, 158.5],
-      [13.7, 158.5],
+      [17.6, OBS],
+      [ROOM_R, OBS],
     ],
     col.deck,
+    OBS_SIDES,
+    OBS_ROTATION,
   );
-  revolve(
-    out,
-    'glassRound',
-    [
-      [13.7, 158.5],
-      [13.7, 161.6],
-    ],
-    col.deckGlass,
-  );
+  observationGlass(out);
   revolve(
     out,
     'paintRound',
@@ -596,17 +624,18 @@ function topHouse(out) {
     beam(out, 'paint', p(16.5, 157.55), p(20.7, 155.75), 0.25, 0.25, col.haloRim);
   }
 
-  // 2018 structural glass barriers on the open deck, leaning out with the building.
+  // 2018 structural glass barriers on the open deck, leaning out with the building: clear, so
+  // the view is there to look at. A closed profile, so it is solid from the deck and from outside.
   revolve(
     out,
-    'glassRound',
+    'clear',
     [
       [17.35, 158.5],
       [18.2, 161.85],
       [18.1, 161.85],
       [17.25, 158.5],
     ],
-    col.barrier,
+    col.clear,
   );
 
   // Spire: equipment box, the tapering mast and the aircraft beacon at 605 ft.
@@ -638,6 +667,300 @@ function topHouse(out) {
     col.beacon,
     { capTop: false },
   );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Observation level (520 ft). The room inside the deck enclosure: floor-to-ceiling glass all
+// round (2018), a doorway onto the open deck straight out from each lift, the lift core with its
+// three doors, a light ceiling and a few benches. A plausible fit-out, not a survey: what a
+// visitor brought up by the lift walks round and looks out from.
+
+const facetAngle = (i) => OBS_ROTATION + (i / OBS_SIDES) * Math.PI * 2;
+const onRing = (r, a, y) => [r * Math.cos(a), y, r * Math.sin(a)];
+/** Whether facet `i` of the room's glass is a doorway (the one centred on a lift line). */
+const doorway = (i) => {
+  const middle = facetAngle(i + 0.5);
+  return LIFTS.some(
+    (a) => Math.abs(Math.atan2(Math.sin(middle - a), Math.cos(middle - a))) < Math.PI / OBS_SIDES,
+  );
+};
+
+/** The room's glass wall, clear and facing both ways, with mullions and the three doorways. */
+function observationGlass(out) {
+  for (let i = 0; i < OBS_SIDES; i++) {
+    const a0 = facetAngle(i),
+      a1 = facetAngle(i + 1);
+    const bottom = doorway(i) ? OBS + DOOR_H + 0.12 : OBS;
+    const a = onRing(ROOM_R, a0, bottom),
+      b = onRing(ROOM_R, a1, bottom),
+      c = onRing(ROOM_R, a1, OBS_HEAD),
+      d = onRing(ROOM_R, a0, OBS_HEAD);
+    quad4(out, 'clear', a, d, c, b, col.clear); // out, toward the deck
+    quad4(out, 'clear', a, b, c, d, col.clear); // in, toward the room
+    // Mullion on the facet's first corner; a doorway also gets its head.
+    const F = radialFacade(a0, ROOM_R);
+    fbox(out, 'paint', F, -0.045, 0.045, OBS, OBS_HEAD, -0.06, 0.06, col.mullion);
+    if (doorway(i)) {
+      const p = onRing(ROOM_R, a0, 0),
+        q = onRing(ROOM_R, a1, 0);
+      const head = facade([p[0], p[2]], [q[0] - p[0], q[2] - p[2]]);
+      const width = Math.hypot(q[0] - p[0], q[2] - p[2]);
+      fbox(
+        out,
+        'paint',
+        head,
+        0,
+        width,
+        OBS + DOOR_H,
+        OBS + DOOR_H + 0.12,
+        -0.07,
+        0.07,
+        col.mullion,
+        {
+          bottom: true,
+        },
+      );
+    }
+  }
+}
+
+/** Floor, ceiling, lift core and doors, and benches inside the observation level. */
+function observationRoom(out) {
+  revolve(
+    out,
+    'concrete',
+    [
+      [ROOM_R, OBS],
+      [0, OBS],
+    ],
+    col.roomFloor,
+    OBS_SIDES,
+    OBS_ROTATION,
+  );
+  revolve(
+    out,
+    'paintRound',
+    [
+      [0, OBS_HEAD],
+      [ROOM_R, OBS_HEAD],
+    ],
+    col.ceiling,
+    OBS_SIDES,
+    OBS_ROTATION,
+  );
+  // The core rises through the room, its flats toward the lifts (as below the top house).
+  lathe(
+    out,
+    'dark',
+    [0, 0],
+    [
+      [OBS, 2.2, 2.2],
+      [OBS_HEAD, 2.2, 2.2],
+    ],
+    6,
+    col.core,
+    { capTop: false },
+  );
+  const apothem = 2.2 * Math.cos(30 * deg);
+  for (const a of LIFTS) {
+    const F = radialFacade(a, apothem);
+    fbox(out, 'gold', F, -0.82, 0.82, OBS, OBS + 2.5, 0, 0.05, col.gold);
+    fbox(out, 'dark', F, -0.7, 0.7, OBS, OBS + 2.3, 0.05, 0.07, col.truss);
+    fbox(out, 'gold', F, -0.015, 0.015, OBS, OBS + 2.3, 0.07, 0.08, col.gold);
+  }
+  // Benches facing out, between the lifts.
+  for (const a of PAIRS) {
+    const F = radialFacade(a, 9.5);
+    fbox(out, 'paint', F, -1.3, 1.3, OBS + 0.38, OBS + 0.46, -0.28, 0.28, col.bench, {
+      bottom: true,
+    });
+    for (const u of [-1.1, 1.1])
+      fbox(out, 'dark', F, u - 0.08, u + 0.08, OBS, OBS + 0.38, -0.22, 0.22, col.truss);
+  }
+}
+
+// Block capitals for the entrance sign, as strokes in a unit cell ([u, y] from its lower left).
+const GLYPHS = {
+  E: [
+    [
+      [0, 0],
+      [0, 1],
+    ],
+    [
+      [0, 1],
+      [1, 1],
+    ],
+    [
+      [0, 0.5],
+      [0.8, 0.5],
+    ],
+    [
+      [0, 0],
+      [1, 0],
+    ],
+  ],
+  L: [
+    [
+      [0, 0],
+      [0, 1],
+    ],
+    [
+      [0, 0],
+      [1, 0],
+    ],
+  ],
+  V: [
+    [
+      [0, 1],
+      [0.5, 0],
+    ],
+    [
+      [0.5, 0],
+      [1, 1],
+    ],
+  ],
+  A: [
+    [
+      [0, 0],
+      [0.5, 1],
+    ],
+    [
+      [0.5, 1],
+      [1, 0],
+    ],
+    [
+      [0.22, 0.42],
+      [0.78, 0.42],
+    ],
+  ],
+  T: [
+    [
+      [0, 1],
+      [1, 1],
+    ],
+    [
+      [0.5, 1],
+      [0.5, 0],
+    ],
+  ],
+  O: [
+    [
+      [0, 0],
+      [1, 0],
+    ],
+    [
+      [1, 0],
+      [1, 1],
+    ],
+    [
+      [1, 1],
+      [0, 1],
+    ],
+    [
+      [0, 1],
+      [0, 0],
+    ],
+  ],
+  R: [
+    [
+      [0, 0],
+      [0, 1],
+    ],
+    [
+      [0, 1],
+      [0.9, 1],
+    ],
+    [
+      [0.9, 1],
+      [0.9, 0.5],
+    ],
+    [
+      [0.9, 0.5],
+      [0, 0.5],
+    ],
+    [
+      [0.35, 0.5],
+      [1, 0],
+    ],
+  ],
+  S: [
+    [
+      [1, 1],
+      [0, 1],
+    ],
+    [
+      [0, 1],
+      [0, 0.5],
+    ],
+    [
+      [0, 0.5],
+      [1, 0.5],
+    ],
+    [
+      [1, 0.5],
+      [1, 0],
+    ],
+    [
+      [1, 0],
+      [0, 0],
+    ],
+  ],
+};
+
+/** `text` in strokes on facade F, centred on u = 0, letters `height` tall from `y0`, `d` proud. */
+function lettering(out, slot, F, text, y0, height, d, color) {
+  const width = height * 0.72,
+    pitch = height * 1.12,
+    stroke = height * 0.09;
+  const start = -((text.length - 1) * pitch + width) / 2;
+  [...text].forEach((letter, k) => {
+    for (const [[pu, py], [qu, qy]] of GLYPHS[letter] ?? []) {
+      const p = [start + k * pitch + pu * width, y0 + py * height],
+        q = [start + k * pitch + qu * width, y0 + qy * height];
+      const length = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      // The stroke runs past its ends by half its width so corners close; left normal in (u, y).
+      const t = [(q[0] - p[0]) / length, (q[1] - p[1]) / length];
+      const n = [-t[1] * (stroke / 2), t[0] * (stroke / 2)];
+      const e = [t[0] * (stroke / 2), t[1] * (stroke / 2)];
+      const a = [p[0] - e[0], p[1] - e[1]],
+        b = [q[0] + e[0], q[1] + e[1]];
+      quad4(
+        out,
+        slot,
+        F.P(a[0] - n[0], a[1] - n[1], d),
+        F.P(b[0] - n[0], b[1] - n[1], d),
+        F.P(b[0] + n[0], b[1] + n[1], d),
+        F.P(a[0] + n[0], a[1] + n[1], d),
+        color,
+      );
+    }
+  });
+}
+
+/**
+ * The visitor entrance on the north side of the pavilion: a glazed vestibule set into the bay of
+ * the outer glass ring centred on north, under a canopy, with double glass doors and an
+ * ELEVATORS sign. The doors are the lift's way in; they do not open onto a modelled lobby.
+ */
+function entrance(out) {
+  const F = radialFacade(ENTRANCE, 19.0);
+  const front = 2.2;
+  fbox(out, 'concrete', F, -2.0, 2.0, -0.05, 0.02, -0.3, front + 0.4, col.concrete);
+  for (const [u0, u1] of [
+    [-2.0, -1.75],
+    [1.75, 2.0],
+  ])
+    fbox(out, 'paint', F, u0, u1, 0, 3.0, -0.3, front + 0.05, col.white);
+  fbox(out, 'paint', F, -2.3, 2.3, 3.0, 3.3, -0.3, front + 0.6, col.white, { bottom: true });
+  // The glazed front: dark glass behind the frame, doors in the middle.
+  fbox(out, 'glass', F, -1.75, 1.75, 0, 3.0, front - 0.05, front, col.glass);
+  for (const u of [-1.0, 0, 1.0])
+    fbox(out, 'paint', F, u - 0.035, u + 0.035, 0, DOOR_H, front, front + 0.07, col.white);
+  fbox(out, 'paint', F, -1.75, 1.75, DOOR_H - 0.04, DOOR_H + 0.04, front, front + 0.07, col.white);
+  for (const u of [-0.13, 0.13])
+    fbox(out, 'gold', F, u - 0.025, u + 0.025, 0.95, 1.3, front + 0.07, front + 0.12, col.gold);
+  fbox(out, 'dark', F, -1.75, 1.75, 2.55, 2.95, front, front + 0.05, col.sign);
+  lettering(out, 'gold', F, 'ELEVATORS', 2.62, 0.26, front + 0.065, col.gold);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -682,13 +1005,18 @@ export const smooth = {
   glassRound: 25,
 };
 
-/** The master: legs, core, SkyLine level, top house and base pavilion. */
+/**
+ * The master: legs, core, SkyLine level, top house with its observation room, and the base
+ * pavilion with its entrance.
+ */
 export function buildSpaceNeedle(out) {
   legs(out);
   core(out);
   skyline(out);
   topHouse(out);
+  observationRoom(out);
   pavilion(out);
+  entrance(out);
 }
 
 /**

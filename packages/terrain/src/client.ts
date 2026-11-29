@@ -180,6 +180,7 @@ export {
 } from './pyramid-stream';
 export { placeTerrainYardCars, type TerrainYardCarInput } from './rail-cars';
 export {
+  isTerrainMonorail,
   TERRAIN_RAIL_HEIGHT,
   TERRAIN_RAILWAY_GROUND,
   type TerrainRailElectrification,

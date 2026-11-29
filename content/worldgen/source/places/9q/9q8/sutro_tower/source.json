@@ -1,0 +1,39 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sutro_tower",
+  "kind": "static-structure",
+  "title": "Sutro Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sutro_tower",
+        "output": "assets/places/9q/9q8/sutro_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:71e91f04f290a59657ff07dda6b64746a18a9d9eddae80c14b2730d0c6e2d7f8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate-sutro-tower",
+        "path": "models/generate-sutro-tower.mjs"
+      },
+      {
+        "id": "sutro-tower-model",
+        "path": "models/sutro-tower-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "footprint.json",
+      "preview.png"
+    ]
+  }
+}

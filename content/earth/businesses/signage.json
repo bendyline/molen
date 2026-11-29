@@ -1,0 +1,2551 @@
+{
+  "format": "molen/signage@1",
+  "version": 1,
+  "default": "neutral",
+  "profiles": {
+    "neutral": {
+      "title": "Neutral",
+      "notes": "Where no profile is known: one sign a storefront, the odd projecting sign, and a few poster boards by main roads. An estimate, not a claim about any place's rules.",
+      "sources": [],
+      "storefront": {
+        "projecting": 1,
+        "wall": 0.05,
+        "roof": 0.02
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "poster",
+            "mount": "posts",
+            "width": 6,
+            "height": 3,
+            "clearance": 2,
+            "roads": ["trunk", "primary"],
+            "perKm": 0.4,
+            "contexts": ["commercial", "retail", "industrial"],
+            "setback": 4,
+            "frame": "#4a4f55"
+          }
+        ],
+        "pylons": 0.2
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 2,
+        "vacant": 2,
+        "abstract": 1
+      }
+    },
+    "north_american": {
+      "title": "United States and Canada",
+      "notes": "Federal law makes states control signs within 660 ft of Interstate and primary highways; billboards stand there only in commercial or industrial areas, on-premise signs anywhere (23 U.S.C. 131). OAAA: bulletins 14 x 48 ft on major roads, posters 125 x 272 in on major local roads. Free-standing shops on main roads have their own pole signs. Densities and the monopole height (no federal rule; states set it) are estimates.",
+      "sources": [
+        "https://www.law.cornell.edu/uscode/text/23/131",
+        "https://oaaa.org/resources/bulletins/",
+        "https://oaaa.org/resources/posters/",
+        "https://nanpa.com/numbering/555-line-numbers"
+      ],
+      "storefront": {
+        "projecting": 0.8,
+        "wall": 0.1,
+        "roof": 0.04
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "bulletin",
+            "mount": "pole",
+            "width": 14.63,
+            "height": 4.27,
+            "clearance": 7.5,
+            "roads": ["motorway", "trunk"],
+            "perKm": 1.6,
+            "contexts": [
+              "commercial",
+              "retail",
+              "industrial",
+              "open",
+              "farmland",
+              "grass",
+              "meadow"
+            ],
+            "setback": 14,
+            "frame": "#6f7378"
+          },
+          {
+            "id": "poster",
+            "mount": "posts",
+            "width": 6.91,
+            "height": 3.18,
+            "clearance": 3,
+            "roads": ["primary", "secondary"],
+            "perKm": 2.2,
+            "contexts": ["commercial", "retail", "industrial", "open"],
+            "setback": 5,
+            "frame": "#5b6168"
+          }
+        ],
+        "pylons": 0.6
+      },
+      "content": {
+        "place": 3,
+        "invented": 3,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 0.5,
+        "language": "en",
+        "phone": "nanp",
+        "units": "imperial"
+      }
+    },
+    "no_billboards": {
+      "title": "US states without billboards",
+      "notes": "Hawaii, Vermont, Maine and Alaska prohibit billboards by statute; on-premise business signs remain, so free-standing shops keep their pole signs. Storefronts sign as elsewhere in the United States.",
+      "sources": [
+        "https://data.capitol.hawaii.gov/hrscurrent/Vol10_Ch0436-0474/HRS0445/HRS_0445-0112.htm",
+        "https://legislature.vermont.gov/statutes/section/10/021/00488",
+        "https://legislature.maine.gov/statutes/23/title23sec1908.html",
+        "https://www.dot.alaska.gov/stwddes/dcsrow/campaignsigns.shtml",
+        "https://oaaa.org/resources/bulletins/"
+      ],
+      "storefront": {
+        "projecting": 0.8,
+        "wall": 0.04,
+        "roof": 0.02
+      },
+      "roadside": {
+        "boards": [],
+        "pylons": 0.4
+      },
+      "content": {
+        "place": 1,
+        "language": "en",
+        "units": "imperial"
+      }
+    },
+    "latin_american": {
+      "title": "Mexico, Central and South America",
+      "notes": "Roadside billboards on main roads into towns, and hand-lettered shop fronts and painted walls in town centres. An estimate from street imagery; no regulation was checked.",
+      "sources": [],
+      "storefront": {
+        "projecting": 1,
+        "wall": 0.25,
+        "roof": 0.12
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "espectacular",
+            "mount": "pole",
+            "width": 12.9,
+            "height": 7.2,
+            "clearance": 6,
+            "roads": ["motorway", "trunk", "primary"],
+            "perKm": 0.9,
+            "contexts": ["commercial", "retail", "industrial", "open"],
+            "setback": 10,
+            "frame": "#6f7378"
+          },
+          {
+            "id": "poster",
+            "mount": "posts",
+            "width": 6,
+            "height": 3,
+            "clearance": 2.5,
+            "roads": ["primary", "secondary"],
+            "perKm": 1,
+            "contexts": ["commercial", "retail", "industrial"],
+            "setback": 4,
+            "frame": "#5b6168"
+          }
+        ],
+        "pylons": 0.3
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "es"
+      }
+    },
+    "brazilian": {
+      "title": "Brazil",
+      "notes": "As the rest of Latin America, in Portuguese; Sao Paulo has its own area (clean city law). An estimate from street imagery.",
+      "sources": [],
+      "storefront": {
+        "projecting": 1,
+        "wall": 0.25,
+        "roof": 0.12
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "outdoor",
+            "mount": "posts",
+            "width": 9,
+            "height": 3,
+            "clearance": 3,
+            "roads": ["trunk", "primary", "secondary"],
+            "perKm": 1,
+            "contexts": ["commercial", "retail", "industrial", "open"],
+            "setback": 6,
+            "frame": "#5b6168"
+          }
+        ],
+        "pylons": 0.3
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "pt"
+      }
+    },
+    "clean_city": {
+      "title": "Sao Paulo (clean city law)",
+      "notes": "Lei 14.223 (2006) prohibits advertising on public and private property; a shop shows one sign of limited size, not projecting over the sidewalk, and none on blind gables or roofs.",
+      "sources": ["https://www.saopaulo.sp.leg.br/iah/fulltext/leis/L14223.pdf"],
+      "storefront": {
+        "projecting": 0,
+        "wall": 0,
+        "roof": 0
+      },
+      "roadside": {
+        "boards": [],
+        "pylons": 0
+      },
+      "content": {
+        "place": 1,
+        "language": "pt"
+      }
+    },
+    "british": {
+      "title": "Britain and Ireland",
+      "notes": "A shop's own signs have deemed consent within limits: below the first-floor windows, and when lit one fascia and one projecting sign. Hoardings need consent and stand mostly in commercial and industrial streets; 6-sheets at street level. Formats from the operators: 48-sheet 6 x 3 m, 96-sheet 12 x 3 m, 6-sheet 1.2 x 1.8 m. No telephone numbers: Ofcom's drama ranges could not be checked at the source.",
+      "sources": [
+        "https://www.legislation.gov.uk/uksi/2007/783/schedule/3",
+        "https://www.gov.uk/guidance/advertisements",
+        "https://www.bauermediaoutdoor.co.uk/advertising/guides/billboard-sizes-dimensions-specs"
+      ],
+      "storefront": {
+        "projecting": 1.4,
+        "wall": 0.04,
+        "roof": 0
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "48-sheet",
+            "mount": "posts",
+            "width": 6,
+            "height": 3,
+            "clearance": 1.6,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 0.7,
+            "contexts": ["commercial", "retail", "industrial"],
+            "setback": 3,
+            "frame": "#3c4248"
+          },
+          {
+            "id": "96-sheet",
+            "mount": "posts",
+            "width": 12,
+            "height": 3,
+            "clearance": 2,
+            "roads": ["trunk", "primary"],
+            "perKm": 0.25,
+            "contexts": ["commercial", "retail", "industrial"],
+            "setback": 6,
+            "frame": "#3c4248"
+          },
+          {
+            "id": "6-sheet",
+            "mount": "stand",
+            "width": 1.2,
+            "height": 1.8,
+            "clearance": 0.5,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 1.2,
+            "contexts": ["commercial", "retail", "residential"],
+            "setback": 1.5,
+            "frame": "#2f3338"
+          }
+        ],
+        "pylons": 0.25
+      },
+      "content": {
+        "place": 3,
+        "invented": 3,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "en",
+        "units": "yards"
+      }
+    },
+    "french": {
+      "title": "France",
+      "notes": "Advertising is prohibited outside built-up areas (Code de l'environnement L581-7), so none by motorways or country roads; inside towns ground signs up to 10.5 m2, and 2 m2 street panels (MUPI). Telephone numbers from the range ARCEP sets aside for audiovisual works.",
+      "sources": [
+        "https://entreprendre.service-public.gouv.fr/vosdroits/F24301?lang=en&profil=tout",
+        "https://www.arcep.fr/uploads/tx_gspublication/consultation-plan-de-numerotation-2025_Annexe-1-modifiee-diff-officiel.pdf",
+        "https://www.jcdecaux.com/node/2134"
+      ],
+      "storefront": {
+        "projecting": 1.1,
+        "wall": 0.05,
+        "roof": 0
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "4x3",
+            "mount": "posts",
+            "width": 4,
+            "height": 2.6,
+            "clearance": 2,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 0.6,
+            "contexts": ["commercial", "retail", "industrial"],
+            "setback": 3,
+            "frame": "#3c4248"
+          },
+          {
+            "id": "mupi",
+            "mount": "stand",
+            "width": 1.2,
+            "height": 1.76,
+            "clearance": 0.45,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 1.5,
+            "contexts": ["commercial", "retail", "residential"],
+            "setback": 1.5,
+            "frame": "#2f3338"
+          }
+        ],
+        "pylons": 0.15
+      },
+      "content": {
+        "place": 3,
+        "invented": 3,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "fr",
+        "phone": "arcep"
+      }
+    },
+    "german": {
+      "title": "Germany",
+      "notes": "Large posters (Grossflaeche 18/1, 3.56 x 2.52 m) and backlit City-Light-Posters (1.185 x 1.75 m) inside towns; none by the Autobahn. Telephone numbers from the Berlin range the Bundesnetzagentur provides for media productions. Formats from a marketplace's format sheet, not the industry body.",
+      "sources": [
+        "https://www-cdn.crossvertise.com/production/docs/default-source/documents-plakatwerbung/formate-plakatwerbung.pdf",
+        "https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html"
+      ],
+      "storefront": {
+        "projecting": 1,
+        "wall": 0.05,
+        "roof": 0.02
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "grossflaeche",
+            "mount": "posts",
+            "width": 3.56,
+            "height": 2.52,
+            "clearance": 1.2,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 0.8,
+            "contexts": ["commercial", "retail", "industrial"],
+            "setback": 2.5,
+            "frame": "#3c4248"
+          },
+          {
+            "id": "city-light",
+            "mount": "stand",
+            "width": 1.185,
+            "height": 1.75,
+            "clearance": 0.45,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 1.4,
+            "contexts": ["commercial", "retail", "residential"],
+            "setback": 1.5,
+            "frame": "#2f3338"
+          }
+        ],
+        "pylons": 0.15
+      },
+      "content": {
+        "place": 3,
+        "invented": 3,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "de",
+        "phone": "bnetza"
+      }
+    },
+    "continental": {
+      "title": "Low Countries, Alps and Central Europe",
+      "notes": "Restrained fascia lettering, poster boards and street panels inside towns, few boards in open country. An estimate modelled on the French and German rules; no national rules were checked here.",
+      "sources": [],
+      "storefront": {
+        "projecting": 1,
+        "wall": 0.04,
+        "roof": 0.02
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "poster",
+            "mount": "posts",
+            "width": 3.56,
+            "height": 2.52,
+            "clearance": 1.2,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 0.6,
+            "contexts": ["commercial", "retail", "industrial"],
+            "setback": 2.5,
+            "frame": "#3c4248"
+          },
+          {
+            "id": "panel",
+            "mount": "stand",
+            "width": 1.2,
+            "height": 1.76,
+            "clearance": 0.45,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 1.2,
+            "contexts": ["commercial", "retail", "residential"],
+            "setback": 1.5,
+            "frame": "#2f3338"
+          }
+        ],
+        "pylons": 0.15
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 2,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "en"
+      }
+    },
+    "dutch": {
+      "title": "Netherlands and Belgium",
+      "notes": "As the continental profile, in Dutch. An estimate; no national rules were checked.",
+      "sources": [],
+      "storefront": {
+        "projecting": 1.2,
+        "wall": 0.04,
+        "roof": 0.02
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "panel",
+            "mount": "stand",
+            "width": 1.2,
+            "height": 1.76,
+            "clearance": 0.45,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 1.3,
+            "contexts": ["commercial", "retail", "residential"],
+            "setback": 1.5,
+            "frame": "#2f3338"
+          }
+        ],
+        "pylons": 0.1
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 2,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "nl"
+      }
+    },
+    "mediterranean_south": {
+      "title": "Italy",
+      "notes": "Advertising is prohibited along and in view of motorways and main extra-urban roads (Codice della Strada art. 23), so boards stand only in towns: posters and street panels.",
+      "sources": ["https://aci.gov.it/codice-della-strada/art-23/"],
+      "storefront": {
+        "projecting": 1.2,
+        "wall": 0.06,
+        "roof": 0.02
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "poster",
+            "mount": "posts",
+            "width": 6,
+            "height": 3,
+            "clearance": 1.5,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 0.6,
+            "contexts": ["commercial", "retail", "industrial"],
+            "setback": 3,
+            "frame": "#3c4248"
+          },
+          {
+            "id": "panel",
+            "mount": "stand",
+            "width": 1.2,
+            "height": 1.76,
+            "clearance": 0.45,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 0.8,
+            "contexts": ["commercial", "retail", "residential"],
+            "setback": 1.5,
+            "frame": "#2f3338"
+          }
+        ],
+        "pylons": 0.1
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "it"
+      }
+    },
+    "iberian": {
+      "title": "Spain",
+      "notes": "Advertising visible from state highways outside urban sections is prohibited (Ley 37/2015 de carreteras, art. 37), so boards stand only in towns.",
+      "sources": ["https://www.boe.es/buscar/pdf/2015/BOE-A-2015-10439-consolidado.pdf"],
+      "storefront": {
+        "projecting": 1.1,
+        "wall": 0.06,
+        "roof": 0.03
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "valla",
+            "mount": "posts",
+            "width": 8,
+            "height": 3,
+            "clearance": 1.8,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 0.6,
+            "contexts": ["commercial", "retail", "industrial"],
+            "setback": 3,
+            "frame": "#3c4248"
+          },
+          {
+            "id": "mupi",
+            "mount": "stand",
+            "width": 1.2,
+            "height": 1.76,
+            "clearance": 0.45,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 0.8,
+            "contexts": ["commercial", "retail", "residential"],
+            "setback": 1.5,
+            "frame": "#2f3338"
+          }
+        ],
+        "pylons": 0.1
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "es"
+      }
+    },
+    "portuguese": {
+      "title": "Portugal",
+      "notes": "As Spain, in Portuguese; Portugal's own rules were not checked.",
+      "sources": [],
+      "storefront": {
+        "projecting": 1.1,
+        "wall": 0.06,
+        "roof": 0.03
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "mupi",
+            "mount": "stand",
+            "width": 1.2,
+            "height": 1.76,
+            "clearance": 0.45,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 0.8,
+            "contexts": ["commercial", "retail", "residential"],
+            "setback": 1.5,
+            "frame": "#2f3338"
+          }
+        ],
+        "pylons": 0.1
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "pt"
+      }
+    },
+    "aegean": {
+      "title": "Greece and the Adriatic",
+      "notes": "Shop signs and the odd board in towns. An estimate; national rules were not checked. Copy in English: the sign atlas has no Greek or Cyrillic.",
+      "sources": [],
+      "storefront": {
+        "projecting": 1.1,
+        "wall": 0.08,
+        "roof": 0.05
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "poster",
+            "mount": "posts",
+            "width": 6,
+            "height": 3,
+            "clearance": 2,
+            "roads": ["trunk", "primary", "secondary"],
+            "perKm": 0.5,
+            "contexts": ["commercial", "retail", "industrial"],
+            "setback": 4,
+            "frame": "#4a4f55"
+          }
+        ],
+        "pylons": 0.15
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 2,
+        "vacant": 1,
+        "abstract": 2,
+        "language": "en"
+      }
+    },
+    "nordic": {
+      "title": "Nordic countries",
+      "notes": "Advertising along public roads needs a permit (Norway), permanent signs outside planned areas need one (Sweden), and Denmark bans them in open country; a business may sign its own building. So: signs on premises, street panels in towns, no boards in the country.",
+      "sources": [
+        "https://www.vegvesen.no/trafikkinformasjon/vei-og-skilt/sok-om-reklame-langs-vei/",
+        "https://www.naturvardsverket.se/vagledning-och-stod/friluftsliv/reklamskyltar-i-landskapet/",
+        "https://danskelove.dk/naturbeskyttelsesloven/21"
+      ],
+      "storefront": {
+        "projecting": 1,
+        "wall": 0.04,
+        "roof": 0.01
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "panel",
+            "mount": "stand",
+            "width": 1.185,
+            "height": 1.75,
+            "clearance": 0.45,
+            "roads": ["primary", "secondary", "street"],
+            "perKm": 0.6,
+            "contexts": ["commercial", "retail"],
+            "setback": 1.5,
+            "frame": "#2f3338"
+          }
+        ],
+        "pylons": 0.05
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 2,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "en"
+      }
+    },
+    "eastern_european": {
+      "title": "Eastern Europe, the Baltics, Russia and Central Asia",
+      "notes": "Large boards along main roads out of towns and on facades. An estimate; national rules were not checked. Copy in English: the sign atlas has no Cyrillic.",
+      "sources": [],
+      "storefront": {
+        "projecting": 0.9,
+        "wall": 0.12,
+        "roof": 0.1
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "billboard",
+            "mount": "pole",
+            "width": 6,
+            "height": 3,
+            "clearance": 4,
+            "roads": ["motorway", "trunk", "primary"],
+            "perKm": 0.9,
+            "contexts": ["commercial", "retail", "industrial", "open"],
+            "setback": 6,
+            "frame": "#6f7378"
+          }
+        ],
+        "pylons": 0.2
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 2,
+        "vacant": 2,
+        "abstract": 1,
+        "language": "en"
+      }
+    },
+    "east_asian_dense": {
+      "title": "Japan, Korea and Taiwan",
+      "notes": "Tokyo permits projecting signs up to 1.5 m off the building and up to 52 m high, rooftop signs up to two thirds of the building's height, and wall signs up to 60% of a wall in commercial zones. Mixed-use buildings carry a column of signs, one a floor, for their upper tenants. Roadside boards (noritate) stand by main roads out of town. No telephone numbers: no range set aside for fiction was found.",
+      "sources": [
+        "https://www.toshiseibi.metro.tokyo.lg.jp/kenchiku/koukoku/pdf/kou_siori.pdf",
+        "https://www.city.hiroshima.lg.jp/soshiki/129/7756.html"
+      ],
+      "storefront": {
+        "projecting": 2.5,
+        "vertical": 0.75,
+        "baysPerEdge": 2,
+        "stack": true,
+        "wall": 0.3,
+        "roof": 0.3
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "noritate",
+            "mount": "posts",
+            "width": 6,
+            "height": 3,
+            "clearance": 2.5,
+            "roads": ["trunk", "primary"],
+            "perKm": 0.8,
+            "contexts": ["commercial", "retail", "industrial", "open", "farmland"],
+            "setback": 3,
+            "frame": "#5b6168"
+          }
+        ],
+        "pylons": 0.5
+      },
+      "content": {
+        "place": 4,
+        "invented": 2,
+        "service": 2,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "ja"
+      }
+    },
+    "kyoto": {
+      "title": "Kyoto",
+      "notes": "Kyoto's outdoor advertising ordinance (in force 2007) prohibits rooftop signs and flashing or moving lights citywide, and holds projecting signs to 1 to 1.5 m in one neat column of uniform boards. So: a tenants' column, no rooftop signs, no roadside boards.",
+      "sources": [
+        "https://www.city.kyoto.lg.jp/tokei/cmsfiles/contents/0000235/235477/seido-no-minaoshi.pdf",
+        "https://www.city.kyoto.lg.jp/tokei/cmsfiles/contents/0000056/56450/zenntaibann.pdf"
+      ],
+      "storefront": {
+        "projecting": 1.2,
+        "vertical": 0.6,
+        "baysPerEdge": 2,
+        "stack": true,
+        "wall": 0.03,
+        "roof": 0
+      },
+      "roadside": {
+        "boards": [],
+        "pylons": 0.2
+      },
+      "content": {
+        "place": 1,
+        "language": "ja"
+      }
+    },
+    "chinese": {
+      "title": "Mainland China",
+      "notes": "Dense projecting and wall signs on shop streets; Beijing removed rooftop signs in 2017 and allows one building-name sign high on a building, so rooftop signs are rare. Large boards by expressways. Copy in English: the sign atlas has no simplified Chinese.",
+      "sources": ["https://www.chinadaily.com.cn/a/201712/05/WS5a26333ba310cd1dae711cfd.html"],
+      "storefront": {
+        "projecting": 1.6,
+        "vertical": 0.5,
+        "baysPerEdge": 2,
+        "stack": true,
+        "wall": 0.25,
+        "roof": 0.05
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "expressway",
+            "mount": "pole",
+            "width": 12,
+            "height": 4,
+            "clearance": 8,
+            "roads": ["motorway", "trunk"],
+            "perKm": 0.5,
+            "contexts": ["commercial", "retail", "industrial", "open", "farmland"],
+            "setback": 15,
+            "frame": "#6f7378"
+          }
+        ],
+        "pylons": 0.2
+      },
+      "content": {
+        "place": 3,
+        "invented": 1,
+        "service": 1,
+        "vacant": 2,
+        "abstract": 2,
+        "language": "en"
+      }
+    },
+    "hong_kong": {
+      "title": "Hong Kong and Macau",
+      "notes": "Projecting signboards may reach up to 4.2 m over the street under the minor works rules, and remain characteristic though enforcement since 2013 is thinning them. No roadside boards.",
+      "sources": [
+        "https://bd.gov.hk/en/building-works/signboards/signboards-eligible-for-validation/index_vsus_type1.html",
+        "https://www.info.gov.hk/gia/general/201901/09/P2019010900481.htm"
+      ],
+      "storefront": {
+        "projecting": 3,
+        "vertical": 0.9,
+        "baysPerEdge": 2,
+        "stack": true,
+        "wall": 0.3,
+        "roof": 0.2
+      },
+      "roadside": {
+        "boards": [],
+        "pylons": 0
+      },
+      "content": {
+        "place": 1,
+        "language": "en"
+      }
+    },
+    "southeast_asian": {
+      "title": "Southeast Asia",
+      "notes": "Shophouse streets: signs in the frieze over the shop, narrow projecting signs from the columns, a column of tenants' signs. Boards by main roads. Singapore's conservation guidelines describe the shophouse forms; elsewhere an estimate.",
+      "sources": ["https://www.ura.gov.sg/guidelines/conservation/signs-in-conservation-areas/"],
+      "storefront": {
+        "projecting": 1.4,
+        "vertical": 0.4,
+        "baysPerEdge": 2,
+        "stack": true,
+        "wall": 0.2,
+        "roof": 0.1
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "billboard",
+            "mount": "posts",
+            "width": 6,
+            "height": 3,
+            "clearance": 3,
+            "roads": ["trunk", "primary"],
+            "perKm": 1,
+            "contexts": ["commercial", "retail", "industrial", "open"],
+            "setback": 4,
+            "frame": "#5b6168"
+          }
+        ],
+        "pylons": 0.25
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 2,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "en"
+      }
+    },
+    "south_asian": {
+      "title": "South Asia",
+      "notes": "Hoardings are everywhere, many unauthorised; shop signs run the width of the shop, painted walls carry advertising, and printed boards have replaced most hand-painted ones. Copy in English: the sign atlas cannot shape Indic scripts.",
+      "sources": [
+        "https://www.orfonline.org/expert-speak/advertisement-hoardings-in-indian-cities",
+        "https://www.sahapedia.org/hand-painted-signs-forgotten-markers-city-space",
+        "https://www.ndmc.gov.in/departments/Departments/Enforcement/outdoor-advertisement-policy-2017.pdf"
+      ],
+      "storefront": {
+        "projecting": 0.8,
+        "baysPerEdge": 3,
+        "stack": true,
+        "wall": 0.35,
+        "roof": 0.25
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "hoarding",
+            "mount": "posts",
+            "width": 6,
+            "height": 3,
+            "clearance": 3,
+            "roads": ["trunk", "primary", "secondary"],
+            "perKm": 2,
+            "contexts": ["commercial", "retail", "industrial", "open", "residential"],
+            "setback": 3,
+            "frame": "#5b6168"
+          },
+          {
+            "id": "large-hoarding",
+            "mount": "pole",
+            "width": 12,
+            "height": 6,
+            "clearance": 6,
+            "roads": ["motorway", "trunk"],
+            "perKm": 0.6,
+            "contexts": ["commercial", "retail", "industrial", "open"],
+            "setback": 8,
+            "frame": "#6f7378"
+          }
+        ],
+        "pylons": 0.2
+      },
+      "content": {
+        "place": 3,
+        "invented": 3,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "en"
+      }
+    },
+    "lutyens_delhi": {
+      "title": "New Delhi Municipal Council area",
+      "notes": "Delhi's outdoor advertising policy (2017) allows no large (category 1) billboards in NDMC areas, and holds shop signs to the length of the shop.",
+      "sources": [
+        "https://www.ndmc.gov.in/departments/Departments/Enforcement/outdoor-advertisement-policy-2017.pdf"
+      ],
+      "storefront": {
+        "projecting": 0.6,
+        "baysPerEdge": 3,
+        "wall": 0.05,
+        "roof": 0
+      },
+      "roadside": {
+        "boards": [],
+        "pylons": 0.1
+      },
+      "content": {
+        "place": 1,
+        "language": "en"
+      }
+    },
+    "middle_eastern": {
+      "title": "North Africa, the Middle East and Iran",
+      "notes": "Shop signs on every frontage and boards by main roads. An estimate; national rules were not checked. Copy in English: the sign atlas cannot shape Arabic.",
+      "sources": [],
+      "storefront": {
+        "projecting": 1,
+        "baysPerEdge": 3,
+        "wall": 0.15,
+        "roof": 0.1
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "billboard",
+            "mount": "pole",
+            "width": 8,
+            "height": 4,
+            "clearance": 4,
+            "roads": ["motorway", "trunk", "primary"],
+            "perKm": 0.8,
+            "contexts": ["commercial", "retail", "industrial", "open"],
+            "setback": 6,
+            "frame": "#6f7378"
+          }
+        ],
+        "pylons": 0.2
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 2,
+        "vacant": 1,
+        "abstract": 2,
+        "language": "en"
+      }
+    },
+    "african": {
+      "title": "Sub-Saharan Africa",
+      "notes": "Painted shop fronts and walls, and boards by main roads into towns. An estimate; national rules were not checked.",
+      "sources": [],
+      "storefront": {
+        "projecting": 0.8,
+        "baysPerEdge": 3,
+        "wall": 0.3,
+        "roof": 0.08
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "billboard",
+            "mount": "posts",
+            "width": 6,
+            "height": 3,
+            "clearance": 3,
+            "roads": ["trunk", "primary"],
+            "perKm": 0.8,
+            "contexts": ["commercial", "retail", "industrial", "open"],
+            "setback": 4,
+            "frame": "#5b6168"
+          }
+        ],
+        "pylons": 0.15
+      },
+      "content": {
+        "place": 3,
+        "invented": 2,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "en"
+      }
+    },
+    "australian": {
+      "title": "Australia and New Zealand",
+      "notes": "Supersites (12 x 3 m) by motorways and 6 x 3 m boards by main roads, from an operator's format list. No telephone numbers: ACMA's ranges for fiction could not be checked at the source.",
+      "sources": ["https://bishopp.com.au/billboard-formats"],
+      "storefront": {
+        "projecting": 0.9,
+        "wall": 0.08,
+        "roof": 0.03
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "supersite",
+            "mount": "pole",
+            "width": 12,
+            "height": 3,
+            "clearance": 6,
+            "roads": ["motorway", "trunk"],
+            "perKm": 0.5,
+            "contexts": ["commercial", "retail", "industrial", "open"],
+            "setback": 10,
+            "frame": "#6f7378"
+          },
+          {
+            "id": "classic",
+            "mount": "posts",
+            "width": 6,
+            "height": 3,
+            "clearance": 2.5,
+            "roads": ["primary", "secondary"],
+            "perKm": 0.8,
+            "contexts": ["commercial", "retail", "industrial"],
+            "setback": 4,
+            "frame": "#5b6168"
+          }
+        ],
+        "pylons": 0.45
+      },
+      "content": {
+        "place": 3,
+        "invented": 3,
+        "service": 3,
+        "vacant": 1,
+        "abstract": 1,
+        "language": "en"
+      }
+    }
+  },
+  "bindings": {
+    "us.pnw": "north_american",
+    "us.southwest": "north_american",
+    "us.northeast": "north_american",
+    "us.california": "north_american",
+    "us.florida": "north_american",
+    "library.north_america": "north_american",
+    "us.hawaii": "no_billboards",
+    "library.mexico": "latin_american",
+    "library.central_america": "latin_american",
+    "library.caribbean": "latin_american",
+    "library.colombia": "latin_american",
+    "library.andes": "latin_american",
+    "library.chile": "latin_american",
+    "library.southern_south_america": "latin_american",
+    "library.brazil": "brazilian",
+    "library.britain": "british",
+    "gb.limestone": "british",
+    "library.ireland": "british",
+    "library.france": "french",
+    "fr.midi": "french",
+    "fr.alsace": "french",
+    "library.germany": "german",
+    "library.alps": "continental",
+    "library.low_countries": "dutch",
+    "library.eastern_europe": "eastern_european",
+    "library.baltic": "eastern_european",
+    "library.russia": "eastern_european",
+    "library.caucasus": "eastern_european",
+    "library.central_asia": "eastern_european",
+    "library.italy": "mediterranean_south",
+    "it.central": "mediterranean_south",
+    "it.siena": "mediterranean_south",
+    "library.iberia": "iberian",
+    "library.portugal": "portuguese",
+    "library.greece": "aegean",
+    "gr.aegean": "aegean",
+    "library.adriatic": "aegean",
+    "library.nordic": "nordic",
+    "library.iceland": "nordic",
+    "jp": "east_asian_dense",
+    "library.korea": "east_asian_dense",
+    "library.taiwan": "east_asian_dense",
+    "library.china": "chinese",
+    "library.mainland_southeast_asia": "southeast_asian",
+    "library.maritime_southeast_asia": "southeast_asian",
+    "library.philippines": "southeast_asian",
+    "id.bali": "southeast_asian",
+    "library.south_asia": "south_asian",
+    "in.malabar": "south_asian",
+    "library.sri_lanka": "south_asian",
+    "library.maghreb": "middle_eastern",
+    "ma.rif": "middle_eastern",
+    "library.levant": "middle_eastern",
+    "library.anatolia": "middle_eastern",
+    "library.iran": "middle_eastern",
+    "library.arabia": "middle_eastern",
+    "library.nile": "middle_eastern",
+    "sahel.west": "african",
+    "sahel.central": "african",
+    "library.west_africa": "african",
+    "library.east_africa": "african",
+    "library.central_africa": "african",
+    "library.south_africa": "african",
+    "library.madagascar": "african",
+    "library.australia": "australian",
+    "library.new_zealand": "australian"
+  },
+  "areas": [
+    {
+      "id": "us.vermont",
+      "title": "Vermont (no billboards)",
+      "profile": "no_billboards",
+      "priority": 10,
+      "polygons": [
+        [
+          [-73.3522, 45.0054],
+          [-73.182, 45.0056],
+          [-72.7659, 45.0061],
+          [-72.3498, 45.0066],
+          [-71.9336, 45.0071],
+          [-71.5175, 45.0076],
+          [-71.5335, 44.988],
+          [-71.5102, 44.9083],
+          [-71.6207, 44.7719],
+          [-71.6183, 44.7278],
+          [-71.5684, 44.6076],
+          [-71.5715, 44.5792],
+          [-71.5878, 44.5653],
+          [-71.6093, 44.5141],
+          [-71.6382, 44.4817],
+          [-71.683, 44.4503],
+          [-71.8255, 44.3741],
+          [-71.8677, 44.3549],
+          [-72.0018, 44.3295],
+          [-72.0312, 44.3007],
+          [-72.0622, 44.1163],
+          [-72.1062, 44.0131],
+          [-72.1149, 43.9654],
+          [-72.1739, 43.8841],
+          [-72.2224, 43.7909],
+          [-72.2967, 43.715],
+          [-72.3377, 43.622],
+          [-72.3624, 43.5866],
+          [-72.385, 43.5292],
+          [-72.4071, 43.332],
+          [-72.4382, 43.2246],
+          [-72.4737, 43.0385],
+          [-72.4965, 42.9917],
+          [-72.5194, 42.9667],
+          [-72.5498, 42.8867],
+          [-72.5528, 42.8564],
+          [-72.5396, 42.8296],
+          [-72.4837, 42.7662],
+          [-72.4669, 42.7303],
+          [-72.5652, 42.7331],
+          [-72.6635, 42.7358],
+          [-72.7618, 42.7385],
+          [-72.8601, 42.7413],
+          [-72.9584, 42.744],
+          [-73.0567, 42.7467],
+          [-73.155, 42.7495],
+          [-73.2533, 42.7522],
+          [-73.2802, 42.8132],
+          [-73.2666, 42.8648],
+          [-73.2645, 42.9352],
+          [-73.2619, 43.0271],
+          [-73.2591, 43.1279],
+          [-73.2552, 43.2654],
+          [-73.2527, 43.3572],
+          [-73.2503, 43.4397],
+          [-73.2471, 43.553],
+          [-73.3062, 43.6163],
+          [-73.3305, 43.6267],
+          [-73.3492, 43.6204],
+          [-73.3914, 43.5785],
+          [-73.4049, 43.5788],
+          [-73.4159, 43.5896],
+          [-73.4134, 43.6279],
+          [-73.3758, 43.7622],
+          [-73.375, 43.8042],
+          [-73.383, 43.8758],
+          [-73.4249, 44.0383],
+          [-73.4261, 44.0749],
+          [-73.4098, 44.1314],
+          [-73.3811, 44.1874],
+          [-73.3318, 44.2446],
+          [-73.3209, 44.2689],
+          [-73.3246, 44.3679],
+          [-73.3098, 44.4596],
+          [-73.3721, 44.5973],
+          [-73.3486, 44.7753],
+          [-73.3658, 44.8604],
+          [-73.3451, 44.9389],
+          [-73.3522, 45.0054]
+        ]
+      ],
+      "source": "https://legislature.vermont.gov/statutes/section/10/021/00488"
+    },
+    {
+      "id": "us.maine",
+      "title": "Maine (no billboards)",
+      "profile": "no_billboards",
+      "priority": 10,
+      "polygons": [
+        [
+          [-69.0537, 47.2946],
+          [-69.0486, 47.2737],
+          [-69.0031, 47.2364],
+          [-68.9372, 47.2113],
+          [-68.8874, 47.2028],
+          [-68.8287, 47.2033],
+          [-68.6685, 47.2534],
+          [-68.4804, 47.2858],
+          [-68.3769, 47.3162],
+          [-68.358, 47.3445],
+          [-68.3109, 47.3545],
+          [-68.2355, 47.3459],
+          [-68.0968, 47.2748],
+          [-67.9348, 47.1676],
+          [-67.8068, 47.0828],
+          [-67.8029, 46.9357],
+          [-67.8004, 46.7799],
+          [-67.7977, 46.6156],
+          [-67.7958, 46.4984],
+          [-67.7925, 46.3374],
+          [-67.7899, 46.2093],
+          [-67.7865, 46.0422],
+          [-67.7846, 45.9528],
+          [-67.7671, 45.927],
+          [-67.7776, 45.8918],
+          [-67.7823, 45.8742],
+          [-67.7811, 45.8601],
+          [-67.7741, 45.8425],
+          [-67.7753, 45.8179],
+          [-67.7917, 45.7956],
+          [-67.7999, 45.7698],
+          [-67.8022, 45.7275],
+          [-67.7846, 45.7017],
+          [-67.7553, 45.6865],
+          [-67.7307, 45.6865],
+          [-67.699, 45.6712],
+          [-67.6579, 45.6442],
+          [-67.5957, 45.6207],
+          [-67.5312, 45.6125],
+          [-67.4866, 45.6184],
+          [-67.4326, 45.6031],
+          [-67.4139, 45.5656],
+          [-67.4244, 45.5304],
+          [-67.4549, 45.514],
+          [-67.4878, 45.501],
+          [-67.4937, 45.4741],
+          [-67.4772, 45.4459],
+          [-67.4538, 45.4213],
+          [-67.4279, 45.378],
+          [-67.4385, 45.3404],
+          [-67.462, 45.3087],
+          [-67.4725, 45.2759],
+          [-67.4526, 45.2477],
+          [-67.3998, 45.2102],
+          [-67.3669, 45.1738],
+          [-67.3153, 45.1538],
+          [-67.2907, 45.1679],
+          [-67.2707, 45.1867],
+          [-67.2496, 45.2008],
+          [-67.2132, 45.1925],
+          [-67.171, 45.182],
+          [-67.1248, 45.1694],
+          [-67.1304, 45.139],
+          [-67.1023, 45.0877],
+          [-67.0804, 44.9892],
+          [-67.1139, 44.9444],
+          [-67.1067, 44.885],
+          [-67.014, 44.8677],
+          [-66.9915, 44.8496],
+          [-66.987, 44.8277],
+          [-67.1912, 44.6756],
+          [-67.3641, 44.6969],
+          [-67.4578, 44.6565],
+          [-67.556, 44.6448],
+          [-67.5991, 44.5768],
+          [-67.653, 44.5624],
+          [-67.7268, 44.5665],
+          [-67.7905, 44.5857],
+          [-67.8391, 44.5762],
+          [-67.907, 44.4536],
+          [-67.9627, 44.4643],
+          [-67.9849, 44.4202],
+          [-68.014, 44.4009],
+          [-68.0566, 44.3843],
+          [-68.0937, 44.4388],
+          [-68.1173, 44.4906],
+          [-68.152, 44.502],
+          [-68.1983, 44.5152],
+          [-68.2457, 44.5148],
+          [-68.2774, 44.5074],
+          [-68.3168, 44.4739],
+          [-68.3737, 44.4451],
+          [-68.4168, 44.4691],
+          [-68.4506, 44.5076],
+          [-68.4795, 44.4457],
+          [-68.5214, 44.3802],
+          [-68.5145, 44.3039],
+          [-68.5325, 44.2586],
+          [-68.5723, 44.2708],
+          [-68.612, 44.3105],
+          [-68.7233, 44.3423],
+          [-68.8119, 44.3394],
+          [-68.7939, 44.3817],
+          [-68.7101, 44.4426],
+          [-68.7359, 44.4545],
+          [-68.777, 44.446],
+          [-68.7949, 44.4545],
+          [-68.7655, 44.5098],
+          [-68.7627, 44.5708],
+          [-68.8002, 44.5494],
+          [-68.8474, 44.485],
+          [-68.9615, 44.4339],
+          [-68.9562, 44.3481],
+          [-69.0636, 44.1723],
+          [-69.0684, 44.0976],
+          [-69.1372, 44.0378],
+          [-69.2261, 43.9865],
+          [-69.3445, 44.0009],
+          [-69.435, 43.9563],
+          [-69.4809, 43.9051],
+          [-69.5207, 43.8974],
+          [-69.5415, 43.9626],
+          [-69.5567, 43.9828],
+          [-69.59, 43.8866],
+          [-69.6239, 43.8806],
+          [-69.6367, 43.9488],
+          [-69.6529, 43.9939],
+          [-69.6991, 43.955],
+          [-69.7298, 43.852],
+          [-69.762, 43.8607],
+          [-69.7723, 43.899],
+          [-69.7953, 43.9106],
+          [-69.8033, 43.8668],
+          [-69.7916, 43.8052],
+          [-69.8083, 43.7723],
+          [-69.8403, 43.7899],
+          [-69.8725, 43.8195],
+          [-69.9256, 43.797],
+          [-69.9743, 43.7879],
+          [-69.9745, 43.8181],
+          [-69.9652, 43.8551],
+          [-70.0624, 43.8346],
+          [-70.1788, 43.7664],
+          [-70.2692, 43.6719],
+          [-70.2379, 43.6562],
+          [-70.2026, 43.6261],
+          [-70.3597, 43.4802],
+          [-70.5207, 43.3488],
+          [-70.6423, 43.1344],
+          [-70.6912, 43.1093],
+          [-70.7331, 43.07],
+          [-70.8128, 43.1636],
+          [-70.829, 43.2391],
+          [-70.9197, 43.3281],
+          [-70.9556, 43.3894],
+          [-70.9675, 43.4581],
+          [-70.9624, 43.5322],
+          [-70.9701, 43.643],
+          [-70.9778, 43.7539],
+          [-70.9854, 43.8647],
+          [-70.9931, 43.9756],
+          [-71.0008, 44.0864],
+          [-71.0084, 44.1973],
+          [-71.016, 44.3081],
+          [-71.0237, 44.4189],
+          [-71.0314, 44.5298],
+          [-71.039, 44.6406],
+          [-71.0467, 44.7515],
+          [-71.0544, 44.8623],
+          [-71.062, 44.9732],
+          [-71.0697, 45.084],
+          [-71.0773, 45.1949],
+          [-71.0845, 45.294],
+          [-71.0602, 45.3091],
+          [-70.9999, 45.3372],
+          [-70.9602, 45.3331],
+          [-70.9262, 45.2907],
+          [-70.898, 45.2625],
+          [-70.8651, 45.2707],
+          [-70.8368, 45.3107],
+          [-70.8378, 45.3662],
+          [-70.7992, 45.4048],
+          [-70.7533, 45.4107],
+          [-70.7109, 45.4095],
+          [-70.6898, 45.4283],
+          [-70.6921, 45.4554],
+          [-70.7074, 45.4989],
+          [-70.7022, 45.5514],
+          [-70.5964, 45.644],
+          [-70.4666, 45.7068],
+          [-70.4211, 45.7382],
+          [-70.4079, 45.8019],
+          [-70.3335, 45.8681],
+          [-70.2962, 45.9061],
+          [-70.2871, 45.9392],
+          [-70.3064, 45.9798],
+          [-70.3045, 46.0574],
+          [-70.2789, 46.15],
+          [-70.2483, 46.2509],
+          [-70.1797, 46.3418],
+          [-70.0672, 46.441],
+          [-70.0382, 46.5714],
+          [-70.0077, 46.7089],
+          [-69.8717, 46.8429],
+          [-69.7175, 46.9949],
+          [-69.6298, 47.0814],
+          [-69.4715, 47.2387],
+          [-69.3589, 47.3506],
+          [-69.3021, 47.402],
+          [-69.2429, 47.463],
+          [-69.1463, 47.4448],
+          [-69.0502, 47.4266],
+          [-69.0643, 47.3381],
+          [-69.0537, 47.2946]
+        ],
+        [
+          [-68.1873, 44.3325],
+          [-68.2454, 44.313],
+          [-68.3093, 44.3215],
+          [-68.308, 44.2687],
+          [-68.3151, 44.2497],
+          [-68.3858, 44.2769],
+          [-68.4117, 44.2944],
+          [-68.4095, 44.3643],
+          [-68.347, 44.4304],
+          [-68.2994, 44.4565],
+          [-68.238, 44.4384],
+          [-68.1909, 44.3644],
+          [-68.1873, 44.3325]
+        ],
+        [
+          [-68.6232, 44.1961],
+          [-68.6612, 44.1763],
+          [-68.7017, 44.1827],
+          [-68.703, 44.232],
+          [-68.6908, 44.2487],
+          [-68.6767, 44.2562],
+          [-68.656, 44.2423],
+          [-68.6232, 44.1961]
+        ]
+      ],
+      "source": "https://legislature.maine.gov/statutes/23/title23sec1908.html"
+    },
+    {
+      "id": "us.alaska",
+      "title": "Alaska (no billboards; its three largest land rings, thinned)",
+      "profile": "no_billboards",
+      "priority": 10,
+      "polygons": [
+        [
+          [-139.0565, 60.0016],
+          [-138.6323, 59.7783],
+          [-138.0011, 59.4429],
+          [-137.5437, 59.1194],
+          [-137.2776, 58.9882],
+          [-136.5787, 59.1523],
+          [-136.278, 59.4803],
+          [-135.9346, 59.6626],
+          [-135.2608, 59.695],
+          [-135.0713, 59.4414],
+          [-134.6772, 59.1993],
+          [-134.3931, 59.0092],
+          [-134.2185, 58.8499],
+          [-133.6739, 58.5971],
+          [-133.2753, 58.2229],
+          [-132.8155, 57.7727],
+          [-132.3017, 57.2763],
+          [-132.157, 57.0482],
+          [-131.9625, 56.8187],
+          [-131.8243, 56.59],
+          [-131.3358, 56.5012],
+          [-130.7417, 56.3408],
+          [-130.2147, 56.0828],
+          [-130.0141, 55.9505],
+          [-130.1371, 55.7194],
+          [-130.0595, 55.4123],
+          [-130.2185, 55.0603],
+          [-130.5753, 54.7697],
+          [-130.9797, 55.0612],
+          [-130.7504, 55.297],
+          [-130.8798, 55.4595],
+          [-130.977, 55.8119],
+          [-131.0328, 56.0881],
+          [-131.8155, 55.8542],
+          [-131.8336, 55.7349],
+          [-132.119, 55.5698],
+          [-132.158, 55.7807],
+          [-131.738, 56.1612],
+          [-131.9273, 56.273],
+          [-132.182, 56.4206],
+          [-132.3367, 56.6031],
+          [-132.4871, 56.7664],
+          [-132.8299, 56.9306],
+          [-132.9134, 57.0475],
+          [-133.6487, 57.6423],
+          [-133.3423, 57.6311],
+          [-133.5155, 57.7751],
+          [-133.212, 57.8657],
+          [-133.6257, 57.857],
+          [-133.8214, 57.9364],
+          [-134.0633, 58.2111],
+          [-133.8767, 58.5182],
+          [-134.1312, 58.2793],
+          [-134.4855, 58.3672],
+          [-134.9648, 58.7422],
+          [-135.2174, 59.0766],
+          [-135.3637, 59.4194],
+          [-135.417, 59.2415],
+          [-135.3861, 59.0876],
+          [-135.1846, 58.5898],
+          [-135.0605, 58.2789],
+          [-135.3632, 58.2983],
+          [-135.8975, 58.4002],
+          [-136.0455, 58.7891],
+          [-136.0166, 58.874],
+          [-136.15, 59.0481],
+          [-136.1242, 58.8196],
+          [-136.299, 58.7869],
+          [-136.5112, 58.9071],
+          [-137.0021, 59.0212],
+          [-137.059, 58.8737],
+          [-136.7401, 58.8502],
+          [-136.5335, 58.7402],
+          [-136.3199, 58.6245],
+          [-136.056, 58.3842],
+          [-136.5826, 58.2452],
+          [-137.0719, 58.3952],
+          [-137.5971, 58.6442],
+          [-137.934, 58.8469],
+          [-138.3525, 59.0873],
+          [-138.5207, 59.1523],
+          [-139.341, 59.3757],
+          [-139.7991, 59.5463],
+          [-139.5131, 59.6981],
+          [-139.5811, 59.8805],
+          [-139.483, 59.9638],
+          [-139.32, 59.7387],
+          [-139.2587, 59.7433],
+          [-139.0483, 59.8282],
+          [-139.4314, 60.0122],
+          [-139.9169, 59.8057],
+          [-140.8432, 59.7489],
+          [-141.2899, 60.0041],
+          [-141.4217, 60.1088],
+          [-141.5302, 59.9948],
+          [-142.9456, 60.097],
+          [-144.1472, 60.0164],
+          [-144.1855, 60.1507],
+          [-144.6716, 60.2492],
+          [-144.8625, 60.4592],
+          [-144.7244, 60.6629],
+          [-145.1627, 60.4154],
+          [-145.7184, 60.4676],
+          [-145.7598, 60.562],
+          [-146.1664, 60.6923],
+          [-146.3472, 60.7381],
+          [-146.4955, 60.7568],
+          [-146.6384, 60.8973],
+          [-146.3844, 61.1359],
+          [-146.9802, 60.9778],
+          [-147.2549, 60.9783],
+          [-147.3906, 60.918],
+          [-147.5926, 60.9794],
+          [-147.8911, 60.8899],
+          [-147.7519, 61.219],
+          [-148.0494, 61.0827],
+          [-148.3419, 61.0604],
+          [-148.2874, 61.0363],
+          [-148.3444, 60.8535],
+          [-148.5574, 60.8029],
+          [-148.2567, 60.6753],
+          [-148.4678, 60.5721],
+          [-148.6243, 60.4864],
+          [-148.1895, 60.5471],
+          [-147.9641, 60.4849],
+          [-148.1817, 60.3931],
+          [-148.1976, 60.1678],
+          [-148.3331, 60.122],
+          [-148.5424, 59.9874],
+          [-148.8427, 59.9512],
+          [-149.2666, 59.9983],
+          [-149.4322, 60.001],
+          [-149.6129, 59.7668],
+          [-149.7948, 59.8558],
+          [-149.965, 59.7823],
+          [-149.9665, 59.6901],
+          [-150.3382, 59.5813],
+          [-150.6074, 59.5634],
+          [-150.8528, 59.3419],
+          [-151.0636, 59.2784],
+          [-151.1707, 59.2369],
+          [-151.477, 59.2306],
+          [-151.9495, 59.2651],
+          [-151.85, 59.4064],
+          [-151.2621, 59.5856],
+          [-151.0894, 59.7894],
+          [-151.7638, 59.7],
+          [-151.7345, 59.9883],
+          [-151.3127, 60.4664],
+          [-151.3218, 60.7429],
+          [-150.3491, 61.0226],
+          [-149.9976, 60.9351],
+          [-149.0751, 60.8764],
+          [-149.5925, 60.9938],
+          [-149.9268, 61.2133],
+          [-149.7369, 61.3633],
+          [-149.6254, 61.486],
+          [-149.9452, 61.2942],
+          [-150.5332, 61.3002],
+          [-151.065, 61.1457],
+          [-151.5935, 60.9796],
+          [-151.7505, 60.7549],
+          [-152.2707, 60.5281],
+          [-152.2915, 60.3811],
+          [-152.7273, 60.2371],
+          [-153.0313, 60.2892],
+          [-152.6301, 60.0838],
+          [-152.8569, 59.8981],
+          [-153.0401, 59.8105],
+          [-153.2362, 59.6709],
+          [-153.3664, 59.7298],
+          [-153.6707, 59.6348],
+          [-153.7526, 59.5099],
+          [-154.1388, 59.2402],
+          [-153.7879, 59.0679],
+          [-153.3271, 58.8843],
+          [-153.6173, 58.6547],
+          [-154.0199, 58.493],
+          [-154.289, 58.3043],
+          [-154.247, 58.1594],
+          [-154.582, 58.1098],
+          [-155.1474, 57.8818],
+          [-155.5902, 57.7336],
+          [-155.778, 57.5682],
+          [-156.0554, 57.4476],
+          [-156.4359, 57.36],
+          [-156.3976, 57.2406],
+          [-156.592, 57.0651],
+          [-156.8239, 56.9688],
+          [-157.0667, 56.8602],
+          [-157.3336, 56.8159],
+          [-157.5287, 56.6732],
+          [-157.7707, 56.6517],
+          [-157.9783, 56.5432],
+          [-158.071, 56.5103],
+          [-158.4144, 56.4358],
+          [-158.4673, 56.3183],
+          [-158.2914, 56.2037],
+          [-158.5047, 56.0621],
+          [-158.5912, 56.1845],
+          [-159.4294, 55.8427],
+          [-159.6101, 55.6528],
+          [-159.6785, 55.8247],
+          [-159.8744, 55.8003],
+          [-160.2438, 55.6605],
+          [-160.4993, 55.5373],
+          [-160.7265, 55.4997],
+          [-161.0242, 55.4404],
+          [-161.4639, 55.3825],
+          [-161.4133, 55.5361],
+          [-161.2147, 55.5598],
+          [-161.517, 55.6184],
+          [-161.7204, 55.4207],
+          [-162.1666, 55.1438],
+          [-162.3864, 55.0524],
+          [-162.4125, 55.1069],
+          [-162.6304, 55.2467],
+          [-162.6744, 54.9966],
+          [-163.1196, 55.0647],
+          [-163.2206, 54.8634],
+          [-163.2963, 54.9493],
+          [-163.2788, 55.1218],
+          [-162.962, 55.1838],
+          [-162.7862, 55.2971],
+          [-162.1571, 55.7194],
+          [-161.1786, 56.0145],
+          [-160.9686, 55.9696],
+          [-161.0084, 55.9117],
+          [-160.7626, 55.7566],
+          [-160.5997, 55.8743],
+          [-160.3473, 55.7999],
+          [-160.4799, 55.9355],
+          [-160.4608, 56.1375],
+          [-160.0462, 56.437],
+          [-158.9904, 56.86],
+          [-158.7821, 56.7958],
+          [-158.681, 56.8877],
+          [-158.5856, 57.1141],
+          [-158.1335, 57.3664],
+          [-157.7372, 57.5482],
+          [-157.5353, 57.4835],
+          [-157.5716, 57.5407],
+          [-157.684, 57.7439],
+          [-157.4427, 58.1722],
+          [-157.4884, 58.2537],
+          [-157.2288, 58.6409],
+          [-156.9232, 58.9637],
+          [-157.6657, 58.7485],
+          [-158.3896, 58.7457],
+          [-158.4256, 58.9993],
+          [-158.2206, 59.0375],
+          [-158.6783, 58.9294],
+          [-158.8377, 58.794],
+          [-158.9507, 58.4046],
+          [-159.6703, 58.9111],
+          [-160.1526, 58.9059],
+          [-160.6566, 58.9551],
+          [-161.2468, 58.7995],
+          [-161.7554, 58.612],
+          [-161.7244, 58.7943],
+          [-161.6444, 59.1097],
+          [-162.0233, 59.284],
+          [-161.8287, 59.5886],
+          [-162.4213, 60.284],
+          [-161.962, 60.6953],
+          [-162.265, 60.5952],
+          [-162.5477, 60.2311],
+          [-162.5707, 59.9897],
+          [-163.6804, 59.8015],
+          [-164.1315, 59.9942],
+          [-164.9197, 60.3485],
+          [-165.1133, 60.5261],
+          [-164.8998, 60.8731],
+          [-164.3701, 60.7959],
+          [-164.3723, 60.5919],
+          [-163.9361, 60.7583],
+          [-163.5287, 60.6646],
+          [-163.9065, 60.8538],
+          [-163.6589, 60.9382],
+          [-164.754, 60.9313],
+          [-164.9999, 61.0437],
+          [-165.0771, 61.0942],
+          [-165.2038, 61.1528],
+          [-165.2439, 61.2688],
+          [-165.3793, 61.1688],
+          [-165.6276, 61.1652],
+          [-165.7971, 61.4912],
+          [-166.1527, 61.546],
+          [-166.1005, 61.6451],
+          [-166.0788, 61.8031],
+          [-165.7058, 61.9274],
+          [-165.4476, 62.3039],
+          [-164.8919, 62.5176],
+          [-164.8444, 62.581],
+          [-164.689, 62.6768],
+          [-164.7997, 62.9181],
+          [-164.3843, 63.0305],
+          [-164.4091, 63.2151],
+          [-163.6163, 63.1252],
+          [-163.749, 63.0303],
+          [-163.4232, 63.0845],
+          [-162.9477, 63.115],
+          [-162.2828, 63.5292],
+          [-161.974, 63.4529],
+          [-160.9267, 63.6606],
+          [-160.904, 64.0312],
+          [-161.4907, 64.4338],
+          [-160.932, 64.5791],
+          [-160.887, 64.7956],
+          [-161.1869, 64.924],
+          [-161.8683, 64.7427],
+          [-162.7111, 64.3775],
+          [-163.3028, 64.6059],
+          [-163.1045, 64.4786],
+          [-163.7131, 64.5883],
+          [-164.7649, 64.5297],
+          [-164.9788, 64.4537],
+          [-166.3251, 64.6257],
+          [-166.4152, 64.9265],
+          [-166.9064, 65.1638],
+          [-166.4516, 65.2473],
+          [-166.1974, 65.3056],
+          [-167.9872, 65.5678],
+          [-167.9306, 65.7482],
+          [-167.4053, 65.8593],
+          [-166.7477, 66.0518],
+          [-166.0574, 66.1272],
+          [-165.59, 66.1451],
+          [-165.7762, 66.3191],
+          [-164.6741, 66.555],
+          [-163.6382, 66.5747],
+          [-163.7755, 66.5311],
+          [-163.965, 66.2573],
+          [-162.8865, 66.0992],
+          [-161.9337, 66.0429],
+          [-161.3451, 66.2472],
+          [-161.0695, 66.2946],
+          [-161.9169, 66.4118],
+          [-162.4674, 66.7356],
+          [-162.3616, 66.9473],
+          [-162.0507, 66.6673],
+          [-161.1558, 66.4953],
+          [-160.2317, 66.4203],
+          [-160.6438, 66.605],
+          [-161.5717, 66.5916],
+          [-161.7313, 66.9228],
+          [-162.3915, 67.0199],
+          [-162.7614, 67.0364],
+          [-163.7998, 67.271],
+          [-165.9596, 68.1559],
+          [-166.7863, 68.3596],
+          [-166.5704, 68.3611],
+          [-166.182, 68.7972],
+          [-164.8897, 68.9025],
+          [-163.5357, 69.1701],
+          [-163.1615, 69.388],
+          [-162.3504, 70.0941],
+          [-161.8126, 70.2898],
+          [-161.9119, 70.2055],
+          [-161.7682, 70.1965],
+          [-160.6341, 70.4464],
+          [-160.1064, 70.4726],
+          [-159.8657, 70.2788],
+          [-159.815, 70.4971],
+          [-159.9618, 70.6341],
+          [-159.2317, 70.8768],
+          [-159.3399, 70.7813],
+          [-158.9963, 70.8016],
+          [-157.9985, 70.8453],
+          [-157.1953, 71.0933],
+          [-156.3953, 71.3967],
+          [-155.8112, 71.1884],
+          [-155.8043, 70.9954],
+          [-155.8722, 70.8346],
+          [-155.2297, 71.0822],
+          [-154.6737, 70.9871],
+          [-154.3922, 70.8383],
+          [-153.4977, 70.8911],
+          [-152.4912, 70.8809],
+          [-152.4706, 70.6536],
+          [-152.1729, 70.5567],
+          [-151.9447, 70.4521],
+          [-150.6626, 70.5099],
+          [-150.1525, 70.4437],
+          [-149.2694, 70.5008],
+          [-148.3711, 70.315],
+          [-147.8695, 70.3033],
+          [-146.7449, 70.1917],
+          [-145.4401, 70.0509],
+          [-144.4169, 70.039],
+          [-143.357, 70.0896],
+          [-142.4221, 69.9395],
+          [-141.4079, 69.6534],
+          [-141.0021, 69.6508],
+          [-141.0021, 68.482],
+          [-141.0021, 67.3131],
+          [-141.0021, 66.1443],
+          [-141.0021, 64.9755],
+          [-141.0021, 63.8067],
+          [-141.0021, 62.6379],
+          [-141.0021, 61.4691],
+          [-141.0021, 60.3002],
+          [-140.1969, 60.2375],
+          [-139.468, 60.3337],
+          [-139.137, 60.1727]
+        ],
+        [
+          [-152.8981, 57.8239],
+          [-152.8908, 57.769],
+          [-152.8501, 57.7757],
+          [-152.6963, 57.8323],
+          [-152.616, 57.8489],
+          [-152.5116, 57.8515],
+          [-152.4288, 57.8257],
+          [-152.4119, 57.8059],
+          [-152.4192, 57.7823],
+          [-152.4854, 57.7344],
+          [-152.4826, 57.7033],
+          [-152.4115, 57.6461],
+          [-152.2365, 57.6149],
+          [-152.2153, 57.5977],
+          [-152.2162, 57.577],
+          [-152.3367, 57.4822],
+          [-152.3809, 57.4601],
+          [-152.4122, 57.4548],
+          [-152.6309, 57.4718],
+          [-152.8311, 57.5029],
+          [-152.9122, 57.5082],
+          [-152.9408, 57.4981],
+          [-152.9975, 57.4689],
+          [-152.9569, 57.4604],
+          [-152.7814, 57.4534],
+          [-152.7195, 57.4109],
+          [-152.6925, 57.3796],
+          [-152.679, 57.3451],
+          [-152.7141, 57.331],
+          [-152.7891, 57.3206],
+          [-152.879, 57.3208],
+          [-152.9903, 57.282],
+          [-153.0516, 57.2376],
+          [-153.2744, 57.2263],
+          [-153.4437, 57.1672],
+          [-153.5035, 57.138],
+          [-153.5244, 57.1031],
+          [-153.5883, 57.0777],
+          [-153.7326, 57.0523],
+          [-153.6465, 57.0296],
+          [-153.633, 57.0104],
+          [-153.6314, 56.9837],
+          [-153.6433, 56.9608],
+          [-153.7573, 56.8583],
+          [-153.9727, 56.7742],
+          [-154.0274, 56.778],
+          [-154.0508, 56.7885],
+          [-154.07, 56.8045],
+          [-154.0708, 56.8207],
+          [-153.7932, 56.9895],
+          [-153.8042, 56.9978],
+          [-153.8797, 57.0035],
+          [-153.9994, 57.05],
+          [-154.0838, 57.0201],
+          [-154.103, 57.0212],
+          [-154.0805, 57.061],
+          [-154.0254, 57.1085],
+          [-154.035, 57.1218],
+          [-154.0653, 57.1337],
+          [-154.1349, 57.1408],
+          [-154.2438, 57.143],
+          [-154.3244, 57.1318],
+          [-154.3768, 57.107],
+          [-154.3811, 57.0965],
+          [-154.2695, 57.0995],
+          [-154.2392, 57.0869],
+          [-154.2091, 57.0633],
+          [-154.1908, 57.0362],
+          [-154.1843, 57.0053],
+          [-154.2077, 56.9638],
+          [-154.2609, 56.9118],
+          [-154.3389, 56.9209],
+          [-154.4988, 57.0366],
+          [-154.5693, 57.2059],
+          [-154.706, 57.3354],
+          [-154.7122, 57.3663],
+          [-154.6732, 57.4461],
+          [-154.5353, 57.5594],
+          [-154.3871, 57.5905],
+          [-154.2814, 57.6381],
+          [-154.1793, 57.6525],
+          [-154.1162, 57.6512],
+          [-154.0298, 57.6307],
+          [-153.995, 57.5873],
+          [-154.0159, 57.5669],
+          [-154.0079, 57.5562],
+          [-153.9473, 57.5301],
+          [-153.8819, 57.439],
+          [-153.8054, 57.3582],
+          [-153.7546, 57.3254],
+          [-153.6877, 57.3051],
+          [-153.7569, 57.3668],
+          [-153.7978, 57.4433],
+          [-153.8184, 57.5956],
+          [-153.8381, 57.6359],
+          [-153.7994, 57.6467],
+          [-153.6901, 57.6407],
+          [-153.6931, 57.6634],
+          [-153.8085, 57.7147],
+          [-153.8794, 57.7572],
+          [-153.9061, 57.7908],
+          [-153.9044, 57.8199],
+          [-153.8415, 57.8628],
+          [-153.8058, 57.8751],
+          [-153.769, 57.8804],
+          [-153.6956, 57.8712],
+          [-153.6627, 57.8578],
+          [-153.5686, 57.7611],
+          [-153.5245, 57.731],
+          [-153.4879, 57.7309],
+          [-153.454, 57.747],
+          [-153.4227, 57.7792],
+          [-153.3904, 57.7984],
+          [-153.3571, 57.8047],
+          [-153.2524, 57.7905],
+          [-153.2175, 57.7957],
+          [-153.2003, 57.82],
+          [-153.201, 57.8633],
+          [-153.1752, 57.8788],
+          [-153.1688, 57.9107],
+          [-153.2259, 57.9576],
+          [-153.1605, 57.972],
+          [-152.9433, 57.936],
+          [-152.8504, 57.8968],
+          [-152.8981, 57.8239]
+        ],
+        [
+          [-133.5661, 56.3392],
+          [-133.3766, 56.3178],
+          [-133.203, 56.3198],
+          [-133.1437, 56.2786],
+          [-133.1045, 56.2351],
+          [-133.0817, 56.1942],
+          [-133.0754, 56.1559],
+          [-133.0801, 56.1287],
+          [-133.1012, 56.0998],
+          [-133.0966, 56.09],
+          [-132.7576, 55.995],
+          [-132.5976, 55.895],
+          [-132.5338, 55.8425],
+          [-132.497, 55.7981],
+          [-132.4302, 55.687],
+          [-132.2889, 55.5581],
+          [-132.2148, 55.5188],
+          [-132.1727, 55.4806],
+          [-132.1963, 55.4791],
+          [-132.2959, 55.5075],
+          [-132.5113, 55.5939],
+          [-132.5289, 55.5905],
+          [-132.5483, 55.5437],
+          [-132.5817, 55.5027],
+          [-132.6313, 55.4732],
+          [-132.5916, 55.4644],
+          [-132.4179, 55.4829],
+          [-132.272, 55.3986],
+          [-132.2153, 55.3835],
+          [-132.1602, 55.323],
+          [-132.1584, 55.2998],
+          [-132.1904, 55.255],
+          [-132.2149, 55.2368],
+          [-132.2067, 55.2244],
+          [-132.166, 55.218],
+          [-132.0051, 55.2306],
+          [-131.9764, 55.2086],
+          [-132.0004, 55.0339],
+          [-131.9776, 54.9695],
+          [-131.9779, 54.9402],
+          [-131.9966, 54.9014],
+          [-131.9972, 54.8686],
+          [-131.9827, 54.8349],
+          [-131.9809, 54.8048],
+          [-132.0217, 54.7263],
+          [-132.0647, 54.7131],
+          [-132.1343, 54.7126],
+          [-132.1892, 54.7348],
+          [-132.2663, 54.8023],
+          [-132.3413, 54.9072],
+          [-132.3702, 54.9222],
+          [-132.4686, 54.9379],
+          [-132.4865, 54.9504],
+          [-132.5494, 54.9526],
+          [-132.5939, 54.9957],
+          [-132.5885, 55.0524],
+          [-132.627, 55.1101],
+          [-132.6222, 55.136],
+          [-132.6653, 55.1468],
+          [-132.7017, 55.1305],
+          [-132.6829, 55.074],
+          [-132.7041, 55.0301],
+          [-132.7823, 55.0485],
+          [-132.9126, 55.1885],
+          [-133.0606, 55.3009],
+          [-133.1185, 55.3277],
+          [-133.103, 55.3602],
+          [-133.03, 55.3775],
+          [-132.9708, 55.3762],
+          [-132.9589, 55.3956],
+          [-133.0825, 55.5041],
+          [-133.0784, 55.5349],
+          [-133.0334, 55.5897],
+          [-133.0896, 55.6126],
+          [-133.2438, 55.5954],
+          [-133.2983, 55.6069],
+          [-133.3428, 55.6508],
+          [-133.369, 55.689],
+          [-133.5027, 55.6959],
+          [-133.5533, 55.6912],
+          [-133.6405, 55.7488],
+          [-133.6802, 55.7852],
+          [-133.6644, 55.8038],
+          [-133.5841, 55.8365],
+          [-133.5371, 55.8319],
+          [-133.447, 55.797],
+          [-133.4117, 55.7984],
+          [-133.3221, 55.8446],
+          [-133.3085, 55.8865],
+          [-133.2415, 55.9208],
+          [-133.2522, 55.9571],
+          [-133.2892, 56.0187],
+          [-133.3712, 56.0359],
+          [-133.5386, 55.9993],
+          [-133.6842, 55.9428],
+          [-133.7425, 55.9649],
+          [-133.7552, 55.9995],
+          [-133.5992, 56.0936],
+          [-133.5309, 56.1457],
+          [-133.5441, 56.1765],
+          [-133.5944, 56.2164],
+          [-133.5986, 56.3163],
+          [-133.5661, 56.3392]
+        ]
+      ],
+      "source": "https://www.dot.alaska.gov/stwddes/dcsrow/campaignsigns.shtml"
+    },
+    {
+      "id": "hk",
+      "title": "Hong Kong (a rectangle; the outline the sign atlas has is too coarse for Kowloon)",
+      "profile": "hong_kong",
+      "priority": 10,
+      "bbox": [113.82, 22.15, 114.44, 22.56],
+      "source": "https://bd.gov.hk/en/building-works/signboards/signboards-eligible-for-validation/index_vsus_type1.html"
+    },
+    {
+      "id": "mo",
+      "title": "Macau (a rectangle)",
+      "profile": "hong_kong",
+      "priority": 10,
+      "bbox": [113.52, 22.1, 113.6, 22.22],
+      "source": "https://bd.gov.hk/en/building-works/signboards/signboards-eligible-for-validation/index_vsus_type1.html"
+    },
+    {
+      "id": "jp.kyoto",
+      "title": "Kyoto city (a rectangle round the city; it takes in some of its neighbours)",
+      "profile": "kyoto",
+      "priority": 20,
+      "bbox": [135.56, 34.88, 135.86, 35.32],
+      "source": "https://www.city.kyoto.lg.jp/tokei/cmsfiles/contents/0000056/56450/zenntaibann.pdf"
+    },
+    {
+      "id": "in.ndmc",
+      "title": "New Delhi Municipal Council area (a rectangle round its core)",
+      "profile": "lutyens_delhi",
+      "priority": 20,
+      "bbox": [77.165, 28.565, 77.245, 28.64],
+      "source": "https://www.ndmc.gov.in/departments/Departments/Enforcement/outdoor-advertisement-policy-2017.pdf"
+    },
+    {
+      "id": "br.sao_paulo",
+      "title": "Sao Paulo city (a rectangle round the municipality)",
+      "profile": "clean_city",
+      "priority": 20,
+      "bbox": [-46.83, -24.01, -46.36, -23.36],
+      "source": "https://www.saopaulo.sp.leg.br/iah/fulltext/leis/L14223.pdf"
+    }
+  ],
+  "phones": {
+    "nanp": {
+      "title": "North American Numbering Plan, 555-0100 to 555-0199",
+      "pattern": "555-01##",
+      "source": "https://nanpa.com/numbering/555-line-numbers"
+    },
+    "arcep": {
+      "title": "France, numbers for audiovisual works (01 99 00)",
+      "pattern": "01 99 00 ## ##",
+      "source": "https://www.arcep.fr/uploads/tx_gspublication/consultation-plan-de-numerotation-2025_Annexe-1-modifiee-diff-officiel.pdf"
+    },
+    "bnetza": {
+      "title": "Germany, drama numbers for Berlin (030 23125 000 to 999)",
+      "pattern": "030 23125 ###",
+      "source": "https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html"
+    }
+  },
+  "vacant": {
+    "en": {
+      "text": "AVAILABLE",
+      "second": "YOUR AD HERE"
+    },
+    "de": {
+      "text": "FREI",
+      "second": "IHRE WERBUNG HIER"
+    },
+    "fr": {
+      "text": "DISPONIBLE",
+      "second": "VOTRE PUBLICITÉ ICI"
+    },
+    "es": {
+      "text": "DISPONIBLE",
+      "second": "SU ANUNCIO AQUÍ"
+    },
+    "it": {
+      "text": "DISPONIBILE",
+      "second": "LA TUA PUBBLICITÀ QUI"
+    },
+    "pt": {
+      "text": "DISPONÍVEL",
+      "second": "ANUNCIE AQUI"
+    },
+    "nl": {
+      "text": "BESCHIKBAAR",
+      "second": "UW RECLAME HIER"
+    },
+    "ja": {
+      "text": "空き看板"
+    }
+  },
+  "copy": {
+    "en": [
+      {
+        "text": "FRESH BREAD DAILY",
+        "icon": "bread"
+      },
+      {
+        "text": "SALE",
+        "second": "THIS WEEKEND ONLY",
+        "icon": "bag"
+      },
+      {
+        "text": "INJURED?",
+        "second": "CALL TODAY",
+        "phone": true
+      },
+      {
+        "text": "MATTRESS SALE",
+        "second": "ALL SIZES",
+        "phone": true
+      },
+      {
+        "text": "STORAGE UNITS",
+        "second": "FIRST MONTH FREE",
+        "icon": "key",
+        "phone": true
+      },
+      {
+        "text": "OPEN 24 HOURS",
+        "icon": "sun"
+      },
+      {
+        "text": "WE BUY GOLD",
+        "icon": "gem",
+        "phone": true
+      },
+      {
+        "text": "LIVE MUSIC",
+        "second": "FRIDAY NIGHTS",
+        "icon": "note"
+      },
+      {
+        "text": "FRESH FRUIT",
+        "icon": "apple"
+      },
+      {
+        "text": "HOT PIZZA",
+        "second": "WE DELIVER",
+        "icon": "pizza",
+        "phone": true
+      },
+      {
+        "text": "ADOPT A PET",
+        "icon": "paw"
+      },
+      {
+        "text": "NOW HIRING",
+        "phone": true
+      },
+      {
+        "text": "DRIVE SAFELY",
+        "icon": "heart"
+      },
+      {
+        "text": "CAR REPAIRS",
+        "second": "ALL MAKES",
+        "icon": "wrench",
+        "phone": true
+      },
+      {
+        "text": "GYM",
+        "second": "FIRST WEEK FREE",
+        "icon": "dumbbell"
+      }
+    ],
+    "de": [
+      {
+        "text": "FRISCHE BRÖTCHEN",
+        "icon": "bread"
+      },
+      {
+        "text": "AUSVERKAUF",
+        "second": "NUR DIESE WOCHE",
+        "icon": "bag"
+      },
+      {
+        "text": "FRISCHES OBST",
+        "icon": "apple"
+      },
+      {
+        "text": "LIVEMUSIK",
+        "second": "JEDEN FREITAG",
+        "icon": "note"
+      },
+      {
+        "text": "WIR SUCHEN DICH",
+        "phone": true
+      },
+      {
+        "text": "AUTOWERKSTATT",
+        "second": "ALLE MARKEN",
+        "icon": "wrench",
+        "phone": true
+      },
+      {
+        "text": "FAHRRÄDER",
+        "second": "VERKAUF UND REPARATUR",
+        "icon": "bicycle"
+      },
+      {
+        "text": "TAG UND NACHT GEÖFFNET",
+        "icon": "sun"
+      }
+    ],
+    "fr": [
+      {
+        "text": "PAIN FRAIS",
+        "second": "TOUS LES JOURS",
+        "icon": "bread"
+      },
+      {
+        "text": "SOLDES",
+        "second": "CETTE SEMAINE",
+        "icon": "bag"
+      },
+      {
+        "text": "FRUITS ET LÉGUMES",
+        "icon": "apple"
+      },
+      {
+        "text": "CONCERT",
+        "second": "VENDREDI SOIR",
+        "icon": "note"
+      },
+      {
+        "text": "ON RECRUTE",
+        "phone": true
+      },
+      {
+        "text": "GARAGE",
+        "second": "TOUTES MARQUES",
+        "icon": "wrench",
+        "phone": true
+      },
+      {
+        "text": "OUVERT 7 JOURS SUR 7",
+        "icon": "sun"
+      },
+      {
+        "text": "VÉLOS",
+        "second": "VENTE ET RÉPARATION",
+        "icon": "bicycle"
+      }
+    ],
+    "es": [
+      {
+        "text": "PAN FRESCO",
+        "second": "TODOS LOS DÍAS",
+        "icon": "bread"
+      },
+      {
+        "text": "REBAJAS",
+        "second": "SOLO ESTA SEMANA",
+        "icon": "bag"
+      },
+      {
+        "text": "FRUTA FRESCA",
+        "icon": "apple"
+      },
+      {
+        "text": "MÚSICA EN VIVO",
+        "second": "LOS VIERNES",
+        "icon": "note"
+      },
+      {
+        "text": "SE BUSCA PERSONAL"
+      },
+      {
+        "text": "TALLER MECÁNICO",
+        "second": "TODAS LAS MARCAS",
+        "icon": "wrench"
+      },
+      {
+        "text": "ABIERTO 24 HORAS",
+        "icon": "sun"
+      },
+      {
+        "text": "TACOS",
+        "second": "AL PASTOR",
+        "icon": "taco"
+      }
+    ],
+    "it": [
+      {
+        "text": "PANE FRESCO",
+        "second": "OGNI GIORNO",
+        "icon": "bread"
+      },
+      {
+        "text": "SALDI",
+        "second": "SOLO QUESTA SETTIMANA",
+        "icon": "bag"
+      },
+      {
+        "text": "FRUTTA FRESCA",
+        "icon": "apple"
+      },
+      {
+        "text": "MUSICA DAL VIVO",
+        "second": "IL VENERDÌ",
+        "icon": "note"
+      },
+      {
+        "text": "CERCHIAMO PERSONALE"
+      },
+      {
+        "text": "GELATO ARTIGIANALE",
+        "icon": "cone"
+      },
+      {
+        "text": "PIZZA AL TAGLIO",
+        "icon": "pizza"
+      }
+    ],
+    "pt": [
+      {
+        "text": "PÃO FRESCO",
+        "second": "TODOS OS DIAS",
+        "icon": "bread"
+      },
+      {
+        "text": "PROMOÇÃO",
+        "second": "SÓ ESTA SEMANA",
+        "icon": "bag"
+      },
+      {
+        "text": "FRUTA FRESCA",
+        "icon": "apple"
+      },
+      {
+        "text": "MÚSICA AO VIVO",
+        "second": "ÀS SEXTAS",
+        "icon": "note"
+      },
+      {
+        "text": "ESTAMOS CONTRATANDO"
+      },
+      {
+        "text": "OFICINA MECÂNICA",
+        "icon": "wrench"
+      },
+      {
+        "text": "AÇAÍ",
+        "icon": "cup"
+      }
+    ],
+    "nl": [
+      {
+        "text": "VERS BROOD",
+        "second": "ELKE DAG",
+        "icon": "bread"
+      },
+      {
+        "text": "UITVERKOOP",
+        "second": "ALLEEN DEZE WEEK",
+        "icon": "bag"
+      },
+      {
+        "text": "VERS FRUIT",
+        "icon": "apple"
+      },
+      {
+        "text": "LIVE MUZIEK",
+        "second": "ELKE VRIJDAG",
+        "icon": "note"
+      },
+      {
+        "text": "WIJ ZOEKEN JOU"
+      },
+      {
+        "text": "FIETSEN",
+        "second": "VERKOOP EN REPARATIE",
+        "icon": "bicycle"
+      }
+    ],
+    "ja": [
+      {
+        "text": "焼きたてパン",
+        "icon": "bread"
+      },
+      {
+        "text": "セール",
+        "second": "今週だけ",
+        "icon": "bag"
+      },
+      {
+        "text": "フルーツ",
+        "icon": "apple"
+      },
+      {
+        "text": "ライブ",
+        "second": "毎週金曜日",
+        "icon": "note"
+      },
+      {
+        "text": "スタッフ",
+        "second": "求人"
+      },
+      {
+        "text": "24時間営業",
+        "icon": "sun"
+      },
+      {
+        "text": "ラーメン",
+        "icon": "bowl"
+      },
+      {
+        "text": "駐車場あり",
+        "icon": "car"
+      },
+      {
+        "text": "コーヒー",
+        "icon": "cup"
+      },
+      {
+        "text": "カラオケ",
+        "icon": "note"
+      }
+    ]
+  }
+}

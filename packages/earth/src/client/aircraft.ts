@@ -16,11 +16,14 @@ import {
   type AircraftCockpitSession,
   type AircraftHardwareInput,
   type AircraftInstrumentView,
+  AircraftLightCrew,
+  type AircraftLightsVisual,
   AircraftPointerAxes,
   AircraftThrottleRamp,
   AircraftTrimWheel,
   type AircraftVisual,
   aircraftCameraPose,
+  aircraftLightSituation,
   aircraftObstacleContacts,
   aircraftReheatDetent,
   applyAircraftControl,
@@ -66,13 +69,16 @@ import {
   type World,
   weatherOf,
 } from '@bendyline/molen-kernel/world';
-import type {
-  AircraftData,
-  AircraftInputData,
-  AircraftSpec,
-  AircraftStateData,
-  LiveryData,
-  VehicleSpec,
+import {
+  type AircraftData,
+  type AircraftInputData,
+  type AircraftLightGroup,
+  type AircraftSpec,
+  type AircraftStateData,
+  aircraftLightGroupOn,
+  aircraftLightGroups,
+  type LiveryData,
+  type VehicleSpec,
 } from '@bendyline/molen-schema';
 import { sampleAirportPavement } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
@@ -121,6 +127,13 @@ export interface EarthAircraftOptions {
    * cockpits of round gauges show none. Without one the printed displays stay.
    */
   map?: EarthMovingMap;
+  /**
+   * Work the flown aircraft's light switches by flight phase (`AircraftLightCrew`): beacon with
+   * the engine, strobes and landing lights for takeoff and landing, taxi lights on the ground,
+   * cabin and logo lights at night. A switch the pilot uses stays as set until the engine is shut
+   * down. Default true; false leaves every switch to the pilot.
+   */
+  autoLights?: boolean;
 }
 
 /** Where and how a new aircraft appears. */
@@ -186,7 +199,11 @@ export interface EarthFlightStatus {
   grounded: boolean;
   crashed: boolean;
   waitingForTerrain: boolean;
-  view: 'cockpit' | 'chase';
+  /**
+   * The camera: the pilot's seat, behind the aircraft, or (in the Earth view's `vehicleStatus`)
+   * the flyby camera beside its path ahead. `EarthAircraft.view` itself is cockpit or chase.
+   */
+  view: 'cockpit' | 'chase' | 'flyby';
   /**
    * The aircraft's own airspeed and altitude instruments that `EarthView.setInstrumentCanvas`
    * draws, in its order: empty until the model has loaded, and for a cockpit without them.
@@ -214,6 +231,11 @@ export interface EarthFlightStatus {
    */
   greyout: number;
   redout: number;
+  /**
+   * The light switch groups the aircraft has (`spec.visual.lights`), each on or off; absent for a
+   * type without lamps.
+   */
+  lights?: Partial<Record<AircraftLightGroup, boolean>>;
 }
 
 /** One frame of pilot intent. Axes are -1..1; switches are presses since the last frame. */
@@ -302,6 +324,10 @@ export class EarthAircraft {
   /** Spawned aircraft a host owns: they survive `release` until removed. */
   private readonly owned = new Set<string>();
   private controls: AircraftInputData = { ...IDLE_AIRCRAFT_INPUT };
+  /** Works the flown aircraft's light switches; see `EarthAircraftOptions.autoLights`. */
+  private readonly lightCrew: AircraftLightCrew;
+  /** Artificial-light factor, 0 by day to 1 at night (`setNightFactor`). */
+  private night = 0;
   private readonly pointerAxes = new AircraftPointerAxes();
   private cockpitBrake = false;
   /** Held throttle keys catch at an afterburner's military-power detent. */
@@ -398,6 +424,7 @@ export class EarthAircraft {
     this.types = options.types;
     this.vehicleEnvironment = options.vehicleEnvironment;
     this.prepare = options.prepare;
+    this.lightCrew = new AircraftLightCrew({ automatic: options.autoLights ?? true });
     this.mapScreen =
       options.map === undefined
         ? undefined
@@ -417,6 +444,45 @@ export class EarthAircraft {
     return ground === undefined
       ? undefined
       : (sampleAirportPavement(this.root, x, z, ground) ?? ground);
+  }
+
+  /**
+   * How dark it is, 0 by day to 1 at night (`earthNightFactor` of the sun's altitude): lamps
+   * glow larger and brighter, and the crew turns on cabin and logo lights. Each frame.
+   */
+  setNightFactor(factor: number): void {
+    this.night = Number.isFinite(factor) ? Math.max(0, Math.min(1, factor)) : 0;
+  }
+
+  /** Whether the crew works the light switches (`EarthAircraftOptions.autoLights`). */
+  get autoLights(): boolean {
+    return this.lightCrew.automatic;
+  }
+  set autoLights(on: boolean) {
+    this.lightCrew.automatic = on;
+  }
+
+  /**
+   * Leave `id`'s light switches as the crew would with nobody aboard: a parked aircraft goes
+   * dark, one flying on (an ejection) keeps its beacon and strobes.
+   */
+  private leaveLights(id: string): void {
+    const spec = this.world.get(id, Aircraft)?.spec;
+    const state = this.world.get(id, AircraftState);
+    const input = this.world.get(id, AircraftInput);
+    if (!spec || !state || !input) return;
+    const situation = aircraftLightSituation(spec, state, input, {
+      occupied: false,
+      night: this.night,
+    });
+    const actuators = this.lightCrew.leave(spec, input.actuators, situation);
+    if (actuators !== input.actuators && actuators !== undefined)
+      this.world.set(id, AircraftInput, { ...input, actuators });
+  }
+
+  /** An aircraft's lamps as drawn this frame, for the light they throw on the world. */
+  lightsOf(id: string): AircraftLightsVisual | undefined {
+    return this.visuals.get(id)?.lights;
   }
 
   /** The aircraft the pilot is in, if any. */
@@ -712,6 +778,7 @@ export class EarthAircraft {
     this.wreckRefused = undefined;
     if (this.abandoned === id) this.abandoned = undefined;
     this.controls = { ...(input ?? IDLE_AIRCRAFT_INPUT) };
+    this.lightCrew.reset();
     this.lookYaw = 0;
     this.lookPitch = 0;
     this.message = '';
@@ -729,6 +796,7 @@ export class EarthAircraft {
       return undefined;
     }
     this.controls = { ...IDLE_AIRCRAFT_INPUT };
+    this.leaveLights(id);
     return this.world.get(PLAYER, Transform)?.pos;
   }
 
@@ -743,6 +811,7 @@ export class EarthAircraft {
     this.world.remove(PLAYER, Mounted);
     this.world.emit('vehicle-unmounted', { actor: PLAYER, vehicle: id });
     this.controls = { ...IDLE_AIRCRAFT_INPUT };
+    this.leaveLights(id);
     if (this.spawned.has(id) && !this.owned.has(id)) this.remove(id);
     if (!t) return undefined;
     const ground = this.support(t.pos[0], t.pos[2]);
@@ -831,6 +900,7 @@ export class EarthAircraft {
   private leaveSeat(id: string): void {
     this.world.remove(PLAYER, Mounted);
     this.world.emit('vehicle-unmounted', { actor: PLAYER, vehicle: id });
+    this.leaveLights(id);
     this.pointerAxes.clear();
     this.cockpitBrake = false;
     this.controls = { ...IDLE_AIRCRAFT_INPUT };
@@ -964,6 +1034,7 @@ export class EarthAircraft {
     });
     const { cyclicMode, controlMode } = this.controls;
     this.launch(id, aircraft.spec, state.yaw, {});
+    this.lightCrew.reset();
     // The pilot's choice of controls survives the reset.
     this.controls = {
       ...(this.world.get(id, AircraftInput) ?? IDLE_AIRCRAFT_INPUT),
@@ -1024,6 +1095,15 @@ export class EarthAircraft {
     next.roll = controls.roll || this.pointerAxes.roll;
     next.yaw = controls.yaw || this.pointerAxes.yaw;
     next.brake = controls.brake || this.cockpitBrake;
+    // The crew works the light switches the pilot has not taken over.
+    if (flownSpec && state) {
+      const actuators = this.lightCrew.apply(
+        flownSpec,
+        next.actuators,
+        aircraftLightSituation(flownSpec, state, next, { occupied: true, night: this.night }),
+      );
+      if (actuators !== undefined) next.actuators = actuators;
+    }
     this.controls = next;
     flyAircraft(this.world, PLAYER, next);
   }
@@ -1083,6 +1163,8 @@ export class EarthAircraft {
           trueHeading: (((Math.PI - state.yaw) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI),
           airDensity: atmosphere?.densityKgM3 ?? 1.225 * Math.exp(-Math.max(0, t.pos[1]) / 8500),
           staticPressure: atmosphere?.pressurePa,
+          // Lamps glow larger and brighter in the dark.
+          night: this.night,
           ...readModelSignals(channels?.interior?.sources, (name) => this.world.get(id, { name })),
           ...readModelSignals(channels?.animation?.sources, (name) => this.world.get(id, { name })),
         },
@@ -1159,6 +1241,31 @@ export class EarthAircraft {
     });
   }
 
+  /**
+   * The mounted aircraft as a camera outside it needs it (the Earth view's flyby): its base pose,
+   * its velocity in m/s and its size.
+   */
+  flybySubject():
+    | {
+        id: string;
+        transform: { pos: [number, number, number]; rot: [number, number, number, number] };
+        velocity: readonly [number, number, number];
+        size: { length: number; span: number; height: number };
+      }
+    | undefined {
+    const id = this.mountedId;
+    const t = id !== undefined ? this.world.get(id, Transform) : undefined;
+    const aircraft = id !== undefined ? this.world.get(id, Aircraft) : undefined;
+    if (id === undefined || !t || !aircraft) return undefined;
+    const { length, span, height } = aircraft.spec;
+    return {
+      id,
+      transform: t,
+      velocity: this.world.get(id, AircraftState)?.velocity ?? [0, 0, 0],
+      size: { length, span, height },
+    };
+  }
+
   /** The mounted aircraft's state for a HUD, or undefined when not flying. */
   status(): EarthFlightStatus | undefined {
     const id = this.mountedId;
@@ -1222,6 +1329,14 @@ export class EarthAircraft {
       buffet: state.buffet ?? 0,
       greyout: state.greyout ?? 0,
       redout: state.redout ?? 0,
+      ...(() => {
+        const groups = aircraftLightGroups(aircraft.spec);
+        if (groups.length === 0) return {};
+        const lights: Partial<Record<AircraftLightGroup, boolean>> = {};
+        for (const group of groups)
+          lights[group] = aircraftLightGroupOn(group, state.actuators, this.controls.actuators);
+        return { lights };
+      })(),
     };
   }
 

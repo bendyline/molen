@@ -215,7 +215,20 @@ carries that corner of the car directly, as it would a car with no springs, so t
 ramp met far too fast still lifts the car up the ramp. A strut that was closed solid has spent
 its travel: it opens again slowly, against several times its usual damping, instead of
 throwing the car off the road it has just been carried up (`wheelSpent`, present only while
-one is opening).
+one is opening). The edge that closed it pushes back as well as up, so the blow costs the car
+forward speed: a pickup that meets a 28 cm edge at 22 km/h leaves it at about 14.
+
+Each wheel follows the road under it on its tire, at about 12 Hz. Below about 35 km/h it climbs
+an edge over the ground it covers instead, about half a meter for most of a curb's height, so a
+15 cm curb taken at walking pace is a jolt the springs take, not a blow that throws the car off
+it. A car on struts climbs an edge up to three quarters of its wheel's radius above the bottom
+of the tire, whether it stands on its wheels or is hopping on them: about 30 cm for a pickup,
+27 cm for a compact SUV, 24 cm for a sedan. That holds whatever its `maxStepHeight`, which for
+such a car only limits how far the ground under all four wheels together may rise in one step.
+Anything higher on the tire is a wall. A vehicle without struts (a cycle, or a car with no
+`wheels` block) climbs an edge only under both `maxStepHeight` and 0.6 of its wheel's radius. A
+low body panel still meets an edge as a panel: a sedan's sills, 15 cm up, stop it at a 21 cm
+edge its tires would climb.
 
 The host's `groundHeight` is asked under each wheel, every step. Answer with what a tire
 would rest on: a tire spans a crack between two road meshes and rolls over the lip of a
@@ -416,7 +429,10 @@ Each part declares `id`, `role` (`frontWheel`, `rearWheel`, `panel` or `engine`)
 An optional `hinge` has a `pivot`, unit `axis`, full-travel `angle` and `actuator` name; it moves
 door, hood and trunk probes with the panel. Joint strengths are gameplay tuning. Hosts supply
 `VehicleEnvironment.contacts(probes, entity)` for detailed obstacles alongside `canOccupy` for
-the chassis. Chassis impacts also load nearby joints using the inferred contact point, even
+the chassis. On its wheels a car meets a contact in the plane of its road: what its horizontal
+motion closes on the surface is stopped by the horizontal share of the impulse, so a wall stops
+it, a face leaning back to 45° takes half of it, and a panel brushing a surface it lies on
+slides over it. Chassis impacts also load nearby joints using the inferred contact point, even
 with only `canOccupy`. `vehicleObstacleContacts` from `client/vehicles` adapts resident triangle geometry
 and nearby vehicles. Detailed contacts additionally detect parts extending beyond the chassis.
 
@@ -551,7 +567,9 @@ the distance in meters from the leader's center back to the car's center. The le
 trail of the track it ran over in `vehicleState.track.trail`. Its coupled cars ride that trail, so a
 train leaving a siding keeps its tail on the siding until the tail passes the switch. Powered cars
 add their traction to the leader's (multiple-unit control), and every car adds its mass and brakes.
-`consistOffsets(specs)` gives the offsets for cars listed front to back.
+`consistOffsets(specs)` gives the offsets for cars listed front to back. `"turned": true` couples a
+car facing the rear of the train, such as the far cab of a push-pull set or of an articulated
+monorail: its yaw is half a turn round from the trail's, and its speed and wheels run the other way.
 
 ```js
 import {
@@ -576,7 +594,12 @@ settleRailConsist(world, 'loco', env); // lay the trail and stand each car on th
 
 A `TrackGuide` has two calls. `snap(pose, radius)` finds the nearest track point. `advance(pose,
 distance, route)` walks along the track and reports whether it passed a switch. `railTop` is the
-height of the rail heads above the surface `groundHeight` reports on the track. `TrackNetwork` is
+height of the rail heads above the surface `groundHeight` reports on the track. An optional
+`elevation(x, z)` gives the rail head's absolute height where the guide itself models what carries
+the track, such as a monorail's beam high over the street. It returns undefined on ordinary track,
+which lies on the ground, and NaN on such a structure whose height is not known yet, where the
+vehicle keeps the height it has. Rail cars' exits are judged at the door, so a monorail's
+passengers step out onto a platform at its floor, never down to the street. `TrackNetwork` is
 the stock guide over polylines. You hand it track centerlines in groups with `set(group, lines)`
 and remove them with `delete(group)`, one group per streamed map tile for example. It continues
 across the pieces map data splits a railway into. It treats near-identical copies (tile buffers,
@@ -624,8 +647,45 @@ with three to eight cars on a stretch clear of standing cars. Its own engineer r
 at about 15 km/h in moves of 70 to 300 m, waiting between them, and never takes it onto the main
 line. Switchers left far behind go. You can ride one: walk up and take the conductor's seat.
 
+### Monorails
+
+`EarthGuideways` draws mapped monorail lines as concrete straddle beams (0.9 m wide, 1.5 m deep) on
+columns. It draws them on bridges, at grade and through the buildings they pass. Observe the
+human-features tiles with it as with `EarthRailNetwork`. Set `monorails: 'host'` on the surface
+details and on the road grading, so neither paints, grades nor banks up those lines (see
+[surface rendering](surface-rendering.md)). Then `rail.carry(guideways)` runs monorail trains on
+the beams' tops. A station placement pins its beams with `guideways` (see
+[structure placements](../schemas/structure-placements.md)): inside its outline they run level at
+its authored height, so its platforms meet the trains. Between two stations the line is graded
+straight. Elsewhere a beam rides 6.5 m over the smoothed ground. Columns stand on a world grid
+along the beams, one with a cross head under twin beams, and none inside a station. A buffer
+block caps each line end.
+
+```js
+const guideways = new EarthGuideways({
+  stations: (x, z, radius) => earthGuidewayStations(structures.query(bounds), metersPerUnit),
+});
+const rail = new EarthRailNetwork();
+rail.carry(guideways);
+// observeSemanticTiles(observeSemanticTiles(renderer, rail), guideways)
+const train = trains.spawn('monorail', x, z); // a cab, two cars and a turned cab
+```
+
+A `monorail` train is the `alweg_monorail_cab` and `alweg_monorail_car` rail types, red or blue.
+Its engineer runs from terminus to terminus at up to 18 m/s and stands 3 m short of a beam's end
+inside a station. It waits there, then runs back. An end outside any station is track still
+streaming in, so it waits there for the beam ahead. Light-rail trains, ambient trams and heavy
+trains keep off monorail beams.
+
+### World Explorer
+
 In World Explorer, **Drive freight**, **Drive commuter** and **Ride commuter** put you on a train
 on the nearest railway, and `?train=freight|commuter|ride|light-rail` does the same at startup.
+**Ride monorail** (`?train=monorail`) seats you on a monorail. Walking up to a monorail station is
+enough, though. A train waits along the platform of the beam nearest you, and **R** by its door
+boards it. It leaves a few seconds later, runs to the other station and waits there, and **R**
+steps you out onto the platform. Seattle's two stations, Seattle Center and Westlake Center, have
+an elevator (**R** at its door) and stairs between the street and the platform.
 Yards fill with standing cuts wherever parked cars are drawn, and with ambient life on,
 switchers work near the camera.
 `?yard=0` leaves the switchers out, and `?railCars=0.5` (an occupancy) thins the standing cars.

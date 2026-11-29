@@ -97,6 +97,11 @@ export interface AmbientRenderer {
   readonly object: THREE.Group;
   /** Draw the current world state; `camera` is the absolute camera position. */
   update(camera: readonly [number, number, number], dt: number): void;
+  /**
+   * How dark it is, 0 by day to 1 at night (`earthNightFactor`): aircraft lights glow larger and
+   * brighter, and crews turn on cabin and logo lights. Read by the next `update`.
+   */
+  setNightFactor(factor: number): void;
   setBudget(budget: Partial<AmbientRenderBudget>): void;
   setVisible(visible: boolean): void;
   stats(): AmbientRenderStats;
@@ -258,6 +263,7 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
   };
   let lastSelect = Number.NEGATIVE_INFINITY;
   let elapsed = 0;
+  let night = 0;
   let counts: AmbientRenderStats = {
     cars: 0,
     pedestrians: 0,
@@ -385,7 +391,7 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
       const proxies = batches.end();
       for (const [id, state] of ridden) if (state.seen !== frame) ridden.delete(id);
       figures.update(walkers, camera, tick, world.tickRate);
-      aircraft?.sync(planes, dt);
+      aircraft?.sync(planes, dt, { camera, night, time: tick / world.tickRate });
       if (detail !== undefined && elapsed - lastSelect >= 0.2) {
         lastSelect = elapsed;
         detail.select(candidates, (id) => world.exists(id));
@@ -399,6 +405,9 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
         figures: figures.count,
         drawBatches: batches.meshCount,
       };
+    },
+    setNightFactor(factor) {
+      night = Number.isFinite(factor) ? Math.max(0, Math.min(1, factor)) : 0;
     },
     setBudget(next) {
       budget = { ...budget, ...next };

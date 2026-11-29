@@ -1,0 +1,214 @@
+{
+  "source": {
+    "map": "examples/world-explorer/public/terrain/seattle-bellevue-sammamish/world.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "examples/world-explorer/public/terrain/seattle-bellevue-sammamish/elevation.pmtiles",
+    "groundZoom": 14,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per the region LICENSES.md",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --center=-122.33679,47.611857 --radius=90 --features=35184705444144,35184408958146,35184703395981 --anchor=-122.33679,47.611857 --heading=edge:35184705444144"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [
+    -122.33679,
+    47.611857
+  ],
+  "heading": 2.125528,
+  "headingBasis": "longest mapped edge of feature 35184705444144",
+  "groundAtAnchor": 36.37,
+  "groundRelative": {
+    "min": -1.69,
+    "max": 2.42
+  },
+  "features": [
+    {
+      "id": "35184705444144",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/5248/11443",
+          "crossesTileEdge": false,
+          "outline": [
+            [
+              46.11,
+              -1.71
+            ],
+            [
+              45.84,
+              2.15
+            ],
+            [
+              7.35,
+              1.98
+            ],
+            [
+              7.51,
+              -1.71
+            ],
+            [
+              46.11,
+              -1.71
+            ]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            -0.94,
+            -1.12,
+            -0.23,
+            -0.13,
+            -0.94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "35184408958146",
+      "kind": "building_part",
+      "kindDetail": "yes",
+      "height": 14,
+      "pieces": [
+        {
+          "tile": "15/5248/11443",
+          "crossesTileEdge": false,
+          "outline": [
+            [
+              36.11,
+              -75.39
+            ],
+            [
+              36.09,
+              -76.12
+            ],
+            [
+              54.59,
+              -75.78
+            ],
+            [
+              54.12,
+              -42.92
+            ],
+            [
+              86.08,
+              -42.53
+            ],
+            [
+              86.26,
+              -28.69
+            ],
+            [
+              87.7,
+              -27.56
+            ],
+            [
+              89.44,
+              -12.04
+            ],
+            [
+              84.26,
+              -1.75
+            ],
+            [
+              -12.66,
+              -1.66
+            ],
+            [
+              -12.77,
+              -10.25
+            ],
+            [
+              18.18,
+              -72.06
+            ],
+            [
+              18.04,
+              -76.41
+            ],
+            [
+              36.11,
+              -75.39
+            ]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            2.27,
+            2.29,
+            2.42,
+            0.93,
+            0.76,
+            -0.05,
+            -0.16,
+            -1.32,
+            -1.69,
+            0.29,
+            0.41,
+            2.08,
+            2.17,
+            2.27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "35184703395981",
+      "kind": "building_part",
+      "kindDetail": "yes",
+      "height": 77,
+      "pieces": [
+        {
+          "tile": "15/5248/11443",
+          "crossesTileEdge": false,
+          "outline": [
+            [
+              52.7,
+              -1.65
+            ],
+            [
+              36.28,
+              -9.93
+            ],
+            [
+              34.27,
+              -26.57
+            ],
+            [
+              39.63,
+              -36.74
+            ],
+            [
+              70.78,
+              -37.33
+            ],
+            [
+              87.7,
+              -27.56
+            ],
+            [
+              89.44,
+              -12.04
+            ],
+            [
+              84.26,
+              -1.75
+            ],
+            [
+              52.7,
+              -1.65
+            ]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            -1.05,
+            -0.53,
+            0.13,
+            0.61,
+            0.62,
+            -0.16,
+            -1.32,
+            -1.69,
+            -1.05
+          ]
+        }
+      ]
+    }
+  ]
+}

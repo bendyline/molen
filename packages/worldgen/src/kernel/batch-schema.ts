@@ -12,13 +12,16 @@ import {
 } from '@bendyline/molen-schema';
 import { z } from 'zod';
 import {
+  boardRequestSchema,
   buildingAppearanceSchema,
+  buildingSignageSchema,
   modelPlacementSchema,
   storefrontSchema,
 } from './identity-schema';
 import { type StyleRule, styleRuleSchema } from './rules';
 import { DOTTED_ID_RE } from './schema-common';
 import {
+  type BoardRequest,
   BUILDING_CROWNS,
   type BuildingRequest,
   type HeightSampler,
@@ -43,6 +46,7 @@ export interface WorldgenBatchDoc {
   buildings: BuildingRequest[];
   scatter?: ScatterRequest;
   props?: ModelPlacementRequest[];
+  boards?: BoardRequest[];
   rules?: StyleRule[];
   fallbackStyle?: string;
   scatterId?: string;
@@ -96,6 +100,7 @@ const buildingRequest = z.strictObject({
   context: z.string().min(1).describe('Surrounding label (e.g. land class).').optional(),
   appearance: buildingAppearanceSchema.optional(),
   storefronts: z.array(storefrontSchema).max(12).optional(),
+  signage: buildingSignageSchema.optional(),
   interiorLabels: z.array(z.string().min(1)).max(32).optional(),
   parking: z
     .strictObject({
@@ -231,6 +236,11 @@ const batchSchema = z.strictObject({
   buildings: z.array(buildingRequest).default([]),
   scatter: scatterRequest.optional(),
   props: z.array(modelPlacementSchema).optional(),
+  boards: z
+    .array(boardRequestSchema)
+    .max(256)
+    .describe('Free-standing signs, built with a glyph atlas.')
+    .optional(),
   rules: z
     .array(styleRuleSchema)
     .describe('Style rules for this batch (before pack defaults).')

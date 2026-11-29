@@ -1,4 +1,6 @@
-/** CPU height morph between rendered grids. Uses the same NW/SW/NE triangle split as meshing. */
+/** CPU height morph between rendered grids. Reads the coarser grid on its own triangles. */
+import { terrainCellHeight } from './rendered-ground';
+
 export interface SurfaceMorphSource {
   positions: Float32Array;
   resolution: number;
@@ -34,10 +36,7 @@ export function prepareSurfaceHeightMorph(
       v = z - row;
     const height = (dx: number, dz: number): number =>
       source.positions[((row + dz) * source.resolution + col + dx) * 3 + 1] as number;
-    const y =
-      u + v <= 1
-        ? height(0, 0) * (1 - u - v) + height(1, 0) * u + height(0, 1) * v
-        : height(1, 1) * (u + v - 1) + height(1, 0) * (1 - v) + height(0, 1) * (1 - u);
+    const y = terrainCellHeight(height(0, 0), height(1, 0), height(0, 1), height(1, 1), u, v);
     target[vertex] = positions[at + 1] as number;
     start[vertex] = y;
     changed ||= Math.abs(y - (target[vertex] as number)) > 0.001;

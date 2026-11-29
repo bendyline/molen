@@ -48,6 +48,7 @@ import {
   EarthHarbors,
   EarthMovingMap,
   EarthNightLighting,
+  EarthPortals,
   type EarthRoadSigns,
   EarthVehicles,
   EarthWildlife,
@@ -67,12 +68,13 @@ import {
   earthWaterMeshOptions,
   earthWorldgenCacheBytes,
   observeSemanticTiles,
+  portalPrompt,
   regionalEarthAttribution,
   SemanticTileBuffer,
   updateEarthFog,
   withEarthAirports,
 } from '@bendyline/molen-earth/client';
-import { snowCoverAt, validateByKind } from '@bendyline/molen-schema';
+import { type AircraftSpec, snowCoverAt, validateByKind } from '@bendyline/molen-schema';
 import type { TerrainSurfaceRenderer } from '@bendyline/molen-terrain/client';
 import {
   createDefaultTerrainSemanticRenderer,
@@ -1162,7 +1164,15 @@ async function main(): Promise<void> {
   let harbors: EarthHarbors | undefined;
   // The railway network trains run on, read from the same feature tiles.
   // Ambient life also keeps switchers working nearby yards; ?yard=0 leaves the yards still.
-  const explorerTrains = new ExplorerTrains({ yard: ambientWanted && params.get('yard') !== '0' });
+  // Monorail guideways are drawn from the same tiles, held level through the stations the
+  // landmark placements declare.
+  const explorerTrains = new ExplorerTrains({
+    yard: ambientWanted && params.get('yard') !== '0',
+    ...(content.worldgen?.structures !== undefined
+      ? { structures: content.worldgen.structures }
+      : {}),
+    metersPerUnit,
+  });
   // A driven car's centre screen shows the roads around it; ?gps=0 keeps the printed map.
   const movingMap = params.get('gps') !== '0' ? new EarthMovingMap() : undefined;
   const observeRoads = (
@@ -1170,7 +1180,10 @@ async function main(): Promise<void> {
   ): WorldgenSemanticRenderers['humanFeatures'] => {
     const mapped =
       movingMap !== undefined ? observeSemanticTiles(renderer, movingMap.observer) : renderer;
-    const railed = observeSemanticTiles(mapped, explorerTrains.rail);
+    const railed = observeSemanticTiles(
+      observeSemanticTiles(mapped, explorerTrains.rail),
+      explorerTrains.guideways,
+    );
     const watched =
       wildlifeFeatures !== undefined ? observeSemanticTiles(railed, wildlifeFeatures) : railed;
     const observed =
@@ -1217,6 +1230,8 @@ async function main(): Promise<void> {
                   load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
                 },
                 earthworks: params.get('earthworks') !== '0',
+                // The explorer draws monorail guideways itself: no embankments for them.
+                monorails: 'host' as const,
               },
             }
           : {}),
@@ -1821,6 +1836,40 @@ async function main(): Promise<void> {
   // A full scan of the streamed scene each frame was the walk mode's largest fixed cost; 5 Hz
   // rescans still catch streamed changes, and placement forces one.
   const walkCollision = new WalkCollision({ rescanIntervalMs: 200 });
+  // Landmark doors and lifts (a placement's `portals`): R at a stop takes the walker to the next.
+  let portalMessage: { text: string; until: number } | undefined;
+  const portals = new EarthPortals({
+    ...(document.getElementById('portal-shade') instanceof HTMLElement
+      ? { shade: document.getElementById('portal-shade') as HTMLElement }
+      : {}),
+    onMessage: (text) => {
+      portalMessage = { text, until: performance.now() + 4000 };
+    },
+  });
+  let portalWorldgen: ExplorerWorldgen | undefined;
+  /** Show the current worldgen's landmarks to the portals, once each time it changes. */
+  const bindPortals = (): void => {
+    if (portalWorldgen === worldgen) return;
+    portalWorldgen = worldgen;
+    const bound = worldgen;
+    portals.bind(
+      bound === undefined
+        ? undefined
+        : {
+            root: stream.object,
+            frames: (x, z, radius) => bound.structureFrames(x, z, radius),
+            groundHeight: (x, z) => sampleHeight(x, z),
+            pin: (ref) => bound.pinStructure(ref, 'street'),
+          },
+    );
+  };
+  /** Off any trip and any held deck floor: the walker is being put somewhere else. */
+  const leavePortals = (): void => {
+    portals.cancel();
+    portals.release();
+  };
+  // `&stop=<placement>/<portal>/<stop>` with `navigation=walk`: start standing at a portal stop.
+  let startStop = params.get('stop')?.split('/');
   let navigation: 'fly' | 'walk' = 'fly';
   let aircraft: WorldAircraft | undefined;
   const sampleHeight = (x: number, z: number): number | undefined =>
@@ -1933,6 +1982,7 @@ async function main(): Promise<void> {
     figure.enabled && params.get('walkView') !== 'first' ? 'third' : 'first';
   const walkCamera = new WalkCamera();
   const walkObstruction = collisionObstruction(walkCollision);
+  const aircraftTypeIds = new Set(content.types.idsWith('aircraft'));
   const nightLighting = new EarthNightLighting({
     root: stream.object,
     world: vehicles.world,
@@ -1940,6 +1990,12 @@ async function main(): Promise<void> {
     lampField: viewer.renderer.lampField,
     vehicleHeights: roadContent.heights,
     sampleHeight,
+    // The flown and parked aircraft's lamps as drawn, and traffic's, light the world around them.
+    aircraftLights: (id) => flight.lightsOf(id),
+    aircraftSpec: (type) =>
+      aircraftTypeIds.has(type)
+        ? content.types.component<{ spec: AircraftSpec }>(type, 'aircraft').spec
+        : undefined,
   });
   const airportPopulation =
     content.airports && params.get('airportTraffic') !== '0'
@@ -2081,11 +2137,12 @@ async function main(): Promise<void> {
       audio?.layer.setSuspended(document.hidden || !document.hasFocus());
     })
     .catch((error: unknown) => console.warn('audio unavailable', error));
-  const walkHelp = `WASD walk · Q/E sidestep · Shift run · Space jump · R open door / board vehicle · P personal ride · ${figure.enabled ? 'V view · ' : ''}click to look · Esc release mouse`;
+  const walkHelp = `WASD walk · Q/E sidestep · Shift run · Space jump · R open door / take lift / board vehicle · P personal ride · ${figure.enabled ? 'V view · ' : ''}click to look · Esc release mouse`;
   const swimHelp = `WASD swim · Shift swim faster · Return to shore to walk · R board vehicle · ${figure.enabled ? 'V view · ' : ''}click to look · Esc release mouse`;
   const boatHelp =
     'W/S thrust / reverse · A/D helm · Space opposing thrust · hold Shift to anchor slowly · R dockside exit · V view';
   const standAt = (feet: readonly [number, number, number]): void => {
+    leavePortals();
     walker.feet.fromArray(feet);
     walker.velocity.set(0, 0, 0);
     walker.ready = true;
@@ -2119,6 +2176,8 @@ async function main(): Promise<void> {
     // Not the ordinary exit's complaint, now that the pilot is out.
     vehicles.message = '';
     if ('ejection' in leaving) {
+      // The viewer's own figure rides the canopy down (the suited stand-in without one).
+      parachute.setFigure(figure.seatedBody);
       parachute.eject(leaving.ejection);
       walker.ready = false;
       vehicles.view = 'chase';
@@ -2172,6 +2231,7 @@ async function main(): Promise<void> {
       pilotVision.dispose();
       nightLighting.dispose();
       parachute.dispose();
+      portals.dispose();
       figure.dispose();
       besideVehicles.clear();
       explorerTrains.dispose();
@@ -2186,6 +2246,7 @@ async function main(): Promise<void> {
       return;
     }
     parachute.stop();
+    leavePortals();
     navigation = mode;
     input.setProfile(mode);
     input.map.reset();
@@ -2407,8 +2468,12 @@ async function main(): Promise<void> {
   };
   const interact = (): void => {
     if (navigation !== 'walk' || parachute.active || (!vehicles.mountedId && !walker.ready)) return;
+    // On the way through a portal the key does nothing; the trip ends by itself.
+    if (portals.transit) return;
     // Standing in a lift, R takes it up a storey rather than reaching for a vehicle.
     if (!vehicles.mountedId && rideLift(1)) return;
+    // At a landmark's door or lift, R goes through it.
+    if (!vehicles.mountedId && portals.use(walker.feet)) return;
     // A door in front of the walker comes before a car behind them; an aircraft's prompt wins.
     if (!vehicles.mountedId && !flight.nearest(camera.pos) && operateDoor()) return;
     if (vehicles.mountedId) {
@@ -2514,9 +2579,10 @@ async function main(): Promise<void> {
       (event.code === 'KeyZ' || event.code === 'KeyC') &&
       navigation === 'walk' &&
       walker.ready &&
-      !vehicles.mountedId
+      !vehicles.mountedId &&
+      !rideLift(event.code === 'KeyC' ? 1 : -1)
     )
-      rideLift(event.code === 'KeyC' ? 1 : -1);
+      portals.use(walker.feet, event.code === 'KeyC' ? 1 : -1);
     // Only in the free camera: on foot R is the interact key.
     if (event.code === 'KeyR' && navigation === 'fly' && !flight.mountedKind && !vehicles.mountedId)
       viewer.renderer.setWorldOrigin([camera.pos[0], 0, camera.pos[2]]);
@@ -2846,6 +2912,9 @@ async function main(): Promise<void> {
     flight.input(dt, frameInput);
     {
       const boarded = explorerTrains.update(dt, now, camera.pos, Math.PI / 2 - camera.yaw);
+      // On foot near a monorail station, a train waits at its platform.
+      if (navigation === 'walk' && walker.ready && !vehicles.mountedId && !flight.mountedKind)
+        explorerTrains.serve(now, [walker.feet.x, walker.feet.y, walker.feet.z]);
       if (boarded) {
         parachute.stop();
         navigation = 'walk';
@@ -2855,7 +2924,8 @@ async function main(): Promise<void> {
         vehicles.lookYaw = 0;
         vehicles.lookPitch = boarded === 'driver' ? -0.12 : -0.05;
         input.map.reset();
-        help.textContent = boarded === 'driver' ? TRAIN_HELP : TRAIN_RIDE_HELP;
+        help.textContent =
+          boarded === 'driver' ? TRAIN_HELP : (explorerTrains.boarded() ?? TRAIN_RIDE_HELP);
       } else if (explorerTrains.searching) help.textContent = explorerTrains.message;
     }
     if (frameInput.actuators) vehicles.toggleActuators(frameInput.actuators);
@@ -2881,6 +2951,8 @@ async function main(): Promise<void> {
       },
       frameInput.lean,
     );
+    // A figure designed or drawn anew during the descent takes over the pilot too.
+    if (parachute.active) parachute.setFigure(figure.seatedBody);
     const landing = parachute.update(dt, {
       forward: frameInput.move.forward,
       right: frameInput.move.right,
@@ -2918,6 +2990,24 @@ async function main(): Promise<void> {
     }
     wildlife?.update(params.has('freeze') ? 0 : dt, camera.pos);
     harbors?.update(params.has('freeze') ? 0 : dt, camera.pos);
+    bindPortals();
+    if (startStop !== undefined && navigation === 'walk' && worldgen !== undefined) {
+      const [placement, portal, stop] = startStop;
+      startStop = undefined;
+      if (placement && portal && stop)
+        portals.travel(`${placement}/${portal}`, stop, { instant: true, timeout: 180 });
+    }
+    // A portal trip holds the walker until the destination's floor is there (portals.ts).
+    let portalHold: [number, number, number] | undefined;
+    if (navigation === 'walk' && !vehicles.mountedId && !parachute.active) {
+      const trip = portals.update(dt, walker);
+      if (trip?.kind === 'hold') portalHold = trip.eye;
+      else if (trip?.kind === 'arrived') {
+        if (trip.yaw !== undefined) camera.yaw = trip.yaw;
+        camera.pitch = 0;
+        walkCollision.invalidate();
+      }
+    }
     const vehicleCamera =
       flightCamera ??
       (flyby && vehicles.mountedId && !flight.mountedKind
@@ -2934,6 +3024,9 @@ async function main(): Promise<void> {
         .sub(new THREE.Vector3().fromArray(camera.pos))
         .normalize();
       viewDirection = direction.toArray();
+    } else if (navigation === 'walk' && portalHold !== undefined) {
+      // On the way through a portal: the walker waits where they are, the eyes where the trip says.
+      camera.pos = [...portalHold];
     } else if (navigation === 'walk') {
       walkCollision.update(stream.object, camera.pos[0], camera.pos[2]);
       if (!walker.ready) {
@@ -3087,7 +3180,10 @@ async function main(): Promise<void> {
           direction: viewDirection,
           aspect: window.innerWidth / window.innerHeight,
         };
-        pyramidEarth?.stream.update(streamView, tilePreloader.views(now, streamView, true));
+        pyramidEarth?.stream.update(
+          streamView,
+          tilePreloader.views(now, streamView, portals.transit === undefined),
+        );
       }
       streamedPosition = [...viewPosition];
       streamedDirection = [...viewDirection];
@@ -3225,6 +3321,9 @@ async function main(): Promise<void> {
         : earthNightFactor((Math.asin(Math.max(-1, Math.min(1, sunY))) * 180) / Math.PI);
     worldgen?.setNightFactor(night);
     surfaceRenderer.setNightFactor(night);
+    // Read by the next frame's aircraft and traffic, posed before this point.
+    flight.setNightFactor(night);
+    ambient?.setNightFactor(night);
     nightLighting.update({
       camera: camera.pos,
       direction: viewDirection,
@@ -3250,7 +3349,12 @@ async function main(): Promise<void> {
           shadowMode,
           camera.pos,
           viewDirection,
-          sampleHeight(camera.pos[0], camera.pos[2]) ?? 0,
+          // High on a tower's deck, the walker's shadows are round the deck, not the street below.
+          navigation === 'walk' &&
+            walker.ready &&
+            walker.feet.y - (sampleHeight(camera.pos[0], camera.pos[2]) ?? walker.feet.y) > 20
+            ? walker.feet.y
+            : (sampleHeight(camera.pos[0], camera.pos[2]) ?? 0),
           flightCamera
             ? Math.hypot(
                 flightCamera.lookAt[0] - camera.pos[0],
@@ -3428,11 +3532,24 @@ async function main(): Promise<void> {
       const nearAircraft =
         navigation === 'walk' && walker.ready ? flight.nearest(camera.pos) : undefined;
       const nearDoor = nearAircraft ? undefined : doorAhead();
+      const transit = navigation === 'walk' ? portals.transit : undefined;
+      const nearPortal =
+        navigation === 'walk' && walker.ready && !vehicles.mountedId && !nearAircraft
+          ? portals.reach(walker.feet)
+          : undefined;
+      if (portalMessage !== undefined && now > portalMessage.until) portalMessage = undefined;
+      const portalText = transit
+        ? transit.phase === 'in'
+          ? transit.to.title
+          : `${transit.title} to ${transit.to.title}…`
+        : (portalMessage?.text ??
+          (nearPortal !== undefined ? `R · ${portalPrompt(nearPortal)}` : undefined));
       // The building a walker faces, read from the map only when the walker moved.
       const replacePrompt = explorerOverrides.tick();
       const navigationText = flight.mountedKind
         ? flight.status()
         : parachute.status() ||
+          portalText ||
           (nearAircraft
             ? `R · Board ${flight.label(nearAircraft)} · I starts the engine`
             : flight.message ||
@@ -3443,9 +3560,10 @@ async function main(): Promise<void> {
                   (nearDoor
                     ? doorPrompt(nearDoor)
                     : nearVehicle
-                      ? vehicles.closedDoor(nearVehicle, camera.pos)
-                        ? `R · Open the ${vehicles.label(nearVehicle)} door`
-                        : `R · Enter ${vehicles.label(nearVehicle)}`
+                      ? (explorerTrains.boardPrompt(nearVehicle) ??
+                        (vehicles.closedDoor(nearVehicle, camera.pos)
+                          ? `R · Open the ${vehicles.label(nearVehicle)} door`
+                          : `R · Enter ${vehicles.label(nearVehicle)}`))
                       : navigation === 'walk'
                         ? !walker.ready
                           ? 'Finding open ground nearby… Switch to Fly to choose another spot.'
@@ -3461,6 +3579,10 @@ async function main(): Promise<void> {
       navigationStatus.dataset.vehicle = vehicles.mountedId ?? '';
       navigationStatus.dataset.train = explorerTrains.current() ?? '';
       navigationStatus.dataset.parachute = parachute.phase ?? '';
+      navigationStatus.dataset.portal = nearPortal?.id ?? '';
+      navigationStatus.dataset.transit = transit?.phase ?? '';
+      navigationStatus.dataset.standingOn = portals.standingOn ?? '';
+      navigationStatus.dataset.feetY = walker.ready ? walker.feet.y.toFixed(2) : '';
       const waterHere = vehicles.boatEnvironment.waterAt(camera.pos[0], camera.pos[2]);
       navigationStatus.dataset.waterHeight = waterHere ? String(waterHere.height) : '';
       navigationStatus.dataset.boat = String(

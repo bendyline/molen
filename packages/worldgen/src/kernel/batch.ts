@@ -7,6 +7,7 @@
 import { hashBytes } from '@bendyline/molen-kernel/determinism';
 import type { GlyphAtlasSet } from '@bendyline/molen-materials/text';
 import type { ArchStyleDoc } from './archstyle-types';
+import { buildBoardMesh } from './boards';
 import { normalizeBudgets } from './budgets';
 import { type BoxPlacement, type BuildingResult, generateBuilding } from './building';
 import { analyzeFootprint, DEFAULT_FOOTPRINT_OPTIONS, type FootprintAnalysis } from './footprint';
@@ -26,6 +27,7 @@ import {
 import { packIdentity, type ResolvedStylePack } from './stylepack';
 import { turfCoverArea } from './turf';
 import {
+  type BoardRequest,
   type BuildingRecord,
   type BuildingRequest,
   countKey,
@@ -61,6 +63,11 @@ export interface WorldgenBatchInput {
   scatter?: ScatterRequest;
   /** Authored point placements, admitted before procedural scatter. */
   props?: ModelPlacementRequest[];
+  /**
+   * Free-standing signs, each standing on `ground`: built into `WorldgenBatchOutput.boards`
+   * with the glyph atlas (`glyphs`); without one, none are built.
+   */
+  boards?: BoardRequest[];
   ground?: HeightSampler;
   pack: ResolvedStylePack;
   /** Rules evaluated before the pack defaults (e.g. from a world binding). */
@@ -107,6 +114,8 @@ export interface WorldgenBatchOutput {
   turf?: TurfCover;
   /** Named storefront signs as one mesh; drawn with the glyph atlas's texture. */
   signs?: SignMeshBuffers;
+  /** Free-standing signs as one mesh of their own, drawn the same way. */
+  boards?: SignMeshBuffers;
   records: BuildingRecord[];
   stats: WorldgenStats;
   /** sha256 over every output array; equal hashes mean byte-identical output. Empty when the
@@ -125,6 +134,8 @@ export interface QueuedBuilding {
 
 /** Named signs per batch when the budgets do not say: more than a dense downtown block holds. */
 const MAX_SIGNS = 1000;
+/** Free-standing signs a batch builds by default. */
+const MAX_BOARDS = 64;
 
 /**
  * Share of `maxBuildingVertices` that a batch with a `focus` keeps from the buildings outside it
@@ -192,6 +203,7 @@ export function hashWorldgenOutput(
   signs?: SignMeshBuffers,
   near?: NearPlacements,
   turf?: TurfCover,
+  boards?: SignMeshBuffers,
 ): string {
   const parts: Uint8Array[] = [];
   if (buildings !== undefined) {
@@ -209,18 +221,22 @@ export function hashWorldgenOutput(
     parts.push(new TextEncoder().encode(`${set.setId}|${set.modelRef}|${set.count}`));
     parts.push(new Uint8Array(set.data.buffer, set.data.byteOffset, set.data.byteLength));
   }
-  if (signs !== undefined) {
-    parts.push(new TextEncoder().encode(`signs|${signs.count}|${signs.plateIndexCount}`));
-    for (const array of [
-      signs.positions,
-      signs.normals,
-      signs.uvs,
-      signs.plate,
-      signs.ink,
-      signs.indices,
-    ])
-      parts.push(new Uint8Array(array.buffer, array.byteOffset, array.byteLength));
-  }
+  for (const [label, mesh] of [
+    ['signs', signs],
+    ['boards', boards],
+  ] as const)
+    if (mesh !== undefined) {
+      parts.push(new TextEncoder().encode(`${label}|${mesh.count}|${mesh.plateIndexCount}`));
+      for (const array of [
+        mesh.positions,
+        mesh.normals,
+        mesh.uvs,
+        mesh.plate,
+        mesh.ink,
+        mesh.indices,
+      ])
+        parts.push(new Uint8Array(array.buffer, array.byteOffset, array.byteLength));
+    }
   if (near !== undefined) {
     parts.push(
       new TextEncoder().encode(
@@ -809,10 +825,23 @@ export function* generateWorldgenBatchSteps(
     for (const box of input.standIns) boxes.push(box);
     stats.buildingsBoxed += input.standIns.length;
   }
+  // Free-standing signs come out of the instance budget after the storefronts' names.
+  const boards =
+    input.glyphs !== undefined && input.boards !== undefined && input.boards.length > 0
+      ? buildBoardMesh(
+          input.boards,
+          input.glyphs,
+          ground,
+          Math.min(
+            budgets.maxBoards ?? MAX_BOARDS,
+            Math.floor(budgets.maxInstances) - (signs?.count ?? 0),
+          ),
+        )
+      : undefined;
   const buildings = out.isEmpty() ? undefined : out.finalize();
   const placements: PlacementSet[] = [];
   placements.push(...placementSetsFromBoxes(boxes));
-  let usedInstances = signs?.count ?? 0;
+  let usedInstances = (signs?.count ?? 0) + (boards?.count ?? 0);
   const buildingProps = placementSetsFromProps(props);
   const admit = (set: PlacementSet): void => {
     const count = Math.min(set.count, Math.floor(budgets.maxInstances - usedInstances));
@@ -933,12 +962,13 @@ export function* generateWorldgenBatchSteps(
     ...(near !== undefined ? { near } : {}),
     ...(turf !== undefined ? { turf } : {}),
     ...(signs !== undefined ? { signs } : {}),
+    ...(boards !== undefined ? { boards } : {}),
     records,
     stats,
     hash:
       input.hashOutput === false
         ? ''
-        : hashWorldgenOutput(buildings, placements, signs, near, turf),
+        : hashWorldgenOutput(buildings, placements, signs, near, turf, boards),
   };
 }
 
@@ -979,6 +1009,6 @@ export function worldgenTransferables(output: WorldgenBatchOutput): ArrayBuffer[
   if (output.turf !== undefined)
     for (const array of [output.turf.rowStart, output.turf.runSward, output.turf.runEnd])
       if (array.buffer instanceof ArrayBuffer) buffers.push(array.buffer);
-  buffers.push(...signMeshTransferables(output.signs));
+  buffers.push(...signMeshTransferables(output.signs), ...signMeshTransferables(output.boards));
   return buffers;
 }

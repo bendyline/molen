@@ -9,8 +9,13 @@ import type {
   ResolvedStylePack,
   WorldgenBatchInput,
 } from '@bendyline/molen-worldgen/kernel';
-import { FLAT_GROUND, generateWorldgenBatch } from '@bendyline/molen-worldgen/kernel';
+import {
+  FLAT_GROUND,
+  generateWorldgenBatch,
+  resolveInteriorProfile,
+} from '@bendyline/molen-worldgen/kernel';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { surveyTileBuildings } from '../src/client/building-survey';
 import { buildingPieces } from '../src/kernel/building-parts';
 import {
   applyBuildingUse,
@@ -110,6 +115,73 @@ describe('building use', () => {
     expect(classify([building('a', 60)], shops)).toBe('mall');
     expect(classify([building('a', 60)], shops.slice(0, 5))).toBeUndefined();
     expect(classify([building('a', 30)], shops)).toBeUndefined();
+  });
+
+  it('knows an airport terminal: mapped as one, by its check-in desks, or by its travellers', () => {
+    // Mapped: the terminal POI is the footprint, its finer class, or aeroway=terminal.
+    expect(classify([building('a', 30)], [poi('terminal', 'a')])).toBe('terminal');
+    expect(classify([building('a', 30, { subclass: 'terminal' })], [])).toBe('terminal');
+    expect(classify([building('a', 30, { tags: { aeroway: 'terminal' } })], [])).toBe('terminal');
+    // A check-in desk or a security lane in a hall of 1,000 m² or more (32 m square: 1,024 m²).
+    expect(classify([building('a', 16)], [poi('check_in')])).toBe('terminal');
+    expect(
+      classify([building('a', 16)], [{ ...poi('aeroway'), subclass: 'security_control' }]),
+    ).toBe('terminal');
+    // A desk in a 900 m² shed is not one.
+    expect(classify([building('a', 15)], [poi('check_in')])).toBeUndefined();
+    // Three traveller services under 5,000 m² of roof on aerodrome land (72 m square: 5,184 m²).
+    const travellers = ['car_rental', 'information', 'bureau_de_change'].map((cls, index) =>
+      poi(cls, `t${index}`),
+    );
+    expect(classify([building('a', 36)], travellers, 'aerodrome')).toBe('terminal');
+    expect(classify([building('a', 36)], travellers, 'airport')).toBe('terminal');
+    expect(classify([building('a', 36)], travellers, 'commercial')).toBeUndefined();
+    expect(classify([building('a', 36)], travellers.slice(0, 2), 'aerodrome')).toBeUndefined();
+    expect(classify([building('a', 30)], travellers, 'aerodrome')).toBeUndefined();
+    // Ahead of the mall its shops would make it, and of the hotel inside it.
+    const shops = ['clothes', 'shoes', 'cafe', 'jewelry', 'restaurant', 'gift', 'bag', 'toys'].map(
+      (cls, index) => poi(cls, `s${index}`),
+    );
+    expect(classify([building('a', 60)], shops)).toBe('mall');
+    expect(classify([building('a', 60)], [...shops, poi('check_in')])).toBe('terminal');
+    expect(classify([building('a', 60)], [poi('hotel', 'other'), poi('check_in')])).toBe(
+      'terminal',
+    );
+  });
+
+  it('surveys a tile without generating it: outlines, areas, tags and argued uses', () => {
+    const tile: TerrainSemanticTile = {
+      ...createEmptyTerrainSemanticTile(),
+      buildings: [
+        building('a', 20, { name: 'Terminal 1', tags: { building: 'yes', 'molen:source': 'x' } }),
+        // A part inside the outline is the outline's, and so is the check-in desk in it.
+        building('part', 17, { class: 'building_part' }),
+        { id: 'b', class: 'building', subclass: 'shed', polygons: [square(100, 100, 6)] },
+        building('cellar', 8, { layer: -1, polygons: [square(700, 700, 8)] }),
+      ],
+      pois: [poi('check_in')],
+    };
+    const surveyed = surveyTileBuildings(tile, { tileSize: SIZE });
+    expect(surveyed.map((entry) => entry.id)).toEqual(['a', 'b']);
+    const [terminal, shed] = surveyed;
+    expect(terminal).toMatchObject({ name: 'Terminal 1', use: 'terminal', mapped: true });
+    expect(terminal?.area).toBeCloseTo(1600, 6);
+    expect(terminal?.tags).toEqual({ building: 'yes' });
+    expect(terminal?.bounds).toEqual([380 / SIZE, 380 / SIZE, 420 / SIZE, 420 / SIZE]);
+    expect(shed?.class).toBe('shed');
+    expect(shed?.area).toBeCloseTo(144, 6);
+    expect(shed?.use).toBeUndefined();
+    // The land rules read the land use they are handed, in the tile's frame.
+    const hall: TerrainSemanticTile = {
+      ...createEmptyTerrainSemanticTile(),
+      buildings: [building('h', 40)],
+      pois: ['car_rental', 'information', 'ticket'].map((cls, index) => poi(cls, `p${index}`)),
+    };
+    expect(surveyTileBuildings(hall, { tileSize: SIZE })[0]?.use).toBeUndefined();
+    const aerodrome = [{ class: 'aerodrome', polygons: [square(400, 400, 400)] }];
+    expect(surveyTileBuildings(hall, { tileSize: SIZE, landcover: aerodrome })[0]?.use).toBe(
+      'terminal',
+    );
   });
 
   it('reads the land a footprint stands on', () => {
@@ -246,6 +318,36 @@ describe('applying a use', () => {
     expect(built.labels).toEqual(['building']);
     expect(built.interiorLabels?.[0]).toBe('apartments');
   });
+  it('gives a terminal the station’s exterior and concourse, under its own use', () => {
+    const tile: TerrainSemanticTile = {
+      ...createEmptyTerrainSemanticTile(),
+      buildings: [building('a', 40)],
+      pois: [poi('check_in')],
+    };
+    const geom: TileGeometry = {
+      level: 15,
+      x: 0,
+      z: 0,
+      originX: 0,
+      originZ: 0,
+      size: SIZE,
+      metersPerUnit: 1,
+      levelBelowMax: 0,
+    };
+    const batch = semanticTileToBatch(tile, geom, { pack }, FLAT_GROUND);
+    expect(batch.buildings[0]?.style).toBe('molen.worldgen.catalog.railway_station');
+    expect(batch.buildings[0]?.interiorLabels?.[0]).toBe('terminal');
+    const record = generateWorldgenBatch({ ...batch, ground: FLAT_GROUND, interiors: true })
+      .records[0];
+    // The use reaches the record a host's building query reads.
+    expect(record?.interiorLabels?.[0]).toBe('terminal');
+    expect(record?.interior?.labels[0]).toBe('terminal');
+    // Its rooms are a station's concourse.
+    if (pack.interiors === undefined) throw new Error('The stock pack has interiors');
+    expect(resolveInteriorProfile(record?.interior?.labels ?? [], pack.interiors).id).toBe(
+      'station',
+    );
+  });
   it('takes a use a richer source names outright', () => {
     expect(classify([building('a', 12, { subclass: 'hospital' })], [])).toBe('hospital');
   });
@@ -262,6 +364,7 @@ describe('applying a use', () => {
       'sports_hall',
       'civic',
       'station',
+      'terminal',
       'fire_station',
       'library',
     ] as const) {

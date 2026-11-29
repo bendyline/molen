@@ -38,5 +38,15 @@ kept whole where their centroid lies inside it. `tileSize` is the tile's width i
 `mouth` the alley's end on the avenue. The regression checks that the alley is drawn as dirt
 behind the houses and keeps its paved apron at the avenue.
 
+`brooklyn-street-fit-clip.json` is from Qualla's zoom-14 tile x 4825, y 6161 (Downtown Brooklyn,
+with its zoom-15 building detail composed in, roads after grading), captured from the page
+2026-11-28: the `layer` -2 footprint under Atlantic, Flatbush and 4th Avenues (about 336 by 366 m,
+two holes, centered near 40.6844, -73.9779, where the Atlantic Av-Barclays Center station lies)
+and the 23 roads of the tile that pass within 60 m of it, coordinates exact and normalized to the
+tile. Fitting streets to it as a wall noted 719 cut strips against it, and polygon-clipping 0.15.7
+never returned from that cut: Qualla's World view froze over Lower Manhattan, which streams this
+tile. The regression checks that an underground footprint is left as mapped, and that the same
+footprint at street level is cut in finite time (coordinates on the clipper's millimetre grid).
+
 © OpenStreetMap contributors; Protomaps Basemap. ODbL-1.0. See the source package's
 `LICENSES.md` and `SOURCES.json` for attribution and provenance.

@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { cloneTerrainGroundMaterial } from './ground-material';
 import type { Heightfield } from './heightfield';
 import { rasterizeLandcoverFeatures } from './landcover-blend';
-import { chunkNormalAt, terrainTopology } from './mesh';
+import { chunkNormalAt, terrainSurfaceTopology } from './mesh';
 import type {
   TerrainBuildingFeature,
   TerrainLandcoverFeature,
@@ -345,7 +345,10 @@ export function createLandcoverRasterMesh(
   geometry.setAttribute('position', new THREE.BufferAttribute(data.positions, 3));
   geometry.setAttribute('normal', new THREE.BufferAttribute(data.normals, 3));
   geometry.setAttribute('uv', new THREE.BufferAttribute(data.uvs, 2));
-  geometry.setIndex(new THREE.BufferAttribute(terrainTopology(data.verts, false), 1));
+  // Split cell by cell as the ground beneath is (its heights less one offset choose alike).
+  geometry.setIndex(
+    new THREE.BufferAttribute(terrainSurfaceTopology(data.verts, false, data.positions), 1),
+  );
   geometry.boundingBox = new THREE.Box3(
     new THREE.Vector3(0, data.height[0], 0),
     new THREE.Vector3(tileSize, data.height[1], tileSize),

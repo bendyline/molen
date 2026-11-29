@@ -1,11 +1,16 @@
 import type { AircraftCameraPose } from '@bendyline/molen-client/aircraft';
-import { WalkCollision } from '@bendyline/molen-client/navigation';
+import {
+  collisionObstruction,
+  FlybyCamera,
+  type FlybySight,
+  VEHICLE_FLYBY,
+  WALKER_FLYBY,
+  WalkCollision,
+} from '@bendyline/molen-client/navigation';
 import { Boat } from '@bendyline/molen-kernel/boats';
 import { Vehicle } from '@bendyline/molen-kernel/vehicles';
 import { Transform, type World } from '@bendyline/molen-kernel/world';
 import type * as THREE from 'three';
-import { FlybyCamera, type FlybySight, VEHICLE_FLYBY, WALKER_FLYBY } from './flyby-camera.js';
-import { collisionObstruction } from './walk-camera.js';
 
 type Vec3 = [number, number, number];
 

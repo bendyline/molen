@@ -415,3 +415,22 @@ describe('the countryside', () => {
     expect(farm('grass')[0]?.style).not.toMatch(/[.]farm$/);
   });
 });
+
+describe('public grounds', () => {
+  it('builds a park’s small untyped buildings as its pavilions, not as houses', () => {
+    // Seattle Center (November 2026): untyped 130 m² and 115 m² footprints between the Space
+    // Needle and MoPOP stand on park land and were drawn as two-storey houses with shutters.
+    const tile = createEmptyTerrainSemanticTile();
+    tile.buildings = [
+      building(1, rect(100, 100, 12, 11)),
+      building(2, rect(130, 100, 15, 7), { height: 8 }),
+      building(3, rect(300, 100, 12, 11)),
+    ];
+    tile.landcover = [{ class: 'park', polygons: [{ outer: rect(40, 40, 200, 200) }] }];
+    const [pavilion, kiosk, house] = adapt(tile, 'us.pnw');
+    expect(pavilion?.style).toMatch(/[.]regional[.]north_american[.]civic$/);
+    expect(kiosk?.style).toMatch(/[.]regional[.]north_american[.]civic$/);
+    // The same footprint across the park's edge is the street's house.
+    expect(house?.style).toMatch(/[.]regional[.]north_american[.]detached/);
+  });
+});

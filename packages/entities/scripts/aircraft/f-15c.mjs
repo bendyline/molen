@@ -1,6 +1,7 @@
 /** F-15C MSIP, clean airframe, 1992 F100-PW-220 configuration.
  * Main-axle datum, +Z forward, +X pilot left. Separate measured SAC and MSIP panels.
  */
+
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
 import { cockpitBulkhead } from './cockpit-fit.mjs';
 import {
@@ -14,6 +15,7 @@ import {
   stickGeometry,
   tube,
 } from './cockpit-parts.mjs';
+import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -911,7 +913,11 @@ export function buildF15C(s) {
   }
   d.rod([0, 1.76, -4.6], [0, 1.64, -6.3], 0.03, metal);
   d.finish();
-  const { stations: controlStations, ...interior } = f15Cockpit(root, {
+  const {
+    stations: controlStations,
+    hud,
+    ...interior
+  } = f15Cockpit(root, {
     paint,
     upper,
     dark,
@@ -944,6 +950,7 @@ export function buildF15C(s) {
       ailerons: [],
       animation: { bindings: [...bindings, ...nozzleBindings] },
       interior,
+      hud,
     },
     modelSignals: {
       sources: interior.sources,
@@ -1338,16 +1345,35 @@ function f15Cockpit(root, m) {
   text('--', 1082, 280, 5, amber, 'display');
   // The combiner keeps its height above the lowered panel: only its solid mount sits below the
   // over-the-nose line. Clear glass is fine in the sightline.
+  // Two plates with bare edges, about as tall as wide (front views through the windscreen and the
+  // bench unit; no seat photo found): 0.19 m high, the rear plate's top a step below the front's.
+  // Thin black truss brackets stand beside it; a low lens housing fills the space below.
   const hud = [
-    [1030, 205],
-    [1034, 112],
-    [1052, 102],
-    [1099, 102],
-    [1110, 115],
-    [1113, 204],
+    [1030, 179],
+    [1034, 105],
+    [1052, 95],
+    [1099, 95],
+    [1110, 108],
+    [1113, 178],
   ].map((p) => at(...p, -0.12));
   sheet(d, hud, m.glass, [0, 0, -1]);
-  outline(d, hud, 0.009, black);
+  outline(d, hud, 0.0012, m.metal);
+  const hudOutline = [d.root, hud];
+  d.path(
+    [
+      [1032, 140],
+      [1041, 129],
+      [1102, 129],
+      [1111, 140],
+    ].map((p) => at(...p, -0.118)),
+    0.0008,
+    black,
+  );
+  for (const side of [-1, 1]) {
+    const u = 1071.5 + side * 44.5;
+    d.rod(at(u, 212, -0.12), at(u + side * -1, 101, -0.12), 0.004, black);
+  }
+  box(1071, 192, 76, 26, black, 0.12);
   box(1071, 210, 81, 17, black, 0.13);
   box(1071, 520, 80, 65);
   for (let j = 0; j < 6; j++) box(1071, 498 + j * 9, 52, 4, panel);
@@ -1646,5 +1672,12 @@ function f15Cockpit(root, m) {
       labelHeight: 0.007,
     },
   ];
-  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    sources,
+    derived,
+    bindings,
+    stations,
+    hud: hudSpec(...hudOutline, { profile: 'us-gen4', field: [20, 19], center: -5 }),
+  };
 }

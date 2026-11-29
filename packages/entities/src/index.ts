@@ -267,7 +267,8 @@ export const MOLEN_WATERCRAFT_ENTITY_IDS = [
 
 /**
  * Track-guided North American rolling stock: locomotives and passenger cars carry seats, freight
- * cars do not. Unpowered cars couple into consists behind a locomotive.
+ * cars do not. Unpowered cars couple into consists behind a locomotive. The two Alweg monorail
+ * cars straddle a guideway beam (y = 0 its top) and run cab + car + car + cab, the rear cab turned.
  */
 export const MOLEN_RAIL_ENTITY_IDS = [
   'molen.entities.rail.ge_es44ac',
@@ -282,6 +283,8 @@ export const MOLEN_RAIL_ENTITY_IDS = [
   'molen.entities.rail.autorack_enclosed',
   'molen.entities.rail.gondola_52ft',
   'molen.entities.rail.centerbeam_flatcar',
+  'molen.entities.rail.alweg_monorail_cab',
+  'molen.entities.rail.alweg_monorail_car',
 ] as const;
 
 export type MolenRailEntityId = (typeof MOLEN_RAIL_ENTITY_IDS)[number];
@@ -514,6 +517,8 @@ export const MOLEN_ENTITY_IDS = [
   'molen.entities.rail.autorack_enclosed',
   'molen.entities.rail.gondola_52ft',
   'molen.entities.rail.centerbeam_flatcar',
+  'molen.entities.rail.alweg_monorail_cab',
+  'molen.entities.rail.alweg_monorail_car',
 ] as const;
 
 export type MolenEntityId = (typeof MOLEN_ENTITY_IDS)[number];

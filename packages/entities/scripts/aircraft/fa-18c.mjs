@@ -1,9 +1,11 @@
 /** Late F/A-18C, clean configuration. NATOPS dimensions and FO-5 cockpit.
  * Main axle datum; +Z forward, +X pilot left. See reference-review.json.
  */
+
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
 import { cockpitBulkhead } from './cockpit-fit.mjs';
 import { leverGeometry, pedalGeometry, stickGeometry } from './cockpit-parts.mjs';
+import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -732,7 +734,11 @@ export function buildFA18C(s) {
       d.box([0.008, 0.035, 0.09], [side * 0.455, 1.88, 8.8 - j * 0.13], dark);
   }
   d.finish();
-  const { stations: controlStations, ...interior } = fa18Cockpit(root, {
+  const {
+    stations: controlStations,
+    hud,
+    ...interior
+  } = fa18Cockpit(root, {
     paint,
     dark,
     metal,
@@ -762,6 +768,7 @@ export function buildFA18C(s) {
       ailerons: [],
       animation: { bindings: [...bindings, ...nozzleBindings] },
       interior,
+      hud,
     },
     modelSignals: {
       sources: interior.sources,
@@ -1113,20 +1120,42 @@ function fa18Cockpit(root, m) {
       box(u, 313 + row * 9, 33, 7);
       text('--', u, 313 + row * 9, 4, ink, 'display');
     }
-  // HUD glass is a physical combiner. Symbology needs a separate collimated implementation.
+  // HUD glass is a physical combiner; the client draws its collimated symbology (visual.hud).
+  // A dual combiner shaped like a house (VFA-151 pilot's photograph on the catapult, US Navy):
+  // near-vertical sides splaying slightly upward, then big 45° chamfers, each a third of the width,
+  // to a flat top a third as wide. About 21.5° across and 24° high from the eye, from 5° above the
+  // boresight down to the coaming, with no frame of its own. Heavy black posts run up its sides to
+  // where the chamfers start; the HUD body is under the coaming, only its camera dome above it.
   const hud = [
-    [616, 278],
-    [624, -38],
-    [640, -54],
-    [772, -54],
-    [788, -38],
-    [800, 278],
+    [553, 278],
+    [543, 14],
+    [652, -89],
+    [764, -89],
+    [873, 14],
+    [863, 278],
   ].map((p) => at(...p, -0.1));
   sheet(d, hud, m.glass, [0, 0, -1]);
-  outline(d, hud, 0.006, black);
+  outline(d, hud, 0.0012, m.metal);
+  const hudOutline = [d.root, hud];
+  // The rear plate's top edge, a little below the front one's.
+  d.path(
+    [
+      [560, 40],
+      [656, -63],
+      [760, -63],
+      [856, 40],
+    ].map((p) => at(...p, -0.098)),
+    0.0008,
+    black,
+  );
   box(707, 285, 203, 12, black, 0.12);
+  d.add(
+    new T.SphereGeometry(0.034, 14, 7, 0, 2 * Math.PI, 0, Math.PI / 2),
+    black,
+    at(708, 279, -0.1),
+  );
   for (const side of [-1, 1])
-    d.rod(at(707 + side * 89, 281, -0.11), at(707 + side * 80, -34, -0.11), 0.008, m.metal);
+    d.rod(at(708 + side * 155, 282, -0.104), at(708 + side * 165, 14, -0.104), 0.013, black);
   for (const [u, v, r, label] of [
     [778, 990, 33, 'CLOCK'],
     [778, 1060, 33, 'CABIN'],
@@ -1390,5 +1419,12 @@ function fa18Cockpit(root, m) {
       labelAt: [0, 0.045, -0.002],
     },
   ];
-  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    sources,
+    derived,
+    bindings,
+    stations,
+    hud: hudSpec(...hudOutline, { profile: 'us-gen4', field: [20, 20], round: true, center: -5.5 }),
+  };
 }

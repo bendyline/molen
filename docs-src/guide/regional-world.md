@@ -123,7 +123,9 @@ All 21 procedural families share the existing near/medium/far triangle limits.
 
 ### Brush and ground coverage
 
-Shrubs and thickets have multiple stems and foliage at several heights. Grass and reed `patch`
+Shrubs and thickets have multiple stems and foliage at several heights, drawn up close as leaf
+cards (with blossoms where they flower) and further off as solid lobes; clipped hedges, globes
+and topiary pads are coated in cards up close ([medium-fi](medium-fi.md)). Grass and reed `patch`
 recipes contain five tussocks with seed heads; fern colonies contain three overlapping plants.
 Herb patches, trailing ground vines, low moss/litter mats, fallen trunks and small trees fill the
 space below the canopy. Humid tropical `climber` recipes add vines around their own generated
@@ -365,7 +367,9 @@ buildings, and places of worship. Mapped use wins over neighborhood inference. T
 residential buildings select compatible apartment recipes; source footprint, height, and levels
 still control the generated geometry. Named precedents from the 120-entry structure library
 remain available explicitly. Without evidence of age, the ordinary catalog does not randomly
-assign an iconic historic building type to an untyped home.
+assign an iconic historic building type to an untyped home. An untyped building on park, zoo,
+recreation-ground or playground land, at any size, takes its family's civic recipe: a pavilion,
+museum or comfort station, not a house. A building the map types as a house keeps its house.
 
 A family is what an ordinary building in its regions is made of and roofed with: several wall
 materials and roof coverings, each with its own palette and texture scale (brick colors stay on

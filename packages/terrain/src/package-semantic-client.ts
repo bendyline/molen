@@ -88,6 +88,8 @@ export interface CreateTerrainPackageSemanticLayersOptions
     earthworks?: boolean;
     /** Coarsest rendered grid (meters between vertices) whose ground is leveled (default 28). */
     maxSpacing?: number;
+    /** `host` when the host draws monorail guideways itself (see `TerrainRoadGradingOptions`). */
+    monorails?: 'bridge' | 'host';
   };
   /**
    * Serve terrain levels finer than a sidecar's last level from that level's tiles, rescaled and
@@ -475,6 +477,7 @@ export async function createTerrainPackageSemanticLayers(
         minLevel: detailLevel,
         ...(roadGrading.earthworks !== undefined ? { earthworks: roadGrading.earthworks } : {}),
         ...(roadGrading.maxSpacing !== undefined ? { maxSpacing: roadGrading.maxSpacing } : {}),
+        ...(roadGrading.monorails !== undefined ? { monorails: roadGrading.monorails } : {}),
       });
     // Bores begin at the floors of the cuttings the grading dug down to their portals.
     const bored = tunnels

@@ -526,6 +526,60 @@ What changed:
   - Lights: formation-light strips on the fins.
 - **Livery:** the RAAF serial anchor moved 0.35 m forward onto the full-depth aft side.
 
+### F-35A nose, intakes and aft body (2026-11-28)
+
+The owner still saw the back as bloated, the nose as oddly upturned and the intakes as wrong. The
+outlines were close, so this pass compared sections. It used per-station profiles measured from
+the same three-view (side, plan and front at equal scale), the Komatsu, RIAT and tanker-boom
+photographs, and a Tindal elephant-walk photograph taken from behind and above. The faults:
+- **Intakes.** The mouth was raked the wrong way: its inner corner was foremost and its outer wall
+  stood vertical, 1.56 m out at the bottom. On the real inlet the outer top corner is the apex,
+  at z 4.86 and 1.46 m out. The top lip sweeps back and inboard to the bump crest (1.0 m out,
+  z 4.45). The outer lip leans in to 1.22 m at the bottom, and the bottom lip runs back to the
+  forebody. A large, smooth bump fills the inner side of the mouth and is widest at the top.
+- **Nose.** Below the chine the section was a round tub as wide as the chine. With the EOTS
+  fairing hanging 12 to 18 cm too low, it read as a chin under an upturned bill.
+- **Back.** Aft of the wing the top was one broad slope from the spine down to the fins, and it
+  closed onto the nozzle in a long cone. The plan view shows an engine tube about 1.3 m wide, as
+  wide as the nozzle base, on flat shelves that carry the fins and booms.
+- **Smaller faults.** The dorsal spine behind the canopy sat 10 to 18 cm low. The leading-edge
+  extension flared 0.3 m past the body edge. The stabilators spanned 3.43 m instead of 3.6 m.
+  The wing-root leading edge sat 0.15 m aft. The belly was a wide flat about 0.1 m too low under
+  the intakes.
+
+What changed (`packages/entities/scripts/aircraft/f-35a.mjs`):
+- **Forebody.** It keeps a broad crown over a crisp chine; the two halves are shaded apart. Below
+  the chine the nose is a rounded V, squaring out under the bumps. The tip is a point and the
+  EOTS fairing hangs 8 to 14 cm.
+- **Bumps, cowls and duct.** These are new skins:
+  - The bump grows out of the forebody from z 6.3 to the crest at the top lip.
+  - The cowl runs from the swept lip back to the body. Its chine flares to the body's parallel
+    edge by z 4.4.
+  - A dark duct and end wall sit inside, and the lip has the edge treatment.
+- **Body.** It is now one set of skins from the lip to the nozzle collar: crown, shoulder deck,
+  flank and belly. They meet on shared crease lines and are shaded together with 40° creases, so
+  the chine and the bump crest stay sharp.
+  - Stations at z 2.9 to −4.15 follow the three-view.
+  - The collar closes radially onto the nozzle and is shaded on its own.
+  - `topPoint` and `bottomPoint` now read this skin, so the bay outlines, gun fairing, grilles
+    and EO-DAS windows sit on it.
+- **Canopy.** It runs back level to a point at z 4.45 on the spine. The windscreen stays 6 cm
+  over the design eye; the three-view has it 5 cm lower, which would put the bow across the
+  pilot's view. The sill rails now follow the canopy at every station, and the sill liner uses
+  finer rows. Together these closed a cockpit-panel slit that the poke scan found under the
+  canopy edge.
+- **Wing and tail.** The inner wing panel starts at the body chine (1.8 m out at z 1.48), and
+  the wing-root leading edge moved 0.15 m forward. The stabilators span 3.6 m, with their leading
+  edge 0.15 to 0.25 m further forward.
+
+Checks:
+- **Three-view.** The side and plan profiles agree within about 6 cm at every station, apart
+  from the windscreen (kept 6 cm high) and the nozzle bottom. The front silhouette matches.
+- **Scans.** Contact and daylight lists are unchanged: the seat lamp, and the two
+  nozzle-to-boom slits. The exterior poke scan is clean except a one-pixel line seen head-on,
+  which was there before.
+- **Livery.** The anchors are unchanged in model coordinates.
+
 ### F-14D intake mouth, glove underside and spoilers (2026-11-26)
 
 The owner reported two things on the F-14.
@@ -602,6 +656,83 @@ The fix, all in `diamond-da42.mjs`:
 **Scans:** outside views show no poke (the rear seats showed 6–92 px before). Bare exterior seen
 from the seats fell from 13–49k px to 85–1,090 px, nearly all of it dark frame lining. The
 contact and daylight checks find nothing on the DA42.
+
+### Helicopter flight displays (2026-11-28)
+
+The owner asked for the speed, altitude, heading and ground on the H145's flight display to work.
+The display was a printed picture: sky and ground that never moved, "100" and "1200" on blank
+tapes, "HDG 000", and a compass rose that never turned. Only a separate amber line turned with
+roll. The same page (`glassDisplay(…, 'attitude')` in `glass-display.mjs`) is on 15 screens: the
+H125, H145, AW139, Bell 407, CH-47F and UH-60M flight displays and their standbys.
+
+The page is now a live flight display. It reads the client's built-in telemetry, so it needs no
+sources:
+- A sky and ground card banks with roll and slides with pitch, stopping at ±15° on the main
+  screens. It carries the pitch ladder and a sky pointer under a fixed bank scale, behind an amber
+  aircraft symbol. The six aircraft's separate amber roll lines are gone.
+- Speed (knots) and altitude (geometric feet) tapes scroll their ticks, every 10 kt and 100 ft,
+  past boxed readouts. A minus shows below sea level.
+- A heading readout, and a compass rose that turns with true heading.
+- A radar-altitude box (RA) over the ground, shown below 2,500 ft, as radio altimeters are.
+
+Bindings cannot clip, so the card can show only where nothing hides it. The card is a stadium
+just big enough to cover the window at any bank. The bezel's face comes forward to the mask in
+front of the card, and every point the card can reach stays inside the bezel. A window too large
+for that shrinks; only the Bell 407's wide screen does (to 0.8). The H125's flight page shares its
+unit with the map 5 mm away, so its frame stops 2 mm short on that side (the `bezel` option).
+
+Digits are one printed glyph per value, lit by visibility keys: one draw call per lit digit.
+Equal glyphs share a geometry. Costs on the H145 (three screens):
+- source GLB: 189 to 726 nodes, 39,780 to 40,227 triangles;
+- runtime GLB: 1,442 to 1,514 KB;
+- `entity.types.json`: 29 to 684 KB, from 481 interior bindings and 79 derived signals. The glyph
+  keys have the 11-entry shape of the G1000 cockpits' readouts, whose files are 550–810 KB.
+
+`types/aircraft.types.json` grew from 14.6 to 16.1 MB. The chase-view instrument panel now finds
+each helicopter's speed and altitude readouts. The Bell 407 shows its flight display there, no
+longer its standby dials.
+
+**Checks:** every screen was rendered in cruise, at 69° of bank and 26° nose down, and inverted.
+No sky or ground showed past a bezel. The readouts gave 120 kt, 1,250 ft, HDG 274 and RA 499 for
+those inputs. The explorer and Earth aircraft tests pass. In the entities suite, three files timed
+out in a run that overlapped another session's browser captures; alone, they pass.
+
+### Fighter HUD combiners (2026-11-28)
+
+The owner asked for working HUDs on the fighters. They said the F-22's combiner looked too small
+and the F/A-18's too tall, and later the F-16's comically narrow, and asked for every frame to be
+checked. The client now draws collimated symbology through each combiner (`aircraft-hud.ts`; see
+the aircraft guide), so a combiner's shape and size as seen from the pilot's eye decide what shows.
+
+The first pass sized combiners by angle alone. That got shapes wrong, so every type was then
+compared with photographs from or near the seat (kept under `.artifacts/hud-pass/refs/`, studied
+only, never shipped). Measured from `pilotEye`, degrees across × high:
+
+| Type | Was | Now | Evidence and change |
+| --- | --- | --- | --- |
+| F-16 | 11 × 17, top below the boresight | 19 × 15 | Marconi's in-flight photograph from the seat (Rochester Avionic Archives): wider than tall, a rounded pillow in a heavy frame on corner brackets. The A/B field is a 20° circle; the reclined seat limits the instantaneous field to 9° by 13.4° |
+| F/A-18C | 12 × 21 | 21.5 × 23.5 | VFA-151 pilot's photograph on the catapult (US Navy): a dual-combiner house shape, chamfers a third of the width each, down to the coaming on heavy black posts with only the camera dome below. The old glass was too narrow rather than too tall |
+| AV-8B | 19 × 27 | 22.5 × 22 | DVIDS canopy-rail video; NATOPS gives the field as +5° to −17°: a square dual combiner on black X-braced truss brackets beside the UFC |
+| MiG-29A | 19 × 24 | 21.5 × 19 | Ukrainian Air Force in-flight frames (CC BY 4.0): a glass a little wider than tall under a wide drooping hood, lattice side frames, the lens below |
+| Rafale C | 32 × 27 | 27 × 24 | EC 1/7 in-flight photograph, scaled by its pitch ladder: about a fifth smaller, a narrow top and heavy black brackets on the lower sides; the refuelling probe now stands outside the glass |
+| Typhoon | 19 × 14 ellipse | 22 × 17 cushion | Walkaround and RAF video frames (no seat photo): a rounded cushion with a clear edge and wire struts clamping at half height, grown downward because its top is at the windscreen arch |
+| F-22A | 16 × 16 trapezoid | 22.5 × 18 arched | Head-on and side photographs (no seat photo): an arched top over near-vertical sides in a heavy frame. A taller arch would show through the canopy from outside |
+| F-15C | 20 × 26 | 20 × 20 | Front views and the bench unit (no seat photo): about square, two plates, bare edges, thin brackets |
+| F-14D | 17.5 × 21 | unchanged | Front and above-seat views: shape right; a thin rim and brackets now, which also seat the glass on the HUD body (it had floated 9 cm in front of it) |
+| Gripen C | 23 × 19 | 23 × 19, new shape | A Czech pilot's calibrated in-flight photograph: a shield with an arched top and tapered foot, gold-edged. It looks about 37° × 29° from the real eye; ours is far smaller (see below) |
+
+**Open: eye position.** The Gripen's glass, its windscreen arch and the Typhoon's suggest our eye
+sits about 0.4 m too far back (glass about 1.0 m away against roughly 0.6 m): the arch also stands
+far higher in the photographs than in our seat view. The F/A-18 and F-15 photographs put the
+glareshield about 6° higher than ours, suggesting a high eye. These are cockpit-layout changes
+(eye, seat and figure), left for the owner.
+
+Every type declares `visual.hud`: its combiner outline in model coordinates (`hudSpec()` in
+`hud-combiner.mjs`), a profile, its total field of view and the field's center. The client places
+its readouts inside what the design eye sees through each combiner. Exterior scans show no HUD
+part poking out (the F-22 and Typhoon tops were trimmed for that); the remaining pixels are
+existing cockpit tub and trim, below the 2026-11-25 baseline. The F-14's seating took its entry
+off the attachment list (ceiling 288 → 287).
 
 ## The human review of 2026-11-23
 

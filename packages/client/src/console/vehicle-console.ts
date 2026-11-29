@@ -19,6 +19,7 @@ import {
   type ConsoleItem,
   type ConsoleSubject,
   type ConsoleTip,
+  consoleUseLabel,
   itemTip,
   onFootDeck,
   subjectButtons,
@@ -651,8 +652,17 @@ export function createVehicleConsole(
         show();
         return;
       }
+      const useBefore = subject?.kind === 'walk' ? consoleUseLabel(subject) : undefined;
       subject = next;
       if (showsGauges(next) !== gaugesBefore) relayout();
+      // On foot, the Use button names what the interact key would do: relabel it in place.
+      const use = next?.kind === 'walk' ? consoleUseLabel(next) : undefined;
+      if (use !== undefined && use !== useBefore)
+        for (const slot of slots) {
+          if (slot.item.id !== 'use' || slot.item.button === undefined) continue;
+          slot.item.button.label = use;
+          slot.button?.setAttribute('aria-label', use);
+        }
     },
     setVisible(next) {
       if (next === visible) return;

@@ -2,7 +2,7 @@
   "format": "molen/types@1",
   "namespace": "molen.entities",
   "owner": "@bendyline/molen-entities",
-  "doc": "North American locomotives, passenger cars and freight cars for track-guided consists.",
+  "doc": "North American locomotives, passenger cars and freight cars for track-guided consists, and the Alweg straddle-beam monorail.",
   "types": {
     "molen.entities.rail.ge_es44ac": {
       "doc": "GE ES44AC (Evolution Series): six-axle AC road freight locomotive with a wide-nose safety cab, C-C Hi-Ad trucks with 42 in wheels, dynamic-brake housing behind the cab and the flared radiator section at the rear, in a generic two-tone livery. Full cab interior (desktop console, live throttle and automatic brake handles, engineer and conductor seats). Drives on track: steering is locked, power at the rail limits tractive effort above starting speed.",
@@ -1394,6 +1394,291 @@
         }
       },
       "assets": ["molen.entities.rail.centerbeam_flatcar"]
+    },
+    "molen.entities.rail.alweg_monorail_cab": {
+      "doc": "Alweg straddle-beam monorail cab car, after the 1962 Seattle Center trains: a streamlined nose at the front (+Z) with a wraparound windscreen, low headlights and a driver's desk with live throttle and brake handles, the window band and roof in aluminium over a livery-coloured lower body (vehicle.color) with a sill stripe, two sliding double doors a side, back-to-back benches on the wheel-housing hump over the rear truck, transverse seat pairs and a dark gangway bellows at the articulated rear end. A train is cab + car + car + cab, the rear cab coupled turned round. y = 0 is the top of the 0.90 x 1.50 m guideway beam it straddles: rubber load wheels run on it, guide and stabilising wheels on its sides, the skirts reach to y = -1.15 either side of an open channel 1.10 m wide (1.24 m beyond the trucks) rising to y = +0.30, and the floor is at y = +0.95, platform height. Powered (electric traction on both trucks); passengers board through the side doors from the platform.",
+      "components": {
+        "transform": {
+          "pos": [0, 0, 0],
+          "rot": [0, 0, 0, 1]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.entities.rail.alweg_monorail_cab",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        },
+        "vehicle": {
+          "kind": "molen.entities.rail.alweg_monorail_cab",
+          "color": "#b3262c",
+          "spec": {
+            "label": "Alweg Monorail Cab Car",
+            "bodyStyle": "passenger-car",
+            "genericLabel": "Monorail car",
+            "width": 3.05,
+            "length": 10.4,
+            "height": 3.05,
+            "centerOfMass": [0, 1, 0],
+            "wheelbase": 6,
+            "wheelTrack": 1.5,
+            "wheelRadius": 0.5,
+            "mass": 16000,
+            "engineForce": 30000,
+            "maxSpeed": 20,
+            "reverseSpeed": 20,
+            "brakeDeceleration": 1.2,
+            "maxSteer": 0,
+            "grip": 3,
+            "driverEye": [0, 2.4, 3.5],
+            "steeringRate": 1,
+            "steeringFadeSpeed": 18,
+            "rollingResistance": 0.012,
+            "aerodynamicResistance": 0.00002,
+            "terrainAlignRate": 2,
+            "supportTolerance": 0.1,
+            "maxStepHeight": 0.4,
+            "maxSlope": 0.07,
+            "drive": "all",
+            "rollStiffness": 0,
+            "pitchStiffness": 0,
+            "rail": {
+              "truckCenters": 6,
+              "couplerLength": 10.6,
+              "power": 250000,
+              "gauge": 1.435,
+              "profile": "coach"
+            },
+            "headlamps": [[0.787, 0.549, 5.108], [-0.787, 0.549, 5.108]]
+          },
+          "visual": {
+            "wheelNodes": ["axle-1", "axle-2", "axle-3", "axle-4"],
+            "frontWheelNodes": ["axle-1"],
+            "paintMaterial": "rail-livery-body",
+            "interior": {
+              "nodes": ["close-detail", "throttle-handle", "brake-handle"],
+              "bindings": [
+                {
+                  "node": "throttle-handle",
+                  "source": "throttle",
+                  "property": "rotation",
+                  "axis": "x",
+                  "scale": 0.5,
+                  "min": -0.5,
+                  "max": 0.5,
+                  "responseSeconds": 0.2
+                },
+                {
+                  "node": "brake-handle",
+                  "source": "brake",
+                  "property": "rotation",
+                  "axis": "y",
+                  "scale": -0.7,
+                  "responseSeconds": 0.3
+                }
+              ]
+            }
+          }
+        },
+        "vehicleInput": {
+          "throttle": 0,
+          "steering": 0,
+          "brake": true
+        },
+        "vehicleState": {
+          "speed": 0,
+          "steer": 0,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "vy": 0,
+          "wheelAngle": 0,
+          "grounded": true,
+          "waitingForTerrain": false
+        },
+        "mountable": {
+          "seats": [
+            {
+              "id": "driver",
+              "role": "driver",
+              "position": [0, 2.4, 3.5]
+            },
+            {
+              "id": "left-1",
+              "role": "passenger",
+              "position": [1.15, 2.15, -1.73]
+            },
+            {
+              "id": "right-1",
+              "role": "passenger",
+              "position": [-1.15, 2.15, -1.73]
+            },
+            {
+              "id": "left-2",
+              "role": "passenger",
+              "position": [1.15, 2.15, -0.17]
+            },
+            {
+              "id": "right-2",
+              "role": "passenger",
+              "position": [-1.15, 2.15, -0.17]
+            },
+            {
+              "id": "hump-left-1",
+              "role": "passenger",
+              "position": [0.36, 2.16, -3]
+            },
+            {
+              "id": "hump-right-1",
+              "role": "passenger",
+              "position": [-0.36, 2.16, -3]
+            }
+          ],
+          "entries": [[1.95, 0.95, 1.05], [-1.95, 0.95, 1.05], [1.95, 0.95, -3], [-1.95, 0.95, -3]],
+          "exits": [[1.95, 0.95, 1.05], [-1.95, 0.95, 1.05], [1.95, 0.95, -3], [-1.95, 0.95, -3]],
+          "reach": 3
+        }
+      },
+      "assets": ["molen.entities.rail.alweg_monorail_cab"]
+    },
+    "molen.entities.rail.alweg_monorail_car": {
+      "doc": "Alweg straddle-beam monorail intermediate car, after the 1962 Seattle Center trains: the window band and roof in aluminium over a livery-coloured lower body (vehicle.color) with a sill stripe, two sliding double doors a side over the trucks, back-to-back benches on the wheel-housing humps, a bay of transverse seat pairs between them, and dark gangway bellows at both articulated ends. A train is cab + car + car + cab. y = 0 is the top of the 0.90 x 1.50 m guideway beam it straddles: rubber load wheels run on it, guide and stabilising wheels on its sides, the skirts reach to y = -1.15 either side of an open channel 1.10 m wide rising to y = +0.30, and the floor is at y = +0.95, platform height. Unpowered: the cab cars drive the train; passengers board through the side doors from the platform.",
+      "components": {
+        "transform": {
+          "pos": [0, 0, 0],
+          "rot": [0, 0, 0, 1]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.entities.rail.alweg_monorail_car",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        },
+        "vehicle": {
+          "kind": "molen.entities.rail.alweg_monorail_car",
+          "color": "#b3262c",
+          "spec": {
+            "label": "Alweg Monorail Car",
+            "bodyStyle": "passenger-car",
+            "genericLabel": "Monorail car",
+            "width": 3.05,
+            "length": 7.6,
+            "height": 3.05,
+            "centerOfMass": [0, 1, 0],
+            "wheelbase": 5,
+            "wheelTrack": 1.5,
+            "wheelRadius": 0.5,
+            "mass": 12000,
+            "engineForce": 1,
+            "maxSpeed": 20,
+            "reverseSpeed": 20,
+            "brakeDeceleration": 1.2,
+            "maxSteer": 0,
+            "grip": 3,
+            "driverEye": [0, 2.5, 0],
+            "steeringRate": 1,
+            "steeringFadeSpeed": 18,
+            "rollingResistance": 0.012,
+            "aerodynamicResistance": 0.00001,
+            "terrainAlignRate": 2,
+            "supportTolerance": 0.1,
+            "maxStepHeight": 0.4,
+            "maxSlope": 0.07,
+            "drive": "all",
+            "rollStiffness": 0,
+            "pitchStiffness": 0,
+            "rail": {
+              "truckCenters": 5,
+              "couplerLength": 8,
+              "power": 0,
+              "gauge": 1.435,
+              "profile": "coach"
+            },
+            "headlamps": []
+          },
+          "visual": {
+            "wheelNodes": ["axle-1", "axle-2", "axle-3", "axle-4"],
+            "frontWheelNodes": ["axle-1"],
+            "paintMaterial": "rail-livery-body",
+            "interior": {
+              "nodes": ["close-detail"],
+              "bindings": []
+            }
+          }
+        },
+        "vehicleInput": {
+          "throttle": 0,
+          "steering": 0,
+          "brake": true
+        },
+        "vehicleState": {
+          "speed": 0,
+          "steer": 0,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "vy": 0,
+          "wheelAngle": 0,
+          "grounded": true,
+          "waitingForTerrain": false
+        },
+        "mountable": {
+          "seats": [
+            {
+              "id": "left-1",
+              "role": "passenger",
+              "position": [1.15, 2.15, -0.78]
+            },
+            {
+              "id": "right-1",
+              "role": "passenger",
+              "position": [-1.15, 2.15, -0.78]
+            },
+            {
+              "id": "left-2",
+              "role": "passenger",
+              "position": [1.15, 2.15, 0.78]
+            },
+            {
+              "id": "right-2",
+              "role": "passenger",
+              "position": [-1.15, 2.15, 0.78]
+            },
+            {
+              "id": "hump-left-1",
+              "role": "passenger",
+              "position": [0.36, 2.16, -2.5]
+            },
+            {
+              "id": "hump-right-1",
+              "role": "passenger",
+              "position": [-0.36, 2.16, -2.5]
+            },
+            {
+              "id": "hump-left-2",
+              "role": "passenger",
+              "position": [0.36, 2.16, 2.5]
+            },
+            {
+              "id": "hump-right-2",
+              "role": "passenger",
+              "position": [-0.36, 2.16, 2.5]
+            }
+          ],
+          "entries": [
+            [1.95, 0.95, 2.5],
+            [-1.95, 0.95, 2.5],
+            [1.95, 0.95, -2.5],
+            [-1.95, 0.95, -2.5]
+          ],
+          "exits": [[1.95, 0.95, 2.5], [-1.95, 0.95, 2.5], [1.95, 0.95, -2.5], [-1.95, 0.95, -2.5]],
+          "reach": 3
+        }
+      },
+      "assets": ["molen.entities.rail.alweg_monorail_car"]
     }
   }
 }

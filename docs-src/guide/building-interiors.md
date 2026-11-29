@@ -77,10 +77,17 @@ editable starting catalog with 26 profiles:
 | Theatre, cinema, place of worship | Rows down a central aisle, facing a screen or an altar |
 | Museum | A central walk with galleries off it: a plinth and a picture in each |
 | Sports hall | A marked court with hoops, and bleachers where there is room |
-| Station | Ticket windows, a gate line and waiting benches |
+| Station, airport terminal | Ticket windows, a gate line and waiting benches |
 | Fire station | Engines nose to the doors, and lockers along the back wall |
 | Assembly | Bench rows with a central aisle |
 | Generic | Furnished hall with seating |
+
+On the Earth an airport's passenger building is a `terminal` (the use a building query reports)
+with a station's concourse and a station's exterior: a footprint the map marks as one (class or
+finer class `terminal`, or `aeroway=terminal`), one with a `check_in` or `security_control` point
+inside at least 1,000 m², or one on aerodrome land with three or more of the services travellers
+find (car rental, information, tickets, exchange, a travel agency) under at least 5,000 m² of
+roof. That is decided before the shops in it can make it a mall.
 
 Each profile supplies an id/version, ordered label matches, algorithm family, furniture type,
 module dimensions, aisle width, placement density and floor/wall/wood/accent colors. Catalog
@@ -146,6 +153,10 @@ if (stop) {
   if (interiors.requestStorey(stop.identity, level)) feet.y = stop.floors[level];
 }
 ```
+
+A landmark model (the Space Needle, a tower with a deck) gets no generated interior. Its lifts are
+the placement's `portals`, which the Earth view operates the same way: see
+[Portals](earth-view.md#portals-landmark-doors-and-lifts).
 
 Upper-storey windows are in the interior's own walls. The exterior shell is single-sided, so from
 inside it is simply not there, and the view out needs no holes in the facade. From outside, the
@@ -295,6 +306,39 @@ The Earth renderers expose the same `doorAt` and `setDoor`. World Explorer and t
 use the interact key for them: **R** opens or shuts the door the walker faces, and the explorer's
 status line says which it will do. In the Earth view a door is an interactable of kind `door` (see
 [Earth view](earth-view.md#interaction)).
+
+## Asking about a building
+
+A host that offers something at a building (a ticket desk, a shop counter) asks which building a
+walker is at and whether it can be entered, without walking the streamer's regions itself:
+
+```ts
+interiors.site('f:4521877');   // { identity, profile, loaded, doors: [{ id, position, inward, width, open, locked }] }
+interiors.occupant(feet);      // the identity of the built interior whose rooms hold `feet`, or undefined
+```
+
+`site(identity)` answers for a site registered in a shown region: the catalog `profile` its rooms
+are laid out by, whether they are `loaded` (built and in the scene), and its doors in world
+coordinates, `inward` pointing into the building. A site in a hidden region (a tile a finer one
+replaced) has no answer, since a walker cannot reach it. `occupant(position)` is the building whose
+built rooms hold a position, within its walls and between its floors, where `occupied` only says
+whether any does.
+
+The Earth view puts both behind its building queries: a hit's `interior` (`profile`, `loaded`, and
+the door nearest the place asked about with its compass `heading` of the way in) is present only
+where a walker can go in, and `walker.building()` says `where: 'inside'` once the walker stands in
+its rooms. See [Earth view](earth-view.md#buildings-what-stands-here-and-where-the-walker-is).
+
+A building mapped as an outline with `building_part`s inside it is generated as its parts and what
+remains round them (`<identity>|remainder:<n>`), each a site of its own. The Earth view's answers
+name the outline, with the use argued for any of its pieces and the rooms of the first that has
+them, and `inside` holds anywhere in their rooms.
+
+Before a building is generated there are no sites to ask. `surveyTileBuildings(tile, { tileSize,
+landcover })` in `@bendyline/molen-worldgen-earth/client` reads a decoded map tile's buildings
+without generating them: their outlines, plan areas, kept tags and the use the adapter's rules argue
+(a terminal by its check-in desks, a mall by its shops). The Earth view's `findBuildings` reads the
+building-detail tiles round a place this way.
 
 ## Current limits and next extensions
 

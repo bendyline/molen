@@ -162,6 +162,48 @@ describe('road earthworks', () => {
     }
   });
 
+  it('keeps a railway level along the foot of a bluff that runs across the grid diagonally', () => {
+    // Waterfront Seattle again, but as it lies: the bluff runs NW-SE, against the usual split of
+    // the grid's cells, on a grid as coarse as the one drawn there (12.5 m). Signed distance
+    // across the bluff from its middle, positive uphill to the north-east.
+    const across = (x: number, z: number): number => (x - z) / Math.SQRT2;
+    const wall = (x: number, z: number): number =>
+      5 + 15 * Math.max(0, Math.min(1, (across(x, z) + 4) / 8));
+    // The tracks 8 m below the bluff's middle, the street 11 m above it.
+    const offset = (meters: number): number => (meters * Math.SQRT2) / SIZE;
+    const lines = roadEarthworkLines(
+      [
+        road(
+          [
+            [0.1, 0.1 + offset(8)],
+            [0.9, 0.9 + offset(8)],
+          ],
+          { class: 'rail', subclass: 'rail', width: 6 },
+        ),
+        road(
+          [
+            [0.1 + offset(11), 0.1],
+            [0.9 + offset(11), 0.9],
+          ],
+          { class: 'major_road', subclass: 'primary', width: 12 },
+        ),
+      ],
+      [0, 0],
+      SIZE,
+    );
+    const after = surface(gradeRoadEarthworks(field(wall, [0, 0], 33), lines, wall));
+    const rail: number[] = [];
+    for (let t = 0.25; t <= 0.75; t += 0.01) {
+      const x = t * SIZE,
+        z = t * SIZE + 8 * Math.SQRT2;
+      rail.push(after(x, z));
+    }
+    // Level along the track. Split NE-SW, each cell's triangles reached up the bluff and the
+    // track rode a sawtooth of humps every cell.
+    expect(Math.max(...rail) - Math.min(...rail)).toBeLessThan(0.05);
+    expect(Math.max(...rail)).toBeLessThan(7);
+  });
+
   it('grades the edge two tiles share to the same heights from either side', () => {
     const features = [
       road([

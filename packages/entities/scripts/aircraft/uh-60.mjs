@@ -871,6 +871,7 @@ function cockpit(root, m) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'UH60-cockpit'),
     bindings = [],
+    derived = {},
     face = mat('UH60-instrument-face', '#343c3e'),
     seat = mat('UH60-upholstery', '#434949'),
     // Olive webbing: pale straps read through every cabin window as bright diagonal stripes.
@@ -956,7 +957,16 @@ function cockpit(root, m) {
       y = py(v),
       w = 0.203,
       h = 0.155;
-    glassDisplay(d, x, y, z - 0.023, w, h, kind);
+    glassDisplay(
+      d,
+      x,
+      y,
+      z - 0.023,
+      w,
+      h,
+      kind,
+      kind === 'attitude' ? { parent: cabin, name: `UH60-pfd-${u}`, bindings, derived } : undefined,
+    );
     for (const side of [-1, 1]) {
       for (let i = 0; i < 9; i++)
         d.box(
@@ -972,15 +982,13 @@ function cockpit(root, m) {
         );
     }
     pt.knob(x - w * 0.48, y - h * 0.58, z - 0.047, 0.011);
-    if (kind === 'attitude') {
-      const g = group(cabin, `UH60-horizon-${u}`, [x, y + 0.028, z - 0.068]),
-        dd = detailKit(g, 'horizon');
-      dd.box([0.05, 0.0015, 0.001], [0, 0, 0], dd.amber);
-      dd.finish();
-      bindings.push({ node: g.name, source: 'roll', property: 'rotation', axis: 'z', scale: -1 });
-    }
   }
-  glassDisplay(d, px(917), py(349), z - 0.025, 0.068 * fit, 0.064 * fit, 'attitude');
+  glassDisplay(d, px(917), py(349), z - 0.025, 0.068 * fit, 0.064 * fit, 'attitude', {
+    parent: cabin,
+    name: 'UH60-standby',
+    bindings,
+    derived,
+  });
   pt.gauge(px(917), py(442), z - 0.015, 0.035 * fit, undefined, false);
   for (const u of [590, 1228]) {
     d.box([0.37 * fit, 0.08 * fit, 0.018], at(u, 558, -0.012), m.trim);
@@ -1219,7 +1227,7 @@ function cockpit(root, m) {
     };
   }
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  return { nodes: ['cockpit'], bindings, derived };
 }
 
 /** Index of the +X side's upper corner in `section` rings (its mirror is ring length - 5). */

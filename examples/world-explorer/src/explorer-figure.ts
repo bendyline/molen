@@ -27,6 +27,11 @@ export interface ExplorerFigure {
   readonly enabled: boolean;
   /** Whether the last frame drew it. */
   readonly shown: boolean;
+  /**
+   * The body worn in a seat (no backpack, bag or sun hat), which an ejected pilot keeps under
+   * the parachute; undefined without a figure.
+   */
+  readonly seatedBody: FigureDescriptor | undefined;
   /** `seated` while the viewer rides in something. */
   update(
     dt: number,
@@ -60,7 +65,7 @@ export function createExplorerFigure(options: ExplorerFigureOptions): ExplorerFi
   const controls = document.getElementById('figure-controls') as HTMLFieldSetElement;
   if (!figureWanted(options.params)) {
     controls.hidden = true;
-    return { enabled: false, shown: false, update() {}, dispose() {} };
+    return { enabled: false, shown: false, seatedBody: undefined, update() {}, dispose() {} };
   }
   const status = document.getElementById('figure-status') as HTMLElement;
   const storage = browserStorage();
@@ -139,6 +144,9 @@ export function createExplorerFigure(options: ExplorerFigureOptions): ExplorerFi
     enabled: true,
     get shown() {
       return avatar.shown;
+    },
+    get seatedBody() {
+      return bodies.seated;
     },
     update(dt, frame, camera) {
       const body = frame.seated ? bodies.seated : bodies.standing;

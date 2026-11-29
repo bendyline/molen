@@ -82,6 +82,7 @@ import { type RegionResolver, regionScatterId, regionStyleRules } from './region
 import type { AtlasRegion, RegionAtlasDoc } from './region-atlas-types';
 import type { RegionalEnvironment } from './regional-environment';
 import { residentialTreePolygons } from './residential-trees';
+import { roadsideBoards } from './roadside-boards';
 import {
   analyzeTileEdge,
   analyzeWholeFootprint,
@@ -584,6 +585,16 @@ export function semanticTileToBatch(
     geom.originZ + size,
   ];
   const centreRegion = options.regions?.resolve(geom.originX + size / 2, geom.originZ + size / 2);
+  // How the place signs: one profile for the tile, by its middle (areas, then its region).
+  const signageAt =
+    options.places?.signage !== undefined && options.places.signs !== undefined
+      ? options.places.signage.at(
+          centreRegion?.id,
+          geom.originX + size / 2,
+          geom.originZ + size / 2,
+          geom.metersPerUnit,
+        )
+      : undefined;
   const straddles = (options.regions?.intersecting(tileBounds).length ?? 0) > 1;
   const atlas = options.atlas;
   const tileRules: StyleRule[] = atlas !== undefined ? regionStyleRules(atlas, centreRegion) : [];
@@ -782,6 +793,7 @@ export function semanticTileToBatch(
                 retailLand: context === 'commercial' || context === 'retail',
                 areaM2,
               },
+          signageAt?.profile.storefront,
         );
       if (parkingStructure !== undefined)
         applyParkingStructure(request, parkingStructure, size, options.pack.archstyles);
@@ -859,9 +871,25 @@ export function semanticTileToBatch(
       if (turf !== undefined) scatter.turf = turf;
     }
   }
+  // Free-standing signs by the road, with the buildings, at the finest level.
+  const boards =
+    signageAt !== undefined &&
+    options.places?.signage !== undefined &&
+    options.places.signs !== undefined &&
+    options.features?.buildings !== false
+      ? roadsideBoards({
+          tile,
+          geom,
+          buildings,
+          signage: options.places.signage,
+          at: signageAt,
+          glyphs: options.places.signs.glyphs,
+        })
+      : [];
   return {
     buildings,
     ...(standIns.length > 0 ? { standIns } : {}),
+    ...(boards.length > 0 ? { boards } : {}),
     props: [
       ...mappedPropRequests(
         tile,

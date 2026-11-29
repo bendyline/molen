@@ -62,7 +62,9 @@ The subject is an aircraft (`visual`, `spec`, a `session` that applies `applyAir
 vehicle (`visual` from `createVehicleVisual` and the vehicle's or boat's data; `gauges: true` shows
 its speedometer, in `speedUnit`), `{ kind: 'walk' }`
 or `{ kind: 'free' }` (a free camera with up and down buttons), or `undefined` to hide it. Calling
-`setSubject` every frame is cheap: the same vehicle keeps its parts.
+`setSubject` every frame is cheap: the same vehicle keeps its parts. On foot, `use` names the Use
+button after what the interact key would do (`{ kind: 'walk', use: 'Departures' }`; "Use" without
+it): a change relabels the button in place. The Earth view passes a host offer's title this way.
 
 ## What each vehicle shows
 
@@ -76,7 +78,8 @@ Each control is drawn from the best source the vehicle has:
 2. **A kit part.** Where the model has no part of its own, or only a placeholder from the bolted-on
    control module, the console draws a generic one: a gear handle with a wheel for a knob and
    gear lamps, a flap lever with a wing-shaped knob and notches, a throttle lever, an engine
-   switch, a parking brake, car pedals and a handbrake, and a speedometer for every driven
+   switch, a parking brake, an airplane's toe brakes (the tops of a pair of rudder pedals,
+   tipping forward while held), car pedals and a handbrake, and a speedometer for every driven
    vehicle: a car's dashboard dial has no numerals, and a cycle or boat has none. Its face is
    numbered in the host's units a little past the vehicle's top speed (`speedometerScale`), with
    the speed in digits under the hub; `createSpeedometerView` in
@@ -123,8 +126,8 @@ for (const button of view.console?.buttons ?? []) {
 - **Flaps** settle on up, half and full.
 - **Rudder pedals** slide sideways and center when the thumb lifts (`nav-yaw-left`,
   `nav-yaw-right`).
-- **Switches** (engine, parking brake) toggle on a tap. **Brakes**, the car's pedals, the
-  handbrake and the anchor work while held (`nav-jump`, `nav-sprint`).
+- **Switches** (engine, parking brake) toggle on a tap. An airplane's toe brakes, the car's
+  pedals, the handbrake and the anchor work while held (`nav-jump`, `nav-sprint`).
 
 Each control captures its own pointer, so the stick and the throttle work at the same time. The
 zones refocus the canvas when touched, so keys keep working on a device with both.

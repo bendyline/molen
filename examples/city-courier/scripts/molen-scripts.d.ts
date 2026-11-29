@@ -322,6 +322,47 @@ type MolenAircraftData = {
         direction?: [number, number, number];
         aspect?: number;
       }[];
+      hud?: {
+        profile: 'us-gen4' | 'us-gen5' | 'euro' | 'soviet';
+        display?: 'combiner' | 'helmet';
+        combiner?: [number, number, number][];
+        field: [number, number];
+        round?: boolean;
+        center?: number;
+      };
+      lights?: {
+        id: string;
+        kind: 'navLeft' | 'navRight' | 'navTail' | 'beacon' | 'strobe' | 'landing' | 'taxi' | 'turnoff' | 'logo' | 'formation' | 'cockpit';
+        position: [number, number, number];
+        direction?: [number, number, number];
+        group?: 'nav' | 'beacon' | 'strobe' | 'landing' | 'taxi' | 'logo' | 'cabin';
+        color?: string;
+        intensity?: number;
+        radius?: number;
+        halfAngle?: number;
+        azimuth?: [number, number];
+        pattern?: {
+          period: number;
+          on: number;
+          flashes?: number;
+          gap?: number;
+          phase?: number;
+          sweep?: boolean;
+        } | false;
+        withGear?: boolean;
+        part?: string;
+        beam?: {
+          candela: number;
+          reach: number;
+          cone: number;
+          near?: number;
+        } | false;
+      }[];
+      cabinLights?: {
+        materials: string[];
+        color?: string;
+        occupancy?: number;
+      };
       gearNodes: string[];
       flaps: {
         node: string;
@@ -901,6 +942,7 @@ type MolenControllerData = {
 type MolenCoupledData = {
   leader: string;
   offset: number;
+  turned?: boolean;
 };
 /** Courier run state, mirrored to the HUD. */
 type MolenCourierGameData = {
@@ -2050,6 +2092,7 @@ type MolenWorldgenBuildingData = {
     signSize?: [number, number];
     accent: string;
     width?: number;
+    rank?: number;
     sign?: {
       text: string;
       plate: string;
@@ -2057,6 +2100,27 @@ type MolenWorldgenBuildingData = {
       stripe?: string;
       font?: string;
       letterSpacing?: number;
+      style?: 'plate' | 'framed' | 'cabinet' | 'pill' | 'letters';
+      trim?: string;
+      second?: {
+        text: string;
+        above?: boolean;
+        font?: string;
+        letterSpacing?: number;
+        ink?: string;
+        rules?: boolean;
+      };
+      icon?: {
+        name: string;
+        side?: 'left' | 'right' | 'both';
+        color?: string;
+      };
+      blade?: {
+        icon?: string;
+        text?: string;
+        color?: string;
+        form?: 'square' | 'vertical';
+      };
     };
   }[];
   outline: [number, number][];

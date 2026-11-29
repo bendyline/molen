@@ -12,6 +12,8 @@ import {
   isStructureViewingDateInRange,
   isStructureViewingDateRange,
 } from './structure-date';
+import { type StructureGuideway, structureGuidewayIssues } from './structure-guideways';
+import { type StructurePortal, structurePortalIssues } from './structure-portals';
 
 const alphabet = '0123456789bcdefghjkmnpqrstuvwxyz';
 
@@ -108,6 +110,14 @@ export interface StructurePlacement {
   hiddenDuring?: { validFrom: string; validUntil: string };
   /** Proposal placement ID that replaces this appearance when explicitly selected. */
   hiddenByProposal?: string;
+  /** Doors and lifts a walker can use to reach other parts of the structure. */
+  portals?: StructurePortal[];
+  /**
+   * Monorail guideways the structure carries (a station): mapped monorail track inside each
+   * outline runs level at its native `top`. Needs the sea-level datum, so the height is known
+   * before the structure's ground has streamed in.
+   */
+  guideways?: StructureGuideway[];
   source: string;
   note?: string;
 }
@@ -454,6 +464,15 @@ export function createStructureIndex(doc: StructureCatalogDoc): StructureIndex {
         !/^[a-z0-9][a-z0-9.-]*$/.test(entry.hiddenByProposal))
     )
       throw new Error(`invalid proposal exclusion ${entry.id}`);
+    if (entry.portals !== undefined) {
+      const issues = structurePortalIssues(entry.portals);
+      if (issues.length) throw new Error(`invalid portals ${entry.id}: ${issues.join('; ')}`);
+    }
+    if (entry.guideways !== undefined) {
+      const issues = structureGuidewayIssues(entry.guideways);
+      if (entry.datum !== 'sea-level') issues.push('guideways need the sea-level datum');
+      if (issues.length) throw new Error(`invalid guideways ${entry.id}: ${issues.join('; ')}`);
+    }
     encodeStructureGeohash(...entry.anchor);
     if (entry.elevation !== undefined && !Number.isFinite(entry.elevation))
       throw new Error(`invalid structure elevation ${entry.id}`);

@@ -77,8 +77,11 @@ without a retraction animation; absent speed-brake panels are not added to a rea
   a speed-brake channel, supported by EASA's published certification material.
 - F-22A, F-35A and Rafale use coordinated existing surfaces instead of an invented dorsal
   panel. Their control mixing is simplified and bounded, not a real flight-control law.
-- Cabin doors on aircraft, aircraft windscreen wipers, and aircraft landing-light beams
-  are outside this pass. Canopy support is recorded per model in the inventory.
+- Cabin doors on aircraft and aircraft windscreen wipers are outside this pass. Canopy
+  support is recorded per model in the inventory. Aircraft lights (position lights, beacons,
+  strobes, landing, taxi and logo lights, lit cabins) are data, not model animation: their
+  switches are actuators no model node binds, placed by update-aircraft-lights.mjs into
+  ../lights/aircraft-lights.json (see docs-src/guide/aircraft.md, Lights).
 
 ## Public reference checks and limits
 

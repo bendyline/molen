@@ -440,6 +440,7 @@ function cockpit(root, m, shell, apertures) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'H125-cockpit'),
     bindings = [],
+    derived = {},
     face = mat('H125-panel', '#3b4247'),
     seat = mat('H125-seats', '#3d474d'),
     belt = mat('H125-belts', '#a6abad'),
@@ -507,13 +508,15 @@ function cockpit(root, m, shell, apertures) {
     gh = 0.138176;
   d.box([gw + 0.035, gh + 0.03, 0.025], [gx, gy, z - 0.007], m.trim);
   glassDisplay(d, gx + gw * 0.3, gy, z - 0.018, gw * 0.38, gh * 0.93, 'map');
-  glassDisplay(d, gx - gw * 0.2, gy, z - 0.019, gw * 0.58, gh * 0.93, 'attitude');
+  // The flight page shares the unit with the map, 5 mm away on the crew's left: its frame stops short.
+  glassDisplay(d, gx - gw * 0.2, gy, z - 0.019, gw * 0.58, gh * 0.93, 'attitude', {
+    parent: cabin,
+    name: 'H125-pfd',
+    bindings,
+    derived,
+    bezel: { left: 0.002 },
+  });
   for (const x of [gx - gw * 0.57, gx + gw * 0.57]) tools.knob(x, gy - gh * 0.51, z - 0.04, 0.012);
-  const horizon = group(cabin, 'H125-flight-horizon', [gx - gw * 0.2, gy + 0.025, z - 0.05]),
-    hd = detailKit(horizon, 'horizon');
-  hd.box([0.047, 0.0015, 0.001], [0, 0, 0], hd.amber);
-  hd.finish();
-  bindings.push({ node: horizon.name, source: 'roll', property: 'rotation', axis: 'z', scale: -1 });
   const engineScreen = (u, v) => {
     const [x, y] = at(u, v);
     d.box([0.112, 0.089, 0.012], [x, y, z - 0.007], m.trim);
@@ -836,5 +839,5 @@ function cockpit(root, m, shell, apertures) {
     [d.red, place(roundedBox([0.06, 0.022, 0.026], 0.008), [-0.06, 1.975, 1.21], [0.7, 0, 0])],
   ]);
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  return { nodes: ['cockpit'], bindings, derived };
 }
