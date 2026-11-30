@@ -34,6 +34,10 @@
             "link": "/guide/input"
           },
           {
+            "text": "Controllers and the controls screen",
+            "link": "/guide/controllers"
+          },
+          {
             "text": "Camera navigation",
             "link": "/guide/navigation"
           },
@@ -74,6 +78,14 @@
           {
             "text": "Earth view",
             "link": "/guide/earth-view"
+          },
+          {
+            "text": "Site fitting: room for an override in a city block",
+            "link": "/guide/site-fitting"
+          },
+          {
+            "text": "Earth staging",
+            "link": "/guide/earth-staging"
           },
           {
             "text": "Worldgen: styled buildings from outlines, props from land labels",
@@ -232,6 +244,20 @@
             "link": "/guide/capability-authoring"
           }
         ]
+      },
+      {
+        "text": "More",
+        "collapsed": false,
+        "items": [
+          {
+            "text": "Films and games as authoring documents",
+            "link": "/guide/authoring-documents"
+          },
+          {
+            "text": "Rules and choreography as data",
+            "link": "/guide/play-data"
+          }
+        ]
       }
     ],
     "/api/": [
@@ -262,6 +288,10 @@
           {
             "text": "./content",
             "link": "/api/kernel/content"
+          },
+          {
+            "text": "./data",
+            "link": "/api/kernel/data"
           },
           {
             "text": "./determinism",
@@ -330,8 +360,20 @@
             "link": "/api/client/console"
           },
           {
+            "text": "./controllers",
+            "link": "/api/client/controllers"
+          },
+          {
+            "text": "./controllers-database",
+            "link": "/api/client/controllers-database"
+          },
+          {
             "text": "./glass",
             "link": "/api/client/glass"
+          },
+          {
+            "text": "./hud",
+            "link": "/api/client/hud"
           },
           {
             "text": "./instancing",
@@ -436,7 +478,16 @@
       {
         "text": "earth",
         "collapsed": true,
-        "items": []
+        "items": [
+          {
+            "text": "./client",
+            "link": "/api/earth/client"
+          },
+          {
+            "text": "./sites",
+            "link": "/api/earth/sites"
+          }
+        ]
       },
       {
         "text": "figures",
@@ -457,6 +508,10 @@
           {
             "text": "./look",
             "link": "/api/figures/look"
+          },
+          {
+            "text": "./schema",
+            "link": "/api/figures/schema"
           }
         ]
       },
@@ -513,6 +568,16 @@
           {
             "text": ".",
             "link": "/api/pathfinding/index"
+          }
+        ]
+      },
+      {
+        "text": "stage",
+        "collapsed": true,
+        "items": [
+          {
+            "text": ".",
+            "link": "/api/stage/index"
           }
         ]
       },
@@ -627,6 +692,10 @@
         "collapsed": false,
         "items": [
           {
+            "text": "advertisers",
+            "link": "/schemas/advertisers"
+          },
+          {
             "text": "archive-set",
             "link": "/schemas/archive-set"
           },
@@ -647,6 +716,10 @@
             "link": "/schemas/cameratrack"
           },
           {
+            "text": "controller",
+            "link": "/schemas/controller"
+          },
+          {
             "text": "ecology-atlas",
             "link": "/schemas/ecology-atlas"
           },
@@ -665,6 +738,10 @@
           {
             "text": "fleet-catalog",
             "link": "/schemas/fleet-catalog"
+          },
+          {
+            "text": "input-settings",
+            "link": "/schemas/input-settings"
           },
           {
             "text": "interior-catalog",
@@ -717,6 +794,14 @@
           {
             "text": "sign-looks",
             "link": "/schemas/sign-looks"
+          },
+          {
+            "text": "signage",
+            "link": "/schemas/signage"
+          },
+          {
+            "text": "sound-profiles",
+            "link": "/schemas/sound-profiles"
           },
           {
             "text": "soundbank",
@@ -855,10 +940,10 @@
     ]
   },
   "counts": {
-    "guides": 52,
-    "schemas": 45,
+    "guides": 57,
+    "schemas": 50,
     "samples": 11,
-    "packages": 18,
-    "entryPoints": 56
+    "packages": 19,
+    "entryPoints": 64
   }
 }

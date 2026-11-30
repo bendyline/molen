@@ -4,6 +4,8 @@
  * they follow the placement's anchor, heading, scale and resolved elevation.
  */
 
+import { dmath } from '@bendyline/molen-kernel/determinism';
+
 /** The floor round an elevated stop: exactly one of `circle` or `outline`. */
 export interface StructurePortalArea {
   /** A disc in native model X/Z metres; `center` defaults to the model origin. */
@@ -63,7 +65,7 @@ const pair = (value: unknown): value is [number, number] =>
 export function portalAreaContains(area: StructurePortalArea, x: number, z: number): boolean {
   if (area.circle) {
     const [cx, cz] = area.circle.center ?? [0, 0];
-    return Math.hypot(x - cx, z - cz) <= area.circle.radius;
+    return dmath.hypot(x - cx, z - cz) <= area.circle.radius;
   }
   const outline = area.outline ?? [];
   let inside = false;
@@ -82,7 +84,7 @@ export function portalAreaRing(area: StructurePortalArea, segments = 48): [numbe
     const r = area.circle.radius;
     return Array.from({ length: segments }, (_, i) => {
       const a = (-i / segments) * Math.PI * 2;
-      return [cx + r * Math.cos(a), cz + r * Math.sin(a)];
+      return [cx + r * dmath.cos(a), cz + r * dmath.sin(a)];
     });
   }
   const ring = [...(area.outline ?? [])];

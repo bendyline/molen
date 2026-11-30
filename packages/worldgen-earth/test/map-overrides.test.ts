@@ -231,7 +231,13 @@ describe('map override declarations', () => {
     const resolved = resolveMapOverride(
       warehouse({
         props: [
-          { id: 'panel', model: 'builtin:box', position: [0, 10], scale: [4, 2.4, 0.12], color: '#D8C27A' },
+          {
+            id: 'panel',
+            model: 'builtin:box',
+            position: [0, 10],
+            scale: [4, 2.4, 0.12],
+            color: '#D8C27A',
+          },
         ],
       }),
     );
