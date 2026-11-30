@@ -87,6 +87,49 @@ pool. Explicit building styles win. Measured heights and floor counts are retain
 tall buildings bypass low-rise residential variant pools. Geographic envelopes are broad visual
 priors and do not identify the architecture of an individual mapped building.
 
+## Park showpieces for your own places
+
+Beside the resizable styles, the default style pack carries a few whole authored models that are
+not generated from a footprint and that no map rule places. They are catalogued structures, so a
+host places one by asset id and it streams with the same detail levels as a landmark:
+
+| Asset id | What it is | Footprint (m) | Height (m) |
+| --- | --- | --- | --- |
+| `molen.worldgen.structure.attraction_bandstand` | Octagonal Victorian bandstand: brick plinth and steps, cast-iron columns and balustrade, bell-cast slate roof, lantern and finial | 9.1 × 10.5 (9.9 across the eaves corners) | 8.05 |
+| `molen.worldgen.structure.attraction_fountain` | Round tiered fountain: stone basin of water, two bowls spilling white water, jet | 10.6 circle | 4.1 |
+| `molen.worldgen.structure.attraction_pavilion` | Square park pavilion: timber posts and braces, half walls with benches, green shingled hipped roof | 7.6 × 7.7 | 6.3 |
+
+Each is authored at true size: meters, +Y up, the origin on the ground at its center and the
+front (the bandstand's steps, the pavilion's open bay) toward +Z. A footing 0.7–0.8 m deep
+below the origin, steps included, keeps it seated on gently sloping ground. Place one as a
+[map override](earth-view.md#overrides-replacing-mapped-places) model, in a rectangle a little
+larger than its footprint, and stand it on the highest ground under it so the footing fills the
+low side:
+
+```ts
+view.overrides.set({
+  id: 'bandstand-lawn',
+  area: { center: [longitude, latitude], size: [24, 24], heading: 0 },
+  surface: 'grass',
+  models: [
+    {
+      id: 'bandstand',
+      asset: 'molen.worldgen.structure.attraction_bandstand',
+      position: [0, 0],
+      ground: { footprint: [9.02, 11.73], fit: 'max' },
+    },
+  ],
+});
+```
+
+Like any catalogued structure, a showpiece is drawn from the override's own `minLevel` (tile
+level 11 by default), so it shows from afar. Each source bundle's README gives its `ground`
+footprint and the slope its footing covers (about 0.6–0.7 m across the footprint). They are
+static exteriors: the fountain's water does not move, and a walker meets each model's convex hull
+rather than its deck or benches. Their generator and source bundles are in the engine repository
+under
+[`source/map-structures/`](https://github.com/bendyline/molen/tree/main/content/worldgen/source/map-structures).
+
 ## Architecture and material authoring
 
 `facade.details` adds shutters, balconies, timber framing or pilasters, awnings and verandas.

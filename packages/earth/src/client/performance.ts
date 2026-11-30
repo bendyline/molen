@@ -268,7 +268,7 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
       // thousand); boats under way are few, and the ferries keep their own count above.
       mooredBoats: [0, 300, 600, 900, 1400, 2000][index] ?? 900,
       mooredBoatModels: [0, 24, 48, 96, 144, 200][index] ?? 96,
-      cruisingBoats: [0, 3, 5, 8, 12, 16][index] ?? 8,
+      cruisingBoats: [0, 1, 2, 3, 4, 5][index] ?? 3,
     },
     shadows: index >= 3 ? 'high' : index === 2 ? 'medium' : 'off',
     clouds: index >= 5 ? 'ultra' : index === 4 ? 'high' : index >= 2 ? 'medium' : 'low',

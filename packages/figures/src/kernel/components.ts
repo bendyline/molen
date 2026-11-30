@@ -7,7 +7,7 @@
  * registration lives in `./schema` so the client half can register it too.
  */
 
-import { type ComponentType, defineComponent } from '@bendyline/molen-kernel';
+import { type ComponentType, defineComponent } from '@bendyline/molen-kernel/world';
 import type { JsonObject, Quat, Vec3 } from '@bendyline/molen-schema';
 import {
   FIGURE_ATTACHMENT_COMPONENT,

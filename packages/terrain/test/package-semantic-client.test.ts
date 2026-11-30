@@ -255,6 +255,70 @@ describe('terrain package semantic layer wiring', () => {
     expect(admitted.length).toBeGreaterThan(0);
     expect(new Set(admitted)).toEqual(new Set(['semantic-decode']));
   });
+  it('carries the coarse imagery classification beneath classification tiles only', async () => {
+    const square = {
+      outer: [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+      ] as [number, number][],
+    };
+    const localArchive: TerrainTileArchive = {
+      ...archive,
+      async getZxy() {
+        return { data: new Uint8Array([1]).buffer };
+      },
+    };
+    const decoded: number[] = [];
+    const decoder = {
+      decode(_data: Uint8Array, context: { content: string; address: { level: number } }) {
+        decoded.push(context.address.level);
+        const tile = createEmptyTerrainSemanticTile();
+        if (context.content === 'features') return tile;
+        // Zoom 7 classifies the ground; zoom 8 has one mapped park and nothing else.
+        tile.landcover =
+          context.address.level <= 7
+            ? [
+                { class: 'scrub', evidence: 'classified' as const, polygons: [square] },
+                { class: 'urban_area', evidence: 'classified' as const, polygons: [square] },
+              ]
+            : [{ class: 'park', polygons: [square] }];
+        return tile;
+      },
+    };
+    const run = async (classifiedCover?: false) => {
+      const seen: Record<string, string[]> = {};
+      const watch = (name: string) => ({
+        createTile(tile: ReturnType<typeof createEmptyTerrainSemanticTile>) {
+          seen[name] = tile.landcover.map((f) => f.class);
+          return undefined;
+        },
+      });
+      const opened = await createTerrainPackageSemanticLayers(descriptor(), {
+        landcoverArchive: localArchive,
+        featuresArchive: { ...localArchive },
+        decoder,
+        landcoverLayer: { renderer: watch('classification') },
+        featuresLayer: { renderer: watch('human-feature') },
+        ...(classifiedCover === false ? { classifiedCover } : {}),
+      });
+      for (const category of ['classification', 'human-feature'])
+        await opened.layers
+          .find((layer) => layer.category === category)
+          ?.createTile({
+            address: { level: 8, x: 1, z: 1 },
+            signal: new AbortController().signal,
+          } as TerrainPyramidTileLayerContext);
+      return seen;
+    };
+    expect(await run()).toEqual({
+      classification: ['scrub', 'park'],
+      'human-feature': ['park'],
+    });
+    expect(decoded).toContain(7);
+    expect(await run(false)).toEqual({ classification: ['park'], 'human-feature': ['park'] });
+  });
   it('keeps hydrology at every available level while bounding optional decoration', async () => {
     const opened = await createTerrainPackageSemanticLayers(descriptor(), {
       decoder: { decode: () => createEmptyTerrainSemanticTile() },

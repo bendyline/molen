@@ -82,6 +82,13 @@ export interface TerrainMvtSemanticDecoderOptions {
   /** Convert source height/width properties into terrain world units. */
   linearUnitScale?: number;
   limits?: TerrainMvtSemanticDecoderLimits;
+  /**
+   * Land-cover layers that classify imagery rather than map outlines (a global land-cover raster
+   * turned into polygons, as Protomaps' `landcover` layer is). Their features are decoded with
+   * `evidence: 'classified'`, which lets finer tiles carry them beneath unmapped ground (see
+   * classified-cover.ts). Default none; the Protomaps preset names `landcover`.
+   */
+  classifiedLandcoverLayers?: readonly string[];
 }
 
 const DEFAULT_LAYERS: TerrainMvtSemanticLayerNames = {
@@ -332,14 +339,14 @@ function forEachFeature(
   tile: VectorTile,
   layerNames: readonly string[],
   budget: DecodeBudget,
-  visit: (feature: VectorTileFeature) => void,
+  visit: (feature: VectorTileFeature, layerName: string) => void,
 ): void {
   for (const layerName of layerNames) {
     const layer: VectorTileLayer | undefined = tile.layers[layerName];
     if (layer === undefined) continue;
     for (let index = 0; index < layer.length; index++) {
       consumeFeature(budget);
-      visit(layer.feature(index));
+      visit(layer.feature(index), layerName);
     }
   }
 }
@@ -349,9 +356,10 @@ function decodeLandcover(
   result: TerrainSemanticTile,
   layers: TerrainMvtSemanticLayerNames,
   properties: TerrainMvtSemanticPropertyNames,
+  classified: ReadonlySet<string>,
   budget: DecodeBudget,
 ): void {
-  forEachFeature(vectorTile, layers.landcover, budget, (feature) => {
+  forEachFeature(vectorTile, layers.landcover, budget, (feature, layerName) => {
     const polygons = featurePolygons(feature, budget);
     if (polygons.length === 0) return;
     const density = numberProperty(feature.properties, properties.landcoverDensity);
@@ -371,6 +379,7 @@ function decodeLandcover(
       ...(feature.properties.irrigated !== undefined
         ? { irrigated: flagProperty(feature.properties, ['irrigated']) }
         : {}),
+      ...(classified.has(layerName) ? { evidence: 'classified' as const } : {}),
     };
     result.landcover.push(decoded);
   });
@@ -687,6 +696,7 @@ export function createTerrainMvtSemanticDecoder(
     ...options.properties,
   };
   const linearUnitScale = requirePositiveFinite(options.linearUnitScale ?? 1, 'linearUnitScale');
+  const classified = new Set(options.classifiedLandcoverLayers ?? []);
   const maxFeatures = requirePositiveInteger(
     options.limits?.maxFeaturesPerTile ?? 100_000,
     'maxFeaturesPerTile',
@@ -704,7 +714,7 @@ export function createTerrainMvtSemanticDecoder(
       const result = createEmptyTerrainSemanticTile();
       const budget: DecodeBudget = { features: 0, points: 0, maxFeatures, maxPoints };
       if (context.content === 'landcover' || context.content === 'all') {
-        decodeLandcover(vectorTile, result, layers, properties, budget);
+        decodeLandcover(vectorTile, result, layers, properties, classified, budget);
         if (context.content === 'landcover') return result;
       }
       const requested = new Set(context.layers);
@@ -726,6 +736,15 @@ export function createTerrainMvtSemanticDecoder(
   };
 }
 
+/**
+ * Last zoom level of the Protomaps basemap's `landcover` layer: a global land-cover
+ * classification generalized to polygons (forest, scrub, grassland, barren, glacier, farmland,
+ * urban area), complete over land. Finer tiles hold OpenStreetMap's `landuse` alone, which is
+ * empty wherever nobody mapped the land (a z13 tile of southern Madagascar's spiny thicket has no
+ * land polygon at all, where its z7 ancestor says scrub).
+ */
+export const PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL = 7;
+
 /** Preset matching the `world.pmtiles` Protomaps basemap this repo's sample package ships. */
 export function createProtomapsTerrainMvtDecoder(
   options: Omit<TerrainMvtSemanticDecoderOptions, 'layers'> & {
@@ -735,6 +754,7 @@ export function createProtomapsTerrainMvtDecoder(
   const decoder = createTerrainMvtSemanticDecoder({
     ...options,
     layers: { ...PROTOMAPS_LAYERS, ...options.layers },
+    classifiedLandcoverLayers: options.classifiedLandcoverLayers ?? ['landcover'],
   });
   return {
     decode(data, context) {

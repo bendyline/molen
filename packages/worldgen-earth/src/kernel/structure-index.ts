@@ -56,6 +56,13 @@ export interface StructurePlacement {
   elevation?: number;
   /** Ground at another known site point; modelHeight is that point's native model Y in metres. */
   terrainReference?: { anchor: [number, number]; modelHeight: number; basis?: string };
+  /**
+   * Stand on the ground under a footprint rather than at the anchor (terrain datum, without a
+   * `terrainReference`): nine samples over `[width, depth]` metres along the model's own X and Z,
+   * centred on the anchor and turned with `heading` (corners, edge centres, centre), and the
+   * highest, mean or lowest of them. Map overrides set it from `MapOverrideModel.ground`.
+   */
+  groundFit?: { footprint: [width: number, depth: number]; fit: 'max' | 'mean' | 'min' };
   /** WGS84 extent [west, south, east, north]. Ground-opening models stay whole; others clip per tile. */
   bounds?: [number, number, number, number];
   /** Suppress mapped bridge centerlines inside this model-local rectangle (meters). */

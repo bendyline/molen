@@ -22,7 +22,7 @@ catalogs across those packs, validates references, and passes plain documents to
 An architecture-only catalog works without an ecological atlas. A catalog scoped to a different
 style pack is omitted, so a custom style pack can retain the ecological content.
 
-The ecological atlas and catalog total about 207 KB gzip (212 KB as a content pack). Its 546 procedural plant presets need no
+The ecological atlas and catalog total about 214 KB gzip. Its 567 procedural plant presets need no
 GLB downloads. The architectural atlas is about 313 KB gzip; ordinary regional recipes are small
 JSON files using the default pack's shared material graphs. Authored landmark GLBs continue to
 use the existing geographically sharded, lazy model archives.
@@ -62,7 +62,11 @@ one call, which Earth's regional palette provides: per-vertex calls boxed a quar
 arguments per tile on the main thread); it runs before upload for both worker-prepared and local meshes and
 returns linear RGB. An explicit host `style.ground` palette takes precedence in `mountEarthView`.
 Nature-reserve, national-park and protected-area designations retain their protection metadata,
-but do not paint over the physical habitat beneath them. With no mapped physical cover, sparse
+but do not paint over the physical habitat beneath them. Where the map has no land polygon, the
+basemap's coarse classification of imagery still names the ground: a finer tile carries its
+zoom-7 ancestor's classified forest, scrub, grassland, barren or glacier beneath its own land use
+([terrain](terrain.md)), so southern Madagascar's spiny thicket is planted as scrub, not as bare
+open ground with a tree every two hectares. With neither mapped nor classified cover, sparse
 open-ground planting remains a prior, rather than inferred forest or a wildlife-presence claim.
 A named neighborhood outline is read the same way. The Protomaps basemap reports one as land use
 `other`, in place of any land use mapped on the same outline, so it paints nothing and labels no
@@ -115,7 +119,18 @@ mangrove, deadwood, shrub, thicket, forb, vine, mat, fallen-wood, clipped hedge,
 parks, yards, verges, orchards, and wetlands. Regional refinements keep American cacti out of Old World wild
 desert profiles and avoid applying Australian eucalyptus profiles to New Zealand.
 
-Each of the 182 plant forms has a base, spreading, and slender preset, available in
+Three forms draw the Old World's dryland silhouettes. A broadleaf `bottle` swells its trunk a third
+of the way up and keeps it stout under a crown of a few thick limbs (baobabs, Australia's boab,
+Pachypodium). In the cactus family, `candelabra` holds a crown of upright candles on a short woody
+trunk (tree euphorbias), and `clump` raises several columns from one base (Madagascar's
+Didiereaceae, organ pipes). Madagascar's south-west, its spiny thicket and succulent woodland
+(ecoregions 99 and 100), has a habitat of its own on red sand: octopus-tree clumps, candelabra
+euphorbias and silver-grey spiny thicket under scattered baobabs and Pachypodium, where the acacia
+scrub of mainland Africa stood before. The mainland's savannas gain baobabs and candelabra
+euphorbias, its xeric scrub the euphorbias. Their `taxa` give a mapped baobab, boab, bottle tree
+or tree euphorbia anywhere its form.
+
+Each of the 189 plant forms has a base, spreading, and slender preset, available in
 every applicable habitat and crop rule. Optional `shapeSeed` varies branch/frond arrangements,
 crown contours and stem profiles independently of the placement seed. Dimensions, crown height,
 trunk lean and restrained foliage tones also vary; these are visual forms, not additional taxa.
@@ -450,7 +465,7 @@ also include high windows and larger service doors.
 
 ## Agricultural land use
 
-All 38 habitat profiles supply an independent `agriculture` channel, refined by ten worldwide
+All 39 habitat profiles supply an independent `agriculture` channel, refined by ten worldwide
 agricultural overrides (including the Corn Belt, Cerrado/Pampas and Indus/Gangetic plains). It activates only on
 mapped or retrieved farmland, cropland, orchards, vineyards, plantations and pasture. Climate
 alone never turns natural habitat into a farm. Ordinary farmland receives agricultural
@@ -459,7 +474,7 @@ appearance from the ecology pack without another download.
 The 22 crop recipes cover maize, soybean, small cereals, rice, cotton, sugarcane, sunflower,
 rapeseed, root vegetables, sorghum; olive, fruit, date, coconut, oil-palm, coffee, tea, banana,
 rubber and grape cultivation; and pasture/fallow surfaces. Ten annual forms each have three
-procedural variants. The complete catalog now has 546 plant recipes and 837 appearances with
+procedural variants. The complete catalog now has 567 plant recipes and 858 appearances with
 crop stages and deciduous seasons. Several source tags share a visual recipe: wheat, barley
 and rye use the small-cereal model. Preserve the source `crop` tag when presenting observations;
 `cultivation.crop` identifies a rendering recipe.

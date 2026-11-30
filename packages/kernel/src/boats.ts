@@ -6,11 +6,16 @@ import type {
   WaterSettings,
 } from '@bendyline/molen-schema';
 import { boostSpeedMultiplier } from '@bendyline/molen-schema';
-import { isBoostMode } from './boost';
 import { type ComponentType, defineComponent, Transform, type TransformData } from './component';
 import { dmath as m } from './dmath';
 import { approach } from './math3d';
-import { installMountedSeats, Mountable, Mounted, vehicleRotation } from './vehicles';
+import {
+  boostedVehicles,
+  installMountedSeats,
+  Mountable,
+  Mounted,
+  vehicleRotation,
+} from './vehicles';
 import type { World } from './world';
 
 export const Boat: ComponentType<BoatData> = defineComponent<BoatData>('boat');
@@ -26,7 +31,10 @@ export interface WaterSample {
   current?: [number, number];
 }
 export interface BoatEnvironment {
-  /** Override the world's boost mode. Buoyancy and helm response keep their normal timing. */
+  /**
+   * Boost every boat this steps. Unset, an installed system boosts only a boat driven by a
+   * boosted traveller. Buoyancy and helm response keep their normal timing.
+   */
   boostMode?: boolean;
   /** undefined = unloaded; null = dry land; never infer water merely from low terrain. */
   waterAt(x: number, z: number): WaterSample | null | undefined;
@@ -262,10 +270,12 @@ export function installBoats(world: World, env: BoatEnvironment): void {
       const conditions = env.conditions ?? w.query(Water).first()?.[1];
       const current = {
         ...env,
-        boostMode: env.boostMode ?? isBoostMode(w),
+        boostMode: env.boostMode ?? false,
         time: ctx.tick * ctx.dt,
         ...(conditions ? { conditions } : {}),
       };
+      const boosted = env.boostMode === undefined ? boostedVehicles(w) : undefined;
+      const currentBoosted = { ...current, boostMode: true };
       const driven = new Set<string>();
       for (const [, mounted] of w.query(Mounted))
         if (
@@ -279,7 +289,8 @@ export function installBoats(world: World, env: BoatEnvironment): void {
           w.get(id, BoatState) ??
           initialBoatState(m.atan2(2 * (qx * qz + qw * qy), 1 - 2 * (qx * qx + qy * qy)));
         const input = driven.has(id) ? (w.get(id, BoatInput) ?? IDLE_BOAT_INPUT) : IDLE_BOAT_INPUT;
-        const result = stepBoat(t, state, input, boat.spec, ctx.dt, current, id);
+        const here = boosted?.has(id) === true ? currentBoosted : current;
+        const result = stepBoat(t, state, input, boat.spec, ctx.dt, here, id);
         w.set(id, Transform, result.transform);
         w.set(id, BoatState, result.state);
       }

@@ -362,6 +362,16 @@ export interface WorldgenRendererOptions {
   roads?: TerrainSemanticMeshOptions;
   /** Options forwarded to the default land surface (colors default to the scatter surface colors). */
   landcover?: TerrainSemanticMeshOptions;
+  /**
+   * Host land colors for the listed RESOLVE biomes (the ecology atlas's `biome` numbers), used in
+   * place of `landcover.landcoverColors` on ground of those biomes; the first entry naming a biome
+   * wins. A host whose palette paints wild ground green can leave deserts (13) their regional
+   * tans and keep its city colors there.
+   */
+  landcoverColorsByBiome?: ReadonlyArray<{
+    biomes: readonly number[];
+    colors: Readonly<Record<string, string>>;
+  }>;
   /** Optional worker-backed land-cover surface draping. Caller owns its lifetime. */
   landcoverGenerator?: TerrainLandcoverGenerator;
   /** Camera-distance vegetation LOD and spatial culling (default true). */
@@ -640,6 +650,21 @@ function surfaceColors(
 ): Record<string, string> | undefined {
   const doc = scatterId !== undefined ? pack.scatters[scatterId] : undefined;
   return doc?.surface.colors;
+}
+
+/**
+ * The host's land colors for ground of `biome` (a RESOLVE biome number): the first
+ * `landcoverColorsByBiome` entry naming it, else `landcover.landcoverColors`.
+ */
+export function hostLandcoverColors(
+  options: Pick<WorldgenRendererOptions, 'landcover' | 'landcoverColorsByBiome'>,
+  biome: number | undefined,
+): Readonly<Record<string, string>> | undefined {
+  const entry =
+    biome === undefined
+      ? undefined
+      : options.landcoverColorsByBiome?.find((candidate) => candidate.biomes.includes(biome));
+  return entry?.colors ?? options.landcover?.landcoverColors;
 }
 
 /** Renderers for the classification and human-feature layers of a terrain package. */
@@ -2281,7 +2306,9 @@ export function createWorldgenSemanticRenderers(
         regionalSurface !== undefined
           ? { open_ground: regionalSurface.default, ...regionalSurface.colors }
           : surfaceColors(pack, legacyId);
-      const hostColors = options.landcover?.landcoverColors;
+      // A host palette may differ by biome (a model world's green scrub is wrong in a desert).
+      const hostColorsFor = (biome: number | undefined) => hostLandcoverColors(options, biome);
+      const hostColors = hostColorsFor(environment?.ecology?.resolve(centerX, centerZ)?.biome);
       const paletteAreas =
         options.landcover?.landcoverPaletteAreas ??
         environment?.ecology
@@ -2301,7 +2328,7 @@ export function createWorldgenSemanticRenderers(
                 ...(surface !== undefined
                   ? { open_ground: surface.default, ...surface.colors }
                   : {}),
-                ...hostColors,
+                ...hostColorsFor(area.region?.biome),
               },
               ...(surface?.detail !== undefined ? { detail: surface.detail } : {}),
             };

@@ -132,4 +132,77 @@ describe('on-demand lifecycle', () => {
     await director.whenIdle();
     expect(load).toHaveBeenCalledTimes(2);
   });
+
+  it('holds a scene drawn but not stepped in its hold band, and never lets it crowd out play', async () => {
+    const instances = new Map<string, { update: ReturnType<typeof vi.fn>; dispose: () => void }>();
+    const dispose = vi.fn();
+    const director = new DioramaDirector({
+      maxActive: 2,
+      create: (_definition, placement) => {
+        const instance = { update: vi.fn(), dispose };
+        instances.set(placement.id, instance);
+        return instance;
+      },
+    });
+    const load = vi.fn(async () => definition);
+    director.add({
+      id: 'wheel',
+      position: [0, 0, 0],
+      enterDistance: 100,
+      exitDistance: 120,
+      holdDistance: 1000,
+      load,
+    });
+    // Far off, inside the hold band: loaded and drawn, but held.
+    director.update([800, 0, 0], 0.1, 0);
+    await director.whenIdle();
+    expect(director.status('wheel')).toBe('held');
+    director.update([800, 0, 0], 0.1, 1);
+    expect(instances.get('wheel')?.update).not.toHaveBeenCalled();
+    // Within enter it plays, until exit; past exit it is held again, not reloaded.
+    director.update([90, 0, 0], 0.1, 2);
+    expect(director.status('wheel')).toBe('playing');
+    expect(instances.get('wheel')?.update).toHaveBeenCalledWith(0.1);
+    director.update([110, 0, 0], 0.1, 3);
+    expect(director.status('wheel')).toBe('playing');
+    director.update([130, 0, 0], 0.1, 4);
+    expect(director.status('wheel')).toBe('held');
+    expect(instances.get('wheel')?.update).toHaveBeenCalledTimes(2);
+    expect(load).toHaveBeenCalledOnce();
+    // A scene the viewer walks up to plays first; a held one keeps its slot over a new held one.
+    director.add({
+      id: 'carousel',
+      position: [300, 0, 0],
+      enterDistance: 100,
+      holdDistance: 1000,
+      load,
+    });
+    director.add({ id: 'stall', position: [500, 0, 0], enterDistance: 50, load });
+    director.update([500, 0, 0], 0.1, 5);
+    await director.whenIdle();
+    director.update([500, 0, 0], 0.1, 6);
+    expect(director.status('stall')).toBe('playing');
+    expect(director.status('wheel')).toBe('held');
+    expect(director.status('carousel')).toBe('idle');
+    // With the stall left behind, the carousel takes its slot, held.
+    director.update([300, 0, 900], 0.1, 7);
+    await director.whenIdle();
+    expect(director.status('stall')).toBe('idle');
+    expect(director.status('carousel')).toBe('held');
+    // Past the hold band each is released.
+    director.update([5000, 0, 0], 0.1, 8);
+    expect(director.status('wheel')).toBe('idle');
+    expect(director.status('carousel')).toBe('idle');
+    expect(() =>
+      director.add({
+        id: 'bad',
+        position: [0, 0, 0],
+        enterDistance: 100,
+        exitDistance: 200,
+        holdDistance: 150,
+        load,
+      }),
+    ).toThrow('Invalid diorama placement');
+    director.dispose();
+  });
 });

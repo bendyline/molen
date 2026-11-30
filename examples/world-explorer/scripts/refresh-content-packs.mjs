@@ -6,8 +6,9 @@
 // does not repackage 21 GB of unchanged models. Fetching or generating models (pnpm assets:fetch,
 // pnpm assets:build) and generating placement catalogs stay explicit: pnpm dev:content does all.
 
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
 import { readFile, stat, utimes } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +24,8 @@ export const PACKS_DIR = resolve(root, 'public/packs');
 /**
  * content/ directories the explorer serves, one pack each, in build order. `entities` is also
  * written unzipped; `worldgen` (packaged separately) is split into regional model archives.
+ * `dioramas` (the `molen.dioramas` scenes) is staged for hosts that build their asset folder
+ * from this index and play its scenes by ref; the explorer itself loads them from content/.
  */
 export const CONTENT_PACKS = [
   'entities',
@@ -32,8 +35,20 @@ export const CONTENT_PACKS = [
   'sky',
   'sounds',
   'glyphs-kyoto',
+  'dioramas',
 ];
 export const REGIONAL_PACKS = 'worldgen';
+
+/**
+ * Run a content directory's own build.mjs, when it has one: it generates part of its pack into a
+ * gitignored directory (content/dioramas erases script types into dist/), so it runs before the
+ * pack is checked or built. It writes only the files whose bytes change.
+ */
+export function prebuildContent(sourceDir) {
+  const build = join(sourceDir, 'build.mjs');
+  if (existsSync(build))
+    execFileSync(process.execPath, [build], { cwd: sourceDir, stdio: 'inherit' });
+}
 
 // A build reads its sources before it writes the pack, so a file edited during the build can be
 // older than the pack yet missing from it. Files this much older than their pack are hashed too.
@@ -191,6 +206,7 @@ export async function refreshContentPacks({
     const isRegional = name === regional;
     let reason;
     try {
+      if (!isRegional) prebuildContent(sourceDir);
       reason = await packStaleness(sourceDir, outDir, await readIndex(outDir), {
         regional: isRegional,
       });

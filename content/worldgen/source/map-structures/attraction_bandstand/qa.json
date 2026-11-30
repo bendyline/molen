@@ -1,0 +1,83 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_bandstand",
+  "reviewedOn": "2026-11-29",
+  "inputHash": "sha256:19a4f7202a1ed0984aa445a6a659c2cb3eb716127f407c7588ac7d295569c086",
+  "sourceHash": "sha256:8d331ee3e907868b660bc8999aabfa0b6f4dc5aeb67971cdfb5731f39ce2a418",
+  "runtimeHash": "sha256:9592a138ea786f5cc3216c3fb02142ce0259fbd3f49dd922a8532cf8ade09f37",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/steps-and-spandrels.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Inspected every Earth-rig medium-fi frame (street, block and skyline at noon and late afternoon in Economy and High, the untextured skyline silhouette, the four level transitions at one pose) and the three model cameras: eye-30m, steps-and-spandrels and aerial-300m on the skyline level, plus local portable turntables. At 30 m it reads as an octagonal Victorian bandstand: red-brick plinth with stone coping, steps between brick cheeks with green newels and handrails, cream columns with bell capitals, arched spandrels pierced with roundels, green balustrade on seven sides, dagger-boarded eaves, bell-cast slate roof with lead hip rolls, lantern and gilded finial. At 300 m the 990-triangle skyline (about 16 px wide) still shows an octagonal grey roof over an open colonnade on a red plinth with steps, and the untextured silhouette names it. District and skyline hold the same values at one pose; the green balustrade merges into the deck tone on the skyline. Economy mode keeps every shape. Close up, the lower end caps of the lead hip rolls show as small dark squares at the eaves corners.",
+    "captureReportHash": "sha256:e21bdf0bca23d212f3c94af8d5e7388b30e4b0b2de68d376c2fe0bd5e92c3b3b",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_bandstand"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 990,
+      "drawCalls": 1,
+      "bytes": 26516,
+      "errorMeters": 0.20525244747874594
+    },
+    {
+      "name": "district",
+      "triangles": 4324,
+      "drawCalls": 5,
+      "bytes": 392280,
+      "errorMeters": 0.020622439062291022
+    },
+    {
+      "name": "street",
+      "triangles": 4604,
+      "drawCalls": 5,
+      "bytes": 442848,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 4604,
+      "drawCalls": 5,
+      "bytes": 442848,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "molen asset inspect molen.worldgen.structure.attraction_bandstand --verify: file hashes verified",
+      "check-landmark-lods.mjs --ids=attraction_bandstand: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_bandstand --strict: no level-budget, material, draw-call or palette findings",
+      "validate-structure-materials.mjs and validate-structure-asset-paths.mjs: pass"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Generic type study, not a measured replica; authored from common construction vocabulary without reference pictures.",
+    "No interior use: the deck, steps and balustrade have no walkable collision (the importer's convex hull covers the whole model), and there is no music stand, lighting or seating.",
+    "The balustrade is square bars rather than a cast pattern; small hip-roll end caps show at the eaves corners close up.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review was made."
+  ]
+}

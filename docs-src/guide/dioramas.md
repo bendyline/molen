@@ -6,13 +6,23 @@ runs it headlessly; `/client` selects nearby placements and draws them in an exi
 There is no second scripting language or football simulator. Use normal `molen.on('tick')`,
 transforms, figure descriptors, timers, state and events.
 
+A scene may also carry no scripts at all: its motion is then data alone (`cues`, `tween`, `path`,
+`parent`, figure intents), and it is built without the script runtime, so playing it never loads
+SES or evaluates code (see [Data-only scenes](#data-only-scenes-no-ses)).
+
 The content pack includes a high-school football stage: two uniform palettes, fourteen helmeted
 players running a repeated play, sixty seated/standing spectators, stands, goalposts and a
 scoreboard with changing digits and a pulsing light. Its 24-second cycle lines up, runs,
 celebrates and returns. The scores are decorative choreography. Content lives in the separate
-`molen.dioramas` content pack, outside the npm runtime. Seven more scenes stage an airport ramp,
-flight-school briefing and maintenance, cargo handling, little league, fireworks, a fair and a Saturday market. Every scene is a self-contained source
-bundle with a typed script, local bounds and fixed entity pools.
+`molen.dioramas` content pack, outside the npm runtime. Seven more scripted scenes stage an
+airport ramp, flight-school briefing and maintenance, cargo handling, little league, fireworks, a
+fair and a Saturday market, and three data-only rides stand alone: a Ferris wheel
+(`ferris-wheel`), a carousel (`carousel`) and a whole fairground (`fairground`). Four data-only
+construction sites stage a block being rebuilt, groundworks first and then the structure, each on
+a small and a large pad (`construction-dig-small`, `construction-dig-large`,
+`construction-build-small`, `construction-build-large`). Every scene is a
+self-contained source bundle with local bounds and fixed entity pools; the scripted ones carry a
+typed script.
 
 ## Definition and local simulation
 
@@ -103,15 +113,98 @@ The director defaults to two active or loading instances, each with a default 51
 Existing instances retain their slot until leaving the exit radius; vacant slots choose nearest
 eligible placements. Distance includes camera altitude. No work runs while out of range or
 outside the supplied schedule. Schedule time is host policy and does not enter the state hash.
-`status(id)` reports `idle`, `loading`, `playing` or `failed`; `retry(id)` explicitly retries a
+`status(id)` reports `idle`, `loading`, `playing`, `held` (see below) or `failed`; `retry(id)` explicitly retries a
 failure. Failures release their slot and never retry every frame. Removal, disposal and leaving
 range cancel pending requests; late results cannot resurrect removed instances.
+
+A placement may add a hold band, `holdDistance` (at least its exit distance): within it, beyond
+where the scene plays, the scene is loaded and drawn but not stepped (status `held`), so a large
+set piece such as a Ferris wheel reads from afar without its simulation running. It loads once
+the viewer is within `holdDistance`, plays from `enterDistance`, is held again past
+`exitDistance`, and is released past `holdDistance`. A held scene keeps its slot only after every
+scene that plays: walking up to another set piece never waits for one held in the distance.
 
 Leaving range destroys the local simulation and visual resources. Re-entry restarts from the
 seed. There is no offline catch-up, persistent game result or synchronization between stadiums.
 Frame stalls advance at most 0.2 seconds per call. Passing zero holds playback. Normal entities,
 static batching and figure distance tiers are reused; local scenes cannot replace the viewer's
 lighting, weather or sky clock.
+
+## Data-only scenes (no SES)
+
+A scene without `scripts` is a data-only diorama. `createDioramaVisual` builds it through
+`@bendyline/molen-kernel/data` (`buildDataWorld`), which has no script runtime: nothing loads SES,
+nothing calls `eval`, and the host page's intrinsics are never locked down. Only a scene that
+carries scripts loads the kernel root, lazily, when it is first admitted. A page that embeds the
+viewer next to its own code, or an Electron page whose content security policy has no
+`unsafe-eval`, can therefore play data-only scenes and refuse the rest:
+
+```ts
+createDioramaVisual(definition, placement, { root, allowScripts: false });
+// A scripted scene rejects ("has scripts … allowScripts: false") before any runtime loads.
+```
+
+Data-only scenes move with the play components: `cues` restart `tween`s on a loop, a `path`
+carries an entity around a closed track, `parent` + `localTransform` hang riders and gondolas
+from what turns, and `figureIntent` seats or walks figures. The three rides and the four
+construction sites are built this way: the sites' machines are trees of pivots (an excavator's
+swing, boom, stick and bucket; a crane's slew, trolley and hook) whose values are sampled into
+chains of short tweens, and loads appear with `set renderable.visible`. Each is centered on the
+scene origin over a buried foundation, so give its placement the
+`groundFootprint` its README names. `dioramaHasScripts(scene)` (from `/client` or `/kernel`)
+tells the two kinds apart.
+
+`DioramaDefinition.config` hands an instance the host's settings. A scripted scene's scripts each
+get it merged over their own `config`. A data-only scene reads it through the `vars` of an entity
+with id `config`, when it declares one: the number, string and boolean entries replace the vars of
+the same name (its own values are the defaults), and rules read them as `#config.vars.<name>`. A
+scene with neither ignores `config`.
+
+## Scenes by ref
+
+A scene in a content pack can be named instead of loaded by hand. A pack offers scenes by
+`provides.scenes` (each a scene file) with `provides['diorama-bounds']` (a bounds file in each
+scene's own directory); `molen.dioramas` is built that way, and `molen pack fetch
+https://molen.dev/packs/index.json` fetches it. A ref is the scene's directory name
+(`ferris-wheel`), which the first open pack offering it answers, or `<pack id>/<name>`
+(`molen.dioramas/ferris-wheel`) for one pack's.
+
+In an Earth view, `loadEarthContent` lists the scenes of the packs it is given:
+`content.dioramaScenes` (every one) and `content.dataDioramaScenes` (those without scripts), and
+`content.dioramaScene(ref, { config, allowScripts })` loads one. A placement or an
+[override](earth-view.md#overrides-replacing-mapped-places) then names a scene by `ref`:
+
+```ts
+const content = await loadEarthContent(
+  await openPacksFromIndex(indexUrl, [...Object.values(EARTH_PACK_IDS), 'molen.dioramas']),
+);
+const view = await mountEarthView({
+  /* … */
+  content,
+  // Data-only scenes only (no SES on this page), up to four at once.
+  dioramas: { allowScripts: false, maxActive: 4 },
+});
+view.dioramas.scenes(); // ['ferris-wheel', 'carousel', 'fairground', 'construction-dig-small', …]
+view.dioramas.add({
+  id: 'pier-wheel',
+  latitude: 47.6062,
+  longitude: -122.3421,
+  ref: 'ferris-wheel',
+  groundFootprint: [12, 6],
+});
+```
+
+`view.dioramas.scenes()` lists the refs the view can play from its packs: every scene, or only the
+data-only ones when it runs no scripts. With `allowScripts: false` a scripted scene is refused when
+it would load (status `failed`, reported through `onError`), and its script files are never read.
+The mount option `dioramas.scenes: (ref, signal) => Promise<DioramaDefinition | undefined>`
+answers refs from the host's own catalog first; it answers undefined to fall back to the packs.
+An unknown ref fails the same way. Opening `molen.dioramas` never places its demo placements
+(`diorama-placements`) in an Earth view: a scene plays only where the host puts one.
+
+`dioramas.maxActive` (default 2) is how many scenes play or load at once, nearest first. A host
+that stands several small scenes close together, as rides at a fair, raises it; each costs a
+local world, its figures and draw calls.
 
 ## Earth placement
 
@@ -128,8 +221,10 @@ Hosts that compose their own terrain loop, as World Explorer does, can use the e
 position, elapsed seconds, clock, geographic-to-world transform and ground-height sampler;
 call `dispose` on teardown. It uses the same implementation as `mountEarthView`.
 
-`mountEarthView` accepts `dioramas: { maxActive, placements }`. Its returned `view.dioramas`
-also exposes `add`, `remove`, `list`, `status` and `retry`:
+`mountEarthView` accepts `dioramas: { maxActive, placements, allowScripts, scenes }`. Its
+returned `view.dioramas` also exposes `add`, `remove`, `list`, `status`, `retry` and `scenes`
+(see [Scenes by ref](#scenes-by-ref)); a placement gives either `load` or `ref`, and may carry a
+`config`:
 
 ```ts
 view.dioramas.add({
@@ -169,6 +264,13 @@ their service areas with the same clearance from taxiways and parked airframes.
 | Fireworks | Launch zone and audience zone | Three staggered launches, 96 reusable sparks, pulse lights and forty spectators |
 | Fair | Booth strip and ride footprints | Rotating Ferris wheel with upright gondolas, bobbing carousel and circulating visitors |
 | Saturday market | Stalls and pedestrian aisles | Eight produce stalls, browsing pauses, vendors and a moving handcart |
+| Ferris wheel (data only) | A 24 × 12 m pad; twelve gondolas with seated riders | The wheel turns once every 48 seconds; gondolas follow circular paths and stay upright |
+| Carousel (data only) | A 16 × 16 m pad; twelve horses, six riders and four onlookers | The ring turns once every 18 seconds while the horses rise and fall on their poles |
+| Fairground (data only) | The fair's 80 × 64 m grounds; both rides, three booths, vendors and 22 visitors | The rides turn while visitors walk the loop, pausing at each booth and ride |
+| Groundworks, small (data only) | A 12 × 12 m plot; a backhoe loader, a trench, a spoil pile and three workers | The backhoe digs and swings each bucket onto the pile every 12 seconds; two workers dig by hand and one wheels spoil to the pile |
+| Groundworks, large (data only) | A 28 × 22 m block; an excavator, a pit, two dump trucks, a heap and five workers | The excavator loads a truck every 18 seconds; the trucks take turns, tipping on the heap by the gate, while a banksman, a digger, a surveyor and two labourers work round the pit |
+| Structure, small (data only) | A 12 × 12 m plot; a timber frame, a scissor lift, a cement mixer and three workers | The lift raises its rider to the wall plate and back every 30 seconds while the mixer turns and a carpenter carries studs |
+| Structure, large (data only) | A 28 × 22 m block; a tower crane, a steel frame with a deck and scaffold, a mixer truck and eight workers | The crane lifts a steel bundle from the stack onto the deck every 64 seconds; scaffolders walk the top lift, a welder's arc flickers and the drum turns |
 
 The performances do not claim to depict actual local events. Placement provenance is in the
 catalog. The airport has elevation but sits outside the bundled detailed street extract.

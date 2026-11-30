@@ -667,11 +667,11 @@ const environmentSchema = z.strictObject({
 registerComponent(
   'boostMode',
   z.strictObject({
-    enabled: z.boolean().describe('Enable 4× travel speed for people and vehicles.'),
+    enabled: z.boolean().describe('Enable 4× travel speed for this traveller.'),
   }),
   {
     description:
-      'World-wide 4× travel assist for people and vehicles. Control response times stay normal.',
+      '4× travel assist for one traveller (the player), on their own entity: their movement and any vehicle they drive. Everyone else keeps normal speed; control response times stay normal.',
     owner: 'kernel',
     examples: [{ enabled: true }],
     docsRef: 'guide/boost-mode.md',

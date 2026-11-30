@@ -44,10 +44,14 @@ tiles before surface workers, buildings, vegetation exclusions and ambient traff
 The catalog retains OurAirports' small/medium/large classification. Layouts can override the
 operating profile (`general-aviation`, `regional`, `airline`, `mixed`); Boeing Field is mixed.
 `planAirportApron` chooses flyable types from the entities pack, filters by runway length, and
-fits conservative airframe clearance circles inside mapped apron polygons, away from buildings,
-taxiways, runways, other aircraft and the layout's reserved `activityZones`: the fleet in turn
-first, then the space left with the largest airframe that fits. Parking positions and fleet mix
-are illustrative, not a record of actual based aircraft or marked parking stands.
+fits aircraft inside mapped apron polygons, away from buildings, taxiways, runways, other aircraft
+and the layout's reserved `activityZones`. It tries conservative clearance circles first: the
+fleet in turn, then the space left with the largest airframe that fits. Last it fills by each
+airframe's real footprint on the shared parked heading, which fits terminal aprons between a
+building line and a taxilane that a 737's circle would not. Up to eight aircraft per apron.
+Parking positions and fleet mix are illustrative, not a record of actual based aircraft or
+marked parking stands. Of the 4,248 airports with apron layouts, about 300 still park none: their
+mapped aprons are crossed by taxilanes or too small for the fleet.
 
 `EarthAirportPopulation` admits at most twelve unclaimed aircraft within 1.8 km of the observer.
 It uses the host's normal aircraft world; boarding transfers ownership of the same entity and

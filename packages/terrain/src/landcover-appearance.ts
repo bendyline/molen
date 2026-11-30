@@ -33,7 +33,11 @@ export function landcoverAppearance(feature: TerrainLandcoverFeature): string {
   return ALIASES[raw] ?? raw;
 }
 
-/** Broad uses under smaller physical cover, independent of vector source order. */
+/**
+ * Broad uses under smaller physical cover, independent of vector source order. Imagery-classified
+ * cover (`evidence: 'classified'`) lies under everything mapped, whatever its class: a mapped
+ * residential street in a classified forest is the street's ground, not the forest's.
+ */
 export function orderLandcover(
   features: readonly TerrainLandcoverFeature[],
 ): TerrainLandcoverFeature[] {
@@ -41,7 +45,14 @@ export function orderLandcover(
     .map((feature, index) => ({
       feature,
       index,
-      use: feature.class === 'open_ground' ? 0 : USES.has(landcoverAppearance(feature)) ? 1 : 2,
+      use:
+        feature.class === 'open_ground'
+          ? 0
+          : feature.evidence === 'classified'
+            ? 1
+            : USES.has(landcoverAppearance(feature))
+              ? 2
+              : 3,
       area: feature.polygons.reduce((sum, polygon) => sum + polygonArea(polygon), 0),
     }))
     .sort((a, b) => a.use - b.use || b.area - a.area || a.index - b.index)

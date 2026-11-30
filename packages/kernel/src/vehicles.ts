@@ -19,7 +19,7 @@ import { actuatorsSettled, stepActuators } from './actuators';
 export { actuatorsSettled, stepActuators } from './actuators';
 
 import { stepPartDebris } from './aircraft-collision';
-import { isBoostMode } from './boost';
+import { BoostMode } from './boost';
 import {
   resolveVehiclePartContacts,
   vehiclePartAuthority,
@@ -232,6 +232,23 @@ export const Mountable: ComponentType<MountableData> = defineComponent<Mountable
 export const Mounted: ComponentType<MountedData> = defineComponent<MountedData>('mounted');
 export const IDLE_VEHICLE_INPUT: VehicleInputData = { throttle: 0, steering: 0, brake: true };
 
+/**
+ * Vehicles, boats and aircraft whose driver's seat holds a boosted traveller (`boostMode` on the
+ * rider). Only these travel boosted: traffic, other drivers and passengers' vehicles do not.
+ */
+export function boostedVehicles(world: World): Set<string> {
+  const out = new Set<string>();
+  for (const [, mounted, boost] of world.query(Mounted, BoostMode))
+    if (
+      boost.enabled &&
+      world
+        .get(mounted.vehicle, Mountable)
+        ?.seats.some((s) => s.id === mounted.seat && s.role === 'driver')
+    )
+      out.add(mounted.vehicle);
+  return out;
+}
+
 export function initialVehicleState(yaw = 0): VehicleStateData {
   return {
     speed: 0,
@@ -361,7 +378,10 @@ export interface VehicleEnvironment {
   surface?(x: number, z: number, y?: number): VehicleSurface | undefined;
   /** Optional detailed contacts for independent wheels and panels, in world coordinates. */
   contacts?(probes: readonly AircraftCollisionProbe[], entity: string): readonly AircraftContact[];
-  /** Override the world's boost mode (pure step calls default to false). */
+  /**
+   * Boost every vehicle this steps (pure step calls default to false). Unset, an installed
+   * system boosts only vehicles driven by a boosted traveller (`boostedVehicles`).
+   */
   boostMode?: boolean;
   /** Surface under X/Z. `y` is the vehicle's height: stacked decks are told apart by it. */
   groundHeight(x: number, z: number, y?: number): number | undefined;
@@ -2477,10 +2497,13 @@ export function installVehicles(world: World, environment?: VehicleEnvironment):
       const weather = env.weather ?? weatherOf(w);
       const current = {
         ...env,
-        boostMode: env.boostMode ?? isBoostMode(w),
+        boostMode: env.boostMode ?? false,
         time: ctx.tick * ctx.dt,
         ...(weather ? { weather } : {}),
       };
+      // Only the boosted traveller's own vehicle travels boosted; everyone else keeps pace.
+      const boosted = env.boostMode === undefined ? boostedVehicles(w) : undefined;
+      const currentBoosted = { ...current, boostMode: true };
       // Coupled rail cars ride their leader's trail; the leader's step places them.
       const consists = consistsOf(w, (id) => w.get(id, Vehicle)?.spec);
       // Ids, then components by lookup: a town's parked cars are thousands of dormant vehicles,
@@ -2533,6 +2556,7 @@ export function installVehicles(world: World, environment?: VehicleEnvironment):
                 ? { actuators: w.get(id, VehicleInput)?.actuators }
                 : {}),
             };
+        const here = boosted?.has(id) === true ? currentBoosted : current;
         // On the rails: already following a track, or standing on one now. A rail vehicle
         // away from every track (a practice car on an apron) drives with locked steering.
         if (
@@ -2553,12 +2577,12 @@ export function installVehicles(world: World, environment?: VehicleEnvironment):
             input,
             vehicle.spec,
             ctx.dt,
-            { ...current, track },
+            { ...here, track },
             consists.get(id) ?? [],
           );
           continue;
         }
-        const result = stepVehicle(t, state, input, vehicle.spec, ctx.dt, current, id);
+        const result = stepVehicle(t, state, input, vehicle.spec, ctx.dt, here, id);
         w.set(id, Transform, result.transform);
         w.set(id, VehicleState, result.state);
         for (const crash of result.impacts) applyGlassCrash(w, id, crash);

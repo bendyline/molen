@@ -34,6 +34,12 @@ export interface TerrainLandcoverFeature {
   polygons: TerrainSemanticPolygon[];
   /** Optional normalized vegetation/decorator density multiplier. */
   density?: number;
+  /**
+   * `classified`: a classification of imagery (a global land-cover raster turned into polygons)
+   * rather than a mapped outline. Coarse, but complete where maps are empty; finer tiles carry
+   * it beneath their own land use (classified-cover.ts). Absent means mapped.
+   */
+  evidence?: 'classified';
   /** Optional observed cultivation tags. Absence is unknown, never inferred irrigation. */
   crop?: string;
   trees?: string;

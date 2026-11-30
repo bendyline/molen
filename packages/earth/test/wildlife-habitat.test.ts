@@ -325,4 +325,21 @@ describe('wildlife mapped habitat', () => {
     expect(town([park, lawn]).sample(250, 250, 0.2)?.kind).toBe('grass');
     expect(town([lawn, park]).sample(250, 250, 0.2)?.kind).toBe('park');
   });
+
+  it('reads cover classified from imagery only where nothing mapped names the ground', () => {
+    const scrub = { class: 'scrub', evidence: 'classified' as const, polygons: [square] };
+    const residential = { class: 'residential', polygons: [rectangle(0, 0, 0.25, 1)] };
+    const wood = { class: 'wood', polygons: [rectangle(0.5, 0.5, 0.75, 0.75)] };
+    for (const landcover of [
+      [scrub, residential, wood],
+      [residential, wood, scrub],
+    ]) {
+      const index = town(landcover);
+      // Unmapped ground is the classification's: no longer unknown and closed.
+      expect(index.sample(300, 120, 0.2)).toMatchObject({ kind: 'scrub', safe: true });
+      // A mapped yard and a mapped wood keep their own habitat, in either order.
+      expect(index.sample(50, 120, 0.2)?.kind).toBe('yard');
+      expect(index.sample(250, 250, 0.2)?.kind).toBe('forest');
+    }
+  });
 });

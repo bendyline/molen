@@ -52,6 +52,11 @@ interface Tile {
   runStart: Uint32Array;
   /** Each shape's kind (see KINDS). */
   kinds: Uint16Array;
+  /**
+   * 1 for land cover classified from imagery (`evidence: 'classified'`): it names only ground that
+   * nothing mapped names.
+   */
+  classified: Uint8Array;
   /** 1 for a polygon (its runs are rings), 0 for a line. */
   closed: Uint8Array;
   widths: Float64Array;
@@ -282,20 +287,32 @@ export class WildlifeHabitatTiles {
       closed: boolean;
       width: number;
       waterHeight?: number;
+      classified?: boolean;
     }[] = [];
-    const polygon = (kind: string, p: TerrainSemanticPolygon, waterHeight?: number): void => {
+    const polygon = (
+      kind: string,
+      p: TerrainSemanticPolygon,
+      waterHeight?: number,
+      classified?: boolean,
+    ): void => {
       sources.push({
         kind,
         rings: [p.outer, ...(p.holes ?? [])],
         closed: true,
         width: 0,
         ...(waterHeight !== undefined ? { waterHeight } : {}),
+        ...(classified ? { classified } : {}),
       });
     };
     for (const feature of tile.landcover)
       for (const p of feature.polygons) {
         const subtype = kindOf(feature.subclass ?? '');
-        polygon(subtype === 'unknown' ? kindOf(feature.class) : subtype, p);
+        polygon(
+          subtype === 'unknown' ? kindOf(feature.class) : subtype,
+          p,
+          undefined,
+          feature.evidence === 'classified',
+        );
       }
     for (const feature of tile.buildings)
       if ((feature.minHeight ?? 0) < 3) for (const p of feature.polygons) polygon('building', p);
@@ -346,6 +363,7 @@ export class WildlifeHabitatTiles {
       runs = new Uint32Array(runCount),
       runStart = new Uint32Array(n + 1),
       kinds = new Uint16Array(n),
+      classified = new Uint8Array(n),
       closed = new Uint8Array(n),
       widths = new Float64Array(n),
       bounds = new Float64Array(n * 4),
@@ -368,6 +386,7 @@ export class WildlifeHabitatTiles {
         runs[run++] = at;
       }
       kinds[shape] = kindCode(kind);
+      classified[shape] = sources[shape]?.classified ? 1 : 0;
       closed[shape] = polygon ? 1 : 0;
       widths[shape] = width;
       if (waterHeight !== undefined) {
@@ -423,6 +442,7 @@ export class WildlifeHabitatTiles {
       runs,
       runStart,
       kinds,
+      classified,
       closed,
       widths,
       bounds,
@@ -544,6 +564,7 @@ export class WildlifeHabitatTiles {
       if (known !== undefined) return known;
     }
     let kind = 'unknown',
+      kindClassified = false,
       blocked = false,
       road = false,
       water = false,
@@ -597,14 +618,16 @@ export class WildlifeHabitatTiles {
           if (distance <= margin + 1) blocked = true;
         } else if (distance === 0 && shapeKind === 'protected') protectedArea = true;
         // Among mapped habitats the last shape wins, but a yard only where nothing else is
-        // mapped: a park or a wood inside a residential area is drawn in either order.
-        else if (
-          distance === 0 &&
-          !water &&
-          shapeKind !== 'unknown' &&
-          (shapeKind !== YARD || kind === 'unknown')
-        )
-          kind = shapeKind;
+        // mapped: a park or a wood inside a residential area is drawn in either order. Cover
+        // classified from imagery names only ground nothing mapped names, a yard included.
+        else if (distance === 0 && !water && shapeKind !== 'unknown') {
+          const classified = tile.classified[shape] === 1;
+          const weaker = kind === 'unknown' || kindClassified;
+          if (classified ? weaker : shapeKind !== YARD || weaker) {
+            kind = shapeKind;
+            kindClassified = classified;
+          }
+        }
       }
     }
     const delta = Math.max(1, margin);

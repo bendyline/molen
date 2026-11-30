@@ -1,0 +1,178 @@
+{
+  "id": "attraction_fountain",
+  "assetId": "molen.worldgen.structure.attraction_fountain",
+  "title": "Tiered public fountain",
+  "category": "fountain",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Round public fountain about 10.6 m across: a dressed-stone basin wall 0.68 m high with a plain overhanging coping on a granite kerb, still blue-green water, a central carved pedestal carrying a 3.6 m lower bowl and a 2 m upper bowl, each spilling in sheets of white water (sixteen and ten) with the stone showing between them, and a small jet above the finial, about 4.1 m above the ground.",
+  "size": [
+    10.59,
+    4.81,
+    10.59
+  ],
+  "actualBounds": {
+    "min": [
+      -5.294382572174072,
+      -0.699999988079071,
+      -5.294382572174072
+    ],
+    "max": [
+      5.294382572174072,
+      4.110000133514404,
+      5.294382572174072
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground attachment plane Y=0 at the center of the basin; the granite footing reaches Y=-0.7 m so the basin stays seated on gentle slopes. Radially symmetric; +Z is nominal."
+  },
+  "scaleBasis": "Authored type values for a town-square tiered fountain: basin 10 m across the wall, water 0.48 m above the ground, bowls 3.6 m and 2 m across at 1.9 m and 3 m, jet tip near 4.1 m.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "kerb": "#b8b2a6",
+      "ashlar": "#d7cdb9",
+      "carved": "#e0d8c8",
+      "water": "#3b707c",
+      "spray": "#e2f0f2",
+      "falling": "#8fbcc6",
+      "foam": "#b4d3d9"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        2.4,
+        1.5
+      ],
+      "projection": "cylindrical"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.2,
+        1.2
+      ],
+      "projection": "cylindrical"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_fountain",
+    "footprint": [
+      10.59,
+      10.59
+    ],
+    "footprintBounds": [
+      [
+        -5.29,
+        -5.29
+      ],
+      [
+        5.29,
+        5.29
+      ]
+    ],
+    "height": 4.11,
+    "buriedDepth": 0.7,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        10.49,
+        10.49
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.6,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      22,
+      22
+    ],
+    "surface": "plaza",
+    "notes": "Its footprint is a 10.6 m circle; a paved override rectangle of 18–30 m gives it a square to stand in. Place it at scale 1 (scales of 0.7–1.3 keep it plausible, as a smaller or grander fountain). The water is an opaque, smooth local material: it does not move, splash or sound, and walkers meet the importer’s convex hull, not the basin."
+  },
+  "limitations": [
+    "Exterior type study only: the water is static and opaque (no animation, spray particles or transparency) and the basin has no drain, lighting or sculpture.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        16,
+        1.7,
+        25
+      ],
+      "lookAt": [
+        0,
+        1.6,
+        0
+      ]
+    },
+    {
+      "name": "tiers-and-streams",
+      "position": [
+        5.5,
+        2.6,
+        6.5
+      ],
+      "lookAt": [
+        0,
+        2.2,
+        0
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        1.5,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 2896,
+    "vertices": 5840,
+    "materials": 4,
+    "bytes": 247824,
+    "sha256": "sha256:bdc573fbdde26ff33bb7daab79a6b74d49753eb5ce2a651db0250624133ea7b9"
+  }
+}

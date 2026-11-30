@@ -10,23 +10,24 @@ import { ENTITY_TYPES } from './entity-types';
 const P51 = 'molen.entities.aircraft.p51d';
 const OH6 = 'molen.entities.aircraft.oh6';
 
-/** Flat ground at 12 m, a vehicles world, and aircraft sharing it. */
+/** Flat ground (at 12 m unless `ground` says otherwise), a vehicles world, and aircraft sharing it. */
 function setup(
   loadModel: () => Promise<THREE.Object3D> = async () => {
     throw new Error('no models in unit tests');
   },
+  ground: () => number = () => 12,
 ) {
   const root = new THREE.Group();
   const vehicles = new EarthVehicles({
     root,
-    sampleHeight: () => 12,
+    sampleHeight: () => ground(),
     loadModel: async () => new THREE.Group(),
     types: ENTITY_TYPES,
   });
   const aircraft = new EarthAircraft({
     world: vehicles.world,
     root,
-    sampleHeight: () => 12,
+    sampleHeight: () => ground(),
     loadModel,
     types: ENTITY_TYPES,
     vehicleEnvironment: vehicles.environment,
@@ -124,6 +125,31 @@ describe('earth aircraft', () => {
     // An airport stand's spawn loads its own and leaves the staged one for the pilot.
     aircraft.spawn(P51, { position: [0, 12, 0], heading: 0 }, { id: 'apron:a' });
     expect(aircraft.stage(P51)).toBe('ready');
+    aircraft.dispose();
+    vehicles.dispose();
+  });
+  it('keeps an airport stand’s aircraft whole while the ground under it streams in', async () => {
+    let ground = 12;
+    const loads: Array<(model: THREE.Object3D) => void> = [];
+    const { aircraft, vehicles, fly } = setup(
+      () => new Promise((resolve) => loads.push(resolve)),
+      () => ground,
+    );
+    const id = aircraft.spawn(P51, { position: [0, 12, 0], heading: 0 }, { id: 'apron:a' });
+    // Before its model arrives nothing seats it: finer terrain a metre higher, then pavement
+    // gone from under it, were a step and a fall the flight model took for a crash.
+    ground = 13;
+    fly(1);
+    ground = 11.5;
+    fly(1);
+    const state = vehicles.world.get(id, AircraftState);
+    expect(state?.crashed).toBe(false);
+    expect(state?.damage).toBeUndefined();
+    // Drawn, it stands on the ground as it is now.
+    loads[0]?.(new THREE.Group());
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    aircraft.render();
+    expect(aircraft.pose(id)?.position[1]).toBe(11.5);
     aircraft.dispose();
     vehicles.dispose();
   });

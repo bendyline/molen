@@ -2,12 +2,13 @@
 // the buildings and taxiways beside those aprons, into an ignored cache that
 // build-airport-aprons.mjs reads offline. Resumable: a query already cached is not asked again.
 //
-//   node packages/earth/scripts/fetch-airport-aprons.mjs [--ids SBBE,KSEA] [--limit N]
+//   node packages/earth/scripts/fetch-airport-aprons.mjs [--ids SBBE,KSEA] [--limit N] [--batch N]
 //
 // Two light queries per batch (bounding boxes only; area and `around` queries time out on the
 // public servers): aprons in a box round each airport's runways, then buildings and taxiways in
 // a box round each apron. OVERPASS_URLS (comma-separated) runs one request at a time per
-// endpoint. Airports with a hand-built layout (index.json `layouts`) are skipped.
+// endpoint. Airports with a hand-built layout (index.json `layouts`) are skipped. A batch that
+// keeps timing out goes through in smaller ones: `--ids <its airports> --batch 2`.
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -20,7 +21,6 @@ const ENDPOINTS = (
   ].join(',')
 ).split(',');
 const CACHE = resolve('.artifacts/airports/osm');
-const BATCH = 10;
 // Round the runways: terminal aprons sit inside this even at the largest airports. The build
 // keeps each apron for the nearest catalog airport.
 const MARGIN_M = 1500;
@@ -34,6 +34,7 @@ const flag = (name) => {
 };
 const only = flag('--ids')?.split(',');
 const limit = Number(flag('--limit') ?? Infinity);
+const BATCH = Number(flag('--batch') ?? 10);
 
 const index = JSON.parse(await readFile(resolve('content/earth/airports/index.json'), 'utf8'));
 const handBuilt = new Set();
@@ -198,7 +199,10 @@ async function worker(endpoint) {
       console.log(`batch ${job.n + 1} ${host}: ${String(error)} (failure ${failed})`);
       // Another server may be healthier: hand the batch back, up to six rounds.
       if (failed < 6) todo.push(job);
-      else console.log(`batch ${job.n + 1}: giving up; rerun to retry`);
+      else
+        console.log(
+          `batch ${job.n + 1}: giving up; rerun, or retry smaller: --ids ${ids.join(',')} --batch 2`,
+        );
       await wait(30_000 * Math.min(4, failed));
     }
   }

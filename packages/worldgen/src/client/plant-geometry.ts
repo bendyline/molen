@@ -816,6 +816,76 @@ function buildPlant(
       } else
         mesh.leaf(root, angle, reach, rise, r * (p.form === 'fan' ? 0.29 : 0.1), p.foliage, far);
     }
+  } else if (p.family === 'cactus' && p.form === 'candelabra') {
+    // Tree euphorbias: a short woody trunk holding a crown of upright succulent candles, inner
+    // ones taller, the crown as wide as the plant. `stemRadius` is the trunk's; candles are under
+    // half of it.
+    const R = p.stemRadius,
+      arm = R * 0.45,
+      top = h * 0.3;
+    // A tube, not a recorded stem: the cactus family collides as drawn.
+    mesh.tube(
+      far
+        ? [
+            [0, 0, 0],
+            [0, top, 0],
+          ]
+        : [
+            [0, 0, 0],
+            [0, top * 0.6, 0],
+            [0, top, 0],
+          ],
+      far ? [R, R * 0.8] : [R, R * 0.9, R * 0.8],
+      far ? 3 : medium ? 4 : 6,
+      p.bark,
+    );
+    const candles = far ? 3 : medium ? 4 : 8;
+    for (let i = 0; i < candles; i++) {
+      const angle = angleFor(i * 2.39996, i),
+        c = Math.cos(angle),
+        s = Math.sin(angle);
+      const share = (i * 0.618034) % 1;
+      const reach = r * (0.3 + 0.62 * share);
+      const end = vary(h * (1 - 0.22 * share), 0.06, i);
+      const at = (t: number, y: number): Point => [c * reach * t, y, s * reach * t];
+      mesh.tube(
+        far
+          ? [[0, top, 0], at(1, top + h * 0.12), at(1, end)]
+          : [
+              [0, top, 0],
+              at(0.6, top + h * 0.04),
+              at(1, top + h * 0.14),
+              at(1, end),
+              at(1, end + arm * 0.5),
+            ],
+        far ? [arm, arm, arm * 0.4] : [arm, arm, arm * 0.95, arm * 0.85, arm * 0.15],
+        far || medium ? 3 : 5,
+        p.foliage,
+      );
+    }
+  } else if (p.family === 'cactus' && p.form === 'clump') {
+    // Several columns from one base (Didiereaceae, organ-pipe and clumping euphorbias): each
+    // leaves the ground a little apart, leans out, then rises; heights differ by up to a third.
+    const R = p.stemRadius;
+    const columns = far ? 3 : medium ? 4 : 6;
+    for (let i = 0; i < columns; i++) {
+      const angle = angleFor(i * 2.39996, i),
+        c = Math.cos(angle),
+        s = Math.sin(angle);
+      const share = (i * 0.618034) % 1;
+      const top = vary(h * (1 - 0.32 * share), 0.05, i);
+      const foot = R * 0.8,
+        lean = (r - R) * (0.35 + 0.65 * share);
+      const at = (d: number, y: number): Point => [c * d, y, s * d];
+      mesh.tube(
+        far
+          ? [at(foot, 0), at(lean, top * 0.35), at(lean, top)]
+          : [at(foot, 0), at(lean, top * 0.3), at(lean, top * 0.95), at(lean, top)],
+        far ? [R, R * 0.9, R * 0.3] : [R, R * 0.95, R * 0.7, R * 0.1],
+        far ? 3 : medium ? 4 : 6,
+        p.foliage,
+      );
+    }
   } else if (p.family === 'cactus') {
     const radius = p.form === 'round' ? r : p.stemRadius;
     mesh.tube(
@@ -1094,6 +1164,26 @@ function buildPlant(
     const canopyHeight = h - base;
     const random = (stream: number, fallback: number): number =>
       seed ? unit01(seed, stream) : fallback % 1;
+    // A bottle trunk (baobabs, bottle trees, Pachypodium): swollen a third of the way up and still
+    // half its girth under the crown, where a plain trunk narrows to two fifths of it. Near, eight
+    // sides, as so wide a trunk shows its facets; far, the plain trunk's two rings and three sides.
+    const bottle = p.family === 'broadleaf' && p.form === 'bottle';
+    const stout = (): void => {
+      if (!bottle) {
+        trunk();
+        return;
+      }
+      const R = p.stemRadius;
+      const at = (t: number): Point => [trunkTop[0] * t, trunkTop[1] * t, 0];
+      const start = mesh.vertexCount;
+      mesh.stem(
+        far ? [[0, 0, 0], trunkTop] : [[0, 0, 0], at(0.3), at(0.7), trunkTop],
+        far ? [R, R * 0.62] : [R * 0.9, R, R * 0.8, R * 0.55],
+        far ? 3 : medium ? 4 : 8,
+        p.bark,
+      );
+      if (far) mesh.volume(start, at(0.5), [R, 1e6, R], 0.85);
+    };
     // Leaf cluster `i` of `count`: a golden-angle spiral from the crown top down its sides.
     const cluster = (i: number, count: number, coarse: boolean): Lobe & { angle: number } => {
       const t = count > 1 ? i / (count - 1) : 0;
@@ -1158,11 +1248,11 @@ function buildPlant(
           MASS_GAIN * HORIZON_GAIN,
         );
       } else {
-        trunk();
+        stout();
         mesh.hull(lobes, [p.lean * h, 0], 6, [0.1, 0.36, 0.64, 0.88], foliage, MASS_GAIN);
       }
     } else {
-      trunk();
+      stout();
       // Leaf clusters spread over the canopy's shell, each a few crossed leaf cards around one
       // point, so the silhouette breaks into sprigs of leaves; mangroves spend their medium
       // budget on prop roots and keep three clusters there. A solid core in the crown's own
@@ -1184,13 +1274,16 @@ function buildPlant(
       for (let i = 0; i < clusters; i++) {
         const { angle, x, y, z, reach, tall, tone } = cluster(i, clusters, medium);
         if (i < limbs) {
-          const branchBase = base * (0.55 + (i % 3) * 0.06);
+          // A bottle trunk's few thick limbs leave its top, a crown of stubs under sparse leaves.
+          const branchBase = base * (bottle ? 0.9 + (i % 3) * 0.04 : 0.55 + (i % 3) * 0.06);
           mesh.tube(
             [
-              [p.lean * h * 0.3, branchBase, 0],
+              [p.lean * h * (bottle ? 0.9 : 0.3), branchBase, 0],
               [x * 0.8, base + (y - base) * 0.7, z * 0.8],
             ],
-            [p.stemRadius * 0.48, p.stemRadius * 0.18],
+            bottle
+              ? [p.stemRadius * 0.42, p.stemRadius * 0.16]
+              : [p.stemRadius * 0.48, p.stemRadius * 0.18],
             medium ? 3 : 4,
             p.bark,
           );

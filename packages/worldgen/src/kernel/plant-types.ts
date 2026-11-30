@@ -28,7 +28,22 @@ export interface PlantPreset {
     | 'hedge'
     | 'rock'
     | 'crop';
-  form: 'round' | 'columnar' | 'umbrella' | 'feather' | 'fan' | 'branching' | 'paddle';
+  /**
+   * Silhouette within the family. `bottle` (broadleaf) swells the trunk: baobabs, bottle trees.
+   * `candelabra` (cactus family) is a short woody trunk under a crown of upright candles: tree
+   * euphorbias. `clump` (cactus family) is several columns from one base: Didiereaceae, organ pipes.
+   */
+  form:
+    | 'round'
+    | 'columnar'
+    | 'umbrella'
+    | 'feather'
+    | 'fan'
+    | 'branching'
+    | 'paddle'
+    | 'bottle'
+    | 'candelabra'
+    | 'clump';
   /** Mature silhouette bounds in meters; scatter supplies modest individual variation. */
   height: number;
   width: number;
@@ -126,7 +141,18 @@ export const plantPresetSchema: z.ZodType<PlantPreset> = z.strictObject({
     'rock',
     'crop',
   ]),
-  form: z.enum(['round', 'columnar', 'umbrella', 'feather', 'fan', 'branching', 'paddle']),
+  form: z.enum([
+    'round',
+    'columnar',
+    'umbrella',
+    'feather',
+    'fan',
+    'branching',
+    'paddle',
+    'bottle',
+    'candelabra',
+    'clump',
+  ]),
   height: z.number().min(0.1).max(100),
   width: z.number().min(0.1).max(60),
   crownBase: z.number().min(0).max(0.95),

@@ -1,0 +1,2655 @@
+{
+  "format": "molen/scene@3",
+  "name": "Ferris wheel",
+  "seed": "ferris-wheel-1",
+  "tickRate": 30,
+  "camera": { "mode": "fixed", "position": [20, 12, 34], "lookAt": [0, 11, 0] },
+  "entities": [
+    {
+      "id": "foundation",
+      "components": {
+        "transform": { "pos": [0, -5.05, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [24, 10, 12] },
+          "materialRef": "palette:#a9a59c",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "grounds",
+      "components": {
+        "transform": { "pos": [0, -0.01, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [23.8, 0.1, 11.8] },
+          "materialRef": "palette:#c9b98f",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "wheel-leg-0",
+      "components": {
+        "transform": { "pos": [-3.65, 6.5, -3], "rot": [0, 0, -0.235701, 0.971826] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.45, 15.025, 0.45] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "wheel-leg-1",
+      "components": {
+        "transform": { "pos": [-3.65, 6.5, 3], "rot": [0, 0, -0.235701, 0.971826] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.45, 15.025, 0.45] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "wheel-leg-2",
+      "components": {
+        "transform": { "pos": [3.65, 6.5, -3], "rot": [0, 0, 0.235701, 0.971826] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.45, 15.025, 0.45] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "wheel-leg-3",
+      "components": {
+        "transform": { "pos": [3.65, 6.5, 3], "rot": [0, 0, 0.235701, 0.971826] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.45, 15.025, 0.45] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "wheel-axle",
+      "components": {
+        "transform": { "pos": [0, 13, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1, 1, 6] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "wheel-hub",
+      "components": {
+        "transform": { "pos": [0, 13, 0], "rot": [0, 0, 0, 1] },
+        "cues": {
+          "loop": 1440,
+          "cues": [
+            {
+              "tick": 0,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0, 1],
+                    "to": [0, 0, 0.065403, 0.997859],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 30,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.065403, 0.997859],
+                    "to": [0, 0, 0.130526, 0.991445],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 60,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.130526, 0.991445],
+                    "to": [0, 0, 0.19509, 0.980785],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 90,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.19509, 0.980785],
+                    "to": [0, 0, 0.258819, 0.965926],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 120,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.258819, 0.965926],
+                    "to": [0, 0, 0.321439, 0.94693],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 150,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.321439, 0.94693],
+                    "to": [0, 0, 0.382683, 0.92388],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 180,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.382683, 0.92388],
+                    "to": [0, 0, 0.442289, 0.896873],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 210,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.442289, 0.896873],
+                    "to": [0, 0, 0.5, 0.866025],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 240,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.5, 0.866025],
+                    "to": [0, 0, 0.55557, 0.83147],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 270,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.55557, 0.83147],
+                    "to": [0, 0, 0.608761, 0.793353],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 300,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.608761, 0.793353],
+                    "to": [0, 0, 0.659346, 0.75184],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 330,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.659346, 0.75184],
+                    "to": [0, 0, 0.707107, 0.707107],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 360,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.707107, 0.707107],
+                    "to": [0, 0, 0.75184, 0.659346],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 390,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.75184, 0.659346],
+                    "to": [0, 0, 0.793353, 0.608761],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 420,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.793353, 0.608761],
+                    "to": [0, 0, 0.83147, 0.55557],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 450,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.83147, 0.55557],
+                    "to": [0, 0, 0.866025, 0.5],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 480,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.866025, 0.5],
+                    "to": [0, 0, 0.896873, 0.442289],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 510,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.896873, 0.442289],
+                    "to": [0, 0, 0.92388, 0.382683],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 540,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.92388, 0.382683],
+                    "to": [0, 0, 0.94693, 0.321439],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 570,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.94693, 0.321439],
+                    "to": [0, 0, 0.965926, 0.258819],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 600,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.965926, 0.258819],
+                    "to": [0, 0, 0.980785, 0.19509],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 630,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.980785, 0.19509],
+                    "to": [0, 0, 0.991445, 0.130526],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 660,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.991445, 0.130526],
+                    "to": [0, 0, 0.997859, 0.065403],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 690,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.997859, 0.065403],
+                    "to": [0, 0, 1, 0],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 720,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 1, 0],
+                    "to": [0, 0, 0.997859, -0.065403],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 750,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.997859, -0.065403],
+                    "to": [0, 0, 0.991445, -0.130526],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 780,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.991445, -0.130526],
+                    "to": [0, 0, 0.980785, -0.19509],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 810,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.980785, -0.19509],
+                    "to": [0, 0, 0.965926, -0.258819],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 840,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.965926, -0.258819],
+                    "to": [0, 0, 0.94693, -0.321439],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 870,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.94693, -0.321439],
+                    "to": [0, 0, 0.92388, -0.382683],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 900,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.92388, -0.382683],
+                    "to": [0, 0, 0.896873, -0.442289],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 930,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.896873, -0.442289],
+                    "to": [0, 0, 0.866025, -0.5],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 960,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.866025, -0.5],
+                    "to": [0, 0, 0.83147, -0.55557],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 990,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.83147, -0.55557],
+                    "to": [0, 0, 0.793353, -0.608761],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1020,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.793353, -0.608761],
+                    "to": [0, 0, 0.75184, -0.659346],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1050,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.75184, -0.659346],
+                    "to": [0, 0, 0.707107, -0.707107],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1080,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.707107, -0.707107],
+                    "to": [0, 0, 0.659346, -0.75184],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1110,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.659346, -0.75184],
+                    "to": [0, 0, 0.608761, -0.793353],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1140,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.608761, -0.793353],
+                    "to": [0, 0, 0.55557, -0.83147],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1170,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.55557, -0.83147],
+                    "to": [0, 0, 0.5, -0.866025],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1200,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.5, -0.866025],
+                    "to": [0, 0, 0.442289, -0.896873],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1230,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.442289, -0.896873],
+                    "to": [0, 0, 0.382683, -0.92388],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1260,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.382683, -0.92388],
+                    "to": [0, 0, 0.321439, -0.94693],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1290,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.321439, -0.94693],
+                    "to": [0, 0, 0.258819, -0.965926],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1320,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.258819, -0.965926],
+                    "to": [0, 0, 0.19509, -0.980785],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1350,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.19509, -0.980785],
+                    "to": [0, 0, 0.130526, -0.991445],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1380,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.130526, -0.991445],
+                    "to": [0, 0, 0.065403, -0.997859],
+                    "ticks": 30
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 1410,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0.065403, -0.997859],
+                    "to": [0, 0, 0, -1],
+                    "ticks": 30
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spoke-0",
+      "components": {
+        "transform": { "pos": [5.25, 13, 0], "rot": [0, 0, -0.707107, 0.707107] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [5.25, 0, 0], "rot": [0, 0, -0.707107, 0.707107] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-0",
+      "components": {
+        "transform": { "pos": [9.7945, 15.6244, 0], "rot": [0, 0, 0.793353, 0.608761] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [9.7945, 2.6244, 0], "rot": [0, 0, 0.793353, 0.608761] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "spoke-1",
+      "components": {
+        "transform": { "pos": [4.5466, 15.625, 0], "rot": [0, 0, -0.5, 0.866025] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [4.5466, 2.625, 0], "rot": [0, 0, -0.5, 0.866025] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-1",
+      "components": {
+        "transform": { "pos": [7.1701, 20.1701, 0], "rot": [0, 0, 0.92388, 0.382683] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [7.1701, 7.1701, 0], "rot": [0, 0, 0.92388, 0.382683] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "spoke-2",
+      "components": {
+        "transform": { "pos": [2.625, 17.5466, 0], "rot": [0, 0, -0.258819, 0.965926] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [2.625, 4.5466, 0], "rot": [0, 0, -0.258819, 0.965926] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-2",
+      "components": {
+        "transform": { "pos": [2.6244, 22.7945, 0], "rot": [0, 0, 0.991445, 0.130526] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [2.6244, 9.7945, 0], "rot": [0, 0, 0.991445, 0.130526] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "spoke-3",
+      "components": {
+        "transform": { "pos": [0, 18.25, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [0, 5.25, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-3",
+      "components": {
+        "transform": { "pos": [-2.6244, 22.7945, 0], "rot": [0, 0, 0.991445, -0.130526] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [-2.6244, 9.7945, 0], "rot": [0, 0, 0.991445, -0.130526] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "spoke-4",
+      "components": {
+        "transform": { "pos": [-2.625, 17.5466, 0], "rot": [0, 0, 0.258819, 0.965926] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [-2.625, 4.5466, 0], "rot": [0, 0, 0.258819, 0.965926] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-4",
+      "components": {
+        "transform": { "pos": [-7.1701, 20.1701, 0], "rot": [0, 0, 0.92388, -0.382683] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [-7.1701, 7.1701, 0], "rot": [0, 0, 0.92388, -0.382683] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "spoke-5",
+      "components": {
+        "transform": { "pos": [-4.5466, 15.625, 0], "rot": [0, 0, 0.5, 0.866025] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [-4.5466, 2.625, 0], "rot": [0, 0, 0.5, 0.866025] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-5",
+      "components": {
+        "transform": { "pos": [-9.7945, 15.6244, 0], "rot": [0, 0, 0.793353, -0.608761] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [-9.7945, 2.6244, 0], "rot": [0, 0, 0.793353, -0.608761] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "spoke-6",
+      "components": {
+        "transform": { "pos": [-5.25, 13, 0], "rot": [0, 0, 0.707107, 0.707107] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [-5.25, 0, 0], "rot": [0, 0, 0.707107, 0.707107] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-6",
+      "components": {
+        "transform": { "pos": [-9.7945, 10.3756, 0], "rot": [0, 0, 0.608761, -0.793353] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [-9.7945, -2.6244, 0], "rot": [0, 0, 0.608761, -0.793353] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "spoke-7",
+      "components": {
+        "transform": { "pos": [-4.5466, 10.375, 0], "rot": [0, 0, 0.866025, 0.5] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [-4.5466, -2.625, 0], "rot": [0, 0, 0.866025, 0.5] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-7",
+      "components": {
+        "transform": { "pos": [-7.1701, 5.8299, 0], "rot": [0, 0, 0.382683, -0.92388] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [-7.1701, -7.1701, 0], "rot": [0, 0, 0.382683, -0.92388] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "spoke-8",
+      "components": {
+        "transform": { "pos": [-2.625, 8.4534, 0], "rot": [0, 0, 0.965926, 0.258819] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [-2.625, -4.5466, 0], "rot": [0, 0, 0.965926, 0.258819] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-8",
+      "components": {
+        "transform": { "pos": [-2.6244, 3.2055, 0], "rot": [0, 0, 0.130526, -0.991445] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [-2.6244, -9.7945, 0], "rot": [0, 0, 0.130526, -0.991445] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "spoke-9",
+      "components": {
+        "transform": { "pos": [0, 7.75, 0], "rot": [0, 0, 1, 0] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [0, -5.25, 0], "rot": [0, 0, 1, 0] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-9",
+      "components": {
+        "transform": { "pos": [2.6244, 3.2055, 0], "rot": [0, 0, -0.130526, -0.991445] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [2.6244, -9.7945, 0], "rot": [0, 0, -0.130526, -0.991445] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "spoke-10",
+      "components": {
+        "transform": { "pos": [2.625, 8.4534, 0], "rot": [0, 0, 0.965926, -0.258819] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [2.625, -4.5466, 0], "rot": [0, 0, 0.965926, -0.258819] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-10",
+      "components": {
+        "transform": { "pos": [7.1701, 5.8299, 0], "rot": [0, 0, -0.382683, -0.92388] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [7.1701, -7.1701, 0], "rot": [0, 0, -0.382683, -0.92388] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "spoke-11",
+      "components": {
+        "transform": { "pos": [4.5466, 10.375, 0], "rot": [0, 0, 0.866025, -0.5] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [4.5466, -2.625, 0], "rot": [0, 0, 0.866025, -0.5] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.2, 10.5, 0.2] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rim-11",
+      "components": {
+        "transform": { "pos": [9.7945, 10.3756, 0], "rot": [0, 0, -0.608761, -0.793353] },
+        "parent": { "id": "wheel-hub" },
+        "localTransform": { "pos": [9.7945, -2.6244, 0], "rot": [0, 0, -0.608761, -0.793353] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [5.5, 0.25, 0.25] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-0",
+      "components": {
+        "transform": { "pos": [10.5, 12.3, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0],
+            [9.0933, 17.55, 0],
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0],
+            [5.25, 21.3933, 0],
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0],
+            [0, 22.8, 0],
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0],
+            [-5.25, 21.3933, 0],
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0],
+            [-9.0933, 17.55, 0],
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0],
+            [-10.5, 12.3, 0],
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0],
+            [-9.0933, 7.05, 0],
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0],
+            [-5.25, 3.2067, 0],
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0],
+            [0, 1.8, 0],
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0],
+            [5.25, 3.2067, 0],
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0],
+            [9.0933, 7.05, 0],
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-0",
+      "components": {
+        "transform": { "pos": [10.5, 14.4, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-0" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-0-0",
+      "components": {
+        "transform": { "pos": [9.4, 13.4, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-0" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-0-1",
+      "components": {
+        "transform": { "pos": [11.6, 13.4, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-0" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-0",
+      "components": {
+        "transform": { "pos": [10.5, 12.9, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-0" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#5c8a9a",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "gondola-1",
+      "components": {
+        "transform": { "pos": [9.0933, 17.55, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0],
+            [5.25, 21.3933, 0],
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0],
+            [0, 22.8, 0],
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0],
+            [-5.25, 21.3933, 0],
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0],
+            [-9.0933, 17.55, 0],
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0],
+            [-10.5, 12.3, 0],
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0],
+            [-9.0933, 7.05, 0],
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0],
+            [-5.25, 3.2067, 0],
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0],
+            [0, 1.8, 0],
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0],
+            [5.25, 3.2067, 0],
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0],
+            [9.0933, 7.05, 0],
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0],
+            [10.5, 12.3, 0],
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-1",
+      "components": {
+        "transform": { "pos": [9.0933, 19.65, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-1" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-1-0",
+      "components": {
+        "transform": { "pos": [7.9933, 18.65, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-1" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-1-1",
+      "components": {
+        "transform": { "pos": [10.1933, 18.65, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-1" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-1",
+      "components": {
+        "transform": { "pos": [9.0933, 18.15, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-1" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#d3ae59",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "gondola-2",
+      "components": {
+        "transform": { "pos": [5.25, 21.3933, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0],
+            [0, 22.8, 0],
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0],
+            [-5.25, 21.3933, 0],
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0],
+            [-9.0933, 17.55, 0],
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0],
+            [-10.5, 12.3, 0],
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0],
+            [-9.0933, 7.05, 0],
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0],
+            [-5.25, 3.2067, 0],
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0],
+            [0, 1.8, 0],
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0],
+            [5.25, 3.2067, 0],
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0],
+            [9.0933, 7.05, 0],
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0],
+            [10.5, 12.3, 0],
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0],
+            [9.0933, 17.55, 0],
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-2",
+      "components": {
+        "transform": { "pos": [5.25, 23.4933, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-2" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-2-0",
+      "components": {
+        "transform": { "pos": [4.15, 22.4933, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-2" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-2-1",
+      "components": {
+        "transform": { "pos": [6.35, 22.4933, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-2" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-2",
+      "components": {
+        "transform": { "pos": [5.25, 21.9933, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-2" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#92a577",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "gondola-3",
+      "components": {
+        "transform": { "pos": [0, 22.8, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0],
+            [-5.25, 21.3933, 0],
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0],
+            [-9.0933, 17.55, 0],
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0],
+            [-10.5, 12.3, 0],
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0],
+            [-9.0933, 7.05, 0],
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0],
+            [-5.25, 3.2067, 0],
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0],
+            [0, 1.8, 0],
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0],
+            [5.25, 3.2067, 0],
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0],
+            [9.0933, 7.05, 0],
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0],
+            [10.5, 12.3, 0],
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0],
+            [9.0933, 17.55, 0],
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0],
+            [5.25, 21.3933, 0],
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-3",
+      "components": {
+        "transform": { "pos": [0, 24.9, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-3" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-3-0",
+      "components": {
+        "transform": { "pos": [-1.1, 23.9, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-3" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-3-1",
+      "components": {
+        "transform": { "pos": [1.1, 23.9, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-3" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-3",
+      "components": {
+        "transform": { "pos": [0, 23.4, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-3" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#a95e50",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "gondola-4",
+      "components": {
+        "transform": { "pos": [-5.25, 21.3933, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0],
+            [-9.0933, 17.55, 0],
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0],
+            [-10.5, 12.3, 0],
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0],
+            [-9.0933, 7.05, 0],
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0],
+            [-5.25, 3.2067, 0],
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0],
+            [0, 1.8, 0],
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0],
+            [5.25, 3.2067, 0],
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0],
+            [9.0933, 7.05, 0],
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0],
+            [10.5, 12.3, 0],
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0],
+            [9.0933, 17.55, 0],
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0],
+            [5.25, 21.3933, 0],
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0],
+            [0, 22.8, 0],
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-4",
+      "components": {
+        "transform": { "pos": [-5.25, 23.4933, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-4" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-4-0",
+      "components": {
+        "transform": { "pos": [-6.35, 22.4933, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-4" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-4-1",
+      "components": {
+        "transform": { "pos": [-4.15, 22.4933, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-4" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-4",
+      "components": {
+        "transform": { "pos": [-5.25, 21.9933, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-4" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#5c8a9a",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "gondola-5",
+      "components": {
+        "transform": { "pos": [-9.0933, 17.55, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0],
+            [-10.5, 12.3, 0],
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0],
+            [-9.0933, 7.05, 0],
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0],
+            [-5.25, 3.2067, 0],
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0],
+            [0, 1.8, 0],
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0],
+            [5.25, 3.2067, 0],
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0],
+            [9.0933, 7.05, 0],
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0],
+            [10.5, 12.3, 0],
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0],
+            [9.0933, 17.55, 0],
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0],
+            [5.25, 21.3933, 0],
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0],
+            [0, 22.8, 0],
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0],
+            [-5.25, 21.3933, 0],
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-5",
+      "components": {
+        "transform": { "pos": [-9.0933, 19.65, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-5" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-5-0",
+      "components": {
+        "transform": { "pos": [-10.1933, 18.65, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-5" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-5-1",
+      "components": {
+        "transform": { "pos": [-7.9933, 18.65, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-5" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-5",
+      "components": {
+        "transform": { "pos": [-9.0933, 18.15, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-5" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#d3ae59",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "gondola-6",
+      "components": {
+        "transform": { "pos": [-10.5, 12.3, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0],
+            [-9.0933, 7.05, 0],
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0],
+            [-5.25, 3.2067, 0],
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0],
+            [0, 1.8, 0],
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0],
+            [5.25, 3.2067, 0],
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0],
+            [9.0933, 7.05, 0],
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0],
+            [10.5, 12.3, 0],
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0],
+            [9.0933, 17.55, 0],
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0],
+            [5.25, 21.3933, 0],
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0],
+            [0, 22.8, 0],
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0],
+            [-5.25, 21.3933, 0],
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0],
+            [-9.0933, 17.55, 0],
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-6",
+      "components": {
+        "transform": { "pos": [-10.5, 14.4, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-6" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-6-0",
+      "components": {
+        "transform": { "pos": [-11.6, 13.4, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-6" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-6-1",
+      "components": {
+        "transform": { "pos": [-9.4, 13.4, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-6" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-6",
+      "components": {
+        "transform": { "pos": [-10.5, 12.9, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-6" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#92a577",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "gondola-7",
+      "components": {
+        "transform": { "pos": [-9.0933, 7.05, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0],
+            [-5.25, 3.2067, 0],
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0],
+            [0, 1.8, 0],
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0],
+            [5.25, 3.2067, 0],
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0],
+            [9.0933, 7.05, 0],
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0],
+            [10.5, 12.3, 0],
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0],
+            [9.0933, 17.55, 0],
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0],
+            [5.25, 21.3933, 0],
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0],
+            [0, 22.8, 0],
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0],
+            [-5.25, 21.3933, 0],
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0],
+            [-9.0933, 17.55, 0],
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0],
+            [-10.5, 12.3, 0],
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-7",
+      "components": {
+        "transform": { "pos": [-9.0933, 9.15, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-7" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-7-0",
+      "components": {
+        "transform": { "pos": [-10.1933, 8.15, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-7" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-7-1",
+      "components": {
+        "transform": { "pos": [-7.9933, 8.15, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-7" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-7",
+      "components": {
+        "transform": { "pos": [-9.0933, 7.65, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-7" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#a95e50",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "gondola-8",
+      "components": {
+        "transform": { "pos": [-5.25, 3.2067, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0],
+            [0, 1.8, 0],
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0],
+            [5.25, 3.2067, 0],
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0],
+            [9.0933, 7.05, 0],
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0],
+            [10.5, 12.3, 0],
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0],
+            [9.0933, 17.55, 0],
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0],
+            [5.25, 21.3933, 0],
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0],
+            [0, 22.8, 0],
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0],
+            [-5.25, 21.3933, 0],
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0],
+            [-9.0933, 17.55, 0],
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0],
+            [-10.5, 12.3, 0],
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0],
+            [-9.0933, 7.05, 0],
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-8",
+      "components": {
+        "transform": { "pos": [-5.25, 5.3067, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-8" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-8-0",
+      "components": {
+        "transform": { "pos": [-6.35, 4.3067, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-8" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-8-1",
+      "components": {
+        "transform": { "pos": [-4.15, 4.3067, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-8" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-8",
+      "components": {
+        "transform": { "pos": [-5.25, 3.8067, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-8" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#5c8a9a",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "gondola-9",
+      "components": {
+        "transform": { "pos": [0, 1.8, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0],
+            [5.25, 3.2067, 0],
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0],
+            [9.0933, 7.05, 0],
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0],
+            [10.5, 12.3, 0],
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0],
+            [9.0933, 17.55, 0],
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0],
+            [5.25, 21.3933, 0],
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0],
+            [0, 22.8, 0],
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0],
+            [-5.25, 21.3933, 0],
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0],
+            [-9.0933, 17.55, 0],
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0],
+            [-10.5, 12.3, 0],
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0],
+            [-9.0933, 7.05, 0],
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0],
+            [-5.25, 3.2067, 0],
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-9",
+      "components": {
+        "transform": { "pos": [0, 3.9, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-9" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-9-0",
+      "components": {
+        "transform": { "pos": [-1.1, 2.9, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-9" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-9-1",
+      "components": {
+        "transform": { "pos": [1.1, 2.9, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-9" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-9",
+      "components": {
+        "transform": { "pos": [0, 2.4, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-9" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#d3ae59",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "gondola-10",
+      "components": {
+        "transform": { "pos": [5.25, 3.2067, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0],
+            [9.0933, 7.05, 0],
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0],
+            [10.5, 12.3, 0],
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0],
+            [9.0933, 17.55, 0],
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0],
+            [5.25, 21.3933, 0],
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0],
+            [0, 22.8, 0],
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0],
+            [-5.25, 21.3933, 0],
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0],
+            [-9.0933, 17.55, 0],
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0],
+            [-10.5, 12.3, 0],
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0],
+            [-9.0933, 7.05, 0],
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0],
+            [-5.25, 3.2067, 0],
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0],
+            [0, 1.8, 0],
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-10",
+      "components": {
+        "transform": { "pos": [5.25, 5.3067, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-10" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-10-0",
+      "components": {
+        "transform": { "pos": [4.15, 4.3067, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-10" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-10-1",
+      "components": {
+        "transform": { "pos": [6.35, 4.3067, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-10" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-10",
+      "components": {
+        "transform": { "pos": [5.25, 3.8067, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-10" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#92a577",
+            "bottom": "#53677b",
+            "skin": "#d7a880",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "gondola-11",
+      "components": {
+        "transform": { "pos": [9.0933, 7.05, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.5, 1.2, 2.4] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "path": {
+          "points": [
+            [9.8668, 8.7088, 0],
+            [10.3405, 10.4767, 0],
+            [10.5, 12.3, 0],
+            [10.3405, 14.1233, 0],
+            [9.8668, 15.8912, 0],
+            [9.0933, 17.55, 0],
+            [8.0435, 19.0493, 0],
+            [6.7493, 20.3435, 0],
+            [5.25, 21.3933, 0],
+            [3.5912, 22.1668, 0],
+            [1.8233, 22.6405, 0],
+            [0, 22.8, 0],
+            [-1.8233, 22.6405, 0],
+            [-3.5912, 22.1668, 0],
+            [-5.25, 21.3933, 0],
+            [-6.7493, 20.3435, 0],
+            [-8.0435, 19.0493, 0],
+            [-9.0933, 17.55, 0],
+            [-9.8668, 15.8912, 0],
+            [-10.3405, 14.1233, 0],
+            [-10.5, 12.3, 0],
+            [-10.3405, 10.4767, 0],
+            [-9.8668, 8.7088, 0],
+            [-9.0933, 7.05, 0],
+            [-8.0435, 5.5507, 0],
+            [-6.7493, 4.2565, 0],
+            [-5.25, 3.2067, 0],
+            [-3.5912, 2.4332, 0],
+            [-1.8233, 1.9595, 0],
+            [0, 1.8, 0],
+            [1.8233, 1.9595, 0],
+            [3.5912, 2.4332, 0],
+            [5.25, 3.2067, 0],
+            [6.7493, 4.2565, 0],
+            [8.0435, 5.5507, 0]
+          ],
+          "ticks": 1440,
+          "loop": "loop"
+        }
+      }
+    },
+    {
+      "id": "canopy-11",
+      "components": {
+        "transform": { "pos": [9.0933, 9.15, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-11" },
+        "localTransform": { "pos": [0, 2.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2.8, 0.18, 2.7] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-11-0",
+      "components": {
+        "transform": { "pos": [7.9933, 8.15, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-11" },
+        "localTransform": { "pos": [-1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "gondola-post-11-1",
+      "components": {
+        "transform": { "pos": [10.1933, 8.15, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-11" },
+        "localTransform": { "pos": [1.1, 1.1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.09, 2.1, 0.09] },
+          "materialRef": "palette:#b8bfc4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "rider-11",
+      "components": {
+        "transform": { "pos": [9.0933, 7.65, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "gondola-11" },
+        "localTransform": { "pos": [0, 0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#a95e50",
+            "bottom": "#53677b",
+            "skin": "#d7a880",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    }
+  ]
+}

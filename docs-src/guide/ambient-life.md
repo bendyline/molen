@@ -528,7 +528,7 @@ boats under way within 700 m as their content model's hull and deck (interior an
 off, a moored sailboat's sail furled, the livery's paint as an instance colour), the rest as a
 proxy of about a hundred triangles. Quality tiers cap moored boats drawn at
 0/300/600/900/1400/2000, of them as models 0/24/48/96/144/200, and boats under way at
-0/3/5/8/12/16 (`mooredBoats`, `mooredBoatModels` and `cruisingBoats` in the tier's `ambient`).
+0/1/2/3/4/5 (`mooredBoats`, `mooredBoatModels` and `cruisingBoats` in the tier's `ambient`).
 `ambient: { boats: false }` turns them off with the ferries; World Explorer accepts `?boats=0`.
 `stats().harbors` reports berths, boats drawn and boats under way.
 

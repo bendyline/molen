@@ -56,6 +56,14 @@ function placements(
         ...(model.scale !== undefined ? { scale: [...model.scale] } : {}),
         datum: 'terrain',
         ...(model.elevation !== 0 ? { elevation: model.elevation } : {}),
+        ...(model.ground !== undefined
+          ? {
+              groundFit: {
+                footprint: [model.ground.footprint[0], model.ground.footprint[1]],
+                fit: model.ground.fit,
+              },
+            }
+          : {}),
         minLevel:
           model.minLevel ??
           (catalog

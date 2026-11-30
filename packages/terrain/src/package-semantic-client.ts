@@ -11,7 +11,11 @@ import { createAgricultureTileEnricher } from './agriculture-client';
 import { withoutTerrainBridgeOutlines } from './bridge-outlines';
 import { withPlausibleTerrainBuildingHeights } from './building-heights';
 import { createBuiltUpTileEnricher } from './built-up-client';
-import { createProtomapsTerrainMvtDecoder } from './mvt-semantic-decoder';
+import { createClassifiedCoverTileEnricher } from './classified-cover';
+import {
+  createProtomapsTerrainMvtDecoder,
+  PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL,
+} from './mvt-semantic-decoder';
 import {
   createTerrainPackageCombinedSemanticSource,
   type OpenTerrainPackageSemantics,
@@ -123,6 +127,16 @@ export interface CreateTerrainPackageSemanticLayersOptions
   /** Carry broad landcover and bounded building massing into distant terrain tiles.
    * Custom renderers must bound their work at these coarser levels. Default false. */
   distantCoverage?: boolean;
+  /**
+   * Give land-classification tiles finer than the sidecar's imagery classification that
+   * classification beneath their own land use, so ground nobody mapped is still scrub, forest or
+   * grassland where the coarse tiles say so (classified-cover.ts). On by default for
+   * `protomaps-basemap@1` land cover, from `PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL`; `level`
+   * names another sidecar's classified level, `classes` what comes down, `false` turns it off.
+   * Human-feature tiles never get it: building infill would read a kilometer-scale polygon over a
+   * village as ground to keep clear.
+   */
+  classifiedCover?: false | { level?: number; classes?: readonly string[] };
 }
 
 export interface TerrainPackageSemanticLayers {
@@ -201,6 +215,7 @@ export async function createTerrainPackageSemanticLayers(
     streetFit = true,
     admission,
     distantCoverage = false,
+    classifiedCover,
     ...unadmitted
   } = options;
   const openOptions: OpenTerrainPackageSemanticsOptions =
@@ -345,20 +360,41 @@ export async function createTerrainPackageSemanticLayers(
   // building height nothing built could have (a house near Pecatu mapped with 211 storeys) is
   // set aside on the same tiles, so the building is drawn as tall as an unmeasured one.
   const tilePyramid = terrainPyramidDescriptorFromPackage(pkg);
+  const prepare = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
+    enrichAgriculture({
+      load: async (address, signal) => {
+        const tile = await source.load(address, signal);
+        if (tile === undefined) return undefined;
+        const size = terrainPyramidTileSize(tilePyramid, address.level);
+        return withPlausibleTerrainBuildingHeights(withoutTerrainBridgeOutlines(tile, size), size);
+      },
+    });
   const enrich = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
-    enrichBuiltUp(
-      enrichAgriculture({
-        load: async (address, signal) => {
-          const tile = await source.load(address, signal);
-          if (tile === undefined) return undefined;
-          const size = terrainPyramidTileSize(tilePyramid, address.level);
-          return withPlausibleTerrainBuildingHeights(
-            withoutTerrainBridgeOutlines(tile, size),
-            size,
-          );
-        },
-      }),
-    );
+    enrichBuiltUp(prepare(source));
+  // Imagery-classified cover goes beneath everything else a classification tile holds, retrieved
+  // agriculture cells included (they are finer evidence), so it is joined after them.
+  const classifiedLevel =
+    classifiedCover === false || semantics.landcover === undefined
+      ? undefined
+      : (classifiedCover?.level ??
+        (pkg.landcover?.encoding === 'mvt' && pkg.landcover.profile === 'protomaps-basemap@1'
+          ? PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL
+          : undefined));
+  const enrichClassified =
+    classifiedLevel !== undefined &&
+    semantics.landcover !== undefined &&
+    classifiedLevel >= semantics.landcover.minLevel &&
+    classifiedLevel <= semantics.landcover.maxLevel
+      ? createClassifiedCoverTileEnricher<TerrainPackageSemanticSource>(
+          semantics.landcover.source,
+          {
+            level: classifiedLevel,
+            ...(classifiedCover !== false && classifiedCover?.classes !== undefined
+              ? { classes: classifiedCover.classes }
+              : {}),
+          },
+        )
+      : (source: TerrainPackageSemanticSource) => source;
   if (semantics.landcover !== undefined) {
     const style = landcoverLayer ?? {};
     const landSource = landcoverSource as TerrainPackageSemanticSource;
@@ -382,7 +418,7 @@ export async function createTerrainPackageSemanticLayers(
       createTerrainSemanticPyramidLayer({
         id: style.id ?? 'land-classification',
         category: 'classification',
-        source: enrich(classificationSource),
+        source: enrichBuiltUp(enrichClassified(prepare(classificationSource))),
         renderer:
           style.renderer ??
           createDefaultTerrainSemanticRenderer({

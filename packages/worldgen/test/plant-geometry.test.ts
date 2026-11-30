@@ -180,6 +180,73 @@ describe('regional procedural plants', () => {
     expect(trees).toBeGreaterThan(600);
   }, 30_000);
 
+  it('swells bottle trunks, holds candelabra candles over a trunk and clumps columns', () => {
+    const preset = (name: string) => {
+      const found = plants.find((p) => p.id === `molen.ecology.plant.${name}`);
+      if (found === undefined) throw new Error(`no ${name}`);
+      return found;
+    };
+    // Widest horizontal reach of the vertices between two heights, as fractions of the height.
+    const reach = (g: THREE.BufferGeometry, h: number, from: number, to: number): number => {
+      const positions = g.getAttribute('position');
+      let widest = 0;
+      for (let i = 0; i < positions.count; i++) {
+        const y = positions.getY(i) / h;
+        if (y >= from && y <= to)
+          widest = Math.max(widest, Math.hypot(positions.getX(i), positions.getZ(i)));
+      }
+      return widest;
+    };
+    // Half the band's width, wherever a lean has carried it.
+    const girth = (g: THREE.BufferGeometry, h: number, from: number, to: number): number => {
+      const positions = g.getAttribute('position');
+      const box = new THREE.Box3();
+      for (let i = 0; i < positions.count; i++) {
+        const y = positions.getY(i) / h;
+        if (y >= from && y <= to)
+          box.expandByPoint(new THREE.Vector3().fromBufferAttribute(positions, i));
+      }
+      return box.isEmpty() ? 0 : Math.max(box.max.x - box.min.x, box.max.z - box.min.z) / 2;
+    };
+    // A baobab's trunk is widest a third of the way up and still stout under the crown; a plain
+    // broadleaf's narrows all the way.
+    for (const [name, swollen] of [
+      ['baobab', true],
+      ['bottle_baobab', true],
+      ['acacia', false],
+    ] as const) {
+      const p = preset(name);
+      const trunk = createPlantModel(p, false).trunk;
+      if (trunk === undefined) throw new Error(`${name}: no trunk`);
+      // The trunk's rings: at its foot, in its lower half and toward the crown.
+      const top = p.crownBase;
+      const low = girth(trunk, p.height, 0, 0.02);
+      const belly = girth(trunk, p.height, top * 0.05, top * 0.6);
+      const neck = girth(trunk, p.height, top * 0.62, top * 1.2);
+      expect(belly > low, name).toBe(swollen);
+      if (swollen) expect(neck / belly, name).toBeGreaterThan(0.5);
+      trunk.dispose();
+    }
+    // A candelabra euphorbia: below its candles, only the trunk; above, candles across the crown.
+    const euphorbia = preset('tree_euphorbia');
+    for (const detail of [false, true, 'distant'] as const) {
+      const g = createPlantGeometry(euphorbia, detail);
+      const half = euphorbia.width / 2;
+      expect(reach(g, euphorbia.height, 0.02, 0.25), `${detail}`).toBeLessThan(half * 0.3);
+      expect(reach(g, euphorbia.height, 0.5, 1), `${detail}`).toBeGreaterThan(half * 0.7);
+      g.dispose();
+    }
+    // An octopus tree: columns leave the ground close together and stand apart above.
+    const octopus = preset('octopus_tree');
+    for (const detail of [false, true, 'distant'] as const) {
+      const g = createPlantGeometry(octopus, detail);
+      const half = octopus.width / 2;
+      expect(reach(g, octopus.height, 0, 0.03), `${detail}`).toBeLessThan(half * 0.45);
+      expect(reach(g, octopus.height, 0.25, 1), `${detail}`).toBeGreaterThan(half * 0.6);
+      g.dispose();
+    }
+  });
+
   it('draws a far broadleaf crown round the near crown, on its trunk', () => {
     const tree = catalog.plants.find(
       (plant) => plant.id === 'molen.ecology.plant.maple' && plant.family === 'broadleaf',

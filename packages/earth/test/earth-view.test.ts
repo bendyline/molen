@@ -14,7 +14,11 @@ import { mapOverridePoint } from '@bendyline/molen-worldgen-earth/kernel';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { EarthContent } from '../src/client/content';
 import type { EarthFrame } from '../src/client/earth-view';
-import type { EarthOverride } from '../src/client/overrides';
+import {
+  EARTH_OVERRIDE_FEATURES,
+  type EarthOverride,
+  validateEarthOverride,
+} from '../src/client/overrides';
 import { ENTITY_TYPES } from './entity-types';
 import { nextTimerTurn } from './view-harness';
 
@@ -1655,6 +1659,177 @@ describe('mountEarthView overrides', () => {
     expect(viewerState.frames).toBe(frames);
   });
 
+  it('skips overrides it cannot place when asked to, reporting each, and checks one on request', async () => {
+    const first = lot();
+    const bad = lot({ id: 'bad', minLevel: 99 });
+    const again = lot({ surface: 'paved' });
+    expect(validateEarthOverride(first)).toEqual({ ok: true });
+    const refused = validateEarthOverride(bad);
+    expect(refused.ok).toBe(false);
+    expect(refused.ok === false ? refused.error : '').toMatch(/map override "bad".*minLevel/);
+    expect(validateEarthOverride({ ...first, id: 'Not An Id' }).ok).toBe(false);
+    const errors: Array<{ error: unknown; context: string }> = [];
+    const view = await mountEarthView({
+      canvas: fakeCanvas() as unknown as HTMLCanvasElement,
+      terrain: earth,
+      archives: { elevation: archive },
+      overrides: [first, bad, again],
+      onInvalidOverride: 'skip',
+      camera: { ...HOME, range: 2_000 },
+      style: { sky: false },
+      onError: (error, context) => errors.push({ error, context }),
+    });
+    // The first of an id is kept; the invalid one and the second 'lot' are left out.
+    expect(view.overrides.list()).toEqual([first]);
+    expect(errors.map((entry) => entry.context)).toEqual(['map override bad', 'map override lot']);
+    expect(String(errors[0]?.error)).toMatch(/minLevel/);
+    expect(String(errors[1]?.error)).toMatch(/duplicate/);
+    view.dispose();
+    // 'throw', the default, still refuses the mount.
+    await expect(
+      mountEarthView({
+        canvas: fakeCanvas() as unknown as HTMLCanvasElement,
+        terrain: earth,
+        archives: { elevation: archive },
+        overrides: [first, bad],
+        onInvalidOverride: 'throw',
+        camera: { ...HOME, range: 2_000 },
+        style: { sky: false },
+      }),
+    ).rejects.toThrow(/map override "bad"/);
+  });
+
+  it('surveys and fits sites from what it streams, and draws ghosts of overrides', async () => {
+    const { view, errors } = await mountOverrides({ overrides: [lot()] });
+    await pump(10);
+    // This package has no map features: nothing found, and the survey says it is not complete.
+    const survey = view.survey({ ...HOME, radius: 9_999 });
+    expect(survey.radius).toBe(500);
+    expect(survey.complete).toBe(false);
+    expect(survey.ways).toEqual([]);
+    expect(survey.overrides.map((override) => override.id)).toEqual(['lot']);
+    // Beside the lot: a fit, refused for want of a complete map, its rectangle still given.
+    const seed = inLot(0, 200);
+    const fit = view.fitSite({
+      seed: { center: [seed.longitude, seed.latitude], heading: 0 },
+      size: { min: [10, 10], preferred: [30, 20], max: [40, 30] },
+      maxRelief: 5,
+    });
+    expect(fit.ok).toBe(false);
+    expect(fit.blockers).toEqual([{ kind: 'incomplete' }]);
+    expect(fit.area?.size).toEqual([30, 20]);
+    // The flat package's ground, sampled through the view: 100 m everywhere.
+    expect(fit.relief?.mean).toBeCloseTo(100, 6);
+    expect(fit.relief?.range).toBeCloseTo(0, 6);
+    // Against the lot it stops 2 m short.
+    const near = inLot(0, 40);
+    const against = view.fitSite({
+      seed: { center: [near.longitude, near.latitude], heading: 0 },
+      size: { min: [10, 10], preferred: [30, 30], max: [40, 40] },
+    });
+    expect(against.area?.size[1]).toBeCloseTo(30, 1);
+    expect(against.blockers.map((blocker) => blocker.kind)).toEqual(['incomplete']);
+
+    // A ghost: under the stream root, never solid, gone when disposed.
+    const ghost = view.overrides.preview(lot({ id: 'ghost' }), { state: 'ok' });
+    await drawn(ghost.ready);
+    interface Node {
+      name: string;
+      visible: boolean;
+      parent: unknown;
+      userData: Record<string, unknown>;
+      traverse(visit: (object: Node) => void): void;
+    }
+    const found: Node[] = [];
+    (viewerState.scene?.deref() as Node | undefined)?.traverse((object) => {
+      if (object.name === 'override-preview:ghost') found.push(object);
+    });
+    expect(found).toHaveLength(1);
+    const group = found[0] as Node;
+    expect(group.visible).toBe(true);
+    group.traverse((object) => expect(object.userData.walkIgnore).toBe(true));
+    // Previewing sets nothing.
+    expect(view.overrides.list().map((override) => override.id)).toEqual(['lot']);
+    expect(() => view.overrides.preview(lot({ minLevel: 99 }))).toThrow(/minLevel/);
+    ghost.dispose();
+    await pump(2);
+    expect(group.parent).toBeNull();
+    expect(errors).toEqual([]);
+    view.dispose();
+  });
+
+  it('reports its override features, and plays scenes by ref from its content', async () => {
+    const dioramaScene = vi.fn(async () => {
+      throw new Error('not near yet');
+    });
+    const content = {
+      packs: {
+        readBytes: async () => {
+          throw new Error('no models in unit tests');
+        },
+      },
+      types: ENTITY_TYPES,
+      parkedVehicles: [],
+      assets: { load: async () => new Uint8Array(), loadText: async () => '' },
+      stars: async () => [],
+      dioramaScenes: ['ride', 'show'],
+      dataDioramaScenes: ['ride'],
+      dioramaScene,
+    } as unknown as EarthContent;
+    const errors: Array<{ error: unknown; context: string }> = [];
+    const view = await mountEarthView({
+      canvas: fakeCanvas() as unknown as HTMLCanvasElement,
+      terrain: earth,
+      archives: { elevation: archive },
+      content,
+      audio: false,
+      ambient: false,
+      dioramas: { allowScripts: false, maxActive: 4 },
+      camera: { ...HOME, range: 2_000, heading: 0 },
+      style: { sky: false },
+      onError: (error, context) => errors.push({ error, context }),
+    });
+    expect(view.overrides.features).toBe(EARTH_OVERRIDE_FEATURES);
+    expect(view.overrides.features.maxProps).toBe(1024);
+    // No scripts here: only the data-only scenes, and none of the packs' demo placements.
+    expect(view.dioramas.scenes()).toEqual(['ride']);
+    expect(view.dioramas.list()).toEqual([]);
+    const placed = lot({
+      ground: [{ id: 'sand', surface: 'sand', rect: { size: [10, 8] } }],
+      paths: [
+        {
+          id: 'walk',
+          kind: 'footway',
+          points: [
+            [-40, 20],
+            [40, 20],
+          ],
+        },
+      ],
+      models: [
+        {
+          id: 'wheel',
+          asset: 'host.wheel',
+          position: [20, 0],
+          ground: { footprint: [24, 12], fit: 'max' },
+        },
+      ],
+      scene: { ref: 'ride', config: { speed: 2 }, position: [20, 0], groundFootprint: [12, 6] },
+    });
+    view.overrides.set(placed);
+    expect(view.dioramas.list()).toEqual(['lot/scene']);
+    // A scene that is neither a ref nor a loader is refused, and nothing changes.
+    expect(() =>
+      view.overrides.set(lot({ scene: { ref: 'ride', load: async () => ({}) as never } })),
+    ).toThrow(/map override "lot": scene needs a ref or a load/);
+    expect(view.overrides.get('lot')).toBe(placed);
+    await drawn(view.overrides.whenApplied());
+    view.overrides.remove('lot');
+    expect(view.dioramas.list()).toEqual([]);
+    expect(errors.filter((entry) => !/diorama/.test(entry.context))).toEqual([]);
+    view.dispose();
+  });
+
   it('adds, replaces and removes overrides while running, announcing each change', async () => {
     const { view, events, errors } = await mountOverrides();
     await pump(10);
@@ -1840,6 +2015,33 @@ describe('mountEarthView overrides', () => {
     expect(view.dioramas.list()).toEqual([]);
     await view.overrides.whenApplied();
     expect(errors).toHaveLength(1);
+    view.dispose();
+  });
+
+  it('brings the vehicles of an override passed at mount, and takes them away when it changes', async () => {
+    // A host that saves its places passes them at mount (a game's construction site with its
+    // truck). Its vehicles are added before the frame loop starts: they must not throw there.
+    const { view, errors } = await mountOverrides({
+      types: true,
+      overrides: [
+        lot({
+          actors: [{ id: 'worker', figure: PERSON, position: [0, 20] }],
+          vehicles: [{ id: 'truck', type: SEDAN, position: [-30, 22], heading: Math.PI }],
+        }),
+      ],
+    });
+    expect(errors).toEqual([]);
+    expect(view.actors.list()).toEqual(['lot/worker']);
+    expect(view.vehicles.list()).toEqual(['lot/truck']);
+    await pump(10);
+    await drawn(view.vehicles.whenPlaced('lot/truck'));
+    // The place opens: the same override without its crew or truck.
+    view.overrides.set(lot({ actors: [{ id: 'visitor', figure: PERSON, position: [4, 20] }] }));
+    await view.overrides.whenApplied();
+    await nextTimerTurn();
+    expect(view.actors.list()).toEqual(['lot/visitor']);
+    expect(view.vehicles.list()).toEqual([]);
+    expect(errors).toEqual([]);
     view.dispose();
   });
 

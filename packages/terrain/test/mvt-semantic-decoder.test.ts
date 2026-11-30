@@ -334,6 +334,20 @@ describe('MVT terrain semantic decoder', () => {
       [0, 1],
     ]);
     expect(tile.landcover[1]).toMatchObject({ id: 2, class: 'park', density: 0.5 });
+    // Protomaps' `landcover` layer classifies imagery; its `landuse` layer is mapped.
+    expect(tile.landcover[0]?.evidence).toBe('classified');
+    expect(tile.landcover[1]?.evidence).toBeUndefined();
+    const plain = createProtomapsTerrainMvtDecoder({ classifiedLandcoverLayers: [] }).decode(
+      fixture(),
+      {
+        address: { level: 13, x: 1318, z: 2861 },
+        content: 'landcover',
+        encoding: 'mvt',
+        layers: ['landcover'],
+      },
+    );
+    if (plain instanceof Promise) return;
+    expect(plain.landcover.map((feature) => feature.evidence)).toEqual([undefined, undefined]);
   });
 
   it('decodes requested water, roads, bridge/tunnel flags, and building metrics', () => {

@@ -12,7 +12,11 @@ export {
   type MapOverrideBuilding,
   type MapOverrideClear,
   type MapOverrideFrame,
+  type MapOverrideGround,
   type MapOverrideModel,
+  type MapOverrideModelGround,
+  type MapOverridePath,
+  type MapOverridePathKind,
   type MapOverridePoint,
   type MapOverrideProp,
   type MapOverrideSurface,
@@ -131,7 +135,9 @@ export {
 } from './client/crash-cam';
 export { afterPreparation } from './client/deferred';
 export { earthDetailLevel, earthDetailPackage } from './client/detail-levels';
+export type { EarthDioramaSceneLoadOptions } from './client/diorama-scenes';
 export {
+  type EarthDioramaContent,
   EarthDioramaDirector,
   type EarthDioramaOptions,
   type EarthDioramaSpec,
@@ -223,13 +229,24 @@ export {
   type EarthNightLightingOptions,
 } from './client/night-lighting';
 export {
+  type EarthOverridePreviewFrame,
+  type EarthOverridePreviewHost,
+  EarthOverridePreviews,
+  type EarthPreviewFootprint,
+} from './client/override-preview';
+export {
   bindMapOverrideEntities,
   bindMapOverrides,
+  EARTH_OVERRIDE_FEATURES,
   type EarthBuildingDoor,
   type EarthBuildingHit,
   type EarthBuildingInterior,
   type EarthOverride,
   type EarthOverrideActor,
+  type EarthOverrideFeatures,
+  type EarthOverridePreview,
+  type EarthOverridePreviewOptions,
+  type EarthOverridePreviewShape,
   type EarthOverrideScene,
   type EarthOverrides,
   type EarthOverrideVehicle,
@@ -238,6 +255,7 @@ export {
   type MapOverrideBindingChange,
   type MapOverrideEntities,
   type MapOverrideEntitySinks,
+  validateEarthOverride,
 } from './client/overrides';
 export {
   type EarthEjectionSeat,
@@ -322,6 +340,16 @@ export {
   type EarthRoadSigns,
 } from './client/road-signs';
 export { createEarthSiteGrading, type EarthSiteGrades } from './client/site-grades';
+export {
+  EarthSiteSurvey,
+  type EarthSurveySources,
+  type SurveyedTiles,
+  type SurveyedWater,
+  type SurveyedWay,
+  surveyEarth,
+  surveyWayKind,
+  surveyWayWidth,
+} from './client/site-survey';
 export { createSnowPace } from './client/snow';
 export {
   loadSoundscapeCatalog,
@@ -428,3 +456,27 @@ export {
   generationWorkers,
   surfaceWorkers,
 } from './client/worldgen';
+// Site fitting, as `@bendyline/molen-earth/sites` (pure) offers it.
+export {
+  type EarthSurvey,
+  type EarthSurveyLandmark,
+  type EarthSurveyOverride,
+  type EarthSurveyQuery,
+  type EarthSurveyWater,
+  type EarthSurveyWay,
+  type EarthSurveyWayKind,
+  fitSite,
+  SITE_FIT_SETBACKS,
+  type SiteFit,
+  type SiteFitAbsorbed,
+  type SiteFitArea,
+  type SiteFitBlocker,
+  type SiteFitBlockerKind,
+  type SiteFitRelief,
+  type SiteFitRequest,
+  type SiteFitSeed,
+  type SiteFitSetback,
+  type SiteFitSize,
+  SURVEY_MAX_RADIUS,
+  SURVEY_RADIUS,
+} from './sites';

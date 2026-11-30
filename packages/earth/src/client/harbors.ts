@@ -107,7 +107,7 @@ const COMMERCIAL_DOCK_WIDTH = 10;
 const DEFAULT_BUDGET: Required<EarthHarborBudget> = {
   mooredBoats: 900,
   mooredBoatModels: 96,
-  cruisingBoats: 8,
+  cruisingBoats: 3,
 };
 const WHITE = new THREE.Color(1, 1, 1);
 

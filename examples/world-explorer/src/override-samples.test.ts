@@ -98,7 +98,7 @@ describe('override sample sets', () => {
     const market = samples.find((sample) => sample.key === 'market');
     const override = market?.build('market', { center: NEEDLE });
     expect(loads).toEqual([]);
-    await override?.scene?.load(new AbortController().signal);
+    await override?.scene?.load?.(new AbortController().signal);
     expect(loads).toEqual(['market']);
   });
 });

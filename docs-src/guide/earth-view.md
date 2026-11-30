@@ -16,7 +16,8 @@ You speak latitude and longitude; the view keeps its metric world frame internal
 [Night lighting](night-lighting.md) follows the sky’s Sun position: occupied windows and street
 lamps fade in through dusk. Existing model glass can opt in with material lighting metadata.
 
-[Boost mode](boost-mode.md) makes walking, driving and flying four times faster: press **T**, or
+[Boost mode](boost-mode.md) makes your own walking, driving and flying four times faster, while
+traffic, pedestrians and other aircraft keep their normal pace: press **T**, or
 call `view.setBoostMode(true)`. Pass `boostMode: true` at mount to start enabled; read
 `view.boostMode` and listen for `boostchange` to keep a host's toggle in sync.
 
@@ -97,7 +98,18 @@ given the sunlight comes from the same point, so lit faces agree with the glow i
 `ground` recolors the terrain package's bare-ground surface layers by name (for example
 `{ lowland: '#8b9e70' }`), and `landcover` sets landcover class colors (forest, grass, park,
 residential, commercial…) over the style pack's palette; an unlisted class falls back to a
-neutral olive.
+neutral olive. Those colors apply everywhere, so a palette that paints wild ground green paints a
+desert's scrub as a lawn; `landcoverByBiome` replaces `landcover` on ground of the listed RESOLVE
+biomes (the ecology atlas's numbers, first entry naming a biome first). An entry for biome 13
+(deserts and xeric shrublands) that names only built and watered classes leaves wild ground there
+to the region's own palette:
+
+```ts
+style: {
+  landcover: { scrub: '#7c9161', grassland: '#86a764', park: '#6f9b58', commercial: '#c3bfb3' },
+  landcoverByBiome: [{ biomes: [13], landcover: { park: '#6f9b58', commercial: '#c3bfb3' } }],
+}
+```
 
 Buildings, trees and landmarks cast sun shadows onto everything around what the camera frames:
 the orbit target (sized to the view), or a little ahead of the walker, car or aircraft. The
@@ -728,14 +740,23 @@ const warehouseYard: EarthOverride = {
     { id: 'shed', rect: { center: [-40, -20], size: [56, 36] }, height: 10, use: 'warehouse' },
     { id: 'office', outline: [[-59, 22], [-33, 22], [-33, 38], [-59, 38]], levels: 2, wall: '#d8d2c4' },
   ],
-  models: [{ id: 'tank', asset: 'my.host.tank', position: [-40, 44] }],
+  models: [
+    // Stood on the highest ground under its 12 m by 12 m base rather than at its origin.
+    { id: 'tank', asset: 'my.host.tank', position: [-40, 44], ground: { footprint: [12, 12], fit: 'max' } },
+  ],
   props: [
     { id: 'lamp', kind: 'street_lamp', position: [-70, -50] },
     { id: 'oak', kind: 'tree', position: [20, 48], height: 11 },
   ],
-  actors: [{ id: 'foreman', figure: { preset: 'human.adult' }, position: [-8, -6] }],
+  ground: [{ id: 'lawn', surface: 'grass', rect: { center: [40, 0], size: [50, 40] } }],
+  paths: [{ id: 'walk', kind: 'footway', points: [[-75, 10], [10, 10], [40, -30]] }],
+  actors: [
+    { id: 'foreman', figure: { preset: 'human.adult' }, position: [-8, -6] },
+    { id: 'visitor', figure: { preset: 'human.adult' }, position: [0, 10], behaviour: { kind: 'wander', radius: 30 } },
+  ],
   vehicles: [{ id: 'van', type: 'molen.entities.vehicle.sedan', position: [-22, 44], heading: Math.PI / 2 }],
-  scene: { load: (signal) => loadMyScene(signal), position: [40, 0] },
+  // A scene of the open content packs, by name; or { load: (signal) => loadMyScene(signal) }.
+  scene: { ref: 'ferris-wheel', position: [40, 0], groundFootprint: [12, 6] },
 };
 
 const view = await mountEarthView({
@@ -789,8 +810,27 @@ What stands there:
   host opened. A host's own model is drawn at one detail level, from tile level 13 by default: use
   static meshes in meters, +Y up, the origin on the ground and the front toward +Z, without Draco,
   meshopt or KTX2 compression, at most 32 MiB and 300,000 triangles. At most 16 an override.
+  A model stands on the ground at its `position` (`ground: 'origin'`, the default). On sloping
+  ground give it `ground: { footprint: [width, depth], fit }`: the view samples the ground nine
+  times over that rectangle of the model's own x and z (its corners, edge centers and center,
+  turned with the model) and stands it on the highest (`'max'`), the mean or the lowest
+  (`'min'`). With `'max'`, author a buried plinth so its low side does not float.
 - **`props`** are small things drawn many at a time: a `kind` (`tree`, `street_lamp`, `bench`,
-  `bike_rack`, `charger`) or a `model` ref with an optional `scale` and `color`. At most 256.
+  `bike_rack`, `charger`) or a `model` ref with an optional `scale` and `color`. At most 1024.
+  A plain box, `{ model: 'builtin:box', scale: [width, height, depth], color }`, stands on the
+  ground at its position: a fence panel, a post, site hoarding, anything thinner than the 1.5 m a
+  generated building needs on each side (narrower footprints are not built). It has no collision.
+  `features.boxProps` says a view takes it.
+- **`ground`** patches lay another surface inside the cleared rectangle: a sandpit, a lawn, a
+  plaza. Each has a `surface` (as `surface` above) and a `rect` or an `outline` ring; it is cut at
+  the rectangle's edge, and a patch declared later lies over an earlier one. No plants are
+  scattered on a patch. With `clear.vegetation: false` the mapped ground stays around the patches
+  and gives way under them. At most 64.
+- **`paths`** are laid as mapped ways are: `kind` is `footway`, `path`, `cycleway` or `service`,
+  `points` its center line (2 to 256 points, cut at the rectangle's edge) and `width` meters
+  (default 2.4 for a path, 4.5 for a service road). They are drawn, ambient walkers walk the
+  footways and paths, and an actor that `wander`s strolls them. Like mapped ways, they join the
+  network where they cross a way of their kind or end on one. At most 64.
 
 A change does not flash. The view goes on showing what stood there, emits `overridechange` with
 `state: 'pending'`, builds the map tiles around the rectangle again, swaps them in, and emits
@@ -802,7 +842,15 @@ The bundles come and go with the override. `actors` become [actors](#actors-comp
 and `vehicles` become [owned vehicles](#owned-vehicles), each under the id
 `<override id>/<its id>`, so `view.actors.setBehaviour('needle-yard/foreman', …)` and
 `view.vehicles.board('needle-yard/van')` reach them. `scene` is registered as a
-[diorama](dioramas.md) standing on the rectangle, as `<override id>/scene`. Setting an override
+[diorama](dioramas.md) standing on the rectangle, as `<override id>/scene`. It names a scene of
+the open content packs by `ref` (plain data: `ferris-wheel`, or `<pack id>/<name>`; see
+[Scenes by ref](dioramas.md#scenes-by-ref)), with an optional `config` handed to it, or loads one
+with the host's own `load`; give one of the two. `view.dioramas.scenes()` lists the refs the view
+can play. `enterDistance`, `exitDistance` and `holdDistance` (loaded and drawn but paused from
+afar, as a Ferris wheel seen across town) are the diorama's. A ref the view cannot play (unknown, or a scripted scene in a view mounted with
+`dioramas: { allowScripts: false }`) does not refuse the override: its scene fails as it would
+load, reported through `onError` (context `diorama <override id>/scene`), and the rest of the
+place stands. Setting an override
 again keeps the entities whose declaration did not change as they are (a car that was driven off
 stays where it is), replaces the changed ones, and replaces them all when the area moved or
 turned.
@@ -813,14 +861,22 @@ outline, bounds, name and class (see [Buildings](#buildings-what-stands-here-and
 for the rest of a hit). Use its `bounds` to size the rectangle that replaces it. A building an
 override placed comes back with `override` set to that override's id.
 
-Overrides are plain data apart from `scene.load`, and `molen/map-overrides@1` documents hold them:
+Overrides are plain data apart from `scene.load` and `scene.active`, and
+`molen/map-overrides@1` documents hold them, a scene by `ref` included:
 `{ "format": "molen/map-overrides@1", "overrides": [ … ] }` validates with `molen validate` (see
 the [schema](../schemas/map-overrides.md)).
+
+A host that composes overrides as data and must also run against an older view reads
+`view.overrides.features` (before mounting, `EARTH_OVERRIDE_FEATURES` from
+`@bendyline/molen-earth/client`, and `content.dioramaScenes` for the refs):
+`{ sceneRefs, ground, paths, modelGround, maxProps }`. A view without the property takes none of
+those: no scene by ref, ground patches, paths or model ground fit, and at most 256 props. Leave out
+what a view does not take, rather than have it refuse the override.
 
 Limits of this version:
 
 - The terrain is not reshaped. Buildings are fitted to the ground as mapped ones are, and a model
-  stands on the ground at its origin.
+  stands on the ground at its origin or on its footprint's highest, mean or lowest ground.
 - Cleared roads leave their grading: the ground stays leveled where the road ran. Bridges,
   tunnels, railways and runways are never cut, and traffic turns around at the new dead ends.
 - From high altitude a generated building is a plain block in a neutral color, as every building
@@ -833,7 +889,40 @@ A host composing its own view from the pieces uses the same parts:
 `@bendyline/molen-worldgen-earth/client` around the land-cover and feature renderers (inside
 `withEarthAirports`, outside whatever observes tiles), and `bindMapOverrides` and
 `bindMapOverrideEntities` from `@bendyline/molen-earth/client` to rebuild tiles
-(`stream.refreshLayers`) and to add the bundles when the set changes.
+(`stream.refreshLayers`) and to add the bundles when the set changes. `EarthSiteSurvey` (a
+feature-tile observer, chained inside `withMapOverrides`) with `surveyEarth` gives such a view a
+`survey`, and `EarthOverridePreviews` its ghosts, both from `@bendyline/molen-earth/client`.
+
+#### Fitting a site and previewing it
+
+```ts
+const fit = view.fitSite({
+  seed: { center: [longitude, latitude], heading: walkerHeading + Math.PI },
+  size: { min: [20, 20], preferred: [45, 35], max: [60, 50] },
+  maxRelief: 3,
+});
+const ghost = view.overrides.preview(myPlace(fit.area), {
+  state: fit.ok ? 'ok' : 'blocked',
+  removals: fit.removes,
+});
+```
+
+To put a place of the host's own in "the block ahead", `view.fitSite(request)` fits the largest
+rectangle, up to a preferred size, inside one block around a seed point: it never crosses a road
+or railway, covers no landmark, overlaps no other override, keeps off water and is refused on
+steep ground. Its `area` is an override's `area`; `removes` lists the mapped buildings the
+override would clear (by the map edit's own rule), `absorbs` the footpaths it takes in, and
+`blockers` every reason it cannot stand. `view.survey({ latitude, longitude, radius })` is the map
+it reads: every way as drawn, water, buildings, landmarks (loaded or not) and the overrides set.
+`view.overrides.preview(override, options)` draws a translucent ghost of an override before it is
+set: its rectangle on the ground, its buildings, models and props, and the buildings in `removals`
+in red, never solid to walkers or vehicles. See [Site fitting](site-fitting.md); the fitter alone
+is the pure `@bendyline/molen-earth/sites`.
+
+A saved set of overrides may hold one that no longer validates. Mount with
+`onInvalidOverride: 'skip'` to report such an override through `onError` (context
+`map override <id>`) and mount with the others, rather than refusing the mount (`'throw'`, the
+default); `validateEarthOverride(override)` checks one without setting it.
 
 ## Weather and snow
 
@@ -1773,11 +1862,14 @@ See [Boats and water](boats.md) for controls, mounting, limitations and the reus
 
 ## Dioramas
 
-Use `dioramas: { maxActive, placements }` or `view.dioramas.add(...)` for bounded scripted set
-pieces such as a football game, apron traffic or a market. Each geographic placement supplies
-a lazy scene loader, optional calendar policy, and entry/exit distances. It waits for terrain,
-plays nearby, and releases its local world when out of range. See [Dioramas](dioramas.md) for
-the full contract and current prototype limits. A diorama does not clear what the map shows
+Use `dioramas: { maxActive, placements }` or `view.dioramas.add(...)` for bounded set pieces
+such as a football game, apron traffic, a market or a Ferris wheel. Each geographic placement
+supplies a lazy scene loader or the `ref` of a scene in the open content packs
+(`view.dioramas.scenes()` lists them), optional calendar policy, and entry/exit distances. It
+waits for terrain, plays nearby, and releases its local world when out of range. `maxActive`
+(default 2) caps how many play at once. `allowScripts: false` plays only data-only scenes, which
+never load SES: a page that must not be hardened, or that forbids `unsafe-eval`, mounts with it.
+See [Dioramas](dioramas.md) for the full contract and current prototype limits. A diorama does not clear what the map shows
 under it; an [override](#overrides-replacing-mapped-places) does, and can carry a scene of its own.
 
 ## Airport layouts
@@ -1829,7 +1921,8 @@ general aviation, regional service, airline hubs and mixed operations; large air
 airliners, medium ones light aircraft, and Boeing Field a mix of light aircraft, business
 aircraft and larger jets. Aircraft are fitted inside apron polygons with clearance from
 buildings, taxiways, runways, other aircraft and reserved diorama areas: the fleet in turn first,
-then the space left with the largest airframe that fits.
+then the space left with the largest airframe that fits, by a clearance circle and then by the
+airframe's real footprint on the shared parked heading.
 The fleet and parking positions are simulated, not live aircraft tracking or exact stand assignments.
 
 Walk to an aircraft's door and press **R** to board, **I** to start, and **Z/C** to adjust

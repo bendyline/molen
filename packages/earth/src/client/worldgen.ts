@@ -154,6 +154,11 @@ export interface CreateEarthWorldgenOptions {
   viewerFocus?: boolean;
   /** Landcover class colors (forest, grass, park, urban_area…) over the style pack's palette. */
   landcoverColors?: Readonly<Record<string, string>>;
+  /** `landcoverColors` for ground in the listed RESOLVE biomes instead (see `EarthViewStyle`). */
+  landcoverColorsByBiome?: ReadonlyArray<{
+    biomes: readonly number[];
+    colors: Readonly<Record<string, string>>;
+  }>;
   /**
    * Material for landcover ground, usually `createTerrainGroundMaterialAsync` from
    * `@bendyline/molen-terrain/client` so flat classes gain world-space variation. Shared with the
@@ -480,6 +485,9 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     ...(options.viewerFocus === false ? { viewerFocus: false } : {}),
     propLod: options.propLod ?? true,
     ...(options.turf !== undefined ? { turf: options.turf } : {}),
+    ...(options.landcoverColorsByBiome !== undefined
+      ? { landcoverColorsByBiome: options.landcoverColorsByBiome }
+      : {}),
     ...(options.landcoverColors !== undefined ||
     options.groundMaterial !== undefined ||
     options.farLandcover !== undefined

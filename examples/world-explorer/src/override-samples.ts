@@ -4,7 +4,7 @@
 
 import type { EarthOverride } from '@bendyline/molen-earth/client';
 
-type SceneLoader = NonNullable<EarthOverride['scene']>['load'];
+type SceneLoader = NonNullable<NonNullable<EarthOverride['scene']>['load']>;
 
 /**
  * The ref of the sample's own model, which no content pack carries: the view is given an asset

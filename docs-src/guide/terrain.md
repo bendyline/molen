@@ -495,6 +495,23 @@ polygon holes, waterways, bridge/tunnel flags, and building height/level fallbac
 are never guessed. `createTerrainMvtSemanticDecoder` exposes source-layer/property mappings and
 per-tile feature/point limits for other MVT producers.
 
+Land cover comes in two kinds. Mapped land use (OpenStreetMap outlines) is precise but only as
+complete as its mappers; a classification of imagery is coarse but covers all land. Protomaps keeps
+its classification, the `landcover` layer, only to zoom 7
+(`PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL`), so a finer tile of a thinly mapped place has no land
+polygon at all, though its zoom-7 ancestor says scrub or forest. The decoder marks the layers named
+in `classifiedLandcoverLayers` (the Protomaps preset: `landcover`) with `evidence: 'classified'`,
+and `createTerrainPackageSemanticLayers` gives every finer land-classification tile its classified
+ancestor's natural cover (forest, wood, scrub, grassland, barren, glacier) clipped beneath its own
+land use (`createClassifiedCoverTileEnricher`, on by default for `protomaps-basemap@1` land cover;
+`classifiedCover: false` turns it off, `{ level, classes }` sets another sidecar's level or the
+classes). Mapped outlines and retrieved agriculture cells win wherever they lie: the painter's
+`orderLandcover` puts classified cover beneath every mapped class, scatter places by list order,
+and wildlife reads it only where nothing mapped names the ground. Classified farmland and urban
+areas stay at the coarse levels (fields would be ruled across villages from a kilometre-scale
+raster), and human-feature tiles never get the cover: building infill keeps clear of non-open land,
+and a kilometre-scale polygon over a village would stop its houses being invented.
+
 A package whose features include `poi` also gets the map's place labels, in the tile's `places`
 (`TerrainPlaceFeature`): settlements (cities, towns, villages, hamlets) and their districts
 (suburbs, quarters, neighbourhoods), each a named point with its kind and, when the map knows it,

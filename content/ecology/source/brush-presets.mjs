@@ -179,6 +179,14 @@ export function brushComposition(name, surface) {
   if (wetland) return { shrubs: [], floor: [], herbs: ['sedge_patch'], density: 0 };
   if (polar)
     return { shrubs: ['heath'], floor: ['moss_mat'], herbs: ['alpine_grass'], density: 100 };
+  // Madagascar's spiny thicket is a closed tangle of silver-grey shrubs under its columns.
+  if (name === 'madagascar_spiny')
+    return {
+      shrubs: [['silver_thicket', 3], 'thorn_thicket'],
+      floor: [],
+      herbs: ['dry_forbs'],
+      density: 140,
+    };
   if (arid)
     return {
       shrubs: ['thorn_thicket'],

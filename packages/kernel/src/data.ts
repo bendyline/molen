@@ -34,7 +34,7 @@ export {
 } from './play';
 export type { SceneResolveOptions } from './scene-data';
 export { createWorldFromScene, spawnFromData } from './scene-data';
-export { applyKeyframeTo, stateHash, takeKeyframe } from './snapshot';
+export { applyKeyframeTo, stateHash, takeDelta, takeKeyframe } from './snapshot';
 export { World } from './world';
 
 export interface DataWorldOptions extends SceneResolveOptions {

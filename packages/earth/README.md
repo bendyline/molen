@@ -25,6 +25,7 @@ view.setMode('fly'); // a P-51D over the view; vehicleStatus() feeds a HUD
 | Entry point | For |
 |---|---|
 | `./client` | `mountEarthView`, `loadEarthContent`, `openPacksFromIndex`, `createEarthWorldgen`, `EarthVehicles`, `EarthAircraft`, `EarthAvatar`, `createEarthSky`, `createEarthFog`, `earthPerformanceTier`, `earthMemoryBudget`, `earthInitialQualityLevel`, `earthOrbitMaxRange`, `earthCredits`, `EarthOverride`, `bindMapOverrides`, `bindMapOverrideEntities`, `mapOverridePoint` |
+| `./sites` | `fitSite` and the `EarthSurvey` types: fitting an override's site inside one city block, with no three.js or Earth view (see the [Site fitting guide](https://molen.dev/guide/site-fitting)) |
 | `./workers/elevation`, `./workers/landcover`, `./workers/surface`, `./workers/worldgen`, `./workers/material` | One-line worker entries: `import '@bendyline/molen-earth/workers/elevation';` in a module worker, passed to `mountEarthView({ workers })` |
 
 Real-world data carries attribution obligations (ODbL for OpenStreetMap). `view.credits` lists

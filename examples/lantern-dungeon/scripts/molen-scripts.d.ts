@@ -551,7 +551,6 @@ type MolenAmbientAgentData = {
   lane: string;
   s: number;
   speed: number;
-  boosted?: boolean;
   cruise?: number;
   prev?: string;
   next?: string;
@@ -865,7 +864,7 @@ type MolenBoatStateData = {
   grounded: boolean;
   waitingForWater: boolean;
 };
-/** World-wide 4× travel assist for people and vehicles. Control response times stay normal. */
+/** 4× travel assist for one traveller (the player), on their own entity: their movement and any vehicle they drive. Everyone else keeps normal speed; control response times stay normal. */
 type MolenBoostModeData = {
   enabled: boolean;
 };
@@ -2170,7 +2169,7 @@ interface MolenComponentData {
   'boatInput': MolenBoatInputData;
   /** Snapshot-safe hull motion, buoyancy and anchoring; owned by installBoats. */
   'boatState': MolenBoatStateData;
-  /** World-wide 4× travel assist for people and vehicles. Control response times stay normal. */
+  /** 4× travel assist for one traveller (the player), on their own entity: their movement and any vehicle they drive. Everyone else keeps normal speed; control response times stay normal. */
   'boostMode': MolenBoostModeData;
   /** Kinematic character controller state (speed/jump/gravity + kernel-owned vy/grounded). */
   'character': MolenCharacterData;

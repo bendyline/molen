@@ -41,6 +41,43 @@ function edgeDistance(p: Point, a: Point, b: Point): number {
 function ringDistance(p: Point, ring: Point[]): number {
   return Math.min(...ring.map((a, i) => edgeDistance(p, a, ring[(i + 1) % ring.length] as Point)));
 }
+/** Distance from `p` to the box of half extents `hu`×`hv` centred on the origin; 0 inside. */
+function boxPointDistance(p: Point, hu: number, hv: number): number {
+  return Math.hypot(Math.max(0, Math.abs(p[0]) - hu), Math.max(0, Math.abs(p[1]) - hv));
+}
+/** Distance from segment `a`–`b` to the origin-centred box of half extents `hu`×`hv`; 0 on contact. */
+function boxSegmentDistance(a: Point, b: Point, hu: number, hv: number): number {
+  // Liang–Barsky: does any part of the segment lie inside the box?
+  let t0 = 0,
+    t1 = 1;
+  const d = [b[0] - a[0], b[1] - a[1]] as const;
+  const clip = (p: number, q: number): boolean => {
+    if (p === 0) return q >= 0;
+    const t = q / p;
+    if (p < 0) t0 = Math.max(t0, t);
+    else t1 = Math.min(t1, t);
+    return t0 <= t1;
+  };
+  if (
+    clip(-d[0], a[0] + hu) &&
+    clip(d[0], hu - a[0]) &&
+    clip(-d[1], a[1] + hv) &&
+    clip(d[1], hv - a[1])
+  )
+    return 0;
+  // Apart, a convex box and a segment are nearest at an endpoint of one or a corner of the other.
+  const corners: Point[] = [
+    [hu, hv],
+    [-hu, hv],
+    [-hu, -hv],
+    [hu, -hv],
+  ];
+  return Math.min(
+    boxPointDistance(a, hu, hv),
+    boxPointDistance(b, hu, hv),
+    ...corners.map((c) => edgeDistance(c, a, b)),
+  );
+}
 
 /** Uses mapped apron polygons only. No guessed stands beside a runway or on unknown ground. */
 export function planAirportApron(
@@ -81,7 +118,13 @@ export function planAirportApron(
     const { spec } = types.component<AircraftData>(type, 'aircraft');
     // Fleet category alone does not guarantee a usable runway.
     if (length < Math.max(450, spec.length * 45)) return [];
-    return [{ type, radius: Math.hypot(spec.span, spec.length) / 2 + 3 }];
+    return [
+      {
+        type,
+        radius: Math.hypot(spec.span, spec.length) / 2 + 3,
+        half: [spec.length / 2, spec.span / 2] as Point,
+      },
+    ];
   });
   if (!choices.length) return [];
   const heading = compassBearing(
@@ -114,7 +157,7 @@ export function planAirportApron(
     })),
   ].map((t) => ({ ...t, box: box(t.line, t.width / 2 + 4) }));
   const stands: EarthAirportStand[] = [];
-  const occupied: { p: Point; radius: number }[] = [];
+  const occupied: { p: Point; radius: number; half: Point }[] = [];
   /** Whether an airframe of clearance `radius` parks at `center` on apron polygon `p`. */
   const fits = (
     center: Point,
@@ -156,15 +199,80 @@ export function planAirportApron(
       return false;
     return !occupied.some((s) => Math.hypot(x - s.p[0], z - s.p[1]) < radius + s.radius + 5);
   };
+  // Every airframe here parks on one heading, so its real footprint (length along the nose, span
+  // across) is a box in a frame shared by all stands. Same clearances as the circles above, which
+  // overstate an airframe across its diagonal: a terminal apron between a building line and a
+  // taxilane is rarely deep enough for the circle of a 737.
+  const [fu, fv] = [Math.sin(heading), Math.cos(heading)];
+  /** `q` in the frame of an airframe parked at `center`: along its nose, then across its wings. */
+  const frame = (q: Point, center: Point): Point => {
+    const dx = q[0] - center[0],
+      dz = q[1] - center[1];
+    return [dx * fu + dz * fv, dx * fv - dz * fu];
+  };
+  /** Whether the footprint `half` at `center` keeps `gap` from every edge of `line`. */
+  const clearOf = (line: Point[], center: Point, half: Point, gap: number, ring: boolean) => {
+    // Beyond the footprint's corners an edge is clear; most are, and cheaper to rule out.
+    const corner = Math.hypot(half[0], half[1]) + gap;
+    for (let i = 0; i < line.length - (ring ? 0 : 1); i++) {
+      const a = line[i] as Point;
+      const b = line[(i + 1) % line.length] as Point;
+      if (edgeDistance(center, a, b) >= corner) continue;
+      if (boxSegmentDistance(frame(a, center), frame(b, center), half[0], half[1]) < gap)
+        return false;
+    }
+    return true;
+  };
+  const fitsFootprint = (
+    center: Point,
+    half: Point,
+    p: { outer: Point[]; holes?: Point[][] },
+  ): boolean => {
+    const reach = Math.hypot(half[0], half[1]) + 3;
+    if (
+      occupied.some((s) => {
+        const [du, dv] = frame(s.p, center);
+        return Math.abs(du) < half[0] + s.half[0] + 11 && Math.abs(dv) < half[1] + s.half[1] + 11;
+      })
+    )
+      return false;
+    if (
+      layout.activityZones?.some(
+        (zone) =>
+          boxPointDistance(frame(local(zone.center), center), half[0], half[1]) < zone.radius + 6,
+      )
+    )
+      return false;
+    if (!clearOf(p.outer, center, half, 3, true)) return false;
+    if (p.holes?.some((h) => !clearOf(h, center, half, 3, true))) return false;
+    if (
+      buildings.some(
+        (b) =>
+          near(b.box, center, reach) &&
+          (pointInPolygon(center, b) || !clearOf(b.outer, center, half, 3, true)),
+      )
+    )
+      return false;
+    if (runways.some((r) => !clearOf(r.ends, center, half, r.width / 2 + 23, false))) return false;
+    return !taxiways.some(
+      (t) => near(t.box, center, reach) && !clearOf(t.line, center, half, t.width / 2 + 7, false),
+    );
+  };
   const aprons = [...layout.tile.landcover]
     .filter((f) => f.class === 'apron')
     .sort((a, b) => String(a.id).localeCompare(String(b.id), 'en'))
     .map((apron) => ({ id: apron.id, polygons: apron.polygons.map(polygon) }));
   const counts = new Map<(typeof aprons)[number], number>();
   const largestFirst = [...choices].sort((a, b) => b.radius - a.radius);
+  // Inside every footprint: where it does not fit, none does (most grid points).
+  const smallest: Point = [
+    Math.min(...choices.map((c) => c.half[0])),
+    Math.min(...choices.map((c) => c.half[1])),
+  ];
   // First the fleet in turn, each grid point trying only its own airframe; then the space left
-  // (a small apron at a big airport) filled with the largest airframe that fits it.
-  for (const pass of ['rotation', 'fill'] as const) {
+  // (a small apron at a big airport) filled with the largest airframe that fits it; then the
+  // largest that fits by its real footprint rather than its circle.
+  for (const pass of ['rotation', 'fill', 'footprint'] as const) {
     for (const apron of aprons) {
       let count = counts.get(apron) ?? 0;
       for (const [part, p] of apron.polygons.entries()) {
@@ -183,7 +291,11 @@ export function planAirportApron(
                 ? turn && fits(center, turn.radius, p)
                   ? turn
                   : undefined
-                : largestFirst.find((c) => fits(center, c.radius, p));
+                : pass === 'fill'
+                  ? largestFirst.find((c) => fits(center, c.radius, p))
+                  : fitsFootprint(center, smallest, p)
+                    ? largestFirst.find((c) => fitsFootprint(center, c.half, p))
+                    : undefined;
             if (!choice) continue;
             const radius = choice.radius;
             stands.push({
@@ -194,7 +306,7 @@ export function planAirportApron(
               heading,
               radius,
             });
-            occupied.push({ p: center, radius });
+            occupied.push({ p: center, radius, half: choice.half });
             count++;
           }
         }

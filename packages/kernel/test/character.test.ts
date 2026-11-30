@@ -11,39 +11,44 @@ function charWorld(opts?: Parameters<typeof installCharacterController>[1]): Wor
   return w;
 }
 
-function spawnChar(w: World, y: number): void {
+function spawnChar(w: World, y: number, id = 'p'): void {
   w.spawnRaw(
     {
       transform: { pos: [0, y, 0], rot: [0, 0, 0, 1] },
       character: { speed: 6, jumpSpeed: 8, gravity: 20, vy: 0, grounded: false },
     },
-    'p',
+    id,
   );
 }
 
 describe('character controller', () => {
-  it('boosts horizontal travel, preserves jumping, and restores boost through checkpoints', () => {
+  it('boosts only its own traveller, preserves jumping, and restores boost through checkpoints', () => {
     const normal = charWorld();
     const boosted = charWorld();
     for (const w of [normal, boosted]) {
       spawnChar(w, 0);
+      spawnChar(w, 0, 'npc');
       w.step();
       w.set('p', MoveIntent, { dir: [1, 1], jump: true });
+      w.set('npc', MoveIntent, { dir: [1, 1], jump: true });
     }
-    setBoostMode(boosted, true);
+    setBoostMode(boosted, 'p', true);
     normal.stepN(10);
     boosted.stepN(10);
     const p = normal.get('p', Transform)?.pos;
     const b = boosted.get('p', Transform)?.pos;
     expect(b?.[0]).toBeCloseTo((p?.[0] ?? 0) * 4, 8);
     expect(b?.[1]).toBe(p?.[1]);
+    // Everyone else keeps normal speed.
+    expect(boosted.get('npc', Transform)?.pos).toEqual(normal.get('npc', Transform)?.pos);
     const restored = charWorld();
     applyKeyframeTo(restored, takeKeyframe(boosted));
-    expect(isBoostMode(restored)).toBe(true);
+    expect(isBoostMode(restored, 'p')).toBe(true);
+    expect(isBoostMode(restored, 'npc')).toBe(false);
     boosted.stepN(20);
     restored.stepN(20);
     expect(stateHash(restored)).toBe(stateHash(boosted));
-    setBoostMode(restored, false);
+    setBoostMode(restored, 'p', false);
     const before = restored.get('p', Transform)?.pos[0] ?? 0;
     restored.stepN(60);
     expect((restored.get('p', Transform)?.pos[0] ?? 0) - before).toBeCloseTo(6 / Math.sqrt(2), 6);

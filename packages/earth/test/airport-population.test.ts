@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
+import type { AircraftData } from '@bendyline/molen-schema';
 import { pointInPolygon } from '@bendyline/molen-terrain/kernel';
 import { describe, expect, it, vi } from 'vitest';
-import { haversineDistance } from '../src/client/airfields';
 import {
   EarthAirportPopulation,
   type EarthAirportStand,
@@ -25,6 +25,23 @@ const airport = (read('airports/cells/2-5.json') as EarthAirport[]).find(
 const flush = async () => {
   for (let n = 0; n < 12; n++) await Promise.resolve();
 };
+/** Half length and half span of a stand's airframe. */
+const halves = (s: EarthAirportStand): [number, number] => {
+  const { spec } = ENTITY_TYPES.component<AircraftData>(s.type, 'aircraft');
+  return [spec.length / 2, spec.span / 2];
+};
+/** Metres between two airframes parked on one heading (0 when they overlap). */
+function footprintGap(a: EarthAirportStand, b: EarthAirportStand): number {
+  const dx = (b.longitude - a.longitude) * 111_195 * Math.cos((a.latitude * Math.PI) / 180);
+  const dz = (b.latitude - a.latitude) * 111_195;
+  const [fu, fv] = [Math.sin(a.heading), Math.cos(a.heading)];
+  const [la, sa] = halves(a);
+  const [lb, sb] = halves(b);
+  return Math.hypot(
+    Math.max(0, Math.abs(dx * fu + dz * fv) - la - lb),
+    Math.max(0, Math.abs(dx * fv - dz * fu) - sa - sb),
+  );
+}
 
 describe('airport apron population', () => {
   it('fits a mixed Boeing Field fleet to real apron polygons without overlapping aircraft', () => {
@@ -35,8 +52,10 @@ describe('airport apron population', () => {
     expect(stands.some((s) => s.type.endsWith('.citation_cj4'))).toBe(true);
     expect(planAirportApron(airport, layout, ENTITY_TYPES)).toEqual(stands);
     for (const [i, a] of stands.entries())
-      for (const b of stands.slice(i + 1))
-        expect(haversineDistance(a, b)).toBeGreaterThan(a.radius + b.radius);
+      for (const b of stands.slice(i + 1)) {
+        expect(b.heading).toBe(a.heading);
+        expect(footprintGap(a, b)).toBeGreaterThan(10.9);
+      }
     expect(
       planAirportApron(
         airport,
@@ -64,6 +83,61 @@ describe('airport apron population', () => {
     expect(
       airline.every((s) => /boeing_737_800|airbus_a320neo|a220_300|embraer_e175/.test(s.type)),
     ).toBe(true);
+  });
+  it('parks airliners by their real footprint where no clearance circle fits', () => {
+    // A north–south runway and, 500 m east of it, an apron 46 m deep: too shallow for any
+    // airliner's circle (the E175's alone is 47 m across), deep enough for a 737 parked nose north.
+    const m = 111_195;
+    const lon = (x: number) => 20 + x / (m * Math.cos((10 * Math.PI) / 180));
+    const lat = (z: number) => 10 + z / m;
+    const ring = [
+      [lon(500), lat(1)],
+      [lon(800), lat(1)],
+      [lon(800), lat(47)],
+      [lon(500), lat(47)],
+      [lon(500), lat(1)],
+    ] as [number, number][];
+    const shallow: EarthAirportLayout = {
+      id: 'ZZZZ',
+      bounds: [20, 10, lon(800), lat(3000)],
+      tile: {
+        ...layout.tile,
+        landcover: [{ id: 'w1', class: 'apron', density: 0, polygons: [{ outer: ring }] }],
+        transportation: [],
+        buildings: [],
+        water: [],
+        pois: [],
+      },
+    };
+    const field: EarthAirport = {
+      id: 'ZZZZ',
+      name: 'Shallow apron',
+      type: 'large_airport',
+      runways: [
+        {
+          id: '18/36',
+          ends: [
+            [20, 10],
+            [20, lat(3000)],
+          ],
+          width: 45,
+          surface: 'ASP',
+          lighted: true,
+        },
+      ],
+    };
+    const stands = planAirportApron(field, shallow, ENTITY_TYPES);
+    expect(stands.length).toBeGreaterThanOrEqual(4);
+    expect(stands.some((s) => s.type.endsWith('.boeing_737_800'))).toBe(true);
+    for (const s of stands) {
+      expect(s.radius * 2).toBeGreaterThan(46);
+      const z = (s.latitude - 10) * m;
+      const [halfLength] = halves(s);
+      expect(z - halfLength).toBeGreaterThanOrEqual(1 + 2.9);
+      expect(z + halfLength).toBeLessThanOrEqual(47 - 2.9);
+    }
+    for (const [i, a] of stands.entries())
+      for (const b of stands.slice(i + 1)) expect(footprintGap(a, b)).toBeGreaterThan(10.9);
   });
   it('keeps clearance-only buildings and taxiways as clear as drawn ones', () => {
     const lean: EarthAirportLayout = {

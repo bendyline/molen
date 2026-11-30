@@ -156,6 +156,13 @@ import {
 } from '@bendyline/molen-worldgen-earth/kernel';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { fitSite, type SiteFit, type SiteFitRequest } from '../sites/site-fit';
+import {
+  type EarthSurvey,
+  type EarthSurveyQuery,
+  SURVEY_MAX_RADIUS,
+  SURVEY_RADIUS,
+} from '../sites/survey';
 import {
   type EarthActorChange,
   EarthActorDirector,
@@ -225,9 +232,12 @@ import {
   earthShadowFocus,
 } from './look';
 import { EarthMovingMap } from './moving-map';
+import { EarthOverridePreviews } from './override-preview';
 import {
   bindMapOverrideEntities,
   bindMapOverrides,
+  checkEarthOverride,
+  EARTH_OVERRIDE_FEATURES,
   type EarthBuildingHit,
   type EarthOverride,
   type EarthOverrides,
@@ -275,6 +285,7 @@ import { createRegionalGroundColor } from './regional-ground';
 import { createEarthRoadAlignments } from './road-alignments';
 import { createEarthRoadSigns } from './road-signs';
 import { createEarthSiteGrading } from './site-grades';
+import { EarthSiteSurvey, surveyEarth } from './site-survey';
 import { createSnowPace } from './snow';
 import { EarthStage, type EarthStageEvent, type EarthViewStage, earthViewStage } from './stage';
 import { EarthVehicles } from './vehicles';
@@ -440,6 +451,16 @@ export interface EarthViewStyle {
   ground?: Readonly<Record<string, string>>;
   /** Landcover class colors (forest, grass, park, urban_area…) over the style pack's palette. */
   landcover?: Readonly<Record<string, string>>;
+  /**
+   * `landcover` for ground in the listed RESOLVE biomes (the ecology atlas's `biome` numbers:
+   * 13 deserts and xeric shrublands, 7 tropical savannas, ...), first entry naming a biome first.
+   * A palette that paints wild ground green reads as a lawn over a desert's scrub; an entry for
+   * 13 that names only built and planted classes leaves the region's own tans there.
+   */
+  landcoverByBiome?: ReadonlyArray<{
+    biomes: readonly number[];
+    landcover: Readonly<Record<string, string>>;
+  }>;
 }
 
 /** A host-selected geographic data package for the current camera region. */
@@ -543,6 +564,13 @@ export interface EarthViewOptions {
    * instead. Change them later through {@link EarthView.overrides}.
    */
   overrides?: readonly EarthOverride[];
+  /**
+   * What an invalid entry of `overrides` does (one `validateEarthOverride` refuses, or a second
+   * with an id already taken): `'throw'` (default) refuses the whole mount, `'skip'` reports it
+   * through `onError` (context `map override <id>`) and mounts with the others, so one bad
+   * override in a saved game does not lose the view.
+   */
+  onInvalidOverride?: 'throw' | 'skip';
   /**
    * Loads the models an override places that no content pack carries: `load(ref)` returns a
    * GLB's bytes. Without it such a ref is asked of `content`, which serves a host's own content
@@ -1089,6 +1117,23 @@ export interface EarthView {
    * street (and its tiles) where none is wanted.
    */
   locate(place: EarthLocateOptions): EarthLocation;
+  /**
+   * The map facts around a place that fitting an override's site needs (see the Site fitting
+   * guide): every road, path, railway and runway as drawn (tunnels flagged) and water, clipped to
+   * the square of side `2 * radius` (default 120 m, at most 500), mapped buildings from the finest
+   * tiles, catalogued landmarks whether or not their model has loaded, and the overrides set.
+   * `complete` says whether the finest tiles over the whole square are on screen. It reads the
+   * map as overrides have edited it. Synchronous and cheap (well under a millisecond once the
+   * tiles there are indexed), for a few calls a second while the player turns.
+   */
+  survey(query: EarthSurveyQuery): EarthSurvey;
+  /**
+   * `fitSite` over a survey around `request.seed.center` (radius `request.radius`, by default
+   * enough for `size.max`), with the view's own `groundHeight` for the relief check unless the
+   * request brings one: the largest rectangle for an override inside one block, what it would
+   * clear and what stands in its way.
+   */
+  fitSite(request: SiteFitRequest): SiteFit;
   readonly viewer: MolenClient;
   readonly input: NavigationInputSource;
   /**
@@ -1408,6 +1453,8 @@ interface EarthStack {
   audioTerrain: EarthAudioTerrain;
   /** Streets and place labels from the feature tiles, for `locate`. */
   locator: EarthLocator;
+  /** Every way and water from the feature tiles, for `survey`. */
+  survey: EarthSiteSurvey;
   viewDistance: number;
   /** The view's map overrides, bound to this stack's tiles. */
   overrides: MapOverrideBinding;
@@ -1733,7 +1780,28 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     };
 
     // The view's map overrides are geographic: one set serves every stack the view anchors.
-    const overrideSet = createMapOverrideSet<EarthOverride>(options.overrides ?? []);
+    const initialOverrides = (() => {
+      const given = options.overrides ?? [];
+      if (options.onInvalidOverride !== 'skip') {
+        // The set checks the map edit; the scene an override brings is the view's to check.
+        for (const override of given) checkEarthOverride(override);
+        return given;
+      }
+      // Each checked alone, and the first of an id kept: the rest are reported and left out.
+      const ids = new Set<string>();
+      return given.filter((override) => {
+        try {
+          const { id } = checkEarthOverride(override);
+          if (ids.has(id)) throw new Error(`duplicate map override "${id}"`);
+          ids.add(id);
+          return true;
+        } catch (error) {
+          report(error, `map override ${String((override as { id?: unknown } | null)?.id)}`);
+          return false;
+        }
+      });
+    })();
+    const overrideSet = createMapOverrideSet<EarthOverride>(initialOverrides);
 
     let stack: EarthStack | undefined;
     const cockpitPointer = bindAircraftCockpitPointer({
@@ -1851,6 +1919,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 ...(options.style?.landcover !== undefined
                   ? { landcoverColors: options.style.landcover }
                   : {}),
+                ...(options.style?.landcoverByBiome !== undefined
+                  ? {
+                      landcoverColorsByBiome: options.style.landcoverByBiome.map((entry) => ({
+                        biomes: entry.biomes,
+                        colors: entry.landcover,
+                      })),
+                    }
+                  : {}),
                 groundMaterial: fieldMaterial,
                 ...(farGroundMaterial !== undefined
                   ? { farLandcover: { material: farGroundMaterial } }
@@ -1902,12 +1978,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const ambientTiles = ambientSettings !== undefined ? new SemanticTileBuffer() : undefined;
         const audioTerrain = new EarthAudioTerrain();
         const locator = new EarthLocator();
+        // Site surveys read every way and water of the same tiles, as the overrides left them.
+        const siteSurvey = new EarthSiteSurvey();
         // The driven car's moving map reads the same road tiles.
         const movingMap = options.movingMap === false ? undefined : new EarthMovingMap();
         const waterFeatures = selectEarthWaterFeatures(content?.waterFeatures, options.viewingDate);
         const waterMesh = earthWaterMeshOptions(waterFeatures, pkg);
         parts.push(() => audioTerrain.clear());
         parts.push(() => locator.clear());
+        parts.push(() => siteSurvey.clear());
         if (movingMap !== undefined) parts.push(() => movingMap.clear());
         const wildlifeWanted =
           ambientSettings !== undefined &&
@@ -2043,10 +2122,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                     : observeSemanticTiles(observed, harborTiles);
                 const located = observeSemanticTiles(
                   observeSemanticTiles(
-                    ambientTiles !== undefined ? observeSemanticTiles(inner, ambientTiles) : inner,
-                    audioTerrain.observer,
+                    observeSemanticTiles(
+                      ambientTiles !== undefined
+                        ? observeSemanticTiles(inner, ambientTiles)
+                        : inner,
+                      audioTerrain.observer,
+                    ),
+                    locator.observer,
                   ),
-                  locator.observer,
+                  siteSurvey.observer,
                 );
                 return {
                   visible: true,
@@ -2219,7 +2303,6 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         // One world for everything that moves: cars, aircraft and ambient life. The frame loop
         // steps it once (stepWorld); each piece applies its inputs before and poses models after.
         const world = new World({ tickRate: 60, seed: 'earth', devFreeze: false });
-        setWorldBoostMode(world, boostMode);
         if (weather !== undefined) world.spawnRaw({ weather }, WEATHER_ENTITY);
         let accumulator = 0;
         const stepWorld = (dt: number): void => {
@@ -2253,6 +2336,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               })
             : undefined;
         if (vehicles !== undefined) parts.push(() => vehicles.dispose());
+        // Boost is the viewer's own: it rides on their entity (spawned with the vehicles) and
+        // reaches only what they drive or fly. Traffic, actors and other aircraft keep pace.
+        if (world.exists(PLAYER_ID)) setWorldBoostMode(world, PLAYER_ID, boostMode);
         const nightLighting = new EarthNightLighting({
           root: stream.object,
           world,
@@ -2382,6 +2468,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           harbors,
           audioTerrain,
           locator,
+          survey: siteSurvey,
           viewDistance: budget.viewDistance,
           overrides: overrideBinding,
           buildingSearch,
@@ -2522,7 +2609,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if (boostMode === enabled) return;
       boostMode = enabled;
       walker.boostMode = enabled;
-      if (stack) setWorldBoostMode(stack.world, enabled);
+      if (stack?.world.exists(PLAYER_ID)) setWorldBoostMode(stack.world, PLAYER_ID, enabled);
       emit('boostchange', { enabled });
     };
     // Scanning every visible mesh each frame is the walk mode's largest fixed cost; 5 Hz rescans
@@ -3153,6 +3240,22 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       return false;
     };
 
+    /** `view.survey`: the current stack's tiles, buildings and landmarks, and the overrides set. */
+    const surveyAt = (query: EarthSurveyQuery): EarthSurvey => {
+      const current = stack;
+      return surveyEarth(
+        {
+          ...(current !== undefined ? { tiles: current.survey } : {}),
+          ...(current?.worldgen !== undefined ? { buildings: current.worldgen } : {}),
+          ...(current?.structures !== undefined ? { structures: current.structures } : {}),
+          overrides: overrideSet,
+          toWorld,
+          toGeo: toLatLon,
+        },
+        query,
+      );
+    };
+
     /** The viewer's eye on foot (reach and line-of-sight tests start here). */
     const walkerEye = (): [number, number, number] => [
       walker.feet.x,
@@ -3655,11 +3758,22 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const dioramaDirector = new EarthDioramaDirector(
       {
         prepareObject: (object, signal, parent) => renderer.prepareObject(object, signal, parent),
+        // Scenes by ref fall back to the content packs' scenes. Their demo placements are
+        // never placed here: only the host's placements and overrides put a scene on the map.
+        ...(content !== undefined ? { content } : {}),
         ...options.dioramas,
       },
       (error, id) => report(error, `diorama ${id}`),
     );
     disposers.push(() => dioramaDirector.dispose());
+    // Ghosts of overrides a host is about to set (override-preview.ts), on the same root.
+    const overridePreviews = new EarthOverridePreviews({
+      prepareObject: (object, signal, parent) => renderer.prepareObject(object, signal, parent),
+      onError: (error) => {
+        if (!disposed) report(error, 'override preview');
+      },
+    });
+    disposers.push(() => overridePreviews.dispose());
     // Staging (stage.ts): sequences played over the map, their cameras after the crash camera.
     const stagePlayer = new EarthStage({
       types: content?.types,
@@ -3834,6 +3948,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       },
     };
 
+    // The frame loop's clock (`last`, below) is read by `ownedApi.spawn`, which the overrides
+    // passed at mount reach before the frame loop is set up: declared here, so a vehicle such an
+    // override brings is stamped with the mount time instead of throwing in the temporal dead zone.
+    let last = performance.now();
+
     const ownedApi: EarthOwnedVehicles = {
       spawn(spec) {
         const kind = ownedKind(spec.type);
@@ -3984,7 +4103,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     /** Changes whose `applied` event has not been emitted yet. */
     const announcements = new Set<Promise<void>>();
     const overridesApi: EarthOverrides = {
-      set: (override) => overrideSet.set(override),
+      features: EARTH_OVERRIDE_FEATURES,
+      preview: (override, previewOptions) => overridePreviews.create(override, previewOptions),
+      set: (override) => {
+        // The set checks the map edit; the scene is the view's to check, first.
+        checkEarthOverride(override);
+        overrideSet.set(override);
+      },
       remove: (id) => overrideSet.delete(id),
       get: (id) => overrideSet.get(id),
       list: () => overrideSet.list(),
@@ -4401,7 +4526,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     let manuallyPaused = false;
     let inactive = false;
     let frames = 0;
-    let last = performance.now();
+    // `last` (the frame clock) is declared above `ownedApi`; restart it now the loop is set up.
+    last = performance.now();
     let streamTime = -Infinity;
     const tilePreloader = createEarthTilePreloader();
     let preloadStack: EarthStack | undefined;
@@ -5079,7 +5205,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           text: boostMode ? 'Boost on · 4× travel speed' : 'Boost off · normal speed',
         });
       }
-      if (current) setWorldBoostMode(current.world, boostMode);
+      if (current?.world.exists(PLAYER_ID)) setWorldBoostMode(current.world, PLAYER_ID, boostMode);
       if (frameInput.interact > 0 && current !== undefined && pending === undefined)
         handleInteract(current);
       // A parachute belongs to the stack it opened in; a rebuilt frame has none.
@@ -5194,6 +5320,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           toWorld,
           groundHeight,
         });
+        if (overridePreviews.size > 0)
+          overridePreviews.update({
+            root: current.stream.object,
+            metersPerUnit,
+            groundHeight,
+            buildings: (x, z, radius) =>
+              (current.worldgen?.buildingsNear(x, z, radius) ?? []).filter(
+                (hit) => hit.kind === 'building',
+              ),
+            now,
+          });
         if (listeners.frame.size > 0) emit('frame', frameState(current, dt, now));
         // The walker's arrival and building (walker.whenPlaced, the buildingchange event).
         if (walkerPlaced.waiting && walkerApi.ready) walkerPlaced.settle(walkerApi.pose());
@@ -5701,6 +5838,27 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             timeoutMs: Math.max(0, timeoutMs - (performance.now() - started)),
           },
         );
+      },
+      survey: (query) => surveyAt(query),
+      fitSite(request) {
+        const reach =
+          request.radius ??
+          Math.hypot(request.size?.max?.[0] ?? 0, request.size?.max?.[1] ?? 0) + 40;
+        const [longitude, latitude] = request.seed.center;
+        const survey = surveyAt({
+          latitude,
+          longitude,
+          radius: Math.max(SURVEY_RADIUS, Math.min(SURVEY_MAX_RADIUS, reach)),
+        });
+        return fitSite(survey, {
+          ...request,
+          groundHeight:
+            request.groundHeight ??
+            ((lat, lon) => {
+              const [x, z] = toWorld(lat, lon);
+              return groundHeight(x, z);
+            }),
+        });
       },
       locate({ latitude, longitude, heading, streetRadius, street }) {
         if (stack === undefined) return {};

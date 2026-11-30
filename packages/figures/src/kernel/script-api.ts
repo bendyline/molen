@@ -3,8 +3,8 @@
  * like `terrainScriptApi`). Mutations go through components so they are replayed and hashed.
  */
 
-import { type JsonObject, Transform } from '@bendyline/molen-kernel';
 import type { Quat, TransformLike, Vec3 } from '@bendyline/molen-kernel/determinism';
+import { type JsonObject, Transform } from '@bendyline/molen-kernel/world';
 import { deepMergeJson, type EntityId } from '@bendyline/molen-schema';
 import {
   FIGURE_MODES,

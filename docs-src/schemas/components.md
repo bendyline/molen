@@ -47,7 +47,7 @@ with `registerComponent(name, zodSchema, meta)` from `@bendyline/molen-schema`. 
 | `boat` | kernel/boats | Waterline-aligned powered hull with data-driven handling and shared seats. |
 | `boatInput` | kernel/boats | Helm intent: signed thrust, steering and low-speed anchor. Only the driver controls it. |
 | `boatState` | kernel/boats | Snapshot-safe hull motion, buoyancy and anchoring; owned by installBoats. |
-| `boostMode` | kernel | World-wide 4× travel assist for people and vehicles. Control response times stay normal. |
+| `boostMode` | kernel | 4× travel assist for one traveller (the player), on their own entity: their movement and any vehicle they drive. Everyone else keeps normal speed; control response times stay normal. |
 | `character` | kernel/character | Kinematic character controller state (speed/jump/gravity + kernel-owned vy/grounded). |
 | `collider` | kernel/kinematics | 2.5D kinematic collider (circle or XZ AABB) with layer/mask bitmasks. |
 | `collider3d` | physics-rapier | 3D collider (ball/cuboid/capsule/hull/trimesh/asset/heightfield) with layer/mask, sensor, and material params. Static without a rigidbody. |
@@ -164,10 +164,6 @@ Required: `kind`, `type`, `lane`, `s`, `speed`, `seed`, `length`, `width`, `stat
       "type": "number",
       "minimum": 0,
       "description": "Speed along the lane in m/s."
-    },
-    "boosted": {
-      "description": "Lane speed includes the 4× travel boost.",
-      "type": "boolean"
     },
     "cruise": {
       "type": "number",
@@ -4678,7 +4674,7 @@ Required: `mode`, `speed`, `strideRate`, `phaseAt`, `phaseAtTick`, `modeAtTick`
 
 ### `boostMode`
 
-World-wide 4× travel assist for people and vehicles. Control response times stay normal.
+4× travel assist for one traveller (the player), on their own entity: their movement and any vehicle they drive. Everyone else keeps normal speed; control response times stay normal.
 
 Required: `enabled`
 
@@ -4698,7 +4694,7 @@ Required: `enabled`
   "properties": {
     "enabled": {
       "type": "boolean",
-      "description": "Enable 4× travel speed for people and vehicles."
+      "description": "Enable 4× travel speed for this traveller."
     }
   },
   "required": [

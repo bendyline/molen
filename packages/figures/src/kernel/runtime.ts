@@ -5,9 +5,9 @@
  * state: everything here is derived from components.
  */
 
-import { Parent, Transform, type World } from '@bendyline/molen-kernel';
 import { dmath, type TransformLike, type Vec3 } from '@bendyline/molen-kernel/determinism';
 import { Mountable, Mounted, Vehicle, VehicleState } from '@bendyline/molen-kernel/vehicles';
+import { Parent, Transform, type World } from '@bendyline/molen-kernel/world';
 import type { EntityId } from '@bendyline/molen-schema';
 import {
   Figure,

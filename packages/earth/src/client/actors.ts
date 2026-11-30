@@ -37,8 +37,7 @@ import {
   VehicleState,
   vehicleLocalPoint,
 } from '@bendyline/molen-kernel/vehicles';
-import { componentHandle, isBoostMode, Transform, type World } from '@bendyline/molen-kernel/world';
-import { boostSpeedMultiplier } from '@bendyline/molen-schema';
+import { componentHandle, Transform, type World } from '@bendyline/molen-kernel/world';
 import type * as THREE from 'three';
 import type { EarthPlace } from './airfields';
 import {
@@ -1210,7 +1209,6 @@ export class EarthActorDirector {
 
   /** Walk (near the viewer, with collision) or glide over the terrain toward the steer goal. */
   private move(world: World, actor: Actor, steer: Steer, dt: number): void {
-    const boosted = isBoostMode(world);
     const before = actor.pos;
     let vx = 0;
     let vz = 0;
@@ -1218,7 +1216,6 @@ export class EarthActorDirector {
     const collision = actor.collision;
     const root = this.stack?.root;
     if (walker !== undefined && collision !== undefined && root !== undefined) {
-      walker.boostMode = boosted;
       collision.update(root, walker.feet.x, walker.feet.z);
       const input: WalkInput =
         steer.goal !== undefined && steer.speed > 0
@@ -1239,7 +1236,7 @@ export class EarthActorDirector {
       const dz = steer.goal[1] - actor.pos[2];
       const distance = Math.hypot(dx, dz);
       const pace = this.host.paceAt?.(actor.pos[0], actor.pos[1], actor.pos[2]) ?? 1;
-      const step = Math.min(distance, steer.speed * pace * dt * boostSpeedMultiplier(boosted));
+      const step = Math.min(distance, steer.speed * pace * dt);
       const x = actor.pos[0] + (dx / distance) * step;
       const z = actor.pos[2] + (dz / distance) * step;
       const ground = this.host.groundHeight(x, z);

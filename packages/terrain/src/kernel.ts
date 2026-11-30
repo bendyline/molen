@@ -54,6 +54,14 @@ export {
   terrainBuiltUpCovers,
   withTerrainBuiltUp,
 } from './built-up-grid';
+export {
+  CLASSIFIED_COVER_CLASSES,
+  prepareTerrainClassifiedCover,
+  type TerrainClassifiedCover,
+  type TerrainClassifiedCoverOptions,
+  terrainClassifiedCoverFor,
+  withTerrainClassifiedCover,
+} from './classified-cover';
 export type {
   TerrainDescriptor,
   TerrainLayer,
@@ -114,6 +122,7 @@ export {
 export {
   createProtomapsTerrainMvtDecoder,
   createTerrainMvtSemanticDecoder,
+  PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL,
   type TerrainMvtSemanticDecoderLimits,
   type TerrainMvtSemanticDecoderOptions,
   type TerrainMvtSemanticLayerNames,

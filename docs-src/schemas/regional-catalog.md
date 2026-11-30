@@ -1002,7 +1002,10 @@ Composable ecological and architectural channels with explicit dependency versio
               "feather",
               "fan",
               "branching",
-              "paddle"
+              "paddle",
+              "bottle",
+              "candelabra",
+              "clump"
             ]
           },
           "height": {

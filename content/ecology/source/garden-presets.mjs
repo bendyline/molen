@@ -727,6 +727,7 @@ const ZONE_BY_HABITAT = {
   sonoran: 'desert',
   atacama: 'desert',
   australian_arid: 'desert',
+  madagascar_spiny: 'desert',
   australian_woodland: 'australia',
   australian_heath: 'australia',
 };

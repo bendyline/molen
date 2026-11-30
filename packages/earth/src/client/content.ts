@@ -6,6 +6,7 @@
 
 import { fleetCatalogSchema } from '@bendyline/molen-ambient/kernel';
 import { type AssetProvider, decodeStarCatalog, type SkyStar } from '@bendyline/molen-client';
+import type { DioramaDefinition } from '@bendyline/molen-dioramas/client';
 import {
   createTypeLibrary,
   type TypeChecks,
@@ -63,6 +64,11 @@ import {
   wildlifeRangesSchema,
 } from '@bendyline/molen-worldgen-earth/kernel';
 import { createEarthAirports, type EarthAirportIndex, type EarthAirports } from './airports';
+import {
+  type EarthDioramaSceneCatalog,
+  type EarthDioramaSceneLoadOptions,
+  readEarthDioramaScenes,
+} from './diorama-scenes';
 import type { EarthFleetContent } from './fleet';
 import { withModelArchives } from './model-archives';
 import { type EarthRoadAlignments, readEarthRoadAlignments } from './road-alignments';
@@ -234,6 +240,25 @@ export interface EarthContent {
   worldgenError?: string;
   /** The star catalog, read from the sky pack on first use (empty without one). */
   stars(): Promise<SkyStar[]>;
+  /**
+   * The diorama scenes of the open packs (those that provide `scenes` with `diorama-bounds`, as
+   * the `molen.dioramas` pack does), by the ref an override's `scene.ref` or
+   * `view.dioramas.add({ ref })` names them with: each scene's directory name. Scripted and
+   * data-only alike; `<pack id>/<name>` also names one. The packs' own demo placements are never
+   * placed: a scene plays only where a host puts it.
+   */
+  dioramaScenes: readonly string[];
+  /**
+   * The subset of `dioramaScenes` without scripts: what a view mounted with
+   * `dioramas: { allowScripts: false }` can play (`view.dioramas.scenes()` there).
+   */
+  dataDioramaScenes: readonly string[];
+  /**
+   * Load a scene of the open packs by ref: its manifest (with its scripts read in, when it has
+   * any and they are allowed), its bounds and `options.config`. Rejects for an unknown ref, and
+   * for a scripted scene with `allowScripts: false`.
+   */
+  dioramaScene(ref: string, options?: EarthDioramaSceneLoadOptions): Promise<DioramaDefinition>;
 }
 
 export interface LoadEarthContentOptions {
@@ -761,6 +786,8 @@ export async function loadEarthContent(
     earthPack && alignmentsPath
       ? earthPack.readJson(alignmentsPath).then(readEarthRoadAlignments)
       : Promise.resolve(undefined);
+  // Never rejects: a scene that cannot be read is left out with a warning.
+  const dioramaScenesRead: Promise<EarthDioramaSceneCatalog> = readEarthDioramaScenes(opened, warn);
   const [
     typesResult,
     fontsResult,
@@ -833,8 +860,12 @@ export async function loadEarthContent(
   const parkedVehicles: TerrainParkedVehicle[] =
     types !== undefined ? earthParkedVehicles(types, false) : [];
   const railCars = types !== undefined ? earthRailCars(types) : [];
+  const dioramaCatalog = await dioramaScenesRead;
   return {
     packs,
+    dioramaScenes: dioramaCatalog.refs,
+    dataDioramaScenes: dioramaCatalog.dataRefs,
+    dioramaScene: (ref, options) => dioramaCatalog.load(ref, options),
     ...(airports ? { airports } : {}),
     ...(waterFeatures ? { waterFeatures } : {}),
     ...(siteGrades ? { siteGrades } : {}),

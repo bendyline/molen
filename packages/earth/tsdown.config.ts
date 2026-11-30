@@ -3,6 +3,7 @@ import { defineConfig } from 'tsdown';
 export default defineConfig({
   entry: [
     'src/client.ts',
+    'src/sites.ts',
     'src/workers/elevation.ts',
     'src/workers/landcover.ts',
     'src/workers/surface.ts',
@@ -28,6 +29,14 @@ export default defineConfig({
           name: 'stage',
           test: /[/\\]client[/\\](stage[a-z-]*|buildings|building-search|frame-waiters)\.ts$/,
         },
+        // People on foot: actors, the player's avatar and the parachute.
+        { name: 'figures', test: /[/\\]client[/\\](actors|avatar|parachute)\.ts$/ },
+        // Getting about inside landmarks: their doors and lifts, and monorail guideways.
+        { name: 'transit', test: /[/\\]client[/\\](portals|guideway)\.ts$/ },
+        // Site fitting: the pure `/sites` code both entries share, which imports no three.js.
+        { name: 'sites', test: /[/\\]sites[/\\][a-z-]+\.ts$/ },
+        // What a view adds for it: the survey's tile observer and override ghosts.
+        { name: 'site-tools', test: /[/\\]client[/\\](site-survey|override-preview)\.ts$/ },
       ],
     },
   },

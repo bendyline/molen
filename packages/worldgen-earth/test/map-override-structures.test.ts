@@ -127,6 +127,25 @@ describe('map overrides over the landmark catalog', () => {
     expect(index.cells).toBe(base.cells);
   });
 
+  it("stands a model on its footprint's ground when it asks", () => {
+    const set = createMapOverrideSet([
+      lot({
+        models: [
+          {
+            id: 'wheel',
+            asset: 'host.wheel',
+            position: [0, 0],
+            ground: { footprint: [24, 12], fit: 'max' },
+          },
+          { id: 'kiosk', asset: 'host.kiosk', position: [5, 5], ground: 'origin' },
+        ],
+      }),
+    ]);
+    const [wheel, kiosk] = withMapOverrideStructures(catalog([]), set).query(AROUND);
+    expect(wheel?.groundFit).toEqual({ footprint: [24, 12], fit: 'max' });
+    expect(kiosk?.groundFit).toBeUndefined();
+  });
+
   it('is asynchronous only where the catalog is, and never disposes it', async () => {
     const base = catalog([placement({ id: 'needle' })]);
     const plain = withMapOverrideStructures(base, createMapOverrideSet([lot()]));

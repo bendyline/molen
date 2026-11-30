@@ -474,7 +474,7 @@ describe('aircraft flight and mounting', () => {
     { kind: 'oh6', boosted: true },
   ] as const)('restores $kind flight and boost=$boosted exactly', ({ kind, boosted }) => {
     const a = setup(kind);
-    setBoostMode(a, boosted);
+    setBoostMode(a, 'pilot', boosted);
     mountEntity(a, 'pilot', 'craft');
     a.patch('craft', Transform, { pos: [0, 1000, 0] });
     a.patch('craft', AircraftState, { grounded: false, velocity: [0, 0, 60], rpm: 1 });

@@ -24,7 +24,7 @@ export type {
   WorldgenSemanticRenderers,
   WorldgenStructureFrame,
 } from './client/renderers';
-export { createWorldgenSemanticRenderers } from './client/renderers';
+export { createWorldgenSemanticRenderers, hostLandcoverColors } from './client/renderers';
 export type { StructureTerrainSampler } from './client/structure-elevation';
 export type { StructureStream, StructureStreamOptions } from './client/structure-stream';
 export { createStructureStream } from './client/structure-stream';

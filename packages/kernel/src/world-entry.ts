@@ -31,6 +31,8 @@ export {
   Lifetime,
   Transform,
 } from './component';
+// The hierarchy's components: capability packages (figures) attach and parent entities with them.
+export { LocalTransform, Parent, type ParentData } from './gameplay';
 export type { Rng } from './rng';
 export { createRng, rngFromState, seedToInt } from './rng';
 export type { AtmosphereSample } from './weather';

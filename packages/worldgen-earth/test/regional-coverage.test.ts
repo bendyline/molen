@@ -329,6 +329,9 @@ describe('shipped global ecological coverage', () => {
       ['Auckland', 174.7, -36.8, 'nz_northern_forest'],
       ['Perth', 115.8, -31.9, 'australian_heath'],
       ['Sicily', 15, 37.5, 'mediterranean_basin'],
+      // The spiny thicket on the Linta River, and the Avenue of the Baobabs near Morondava.
+      ['Androka', 44.16, -24.98, 'madagascar_spiny'],
+      ['Morondava', 44.42, -20.25, 'madagascar_spiny'],
     ];
     for (const [name, lon, lat, profile] of sites) {
       const ecoregion = geography.at(lon, lat);
@@ -345,6 +348,15 @@ describe('shipped global ecological coverage', () => {
           name,
         ).toBe(false);
       if (name === 'Auckland') expect(plants.some((p) => /eucalyptus|mallee/.test(p))).toBe(false);
+      // Madagascar's own forms, and not the mainland's acacia savanna.
+      if (profile === 'madagascar_spiny') {
+        for (const form of ['octopus_tree', 'tree_euphorbia', 'bottle_baobab', 'silver_thicket'])
+          expect(plants, `${name}: ${form}`).toContain(`molen.ecology.plant.${form}`);
+        expect(
+          plants.some((p) => /acacia/.test(p)),
+          name,
+        ).toBe(false);
+      }
     }
     expect(library.select({}).scatter).toBeUndefined();
   });

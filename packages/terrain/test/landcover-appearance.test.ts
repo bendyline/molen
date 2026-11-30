@@ -32,6 +32,17 @@ describe('aerial land-cover precedence', () => {
     expect(landcoverAppearance(court)).toBe('gravel');
     expect(landcoverAppearance(garden)).toBe('garden');
   });
+  it('paints cover classified from imagery beneath every mapped class, over open ground only', () => {
+    const open = feature('open_ground', 1),
+      forest: TerrainLandcoverFeature = { ...feature('forest', 1), evidence: 'classified' },
+      homes = feature('residential', 0.3),
+      wood = feature('wood', 0.2);
+    for (const input of [
+      [homes, forest, wood, open],
+      [wood, open, homes, forest],
+    ])
+      expect(orderLandcover(input)).toEqual([open, forest, homes, wood]);
+  });
   it('does not blend pavement, fields or courts into neighboring natural cover', () => {
     for (const id of ['farmland', 'gravel', 'parking', 'pavement'])
       expect(crispLandcover(feature(id, 1))).toBe(true);

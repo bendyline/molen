@@ -142,6 +142,48 @@ describe('landmark ground reference', () => {
     ).toBe(26.34);
     expect(remote).not.toHaveBeenCalled();
   });
+  it('stands a model on the highest, mean or lowest ground of its turned footprint', async () => {
+    // Ground rising 10 m to 20 m along x.
+    const tile = {
+      ...context(),
+      heightfield: new Heightfield(new Float32Array([0, 0.5, 1, 0, 0.5, 1, 0, 0.5, 1]), 3, 3, {
+        origin: [0, 0],
+        worldSize: [100, 100],
+        height: { min: 10, max: 20 },
+      }),
+    };
+    const at = (x: number, z: number) => tile.heightfield.sampleHeight(x, z);
+    expect(at(70, 50)).toBeGreaterThan(at(30, 50));
+    const local: StructurePlacement = { ...entry, terrainReference: undefined, elevation: 0.5 };
+    const fitted = (fit: 'max' | 'mean' | 'min', heading?: number) =>
+      resolveStructureElevation(
+        {
+          ...local,
+          ...(heading !== undefined ? { heading } : {}),
+          groundFit: { footprint: [40, 10], fit },
+        },
+        tile,
+        1,
+      );
+    expect(await resolveStructureElevation(local, tile, 1)).toBeCloseTo(at(50, 50) + 0.5, 6);
+    expect(await fitted('max')).toBeCloseTo(at(70, 50) + 0.5, 6);
+    expect(await fitted('min')).toBeCloseTo(at(30, 50) + 0.5, 6);
+    expect(await fitted('mean')).toBeCloseTo(at(50, 50) + 0.5, 6);
+    // Turned a quarter, the 40 m side runs along z, across the slope; the 10 m side along x.
+    expect(await fitted('max', Math.PI / 2)).toBeCloseTo(at(55, 50) + 0.5, 6);
+    // A host sampler is asked for all nine points, at their coordinates.
+    const sampler = vi.fn((coordinate: readonly [number, number]) => coordinate[0] * 1000);
+    const remote = await resolveStructureElevation(
+      { ...local, groundFit: { footprint: [40, 10], fit: 'max' } },
+      tile,
+      1,
+      sampler,
+    );
+    expect(sampler).toHaveBeenCalledTimes(9);
+    const east = worldToWgs84(1, 70, 45)[0];
+    expect(remote).toBeCloseTo(east * 1000 + 0.5, 6);
+  });
+
   it('validates explicit approach heights in both data and direct runtime catalogs', () => {
     const absolute: StructurePlacement = {
       ...entry,

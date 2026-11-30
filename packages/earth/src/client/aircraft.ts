@@ -56,6 +56,7 @@ import type { TypeLibrary } from '@bendyline/molen-kernel/content';
 import {
   Mounted,
   mountEntity,
+  stepActuators,
   unmountEntity,
   Vehicle,
   type VehicleEnvironment,
@@ -678,14 +679,30 @@ export class EarthAircraft {
       rot: vehicleRotation(yaw, 0, 0),
     };
     const parkedVector = (components.aircraftInput as AircraftInputData | undefined)?.thrustVector;
-    components.aircraftState = {
-      ...initialAircraftState(yaw),
-      ...(parkedVector === undefined ? {} : { thrustVectorPosition: parkedVector }),
-    };
-    components.aircraftInput = {
+    const input: AircraftInputData = {
       ...IDLE_AIRCRAFT_INPUT,
       ...(parkedVector === undefined ? {} : { thrustVector: parkedVector }),
     };
+    // An airport stand's aircraft starts at rest: gear down, flaps and actuators where its
+    // controls leave them, so the flight model leaves it alone from its first tick and `render`
+    // alone seats it on the ground. Settling on its struts instead took the first ticks, and
+    // pavement or finer terrain streaming in under it then (the busiest time) was a fall or a
+    // step the model counted as a crash: the wreck then sank to its strut ends.
+    const atRest = placement.airborne === undefined && id.startsWith('apron:');
+    components.aircraftState = {
+      ...initialAircraftState(yaw),
+      ...(parkedVector === undefined ? {} : { thrustVectorPosition: parkedVector }),
+      ...(atRest
+        ? {
+            gearPosition: 1,
+            flapPosition: Number(input.flaps),
+            ...(data.spec.actuators
+              ? { actuators: stepActuators(data.spec.actuators, undefined, input.actuators, 1e6) }
+              : {}),
+          }
+        : {}),
+    };
+    components.aircraftInput = input;
     this.world.spawnRaw(components, id);
     this.spawned.add(id);
     const modelLoad = {};

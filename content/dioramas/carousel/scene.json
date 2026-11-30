@@ -1,0 +1,2296 @@
+{
+  "format": "molen/scene@3",
+  "name": "Carousel",
+  "seed": "carousel-1",
+  "tickRate": 30,
+  "camera": { "mode": "fixed", "position": [14, 8, 17], "lookAt": [0, 2.2, 0] },
+  "entities": [
+    {
+      "id": "foundation",
+      "components": {
+        "transform": { "pos": [0, -5.05, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [16, 10, 16] },
+          "materialRef": "palette:#a9a59c",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "grounds",
+      "components": {
+        "transform": { "pos": [0, -0.01, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [15.8, 0.1, 15.8] },
+          "materialRef": "palette:#c9b98f",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-step",
+      "components": {
+        "transform": { "pos": [0, 0.12, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "cylinder",
+          "primitive": { "size": [15, 0.24, 15] },
+          "materialRef": "palette:#8f7458",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-deck",
+      "components": {
+        "transform": { "pos": [0, 0.4, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "cylinder",
+          "primitive": { "size": [14, 0.5, 14] },
+          "materialRef": "palette:#b98c67",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-roof",
+      "components": {
+        "transform": { "pos": [0, 4.5, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "cylinder",
+          "primitive": { "size": [15, 0.4, 15] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-roof-tier",
+      "components": {
+        "transform": { "pos": [0, 5, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "cylinder",
+          "primitive": { "size": [10, 0.6, 10] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-roof-crown",
+      "components": {
+        "transform": { "pos": [0, 5.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "cylinder",
+          "primitive": { "size": [5, 0.7, 5] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-finial",
+      "components": {
+        "transform": { "pos": [0, 6.25, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "sphere",
+          "primitive": { "size": [0.7, 0.7, 0.7] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-mast",
+      "components": {
+        "transform": { "pos": [0, 2.4, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "cylinder",
+          "primitive": { "size": [0.5, 4.8, 0.5] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-drum",
+      "components": {
+        "transform": { "pos": [0, 3.7, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "cylinder",
+          "primitive": { "size": [3.2, 1.2, 3.2] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-0",
+      "components": {
+        "transform": { "pos": [7.45, 4.05, 0], "rot": [0, -0.707107, 0, 0.707107] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-1",
+      "components": {
+        "transform": { "pos": [7.1961, 4.05, 1.9282], "rot": [0, -0.793353, 0, 0.608761] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-2",
+      "components": {
+        "transform": { "pos": [6.4519, 4.05, 3.725], "rot": [0, -0.866025, 0, 0.5] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-3",
+      "components": {
+        "transform": { "pos": [5.2679, 4.05, 5.2679], "rot": [0, -0.92388, 0, 0.382683] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-4",
+      "components": {
+        "transform": { "pos": [3.725, 4.05, 6.4519], "rot": [0, -0.965926, 0, 0.258819] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-5",
+      "components": {
+        "transform": { "pos": [1.9282, 4.05, 7.1961], "rot": [0, -0.991445, 0, 0.130526] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-6",
+      "components": {
+        "transform": { "pos": [0, 4.05, 7.45], "rot": [0, -1, 0, 0] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-7",
+      "components": {
+        "transform": { "pos": [-1.9282, 4.05, 7.1961], "rot": [0, -0.991445, 0, -0.130526] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-8",
+      "components": {
+        "transform": { "pos": [-3.725, 4.05, 6.4519], "rot": [0, -0.965926, 0, -0.258819] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-9",
+      "components": {
+        "transform": { "pos": [-5.2679, 4.05, 5.2679], "rot": [0, -0.92388, 0, -0.382683] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-10",
+      "components": {
+        "transform": { "pos": [-6.4519, 4.05, 3.725], "rot": [0, -0.866025, 0, -0.5] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-11",
+      "components": {
+        "transform": { "pos": [-7.1961, 4.05, 1.9282], "rot": [0, -0.793353, 0, -0.608761] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-12",
+      "components": {
+        "transform": { "pos": [-7.45, 4.05, 0], "rot": [0, -0.707107, 0, -0.707107] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-13",
+      "components": {
+        "transform": { "pos": [-7.1961, 4.05, -1.9282], "rot": [0, -0.608761, 0, -0.793353] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-14",
+      "components": {
+        "transform": { "pos": [-6.4519, 4.05, -3.725], "rot": [0, -0.5, 0, -0.866025] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-15",
+      "components": {
+        "transform": { "pos": [-5.2679, 4.05, -5.2679], "rot": [0, -0.382683, 0, -0.92388] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-16",
+      "components": {
+        "transform": { "pos": [-3.725, 4.05, -6.4519], "rot": [0, -0.258819, 0, -0.965926] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-17",
+      "components": {
+        "transform": { "pos": [-1.9282, 4.05, -7.1961], "rot": [0, -0.130526, 0, -0.991445] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-18",
+      "components": {
+        "transform": { "pos": [0, 4.05, -7.45], "rot": [0, 0, 0, -1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-19",
+      "components": {
+        "transform": { "pos": [1.9282, 4.05, -7.1961], "rot": [0, 0.130526, 0, -0.991445] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-20",
+      "components": {
+        "transform": { "pos": [3.725, 4.05, -6.4519], "rot": [0, 0.258819, 0, -0.965926] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-21",
+      "components": {
+        "transform": { "pos": [5.2679, 4.05, -5.2679], "rot": [0, 0.382683, 0, -0.92388] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-22",
+      "components": {
+        "transform": { "pos": [6.4519, 4.05, -3.725], "rot": [0, 0.5, 0, -0.866025] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-valance-23",
+      "components": {
+        "transform": { "pos": [7.1961, 4.05, -1.9282], "rot": [0, 0.608761, 0, -0.793353] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1.95, 0.55, 0.1] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-rotor",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "cues": {
+          "loop": 540,
+          "cues": [
+            {
+              "tick": 0,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, 0, 0, 1],
+                    "to": [0, -0.087156, 0, 0.996195],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 15,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.087156, 0, 0.996195],
+                    "to": [0, -0.173648, 0, 0.984808],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 30,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.173648, 0, 0.984808],
+                    "to": [0, -0.258819, 0, 0.965926],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 45,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.258819, 0, 0.965926],
+                    "to": [0, -0.34202, 0, 0.939693],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 60,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.34202, 0, 0.939693],
+                    "to": [0, -0.422618, 0, 0.906308],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 75,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.422618, 0, 0.906308],
+                    "to": [0, -0.5, 0, 0.866025],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 90,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.5, 0, 0.866025],
+                    "to": [0, -0.573576, 0, 0.819152],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 105,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.573576, 0, 0.819152],
+                    "to": [0, -0.642788, 0, 0.766044],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 120,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.642788, 0, 0.766044],
+                    "to": [0, -0.707107, 0, 0.707107],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 135,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.707107, 0, 0.707107],
+                    "to": [0, -0.766044, 0, 0.642788],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 150,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.766044, 0, 0.642788],
+                    "to": [0, -0.819152, 0, 0.573576],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 165,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.819152, 0, 0.573576],
+                    "to": [0, -0.866025, 0, 0.5],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 180,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.866025, 0, 0.5],
+                    "to": [0, -0.906308, 0, 0.422618],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 195,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.906308, 0, 0.422618],
+                    "to": [0, -0.939693, 0, 0.34202],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 210,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.939693, 0, 0.34202],
+                    "to": [0, -0.965926, 0, 0.258819],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 225,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.965926, 0, 0.258819],
+                    "to": [0, -0.984808, 0, 0.173648],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 240,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.984808, 0, 0.173648],
+                    "to": [0, -0.996195, 0, 0.087156],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 255,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.996195, 0, 0.087156],
+                    "to": [0, -1, 0, 0],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 270,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -1, 0, 0],
+                    "to": [0, -0.996195, 0, -0.087156],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 285,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.996195, 0, -0.087156],
+                    "to": [0, -0.984808, 0, -0.173648],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 300,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.984808, 0, -0.173648],
+                    "to": [0, -0.965926, 0, -0.258819],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 315,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.965926, 0, -0.258819],
+                    "to": [0, -0.939693, 0, -0.34202],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 330,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.939693, 0, -0.34202],
+                    "to": [0, -0.906308, 0, -0.422618],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 345,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.906308, 0, -0.422618],
+                    "to": [0, -0.866025, 0, -0.5],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 360,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.866025, 0, -0.5],
+                    "to": [0, -0.819152, 0, -0.573576],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 375,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.819152, 0, -0.573576],
+                    "to": [0, -0.766044, 0, -0.642788],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 390,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.766044, 0, -0.642788],
+                    "to": [0, -0.707107, 0, -0.707107],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 405,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.707107, 0, -0.707107],
+                    "to": [0, -0.642788, 0, -0.766044],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 420,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.642788, 0, -0.766044],
+                    "to": [0, -0.573576, 0, -0.819152],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 435,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.573576, 0, -0.819152],
+                    "to": [0, -0.5, 0, -0.866025],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 450,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.5, 0, -0.866025],
+                    "to": [0, -0.422618, 0, -0.906308],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 465,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.422618, 0, -0.906308],
+                    "to": [0, -0.34202, 0, -0.939693],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 480,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.34202, 0, -0.939693],
+                    "to": [0, -0.258819, 0, -0.965926],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 495,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.258819, 0, -0.965926],
+                    "to": [0, -0.173648, 0, -0.984808],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 510,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.173648, 0, -0.984808],
+                    "to": [0, -0.087156, 0, -0.996195],
+                    "ticks": 15
+                  }
+                }
+              ]
+            },
+            {
+              "tick": 525,
+              "do": [
+                {
+                  "tween": {
+                    "component": "transform",
+                    "path": "rot",
+                    "from": [0, -0.087156, 0, -0.996195],
+                    "to": [0, 0, 0, -1],
+                    "ticks": 15
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-pole-0",
+      "components": {
+        "transform": { "pos": [5, 2.5, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [5, 2.5, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-0",
+      "components": {
+        "transform": { "pos": [5, 1, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [5, 1, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1,
+              "to": 1.6,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-0",
+      "components": {
+        "transform": { "pos": [5, 1.45, 0.62], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "carousel-seat-0" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-0",
+      "components": {
+        "transform": { "pos": [5, 1.82, 0.86], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "carousel-seat-0" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-0",
+      "components": {
+        "transform": { "pos": [5, 1.3, -0.05], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "carousel-seat-0" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-rider-0",
+      "components": {
+        "transform": { "pos": [5, 1.4, 0], "rot": [0, 0, 0, 1] },
+        "parent": { "id": "carousel-seat-0" },
+        "localTransform": { "pos": [0, 0.4, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.25,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#5c8a9a",
+            "bottom": "#53677b",
+            "skin": "#d7a880",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "carousel-pole-1",
+      "components": {
+        "transform": { "pos": [4.3301, 2.5, 2.5], "rot": [0, -0.258819, 0, 0.965926] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [4.3301, 2.5, 2.5], "rot": [0, -0.258819, 0, 0.965926] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-1",
+      "components": {
+        "transform": { "pos": [4.3301, 1.3126, 2.5], "rot": [0, -0.258819, 0, 0.965926] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [4.3301, 1.3126, 2.5], "rot": [0, -0.258819, 0, 0.965926] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1,
+              "to": 1.6,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong",
+              "elapsed": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-1",
+      "components": {
+        "transform": { "pos": [4.0201, 1.7626, 3.0369], "rot": [0, -0.258819, 0, 0.965926] },
+        "parent": { "id": "carousel-seat-1" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-1",
+      "components": {
+        "transform": { "pos": [3.9001, 2.1326, 3.2448], "rot": [0, -0.258819, 0, 0.965926] },
+        "parent": { "id": "carousel-seat-1" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-1",
+      "components": {
+        "transform": { "pos": [4.3551, 1.6126, 2.4567], "rot": [0, -0.258819, 0, 0.965926] },
+        "parent": { "id": "carousel-seat-1" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-pole-2",
+      "components": {
+        "transform": { "pos": [2.5, 2.5, 4.3301], "rot": [0, -0.5, 0, 0.866025] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [2.5, 2.5, 4.3301], "rot": [0, -0.5, 0, 0.866025] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-2",
+      "components": {
+        "transform": { "pos": [2.5, 1.6, 4.3301], "rot": [0, -0.5, 0, 0.866025] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [2.5, 1.6, 4.3301], "rot": [0, -0.5, 0, 0.866025] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1.6,
+              "to": 1,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-2",
+      "components": {
+        "transform": { "pos": [1.9631, 2.05, 4.6401], "rot": [0, -0.5, 0, 0.866025] },
+        "parent": { "id": "carousel-seat-2" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-2",
+      "components": {
+        "transform": { "pos": [1.7552, 2.42, 4.7601], "rot": [0, -0.5, 0, 0.866025] },
+        "parent": { "id": "carousel-seat-2" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-2",
+      "components": {
+        "transform": { "pos": [2.5433, 1.9, 4.3051], "rot": [0, -0.5, 0, 0.866025] },
+        "parent": { "id": "carousel-seat-2" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-rider-1",
+      "components": {
+        "transform": { "pos": [2.5, 2, 4.3301], "rot": [0, -0.5, 0, 0.866025] },
+        "parent": { "id": "carousel-seat-2" },
+        "localTransform": { "pos": [0, 0.4, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.25,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#92a577",
+            "bottom": "#53677b",
+            "skin": "#d7a880",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "carousel-pole-3",
+      "components": {
+        "transform": { "pos": [0, 2.5, 5], "rot": [0, -0.707107, 0, 0.707107] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [0, 2.5, 5], "rot": [0, -0.707107, 0, 0.707107] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-3",
+      "components": {
+        "transform": { "pos": [0, 1.2874, 5], "rot": [0, -0.707107, 0, 0.707107] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [0, 1.2874, 5], "rot": [0, -0.707107, 0, 0.707107] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1.6,
+              "to": 1,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong",
+              "elapsed": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-3",
+      "components": {
+        "transform": { "pos": [-0.62, 1.7374, 5], "rot": [0, -0.707107, 0, 0.707107] },
+        "parent": { "id": "carousel-seat-3" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-3",
+      "components": {
+        "transform": { "pos": [-0.86, 2.1074, 5], "rot": [0, -0.707107, 0, 0.707107] },
+        "parent": { "id": "carousel-seat-3" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-3",
+      "components": {
+        "transform": { "pos": [0.05, 1.5874, 5], "rot": [0, -0.707107, 0, 0.707107] },
+        "parent": { "id": "carousel-seat-3" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-pole-4",
+      "components": {
+        "transform": { "pos": [-2.5, 2.5, 4.3301], "rot": [0, -0.866025, 0, 0.5] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [-2.5, 2.5, 4.3301], "rot": [0, -0.866025, 0, 0.5] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-4",
+      "components": {
+        "transform": { "pos": [-2.5, 1, 4.3301], "rot": [0, -0.866025, 0, 0.5] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [-2.5, 1, 4.3301], "rot": [0, -0.866025, 0, 0.5] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1,
+              "to": 1.6,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-4",
+      "components": {
+        "transform": { "pos": [-3.0369, 1.45, 4.0201], "rot": [0, -0.866025, 0, 0.5] },
+        "parent": { "id": "carousel-seat-4" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-4",
+      "components": {
+        "transform": { "pos": [-3.2448, 1.82, 3.9001], "rot": [0, -0.866025, 0, 0.5] },
+        "parent": { "id": "carousel-seat-4" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-4",
+      "components": {
+        "transform": { "pos": [-2.4567, 1.3, 4.3551], "rot": [0, -0.866025, 0, 0.5] },
+        "parent": { "id": "carousel-seat-4" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-rider-2",
+      "components": {
+        "transform": { "pos": [-2.5, 1.4, 4.3301], "rot": [0, -0.866025, 0, 0.5] },
+        "parent": { "id": "carousel-seat-4" },
+        "localTransform": { "pos": [0, 0.4, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.25,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#5c8a9a",
+            "bottom": "#53677b",
+            "skin": "#d7a880",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "carousel-pole-5",
+      "components": {
+        "transform": { "pos": [-4.3301, 2.5, 2.5], "rot": [0, -0.965926, 0, 0.258819] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [-4.3301, 2.5, 2.5], "rot": [0, -0.965926, 0, 0.258819] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-5",
+      "components": {
+        "transform": { "pos": [-4.3301, 1.3126, 2.5], "rot": [0, -0.965926, 0, 0.258819] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [-4.3301, 1.3126, 2.5], "rot": [0, -0.965926, 0, 0.258819] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1,
+              "to": 1.6,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong",
+              "elapsed": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-5",
+      "components": {
+        "transform": { "pos": [-4.6401, 1.7626, 1.9631], "rot": [0, -0.965926, 0, 0.258819] },
+        "parent": { "id": "carousel-seat-5" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-5",
+      "components": {
+        "transform": { "pos": [-4.7601, 2.1326, 1.7552], "rot": [0, -0.965926, 0, 0.258819] },
+        "parent": { "id": "carousel-seat-5" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-5",
+      "components": {
+        "transform": { "pos": [-4.3051, 1.6126, 2.5433], "rot": [0, -0.965926, 0, 0.258819] },
+        "parent": { "id": "carousel-seat-5" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-pole-6",
+      "components": {
+        "transform": { "pos": [-5, 2.5, 0], "rot": [0, -1, 0, 0] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [-5, 2.5, 0], "rot": [0, -1, 0, 0] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-6",
+      "components": {
+        "transform": { "pos": [-5, 1.6, 0], "rot": [0, -1, 0, 0] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [-5, 1.6, 0], "rot": [0, -1, 0, 0] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1.6,
+              "to": 1,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-6",
+      "components": {
+        "transform": { "pos": [-5, 2.05, -0.62], "rot": [0, -1, 0, 0] },
+        "parent": { "id": "carousel-seat-6" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-6",
+      "components": {
+        "transform": { "pos": [-5, 2.42, -0.86], "rot": [0, -1, 0, 0] },
+        "parent": { "id": "carousel-seat-6" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-6",
+      "components": {
+        "transform": { "pos": [-5, 1.9, 0.05], "rot": [0, -1, 0, 0] },
+        "parent": { "id": "carousel-seat-6" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-rider-3",
+      "components": {
+        "transform": { "pos": [-5, 2, 0], "rot": [0, -1, 0, 0] },
+        "parent": { "id": "carousel-seat-6" },
+        "localTransform": { "pos": [0, 0.4, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.25,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#92a577",
+            "bottom": "#53677b",
+            "skin": "#d7a880",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "carousel-pole-7",
+      "components": {
+        "transform": { "pos": [-4.3301, 2.5, -2.5], "rot": [0, -0.965926, 0, -0.258819] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [-4.3301, 2.5, -2.5], "rot": [0, -0.965926, 0, -0.258819] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-7",
+      "components": {
+        "transform": { "pos": [-4.3301, 1.2874, -2.5], "rot": [0, -0.965926, 0, -0.258819] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [-4.3301, 1.2874, -2.5], "rot": [0, -0.965926, 0, -0.258819] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1.6,
+              "to": 1,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong",
+              "elapsed": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-7",
+      "components": {
+        "transform": { "pos": [-4.0201, 1.7374, -3.0369], "rot": [0, -0.965926, 0, -0.258819] },
+        "parent": { "id": "carousel-seat-7" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-7",
+      "components": {
+        "transform": { "pos": [-3.9001, 2.1074, -3.2448], "rot": [0, -0.965926, 0, -0.258819] },
+        "parent": { "id": "carousel-seat-7" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-7",
+      "components": {
+        "transform": { "pos": [-4.3551, 1.5874, -2.4567], "rot": [0, -0.965926, 0, -0.258819] },
+        "parent": { "id": "carousel-seat-7" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-pole-8",
+      "components": {
+        "transform": { "pos": [-2.5, 2.5, -4.3301], "rot": [0, -0.866025, 0, -0.5] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [-2.5, 2.5, -4.3301], "rot": [0, -0.866025, 0, -0.5] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-8",
+      "components": {
+        "transform": { "pos": [-2.5, 1, -4.3301], "rot": [0, -0.866025, 0, -0.5] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [-2.5, 1, -4.3301], "rot": [0, -0.866025, 0, -0.5] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1,
+              "to": 1.6,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-8",
+      "components": {
+        "transform": { "pos": [-1.9631, 1.45, -4.6401], "rot": [0, -0.866025, 0, -0.5] },
+        "parent": { "id": "carousel-seat-8" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-8",
+      "components": {
+        "transform": { "pos": [-1.7552, 1.82, -4.7601], "rot": [0, -0.866025, 0, -0.5] },
+        "parent": { "id": "carousel-seat-8" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#a95e50",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-8",
+      "components": {
+        "transform": { "pos": [-2.5433, 1.3, -4.3051], "rot": [0, -0.866025, 0, -0.5] },
+        "parent": { "id": "carousel-seat-8" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-rider-4",
+      "components": {
+        "transform": { "pos": [-2.5, 1.4, -4.3301], "rot": [0, -0.866025, 0, -0.5] },
+        "parent": { "id": "carousel-seat-8" },
+        "localTransform": { "pos": [0, 0.4, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.25,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#5c8a9a",
+            "bottom": "#53677b",
+            "skin": "#d7a880",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "carousel-pole-9",
+      "components": {
+        "transform": { "pos": [0, 2.5, -5], "rot": [0, -0.707107, 0, -0.707107] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [0, 2.5, -5], "rot": [0, -0.707107, 0, -0.707107] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-9",
+      "components": {
+        "transform": { "pos": [0, 1.3126, -5], "rot": [0, -0.707107, 0, -0.707107] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [0, 1.3126, -5], "rot": [0, -0.707107, 0, -0.707107] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1,
+              "to": 1.6,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong",
+              "elapsed": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-9",
+      "components": {
+        "transform": { "pos": [0.62, 1.7626, -5], "rot": [0, -0.707107, 0, -0.707107] },
+        "parent": { "id": "carousel-seat-9" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-9",
+      "components": {
+        "transform": { "pos": [0.86, 2.1326, -5], "rot": [0, -0.707107, 0, -0.707107] },
+        "parent": { "id": "carousel-seat-9" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#5c8a9a",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-9",
+      "components": {
+        "transform": { "pos": [-0.05, 1.6126, -5], "rot": [0, -0.707107, 0, -0.707107] },
+        "parent": { "id": "carousel-seat-9" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-pole-10",
+      "components": {
+        "transform": { "pos": [2.5, 2.5, -4.3301], "rot": [0, -0.5, 0, -0.866025] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [2.5, 2.5, -4.3301], "rot": [0, -0.5, 0, -0.866025] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-10",
+      "components": {
+        "transform": { "pos": [2.5, 1.6, -4.3301], "rot": [0, -0.5, 0, -0.866025] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [2.5, 1.6, -4.3301], "rot": [0, -0.5, 0, -0.866025] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1.6,
+              "to": 1,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-10",
+      "components": {
+        "transform": { "pos": [3.0369, 2.05, -4.0201], "rot": [0, -0.5, 0, -0.866025] },
+        "parent": { "id": "carousel-seat-10" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-10",
+      "components": {
+        "transform": { "pos": [3.2448, 2.42, -3.9001], "rot": [0, -0.5, 0, -0.866025] },
+        "parent": { "id": "carousel-seat-10" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-10",
+      "components": {
+        "transform": { "pos": [2.4567, 1.9, -4.3551], "rot": [0, -0.5, 0, -0.866025] },
+        "parent": { "id": "carousel-seat-10" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-rider-5",
+      "components": {
+        "transform": { "pos": [2.5, 2, -4.3301], "rot": [0, -0.5, 0, -0.866025] },
+        "parent": { "id": "carousel-seat-10" },
+        "localTransform": { "pos": [0, 0.4, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.25,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#92a577",
+            "bottom": "#53677b",
+            "skin": "#d7a880",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "carousel-pole-11",
+      "components": {
+        "transform": { "pos": [4.3301, 2.5, -2.5], "rot": [0, -0.258819, 0, -0.965926] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [4.3301, 2.5, -2.5], "rot": [0, -0.258819, 0, -0.965926] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.08, 4, 0.08] },
+          "materialRef": "palette:#d3ae59",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-seat-11",
+      "components": {
+        "transform": { "pos": [4.3301, 1.2874, -2.5], "rot": [0, -0.258819, 0, -0.965926] },
+        "parent": { "id": "carousel-rotor" },
+        "localTransform": { "pos": [4.3301, 1.2874, -2.5], "rot": [0, -0.258819, 0, -0.965926] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.55, 0.55, 1.5] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        },
+        "tween": {
+          "tweens": [
+            {
+              "id": "bob",
+              "component": "localTransform",
+              "path": "pos[1]",
+              "from": 1.6,
+              "to": 1,
+              "ticks": 47,
+              "easing": "quadInOut",
+              "loop": "pingpong",
+              "elapsed": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carousel-neck-11",
+      "components": {
+        "transform": { "pos": [4.6401, 1.7374, -1.9631], "rot": [0, -0.258819, 0, -0.965926] },
+        "parent": { "id": "carousel-seat-11" },
+        "localTransform": { "pos": [0, 0.45, 0.62], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.32, 0.8, 0.32] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-head-11",
+      "components": {
+        "transform": { "pos": [4.7601, 2.1074, -1.7552], "rot": [0, -0.258819, 0, -0.965926] },
+        "parent": { "id": "carousel-seat-11" },
+        "localTransform": { "pos": [0, 0.82, 0.86], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.32, 0.62] },
+          "materialRef": "palette:#92a577",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "carousel-saddle-11",
+      "components": {
+        "transform": { "pos": [4.3051, 1.5874, -2.5433], "rot": [0, -0.258819, 0, -0.965926] },
+        "parent": { "id": "carousel-seat-11" },
+        "localTransform": { "pos": [0, 0.3, -0.05], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.6, 0.08, 0.55] },
+          "materialRef": "palette:#efe3c4",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "onlooker-0",
+      "components": {
+        "transform": { "pos": [6.3, 0.04, 6.1], "rot": [0, -0.920764, 0, 0.390121] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.72,
+          "palette": {
+            "top": "#5c8a9a",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "lookAt": { "entity": "carousel-rider-0" } }
+      }
+    },
+    {
+      "id": "onlooker-1",
+      "components": {
+        "transform": { "pos": [-6.5, 0.04, 6], "rot": [0, 0.916046, 0, 0.401073] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.child",
+          "facing": "manual",
+          "height": 1.15,
+          "palette": {
+            "top": "#d3ae59",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "lookAt": { "entity": "carousel-rider-2" } }
+      }
+    },
+    {
+      "id": "onlooker-2",
+      "components": {
+        "transform": { "pos": [-6.2, 0.04, -6.3], "rot": [0, 0.378985, 0, 0.925403] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.64,
+          "palette": {
+            "top": "#92a577",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        }
+      }
+    },
+    {
+      "id": "onlooker-3",
+      "components": {
+        "transform": { "pos": [6, 0.04, -6.4], "rot": [0, -0.367738, 0, 0.929929] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.elder",
+          "facing": "manual",
+          "height": 1.68,
+          "palette": {
+            "top": "#a95e50",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        }
+      }
+    }
+  ]
+}

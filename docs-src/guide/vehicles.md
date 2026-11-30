@@ -256,7 +256,7 @@ meets the ground itself: on its sills, the corners of its roof and its bottomed 
 friction and very little bounce. What follows is not scripted:
 
 - **A jump.** A car leaves a ramp with the climb the ramp gave it, flies a ballistic arc
-  (the world's travel boost carries it four times as far), pitches nose-down off a ledge
+  (the player's travel boost carries it four times as far), pitches nose-down off a ledge
   because its rear wheels are still on it as the front falls, and lands on its springs.
 - **A rollover.** A vehicle tips when its tires grip harder than its track and the height of
   its center of mass can stand. On a tilting table it goes over near the angle whose tangent

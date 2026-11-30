@@ -12,7 +12,12 @@
 
 import { dmath, hashJson } from '@bendyline/molen-kernel/determinism';
 import type { JsonValue } from '@bendyline/molen-schema';
+import { clipRoadLine } from '@bendyline/molen-terrain/kernel';
 import type { Vec2 } from '@bendyline/molen-worldgen/kernel';
+import polygonClipping, {
+  type MultiPolygon as ClipMultiPolygon,
+  type Polygon as ClipPolygon,
+} from 'polygon-clipping';
 import { validGroundOutline } from './ground-cutout';
 import { MAP_OVERRIDE_PROP_CLASS, mapOverrideFeatureId } from './map-override-tags';
 import { MERCATOR_MAX_LATITUDE, projectWgs84, unprojectMercator } from './projection';
@@ -119,6 +124,59 @@ export interface MapOverrideModel {
   elevation?: number;
   /** Coarsest tile level it is drawn at (default the override's, and 13 for the host's own models). */
   minLevel?: number;
+  /**
+   * What it stands on (default `'origin'`: the ground at `position`). A footprint stands it on the
+   * highest (`max`), mean or lowest (`min`) of nine ground samples over that rectangle (its
+   * corners, edge centers and center, turned with the model), so a model on sloping ground does
+   * not float or sink at one end: with `max`, author a buried plinth to close the low side.
+   */
+  ground?: 'origin' | MapOverrideModelGround;
+}
+
+/** The ground under a placed model's footprint: see {@link MapOverrideModel.ground}. */
+export interface MapOverrideModelGround {
+  /** `[width, depth]` in meters along the model's own x and z, centered on its origin; each 0.1 to 2000. */
+  footprint: [width: number, depth: number];
+  /** Which of the nine samples it stands on: the highest, their mean, or the lowest. */
+  fit: 'max' | 'mean' | 'min';
+}
+
+/**
+ * A patch of another ground inside the cleared rectangle: a sandpit, a lawn, a plaza. It is cut
+ * at the rectangle's edge; a patch declared later lies over an earlier one.
+ */
+export interface MapOverrideGround {
+  /** Unique among the override's ground patches. */
+  id: string;
+  surface: MapOverrideSurface;
+  /** Its ring in the override's frame: 3 to 256 points, not self-crossing. Give this or `rect`. */
+  outline?: MapOverridePoint[];
+  /** A rectangle instead of `outline`. */
+  rect?: {
+    /** Its center (default the area's). */
+    center?: MapOverridePoint;
+    /** `[width, depth]` in meters, each 0.1 to 2000. */
+    size: [width: number, depth: number];
+    /** Compass heading added to the area's, radians (default 0). */
+    heading?: number;
+  };
+}
+
+/** What a laid path is, as map data names it. */
+export type MapOverridePathKind = 'footway' | 'path' | 'cycleway' | 'service';
+
+/**
+ * A path laid in the rectangle: it is drawn as mapped ones are, and walkers (ambient people and
+ * actors that wander) walk the footways and paths. It is cut at the rectangle's edge.
+ */
+export interface MapOverridePath {
+  /** Unique among the override's paths. */
+  id: string;
+  kind: MapOverridePathKind;
+  /** Its center line in the override's frame: 2 to 256 points. */
+  points: MapOverridePoint[];
+  /** Meters, above 0 and at most 30 (default by kind: 2.4 for a path, 4.5 for a service road). */
+  width?: number;
 }
 
 /** A small object drawn many at a time with the tile: street furniture, a tree, or a named model. */
@@ -167,8 +225,12 @@ export interface MapOverride {
   buildings?: readonly MapOverrideBuilding[];
   /** At most 16. */
   models?: readonly MapOverrideModel[];
-  /** At most 256. */
+  /** At most 1024. */
   props?: readonly MapOverrideProp[];
+  /** Patches of other ground inside the cleared rectangle, at most 64. */
+  ground?: readonly MapOverrideGround[];
+  /** Footways, paths, cycleways and service roads laid in the rectangle, at most 64. */
+  paths?: readonly MapOverridePath[];
   /** Coarsest tile level the map is edited at, 0 to 26 (default 11); landmarks hide at every level. */
   minLevel?: number;
 }
@@ -179,15 +241,29 @@ export const MAP_OVERRIDE_LIMITS: {
   readonly buildings: number;
   readonly models: number;
   readonly props: number;
+  readonly ground: number;
+  readonly paths: number;
   readonly outlinePoints: number;
+  readonly pathPoints: number;
   readonly buildingSide: number;
 } = {
   areaSide: [1, 2000],
   buildings: 64,
   models: 16,
-  props: 256,
+  props: 1024,
+  ground: 64,
+  paths: 64,
   outlinePoints: 256,
+  pathPoints: 256,
   buildingSide: 1000,
+};
+
+/** How each kind of laid path travels in the tile: its transportation class and subclass. */
+const PATH_CLASS: Readonly<Record<MapOverridePathKind, { class: string; subclass: string }>> = {
+  footway: { class: 'path', subclass: 'footway' },
+  path: { class: 'path', subclass: 'path' },
+  cycleway: { class: 'path', subclass: 'cycleway' },
+  service: { class: 'minor_road', subclass: 'service' },
 };
 
 /** Coarsest tile level an override edits by default, as landmarks appear. */
@@ -263,6 +339,36 @@ export interface ResolvedMapOverrideModel {
   readonly elevation: number;
   /** Set by the declaration; the index applies the defaults, which depend on where the asset comes from. */
   readonly minLevel?: number;
+  /** The footprint it stands on, when it does not stand at its origin. */
+  readonly ground?: Readonly<MapOverrideModelGround>;
+}
+
+/** A polygon of a resolved override, in Web Mercator meters. */
+export interface ResolvedMapOverridePolygon {
+  readonly outer: readonly Vec2[];
+  readonly holes?: readonly (readonly Vec2[])[];
+}
+
+/** A ground patch as the tile edit lays it. */
+export interface ResolvedMapOverrideGround {
+  readonly featureId: string;
+  /** Land cover subclass of its surface. */
+  readonly cover: string;
+  /** Its footprint inside the rectangle, as simple rings: what it cuts from the mapped cover. */
+  readonly footprint: readonly (readonly Vec2[])[];
+  /** What it covers: the footprint less the patches declared after it. */
+  readonly polygons: readonly ResolvedMapOverridePolygon[];
+}
+
+/** A laid path as the tile edit injects it. */
+export interface ResolvedMapOverridePath {
+  readonly featureId: string;
+  /** Its transportation class and subclass, as map data names them. */
+  readonly class: string;
+  readonly subclass: string;
+  readonly width?: number;
+  /** Its pieces inside the rectangle, in Web Mercator meters. */
+  readonly lines: readonly (readonly Vec2[])[];
 }
 
 /** An override validated and laid out on the map. Planar coordinates are Web Mercator meters. */
@@ -301,6 +407,15 @@ export interface ResolvedMapOverride {
   readonly buildings: readonly ResolvedMapOverrideBuilding[];
   readonly props: readonly ResolvedMapOverrideProp[];
   readonly models: readonly ResolvedMapOverrideModel[];
+  /** Ground patches, in declaration order (empty without any). */
+  readonly ground: readonly ResolvedMapOverrideGround[];
+  /**
+   * The cleared ground the patches leave: the rectangle less every patch. Present only when the
+   * override has patches (otherwise the rectangle itself, `ring`, is the cleared ground).
+   */
+  readonly clearedCover?: readonly ResolvedMapOverridePolygon[];
+  /** Laid paths (empty without any). */
+  readonly paths: readonly ResolvedMapOverridePath[];
 }
 
 /** Where an override's frame sits: its origin and compass heading. */
@@ -455,6 +570,21 @@ function scaleOf(value: unknown): [number, number, number] | undefined | string 
   )
     return 'scale must be a factor or [x, y, z], each 0.01 to 100';
   return [scale[0], scale[1], scale[2]];
+}
+
+/** Plan area of a clipper polygon: its outer ring less its holes. */
+function clipArea(polygon: ClipPolygon): number {
+  let area = 0;
+  polygon.forEach((ring, index) => {
+    let twice = 0;
+    for (let i = 0; i + 1 < ring.length; i++) {
+      const a = ring[i] as [number, number];
+      const b = ring[i + 1] as [number, number];
+      twice += a[0] * b[1] - b[0] * a[1];
+    }
+    area += (index === 0 ? 1 : -1) * dmath.abs(twice / 2);
+  });
+  return area;
 }
 
 /** `value` without undefined members, as JSON hashes it. */
@@ -664,12 +794,17 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
     const rotation = -(frame.heading + heading(prop.heading, what)) || 0;
     const base = { featureId: mapOverrideFeatureId(override.id, prop.id), point, rotation };
     if ('model' in prop) {
+      // A plain box (`builtin:box`, given its size) is a prop: a fence panel, a post, site
+      // hoarding, thinner than a generated building may be. The other box stand-ins are not.
+      const box = prop.model === 'builtin:box';
       if (
         typeof prop.model !== 'string' ||
         !REF.test(prop.model) ||
-        prop.model.startsWith('builtin:box')
+        (prop.model.startsWith('builtin:box') && !box)
       )
         fail(`${what} model must be a prop model ref (not a building stand-in)`);
+      if (box && !Array.isArray(prop.scale))
+        fail(`${what} builtin:box needs its size as scale [width, height, depth]`);
       const scale = scaleOf(prop.scale);
       if (typeof scale === 'string') fail(`${what} ${scale}`);
       color(prop.color, `${what} color`);
@@ -733,6 +868,22 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
       !(Number.isInteger(model.minLevel) && model.minLevel >= 0 && model.minLevel <= 26)
     )
       fail(`${what} minLevel must be an integer from 0 to 26`);
+    let ground: MapOverrideModelGround | undefined;
+    if (model.ground !== undefined && model.ground !== 'origin') {
+      const given = model.ground as Partial<MapOverrideModelGround> | null;
+      if (
+        given === null ||
+        typeof given !== 'object' ||
+        !isPair(given.footprint) ||
+        given.footprint.some((side) => side < 0.1 || side > 2000) ||
+        !['max', 'mean', 'min'].includes(given.fit as string)
+      )
+        fail(
+          `${what} ground must be "origin" or { footprint: [width, depth] (each 0.1 to 2000 m), fit: "max" | "mean" | "min" }`,
+        );
+      const fitted = given as MapOverrideModelGround;
+      ground = { footprint: [fitted.footprint[0], fitted.footprint[1]], fit: fitted.fit };
+    }
     const [longitude, latitude] = unprojectMercator(point[0], point[1]);
     return {
       id: `override.${override.id}.${model.id}`,
@@ -743,6 +894,138 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
       ...(scale !== undefined ? { scale: scale as [number, number, number] } : {}),
       elevation: model.elevation ?? 0,
       ...(model.minLevel !== undefined ? { minLevel: model.minLevel } : {}),
+      ...(ground !== undefined ? { ground } : {}),
+    };
+  });
+
+  // Ground patches: cut at the rectangle, a later one over an earlier one. Clipped in the frame,
+  // where the rectangle is an axis-aligned box, then laid out on the map.
+  const sourceGround = override.ground ?? [];
+  unique('ground patches', sourceGround, MAP_OVERRIDE_LIMITS.ground);
+  const areaBox: ClipPolygon = [
+    [
+      [-half[0], -half[1]],
+      [half[0], -half[1]],
+      [half[0], half[1]],
+      [-half[0], half[1]],
+      [-half[0], -half[1]],
+    ],
+  ];
+  const footprints = sourceGround.map((patch): ClipMultiPolygon => {
+    const what = `ground "${patch.id}"`;
+    if (typeof patch.surface !== 'string' || !Object.hasOwn(SURFACE_COVER, patch.surface))
+      fail(`${what} has an unknown surface "${String(patch.surface)}"`);
+    if ((patch.outline === undefined) === (patch.rect === undefined))
+      fail(`${what} needs an outline or a rect, not both`);
+    let local: [number, number][];
+    if (patch.rect !== undefined) {
+      const rect = patch.rect;
+      if (!isPair(rect.size) || rect.size.some((length) => length < 0.1 || length > 2000))
+        fail(`${what} rect.size must be [width, depth], each 0.1 to 2000 m`);
+      const at = rect.center === undefined ? [0, 0] : position(rect.center, `${what} rect.center:`);
+      const turn = heading(rect.heading, `${what} rect`);
+      const c = dmath.cos(turn);
+      const s = dmath.sin(turn);
+      const [w, d] = [rect.size[0] / 2, rect.size[1] / 2];
+      local = (
+        [
+          [-w, -d],
+          [w, -d],
+          [w, d],
+          [-w, d],
+        ] as const
+      ).map(([x, z]): [number, number] => [
+        (at[0] as number) + x * c - z * s,
+        (at[1] as number) + x * s + z * c,
+      ]);
+    } else {
+      const outline = patch.outline as MapOverridePoint[];
+      if (
+        !Array.isArray(outline) ||
+        outline.length < 3 ||
+        outline.length > MAP_OVERRIDE_LIMITS.outlinePoints ||
+        !outline.every(isPair) ||
+        !validGroundOutline(outline)
+      )
+        fail(
+          `${what} outline must be 3 to ${MAP_OVERRIDE_LIMITS.outlinePoints} points [x, z] that do not cross`,
+        );
+      local = outline.map(([x, z]): [number, number] => [x, z]);
+    }
+    let inside: ClipMultiPolygon = [];
+    try {
+      inside = polygonClipping.intersection([[...local, local[0] as [number, number]]], areaBox);
+    } catch {
+      fail(`${what} cannot be laid out`);
+    }
+    if (inside.reduce((sum, polygon) => sum + clipArea(polygon), 0) < 1e-4)
+      fail(`${what} lies outside the area`);
+    return inside;
+  });
+  const layOut = (polygons: ClipMultiPolygon): ResolvedMapOverridePolygon[] =>
+    polygons.flatMap((polygon) => {
+      const rings = polygon
+        .map((ring) => ring.slice(0, -1).map((point) => place(frame, [point[0], point[1]])))
+        .filter((ring) => ring.length >= 3);
+      const [outer, ...holes] = rings;
+      if (outer === undefined) return [];
+      return [holes.length > 0 ? { outer, holes } : { outer }];
+    });
+  const ground = sourceGround.map((patch, index): ResolvedMapOverrideGround => {
+    const own = footprints[index] as ClipMultiPolygon;
+    const later = footprints.slice(index + 1).filter((pieces) => pieces.length > 0);
+    let covered: ClipMultiPolygon = own;
+    try {
+      if (later.length > 0) covered = polygonClipping.difference(own, ...later);
+    } catch {
+      fail(`ground "${patch.id}" cannot be laid out over the patches after it`);
+    }
+    return {
+      featureId: mapOverrideFeatureId(override.id, `ground.${patch.id}`),
+      cover: SURFACE_COVER[patch.surface],
+      footprint: own.map((polygon) =>
+        (polygon[0] ?? []).slice(0, -1).map((point) => place(frame, [point[0], point[1]])),
+      ),
+      polygons: layOut(covered),
+    };
+  });
+  let clearedCover: ResolvedMapOverridePolygon[] | undefined;
+  if (footprints.length > 0) {
+    try {
+      clearedCover = layOut(polygonClipping.difference(areaBox, ...footprints));
+    } catch {
+      fail('its ground patches cannot be cut from the rectangle');
+    }
+  }
+
+  // Paths: center lines cut at the rectangle.
+  const sourcePaths = override.paths ?? [];
+  unique('paths', sourcePaths, MAP_OVERRIDE_LIMITS.paths);
+  const paths = sourcePaths.map((path): ResolvedMapOverridePath => {
+    const what = `path "${path.id}"`;
+    const kind = PATH_CLASS[path.kind as MapOverridePathKind];
+    if (kind === undefined || !Object.hasOwn(PATH_CLASS, path.kind))
+      fail(`${what} kind must be footway, path, cycleway or service`);
+    if (
+      !Array.isArray(path.points) ||
+      path.points.length < 2 ||
+      path.points.length > MAP_OVERRIDE_LIMITS.pathPoints ||
+      !path.points.every(isPair)
+    )
+      fail(`${what} needs 2 to ${MAP_OVERRIDE_LIMITS.pathPoints} points [x, z] in meters`);
+    if (path.width !== undefined && !(finite(path.width) && path.width > 0 && path.width <= 30))
+      fail(`${what} width must be above 0, at most 30 m`);
+    const pieces = clipRoadLine(
+      path.points.map(([x, z]): [number, number] => [x, z]),
+      [-half[0], -half[1], half[0], half[1]],
+    ).filter((piece) => piece.length >= 2);
+    if (pieces.length === 0) fail(`${what} lies outside the area`);
+    return {
+      featureId: mapOverrideFeatureId(override.id, `path.${path.id}`),
+      class: (kind as { class: string }).class,
+      subclass: (kind as { subclass: string }).subclass,
+      ...(path.width !== undefined ? { width: path.width } : {}),
+      lines: pieces.map((piece) => piece.map((point) => place(frame, point))),
     };
   });
 
@@ -767,6 +1050,9 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
         buildings: sourceBuildings,
         models: sourceModels,
         props: sourceProps,
+        // Left out when absent (plain drops undefined), so older overrides hash as they did.
+        ground: override.ground,
+        paths: override.paths,
       }),
     ),
     minLevel,
@@ -785,6 +1071,9 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
     buildings,
     props,
     models,
+    ground,
+    ...(clearedCover !== undefined ? { clearedCover } : {}),
+    paths,
   };
 }
 

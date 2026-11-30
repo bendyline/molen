@@ -32,7 +32,10 @@ export const MoveIntent: ComponentType<MoveIntentData> =
   defineComponent<MoveIntentData>('moveIntent');
 
 export interface CharacterOptions {
-  /** Override the world's boost mode. Horizontal movement only; jumping keeps its normal height. */
+  /**
+   * Boost every character. Unset, only a character with its own `boostMode` travels boosted.
+   * Horizontal movement only; jumping keeps its normal height.
+   */
   boostMode?: boolean;
   /**
    * Terrain/ground height at a world XZ. Default: the world's registered ground field
@@ -48,8 +51,8 @@ export function installCharacterController(world: World, opts: CharacterOptions 
     opts.groundHeight ?? ((x: number, z: number) => groundFieldOf(world)?.sampleHeight(x, z) ?? 0);
   world.addSystem(
     (w, ctx) => {
-      const travel = boostSpeedMultiplier(opts.boostMode ?? isBoostMode(w));
       for (const [id, t, ch] of w.query(Transform, Character).without(Mounted)) {
+        const travel = boostSpeedMultiplier(opts.boostMode ?? isBoostMode(w, id));
         const intent = w.get(id, MoveIntent);
         const dir = intent?.dir ?? [0, 0];
         // Planar movement (normalize so diagonal isn't faster).

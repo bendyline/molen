@@ -92,6 +92,7 @@ export { buildChunkGeometry, lodStepForDistance } from './mesh';
 export {
   createProtomapsTerrainMvtDecoder,
   createTerrainMvtSemanticDecoder,
+  PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL,
   type TerrainMvtSemanticDecoder,
   type TerrainMvtSemanticDecoderLimits,
   type TerrainMvtSemanticDecoderOptions,
@@ -364,6 +365,15 @@ export {
   terrainBuiltUpCovers,
   withTerrainBuiltUp,
 } from './built-up-grid';
+export {
+  CLASSIFIED_COVER_CLASSES,
+  createClassifiedCoverTileEnricher,
+  prepareTerrainClassifiedCover,
+  type TerrainClassifiedCover,
+  type TerrainClassifiedCoverOptions,
+  terrainClassifiedCoverFor,
+  withTerrainClassifiedCover,
+} from './classified-cover';
 export type {
   ElevationStageTiming,
   ElevationWorkerLike,

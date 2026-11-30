@@ -9700,6 +9700,30 @@
       ]
     },
     {
+      "id": "worldgen-attraction-structures",
+      "command": [
+        "node",
+        "packages/worldgen/scripts/generate-attraction-structures.mjs"
+      ],
+      "implementation": [
+        "packages/worldgen/scripts/attraction-bandstand-model.mjs",
+        "packages/worldgen/scripts/attraction-fountain-model.mjs",
+        "packages/worldgen/scripts/attraction-pavilion-model.mjs",
+        "packages/worldgen/scripts/attraction-structure-kit.mjs",
+        "packages/worldgen/scripts/authored-structure-mesh.mjs",
+        "packages/worldgen/scripts/deterministic-math.mjs",
+        "packages/worldgen/scripts/deterministic-pow.mjs",
+        "packages/worldgen/scripts/format-json.mjs",
+        "packages/worldgen/scripts/generate-attraction-structures.mjs",
+        "packages/worldgen/scripts/install-deterministic-math.mjs",
+        "packages/worldgen/scripts/joined-path.mjs",
+        "packages/worldgen/scripts/standard-materials.mjs",
+        "packages/worldgen/scripts/structure-asset-paths.mjs",
+        "packages/worldgen/scripts/structure-mesh.mjs",
+        "packages/worldgen/scripts/structure-source-paths.mjs"
+      ]
+    },
+    {
       "id": "worldgen-props",
       "command": [
         "node",
@@ -62187,6 +62211,69 @@
       ],
       "recipes": [
         "packages/worldgen/scripts/structure-atsuta-shrine.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_bandstand",
+      "candidateId": "attraction_bandstand",
+      "title": "Victorian park bandstand",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_bandstand/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_bandstand",
+          "output": "assets/reusable/map-structures/attraction_bandstand/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:8d331ee3e907868b660bc8999aabfa0b6f4dc5aeb67971cdfb5731f39ce2a418"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-bandstand-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_fountain",
+      "candidateId": "attraction_fountain",
+      "title": "Tiered public fountain",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_fountain/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_fountain",
+          "output": "assets/reusable/map-structures/attraction_fountain/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:bdc573fbdde26ff33bb7daab79a6b74d49753eb5ce2a651db0250624133ea7b9"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-fountain-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_pavilion",
+      "candidateId": "attraction_pavilion",
+      "title": "Square park pavilion",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_pavilion/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_pavilion",
+          "output": "assets/reusable/map-structures/attraction_pavilion/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:f0648c3a8da6a34bd4a294c2a3a8a56d6ce2a5027921512ee806170f4d95cc65"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-pavilion-model.mjs"
       ]
     },
     {

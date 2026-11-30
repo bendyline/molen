@@ -1,0 +1,200 @@
+{
+  "id": "attraction_bandstand",
+  "assetId": "molen.worldgen.structure.attraction_bandstand",
+  "title": "Victorian park bandstand",
+  "category": "bandstand",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Octagonal Victorian park bandstand: red-brick plinth with a pale stone coping and a front flight of steps between brick cheeks, eight slender cream cast-iron columns with bell capitals, arched spandrels pierced with roundels, a dark green balustrade on seven sides, a boarded ceiling with dagger-boarded eaves, a bell-cast slate roof with lead hip rolls, a louvred lantern and a gilded finial.",
+  "size": [
+    9.12,
+    8.85,
+    10.48
+  ],
+  "actualBounds": {
+    "min": [
+      -4.558530330657959,
+      -0.800000011920929,
+      -4.558530330657959
+    ],
+    "max": [
+      4.558530330657959,
+      8.050000190734863,
+      5.9166951179504395
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground attachment plane Y=0 at the center of the octagon; the stone footing reaches Y=-0.8 m so the plinth stays seated on gentle slopes. Steps face +Z."
+  },
+  "scaleBasis": "Authored type values for a mid-sized municipal bandstand: deck 1.1 m above ground and 8.4 m across the plinth flats, eaves at 4.2–4.4 m, 9.1 m across the eaves flats and 9.9 m across their corners, finial tip near 8.05 m.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "brick": "#b4664c",
+      "stone": "#d6cfc0",
+      "deck": "#b38c64",
+      "iron": "#ece5d2",
+      "railing": "#2f5241",
+      "ceiling": "#e8dec6",
+      "slate": "#5c6670",
+      "lead": "#8b939a",
+      "gilt": "#c9a24a"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.92,
+        0.9
+      ],
+      "projection": "courses"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        0.25
+      ],
+      "projection": "long-edge"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.5,
+        1.6
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_bandstand",
+    "footprint": [
+      9.12,
+      10.48
+    ],
+    "footprintBounds": [
+      [
+        -4.56,
+        -4.56
+      ],
+      [
+        4.56,
+        5.92
+      ]
+    ],
+    "height": 8.05,
+    "buriedDepth": 0.8,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        9.02,
+        11.73
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.7,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      24,
+      24
+    ],
+    "surface": "grass",
+    "notes": "Its footprint is 9.1 m across the flats (9.9 m across the eaves corners) and 10.5 m deep with the steps, which reach 5.9 m in front of the origin; leave 6–8 m of open ground around it, so an override rectangle of 20–30 m suits it. Place it at scale 1 (it is authored at true size); scaling a bandstand much past 1.2 makes the balusters and steps read as wrong. The model is a static mesh with no interior navigation: a walker stands on the importer’s convex hull, not on the deck."
+  },
+  "limitations": [
+    "Exterior type study only: no music stand, lighting, seating or walkable deck collision; the balustrade is square bars rather than a cast pattern.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        14,
+        1.7,
+        26
+      ],
+      "lookAt": [
+        0,
+        3.6,
+        0
+      ]
+    },
+    {
+      "name": "steps-and-spandrels",
+      "position": [
+        3.5,
+        2.4,
+        11
+      ],
+      "lookAt": [
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 4604,
+    "vertices": 10680,
+    "materials": 5,
+    "bytes": 443100,
+    "sha256": "sha256:8d331ee3e907868b660bc8999aabfa0b6f4dc5aeb67971cdfb5731f39ce2a418"
+  }
+}

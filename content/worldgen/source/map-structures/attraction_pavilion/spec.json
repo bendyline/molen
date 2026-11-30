@@ -1,0 +1,189 @@
+{
+  "id": "attraction_pavilion",
+  "assetId": "molen.worldgen.structure.attraction_pavilion",
+  "title": "Square park pavilion",
+  "category": "pavilion",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Square park pavilion about 7.5 m across the eaves: a concrete plinth with a front step, twelve stained timber posts with knee braces under a continuous wall plate, sage boarded half walls with a cream cap rail on every bay but the open front entrance, two-plank benches inside on three sides, and a pyramidal hipped roof of green painted shingles with hip caps, a cream fascia, a boarded soffit over exposed hip rafters and a turned finial.",
+  "size": [
+    7.57,
+    6.96,
+    7.67
+  ],
+  "actualBounds": {
+    "min": [
+      -3.7868897914886475,
+      -0.699999988079071,
+      -3.7868897914886475
+    ],
+    "max": [
+      3.7868897914886475,
+      6.260000228881836,
+      3.880000114440918
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground attachment plane Y=0 at the center of the plinth; the concrete plinth reaches Y=-0.7 m so the pavilion stays seated on gentle slopes. The open entrance and its step face +Z."
+  },
+  "scaleBasis": "Authored type values for a municipal park shelter: 6.9 m square plinth with its floor 0.32 m up, posts on a 6.1 m square, 2.7 m clear under the plate, eaves 7.5 m square at 3.2–3.4 m, apex 5.6 m and finial tip near 6.3 m.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "concrete": "#ccc6b9",
+      "timber": "#946a48",
+      "cream": "#ede4cc",
+      "panel": "#a3b78f",
+      "seat": "#b38d61",
+      "shingle": "#486a56",
+      "hip": "#3e5a4a",
+      "soffit": "#e6dcc4"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        0.25
+      ],
+      "projection": "long-edge"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_board_batten",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.8,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_shingle",
+      "slot": "roof",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.6,
+        1.6
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_pavilion",
+    "footprint": [
+      7.57,
+      7.67
+    ],
+    "footprintBounds": [
+      [
+        -3.79,
+        -3.79
+      ],
+      [
+        3.79,
+        3.88
+      ]
+    ],
+    "height": 6.26,
+    "buriedDepth": 0.7,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        7.47,
+        7.66
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.6,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      18,
+      18
+    ],
+    "surface": "grass",
+    "notes": "Its footprint is 7.6 m square at the eaves and hip caps, 7.7 m deep with the front step; an override rectangle of 14–24 m leaves room to walk round it. Place it at scale 1; 0.8–1.25 still reads as a pavilion, but the benches and the 2.7 m clearance under the plate are authored for people of ordinary size. A walker meets the importer’s convex hull of the whole pavilion and cannot sit inside it."
+  },
+  "limitations": [
+    "Exterior type study only: no lighting, signage or bins, the benches are not seats an actor can use, and collision is the whole convex hull rather than posts and walls.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        15,
+        1.7,
+        24
+      ],
+      "lookAt": [
+        0,
+        2.4,
+        0
+      ]
+    },
+    {
+      "name": "benches-and-rafters",
+      "position": [
+        1.6,
+        1.6,
+        6.2
+      ],
+      "lookAt": [
+        -0.6,
+        2.4,
+        -2
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        2.5,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 1552,
+    "vertices": 3208,
+    "materials": 4,
+    "bytes": 137068,
+    "sha256": "sha256:f0648c3a8da6a34bd4a294c2a3a8a56d6ce2a5027921512ee806170f4d95cc65"
+  }
+}

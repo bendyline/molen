@@ -66,7 +66,13 @@ export {
   MAP_OVERRIDE_WALL_TAG,
   mapOverrideFeatureId,
 } from './kernel/map-override-tags';
-export { applyMapOverrides, mapOverrideTileKey } from './kernel/map-override-tile';
+export {
+  applyMapOverrides,
+  MAP_OVERRIDE_CLEAR_SHARE,
+  mapOverrideClears,
+  mapOverrideCoverage,
+  mapOverrideTileKey,
+} from './kernel/map-override-tile';
 export type {
   MapOverride,
   MapOverrideArea,
@@ -74,14 +80,21 @@ export type {
   MapOverrideChange,
   MapOverrideClear,
   MapOverrideFrame,
+  MapOverrideGround,
   MapOverrideModel,
+  MapOverrideModelGround,
+  MapOverridePath,
+  MapOverridePathKind,
   MapOverridePoint,
   MapOverrideProp,
   MapOverrideSet,
   MapOverrideSurface,
   ResolvedMapOverride,
   ResolvedMapOverrideBuilding,
+  ResolvedMapOverrideGround,
   ResolvedMapOverrideModel,
+  ResolvedMapOverridePath,
+  ResolvedMapOverridePolygon,
   ResolvedMapOverrideProp,
 } from './kernel/map-overrides';
 export {
@@ -108,7 +121,7 @@ export {
   type PlacesContent,
   type PlacesContentDocs,
 } from './kernel/places';
-export { unprojectMercator } from './kernel/projection';
+export { projectWgs84, unprojectMercator } from './kernel/projection';
 export type {
   ProjectedRegion,
   RegionResolver,

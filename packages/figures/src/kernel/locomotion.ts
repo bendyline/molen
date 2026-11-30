@@ -5,19 +5,19 @@
  * a tick and reconstructed from (phaseAt, phaseAtTick, strideRate).
  */
 
-import {
-  type ComponentType,
-  componentHandle,
-  type JsonObject,
-  Transform,
-  type World,
-} from '@bendyline/molen-kernel';
 import { Character, MoveIntent } from '@bendyline/molen-kernel/character';
 import { dmath, quatFromYaw, type Vec3, yawOf } from '@bendyline/molen-kernel/determinism';
 import { KinematicBody } from '@bendyline/molen-kernel/kinematics';
 import { PlatformBody } from '@bendyline/molen-kernel/platformer';
 import { groundFieldOf } from '@bendyline/molen-kernel/terrain';
 import { Mounted } from '@bendyline/molen-kernel/vehicles';
+import {
+  type ComponentType,
+  componentHandle,
+  type JsonObject,
+  Transform,
+  type World,
+} from '@bendyline/molen-kernel/world';
 import type { EntityId } from '@bendyline/molen-schema';
 import {
   Figure,

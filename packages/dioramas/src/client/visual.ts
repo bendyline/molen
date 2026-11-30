@@ -7,6 +7,7 @@ import {
 import { figureKind } from '@bendyline/molen-figures/client';
 import type { SceneManifest } from '@bendyline/molen-schema';
 import * as THREE from 'three';
+import { dioramaHasScripts } from '../scene-kind';
 import type { DioramaBounds, DioramaDefinition, DioramaInstance, DioramaPlacement } from '../types';
 
 export interface DioramaVisualOptions {
@@ -26,16 +27,32 @@ export interface DioramaVisualOptions {
    * frame that drew them: a flight school beside a runway stalled a takeoff for a quarter second.
    */
   prepare?: (object: THREE.Object3D, parent: THREE.Object3D) => Promise<void>;
+  /**
+   * Run scenes that carry scripts (default true). False refuses such a scene before any script
+   * runtime loads: the returned promise rejects, and SES is never installed. A scene without
+   * scripts is built through the kernel's data entry either way, without SES.
+   */
+  allowScripts?: boolean;
 }
 
-/** Lazy-load the scripting runtime only when a placement is admitted by the director. */
+/**
+ * Build a placement's local world and attach its visual. The kernel loads lazily, when the
+ * director admits the placement: a data-only scene through `@bendyline/molen-kernel/data`, and
+ * only a scripted one through the kernel root and its SES script runtime.
+ */
 export async function createDioramaVisual(
   definition: DioramaDefinition,
   placement: DioramaPlacement,
   options: DioramaVisualOptions,
 ): Promise<DioramaInstance> {
-  const { createDiorama } = await import('../kernel');
-  const playback = createDiorama(definition);
+  const scripted = dioramaHasScripts(definition.scene);
+  if (scripted && options.allowScripts === false)
+    throw new Error(
+      `Diorama "${placement.id}" has scripts, and this host does not run diorama scripts (allowScripts: false)`,
+    );
+  const playback = scripted
+    ? (await import('../kernel')).createDiorama(definition)
+    : (await import('../data-diorama')).createDataDiorama(definition);
   const root = new THREE.Group();
   root.name = `diorama:${placement.id}`;
   root.position.fromArray(placement.position);

@@ -41,12 +41,15 @@ import {
   MAP_OVERRIDE_WALL_TAG,
   mapOverrideFeatureId,
 } from './map-override-tags';
-import type { ResolvedMapOverride } from './map-overrides';
+import type { ResolvedMapOverride, ResolvedMapOverridePolygon } from './map-overrides';
 import type { TileGeometry } from './semantic-adapter';
 import { buildingClipBuffer, PROTOMAPS_TILE_BUFFER } from './tile-edges';
 
-/** A mapped footprint goes whole when at least this share of it lies in a cleared rectangle. */
-const WHOLE_BUILDING_COVERAGE = 0.5;
+/**
+ * A mapped footprint goes whole when at least this share of its plan area lies in a cleared
+ * rectangle (see {@link mapOverrideClears}).
+ */
+export const MAP_OVERRIDE_CLEAR_SHARE = 0.5;
 /** Pieces a cut leaves smaller than this (square meters) are dropped: slivers, not ground. */
 const MIN_PIECE_AREA = 0.25;
 /** A part belongs to the outline that holds this share of it (as building-parts.ts pairs them). */
@@ -76,11 +79,16 @@ const CONTROL_POIS = new Set([
 
 type Box = readonly [number, number, number, number];
 
-interface Mask {
+/** A ring that cuts polygons, with its bounds, in the polygons' plane. */
+interface Cutter {
+  ring: TerrainSemanticPoint[];
+  bounds: Box;
+}
+
+interface Mask extends Cutter {
   override: ResolvedMapOverride;
   /** The rectangle in tile units. */
   ring: TerrainSemanticPoint[];
-  bounds: Box;
 }
 
 function overlaps(a: Box, b: Box): boolean {
@@ -131,7 +139,7 @@ function semantic(result: MultiPolygon, minArea: number): TerrainSemanticPolygon
 /** `polygons` without the masks' rectangles, or undefined when they are untouched. */
 function cut(
   polygons: readonly TerrainSemanticPolygon[],
-  masks: readonly Mask[],
+  masks: readonly Cutter[],
   minArea: number,
 ): TerrainSemanticPolygon[] | undefined {
   let changed = false;
@@ -160,12 +168,55 @@ function cut(
 }
 
 /** The share of `polygons`' area inside the masks' rectangles. */
-function coverage(polygons: readonly TerrainSemanticPolygon[], masks: readonly Mask[]): number {
+function coverage(polygons: readonly TerrainSemanticPolygon[], masks: readonly Cutter[]): number {
   const total = polygons.reduce((sum, polygon) => sum + polygonArea(polygon), 0);
   if (!(total > 1e-14)) return 0;
   const remaining = cut(polygons, masks, 0);
   if (remaining === undefined) return 0;
   return (total - remaining.reduce((sum, polygon) => sum + polygonArea(polygon), 0)) / total;
+}
+
+/** The one rule a whole footprint goes by: see {@link mapOverrideClears}. */
+function clearsWhole(
+  polygons: readonly TerrainSemanticPolygon[],
+  masks: readonly Cutter[],
+): boolean {
+  return coverage(polygons, masks) >= MAP_OVERRIDE_CLEAR_SHARE;
+}
+
+function cutters(rings: readonly (readonly (readonly [number, number])[])[]): Cutter[] {
+  return rings.map((source) => {
+    const ring = source.map(([x, z]): TerrainSemanticPoint => [x, z]);
+    const bounds = polygonBounds({ outer: ring });
+    return { ring, bounds: [bounds[0], bounds[1], bounds[2], bounds[3]] };
+  });
+}
+
+/**
+ * The share of a footprint's plan area (its polygons less their holes) that lies inside the union
+ * of `rings`, 0 to 1. Any plane will do as long as both are in it: tile units, Web Mercator meters
+ * (`ResolvedMapOverride.ring`), or meters about a point. Malformed polygons count as outside.
+ */
+export function mapOverrideCoverage(
+  polygons: readonly TerrainSemanticPolygon[],
+  rings: readonly (readonly (readonly [number, number])[])[],
+): number {
+  return coverage(polygons, cutters(rings));
+}
+
+/**
+ * Whether an override's rectangle (`rings`: `ResolvedMapOverride.ring`, or any rectangle in the
+ * footprint's plane) clears a whole mapped footprint: at least {@link MAP_OVERRIDE_CLEAR_SHARE}
+ * of it inside. It is the rule {@link applyMapOverrides} drops a building by (with
+ * `clear.buildings` true), for a footprint the tile holds whole; one cut by the tile's edge, or
+ * merged with its neighbors on a coarse tile, is trimmed at the rectangle instead. A host that
+ * asks which buildings an override would replace uses this, so the answer is the map edit's.
+ */
+export function mapOverrideClears(
+  polygons: readonly TerrainSemanticPolygon[],
+  rings: readonly (readonly (readonly [number, number])[])[],
+): boolean {
+  return clearsWhole(polygons, cutters(rings));
 }
 
 /** The share of `part` that lies in `outline`. */
@@ -282,7 +333,7 @@ export function applyMapOverrides(
         (mask) => partial || mask.override.clear.buildings === 'clip',
       );
       const whole = reached.filter((mask) => !trimming.includes(mask));
-      if (whole.length > 0 && coverage(feature.polygons, whole) >= WHOLE_BUILDING_COVERAGE) {
+      if (whole.length > 0 && clearsWhole(feature.polygons, whole)) {
         verdicts.set(index, 'drop');
         return;
       }
@@ -348,37 +399,84 @@ export function applyMapOverrides(
   const parkingMasks = masks.filter(
     (mask) => mask.override.clear.parking && !mask.override.clear.vegetation,
   );
-  if (coverMasks.length > 0 || parkingMasks.length > 0) {
+  // Ground patches cut the mapped cover under them even where the rectangle keeps its plants; in
+  // a cleared rectangle the rectangle has already taken it.
+  const patchCutters = masks.flatMap((mask): Cutter[] =>
+    mask.override.clear.vegetation
+      ? []
+      : cutters(
+          mask.override.ground.flatMap((patch) => patch.footprint.map((ring) => ring.map(toUv))),
+        ),
+  );
+  const patched = masks.some((mask) => mask.override.ground.length > 0);
+  if (coverMasks.length > 0 || parkingMasks.length > 0 || patched) {
     let changed = false;
     const remaining = tile.landcover.flatMap((feature) => {
       // A protection boundary or a named place's outline does not describe the ground.
       if (isLandcoverDesignation(feature)) return [feature];
-      const reached = isParkingCover(feature) ? [...coverMasks, ...parkingMasks] : coverMasks;
+      const reached = isParkingCover(feature)
+        ? [...coverMasks, ...parkingMasks, ...patchCutters]
+        : [...coverMasks, ...patchCutters];
       if (reached.length === 0) return [feature];
       const polygons = cut(feature.polygons, reached, minArea);
       if (polygons === undefined) return [feature];
       changed = true;
       return polygons.length > 0 ? [{ ...feature, polygons }] : [];
     });
-    const covers = coverMasks.flatMap((mask): TerrainLandcoverFeature[] => {
-      // As map data arrives: no further than the tile's own clip line.
-      const outer = clipRingToRect(mask.ring, [
-        -PROTOMAPS_TILE_BUFFER,
-        -PROTOMAPS_TILE_BUFFER,
-        1 + PROTOMAPS_TILE_BUFFER,
-        1 + PROTOMAPS_TILE_BUFFER,
-      ]);
-      if (outer.length < 3 || ringArea(outer) < minArea) return [];
-      return [
-        {
-          id: mapOverrideFeatureId(mask.override.id, 'ground'),
-          class: MAP_OVERRIDE_COVER_CLASS,
-          subclass: mask.override.cover,
-          // No plants are scattered on ground a host cleared.
-          density: 0,
-          polygons: [{ outer }],
-        },
+    // As map data arrives: no further than the tile's own clip line.
+    const clip: Box = [
+      -PROTOMAPS_TILE_BUFFER,
+      -PROTOMAPS_TILE_BUFFER,
+      1 + PROTOMAPS_TILE_BUFFER,
+      1 + PROTOMAPS_TILE_BUFFER,
+    ];
+    const clipped = (polygons: readonly ResolvedMapOverridePolygon[]): TerrainSemanticPolygon[] => {
+      const edge: Polygon = [
+        [
+          [clip[0], clip[1]],
+          [clip[2], clip[1]],
+          [clip[2], clip[3]],
+          [clip[0], clip[3]],
+        ],
       ];
+      return polygons.flatMap((polygon) => {
+        const rings: Polygon = [polygon.outer, ...(polygon.holes ?? [])].map((ring) =>
+          ring.map(toUv),
+        );
+        try {
+          return semantic(polygonClipping.intersection(rings, edge), minArea);
+        } catch {
+          return [];
+        }
+      });
+    };
+    // No plants are scattered on ground a host cleared or patched.
+    const cleared = (id: string, cover: string, polygons: TerrainSemanticPolygon[]) => ({
+      id,
+      class: MAP_OVERRIDE_COVER_CLASS,
+      subclass: cover,
+      density: 0,
+      polygons,
+    });
+    const covers = masks.flatMap((mask): TerrainLandcoverFeature[] => {
+      const { override } = mask;
+      const out: TerrainLandcoverFeature[] = [];
+      if (override.clear.vegetation) {
+        const id = mapOverrideFeatureId(override.id, 'ground');
+        if (override.clearedCover === undefined) {
+          const outer = clipRingToRect(mask.ring, [...clip] as [number, number, number, number]);
+          if (outer.length >= 3 && ringArea(outer) >= minArea)
+            out.push(cleared(id, override.cover, [{ outer }]));
+        } else {
+          const polygons = clipped(override.clearedCover);
+          if (polygons.length > 0) out.push(cleared(id, override.cover, polygons));
+        }
+      }
+      for (const patch of override.ground) {
+        const polygons = clipped(patch.polygons);
+        if (polygons.length > 0) out.push(cleared(patch.featureId, patch.cover, polygons));
+      }
+      return out;
     });
     if (changed || covers.length > 0) landcover = [...remaining, ...covers];
   }
@@ -408,6 +506,34 @@ export function applyMapOverrides(
     });
     if (changed) transportation = kept;
   }
+  // Laid paths, cut at the tile's clip line as map data is; on the tiles that carry props.
+  const hostPaths =
+    geom.levelBelowMax > 1
+      ? []
+      : active.flatMap((override) =>
+          override.paths.flatMap((path): TerrainTransportationFeature[] => {
+            const lines = path.lines.flatMap((line) =>
+              clipRoadLine(line.map(toUv), [
+                -PROTOMAPS_TILE_BUFFER,
+                -PROTOMAPS_TILE_BUFFER,
+                1 + PROTOMAPS_TILE_BUFFER,
+                1 + PROTOMAPS_TILE_BUFFER,
+              ]).filter((piece) => piece.length >= 2),
+            );
+            if (lines.length === 0) return [];
+            return [
+              {
+                id: path.featureId,
+                class: path.class,
+                subclass: path.subclass,
+                ...(path.width !== undefined ? { width: path.width } : {}),
+                lines,
+                tags: { [MAP_OVERRIDE_TAG]: override.id },
+              },
+            ];
+          }),
+        );
+  if (hostPaths.length > 0) transportation = [...transportation, ...hostPaths];
 
   // Mapped points: trees, street furniture, the businesses of cleared buildings.
   let pois = tile.pois;

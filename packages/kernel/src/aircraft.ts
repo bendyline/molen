@@ -40,7 +40,6 @@ import {
 
 export { aircraftGear, type GearGeometry, type GearLeg } from './aircraft-gear';
 
-import { isBoostMode } from './boost';
 import { type ComponentType, defineComponent, Transform, type TransformData } from './component';
 import { dmath as m } from './dmath';
 import {
@@ -101,6 +100,7 @@ export {
 import { approach, quatNormalize, quatRotateVec3 } from './math3d';
 import { groundFieldOf } from './terrain';
 import {
+  boostedVehicles,
   installMountedSeats,
   Mountable,
   type MountableData,
@@ -166,7 +166,10 @@ export function aircraftMounts(spec: AircraftSpec): MountableData {
   };
 }
 export interface AircraftEnvironment extends AircraftContactEnvironment {
-  /** Override the world's 4× travel assist. Aerodynamics retain normal handling speeds. */
+  /**
+   * Boost every aircraft this steps. Unset, an installed system boosts only an aircraft flown by
+   * a boosted traveller. Aerodynamics retain normal handling speeds.
+   */
   boostMode?: boolean;
   groundHeight(x: number, z: number, y?: number): number | undefined;
   /** Uniform wind override in m/s; replaces the weather's wind field, turbulence included. */
@@ -1908,10 +1911,13 @@ export function installAircraft(world: World, environment?: AircraftEnvironment)
       const time = ctx.tick * ctx.dt;
       const currentEnvironment = {
         ...env,
-        boostMode: env.boostMode ?? isBoostMode(w),
+        boostMode: env.boostMode ?? false,
         time,
         ...(weather ? { weather } : {}),
       };
+      // Only the boosted traveller's own aircraft travels boosted; traffic keeps its pace.
+      const boosted = env.boostMode === undefined ? boostedVehicles(w) : undefined;
+      const boostedEnvironment = { ...currentEnvironment, boostMode: true };
       for (const [id, t, aircraft, state] of w.query(Transform, Aircraft, AircraftState)) {
         const input = w.get(id, AircraftInput) ?? IDLE_AIRCRAFT_INPUT;
         // A parked airplane still steps until its flaps reach the selection; the gear cannot
@@ -1935,7 +1941,8 @@ export function installAircraft(world: World, environment?: AircraftEnvironment)
           actuatorsSettled(aircraft.spec.actuators, state.actuators, input.actuators)
         )
           continue;
-        const result = stepAircraft(t, state, input, aircraft.spec, ctx.dt, currentEnvironment, id);
+        const here = boosted?.has(id) === true ? boostedEnvironment : currentEnvironment;
+        const result = stepAircraft(t, state, input, aircraft.spec, ctx.dt, here, id);
         w.set(id, Transform, result.transform);
         w.set(id, AircraftState, result.state);
       }
