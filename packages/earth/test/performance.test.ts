@@ -307,6 +307,17 @@ describe('earth terrain cache budget', () => {
     expect(budget.peripheralDetail).toBeGreaterThan(0);
   });
 
+  it('holds ground at the level it is drawn while the tile budget is short, at every level', () => {
+    for (let level = 0; level <= 5; level++) {
+      const budget = earthTerrainBudget(earthPerformanceTier(level).terrain, 512 * MIB);
+      // Past the stream's own 15%, and with tiles kept back from the least needed refinements.
+      expect(budget.hysteresis).toBeGreaterThan(0.15);
+      expect(budget.hysteresis).toBeLessThan(0.5);
+      expect(budget.refinementReserve).toBeGreaterThan(0);
+      expect(budget.refinementReserve).toBeLessThanOrEqual(0.2);
+    }
+  });
+
   it('keeps a quarter of the device budget of generated buildings, or the tier amount', () => {
     expect(earthWorldgenCacheBytes(48 * MIB, 768 * MIB)).toBe(192 * MIB);
     expect(earthWorldgenCacheBytes(128 * MIB, 192 * MIB)).toBe(128 * MIB);

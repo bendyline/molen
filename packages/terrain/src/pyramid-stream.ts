@@ -123,6 +123,21 @@ export interface TerrainPyramidSelectionOptions {
   surroundDetail?: number;
   /** How far round the camera `surroundDetail` reaches, world units (default: `viewDistance`). */
   surroundDistance?: number;
+  /**
+   * Share of `maxSelectedTiles` that tiles the previous selection had not refined leave free, in
+   * [0, 1) (default 0; it applies with `previousTiles`). The reserve is at least one refinement's
+   * three tiles and at most a quarter of the budget; refinements already made keep all of it.
+   *
+   * A view short of tiles spends every one of them, and what the nearest ground needs changes by
+   * a refinement or two as the camera moves. Without a reserve that came out of whatever ranked
+   * last, and went back to it a few seconds later: ground on screen stepped down a level for a
+   * second for want of one tile, and a tile at the edge of the view distance, which has one or
+   * two children in reach and so refines for a tile or two, took and lost whatever was left over
+   * (from a circling aircraft, 26 km of the horizon changed level eight times in 40 s). With one,
+   * the ground nearest the camera still refines first, since it ranks first; what ranks last
+   * waits for room, and keeps its place once it has it.
+   */
+  refinementReserve?: number;
 }
 
 export interface TerrainPyramidSelection {
@@ -705,6 +720,14 @@ function requireSelectionOptions(options: TerrainPyramidSelectionOptions): void 
   ) {
     throw new Error('terrain pyramid surroundDistance must be finite and positive');
   }
+  if (
+    options.refinementReserve !== undefined &&
+    (!Number.isFinite(options.refinementReserve) ||
+      options.refinementReserve < 0 ||
+      options.refinementReserve >= 1)
+  ) {
+    throw new Error('terrain pyramid refinementReserve must be in [0, 1)');
+  }
 }
 
 function requireBudget(budget: TerrainPyramidBudget): void {
@@ -1048,12 +1071,18 @@ export function selectTerrainPyramidTiles(
   // less, in the threshold and in the order a tight tile budget goes: ranked by bare error, the
   // last refinements the budget allows changed hands as the camera moved, and ground in view
   // stepped back and forth between levels.
-  type Candidate = { tile: TerrainPyramidTileAddress; error: number; priority: number };
+  type Candidate = {
+    tile: TerrainPyramidTileAddress;
+    error: number;
+    priority: number;
+    /** Refined in the previous selection. */
+    refined: boolean;
+  };
   const heap: Candidate[] = [];
   const push = (tile: TerrainPyramidTileAddress): void => {
     const error = excess(tile);
     const refined = previousRefined.has(terrainPyramidTileKey(tile));
-    const item = { tile, error, priority: error / (refined ? 1 - hysteresis : 1) };
+    const item = { tile, error, priority: error / (refined ? 1 - hysteresis : 1), refined };
     let index = heap.length;
     heap.push(item);
     while (index > 0) {
@@ -1084,13 +1113,26 @@ export function selectTerrainPyramidTiles(
   for (const tile of selected.values()) push(tile);
   let effectiveError = options.maxScreenSpaceError;
   const finestLevel = Math.min(descriptor.maxLevel, options.maxLevel ?? descriptor.maxLevel);
+  // What a refinement the previous selection did not have may fill the selection to (see
+  // `refinementReserve`): the reserve is a share of the budget, at least one refinement's three
+  // tiles and at most a quarter of it.
+  const reserve = previousRefined.size > 0 ? (options.refinementReserve ?? 0) : 0;
+  const newLimit =
+    options.maxSelectedTiles -
+    (reserve > 0
+      ? Math.min(
+          Math.floor(options.maxSelectedTiles / 4),
+          Math.max(3, Math.round(options.maxSelectedTiles * reserve)),
+        )
+      : 0);
   while (heap.length > 0) {
-    const { tile, error, priority } = pop();
+    const { tile, error, priority, refined } = pop();
     if (tile.level >= finestLevel) continue;
     if (priority <= options.maxScreenSpaceError) continue;
     const children = childAddresses(tile).filter(visible);
     if (children.length === 0) continue;
-    if (selected.size + children.length - 1 > options.maxSelectedTiles) {
+    const limit = refined || children.length === 1 ? options.maxSelectedTiles : newLimit;
+    if (selected.size + children.length - 1 > limit) {
       effectiveError = Math.max(effectiveError, error);
       continue;
     }
@@ -1699,6 +1741,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       ...(options.surroundDistance === undefined
         ? {}
         : { surroundDistance: options.surroundDistance }),
+      ...(options.refinementReserve === undefined
+        ? {}
+        : { refinementReserve: options.refinementReserve }),
     };
     requireBudget(this.budget);
     this.independentCategories = new Set(options.independentLayers ?? ['hydrology']);

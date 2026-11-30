@@ -120,6 +120,8 @@ which caps Mount Rainier and the high Cascades. See
 Ambient life fills the mapped streets around you: NPC cars that stop at signals and junctions,
 pedestrians on sidewalks and crossings, trains on rail lines and aircraft overhead. Boats lie
 moored at mapped docks and marinas, and speedboats, sailboats and fishing boats cross open water.
+Walk out along a marina's docks (or swim up) to a moored boat and press R to board and drive it;
+R again leaves it beside a dock.
 They spawn out of view ahead and disappear behind you as you move. Press L to hide or show them;
 `?ambient=0` turns them off, `?boats=0` only the moored and cruising boats, and frozen captures
 (`?freeze=1`) leave them off unless `?ambient=1`. See

@@ -1899,6 +1899,8 @@ async function main(): Promise<void> {
       aircraftBlocks(vehicles.world, box, except) ||
       (ambient?.blocks(box, except) ?? false) ||
       (harbors?.blocks(box) ?? false),
+    // A boat moored in a harbor is boarded like a parked car: R beside it, from a dock or the water.
+    moorings: () => harbors,
     track: explorerTrains.rail.network,
     ...(movingMap !== undefined ? { map: movingMap } : {}),
     // Cars grip, drag and shake by the mapped road or land cover under them.
@@ -3563,7 +3565,9 @@ async function main(): Promise<void> {
                       ? (explorerTrains.boardPrompt(nearVehicle) ??
                         (vehicles.closedDoor(nearVehicle, camera.pos)
                           ? `R · Open the ${vehicles.label(nearVehicle)} door`
-                          : `R · Enter ${vehicles.label(nearVehicle)}`))
+                          : vehicles.isBoat(nearVehicle)
+                            ? `R · Board ${vehicles.label(nearVehicle)}`
+                            : `R · Enter ${vehicles.label(nearVehicle)}`))
                       : navigation === 'walk'
                         ? !walker.ready
                           ? 'Finding open ground nearby… Switch to Fly to choose another spot.'

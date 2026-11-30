@@ -10,6 +10,11 @@
  * the rest as a low proxy, all in the shared vertex-colored vehicle material, in batches anchored
  * near the camera so float32 instance matrices keep their precision.
  *
+ * A moored boat can be boarded: EarthVehicles asks {@link EarthHarbors.mooredNear} for the boats
+ * by a walker and, when one is taken, puts a drivable boat of its type and paint at its berth
+ * (see {@link EarthHarbors.setBerth}). The decks of the docks are solid, so a walker can go out
+ * along them to a boat.
+ *
  * Related: ambient.ts (ferries on mapped routes), wildlife.ts (the same tile observation pattern).
  */
 
@@ -89,6 +94,27 @@ export interface EarthHarborStats {
   cruising: number;
   tiles: number;
 }
+
+/** A boat lying at a harbor berth, as {@link EarthHarbors.mooredNear} offers it for boarding. */
+export interface EarthMooredBoat {
+  /** The berth: stable across reloads of its tile. */
+  key: string;
+  /** Entity type id of the boat. */
+  type: string;
+  /** Its waterline origin, absolute metric X/Y/Z. */
+  position: [number, number, number];
+  /** Heading of the bow; 0 faces +Z (the kernel's yaw). */
+  yaw: number;
+  /** Hull paint (`#rrggbb`); undefined keeps the model's own. */
+  paint?: string;
+}
+
+/**
+ * A berth's boat: `moored` (drawn, offered, an obstacle), `boarding` (a drivable boat is taking
+ * its place: still drawn, but neither offered nor an obstacle to that boat) or `away` (the
+ * drivable boat stands in for it, wherever it went: nothing is drawn at the berth).
+ */
+export type EarthBerthState = 'moored' | 'boarding' | 'away';
 
 /** Tiles at most this size feed the harbors (or the finest level there is). */
 const FINE_TILE = 1300;
@@ -238,6 +264,8 @@ export class EarthHarbors implements SemanticTileObserver {
   private readonly scale = new THREE.Vector3(1, 1, 1);
   private readonly color = new THREE.Color();
   private readonly drawn = { moored: 0, models: 0 };
+  /** Berths whose boat is being, or has been, taken (absent: moored). Kept across tile reloads. */
+  private readonly berths = new Map<string, Exclude<EarthBerthState, 'moored'>>();
 
   constructor(private readonly options: EarthHarborsOptions) {
     this.object.name = 'harbors';
@@ -370,7 +398,10 @@ export class EarthHarbors implements SemanticTileObserver {
       )
         continue;
       for (const m of tile.moorings)
-        if (test(m.x, m.y, m.z, m.yaw, m.length, m.width, Math.min(3, this.hullHeight(m.type))))
+        if (
+          !this.berths.has(m.key) &&
+          test(m.x, m.y, m.z, m.yaw, m.length, m.width, Math.min(3, this.hullHeight(m.type)))
+        )
           return true;
     }
     for (const boat of this.cruising.boats)
@@ -387,6 +418,65 @@ export class EarthHarbors implements SemanticTileObserver {
       )
         return true;
     return false;
+  }
+
+  /**
+   * The boats moored with any part of their hull within `radius` meters of (x, z), nearest first:
+   * those drawn at their berths, a finer tile's where tiles overlap. Taken berths are left out.
+   */
+  mooredNear(x: number, z: number, radius: number): EarthMooredBoat[] {
+    if (!this.enabled) return [];
+    const found: { boat: EarthMooredBoat; d: number }[] = [];
+    const ready = [...this.tiles.values()].filter((t) => t.ready && t.moorings.length > 0);
+    for (const tile of ready) {
+      const reach = radius + 30;
+      if (
+        x < tile.originX - reach ||
+        z < tile.originZ - reach ||
+        x > tile.originX + tile.size + reach ||
+        z > tile.originZ + tile.size + reach
+      )
+        continue;
+      const finer = ready.filter((t) => t.size < tile.size);
+      for (const m of tile.moorings) {
+        const d = Math.hypot(m.x - x, m.z - z) - m.length / 2;
+        if (d > radius || this.berths.has(m.key)) continue;
+        const inside = (t: HarborTile): boolean =>
+          m.x >= t.originX &&
+          m.z >= t.originZ &&
+          m.x < t.originX + t.size &&
+          m.z < t.originZ + t.size;
+        if (finer.some(inside)) continue;
+        found.push({
+          boat: {
+            key: m.key,
+            type: m.type,
+            position: [m.x, m.y, m.z],
+            yaw: m.yaw,
+            ...(m.paint !== undefined ? { paint: m.paint } : {}),
+          },
+          d,
+        });
+      }
+    }
+    return found
+      .sort((a, b) => a.d - b.d || a.boat.key.localeCompare(b.boat.key))
+      .map((f) => f.boat);
+  }
+
+  /** Set what lies at berth `key` (see {@link EarthBerthState}). */
+  setBerth(key: string, state: EarthBerthState): void {
+    const before = this.berths.get(key) ?? 'moored';
+    if (before === state) return;
+    if (state === 'moored') this.berths.delete(key);
+    else this.berths.set(key, state);
+    // Drawn or not: the next update selects again.
+    if (before === 'away' || state === 'away') this.tilesChanged = true;
+  }
+
+  /** What lies at berth `key`. */
+  berth(key: string): EarthBerthState {
+    return this.berths.get(key) ?? 'moored';
   }
 
   update(dt: number, camera: readonly [number, number, number]): void {
@@ -582,7 +672,7 @@ export class EarthHarbors implements SemanticTileObserver {
     mesh.name = 'harbors:docks';
     mesh.receiveShadow = true;
     mesh.castShadow = false;
-    mesh.userData.walkIgnore = true;
+    // Solid: a walker goes out along the docks to the boats, and climbs onto one from the water.
     mesh.position.set(tile.originX - this.anchor.x, 0, tile.originZ - this.anchor.z);
     tile.deckMesh = mesh;
     const prepared = this.options.prepare?.(mesh);
@@ -677,7 +767,7 @@ export class EarthHarbors implements SemanticTileObserver {
       const finer = ready.filter((t) => t.size < tile.size);
       for (const m of tile.moorings) {
         const d2 = (m.x - camera[0]) ** 2 + (m.z - camera[2]) ** 2;
-        if (d2 > far2) continue;
+        if (d2 > far2 || this.berths.get(m.key) === 'away') continue;
         if (
           finer.some(
             (t) =>

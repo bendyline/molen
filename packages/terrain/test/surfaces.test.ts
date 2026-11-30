@@ -920,6 +920,61 @@ describe('surface styles', () => {
     expect(coarse.getObjectByName('surface:areas')).toBeDefined();
   });
 
+  it('measures street detail where a tile stands, and again once it is placed in a scene', () => {
+    const renderer = createTerrainSurfaceRenderer({
+      details: { maxFixturesPerTile: 30, parkedVehicles: PARKED_VEHICLES },
+    });
+    const root = renderer.createTile(builtUp(fixture()), context());
+    const markings = root.getObjectByName('surface:markings') as THREE.Object3D;
+    const cars = root.getObjectByName('surface:parked-cars') as THREE.Object3D;
+    const camera = new THREE.Vector3(100, 50, 100);
+    // Built and not yet published: it has no place but its own.
+    renderer.updateDetail(camera);
+    expect(markings.visible).toBe(true);
+    expect(cars.visible).toBe(true);
+    // Published 5 km off: chosen again at once, though the camera has not moved.
+    const scene = new THREE.Scene();
+    const world = new THREE.Group();
+    world.position.set(0, 0, 5_000);
+    scene.add(world);
+    world.add(root);
+    renderer.updateDetail(camera);
+    expect(markings.visible).toBe(false);
+    expect(cars.visible).toBe(false);
+    // The world moves under a tile nothing walks (a floating-origin rebase, with the tile out of
+    // the scene's matrix walks): the next pass measures it where it now is.
+    world.position.set(0, 0, 0);
+    renderer.updateDetail(camera.set(100, 50, 140));
+    expect(markings.visible).toBe(true);
+    expect(cars.visible).toBe(true);
+    renderer.dispose();
+  });
+
+  it('measures parked cars to the coarser tile that draws them too', () => {
+    const renderer = createTerrainSurfaceRenderer({
+      details: { maxFixturesPerTile: 30, parkedVehicles: PARKED_VEHICLES },
+    });
+    // The far child of its parent, whose footprint reaches 200 m nearer the camera on each axis.
+    const ctx = context();
+    ctx.address = { level: 3, x: 1, z: 1 };
+    const root = renderer.createTile(builtUp(fixture()), ctx);
+    const markings = root.getObjectByName('surface:markings') as THREE.Object3D;
+    const cars = root.getObjectByName('surface:parked-cars') as THREE.Object3D;
+    expect(cars.userData.detailDistance).toBe(1500);
+    expect(markings.userData.detailDistance).toBe(1500);
+    // 1,650 m from the tile and 1,450 m from its parent: the parent would draw its yard cars, so
+    // the tile that replaces it draws its cars; paint, which only the finest tiles have, waits.
+    renderer.updateDetail(new THREE.Vector3(-1_650, 50, 100));
+    expect(cars.visible).toBe(true);
+    expect(markings.visible).toBe(false);
+    renderer.updateDetail(new THREE.Vector3(-1_750, 50, 100));
+    expect(cars.visible).toBe(false);
+    renderer.updateDetail(new THREE.Vector3(-1_450, 50, 100));
+    expect(cars.visible).toBe(true);
+    expect(markings.visible).toBe(true);
+    renderer.dispose();
+  });
+
   it('keeps the newest live style, releases old GPU buffers, and unregisters disposed tiles', async () => {
     const controller = createTerrainSurfaceRenderer();
     const object = createTerrainSemanticObject(fixture(), context(), {

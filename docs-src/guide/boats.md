@@ -10,10 +10,26 @@ car ferry. Their handling, draft, helm, boarding points and passenger seats live
 Earth view's **Boat** button launches a speedboat on nearby mapped water. In World Explorer,
 press **B** near water (or open it with `?boat=1`). **W/S** apply forward/reverse thrust,
 **A/D** steer, **Space** applies opposing thrust, and holding **Shift** drops anchor once speed
-falls below walking pace. Release Shift to weigh anchor. **V** changes helm/chase view. Walk up
-to a stopped boat's boarding point and press **R** to board; R leaves only beside a reachable,
-clear shore or dock. A boat coasts when power is released; it has no road brakes. Reverse
-thrust takes time to stop it, and steering reverses when backing up.
+falls below walking pace. Release Shift to weigh anchor. **V** changes helm/chase view. A boat
+coasts when power is released; it has no road brakes. Reverse thrust takes time to stop it, and
+steering reverses when backing up.
+
+Every boat lying in a harbor can be taken out too. Walk out along a marina's docks (they are
+solid underfoot) or swim up to a moored speedboat, sailboat, fishing boat or tug, and the prompt
+reads **R · Board** with its name: a boat is boarded from anywhere beside its hull (within 1.6 m
+of it), off its bow at a bow-in slip as well as alongside. Pressing **R** puts a drivable boat of
+the same type and paint at the berth and seats you at its helm; the berth's drawn boat gives way
+once the real model shows, so the harbor never shows both or neither. Back it off the berth with
+**S** and away you go.
+
+**R** leaves a stopped boat beside a reachable, clear shore or dock: down from the deck as far as
+1.6 m onto a floating dock or a beach, or up as far as 1.2 m onto a pier. Earth view wants
+something solid underfoot, standing at least 0.25 m above the water: a mapped shallow that only
+just breaks the surface is no place to step off. When no authored exit
+has a dock beside it, any dock touching the hull will do, along either side or off the bow or
+stern, nearest your seat first. A boat you leave stays where you left it, keeping its model while
+you are near, and boards again. Its berth stays empty for the session. A sailboat motors on its
+auxiliary engine: its sails are furled at rest and set once it is under way.
 
 The hull samples water across its footprint, preventing its bow and sides from crossing land.
 Missing water tiles pause it. Known depth below its draft grounds it. Earth uses the rendered
@@ -30,6 +46,8 @@ detail at a distance, and subpixel swells fade to avoid shimmering bands. The sh
 stay flat: this version adds moving normals, not displaced surf, breaking waves, tides or a fluid
 simulation.
 Wind-driven sailing, capsize/damage, deck walking, and carrying loose cars/cargo are not included.
+Neither is boarding a boat under way: the boats crossing open water and the ferries on their
+routes are scenery, and only a moored boat can be taken.
 
 ## Host API
 
@@ -63,6 +81,15 @@ and `boatTypeIds`, with the same `water` settings and optional `waterAt` callbac
 provides the rendered-water sampler. Its `sync()` refreshes visible mesh coverage after streaming.
 The callback receives absolute metric X/Z in the current terrain frame, not longitude/latitude.
 
+To let walkers board harbor boats, pass `moorings: () => harbors` (an `EarthHarbors`, or any
+`EarthMooringSource`) to `EarthVehicles`. `nearest(position)` then offers a moored boat in reach
+under the id its drivable stand-in will take (`earth-moored-<berth>`); `pose`, `label`, `typeOf`
+and `isBoat` answer for it before it exists, and `enter(position)` takes it. The stand-in is
+retained (`isOwned`) until `remove(id)`, which puts its boat back at the berth.
+`EarthHarbors.mooredNear(x, z, radius)` lists the boats moored near a point, and
+`setBerth(key, 'moored' | 'boarding' | 'away')` says what lies at a berth: a berth being boarded
+is still drawn but neither offered nor an obstacle; one whose boat is away draws nothing.
+
 ## Headless simulation
 
 Import from `@bendyline/molen-kernel/boats`; no DOM or three.js is required.
@@ -90,6 +117,11 @@ Declare the commands normally. Helm payloads contain `throttle` and `steering` i
 reserves an exclusive seat, and shared seat following carries the rider through the full hull
 rotation. Optional `mountable.entries` allow boarding at a gangway far below a raised helm;
 `exits` specify local deck-height foot positions. Passenger entry/exit preserves driver input.
+Beyond its entries, a boat can be boarded from anywhere within 1.6 m of its hull's footprint,
+from 2.2 m below its deck (a swimmer, or a floating dock under a high deck) to 3.6 m above it.
+`unmountEntity` steps off at an exit whose ground lies at most 1.6 m below the deck or 1.2 m
+above it, and when no exit has ground there, wherever ground meets the hull: a stride past either
+side or off the bow or stern, nearest the rider's seat first. The deck height is the exits' mean.
 
 `waterAt` returns `{ height, depth?, current? }`, `null` for dry ground, and `undefined` for
 unloaded coverage. Surface height is the mean datum; the solver adds waves. Per-point current

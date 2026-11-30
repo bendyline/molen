@@ -385,6 +385,22 @@ export const EARTH_INDEPENDENT_LAYERS: readonly ['hydrology', 'classification'] 
 const WARM_SHARE = 0.5;
 
 /**
+ * How firmly an Earth view's ground keeps the level it is drawn at (the stream's `hysteresis` and
+ * `refinementReserve`). Every tier's view wants more tiles than it may select (Balanced over
+ * Seattle from 300 m selects all 59 it has, at 4 to 8 pixels of error against the 3.5 it aims
+ * for), so the tile budget decides what refines, and what the nearest ground needs changes by a
+ * refinement or two as the camera moves. At the stream's own 15% and no reserve, those tiles
+ * came out of ground elsewhere on screen and went back seconds later. In a 90 s circle at 100 m/s
+ * (2.5 km radius, Balanced), ground in view stepped down a level 29 times, 19 of them within 8 s
+ * of refining, and whole areas kilometers off went finer, coarser and finer again 29 times; with
+ * these, twice, and never back again. The price is about three tiles in sixty left unspent on
+ * average: the finest ground arrives 100 to 200 m later (721 m off rather than 934 m in that
+ * circle, 781 m rather than 894 m in a straight flight).
+ */
+const SELECTION_HYSTERESIS = 0.3;
+const REFINEMENT_RESERVE = 0.1;
+
+/**
  * A terrain budget for an Earth view, from a tier's or a preset's. Ground just left must stay warm
  * within the device's memory budget, whatever the level: a dense city's view alone can pass a
  * tier's own byte cap, and with no room for hidden tiles everything leaves the cache the moment it
@@ -397,6 +413,8 @@ export function earthTerrainBudget(
 ): TerrainPyramidBudget {
   return {
     ...base,
+    hysteresis: SELECTION_HYSTERESIS,
+    refinementReserve: REFINEMENT_RESERVE,
     peripheralDegrees: PERIPHERAL_DEGREES,
     peripheralDetail: PERIPHERAL_DETAIL,
     ...(base.maxSelectedTiles >= SURROUND_MIN_TILES

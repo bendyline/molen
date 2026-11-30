@@ -143,6 +143,9 @@ it('sets up an unknown controller by asking for each control', async () => {
     }
     await page.getByText('Found: Axis 1').waitFor();
     await page.getByRole('button', { name: 'Next' }).click();
+    // Each step takes the first reading after it starts as its rest (the panel reads every 50 ms):
+    // hold still for a beat first, as a player would, or the press itself becomes the baseline.
+    await page.waitForTimeout(120);
     // Left toe brake on axis 2, resting at +1, pressed to -1 and held.
     await setPedals([0, -1, 1]);
     await page.getByText('Found: Axis 2').waitFor({ timeout: 5000 });

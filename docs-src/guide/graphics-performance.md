@@ -455,6 +455,15 @@ hysteresis band retains detail near boundaries. Pass `previousTiles` when using 
 selector; the stream supplies its previous selection automatically. Pitched views use a
 conservative field of view to retain ground beneath the camera.
 
+A view that wants more tiles than `maxSelectedTiles` spends all of them, and what the nearest
+ground needs changes by a refinement or two as the camera moves. Those tiles then come out of
+whatever ranks last and go back to it seconds later, which reads as ground on screen stepping
+between levels. Two selection options steady it: a larger `hysteresis`, and `refinementReserve`,
+a share of the budget that tiles the previous selection had not refined leave free (refinements
+already made keep the whole budget). The Earth view sets 0.3 and 0.1. In a 90 second circling
+flight at Balanced that took ground in view stepping down a level from 29 times to 2, with the
+finest ground arriving 100 to 200 m later.
+
 Terrain requests establish coarse coverage first, then prioritize nearby visible ground before
 distant refinement and the 12-degree turn margin. Ancestors precede equally distant descendants.
 Distance is measured to tile bounds rather than tile centers, so large tiles do not push nearby

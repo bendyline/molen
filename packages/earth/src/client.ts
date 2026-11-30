@@ -182,11 +182,13 @@ export {
   guidewayProfile,
 } from './client/guideway';
 export {
+  type EarthBerthState,
   type EarthHarborBoatType,
   type EarthHarborBudget,
   type EarthHarborStats,
   EarthHarbors,
   type EarthHarborsOptions,
+  type EarthMooredBoat,
 } from './client/harbors';
 export {
   type EarthLocality,
@@ -441,6 +443,7 @@ export {
   type EarthTrainsOptions,
 } from './client/trains';
 export {
+  type EarthMooringSource,
   type EarthSpawnOptions,
   EarthVehicles,
   type EarthVehiclesOptions,

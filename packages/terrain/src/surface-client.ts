@@ -2297,7 +2297,9 @@ export interface TerrainSurfaceRenderer {
    * Hide each tile's small street detail (signs, fixtures, signal lenses, lane markings, parked
    * cars) when the tile lies farther from `position` (the scene camera's world position) than
    * the detail's `userData.detailDistance`, and show it again as the camera nears. Call every
-   * frame; it works only after the camera has moved or tiles have changed.
+   * frame; it works only after the camera has moved or tiles have changed. Detail that coarser
+   * tiles draw too (`userData.detailCoarserLevels`) is measured to the coarsest such tile over
+   * the same ground, so a tile and the finer ones that replace it show the same detail.
    */
   updateDetail(position: THREE.Vector3): void;
   stats(): TerrainSurfaceStats & {
@@ -2356,6 +2358,8 @@ export function markTerrainSurfaceDetail(group: THREE.Object3D): void {
                   ? WIRE_DISTANCE
                   : undefined;
     if (distance !== undefined) child.userData.detailDistance = distance;
+    // Cars stand in rail yards on tiles a level coarser than the finest too (see surface-rail.ts).
+    if (child.name === 'surface:parked-cars') child.userData.detailCoarserLevels = 1;
   }
 }
 
@@ -2403,6 +2407,100 @@ export function createTerrainSurfaceRenderer(
   const detailAt = new THREE.Vector3(Number.POSITIVE_INFINITY, 0, 0);
   const detailMin = new THREE.Vector3();
   const detailMax = new THREE.Vector3();
+  /**
+   * Tiles whose detail was last chosen before they had a place in a scene (built, and still being
+   * prepared and published), with the top of the tree each was under then. A pass waits for the
+   * camera to move 25 m, and a tile shown in the meantime kept the choice made where it was not:
+   * its signs, markings and parked cars went missing for a few hundred milliseconds after it
+   * replaced a coarser tile that drew them (longer, the slower the camera). These are chosen
+   * again the frame their place changes.
+   */
+  const unplaced = new Map<THREE.Object3D, THREE.Object3D>();
+  const topOf = (object: THREE.Object3D): THREE.Object3D => {
+    let top = object;
+    while (top.parent !== null) top = top.parent;
+    return top;
+  };
+  /** Horizontal distance from `position` to the footprint of `root`'s ancestor `up` levels coarser. */
+  const footprintDistance = (
+    root: THREE.Object3D,
+    context: TerrainPyramidTileLayerContext,
+    up: number,
+    position: THREE.Vector3,
+  ): number => {
+    const size = context.tileSize;
+    const scale = 2 ** up;
+    const x = -(context.address.x % scale) * size;
+    const z = -(context.address.z % scale) * size;
+    detailMin.set(x, 0, z).applyMatrix4(root.matrixWorld);
+    detailMax.set(x + size * scale, 0, z + size * scale).applyMatrix4(root.matrixWorld);
+    const dx = Math.max(
+      Math.min(detailMin.x, detailMax.x) - position.x,
+      0,
+      position.x - Math.max(detailMin.x, detailMax.x),
+    );
+    const dz = Math.max(
+      Math.min(detailMin.z, detailMax.z) - position.z,
+      0,
+      position.z - Math.max(detailMin.z, detailMax.z),
+    );
+    return Math.hypot(dx, dz);
+  };
+  const chooseDetail = (root: THREE.Object3D, entry: Entry, position: THREE.Vector3): void => {
+    const top = topOf(root);
+    if ((top as THREE.Scene).isScene === true) unplaced.delete(root);
+    else unplaced.set(root, top);
+    const object = root.children[0];
+    if (object === undefined) return;
+    // Where the tile stands now. The matrix it was last drawn with is not that: a stream keeps
+    // tiles out of the scene's walks while they are hidden (its warm cache, ground prepared ahead
+    // of the camera), and each floating-origin rebase since moved the world under them. Measured
+    // by a stale matrix, a tile ahead of an aircraft read a rebase or two farther off than it
+    // was, and came on screen with detail hidden that its place called for.
+    root.updateWorldMatrix(true, false);
+    const { address, pyramid } = entry.context;
+    const size = entry.context.tileSize;
+    // Measured to the tile's footprint, not each mesh's bounds: computing those for every
+    // newly arrived tile's meshes was a 10 ms frame under a jet.
+    const distance = footprintDistance(root, entry.context, 0, position);
+    const originX = Math.min(detailMin.x, detailMax.x);
+    const originY = detailMin.y;
+    const originZ = Math.min(detailMin.z, detailMax.z);
+    // Detail drawn on coarser tiles as well is measured to the coarsest of them over this ground.
+    // Each tile's own footprint gave a tile and its children different answers: a coarse tile is
+    // near when any part of it is, so the cars in a yard a kilometer and a half off stood on the
+    // coarse tile, went when its children took over, and came back as the camera closed in.
+    const everyLevel = options.details?.detailLevelsBelowMax ?? 0;
+    const below = pyramid.maxLevel - address.level;
+    let sharedUp = -1;
+    let sharedDistance = distance;
+    // The camera's height above the tile's ground, for detail flagged detailAboveGround.
+    let above: number | undefined;
+    for (const child of object.children) {
+      const limit = child.userData.detailDistance as number | undefined;
+      if (limit === undefined) continue;
+      const coarser = Math.max(everyLevel, (child.userData.detailCoarserLevels as number) ?? 0);
+      const up = Math.max(0, Math.min(coarser - below, address.level - pyramid.minLevel));
+      let reach = distance;
+      if (up > 0) {
+        if (up !== sharedUp) {
+          sharedUp = up;
+          sharedDistance = footprintDistance(root, entry.context, up, position);
+        }
+        reach = sharedDistance;
+      }
+      if (child.userData.detailAboveGround === true) {
+        above ??=
+          position.y -
+          originY -
+          entry.context.heightfield.sampleHeight(
+            entry.context.origin[0] + Math.max(0, Math.min(size, position.x - originX)),
+            entry.context.origin[1] + Math.max(0, Math.min(size, position.z - originZ)),
+          );
+        child.visible = Math.hypot(reach, Math.max(0, above)) <= limit;
+      } else child.visible = reach <= limit;
+    }
+  };
   let pavement: THREE.Material | undefined;
   const plain = new WeakMap<THREE.Mesh, THREE.Material | THREE.Material[]>();
   const dress = (object: THREE.Object3D): void => {
@@ -2495,6 +2593,7 @@ export function createTerrainSurfaceRenderer(
       const entry = tiles.get(root);
       if (entry && root.children.length > 0) geometryRevision++;
       tiles.delete(root);
+      unplaced.delete(root);
       entry?.controller?.abort();
       entry?.cleanup();
       delete root.userData.disposeTerrainSurfaces;
@@ -2547,45 +2646,16 @@ export function createTerrainSurfaceRenderer(
       }
     },
     updateDetail(position) {
+      // A tile published since its detail was chosen: chosen again now, where it stands.
+      for (const [root, top] of unplaced) {
+        const entry = tiles.get(root);
+        if (entry === undefined) unplaced.delete(root);
+        else if (topOf(root) !== top) chooseDetail(root, entry, position);
+      }
       if (detailRevision === geometryRevision && detailAt.distanceToSquared(position) < 625) return;
       detailRevision = geometryRevision;
       detailAt.copy(position);
-      // Measured to the tile's footprint, not each mesh's bounds: computing those for every
-      // newly arrived tile's meshes was a 10 ms frame under a jet.
-      for (const [root, entry] of tiles) {
-        const object = root.children[0];
-        if (object === undefined) continue;
-        const size = entry.context.tileSize;
-        detailMin.set(0, 0, 0).applyMatrix4(root.matrixWorld);
-        detailMax.set(size, 0, size).applyMatrix4(root.matrixWorld);
-        const dx = Math.max(
-          Math.min(detailMin.x, detailMax.x) - position.x,
-          0,
-          position.x - Math.max(detailMin.x, detailMax.x),
-        );
-        const dz = Math.max(
-          Math.min(detailMin.z, detailMax.z) - position.z,
-          0,
-          position.z - Math.max(detailMin.z, detailMax.z),
-        );
-        const distance = Math.hypot(dx, dz);
-        // The camera's height above the tile's ground, for detail flagged detailAboveGround.
-        let above: number | undefined;
-        for (const child of object.children) {
-          const limit = child.userData.detailDistance as number | undefined;
-          if (limit === undefined) continue;
-          if (child.userData.detailAboveGround === true) {
-            above ??=
-              position.y -
-              detailMin.y -
-              entry.context.heightfield.sampleHeight(
-                entry.context.origin[0] + Math.max(0, Math.min(size, position.x - detailMin.x)),
-                entry.context.origin[1] + Math.max(0, Math.min(size, position.z - detailMin.z)),
-              );
-            child.visible = Math.hypot(distance, Math.max(0, above)) <= limit;
-          } else child.visible = distance <= limit;
-        }
-      }
+      for (const [root, entry] of tiles) chooseDetail(root, entry, position);
     },
     updateSignals(elapsedSeconds, resolve) {
       if (!Number.isFinite(elapsedSeconds)) throw new Error('Signal time must be finite');

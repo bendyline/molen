@@ -58,7 +58,12 @@ import {
   vehicleRotation,
   vehicleSurface,
 } from '@bendyline/molen-kernel/vehicles';
-import { componentHandle, Transform, World } from '@bendyline/molen-kernel/world';
+import {
+  componentHandle,
+  Transform,
+  type TransformData,
+  World,
+} from '@bendyline/molen-kernel/world';
 import type {
   AircraftCollisionProbe,
   BoatData,
@@ -74,6 +79,7 @@ import { taggedTerrainObjects } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import { OBB } from 'three/addons/math/OBB.js';
+import type { EarthBerthState, EarthMooredBoat } from './harbors';
 import { Livery, selectLivery, tintLivery } from './liveries';
 import { EarthMapScreen, type EarthMovingMap } from './moving-map';
 import { EARTH_WATER_CONDITIONS, EarthWater, shownUnder } from './water';
@@ -117,6 +123,25 @@ const HELD_STILL_SECONDS = 0.75;
  * stopped road vehicle is climbed out of anyway (`unmountEntity`'s `wreck`).
  */
 const CLIMB_OUT_SECONDS = 6;
+/**
+ * How near a boat's hull (m, across its footprint) a walker can board it: from the dock beside it,
+ * off its bow or stern at a bow-in slip, or from the water. A boat's authored boarding points
+ * reach farther (its `mountable.reach`).
+ */
+const HULL_REACH = 1.6;
+/** Meters around a walker within which moored harbor boats are looked at for boarding. */
+const MOORED_LOOKUP = 8;
+/**
+ * How far above the water (m) a boat's exit must stand: a floating dock's deck is 0.45 m up, while
+ * ground a few centimeters above the surface is a mapped shallow, not a place to step off.
+ */
+const BOAT_EXIT_FREEBOARD = 0.25;
+/**
+ * A sailboat's sails are set above the first speed (m/s) and furled again below the second: it
+ * goes by its auxiliary motor, so moored, or nosing in and out of a berth, it shows a bare mast.
+ */
+const SAIL_SET_SPEED = 2;
+const SAIL_FURL_SPEED = 0.8;
 /** A typical car wheel's radius (m), for how far a tire spanning an edge sinks below it. */
 const TIRE_RADIUS = 0.33;
 /**
@@ -156,6 +181,23 @@ interface Promotion {
   shown: boolean;
 }
 
+/**
+ * Boats lying at harbor berths that a walker can board (`EarthHarbors` is one). A boarded
+ * one becomes a drivable boat of its type and paint at its berth, and the berth is told what
+ * became of it.
+ */
+export interface EarthMooringSource {
+  /** The moored boats with any part of their hull within `radius` meters of X/Z, nearest first. */
+  mooredNear(x: number, z: number, radius: number): readonly EarthMooredBoat[];
+  /** What lies at berth `key` now. */
+  setBerth(key: string, state: EarthBerthState): void;
+}
+
+/** The entity id a moored boat's drivable stand-in takes: offered by `nearest` before it exists. */
+function mooredBoatId(key: string): string {
+  return `earth-moored-${key}`;
+}
+
 /** Meters between surface lookups for a moving car, and how long one stays fresh. */
 const SURFACE_CELL = 2;
 const SURFACE_FRESH_MS = 1500;
@@ -185,6 +227,14 @@ export interface EarthVehiclesOptions {
   /** Swells/current and optional host water coverage with measured depth. */
   water?: WaterSettings;
   waterAt?: BoatEnvironment['waterAt'];
+  /**
+   * Moored boats a walker can board, read when needed (the harbors may come later than the
+   * vehicles): {@link EarthVehicles.nearest} offers one in reach like a parked car, and
+   * {@link EarthVehicles.enter} puts a drivable boat of its type and paint at its berth and boards
+   * it. That boat stays where it is left, retained until {@link EarthVehicles.remove}d, when its
+   * berth has its boat back.
+   */
+  moorings?: () => EarthMooringSource | undefined;
   /** Load a vehicle model by entity type id, e.g. from the entities content pack. */
   loadModel: (kind: string, signal?: AbortSignal) => Promise<THREE.Object3D>;
   /** Entity types: the vehicle components a parked car becomes when it is driven. */
@@ -321,6 +371,8 @@ export class EarthVehicles {
   private readonly inputFilters: ((id: string, input: VehicleInputData) => VehicleInputData)[] = [];
   /** Rail vehicles standing in the shown yards at the last sync (terrain placements). */
   private railParked: VehiclePlacement[] = [];
+  /** Each boat model's sails (its `sail-cloth` meshes), found once per model. */
+  private readonly sails = new WeakMap<VehicleVisual, THREE.Object3D[]>();
   /** Each rail car model's truck (bogie) nodes, found once per model. */
   private readonly trucks = new WeakMap<
     VehicleVisual,
@@ -332,6 +384,13 @@ export class EarthVehicles {
   private readonly loadModel: (kind: string, signal?: AbortSignal) => Promise<THREE.Object3D>;
   private readonly types: TypeLibrary;
   private readonly obstacles: ((box: OBB, except?: string) => boolean) | undefined;
+  private readonly moorings: (() => EarthMooringSource | undefined) | undefined;
+  /** Moored boats {@link nearest} has offered, by the id their stand-in would take. */
+  private readonly offered = new Map<string, EarthMooredBoat>();
+  /** Boat types moored boats are, by entity type: their hull and seats, or null when undrivable. */
+  private readonly mooredTypes = new Map<string, { boat: BoatData; mount: MountableData } | null>();
+  /** Drivable boats standing in for moored ones: their berth's key, by entity id. */
+  private readonly berths = new Map<string, string>();
 
   constructor(options: EarthVehiclesOptions) {
     this.ownsWorld = options.world === undefined;
@@ -344,6 +403,7 @@ export class EarthVehicles {
     this.loadModel = options.loadModel;
     this.types = options.types;
     this.obstacles = options.obstacles;
+    this.moorings = options.moorings;
     this.mapScreen = options.map === undefined ? undefined : new EarthMapScreen(options.map);
     const root = this.root;
     this.object.name = 'earth:vehicles';
@@ -530,8 +590,9 @@ export class EarthVehicles {
   private state(id: string): BoatStateData | VehicleStateData | undefined {
     return this.world.get(id, VehicleState) ?? this.world.get(id, BoatState);
   }
+  /** Whether `id` is a boat: an entity, or a moored boat {@link nearest} offered. */
   isBoat(id: string): boolean {
-    return this.world.has(id, Boat);
+    return this.world.has(id, Boat) || this.mooredParts(id) !== undefined;
   }
   boatStatus(id: string): BoatStateData | undefined {
     return this.world.get(id, BoatState);
@@ -665,7 +726,11 @@ export class EarthVehicles {
     // Near parked cars use the same authored GLB before and after boarding. Bound the
     // detail work and retain interacted cars independently of this disposable near LOD.
     if (observer !== undefined) {
-      const candidates = [...this.world.query(Transform, Vehicle)]
+      // Boats too: one stepped off at a dock keeps its model while the walker is near.
+      const candidates = [
+        ...this.world.query(Transform, Vehicle),
+        ...this.world.query(Transform, Boat),
+      ]
         .map(([id, t, v]) => ({
           id,
           vehicle: v,
@@ -824,7 +889,21 @@ export class EarthVehicles {
   private canExit(pos: [number, number, number], vehicle: string): boolean {
     if (this.isBoat(vehicle)) {
       const water = this.boatEnvironment.waterAt(pos[0], pos[2]);
-      if (water === undefined || (water !== null && pos[1] < water.height + 0.12)) return false;
+      if (water === undefined || (water !== null && pos[1] < water.height + BOAT_EXIT_FREEBOARD))
+        return false;
+      // Something to stand on: a dock, a pier, a bank. The elevation under drawn water can stand
+      // above its surface where the terrain drawn there is cut below it, and held nobody up.
+      const floor = this.collision.octree.rayIntersect(
+        new THREE.Ray(
+          new THREE.Vector3(
+            pos[0] - this.collision.origin.x,
+            pos[1] + 0.5,
+            pos[2] - this.collision.origin.z,
+          ),
+          new THREE.Vector3(0, -1, 0),
+        ),
+      );
+      if (floor === false || floor.distance > 0.65) return false;
     }
     const start = new THREE.Vector3(
       pos[0] - this.collision.origin.x,
@@ -897,14 +976,95 @@ export class EarthVehicles {
     for (const promotion of this.promotions.values()) if (promotion.agent === id) return undefined;
     return this.trafficParts(id);
   }
-  /** How far `position` is from the closer of a body's driver eye and entry points. */
+  /**
+   * A moored boat {@link nearest} offered under `id` and not yet taken: where it lies, and its
+   * type's hull and seats. Undefined for anything else, or a type with no helm.
+   */
+  private mooredParts(
+    id: string,
+  ):
+    | { t: TransformData; boat: BoatData; mount: MountableData; moored: EarthMooredBoat }
+    | undefined {
+    const moored = this.offered.get(id);
+    if (moored === undefined || this.world.exists(id)) return undefined;
+    let parts = this.mooredTypes.get(moored.type);
+    if (parts === undefined) {
+      const components = this.types.has(moored.type) ? this.types.components(moored.type) : {};
+      const boat = components.boat as unknown as BoatData | undefined;
+      const mount = components.mountable as unknown as MountableData | undefined;
+      parts =
+        boat !== undefined && mount?.seats.some((seat) => seat.role === 'driver')
+          ? { boat, mount }
+          : null;
+      this.mooredTypes.set(moored.type, parts);
+    }
+    if (parts === null) return undefined;
+    return {
+      t: { pos: [...moored.position], rot: vehicleRotation(moored.yaw, 0, 0) },
+      ...parts,
+      moored,
+    };
+  }
+  /** A body's transform, data and mounts: an entity's, a traffic car's or a moored boat's. */
+  private boardingParts(id: string):
+    | {
+        t: TransformData;
+        v: VehicleData | BoatData;
+        mount: MountableData | undefined;
+        boat: boolean;
+      }
+    | undefined {
+    const moored = this.mooredParts(id);
+    if (moored !== undefined)
+      return { t: moored.t, v: moored.boat, mount: moored.mount, boat: true };
+    const t = this.world.get(id, Transform);
+    const v = this.data(id) ?? this.trafficParts(id)?.vehicle;
+    if (t === undefined || v === undefined) return undefined;
+    return {
+      t,
+      v,
+      mount: this.world.get(id, Mountable) ?? this.trafficParts(id)?.mount,
+      boat: this.world.has(id, Boat),
+    };
+  }
+  /**
+   * The point of a boat's hull nearest `position`, at its deck (its exits' mean height): on its
+   * footprint's edge, or under `position` when that stands over the hull.
+   */
+  private hullPoint(
+    t: TransformData,
+    spec: Pick<BoatSpec, 'length' | 'width' | 'height'>,
+    mount: MountableData | undefined,
+    position: readonly number[],
+  ): [number, number, number] {
+    const exits = mount?.exits ?? [];
+    const deck =
+      exits.length > 0
+        ? exits.reduce((sum, exit) => sum + exit[1], 0) / exits.length
+        : spec.height * 0.4;
+    const rotation = new THREE.Quaternion().fromArray(t.rot);
+    const local = new THREE.Vector3(
+      (position[0] ?? 0) - t.pos[0],
+      (position[1] ?? 0) - t.pos[1],
+      (position[2] ?? 0) - t.pos[2],
+    ).applyQuaternion(rotation.clone().invert());
+    return vehicleLocalPoint(t, [
+      Math.max(-spec.width / 2, Math.min(spec.width / 2, local.x)),
+      deck,
+      Math.max(-spec.length / 2, Math.min(spec.length / 2, local.z)),
+    ]);
+  }
+  /**
+   * How far `position` is from the closer of a body's driver eye and entry points. A boat is
+   * boarded anywhere along its hull too: within {@link HULL_REACH} of it counts as within its
+   * reach (an eye a walker's height above the deck, or a swimmer's below it, as level with it).
+   */
   private entryDistance(id: string, position: readonly number[]): number {
-    const t = this.world.get(id, Transform),
-      v = this.data(id) ?? this.trafficParts(id)?.vehicle;
-    if (!t || !v) return Infinity;
-    const entries = (this.world.get(id, Mountable) ?? this.trafficParts(id)?.mount)?.entries;
-    return Math.min(
-      ...[v.spec.driverEye, ...(entries ?? [])].map((point) => {
+    const parts = this.boardingParts(id);
+    if (!parts) return Infinity;
+    const { t, v, mount } = parts;
+    const distance = Math.min(
+      ...[v.spec.driverEye, ...(mount?.entries ?? [])].map((point) => {
         const entry = vehicleLocalPoint(t, point);
         return Math.hypot(
           entry[0] - (position[0] ?? 0),
@@ -913,13 +1073,23 @@ export class EarthVehicles {
         );
       }),
     );
+    if (!parts.boat) return distance;
+    const hull = this.hullPoint(t, v.spec, mount, position);
+    const across = Math.hypot(hull[0] - (position[0] ?? 0), hull[2] - (position[2] ?? 0));
+    const above = Math.max(0, Math.abs((position[1] ?? 0) - hull[1]) - 1.8);
+    return Math.min(distance, (Math.hypot(across, above) / HULL_REACH) * this.reach(id));
   }
   private reach(id: string): number {
-    return (this.world.get(id, Mountable) ?? this.trafficParts(id)?.mount)?.reach ?? 3;
+    return (
+      (this.world.get(id, Mountable) ?? this.trafficParts(id)?.mount ?? this.mooredParts(id)?.mount)
+        ?.reach ?? 3
+    );
   }
   /**
    * The car or boat whose seat or door is nearest a walker at `position`, within its reach. A
-   * stopped traffic car counts too: {@link openDoor} and {@link enter} take it over.
+   * stopped traffic car counts too, and a boat moored in a harbor (`moorings`): {@link openDoor}
+   * and {@link enter} take them over. A moored boat's id is the one its drivable stand-in will
+   * have; {@link pose}, {@link label}, {@link typeOf} and {@link isBoat} answer for it already.
    */
   nearest(position: [number, number, number]): string | undefined {
     let best: string | undefined,
@@ -938,6 +1108,14 @@ export class EarthVehicles {
         this.boardableTraffic(id)
       )
         consider(id);
+    const moored = this.moorings?.()?.mooredNear(position[0], position[2], MOORED_LOOKUP) ?? [];
+    if (this.offered.size > 256) this.offered.clear();
+    for (const boat of moored) {
+      const id = mooredBoatId(boat.key);
+      if (this.world.exists(id)) continue;
+      this.offered.set(id, boat);
+      consider(id);
+    }
     return best;
   }
   /**
@@ -1007,6 +1185,32 @@ export class EarthVehicles {
       shown: false,
     });
     return id;
+  }
+  /**
+   * Take a moored boat {@link nearest} offered: a drivable boat of its type and paint, retained,
+   * at its berth. The berth's own boat is drawn until this one's model shows (see `activate`).
+   */
+  private takeMoored(id: string): string | undefined {
+    const parts = this.mooredParts(id);
+    const source = this.moorings?.();
+    if (parts === undefined || source === undefined) return undefined;
+    const { moored } = parts;
+    // Its berth's boat is no obstacle to the boat taking its place.
+    source.setBerth(moored.key, 'boarding');
+    const taken = this.spawn(moored.type, [...moored.position], moored.yaw, {
+      id,
+      retain: true,
+      ...(moored.paint !== undefined ? { color: moored.paint } : {}),
+    });
+    if (taken === undefined) {
+      source.setBerth(moored.key, 'moored');
+      return undefined;
+    }
+    this.offered.delete(id);
+    this.berths.set(taken, moored.key);
+    // A model already shown (loaded at once) has left the berth empty in `activate`.
+    if (this.active.has(taken)) source.setBerth(moored.key, 'away');
+    return taken;
   }
   /** The drivable car's model shows: the traffic car it stands in for leaves in the same frame. */
   private showPromoted(id: string): void {
@@ -1130,7 +1334,7 @@ export class EarthVehicles {
       options.onTrack !== true &&
       !this.canOccupy(position, yaw, vehicle.spec, id, options.replaces)
     ) {
-      this.message = 'No room for a car here';
+      this.message = components.boat ? 'No room for the boat here' : 'No room for a car here';
       return undefined;
     }
     if (options.color !== undefined) vehicle.color = options.color;
@@ -1254,11 +1458,14 @@ export class EarthVehicles {
     else this.world.set(id, VehicleInput, { throttle: 0, steering: 0, brake: true });
     return pos === undefined ? undefined : [...pos];
   }
-  /** Remove a car added with {@link spawn}. */
+  /** Remove a car added with {@link spawn}; a boat taken from its berth goes back to it. */
   remove(id: string): void {
     const unmoved = this.standsInTraffic(id);
     const promotion = this.promotions.get(id);
     this.promotions.delete(id);
+    const berth = this.berths.get(id);
+    this.berths.delete(id);
+    if (berth !== undefined) this.moorings?.()?.setBerth(berth, 'moored');
     this.loading.get(id)?.abort();
     if (this.world.get(PLAYER, Mounted)?.vehicle === id) this.world.remove(PLAYER, Mounted);
     this.active.get(id)?.dispose();
@@ -1298,7 +1505,11 @@ export class EarthVehicles {
     this.message = '';
     const nearest = this.nearest(position);
     if (!nearest || !this.reachable(nearest, position)) return false;
-    const id = this.boardableTraffic(nearest) ? this.promote(nearest) : nearest;
+    const id = this.boardableTraffic(nearest)
+      ? this.promote(nearest)
+      : this.mooredParts(nearest) !== undefined
+        ? this.takeMoored(nearest)
+        : nearest;
     if (!id) return false;
     this.world.patch(PLAYER, Transform, { pos: [...position] });
     const seat = this.freeSeat(id, position);
@@ -1372,16 +1583,23 @@ export class EarthVehicles {
   /** Reject interaction through a wall, even when a seat is within reach. */
   private reachable(id: string, position: [number, number, number]): boolean {
     this.collision.update(this.root, position[0], position[2], position[1]);
-    const t = this.world.get(id, Transform);
-    if (!t) return false;
+    const parts = this.boardingParts(id);
+    if (!parts) return false;
+    const { t } = parts;
     const a = new THREE.Vector3(
       position[0] - this.collision.origin.x,
       position[1],
       position[2] - this.collision.origin.z,
     );
-    const entries = this.isBoat(id) ? this.world.get(id, Mountable)?.entries : undefined;
+    // A boat is boarded at its nearest boarding point, or over the hull nearest the walker.
+    const entries = parts.boat
+      ? [
+          ...(parts.mount?.entries ?? []).map((point) => vehicleLocalPoint(t, point)),
+          this.hullPoint(t, parts.v.spec, parts.mount, position),
+        ]
+      : undefined;
     const boarding = entries
-      ?.map((point) => vehicleLocalPoint(t, point))
+      ?.slice()
       .sort(
         (a, b) =>
           Math.hypot(a[0] - position[0], a[1] - position[1], a[2] - position[2]) -
@@ -1454,7 +1672,9 @@ export class EarthVehicles {
       this.blockedAt = this.clock;
       this.message = still
         ? 'Doors blocked — try again to climb out'
-        : 'Exit blocked — move to an open space';
+        : id !== undefined && this.isBoat(id)
+          ? 'Come alongside a dock or the shore to step off'
+          : 'Exit blocked — move to an open space';
       return undefined;
     }
     this.forgetMotion();
@@ -1621,7 +1841,12 @@ export class EarthVehicles {
     | undefined {
     const t = this.world.get(id, Transform);
     const state = this.state(id);
-    if (!t || !state) return undefined;
+    if (!t || !state) {
+      const moored = this.mooredParts(id)?.moored;
+      return moored === undefined
+        ? undefined
+        : { position: [...moored.position], yaw: moored.yaw, speed: 0, occupied: false };
+    }
     return {
       position: [t.pos[0], t.pos[1], t.pos[2]],
       yaw: state.yaw,
@@ -1762,8 +1987,25 @@ export class EarthVehicles {
       );
       const spec = this.world.get(id, Vehicle)?.spec;
       if (spec?.rail) this.swivelTrucks(id, visual, spec.rail.truckCenters, state.yaw);
+      if (this.world.has(id, Boat)) this.trimSails(visual, Math.abs(state.speed));
     }
     this.paintMap();
+  }
+  /** Set a sailboat's sails under way and furl them at rest (see {@link SAIL_SET_SPEED}). */
+  private trimSails(visual: VehicleVisual, speed: number): void {
+    let sails = this.sails.get(visual);
+    if (sails === undefined) {
+      sails = [];
+      visual.object.traverse((node) => {
+        const mesh = node as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        if (materials.some((material) => /sail-cloth/.test(material.name))) sails?.push(mesh);
+      });
+      this.sails.set(visual, sails);
+    }
+    for (const sail of sails)
+      sail.visible = sail.visible ? speed > SAIL_FURL_SPEED : speed > SAIL_SET_SPEED;
   }
   /**
    * Keep the moving map on the mounted road vehicle's centre screen (taken off on leaving), and
@@ -1879,10 +2121,10 @@ export class EarthVehicles {
   }
   /** A vehicle's or boat's entity type id, e.g. `molen.entities.vehicle.sedan`. */
   typeOf(id: string): string | undefined {
-    return this.data(id)?.kind;
+    return this.data(id)?.kind ?? this.mooredParts(id)?.moored.type;
   }
   label(id: string): string {
-    const v = this.data(id) ?? this.trafficParts(id)?.vehicle;
+    const v = this.data(id) ?? this.trafficParts(id)?.vehicle ?? this.mooredParts(id)?.boat;
     return v ? v.spec.label : 'Vehicle';
   }
   /** The spec's name-free label and body style, present only where the type declares them. */
@@ -1919,6 +2161,9 @@ export class EarthVehicles {
       this.object.add(visual.object);
       this.active.set(id, visual);
       this.showPromoted(id);
+      // A taken moored boat's model shows: nothing is drawn at its berth from now on.
+      const berth = this.berths.get(id);
+      if (berth !== undefined) this.moorings?.()?.setBerth(berth, 'away');
       this.lastSync = -Infinity;
       this.sync(performance.now(), this.observer);
       this.render();
@@ -1926,8 +2171,13 @@ export class EarthVehicles {
       if (controller.signal.aborted) return;
       this.message = `Vehicle model could not load: ${String(error)}`;
       console.error(this.message);
-      // A taken traffic car stays traffic rather than become an invisible double.
-      if (this.promotions.get(id)?.shown === false && id !== this.mountedId) this.remove(id);
+      // A taken traffic car stays traffic, and a moored boat moored, rather than become an
+      // invisible double.
+      if (
+        (this.promotions.get(id)?.shown === false || this.berths.has(id)) &&
+        id !== this.mountedId
+      )
+        this.remove(id);
     } finally {
       this.loading.delete(id);
     }

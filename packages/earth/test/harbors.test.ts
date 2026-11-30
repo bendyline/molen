@@ -391,8 +391,60 @@ describe('EarthHarbors', () => {
     expect(
       harbors.blocks(new OBB(new THREE.Vector3(160, 3, 120), new THREE.Vector3(1.3, 0.7, 3.3))),
     ).toBe(false);
+    // The docks are solid to walkers; the boats drawn as instances are not.
+    const docks = meshes.find((mesh) => mesh.name === 'harbors:docks');
+    expect(docks?.userData.walkIgnore).toBeUndefined();
+    expect(meshes.filter((mesh) => mesh.name.startsWith('harbors:model')).length).toBeGreaterThan(
+      0,
+    );
+    for (const mesh of meshes)
+      if (mesh.name.startsWith('harbors:model')) expect(mesh.userData.walkIgnore).toBe(true);
+    // Boats offered for boarding: nearest the walker first, each a whole hull within reach.
+    const offered = harbors.mooredNear(150, 201.5, 6);
+    expect(offered.length).toBeGreaterThan(0);
+    const [first] = offered;
+    const boat = first as NonNullable<typeof first>;
+    expect(boat.type).toBe('speedboat');
+    expect(boat.paint).toBe('#333e3d');
+    expect(boat.position[1]).toBeCloseTo(2.65, 3);
+    for (const other of offered)
+      expect(Math.hypot(other.position[0] - 150, other.position[2] - 201.5)).toBeLessThan(6 + 3.4);
+    const distance = (b: typeof boat): number =>
+      Math.hypot(b.position[0] - 150, b.position[2] - 201.5);
+    for (let i = 1; i < offered.length; i++)
+      expect(distance(offered[i] as typeof boat) + 3.31).toBeGreaterThan(distance(boat));
+    // Being boarded: still drawn, but neither offered nor an obstacle to the boat taking its place.
+    const hull = (b: typeof boat) =>
+      new OBB(
+        new THREE.Vector3(b.position[0], b.position[1] + 0.7, b.position[2]),
+        new THREE.Vector3(1.2, 0.6, 3.2),
+        new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationY(b.yaw)),
+      );
+    expect(harbors.blocks(hull(boat))).toBe(true);
+    const drawn = harbors.stats().moored;
+    harbors.setBerth(boat.key, 'boarding');
+    expect(harbors.berth(boat.key)).toBe('boarding');
+    expect(harbors.blocks(hull(boat))).toBe(false);
+    expect(harbors.mooredNear(150, 201.5, 6).map((b) => b.key)).not.toContain(boat.key);
+    harbors.update(1 / 60, [160, 40, 221]);
+    expect(harbors.stats().moored).toBe(drawn);
+    // Away: nothing at the berth. Back: moored as before, across a reload of its tile.
+    harbors.setBerth(boat.key, 'away');
+    harbors.update(1 / 60, [160, 40, 221]);
+    expect(harbors.stats().moored).toBe(drawn - 1);
+    harbors.removed(object);
+    harbors.added(object, tile(), context());
+    for (let i = 0; i < 200 && harbors.stats().moorings === 0; i++)
+      harbors.update(1 / 60, [160, 40, 221]);
+    for (let i = 0; i < 200 && harbors.mooredNear(150, 201.5, 6).length === 0; i++)
+      harbors.update(1 / 60, [160, 40, 221]);
+    expect(harbors.mooredNear(150, 201.5, 6).map((b) => b.key)).not.toContain(boat.key);
+    harbors.setBerth(boat.key, 'moored');
+    expect(harbors.mooredNear(150, 201.5, 6).map((b) => b.key)).toContain(boat.key);
+    expect(harbors.blocks(hull(boat))).toBe(true);
     harbors.setEnabled(false);
     expect(harbors.stats().cruising).toBe(0);
+    expect(harbors.mooredNear(150, 201.5, 6)).toEqual([]);
     harbors.removed(object);
     expect(harbors.stats().moorings).toBe(0);
     harbors.dispose();

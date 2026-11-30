@@ -4,6 +4,7 @@ import {
   type AircraftCollisionProbe,
   type AircraftContact,
   type AircraftStateData,
+  type BoatData,
   type BoatStateData,
   boostSpeedMultiplier,
   type JsonObject,
@@ -2255,6 +2256,13 @@ export function stepVehicle(
   else delete next.stuck;
   return { transform: pose, state: next, impact: impact * travel, impacts };
 }
+/**
+ * Seat `actor` in `vehicle`'s seat `seatId` (default `driver`) when the vehicle is stopped, the
+ * seat is free and the actor is within the mount's `reach` of the seat or one of its `entries`.
+ * A boat can also be boarded from anywhere beside its hull: within 1.6 m of its footprint, from
+ * 2.2 m below its deck (a swimmer, or a floating dock under a high deck) to 3.6 m above it (an eye
+ * over a pier). Returns false when the actor cannot get in.
+ */
 export function mountEntity(
   world: World,
   actor: string,
@@ -2281,7 +2289,8 @@ export function mountEntity(
       return (
         m.hypot(actorT.pos[0] - at[0], actorT.pos[1] - at[1], actorT.pos[2] - at[2]) <= mount.reach
       );
-    })
+    }) &&
+    !besideHull(world, vehicle, t, mount, actorT.pos)
   )
     return false;
   for (const [, mounted] of world.query(Mounted))
@@ -2321,6 +2330,58 @@ const CLIMB_OUT_RINGS = [0.45, 1, 1.8, 2.8, 4.2] as const;
  * then the corners, then the ends.
  */
 const CLIMB_OUT_BEARINGS = [90, -90, 60, -60, 120, -120, 30, -30, 150, -150, 0, 180] as const;
+/**
+ * How far below a boat's exit (its deck) the ground it steps onto may lie, m: down from a gunwale
+ * onto a floating dock, a slipway or a beach.
+ */
+const BOAT_STEP_DOWN = 1.6;
+/** How far above a boat's exit the ground may stand, m: up a ladder onto a fixed pier or a quay. */
+const BOAT_STEP_UP = 1.2;
+/** How far outside a boat's hull its dockside exits look for a dock, m (past a fender's gap). */
+const BOAT_DOCKSIDE_STRIDE = 0.9;
+/** How near a boat's hull (m, across its footprint) an actor can board it from a dock. */
+const BOAT_BOARDING_REACH = 1.6;
+/**
+ * How far below a boat's deck (m) a boarding actor's position may be (a swimmer, or someone on a
+ * floating dock beside a high deck), and how far above it (an eye's height over a pier).
+ */
+const BOAT_BOARDING_BELOW = 2.2;
+const BOAT_BOARDING_ABOVE = 3.6;
+
+/** A boat's deck height, m above its origin: its exits' mean, else 40% of the hull's height. */
+function boatDeck(mount: MountableData, height: number): number {
+  return mount.exits.length > 0
+    ? mount.exits.reduce((sum, exit) => sum + exit[1], 0) / mount.exits.length
+    : height * 0.4;
+}
+
+/**
+ * Whether `pos` stands beside boat `vehicle`'s hull, where it can be boarded from a dock or the
+ * water: within {@link BOAT_BOARDING_REACH} of its footprint, not far below or above its deck.
+ */
+function besideHull(
+  world: World,
+  vehicle: string,
+  t: TransformData,
+  mount: MountableData,
+  pos: readonly number[],
+): boolean {
+  const hull = world.get<BoatData>(vehicle, { name: 'boat' })?.spec;
+  if (hull === undefined) return false;
+  const [qx, qy, qz, qw] = t.rot;
+  const [x, y, z] = quatRotateVec3(
+    [-qx, -qy, -qz, qw],
+    [(pos[0] ?? 0) - t.pos[0], (pos[1] ?? 0) - t.pos[1], (pos[2] ?? 0) - t.pos[2]],
+  );
+  const across = m.max(0, m.abs(x) - hull.width / 2);
+  const along = m.max(0, m.abs(z) - hull.length / 2);
+  const rise = y - boatDeck(mount, hull.height);
+  return (
+    m.hypot(across, along) <= BOAT_BOARDING_REACH &&
+    rise >= -BOAT_BOARDING_BELOW &&
+    rise <= BOAT_BOARDING_ABOVE
+  );
+}
 
 /**
  * Step `actor` out of whatever it is mounted in, at the first of the vehicle's `exits` with
@@ -2329,7 +2390,10 @@ const CLIMB_OUT_BEARINGS = [90, -90, 60, -60, 120, -120, 30, -30, 150, -150, 0, 
  * leaving idles them (and shuts an aircraft's engine). A road vehicle whose doors are all blocked
  * is climbed out of instead, on the nearest open ground around it, and a wreck (lying off its
  * wheels, or `options.wreck`) can always be left: with nowhere around it clear, on the nearest
- * ground beside it. Returns false when there is no way out.
+ * ground beside it. A boat's exits step down from its deck as far as 1.6 m (onto a floating
+ * dock) or up as far as 1.2 m (onto a pier), and when no exit has a dock beside it, anywhere a
+ * dock touches the hull will do: along either side, or off the bow or stern, nearest the rider's
+ * seat first. Returns false when there is no way out.
  */
 export function unmountEntity(
   world: World,
@@ -2364,13 +2428,17 @@ export function unmountEntity(
     const ground = env.groundHeight(pos[0], pos[2], rail ? pos[1] : t.pos[1]);
     if (
       ground === undefined ||
-      (!overturned && m.abs(ground - (boat || rail ? pos[1] : t.pos[1])) > 0.6)
+      (!overturned &&
+        (boat
+          ? ground < pos[1] - BOAT_STEP_DOWN || ground > pos[1] + BOAT_STEP_UP
+          : m.abs(ground - (rail ? pos[1] : t.pos[1])) > 0.6))
     )
       continue;
     pos[1] = ground + 0.02;
     if (env.canExit && !env.canExit(pos, actor, mounted.vehicle)) continue;
     return leaveMount(world, actor, mounted, mount, t, pos, overturned);
   }
+  if (boat) return leaveBoatDockside(world, actor, mounted, mount, t, env);
   if (!road || spec === undefined) return false;
   // Every door blocked (a wall, a tree's crown, another car): climb out where there is room.
   const ring = (distance: number, bearing: number): [number, number, number] => {
@@ -2409,6 +2477,47 @@ export function unmountEntity(
       pos[1] = ground + 0.02;
       return leaveMount(world, actor, mounted, mount, t, pos, overturned);
     }
+  return false;
+}
+/**
+ * A boat whose authored exits found no dock: step off wherever a dock touches the hull, along
+ * either side a stride past the beam, or off the bow or stern, nearest the rider's seat first. The
+ * deck is the exits' mean height (else 40% of the hull's), judged as {@link unmountEntity} judges
+ * an exit.
+ */
+function leaveBoatDockside(
+  world: World,
+  actor: string,
+  mounted: MountedData,
+  mount: MountableData,
+  t: TransformData,
+  env: VehicleEnvironment,
+): boolean {
+  const hull = world.get<BoatData>(mounted.vehicle, { name: 'boat' })?.spec;
+  if (hull === undefined) return false;
+  const deck = boatDeck(mount, hull.height);
+  const side = hull.width / 2 + BOAT_DOCKSIDE_STRIDE;
+  const end = hull.length / 2 + BOAT_DOCKSIDE_STRIDE;
+  const points: [number, number, number][] = [];
+  for (const along of [0, 0.35, -0.35, 0.7, -0.7])
+    for (const across of [1, -1]) points.push([across * side, deck, (along * hull.length) / 2]);
+  for (const ahead of [1, -1])
+    for (const across of [0, 0.3, -0.3])
+      points.push([(across * hull.width) / 2, deck, ahead * end]);
+  const seat = mount.seats.find((s) => s.id === mounted.seat)?.position ?? [0, deck, 0];
+  const away = (p: readonly number[]): number =>
+    m.hypot((p[0] ?? 0) - (seat[0] ?? 0), (p[2] ?? 0) - (seat[2] ?? 0));
+  // Stable: points the same distance from the seat keep the order above.
+  points.sort((a, b) => away(a) - away(b));
+  for (const offset of points) {
+    const pos = vehicleLocalPoint(t, offset);
+    const ground = env.groundHeight(pos[0], pos[2], t.pos[1]);
+    if (ground === undefined || ground < pos[1] - BOAT_STEP_DOWN || ground > pos[1] + BOAT_STEP_UP)
+      continue;
+    pos[1] = ground + 0.02;
+    if (env.canExit && !env.canExit(pos, actor, mounted.vehicle)) continue;
+    return leaveMount(world, actor, mounted, mount, t, pos, false);
+  }
   return false;
 }
 /** Take `actor` off its mount and stand it at `pos`, idling what it drove. */

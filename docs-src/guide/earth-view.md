@@ -514,7 +514,8 @@ view.on('interact', (interaction) => {
 
 The interact key (R, or F, or the right mouse button) emits `interact` first with what it found. On
 foot that is the nearest of: a car or aircraft within reach of its door (aircraft can be boarded on
-foot too), a building's door within 1.8 m and in front of the walker (`open` says whether it is
+foot too), a boat within reach of its hull (one moored in a harbor too, under the `id` its
+drivable stand-in takes when boarded), a building's door within 1.8 m and in front of the walker (`open` says whether it is
 open), a landmark's [portal](#portals-landmark-doors-and-lifts) stop the walker stands at (`title`
 says where it goes, e.g. "Elevator to Observation level"), an interactable actor within
 `interaction.reach` (2.5 m) of the walker's eyes and in sight, and, with

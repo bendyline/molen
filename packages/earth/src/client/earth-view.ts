@@ -2333,6 +2333,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   (ambient?.blocks(box, except) ?? false) ||
                   (aircraft?.blocks(box, except) ?? false) ||
                   (harbors?.blocks(box) ?? false),
+                // A boat moored in a harbor is boarded like a parked car (R beside it).
+                moorings: () => harbors,
               })
             : undefined;
         if (vehicles !== undefined) parts.push(() => vehicles.dispose());

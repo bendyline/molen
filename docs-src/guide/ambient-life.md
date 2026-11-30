@@ -523,6 +523,11 @@ under way (speedboats planing, sailboats heeled under sail, fishing boats and th
 toward the nearest open bearing when the way closes, and leave beyond 2.1 km. They leave a foam
 wake. Moored and cruising boats both block a boat the player drives.
 
+A moored boat can be boarded: hosts pass `moorings: () => harbors` to `EarthVehicles`, as the Earth
+view and World Explorer do, and a walker beside one presses **R** to take it out (see
+[boats](boats.md#in-earth-view-and-world-explorer)). The dock decks are solid, for walkers and
+for the boats that meet them.
+
 Every boat is an instance of the shared vehicle-proxy material: the nearest moored boats and the
 boats under way within 700 m as their content model's hull and deck (interior and lettering left
 off, a moored sailboat's sail furled, the livery's paint as an instance colour), the rest as a
