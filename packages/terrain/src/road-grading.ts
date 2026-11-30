@@ -72,7 +72,9 @@ import {
   terrainTunnelCutting,
   terrainTunnelCuttingDepths,
   terrainTunnelCuttingLines,
+  terrainTunnelTroughEnd,
   terrainTunnelWays,
+  withTerrainTunnelApproaches,
 } from './tunnel-portals';
 
 export interface TerrainRoadGradingOptions {
@@ -408,14 +410,22 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
   const withCuttings = (
     lines: readonly RoadEarthworkLine[],
     cut: readonly TerrainTunnelCutting[],
+    /** Meters between vertices of the ground being graded: each cutting stops a trough short. */
+    spacing: number,
   ): RoadEarthworkLine[] => {
     const result = lines.map((line) => {
-      const depths = terrainTunnelCuttingDepths(line.points, line.bounds, cut);
+      const depths = terrainTunnelCuttingDepths(line.points, line.bounds, cut, spacing);
       return depths ? { ...line, depths } : line;
     });
-    for (const line of terrainTunnelCuttingLines(cut)) result.push(line);
+    for (const line of terrainTunnelCuttingLines(cut, spacing)) result.push(line);
     return result;
   };
+  /** Meters between vertices of the ground each graded level draws, as its tiles came. */
+  const spacings = new Map<number, number>();
+  const approached = new WeakMap<
+    TerrainSemanticTile,
+    { spacing: number; tile: Promise<TerrainSemanticTile> }
+  >();
   /**
    * Grade one tile's bridges with the roads around it (see `Solve`). Undefined when a tile or
    * the ground it needs could not be read: asked again by the next caller.
@@ -932,7 +942,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
   };
 
   return {
-    async tunnelPortalGround(level, x, z) {
+    async tunnelPortalGround(level, x, z, spacing = spacings.get(level)) {
       const pyramid = gradedPyramid;
       const source = streamSource ?? heights;
       if (disposed || !pyramid || !source || !cutLevels.has(level)) return undefined;
@@ -942,16 +952,67 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         x: Math.floor((x - pyramid.origin[0]) / size),
         z: Math.floor((z - pyramid.origin[1]) / size),
       };
-      let nearest: TerrainTunnelCutting | undefined;
-      let best = 1.5;
+      // A portal's own cutting first. The outer end of another cutting's trough can lie on a
+      // portal (the far end of a stretch between two tunnels), and the trough comes to the floor
+      // the tunnel there begins at, not to where its own cutting would have risen to.
+      let ground: number | undefined, end: number | undefined;
+      let best = 1.5,
+        bestEnd = 1.5;
       for (const cutting of (await cuttingsOf(address, pyramid, source)) ?? []) {
         const distance = Math.hypot(cutting.x - x, cutting.z - z);
         if (distance < best) {
           best = distance;
-          nearest = cutting;
+          ground = cutting.ground;
+        }
+        // And where its trough begins: the bore that is the trough starts there.
+        const outer = spacing === undefined ? undefined : terrainTunnelTroughEnd(cutting, spacing);
+        if (outer && Math.hypot(outer.x - x, outer.z - z) < bestEnd) {
+          bestEnd = Math.hypot(outer.x - x, outer.z - z);
+          end = outer.ground;
         }
       }
-      return nearest?.ground;
+      return ground ?? end;
+    },
+    async tunnelApproaches(tile, address, spacing) {
+      const pyramid = gradedPyramid;
+      const source = streamSource ?? heights;
+      // Only where the ground is graded: there the cuttings stop short of their portals.
+      if (
+        disposed ||
+        !pyramid ||
+        !source ||
+        options.earthworks === false ||
+        address.level < (options.minLevel ?? pyramid.minLevel) ||
+        spacing > (options.maxSpacing ?? 28)
+      )
+        return tile;
+      const known = approached.get(tile);
+      if (known && known.spacing === spacing) return known.tile;
+      // The ground could not be read: asked again by the next caller, as the cuttings are.
+      let unread = false;
+      const work = (async (): Promise<TerrainSemanticTile> => {
+        const found = await cuttingsOf(address, pyramid, source);
+        unread = found === undefined;
+        const cut = found?.filter((c) => c.depth > 0);
+        if (!cut?.length) return tile;
+        return withTerrainTunnelApproaches(
+          tile,
+          terrainPyramidTileOrigin(pyramid, address),
+          terrainPyramidTileSize(pyramid, address.level),
+          cut,
+          spacing,
+        );
+      })();
+      approached.set(tile, { spacing, tile: work });
+      void work.then(
+        () => {
+          if (unread && approached.get(tile)?.tile === work) approached.delete(tile);
+        },
+        () => {
+          if (approached.get(tile)?.tile === work) approached.delete(tile);
+        },
+      );
+      return work;
     },
     async transformHeightfield(context, source) {
       heights ??= source;
@@ -965,6 +1026,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       if (spacing > maxSpacing) return heightfield;
       // This level's ground is graded, and its portals' approaches cut: the bores ask.
       cutLevels.add(address.level);
+      spacings.set(address.level, spacing);
       gradedPyramid ??= pyramid;
       const around = await neighborhood(address);
       if (signal.aborted || around.length === 0) return heightfield;
@@ -981,7 +1043,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       // Approaches to tunnel portals go down their cuttings.
       const cut = (await cuttingsOf(address, pyramid, source))?.filter((c) => c.depth > 0) ?? [];
       if (signal.aborted) return heightfield;
-      if (cut.length > 0) lines = withCuttings(lines, cut);
+      if (cut.length > 0) lines = withCuttings(lines, cut, spacing);
       if (lines.length === 0) return heightfield;
       // As far as a bench and its blend reach past the tile, and a profile's window past that.
       const reach = 16 + spacing * 2.7 + ROAD_PROFILE_WINDOW + 12;

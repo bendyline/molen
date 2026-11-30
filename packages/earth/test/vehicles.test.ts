@@ -1,5 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { AmbientAgent, agentRotation, installAmbient } from '@bendyline/molen-ambient/kernel';
+import {
+  AmbientAgent,
+  agentRotation,
+  carOccupants,
+  fmix32,
+  installAmbient,
+} from '@bendyline/molen-ambient/kernel';
 import { createParkedVehicleBatch, isParkedVehicleHidden } from '@bendyline/molen-client/vehicles';
 import { createTypeLibrary } from '@bendyline/molen-kernel/content';
 import {
@@ -8,11 +14,12 @@ import {
   type VehicleStateData,
   vehicleRotation,
 } from '@bendyline/molen-kernel/vehicles';
-import { Transform } from '@bendyline/molen-kernel/world';
+import { componentHandle, Transform } from '@bendyline/molen-kernel/world';
 import type { VehicleData, VehiclePlacement } from '@bendyline/molen-schema';
 import { tagTerrainObject } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
+import { ambientContentFromTypes, EarthAmbient } from '../src/client/ambient';
 import { EarthVehicles } from '../src/client/vehicles';
 import { ENTITY_TYPES } from './entity-types';
 
@@ -513,6 +520,195 @@ describe('earth vehicles', () => {
     expect(vehicles.world.exists(TRAFFIC)).toBe(false);
     expect(vehicles.trafficSolids()).toHaveLength(3);
     vehicles.dispose();
+  });
+  describe('the people in a taken traffic car', () => {
+    const content = ambientContentFromTypes(ENTITY_TYPES, async () => undefined);
+    const seats = content.occupants?.[SEDAN] ?? [];
+    /** A traffic seed whose sedan carries `count` people. */
+    const seedFor = (count: number): number => {
+      for (let i = 1; i < 10_000; i++) {
+        const seed = fmix32(i);
+        if (carOccupants(seed, seats).length === count) return seed;
+      }
+      throw new Error(`No seed seats ${count}`);
+    };
+    /** Vehicles and ambient life sharing a world, with (or without) a street under the traffic car. */
+    const street = (
+      options: { sidewalks?: boolean; loadModel?: () => Promise<THREE.Object3D> } = {},
+    ) => {
+      const root = new THREE.Group();
+      let ambient: EarthAmbient | undefined;
+      const vehicles = new EarthVehicles({
+        root,
+        sampleHeight: () => 0,
+        loadModel: options.loadModel ?? (async () => new THREE.Group()),
+        types: ENTITY_TYPES,
+        occupants: () => ambient,
+      });
+      ambient = new EarthAmbient({
+        world: vehicles.world,
+        parent: root,
+        settings: { rail: false, aircraft: false, boats: false },
+        content,
+      });
+      if (options.sidewalks !== false)
+        ambient.handle.addDocument({
+          format: 'molen/transport-network@1',
+          sidewalks: true,
+          ways: [
+            {
+              class: 'road',
+              subclass: 'residential',
+              points: [
+                [900, 2020],
+                [1300, 2020],
+              ],
+            },
+          ],
+        });
+      vehicles.sync(0);
+      return { vehicles, ambient };
+    };
+    const Figure = componentHandle('figure');
+    const walkers = (vehicles: EarthVehicles) =>
+      [...vehicles.world.query(AmbientAgent, Transform)]
+        .filter(([, agent]) => agent.kind === 'pedestrian')
+        .map(([id, agent, t]) => ({ id, agent, pos: t.pos }));
+    const shown = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+    it('step out onto the pavement as its model shows, looking as they did inside', async () => {
+      const { vehicles, ambient } = street();
+      const seed = seedFor(3);
+      const walker = traffic(vehicles);
+      vehicles.world.patch(TRAFFIC, AmbientAgent, { seed });
+      const people = ambient.occupantsOf({ type: SEDAN, seed });
+      expect(people).toHaveLength(3);
+      expect(vehicles.openDoor(walker)).toBe(true);
+      // Still in the traffic car until its stand-in's model shows.
+      expect(walkers(vehicles)).toHaveLength(0);
+      await shown();
+      expect(vehicles.world.exists(TRAFFIC)).toBe(false);
+      const out = walkers(vehicles);
+      expect(out).toHaveLength(3);
+      const network = ambient.handle.network;
+      for (const [i, person] of people.entries()) {
+        const one = out.find(({ agent }) => agent.seed === person.seed);
+        expect(one, `occupant ${i}`).toBeDefined();
+        expect(one?.agent.type).toBe(person.type);
+        expect(vehicles.world.get(one?.id ?? '', Figure)).toMatchObject({ ...person.figure });
+        expect(network.lane(one?.agent.lane ?? '')?.class).toBe('walk');
+        // Beside the car, off the carriageway, on the side of the car their seat is on.
+        const [x, , z] = one?.pos ?? [0, 0, 0];
+        expect(Math.abs(x - 1000)).toBeLessThan(6);
+        expect(Math.abs(z - 2020)).toBeGreaterThan(2.5);
+        expect(Math.abs(z - 2020)).toBeLessThan(9);
+        // Facing +x, the car's left (+x in its own frame) is -z.
+        if (person.seat.position[0] !== 0)
+          expect(Math.sign(z - 2020)).toBe(-Math.sign(person.seat.position[0]));
+      }
+      // Nobody stands on anyone else.
+      for (const a of out)
+        for (const b of out)
+          if (a.id < b.id)
+            expect(Math.hypot(a.pos[0] - b.pos[0], a.pos[2] - b.pos[2])).toBeGreaterThan(1);
+      // The car is theirs no longer: one more press boards it.
+      expect(vehicles.enter(walker)).toBe(true);
+      expect(walkers(vehicles)).toHaveLength(3);
+      ambient.dispose();
+      vehicles.dispose();
+    });
+
+    it('step out when one press boards the car before its model shows', async () => {
+      const { vehicles, ambient } = street();
+      const seed = seedFor(2);
+      const walker = traffic(vehicles);
+      vehicles.world.patch(TRAFFIC, AmbientAgent, { seed });
+      expect(vehicles.enter(walker)).toBe(true);
+      expect(vehicles.mountedId).toBeDefined();
+      expect(walkers(vehicles)).toHaveLength(0);
+      await shown();
+      expect(vehicles.world.exists(TRAFFIC)).toBe(false);
+      expect(walkers(vehicles)).toHaveLength(2);
+      ambient.dispose();
+      vehicles.dispose();
+    });
+
+    it('stay in a car whose stand-in never shows', async () => {
+      const { vehicles, ambient } = street({
+        loadModel: async () => {
+          throw new Error('no model');
+        },
+      });
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+      try {
+        const walker = traffic(vehicles);
+        vehicles.world.patch(TRAFFIC, AmbientAgent, { seed: seedFor(3) });
+        expect(vehicles.openDoor(walker)).toBe(true);
+        await shown();
+        expect(vehicles.world.exists(TRAFFIC)).toBe(true);
+        expect(walkers(vehicles)).toHaveLength(0);
+      } finally {
+        error.mockRestore();
+        ambient.dispose();
+        vehicles.dispose();
+      }
+    });
+
+    it('are others when a car they left drives on, and the same where they could not get out', async () => {
+      // On a street: the people walked away, so the car that rejoins traffic carries others.
+      const first = street();
+      const seed = seedFor(2);
+      let walker = traffic(first.vehicles);
+      first.vehicles.world.patch(TRAFFIC, AmbientAgent, { seed });
+      expect(first.vehicles.openDoor(walker)).toBe(true);
+      await shown();
+      expect(walkers(first.vehicles)).toHaveLength(2);
+      first.vehicles.sync(performance.now() + 1000, [1000, 1.7, 2200]);
+      const back = first.vehicles.world.get(TRAFFIC, AmbientAgent);
+      expect(back).toMatchObject({ type: SEDAN, color: '#8c1f1f', state: 'wait' });
+      expect(back?.seed).not.toBe(seed);
+      first.ambient.dispose();
+      first.vehicles.dispose();
+      // No footway within reach: nobody appears, and the car keeps its people.
+      const second = street({ sidewalks: false });
+      walker = traffic(second.vehicles);
+      second.vehicles.world.patch(TRAFFIC, AmbientAgent, { seed });
+      expect(second.vehicles.openDoor(walker)).toBe(true);
+      await shown();
+      expect(second.vehicles.world.exists(TRAFFIC)).toBe(false);
+      expect(walkers(second.vehicles)).toHaveLength(0);
+      second.vehicles.sync(performance.now() + 1000, [1000, 1.7, 2200]);
+      expect(second.vehicles.world.get(TRAFFIC, AmbientAgent)?.seed).toBe(seed);
+      second.ambient.dispose();
+      second.vehicles.dispose();
+    });
+
+    it('stay unseen with people in cars turned off', async () => {
+      const root = new THREE.Group();
+      let ambient: EarthAmbient | undefined;
+      const vehicles = new EarthVehicles({
+        root,
+        sampleHeight: () => 0,
+        loadModel: async () => new THREE.Group(),
+        types: ENTITY_TYPES,
+        occupants: () => ambient,
+      });
+      ambient = new EarthAmbient({
+        world: vehicles.world,
+        parent: root,
+        settings: { rail: false, aircraft: false, boats: false, occupants: false },
+        content,
+      });
+      const seed = seedFor(3);
+      expect(ambient.occupantsOf({ type: SEDAN, seed })).toEqual([]);
+      const walker = traffic(vehicles);
+      vehicles.world.patch(TRAFFIC, AmbientAgent, { seed });
+      expect(vehicles.openDoor(walker)).toBe(true);
+      await shown();
+      expect(walkers(vehicles)).toHaveLength(0);
+      ambient.dispose();
+      vehicles.dispose();
+    });
   });
   it('keeps the queue behind a taken traffic car clear of it, and lets it go once driven away', async () => {
     const { vehicles } = setup();

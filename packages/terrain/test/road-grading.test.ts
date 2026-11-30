@@ -36,6 +36,7 @@ import {
   type TerrainSemanticTile,
   type TerrainTransportationFeature,
 } from '../src/semantic-types';
+import { terrainTunnelTroughLength } from '../src/tunnel-portals';
 
 const RANGE = { min: -50, max: 250 };
 // Level 3 tiles of 400 m; the reference ground is read one level... two levels up, at level 1.
@@ -287,19 +288,64 @@ describe('road grading across tiles', () => {
     // Nothing is cut until the level's ground is graded.
     expect(await onMain.tunnelPortalGround(3, 1400, 1400)).toBeUndefined();
     const graded = await onMain.transformHeightfield(await context(direct, address), direct);
-    // The clear height, the cover over the bore and the pavement's lift, at the portal; less by
-    // 8% of the way back from it; nothing once it is back on the ground.
+    // The clear height, the cover over the bore and the pavement's lift is what the portal
+    // needs; less by 8% of the way back from it; nothing once it is back on the ground.
     const full = 6.5 + 1.5 + 0.32;
-    expect(graded.sampleHeight(1400, 1400)).toBeCloseTo(-full, 1);
     expect(graded.sampleHeight(1350, 1400)).toBeCloseTo(-(full - 0.08 * 50), 1);
     expect(graded.sampleHeight(1250, 1400)).toBeCloseTo(0, 1);
-    // A cutting stops at its portal: the ground over the bore is left as it was.
-    expect(Math.abs(graded.sampleHeight(1420, 1400))).toBeLessThan(0.5);
+    // The cutting stops a trough short of the portal, 23.8 m for this 10 m street on a 6.25 m
+    // grid: the ground slopes across a cell where a cutting ends, and that cell is kept clear.
+    const trough = terrainTunnelTroughLength(SIZE / 64, 5);
+    expect(trough).toBeCloseTo(5 + 7 + (SIZE / 64) * Math.SQRT2 + 1);
+    expect(graded.sampleHeight(1400 - trough - 7, 1400)).toBeCloseTo(
+      -(full - 0.08 * (trough + 7)),
+      1,
+    );
+    // So the ground at the portal and over the bore is left as it was.
+    for (const x of [1395, 1400, 1420, 1440, 1445])
+      expect(Math.abs(graded.sampleHeight(x, 1400))).toBeLessThan(0.05);
     expect(graded.sampleHeight(1300, 1300)).toBeCloseTo(0, 2);
-    // Each portal's cutting is where its bore begins.
+    // The bore that includes the trough begins at its outer end, at the cutting's floor there;
+    // the portal itself still answers for a bore that does not.
+    expect(await onMain.tunnelPortalGround(3, 1400 - trough, 1400)).toBeCloseTo(
+      -(full - 0.08 * trough),
+    );
+    expect(await onMain.tunnelPortalGround(3, 1440 + trough, 1400)).toBeCloseTo(
+      -(full - 0.08 * trough),
+    );
     expect(await onMain.tunnelPortalGround(3, 1400, 1400)).toBeCloseTo(-full);
     expect(await onMain.tunnelPortalGround(3, 1440, 1400)).toBeCloseTo(-full);
     expect(await onMain.tunnelPortalGround(3, 1300, 1400)).toBeUndefined();
+    // And the tile goes on with each trough handed to the tunnel, open to the sky.
+    const plain = (await roads().load(
+      address,
+      new AbortController().signal,
+    )) as TerrainSemanticTile;
+    const handed = await onMain.tunnelApproaches?.(plain, address, SIZE / 64);
+    if (!handed) throw new Error('Missing tunnel approaches');
+    const troughs = handed.transportation.filter((feature) => feature.tunnelOpen);
+    expect(troughs.map((feature) => feature.tunnel)).toEqual([true, true]);
+    const spans = troughs
+      .flatMap((feature) => feature.lines)
+      .map((line) => line.map(([u]) => 1200 + u * SIZE).sort((a, b) => a - b));
+    expect(spans.sort((a, b) => (a[0] as number) - (b[0] as number))).toEqual([
+      [expect.closeTo(1400 - trough, 6), expect.closeTo(1400, 6)],
+      [expect.closeTo(1440, 6), expect.closeTo(1440 + trough, 6)],
+    ]);
+    // What is left of each approach ends where its trough begins; the other carriageway is whole.
+    const streets = handed.transportation.filter((feature) => !feature.tunnel);
+    expect(
+      streets
+        .flatMap((feature) => feature.lines)
+        .map((line) => line.map(([u]) => Math.round((1200 + u * SIZE) * 10) / 10)),
+    ).toEqual([
+      [1240, 1560],
+      [1240, Math.round((1400 - trough) * 10) / 10],
+      [Math.round((1440 + trough) * 10) / 10, 1560],
+    ]);
+    // Handing a tile on twice changes nothing more, and a coarser grid than is graded nothing.
+    expect(await onMain.tunnelApproaches?.(handed, address, SIZE / 64)).toBe(handed);
+    expect(await onMain.tunnelApproaches?.(plain, address, 40)).toBe(plain);
     // The worker cuts the same.
     const elsewhere = await inWorker.transformHeightfield(await context(worker, address), worker);
     expect(elsewhere.copySamples()).toEqual(graded.copySamples());

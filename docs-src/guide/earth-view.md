@@ -1732,7 +1732,9 @@ The SR-520 preview replaces the floating section; its approaches use this same f
 Mapped tunnels receive separate inferred underground bores and portal cuts that retain the
 terrain above them. The roads into them run down cuttings to their portals, and the bores keep
 their clear height and cover under level ground rather than standing on it; a way tagged as a
-tunnel only beneath bridges is drawn as the street under them instead. Aircraft support queries use the bore floor while underground. Centerlines
+tunnel only beneath bridges is drawn as the street under them instead. Track, lane lines and
+lamps go on through a bore, bores that overlap or nearly touch (a double track) are one space,
+and ambient traffic is drawn on a bore's floor. Aircraft support queries use the bore floor while underground. Centerlines
 alone do not establish surveyed grades, widths or clearances; see [Tunnels](surface-rendering.md#tunnels)
 for the metadata overrides, inference and bounded route stitching.
 

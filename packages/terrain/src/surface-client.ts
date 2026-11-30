@@ -84,6 +84,7 @@ import {
 } from './surface-styles';
 import { tagTerrainObject } from './tagged-objects';
 import { inferLaneCount, isArterialRoad } from './transport-features';
+import { setTerrainTunnelNight } from './tunnel-fittings';
 
 export interface TerrainSurfaceStats {
   /** Resident tile fragments; a runway crossing tiles contributes more than once. */
@@ -2624,6 +2625,8 @@ export function createTerrainSurfaceRenderer(
     setNightFactor(factor) {
       if (!Number.isFinite(factor)) throw new Error('Night factor must be finite');
       const next = Math.max(0, Math.min(1, factor));
+      // A tunnel's lamps are the terrain's too, and every host that has a night sets it here.
+      setTerrainTunnelNight(next);
       if (next === nightFactor) return;
       nightFactor = next;
       for (const root of tiles.keys()) {

@@ -37,45 +37,45 @@ it('catalogs a livery for every painted vehicle and for nothing else', () => {
 
 // One case per vehicle: applying every scheme to every model is ~30 s of CPU in total, more than
 // one test's budget on a shared CI runner, and a failure then names its vehicle.
-it.each([...painted].map(([id, components]) => ({ id, components })))(
-  '$id ships photo-sourced choices (3–8 per aircraft, 2–4 per vehicle) with working paint and decal bindings',
-  async ({ id, components }) => {
-    const data = components.livery;
-    expect(data, id).toEqual(catalog[id]);
-    expect(liverySchema.safeParse(data).success, id).toBe(true);
-    // Aircraft carry three to eight operator schemes; other vehicles two to four.
-    const [fewest, most] = components.aircraft ? [3, 8] : [2, 4];
-    expect(data.variants.length, id).toBeGreaterThanOrEqual(fewest);
-    expect(data.variants.length, id).toBeLessThanOrEqual(most);
-    expect(
-      new Set(data.variants.map((v) => JSON.stringify([v.paints, v.markings]))).size,
-      id,
-    ).toBe(data.variants.length);
-    for (const variant of data.variants) {
-      expect(variant.provenance.kind, `${id}/${variant.id}`).not.toBe('original');
-      expect(variant.provenance.references.length, id).toBeGreaterThan(0);
-      for (const ref of variant.provenance.references) {
-        expect(new URL(ref.url).protocol).toBe('https:');
-        expect(ref.url).not.toMatch(/Special:Search|\/w\/index\.php|\/search[/?]/i);
-        expect(ref.title.length).toBeGreaterThan(5);
-      }
+it.each(
+  [...painted].map(([id, components]) => ({ id, components })),
+)('$id ships photo-sourced choices (3–8 per aircraft, 2–4 per vehicle) with working paint and decal bindings', async ({
+  id,
+  components,
+}) => {
+  const data = components.livery;
+  expect(data, id).toEqual(catalog[id]);
+  expect(liverySchema.safeParse(data).success, id).toBe(true);
+  // Aircraft carry three to eight operator schemes; other vehicles two to four.
+  const [fewest, most] = components.aircraft ? [3, 8] : [2, 4];
+  expect(data.variants.length, id).toBeGreaterThanOrEqual(fewest);
+  expect(data.variants.length, id).toBeLessThanOrEqual(most);
+  expect(new Set(data.variants.map((v) => JSON.stringify([v.paints, v.markings]))).size, id).toBe(
+    data.variants.length,
+  );
+  for (const variant of data.variants) {
+    expect(variant.provenance.kind, `${id}/${variant.id}`).not.toBe('original');
+    expect(variant.provenance.references.length, id).toBeGreaterThan(0);
+    for (const ref of variant.provenance.references) {
+      expect(new URL(ref.url).protocol).toBe('https:');
+      expect(ref.url).not.toMatch(/Special:Search|\/w\/index\.php|\/search[/?]/i);
+      expect(ref.title.length).toBeGreaterThan(5);
     }
-    const sidecar = await read(project.assets[id]);
-    const bytes = await readFile(new URL(sidecar.files.main, new URL(project.assets[id], root)));
-    const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)));
-    const materials = new Set(gltf.materials.map((m) => m.name));
-    for (const slot of Object.values(data.slots))
-      for (const name of slot.materials)
-        expect(materials.has(name), `${id}: stale slot material ${name}`).toBe(true);
-    const model = await loadModel(bytes);
-    for (const variant of data.variants) {
-      const appearance = applyLivery(model, { ...data, selected: variant.id });
-      expect(appearance.warnings, `${id}/${variant.id}`).toEqual([]);
-      appearance.dispose();
-    }
-  },
-  30000,
-);
+  }
+  const sidecar = await read(project.assets[id]);
+  const bytes = await readFile(new URL(sidecar.files.main, new URL(project.assets[id], root)));
+  const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)));
+  const materials = new Set(gltf.materials.map((m) => m.name));
+  for (const slot of Object.values(data.slots))
+    for (const name of slot.materials)
+      expect(materials.has(name), `${id}: stale slot material ${name}`).toBe(true);
+  const model = await loadModel(bytes);
+  for (const variant of data.variants) {
+    const appearance = applyLivery(model, { ...data, selected: variant.id });
+    expect(appearance.warnings, `${id}/${variant.id}`).toEqual([]);
+    appearance.dispose();
+  }
+}, 30000);
 
 it('keeps Danish F-16 roundels behind the canopy, serials aft of them and flags on the fin', async () => {
   const id = 'molen.entities.aircraft.f_16b';

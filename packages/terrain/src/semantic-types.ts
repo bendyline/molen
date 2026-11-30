@@ -131,6 +131,12 @@ export interface TerrainTransportationFeature extends TerrainStructureIdentity {
    * elevation is absolute Y and flatness (0..1) suppresses terrain crossfall at the deck. */
   bridgeApproachProfile?: TerrainBridgeProfileSample[];
   tunnel?: boolean;
+  /**
+   * A stretch of a tunnel's approach that its bore builds: a trough down to the portal, walled
+   * and open to the sky, never roofed (see `withTerrainTunnelApproaches`). Set with `tunnel` on
+   * the piece of the approach a tile hands to the tunnel; the map itself never carries it.
+   */
+  tunnelOpen?: boolean;
   /** Surveyed tunnel road-floor height in absolute world Y units. Otherwise inferred from portals. */
   tunnelFloorElevation?: number;
   /** Interior floor-to-ceiling clearance in world units. Otherwise class-based. */

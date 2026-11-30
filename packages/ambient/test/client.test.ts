@@ -4,8 +4,8 @@ import { componentHandle, World } from '@bendyline/molen-kernel/world';
 import type { VehicleData } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { createAmbientRenderer, ProxyBatches } from '../src/client';
-import { installAmbient } from '../src/kernel';
+import { createAmbientRenderer, OccupantBatches, ProxyBatches } from '../src/client';
+import { carOccupants, installAmbient } from '../src/kernel';
 import { gridDocument } from './helpers';
 
 function busyWorld(): World {
@@ -100,6 +100,78 @@ describe('proxy batches', () => {
     const grown = batches.group.children[0] as THREE.InstancedMesh;
     expect(grown).not.toBe(first);
     expect(grown.visible).toBe(true);
+  });
+});
+
+describe('occupant batches', () => {
+  const seats = [
+    { id: 'driver', role: 'driver', position: [0.4, 1.1, -0.1] },
+    { id: 'front', role: 'passenger', position: [-0.4, 1.1, -0.1] },
+  ] as const;
+  const [driver] = carOccupants(7, seats);
+  if (driver === undefined) throw new Error('No driver');
+
+  it("seats a husk at the seat's eye, turned with its car, near the anchor", () => {
+    const batches = new OccupantBatches();
+    const far = 3_000_000;
+    batches.begin([far, 0, far]);
+    // A car heading +x: its left (+x in its own frame) is world -z.
+    const turned: [number, number, number, number] = [0, Math.SQRT1_2, 0, Math.SQRT1_2];
+    expect(batches.add(driver, [far + 10, 40, far - 20], turned)).toBe(true);
+    expect(batches.end()).toBe(1);
+    expect(batches.meshCount).toBe(1);
+    const mesh = batches.group.children[0] as THREE.InstancedMesh;
+    expect(mesh.count).toBe(1);
+    expect(mesh.visible).toBe(true);
+    const matrix = new THREE.Matrix4();
+    mesh.getMatrixAt(0, matrix);
+    const at = new THREE.Vector3().setFromMatrixPosition(matrix);
+    expect(Math.abs(at.x)).toBeLessThan(300);
+    at.add(batches.group.position);
+    expect(at.x).toBeCloseTo(far + 10 - 0.1, 2);
+    expect(at.z).toBeCloseTo(far - 20 - 0.4, 2);
+    // At the seat's eye height, or a little under it for someone short in the body.
+    expect(at.y).toBeLessThanOrEqual(41.1 + 1e-6);
+    expect(at.y).toBeGreaterThan(40.8);
+    // Nobody this frame: the batch stays, drawing nothing.
+    batches.begin([far, 0, far]);
+    expect(batches.end()).toBe(0);
+    expect(mesh.visible).toBe(false);
+    batches.dispose();
+  });
+
+  it('generates one new look a frame, and draws it once its shaders are prepared', async () => {
+    let finish = (): void => {};
+    const prepared = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    const batches = new OccupantBatches(() => prepared);
+    const people = [3, 11, 19, 27, 35, 43]
+      .flatMap((seed) => carOccupants(seed * 7919, seats))
+      .filter((person, i, all) => all.findIndex((other) => other.look === person.look) === i);
+    expect(people.length).toBeGreaterThan(2);
+    batches.begin([0, 0, 0]);
+    const first = people.map((person) => batches.add(person, [0, 0, 0], [0, 0, 0, 1]));
+    batches.end();
+    // Only the first look was built this frame; the rest wait their turn.
+    expect(first.filter(Boolean)).toHaveLength(1);
+    const mesh = batches.group.children[0] as THREE.InstancedMesh;
+    expect(mesh.visible).toBe(false);
+    // Near the camera by construction: ahead of far ground in a host's frame queue.
+    expect((mesh.userData.admissionOrder as () => number)()).toBeLessThan(65);
+    finish();
+    await prepared;
+    // A frame each to build the rest, then one more for the last to have its shaders.
+    for (let frame = 0; frame <= people.length; frame++) {
+      batches.begin([0, 0, 0]);
+      for (const person of people) batches.add(person, [0, 0, 0], [0, 0, 0, 1]);
+      batches.end();
+      await prepared;
+    }
+    expect(batches.meshCount).toBe(people.length);
+    for (const child of batches.group.children) expect(child.visible).toBe(true);
+    expect(mesh.userData.admissionOrder).toBeUndefined();
+    batches.dispose();
   });
 });
 
@@ -257,6 +329,150 @@ describe('ambient renderer', () => {
     renderer.update([99_999, 0, 99_999], 0.25);
     renderer.update([99_999, 0, 99_999], 0.25);
     expect(renderer.stats().detailedCars).toBe(0);
+    renderer.dispose();
+  });
+
+  it('draws the people in the cars that hold a model, and nobody in the rest', async () => {
+    // Cars only: a rail car near the camera holds a model too, and nobody is drawn in those.
+    const world = new World({ tickRate: 30, seed: 'occupants' });
+    const ambient = installAmbient(world, {
+      policy: { spawnBudget: 20, car: { near: 0, far: 300, keep: 400, perLaneKm: 15, max: 60 } },
+    });
+    ambient.addDocument(gridDocument(4, 90));
+    ambient.setObserver({ pos: [0, 0, 0] });
+    world.stepN(120);
+    const parent = new THREE.Group();
+    // Road-car glazing as authored: nearly opaque, so only a hint of the cabin shows.
+    const glazing = new THREE.MeshStandardMaterial({
+      name: 'clear-glazing',
+      color: '#1f2b34',
+      transparent: true,
+      opacity: 0.9,
+    });
+    const seats = [
+      { id: 'driver', role: 'driver', position: [0.4, 1.1, -0.1] },
+      { id: 'front', role: 'passenger', position: [-0.4, 1.1, -0.1] },
+      { id: 'rear', role: 'passenger', position: [-0.4, 1.02, -0.87], row: 1 },
+    ] as const;
+    const renderer = createAmbientRenderer({
+      world,
+      parent,
+      budget: { detailedCars: 6 },
+      occupants: {
+        'proxy.sedan': seats,
+        'proxy.suv': seats,
+        'proxy.compact': seats,
+        'proxy.van': seats,
+      },
+      vehicles: {
+        load: async () => {
+          const model = new THREE.Group();
+          const body = new THREE.Mesh(
+            new THREE.BoxGeometry(1, 1, 1),
+            new THREE.MeshStandardMaterial({ name: 'paint' }),
+          );
+          model.add(body, new THREE.Mesh(new THREE.BoxGeometry(1, 0.4, 1), glazing));
+          return model;
+        },
+        vehicle: (type) =>
+          ({
+            kind: type,
+            color: '#ffffff',
+            spec: { wheelRadius: 0.3, wheelbase: 2.7 },
+            visual: { wheelNodes: [], frontWheelNodes: [], paintMaterial: 'paint' },
+          }) as never,
+      },
+    });
+    const Agent = componentHandle('ambientAgent');
+    const Pose = componentHandle('transform');
+    const cars = (): { id: string; pos: [number, number, number] }[] =>
+      [...world.query(Agent, Pose)]
+        .filter(([, a]) => (a as { kind: string }).kind === 'car')
+        .map(([id, , t]) => ({ id, pos: (t as { pos: [number, number, number] }).pos }));
+    const first = cars()[0] as { pos: [number, number, number] };
+    const camera: [number, number, number] = [first.pos[0], first.pos[1] + 2, first.pos[2]];
+    for (let i = 0; i < 24; i++) {
+      renderer.update(camera, 0.25);
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    const stats = renderer.stats();
+    expect(stats.detailedCars).toBeGreaterThan(0);
+    // Every car with a model has its driver, and at most three people.
+    expect(stats.occupants).toBeGreaterThanOrEqual(stats.detailedCars);
+    expect(stats.occupants).toBeLessThanOrEqual(stats.detailedCars * 3);
+    expect(stats.occupantBatches).toBeGreaterThan(0);
+    expect(stats.occupantBatches).toBeLessThanOrEqual(15);
+    const husks = parent.getObjectByName('ambient:occupants') as THREE.Group;
+    const drawn = husks.children.filter((mesh) => mesh.visible) as THREE.InstancedMesh[];
+    expect(drawn.reduce((sum, mesh) => sum + mesh.count, 0)).toBe(stats.occupants);
+    const matrix = new THREE.Matrix4();
+    const at = new THREE.Vector3();
+    for (const mesh of drawn) {
+      expect(mesh.castShadow).toBe(false);
+      expect(mesh.userData.walkIgnore).toBe(true);
+      // A husk is a small rigid mesh: no skeleton, a few hundred triangles.
+      expect(mesh.geometry.getAttribute('skinIndex')).toBeUndefined();
+      expect((mesh.geometry.index?.count ?? 0) / 3).toBeLessThan(900);
+      for (let i = 0; i < mesh.count; i++) {
+        mesh.getMatrixAt(i, matrix);
+        at.setFromMatrixPosition(matrix).add(husks.position);
+        // In a seat of a car near the camera, at head height above the road.
+        const nearest = Math.min(
+          ...cars().map((car) => Math.hypot(car.pos[0] - at.x, car.pos[2] - at.z)),
+        );
+        expect(nearest).toBeLessThan(1.2);
+        expect(Math.hypot(at.x - camera[0], at.z - camera[2])).toBeLessThan(70);
+      }
+    }
+    // Glass over people is no more opaque than the cap; the loaded model's own is untouched.
+    const glass = (): THREE.MeshStandardMaterial[] => {
+      const found: THREE.MeshStandardMaterial[] = [];
+      parent.traverse((o) => {
+        const material = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+        if ((o as THREE.Mesh).isMesh && o.visible && material?.name === 'clear-glazing')
+          found.push(material);
+      });
+      return found;
+    };
+    expect(glass().length).toBeGreaterThan(0);
+    for (const material of glass()) expect(material.opacity).toBeCloseTo(0.62, 5);
+    expect(glazing.opacity).toBe(0.9);
+    // Nobody is drawn with people turned off, and the glass is tinted traffic glass again.
+    renderer.setBudget({ occupantsPerCar: 0 });
+    renderer.update(camera, 0.25);
+    expect(renderer.stats().occupants).toBe(0);
+    expect(drawn.every((mesh) => !mesh.visible)).toBe(true);
+    for (const material of glass()) expect(material.opacity).toBeCloseTo(0.9, 5);
+    renderer.setBudget({ occupantsPerCar: 1 });
+    renderer.update(camera, 0.25);
+    expect(renderer.stats().occupants).toBe(renderer.stats().detailedCars);
+    // From high overhead no car holds a model, so there is nobody to draw.
+    renderer.setBudget({ occupantsPerCar: 3 });
+    for (let i = 0; i < 2; i++) renderer.update([camera[0], camera[1] + 900, camera[2]], 0.25);
+    expect(renderer.stats().detailedCars).toBe(0);
+    expect(renderer.stats().occupants).toBe(0);
+    renderer.dispose();
+    expect(parent.children).toHaveLength(0);
+  });
+
+  it('draws nobody in cars without seats to sit them in, or without models', () => {
+    const world = busyWorld();
+    const parent = new THREE.Group();
+    const renderer = createAmbientRenderer({
+      world,
+      parent,
+      occupants: { 'proxy.sedan': [{ id: 'driver', role: 'driver', position: [0.4, 1.1, 0] }] },
+    });
+    const [, , transform] = [
+      ...world.query(componentHandle('ambientAgent'), componentHandle('transform')),
+    ].find(([, a]) => (a as { kind: string }).kind === 'car') as [
+      string,
+      unknown,
+      { pos: [number, number, number] },
+    ];
+    for (let i = 0; i < 4; i++) renderer.update(transform.pos, 0.25);
+    expect(renderer.stats().occupants).toBe(0);
+    expect(parent.getObjectByName('ambient:occupants')).toBeUndefined();
     renderer.dispose();
   });
 });

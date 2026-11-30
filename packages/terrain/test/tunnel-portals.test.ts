@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { TerrainTransportationFeature } from '../src/semantic-types';
+import {
+  createEmptyTerrainSemanticTile,
+  type TerrainTransportationFeature,
+} from '../src/semantic-types';
 import {
   findTerrainTunnelPortals,
   type TerrainTunnelPortalSeed,
@@ -7,7 +10,11 @@ import {
   terrainTunnelCutting,
   terrainTunnelCuttingDepths,
   terrainTunnelCuttingLines,
+  terrainTunnelTrough,
+  terrainTunnelTroughEnd,
+  terrainTunnelTroughLength,
   terrainTunnelWays,
+  withTerrainTunnelApproaches,
 } from '../src/tunnel-portals';
 
 const SIZE = 1000;
@@ -199,6 +206,139 @@ describe('tunnel portals', () => {
     expect(terrainTunnelCuttingDepths(beside.points, beside.bounds, [cutting])).toBeUndefined();
     const crossing = stations([480, 350], [480, 650]);
     expect(terrainTunnelCuttingDepths(crossing.points, crossing.bounds, [cutting])).toBeUndefined();
+  });
+
+  /** Stations every 5 m along a straight line, as the earthworks lay them. */
+  const stationsAlong = (from: [number, number], to: [number, number]) => {
+    const count = Math.round(Math.hypot(to[0] - from[0], to[1] - from[1]) / 5);
+    const points: number[] = [];
+    for (let k = 0; k <= count; k++)
+      points.push(
+        from[0] + ((to[0] - from[0]) * k) / count,
+        from[1] + ((to[1] - from[1]) * k) / count,
+      );
+    return {
+      points: Float64Array.from(points),
+      bounds: [
+        Math.min(from[0], to[0]),
+        Math.min(from[1], to[1]),
+        Math.max(from[0], to[0]),
+        Math.max(from[1], to[1]),
+      ] as [number, number, number, number],
+    };
+  };
+
+  it('stops a cutting a trough short of its portal, by what the grid it is graded on needs', () => {
+    const cutting = terrainTunnelCutting(west(underpass()), flat);
+    // Three quarters of a cell held, a cell's diagonal, a station and a meter: 16 m cells are
+    // the finest city tiles at default quality.
+    expect(terrainTunnelTroughLength(16)).toBeCloseTo(5 + 12 + 16 * Math.SQRT2 + 1);
+    expect(terrainTunnelTroughLength(2)).toBeCloseTo(5 + 2 + 2 * Math.SQRT2 + 1);
+    expect(terrainTunnelTroughLength(0.5)).toBe(10);
+    expect(terrainTunnelTroughLength(40)).toBe(64);
+    // A wide way holds its own footprint, however fine the grid.
+    expect(terrainTunnelTroughLength(4, 10)).toBeCloseTo(5 + 12 + 4 * Math.SQRT2 + 1);
+    const trough = terrainTunnelTrough(cutting, 16);
+    expect(trough).toBeCloseTo(terrainTunnelTroughLength(16, 5));
+    const along = stationsAlong([200, 500], [500, 500]);
+    const depths = terrainTunnelCuttingDepths(along.points, along.bounds, [cutting], 16);
+    for (let i = 0; i <= 60; i++) {
+      const out = 500 - (along.points[i * 2] as number);
+      if (out < trough - 1e-6) expect(depths?.[i]).toBe(0);
+      else expect(depths?.[i]).toBeCloseTo(Math.max(0, FULL - 0.08 * out));
+    }
+    // The bore that is the trough begins where it ends, on the cutting's floor there.
+    const end = terrainTunnelTroughEnd(cutting, 16);
+    expect(end?.x).toBeCloseTo(500 - trough);
+    expect(end?.ground).toBeCloseTo(-(FULL - 0.08 * trough));
+    // A portal the hill closes over at once has no cutting, and so no trough.
+    expect(terrainTunnelTrough({ ...cutting, depth: 0 }, 16)).toBe(0);
+  });
+
+  it('makes troughs of both ends of a stretch between two tunnels, and cuts neither', () => {
+    // Two tunnels with 120 m of track between them: an underground station mapped open.
+    const rail = (line: [number, number][], extra: Partial<TerrainTransportationFeature> = {}) =>
+      road(line, { class: 'rail', subclass: 'rail', width: 6, ...extra });
+    const transportation = [
+      rail([
+        [0.1, 0.5],
+        [0.3, 0.5],
+      ]),
+      rail(
+        [
+          [0.3, 0.5],
+          [0.5, 0.5],
+        ],
+        { tunnel: true },
+      ),
+      rail([
+        [0.5, 0.5],
+        [0.62, 0.5],
+      ]),
+      rail(
+        [
+          [0.62, 0.5],
+          [0.8, 0.5],
+        ],
+        { tunnel: true },
+      ),
+      rail([
+        [0.8, 0.5],
+        [0.95, 0.5],
+      ]),
+    ];
+    const seeds = portals([{ dx: 0, dz: 0, transportation }]);
+    const inner = seeds.filter((seed) => seed.x > 499 && seed.x < 621);
+    expect(inner.map((seed) => seed.x).sort((a, b) => a - b)).toEqual([500, 620]);
+    const cuttings = inner.map((seed) => terrainTunnelCutting(seed, flat));
+    // Nothing holds the stretch on the ground: each portal is cut the bore's full depth.
+    for (const cutting of cuttings) expect(cutting.depth).toBeCloseTo(6 + 1.5 + 0.32);
+    const along = stationsAlong([500, 500], [620, 500]);
+    // On a 16 m grid each trough is 41 m: the middle 38 m is cut, by the nearer portal's cutting.
+    const trough = terrainTunnelTrough(cuttings[0] as (typeof cuttings)[number], 16);
+    const depths = terrainTunnelCuttingDepths(along.points, along.bounds, cuttings, 16);
+    for (let i = 0; i < along.points.length / 2; i++) {
+      const x = along.points[i * 2] as number;
+      const nearer = Math.min(x - 500, 620 - x);
+      if (nearer < trough - 1e-6) expect(depths?.[i]).toBe(0);
+      else expect(depths?.[i]).toBeGreaterThan(5);
+    }
+    // On a coarse grid the troughs overlap and the whole stretch is theirs, cut nowhere.
+    expect(terrainTunnelCuttingDepths(along.points, along.bounds, cuttings, 28)).toBeUndefined();
+    // And the tile is handed on with the stretch in two troughs, one to each tunnel, that meet.
+    const tile = { ...createEmptyTerrainSemanticTile(), transportation };
+    const handed = withTerrainTunnelApproaches(tile, [0, 0], SIZE, cuttings, 28);
+    const troughs = handed.transportation.filter((feature) => feature.tunnelOpen);
+    const spans = troughs
+      .flatMap((feature) => feature.lines)
+      .map((line) => line.map(([u]) => Math.round(u * SIZE * 1000) / 1000).sort((a, b) => a - b))
+      .sort((a, b) => (a[0] as number) - (b[0] as number));
+    expect(spans[0]?.[0]).toBeCloseTo(500);
+    expect(spans.at(-1)?.at(-1)).toBeCloseTo(620);
+    for (let i = 1; i < spans.length; i++)
+      expect(spans[i]?.[0]).toBeCloseTo(spans[i - 1]?.at(-1) as number);
+    expect(troughs.every((feature) => feature.tunnel && feature.class === 'rail')).toBe(true);
+    // Nothing of the stretch is left a railway on the ground; the lines beyond the tunnels are.
+    const ground = handed.transportation
+      .filter((feature) => !feature.tunnel)
+      .flatMap((feature) => feature.lines)
+      .map((line) => line.map(([u]) => Math.round(u * SIZE)));
+    expect(ground).toEqual([
+      [100, 300],
+      [800, 950],
+    ]);
+    // On a fine grid, the middle stays a railway in its cutting.
+    const fine = withTerrainTunnelApproaches(tile, [0, 0], SIZE, cuttings, 16);
+    const kept = fine.transportation
+      .filter((feature) => !feature.tunnel)
+      .flatMap((feature) => feature.lines)
+      .map((line) => line.map(([u]) => Math.round(u * SIZE * 10) / 10));
+    expect(kept).toContainEqual([
+      Math.round((500 + trough) * 10) / 10,
+      Math.round((620 - trough) * 10) / 10,
+    ]);
+    // Handed on again, nothing changes.
+    expect(withTerrainTunnelApproaches(fine, [0, 0], SIZE, cuttings, 16)).toBe(fine);
   });
 
   it('grades the approach to a footpath tunnel, which the ground is not graded for otherwise', () => {

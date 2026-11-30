@@ -20,13 +20,16 @@ import {
   WalkCollision,
   WalkController,
 } from '@bendyline/molen-client/navigation';
+import { exportVideo } from '@bendyline/molen-client/video';
 import {
   ambientContentFromTypes,
   composeEarthGroundGrading,
   createAirportTerrainGrading,
+  createClipVideoSource,
   createEarthAdmissionGovernor,
   createEarthFleet,
   createEarthFog,
+  createEarthRecorder,
   createEarthRoadAlignments,
   createEarthRoadSigns,
   createEarthSiteGrading,
@@ -36,6 +39,7 @@ import {
   createRegionalGroundColor,
   createSnowPace,
   EARTH_INDEPENDENT_LAYERS,
+  EARTH_PLAYBACK_CAMERAS,
   EARTH_SHADOW_CASTER_HEIGHT,
   EARTH_WATER_COLOR,
   EARTH_WATER_CONDITIONS,
@@ -48,12 +52,15 @@ import {
   EarthHarbors,
   EarthMovingMap,
   EarthNightLighting,
+  type EarthPlaybackCamera,
   EarthPortals,
   type EarthRoadSigns,
   EarthVehicles,
+  type EarthView,
   EarthWildlife,
   type EarthWorldgen,
   earthAdmission,
+  earthClipStart,
   earthDetailPackage,
   earthInitialQualityLevel,
   earthMemoryBudget,
@@ -67,6 +74,7 @@ import {
   earthTerrainCacheBudget,
   earthWaterMeshOptions,
   earthWorldgenCacheBytes,
+  mountEarthView,
   observeSemanticTiles,
   portalPrompt,
   regionalEarthAttribution,
@@ -125,6 +133,7 @@ import type { WorldgenSemanticRenderers } from '@bendyline/molen-worldgen-earth/
 import type { PlacesContent } from '@bendyline/molen-worldgen-earth/kernel';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { openReplayDialog } from '../../shared/replay-dialog';
 import { airportStart } from './airport-start.js';
 import { startExplorerAudio } from './audio.js';
 import { autopilotOptions, autopilotPose } from './autopilot.js';
@@ -828,6 +837,21 @@ function createWaterSurface(size: number, seaLevel: number, material: THREE.Mate
   return water;
 }
 
+declare global {
+  interface Window {
+    /** The replay dialog's view while it is open, for tests and the console. */
+    __explorerReplay?: EarthView;
+  }
+}
+
+/** How the replay dialog names its cameras. */
+const REPLAY_CAMERAS: Record<EarthPlaybackCamera, string> = {
+  recorded: 'As played',
+  chase: 'Chase',
+  flyby: 'Fly-by',
+  orbit: 'Orbit',
+};
+
 async function main(): Promise<void> {
   createRegionControls(document.getElementById('region') as HTMLSelectElement);
   const graphics = new GraphicsTelemetry();
@@ -1061,10 +1085,8 @@ async function main(): Promise<void> {
   // The package adapters pre-multiply the projected frame by cos(center latitude) so world XZ
   // is metric; camera positions, the status readout, and the region atlas use the same factor.
   const space = loaded.descriptor.coordinateSpace;
-  const metersPerUnit =
-    space.kind === 'geospatial'
-      ? webMercatorScaleAtLatitude((space.bounds[1] + space.bounds[3]) / 2)
-      : 1;
+  const frameLatitude = space.kind === 'geospatial' ? (space.bounds[1] + space.bounds[3]) / 2 : 0;
+  const metersPerUnit = space.kind === 'geospatial' ? webMercatorScaleAtLatitude(frameLatitude) : 1;
   const useWorker = params.get('worker') !== '0';
   // Map overrides (the "Replace building" controls): one set, read by every tile as it is built.
   const explorerOverrides = createExplorerOverrides({ params, metersPerUnit });
@@ -1901,12 +1923,29 @@ async function main(): Promise<void> {
       (harbors?.blocks(box) ?? false),
     // A boat moored in a harbor is boarded like a parked car: R beside it, from a dock or the water.
     moorings: () => harbors,
+    // The people in a traffic car a walker takes step out onto the pavement.
+    occupants: () => ambient,
     track: explorerTrains.rail.network,
     ...(movingMap !== undefined ? { map: movingMap } : {}),
     // Cars grip, drag and shake by the mapped road or land cover under them.
     surfaceAt: (x, z) => audioTerrain.sample(x, z).surface,
   });
   explorerTrains.attach(vehicles, content.types);
+  // The last seconds of play, kept to replay and export as a video: everything in the vehicles'
+  // world (the player, cars, aircraft, trains, traffic), plus what each frame showed (see the
+  // frame loop). `?record=0` turns it off; `?recordSeconds=` sets the window (default 30).
+  const recorder =
+    params.get('record') === '0'
+      ? undefined
+      : createEarthRecorder({
+          seconds: Number(params.get('recordSeconds') ?? 30) || 30,
+          onError: (error) => console.warn('[world-explorer] recording stopped', error),
+        });
+  recorder?.attach(vehicles.world, { latitude: frameLatitude, metersPerUnit });
+  // The camera rig the recorder last saw: a change of it is a cut the replay does not blend.
+  let recordedRig = '';
+  // While the replay dialog is open this view's loop, streaming, sound and recording wait.
+  let replaying = false;
   {
     // ?train=freight|commuter|ride|light-rail puts the viewer on a train near the start.
     const requested = params.get('train');
@@ -2057,7 +2096,8 @@ async function main(): Promise<void> {
     ambient = new EarthAmbient({
       world: vehicles.world,
       parent: stream.object,
-      settings: {},
+      // ?occupants=0 leaves traffic cars empty, to compare a view with and without their people.
+      settings: params.get('occupants') === '0' ? { occupants: false } : {},
       ...(roadSigns ? { drivingSideAt: roadSigns.drivingSideAt } : {}),
       ...(fleet ? { carsAt: fleet.carsAt } : {}),
       content: ambientContentFromTypes(content.types, async (id, signal) => {
@@ -2538,6 +2578,11 @@ async function main(): Promise<void> {
   });
   window.addEventListener('keydown', (event) => {
     if (event.defaultPrevented) return;
+    if (event.code === 'F9' && !event.repeat) {
+      event.preventDefault();
+      openReplay();
+      return;
+    }
     // Not a reload in mid-flight, wherever focus is; Ctrl+F5 still reloads.
     if (
       event.code === 'F5' &&
@@ -2712,7 +2757,7 @@ async function main(): Promise<void> {
   };
   function frame(now: number): void {
     frameHandle = 0;
-    if (!pageActive || frameDisposed) return;
+    if (!pageActive || frameDisposed || replaying) return;
     const firstFrame = startupTimings['first-frame'] === undefined;
     if (firstFrame) startupStage('frame-start');
     pyramidEarth?.stream.updateTransitions(now);
@@ -3463,6 +3508,44 @@ async function main(): Promise<void> {
       requestedRide = undefined;
       takePersonalRide(kind);
     }
+    if (recorder !== undefined && aerialOrtho <= 0) {
+      const rig = `${navigation}|${parachute.active}|${walkView}|${vehicles.mountedId ?? ''}|${flight.mountedKind ?? ''}|${vehicles.view}|${flyby}`;
+      const utcMs = viewer.renderer.sky?.frame.earth?.utcMs;
+      const position: [number, number, number] = [
+        viewPosition[0],
+        viewPosition[1],
+        viewPosition[2],
+      ];
+      recorder.frame({
+        dt,
+        camera: flightCamera
+          ? {
+              position,
+              rotation: [
+                flightCamera.rotation[0],
+                flightCamera.rotation[1],
+                flightCamera.rotation[2],
+                flightCamera.rotation[3],
+              ],
+            }
+          : {
+              position,
+              lookAt: [
+                position[0] + viewDirection[0],
+                position[1] + viewDirection[1],
+                position[2] + viewDirection[2],
+              ],
+            },
+        cut: rig !== recordedRig,
+        figures: figure.drawn(),
+        ...(wildlife !== undefined ? { wildlife: wildlife.drawn() } : {}),
+        environment: {
+          ...(utcMs !== undefined ? { sky: utcMs / 1000 } : {}),
+          weather: weatherControls.seconds(),
+        },
+      });
+      recordedRig = rig;
+    }
     viewer.renderFrame();
     if (touchConsole) {
       // After the frame: the console's dials copy the cockpit's world matrices. Dials show in an
@@ -3626,6 +3709,8 @@ async function main(): Promise<void> {
       const ambientStats = ambient?.stats();
       navigationStatus.dataset.ambientCars = String(ambientStats?.cars ?? 0);
       navigationStatus.dataset.ambientPedestrians = String(ambientStats?.pedestrians ?? 0);
+      navigationStatus.dataset.ambientDetailedCars = String(ambientStats?.detailedCars ?? 0);
+      navigationStatus.dataset.ambientOccupants = String(ambientStats?.occupants ?? 0);
       navigationStatus.dataset.ambientTrains = String(ambientStats?.trains ?? 0);
       navigationStatus.dataset.ambientAircraft = String(ambientStats?.aircraft ?? 0);
       const wildlifeStats = wildlife?.stats();
@@ -3817,12 +3902,107 @@ async function main(): Promise<void> {
     pageActive = active;
     cancelAnimationFrame(frameHandle);
     frameHandle = 0;
-    viewer.renderer.admission.setPaused(!active);
-    audio?.layer.setSuspended(!active);
+    viewer.renderer.admission.setPaused(!active || replaying);
+    audio?.layer.setSuspended(!active || replaying);
     input.map.reset();
     resetFrameTiming();
-    if (active && !frameDisposed && !deviceLost) frameHandle = requestAnimationFrame(frame);
+    if (active && !frameDisposed && !deviceLost && !replaying)
+      frameHandle = requestAnimationFrame(frame);
   });
+  // The replay (F9 or the Replay button): the last seconds in a second view at Ultra, built by
+  // mountEarthView over this page's terrain package, content packs and workers, while this view
+  // waits. Its "Replace" overrides are not carried into the replay yet.
+  const setReplaying = (next: boolean): void => {
+    replaying = next;
+    recorder?.setPaused(next);
+    cancelAnimationFrame(frameHandle);
+    frameHandle = 0;
+    viewer.renderer.admission.setPaused(next || !pageActive);
+    audio?.layer.setSuspended(next || !pageActive);
+    input.map.reset();
+    resetFrameTiming();
+    if (!next && pageActive && !frameDisposed && !deviceLost)
+      frameHandle = requestAnimationFrame(frame);
+  };
+  const openReplay = (): void => {
+    if (replaying || recorder === undefined) return;
+    const clip = recorder.snapshot();
+    if (clip === undefined) return;
+    setReplaying(true);
+    if (document.pointerLockElement !== null) document.exitPointerLock();
+    openReplayDialog({
+      cameras: EARTH_PLAYBACK_CAMERAS.map((id) => ({ id, label: REPLAY_CAMERAS[id] })),
+      mount: (replayCanvas) =>
+        mountEarthView({
+          canvas: replayCanvas,
+          terrain: loaded.descriptor,
+          // Already streamed down to its building detail level (see loadPackage).
+          detailLevels: false,
+          ...(loaded.baseUrl !== undefined ? { baseUrl: loaded.baseUrl } : {}),
+          ...(loaded.archive !== undefined ? { archives: { elevation: loaded.archive } } : {}),
+          content,
+          ambient: ambient !== undefined ? {} : false,
+          quality: 'ultra',
+          audio: false,
+          camera: earthClipStart(clip),
+          playback: { clip },
+          // Vite bundles a worker only from the literal `new Worker(new URL(...))` pattern.
+          workers: {
+            elevation: () =>
+              new Worker(new URL('./elevation-worker.ts', import.meta.url), { type: 'module' }),
+            landcover: () =>
+              new Worker(new URL('./landcover-worker.ts', import.meta.url), { type: 'module' }),
+            surface: () =>
+              new Worker(new URL('./surface-worker.ts', import.meta.url), { type: 'module' }),
+            worldgen: () =>
+              new Worker(new URL('./worldgen-worker.ts', import.meta.url), { type: 'module' }),
+            material: () =>
+              new Worker(new URL('./material-worker.ts', import.meta.url), { type: 'module' }),
+            semantic: () =>
+              new Worker(new URL('./semantic-worker.ts', import.meta.url), { type: 'module' }),
+          },
+        }).then((view) => {
+          window.__explorerReplay = view;
+          return view;
+        }),
+      exportVideo: async (replay, settings, signal, onProgress) => {
+        const source = createClipVideoSource(replay, {
+          width: settings.width,
+          height: settings.height,
+          fps: 30,
+        });
+        try {
+          const result = await exportVideo(source, {
+            quality: settings.quality,
+            signal,
+            onProgress,
+          });
+          if (source.incompleteFrames.length > 0)
+            console.warn(
+              `${source.incompleteFrames.length} replay frames were drawn before their scene finished loading`,
+            );
+          return result.blob;
+        } finally {
+          source.dispose();
+        }
+      },
+      fileName: `world-replay-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.mp4`,
+      onClose: () => {
+        window.__explorerReplay = undefined;
+        setReplaying(false);
+        canvas.focus();
+      },
+    });
+  };
+  {
+    const replayButton = document.createElement('button');
+    replayButton.type = 'button';
+    replayButton.textContent = 'Replay';
+    replayButton.title = 'Replay the last seconds (F9)';
+    replayButton.hidden = recorder === undefined;
+    replayButton.addEventListener('click', openReplay);
+    document.getElementById('navigation')?.append(replayButton);
+  }
   window.addEventListener('pagehide', (event) => {
     if (event.persisted) return;
     frameDisposed = true;

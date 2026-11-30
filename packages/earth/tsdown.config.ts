@@ -37,6 +37,10 @@ export default defineConfig({
         { name: 'sites', test: /[/\\]sites[/\\][a-z-]+\.ts$/ },
         // What a view adds for it: the survey's tile observer and override ghosts.
         { name: 'site-tools', test: /[/\\]client[/\\](site-survey|override-preview)\.ts$/ },
+        // Replays: the recorder and its clips, their playback and the frames a video is made of.
+        { name: 'clips', test: /[/\\]client[/\\]clip[a-z-]*\.ts$/ },
+        // Ambient life: traffic and walkers on the streamed map, and who sits in the cars.
+        { name: 'ambient', test: /[/\\]client[/\\](ambient|occupant-seats)\.ts$/ },
       ],
     },
   },

@@ -342,6 +342,8 @@ export class EarthActorDirector {
   private avatar: FigureData | undefined;
   private avatarVisible = false;
   private readonly avatarMotion = new AvatarMotion();
+  /** The figures the last frame drew, for a recorder (see `drawn`). */
+  private lastDrawn: readonly WalkerView[] = [];
   private sequence = 0;
   private syncedAt = Number.NEGATIVE_INFINITY;
   private now = 0;
@@ -410,6 +412,11 @@ export class EarthActorDirector {
   }
 
   // --- Avatar ---------------------------------------------------------------------------------
+
+  /** The figures the last frame drew (actors and the avatar), as a recorder keeps them. */
+  drawn(): readonly WalkerView[] {
+    return this.lastDrawn;
+  }
 
   /** The viewer's own figure (drawn on foot in third person and seated in a chase view). */
   setAvatar(avatar: FigureData | { type: string } | undefined): void {
@@ -1344,6 +1351,7 @@ export class EarthActorDirector {
     if (figures === undefined) return;
     // Nobody to draw (the common case): skip walking the world's figures every frame.
     if (this.actors.size === 0 && !this.avatarVisible) {
+      this.lastDrawn = [];
       if (figures.count > 0) figures.update([], camera, world.tick, world.tickRate);
       return;
     }
@@ -1371,6 +1379,7 @@ export class EarthActorDirector {
         ...(look !== undefined ? { lookAt: look } : {}),
       });
     }
+    this.lastDrawn = walkers;
     figures.update(walkers, camera, world.tick, world.tickRate);
   }
 }

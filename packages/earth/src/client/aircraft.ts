@@ -90,6 +90,10 @@ import type { EarthEjectionSeat } from './parachute';
 
 /** The actor that boards vehicles; shared with {@link EarthVehicles}. */
 const PLAYER = 'world-player';
+/** Playback (see `present`): recorded aircraft within this many meters of the camera get models. */
+const PRESENT_RADIUS = 6000;
+/** Playback: at most this many recorded aircraft models, nearest first. */
+const PRESENT_MODELS = 12;
 /** Speed (m/s), about a jog, above which a wreck is still moving: ejected from, not climbed out of. */
 const WRECK_EXIT_SPEED = 5;
 /** Throttle/collective travel per second at full lever input. */
@@ -396,6 +400,11 @@ export class EarthAircraft {
   }
   private sequence = 0;
   private disposed = false;
+  /** Drawing a recording (see `present`): nothing is spawned, flown or written back here. */
+  private presenting = false;
+  /** Playback models loading, and the type of each model shown, by entity id. */
+  private readonly presentLoads = new Map<string, string>();
+  private readonly presentTypes = new Map<string, string>();
   // An airframe moves tens of meters a second: a wide neighborhood rebuilt every 24 m, bounded
   // vertically so the ground far below never enters the tree, rescanned at 5 Hz. Plants collide
   // as their instances' boxes: a forest's leaves made each rebuild a long frame. Shrubs, hedges
@@ -1149,9 +1158,16 @@ export class EarthAircraft {
       const state = this.world.get(id, AircraftState);
       const input = this.world.get(id, AircraftInput);
       if (!t || !state || !input) continue;
-      // Automatic apron entities follow supporting terrain refinements while parked.
+      // Automatic apron entities follow supporting terrain refinements while parked (never in a
+      // recording: its state is what was recorded).
       const apron = id.startsWith('apron:');
-      if (apron && state.grounded && !input.engine && Math.hypot(...state.velocity) < 0.01) {
+      if (
+        !this.presenting &&
+        apron &&
+        state.grounded &&
+        !input.engine &&
+        Math.hypot(...state.velocity) < 0.01
+      ) {
         // Also lifts it onto the stand's pavement once that streams in.
         const height = this.support(t.pos[0], t.pos[2]);
         if (height !== undefined && Math.abs(height - t.pos[1]) > 0.01) {
@@ -1189,6 +1205,68 @@ export class EarthAircraft {
       );
     }
     this.paintMap();
+  }
+
+  /**
+   * Draw the aircraft a recording put in this world (a playback view: see `mountEarthView`'s
+   * `playback`). Nothing is spawned, flown or written back: the nearest recorded aircraft within
+   * {@link PRESENT_RADIUS} of `camera` get their models (by the type their `aircraft` component
+   * names), others lose theirs, and every model is posed from the world. Call it each frame after
+   * the clip is applied, in place of the flight and `render`.
+   */
+  present(camera: readonly [number, number, number], shadowTexel?: number): void {
+    if (this.disposed) return;
+    this.presenting = true;
+    const wanted = [...this.world.query(Transform, Aircraft)]
+      .map(([id, t, aircraft]) => ({
+        id,
+        type: aircraft.kind,
+        distance: Math.hypot(t.pos[0] - camera[0], t.pos[1] - camera[1], t.pos[2] - camera[2]),
+      }))
+      .filter(({ distance }) => distance < PRESENT_RADIUS)
+      .sort((a, b) => a.distance - b.distance || a.id.localeCompare(b.id))
+      .slice(0, PRESENT_MODELS);
+    const ids = new Set(wanted.map(({ id }) => id));
+    for (const [id, visual] of this.visuals) {
+      // A model for an id now carrying another type is rebuilt.
+      if (ids.has(id) && this.presentTypes.get(id) === this.world.get(id, Aircraft)?.kind) continue;
+      visual.object.removeFromParent();
+      visual.dispose();
+      this.visuals.delete(id);
+      this.presentTypes.delete(id);
+    }
+    for (const { id, type } of wanted) {
+      if (this.visuals.has(id) || this.presentLoads.has(id)) continue;
+      this.presentLoads.set(id, type);
+      const current = (): boolean =>
+        !this.disposed &&
+        this.presentLoads.get(id) === type &&
+        this.world.get(id, Aircraft)?.kind === type;
+      this.buildVisual(type, () => this.world.get(id, Livery), current, false).then(
+        (visual) => {
+          const still = current();
+          if (this.presentLoads.get(id) === type) this.presentLoads.delete(id);
+          if (visual === undefined) return;
+          if (!still || this.visuals.has(id)) {
+            visual.dispose();
+            return;
+          }
+          this.visuals.set(id, visual);
+          this.presentTypes.set(id, type);
+          this.object.add(visual.object);
+        },
+        (error: unknown) => {
+          this.presentLoads.delete(id);
+          this.message = `Aircraft model could not load: ${String(error)}`;
+        },
+      );
+    }
+    this.render(camera, shadowTexel);
+  }
+
+  /** Aircraft models a playback is still loading (it waits for them before a frame is final). */
+  get presentPending(): number {
+    return this.presentLoads.size;
   }
 
   /** Keep the moving map on the flown aircraft's map display, and paint it from the seat. */

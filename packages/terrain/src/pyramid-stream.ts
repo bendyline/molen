@@ -548,8 +548,11 @@ export interface TerrainPyramidStream {
    * diagnostics panel passes `{ geometry: 'tracked' }`.
    */
   stats(options?: TerrainPyramidStatsOptions): TerrainPyramidStreamStats;
-  /** Tiles and layers loading now, in constant time. */
-  loading(): { tiles: number; layers: number };
+  /**
+   * Tiles and layers loading now, and tiles still morphing into their refined shape (each takes
+   * `morphMilliseconds` of the clock `updateTransitions` is given), in constant time.
+   */
+  loading(): { tiles: number; layers: number; morphing?: number };
   /**
    * What the camera sees right now, by distance: `edges` are ascending band limits in world units.
    * Walks the selection, so sample it a few times a second at most.
@@ -2684,8 +2687,12 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     };
   }
 
-  loading(): { tiles: number; layers: number } {
-    return { tiles: this.pending.size, layers: this.pendingLayers.size };
+  loading(): { tiles: number; layers: number; morphing: number } {
+    return {
+      tiles: this.pending.size,
+      layers: this.pendingLayers.size,
+      morphing: this.morphing.size,
+    };
   }
 
   viewCoverage(edges: readonly number[]): TerrainPyramidCoverageBand[] {

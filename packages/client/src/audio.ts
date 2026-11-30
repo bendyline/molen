@@ -44,6 +44,13 @@ export {
   type SignalContext,
   type SignalValue,
 } from './audio/signals';
+export {
+  type AudioTimelineBackend,
+  type AudioTimelineBatch,
+  createTimelineBackend,
+  type RenderAudioTimelineOptions,
+  renderAudioTimeline,
+} from './audio/timeline';
 export type {
   AudioBackend,
   AudioBackendStats,

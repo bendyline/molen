@@ -157,7 +157,7 @@ merging, releases) are managed by the owner. Read-only inspection (`git status`,
   `/testing`, `/kinematics`, `/character`, `/scripting`, `/terrain`, `/platformer`,
   `/determinism`, `/content`, `/vehicles`, `/aircraft`, `/trials`, `/world`; `@bendyline/molen-client`
   also exposes `/camera-track`, `/vite`, `/vehicles`, `/aircraft`, `/navigation`, `/markers`, `/audio`, `/snow`,
-  `/console`;
+  `/console`, `/video`;
   `@bendyline/molen-terrain` and `@bendyline/molen-ambient` expose only `/kernel` and `/client`
   (no `.`); `@bendyline/molen-figures` adds the host-side `/look` (pure data) and `/designer`
   (designer model and preview, three.js, no kernel runtime).

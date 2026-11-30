@@ -105,6 +105,31 @@ export function markTerrainPavementSurface(mesh: THREE.Mesh): void {
   pavementSurfaces.add(mesh);
 }
 
+/** How a mesh was marked as ground that openings cut, if it was (see the `mark…` functions). */
+export type TerrainGroundSurfaceKind = 'shoreline' | 'ground' | 'water' | 'pavement';
+
+/**
+ * How `mesh` was marked as ground that openings cut, or undefined. For a mesh built where its
+ * marks cannot follow it (a worker): hand this over with it, and `markTerrainGroundSurfaceKind`
+ * where it lands, or openings never cut it.
+ */
+export function terrainGroundSurfaceKind(mesh: THREE.Mesh): TerrainGroundSurfaceKind | undefined {
+  if (!surfaces.has(mesh)) return undefined;
+  if (waterSurfaces.has(mesh)) return 'water';
+  if (pavementSurfaces.has(mesh)) return 'pavement';
+  return shorelineSurfaces.has(mesh) ? 'shoreline' : 'ground';
+}
+
+/** Mark `mesh` as `terrainGroundSurfaceKind` found its counterpart marked. */
+export function markTerrainGroundSurfaceKind(
+  mesh: THREE.Mesh,
+  kind: TerrainGroundSurfaceKind,
+): void {
+  if (kind === 'water') markTerrainWaterSurface(mesh);
+  else if (kind === 'pavement') markTerrainPavementSurface(mesh);
+  else markTerrainGroundSurface(mesh, kind === 'shoreline');
+}
+
 /** A simple model-local X/Z polygon. Only a visible owner opens the ground.
  * `maxHeight` limits removal to ground below this model-local Y, preserving terrain above a bore.
  * `minHeight` retains lower banks and caps removed high ground at that model-local Y.

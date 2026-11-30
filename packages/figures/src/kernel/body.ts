@@ -84,7 +84,8 @@ export function rigInverseBind(rig: FigureRig): Float32Array {
   return out;
 }
 
-function boundsOf(positions: Float32Array): FigureBounds {
+/** Bounding box and sphere of a position buffer (three floats per vertex). */
+export function boundsOf(positions: Float32Array): FigureBounds {
   const min: Vec3 = [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY];
   const max: Vec3 = [Number.NEGATIVE_INFINITY, Number.NEGATIVE_INFINITY, Number.NEGATIVE_INFINITY];
   for (let i = 0; i < positions.length; i += 3) {

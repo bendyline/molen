@@ -15,8 +15,13 @@ type StartCommand = Extract<VoiceCommand, { op: 'start' }>;
 export interface WebAudioBackendOptions {
   /** Loads clip bytes by ref (a pack set's `assetProvider()`, or `createUrlAssetProvider`). */
   provider: AssetProvider;
-  /** Supply a context (tests, shared graphs); default a new interactive AudioContext. */
-  context?: AudioContext;
+  /**
+   * Supply a context (tests, shared graphs); default a new interactive AudioContext. An
+   * `OfflineAudioContext` renders offline (a video's sound track, see `renderAudioTimeline`): it
+   * counts as unlocked, is never resumed, suspended or closed here, and `whenSettled` says when a
+   * batch's clips are playing, before the host lets its clock move on.
+   */
+  context?: BaseAudioContext;
   /** Drop a one-shot whose clip is still decoding this many seconds after it was requested. */
   staleOneShotS?: number;
   /** Retain up to this many decoded PCM bytes; playing/fading clips are never evicted (default 96 MiB). */
@@ -45,7 +50,7 @@ const DRY_BUSES = new Set(['music', 'ui']);
 const OPEN_HZ = 20000;
 
 /** A deterministic, generated impulse response: no recording, so nothing to license. */
-function impulse(ctx: AudioContext, preset: AudioReverb): AudioBuffer {
+function impulse(ctx: BaseAudioContext, preset: AudioReverb): AudioBuffer {
   const spec = {
     room: { seconds: 0.7, decay: 3.2, flutterS: 0, darkening: 0.35 },
     street: { seconds: 1.3, decay: 2.6, flutterS: 0.045, darkening: 0.25 },
@@ -83,7 +88,11 @@ function impulse(ctx: AudioContext, preset: AudioReverb): AudioBuffer {
 
 /** Plays director commands through Web Audio: buses, panners, looped buffers, fades. */
 export class WebAudioBackend implements AudioBackend {
-  readonly context: AudioContext;
+  readonly context: BaseAudioContext;
+  /** Rendering into an `OfflineAudioContext`. */
+  readonly offline: boolean;
+  /** Clips loading for voices started and not yet playing (see `whenSettled`). */
+  private readonly starting = new Set<Promise<void>>();
   private readonly provider: AssetProvider;
   private readonly staleS: number;
   private readonly onError: ((message: string) => void) | undefined;
@@ -115,6 +124,8 @@ export class WebAudioBackend implements AudioBackend {
     this.maxDecodedBytes = Math.max(0, opts.maxDecodedBytes ?? 96 * 1024 * 1024);
     this.onError = opts.onError;
     this.context = opts.context ?? new AudioContext({ latencyHint: 'interactive' });
+    this.offline =
+      typeof OfflineAudioContext !== 'undefined' && this.context instanceof OfflineAudioContext;
     this.master = this.context.createGain();
     // Gentle safety ceiling for overlapping engines, impacts and ambience crossfades.
     this.limiter = this.context.createDynamicsCompressor();
@@ -135,19 +146,30 @@ export class WebAudioBackend implements AudioBackend {
   }
 
   get unlocked(): boolean {
-    return this.context.state === 'running';
+    return this.offline || this.context.state === 'running';
   }
 
   async unlock(): Promise<void> {
-    if (this.disposed || this.hostSuspended || this.context.state !== 'suspended') return;
-    await this.context.resume();
+    if (this.offline || this.disposed || this.hostSuspended || this.context.state !== 'suspended')
+      return;
+    await (this.context as AudioContext).resume();
   }
 
   setSuspended(suspended: boolean): void {
     this.hostSuspended = suspended;
-    if (this.disposed) return;
-    const op = suspended ? this.context.suspend() : this.context.resume();
+    if (this.disposed || this.offline) return;
+    const live = this.context as AudioContext;
+    const op = suspended ? live.suspend() : live.resume();
     op.catch(() => {});
+  }
+
+  /**
+   * Resolve once every voice started so far is playing (or has given up): its clip decoded and
+   * its source scheduled. Offline, the host waits for this before resuming the context, so a
+   * clip starts at the time its command was given.
+   */
+  async whenSettled(): Promise<void> {
+    while (this.starting.size > 0) await Promise.all([...this.starting]);
   }
 
   async preload(refs: readonly string[]): Promise<void> {
@@ -209,7 +231,7 @@ export class WebAudioBackend implements AudioBackend {
       convolver.disconnect();
     }
     this.reverbs.clear();
-    this.context.close().catch(() => {});
+    if (!this.offline) (this.context as AudioContext).close().catch(() => {});
   }
 
   // --- internals ---
@@ -361,7 +383,7 @@ export class WebAudioBackend implements AudioBackend {
     this.voices.set(cmd.voice, voice);
     if (cmd.tone) this.setTone(voice, cmd.tone, 0.01);
     if (cmd.lowpassHz !== undefined) this.setAir(voice, cmd.lowpassHz, 0.01);
-    void this.load(cmd.ref).then((buffer) => {
+    const started = this.load(cmd.ref).then((buffer) => {
       if (voice.stopped || this.disposed || !buffer) {
         if (!buffer) this.cleanup(cmd.voice, voice);
         return;
@@ -386,6 +408,8 @@ export class WebAudioBackend implements AudioBackend {
       // Loops start at their loop point so the encoder's leading padding never plays.
       src.start(now, cmd.loop && cmd.loopStart !== undefined ? cmd.loopStart : 0);
     });
+    this.starting.add(started);
+    void started.finally(() => this.starting.delete(started));
   }
 
   private set(cmd: Extract<VoiceCommand, { op: 'set' }>): void {

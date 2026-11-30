@@ -115,6 +115,37 @@ export {
   WALKER_BUILDING_REACH,
 } from './client/buildings';
 export { type ClimateQuery, climateTemperatureC } from './client/climate';
+// Clips: the last seconds of a view, kept to replay and export (see clip.ts).
+export {
+  blendCamera,
+  EARTH_CLIP_FORMAT,
+  type EarthClip,
+  type EarthClipCamera,
+  type EarthClipEnvironment,
+  type EarthClipEvent,
+  type EarthClipFigure,
+  type EarthClipFrame,
+  type EarthClipWildlife,
+} from './client/clip';
+export {
+  createClipVideoSource,
+  type EarthClipVideoOptions,
+  type EarthClipVideoSource,
+} from './client/clip-export';
+export {
+  EARTH_PLAYBACK_CAMERAS,
+  type EarthPlayback,
+  type EarthPlaybackCamera,
+  type EarthPlaybackOptions,
+  earthClipStart,
+  type PlaybackReadiness,
+} from './client/clip-playback';
+export {
+  createEarthRecorder,
+  type EarthRecorder,
+  type EarthRecorderFrame,
+  type EarthRecorderOptions,
+} from './client/clip-recorder';
 export {
   EARTH_PACK_IDS,
   type EarthContent,
@@ -445,6 +476,7 @@ export {
 export {
   type EarthMooringSource,
   type EarthSpawnOptions,
+  type EarthTrafficOccupants,
   EarthVehicles,
   type EarthVehiclesOptions,
 } from './client/vehicles';

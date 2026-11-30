@@ -13,6 +13,7 @@ export default defineConfig({
     'src/navigation.ts',
     'src/markers.ts',
     'src/audio.ts',
+    'src/video.ts',
     'src/instruments.ts',
     'src/text.ts',
     'src/snow.ts',

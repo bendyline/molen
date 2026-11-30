@@ -17,12 +17,14 @@ import {
 import { selectLivery } from './liveries';
 import { EarthNightLighting } from './night-lighting';
 import { EARTH_WATER_CONDITIONS, EarthWater } from './water';
+
 // mountEarthView: one call that turns a canvas into an explorable real-world 3D view. It composes
 // the viewer, the streamed terrain pyramid (in a metric frame at the viewed latitude), semantic
 // layers with worldgen buildings, street surfaces and parked cars, orbit/walk/drive/fly
 // navigation, world markers, sky and haze, and adaptive quality — and owns its frame loop, events
 // and full teardown. Hosts speak latitude/longitude; world meters stay inside.
 
+import { AmbientFigures } from '@bendyline/molen-ambient/client';
 import {
   AdaptiveQualityController,
   type AdaptiveQualityReason,
@@ -43,7 +45,7 @@ import {
   type PilotMotionTuning,
   pilotMotionTuning,
 } from '@bendyline/molen-client/aircraft';
-import type { AudioLayer } from '@bendyline/molen-client/audio';
+import { type AudioLayer, createTimelineBackend } from '@bendyline/molen-client/audio';
 import {
   type ConsoleSubject,
   createVehicleConsole,
@@ -83,7 +85,7 @@ import {
   WalkController,
 } from '@bendyline/molen-client/navigation';
 import type { FigureData } from '@bendyline/molen-figures/client';
-import { AircraftState } from '@bendyline/molen-kernel/aircraft';
+import { Aircraft, AircraftState } from '@bendyline/molen-kernel/aircraft';
 import {
   Mountable,
   Mounted,
@@ -95,6 +97,7 @@ import {
   Transform,
   Weather,
   World,
+  weatherOf,
 } from '@bendyline/molen-kernel/world';
 import type { BakedMaterialStore } from '@bendyline/molen-materials';
 import {
@@ -207,6 +210,12 @@ import {
   WALKER_BUILDING_REACH,
   walkerBuildingAt,
 } from './buildings';
+import { ClipPlayer, type EarthPlayback, type EarthPlaybackOptions } from './clip-playback';
+import {
+  createEarthRecorder,
+  type EarthRecorder,
+  type EarthRecorderOptions,
+} from './clip-recorder';
 import type { EarthContent } from './content';
 import { earthDetailPackage } from './detail-levels';
 import { EarthDioramaDirector, type EarthDioramaOptions, type EarthDioramas } from './dioramas';
@@ -225,9 +234,11 @@ import {
   EARTH_EXPOSURE,
   EARTH_LIGHTING,
   EARTH_SHADOW_CASTER_HEIGHT,
+  EARTH_SKY_DOME,
   EARTH_SKY_PALETTE,
   EARTH_TONE_MAPPING,
   EARTH_WATER_COLOR,
+  earthHazeColor,
   earthNightFactor,
   earthShadowFocus,
 } from './look';
@@ -641,6 +652,21 @@ export interface EarthViewOptions {
    * device's ratio (`earthFixedPixelRatio`).
    */
   quality?: 'auto' | EarthFixedQuality;
+  /**
+   * Keep the last seconds of the view in memory to replay or export as a video (`view.recorder`,
+   * see `createEarthRecorder`): the moving world, ambient life, wildlife, figures and the camera.
+   * Off by default; `{}` keeps 30 seconds.
+   */
+  recording?: EarthRecorderOptions | false;
+  /**
+   * Play a clip (a recorder's `snapshot`) instead of being played: the view poses its own world
+   * from the clip each frame and draws it, with nothing simulated, spawned or steered and no
+   * input acted on (`view.playback` moves through it and picks the camera). The view's frame is
+   * the clip's (its latitude replaces `camera`'s), so the clip's positions are the view's;
+   * `camera` still says where the ground first streams. Mount it over the terrain and content the
+   * clip was recorded with, without `weather` (the clip's own is used). Never records.
+   */
+  playback?: EarthPlaybackOptions;
   /** Worker factories; each piece of work runs in-thread without its worker. */
   workers?: EarthViewWorkers;
   /** Seeded synthetic homes where street density suggests missing outlines (default true). */
@@ -1244,6 +1270,13 @@ export interface EarthView {
    */
   readonly stage: EarthViewStage;
   /**
+   * The last seconds of the view, when mounted with `recording`: `snapshot()` freezes them into a
+   * clip to replay or export. It starts again when the view re-anchors to a new frame.
+   */
+  readonly recorder: EarthRecorder | undefined;
+  /** The clip being played, when mounted with `playback`: its clock and camera. */
+  readonly playback: EarthPlayback | undefined;
+  /**
    * Change what the interact key reaches on foot, e.g. offer pedestrians only while a game that
    * talks to them is running (unclaimed, a pedestrian press does nothing, so a nearer pedestrian
    * would otherwise keep R from boarding a car). Unset fields keep their current value.
@@ -1314,6 +1347,9 @@ export interface EarthView {
   readonly quality: 'auto' | EarthFixedQuality;
   dispose(): void;
 }
+
+/** Distance bands (meters) an export checks the terrain's coverage over before a frame. */
+const EXPORT_COVERAGE_EDGES: readonly number[] = [500, 2_000, 8_000];
 
 /** The view world's singleton weather entity. */
 const WEATHER_ENTITY = 'earth-weather';
@@ -1627,6 +1663,20 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       }
     }
   };
+  const recorder =
+    options.recording === undefined || options.recording === false || options.playback !== undefined
+      ? undefined
+      : createEarthRecorder({
+          ...options.recording,
+          onError: (error) => report(error, 'recording'),
+        });
+  if (recorder !== undefined) disposers.push(() => recorder.dispose());
+  // A playback (`options.playback`): its clock and cameras, and the figures it draws.
+  const player = options.playback !== undefined ? new ClipPlayer(options.playback) : undefined;
+  let playbackFigures: AmbientFigures | undefined;
+  disposers.push(() => playbackFigures?.dispose());
+  /** A clip recorded under a clocked sky is drawn under one (see `playbackSky`). */
+  let playbackObserver = '';
 
   try {
     const lightingEnvironment = earthEnvironment(options.style);
@@ -2302,7 +2352,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         }
         // One world for everything that moves: cars, aircraft and ambient life. The frame loop
         // steps it once (stepWorld); each piece applies its inputs before and poses models after.
-        const world = new World({ tickRate: 60, seed: 'earth', devFreeze: false });
+        const world = new World({
+          tickRate: 60,
+          seed: 'earth',
+          devFreeze: false,
+          retainEvents: false,
+        });
         if (weather !== undefined) world.spawnRaw({ weather }, WEATHER_ENTITY);
         let accumulator = 0;
         const stepWorld = (dt: number): void => {
@@ -2335,6 +2390,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   (harbors?.blocks(box) ?? false),
                 // A boat moored in a harbor is boarded like a parked car (R beside it).
                 moorings: () => harbors,
+                // The people in a traffic car a walker takes step out onto the pavement.
+                occupants: () => ambient,
               })
             : undefined;
         if (vehicles !== undefined) parts.push(() => vehicles.dispose());
@@ -2483,10 +2540,22 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     };
 
     // Initial frame, camera and stack.
-    let frameLatitude = options.camera.latitude;
+    // A playback is drawn in the frame its clip was recorded in.
+    let frameLatitude = options.playback?.clip.frame.latitude ?? options.camera.latitude;
     let sourceCheckedLatitude = frameLatitude;
     let sourceCheckedLongitude = options.camera.longitude;
     let metersPerUnit = terrainPackageMetersPerUnit(pkg, { latitude: frameLatitude });
+    if (
+      player !== undefined &&
+      Math.abs(player.clip.frame.metersPerUnit - metersPerUnit) > 1e-9 * metersPerUnit
+    ) {
+      report(
+        new Error(
+          `the clip was recorded at ${player.clip.frame.metersPerUnit} meters a unit, this view draws ${metersPerUnit}: mount it over the terrain package it was recorded on`,
+        ),
+        'playback',
+      );
+    }
     const toWorld = (latitude: number, longitude: number): [number, number] =>
       wgs84ToWorld(metersPerUnit, longitude, latitude);
     const toLatLon = (x: number, z: number): { latitude: number; longitude: number } => {
@@ -2517,6 +2586,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     );
     let pose: EarthCameraPose = orbit.update(0, input.read(0), environment);
     stack = await createStack(frameLatitude, pose);
+    recorder?.attach(stack.world, { latitude: frameLatitude, metersPerUnit });
     // Disposed, the stack is dropped too: the view's methods close over this scope, so a handle
     // the host keeps after dispose() (a stale closure, a dev tool) would otherwise keep every
     // tile's geometry alive (over 300 MB in a city).
@@ -2651,6 +2721,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // Third person: a chase camera behind the walker's feet (see EarthWalker.setView).
     let walkView: 'first' | 'third' =
       options.walkView === 'third' && options.avatar !== undefined ? 'third' : 'first';
+    // The camera rig the recorder last saw (see the frame loop): a change of it is a cut.
+    let recordedRig = '';
     const follow = new FollowController({ distance: 4.5, height: 1.9, lookHeight: 1.4 });
     // The crash camera (crash-cam.ts), with a collision neighborhood of its own for its line of
     // sight: trees as boxes, the vehicles left out, built round a wreck only when a camera is set
@@ -4412,9 +4484,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if (staged) tierSteps.push(...steps);
       else for (const step of steps) step();
     };
+    // An export (a playback drawn frame by frame, `createClipVideoSource`) draws at a fixed size
+    // in CSS pixels, at the quality's own ratio, whatever the canvas's layout, with the view's own
+    // frame loop stopped.
+    let exporting = false;
+    let fixedSize: readonly [number, number] | undefined;
     const resize = (): void => {
-      const [w, h] = viewport();
-      const device = window.devicePixelRatio || 1;
+      const [w, h] = fixedSize ?? viewport();
+      const device = fixedSize !== undefined ? 1 : window.devicePixelRatio || 1;
       const ratio = automatic
         ? Math.min(maxPixelRatio, earthPixelRatio(level, w, h, device))
         : Math.min(maxPixelRatio, earthFixedPixelRatio(fixedQuality, w, h, device));
@@ -4458,6 +4535,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           const ground = toLatLon(center.target[0], center.target[2]);
           unplaceOwned(previous);
           actorDirector.detach();
+          // A new frame: a clip never spans two.
+          recorder?.detach();
           previous.dispose();
           stack = undefined;
           source = selected;
@@ -4473,6 +4552,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           else {
             stack = next;
             stack.prefetcher?.setPaused(paused);
+            recorder?.attach(next.world, { latitude: frameLatitude, metersPerUnit });
             stackGeneration++;
             actorDirector.attach(actorStack(next));
             emit('terrainchange', {
@@ -5107,12 +5187,390 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       portals.dispose();
     });
 
+    // The scenery half of a frame, shared by the live frame and a playback (`playbackFrame`), so
+    // a recording is drawn by exactly the steps that drew the live view.
+    /**
+     * The ground, buildings and landmarks for this frame's camera: tile morphs, landmark detail,
+     * and the terrain stream's selection (every 100 ms, or at once when the view jumps), with
+     * `preload` adding views to prepare ahead of the camera.
+     */
+    const sceneryView = (
+      current: EarthStack,
+      view: EarthCameraPose,
+      now: number,
+      preload: (streamView: TerrainPyramidView) => TerrainPyramidView[],
+    ): void => {
+      current.stream.updateTransitions(now);
+      current.worldgen?.updateStructures({
+        position: view.position,
+        direction: view.direction,
+        // Degrees here: in radians every landmark measured some sixty times its size on
+        // screen and asked for its finest level.
+        verticalFov: VERTICAL_FOV_DEGREES,
+        viewportHeight: canvas.height,
+        maxPixelError: objectPixelError(),
+      });
+      if (
+        now - streamTime >= 100 ||
+        viewNeedsImmediateUpdate(
+          streamed.position,
+          streamed.direction,
+          view.position,
+          view.direction,
+          16,
+          0.035,
+        )
+      ) {
+        streamTime = now;
+        const [w, h] = viewport();
+        const streamView: TerrainPyramidView = {
+          position: view.position,
+          verticalFov: VERTICAL_FOV,
+          viewportHeight: canvas.height || h,
+          direction: view.direction,
+          aspect: w / h,
+        };
+        current.stream.update(streamView, preload(streamView));
+        streamed = { position: view.position, direction: view.direction };
+      }
+    };
+    /**
+     * Light for this frame: street signals at `signalSeconds`, surface detail, how dark it is
+     * (from the sky's sun) for buildings, surfaces, aircraft and traffic, street lights, and fog.
+     */
+    const sceneryLight = (
+      current: EarthStack,
+      view: EarthCameraPose,
+      signalSeconds: number,
+    ): void => {
+      current.surface.updateSignals(signalSeconds, current.ambient?.surfaceSignalColor);
+      current.surface.updateDetail(renderer.camera.position);
+      const sunY = renderer.sky?.frame.sunDirection[1];
+      const night =
+        sunY === undefined
+          ? fixedNight
+          : earthNightFactor((Math.asin(Math.max(-1, Math.min(1, sunY))) * 180) / Math.PI);
+      current.worldgen?.setNightFactor(night);
+      current.surface.setNightFactor(night);
+      // Read by the next frame's aircraft and traffic, posed before this point.
+      current.aircraft?.setNightFactor(night);
+      current.ambient?.setNightFactor(night);
+      current.nightLighting.update({
+        camera: view.position,
+        direction: view.direction,
+        factor: night,
+        drivenVehicleId: current.vehicles?.mountedId,
+      });
+      updateEarthFog(fog, current.viewDistance, view.position[1]);
+    };
+    /** Water on the world's clock, the ground's origin and snow line, then the frame itself. */
+    const sceneryDraw = (current: EarthStack | undefined): void => {
+      const origin = renderer.getWorldOrigin();
+      setTerrainWaterTime(water, current ? current.world.tick * current.world.dt : 0, [
+        origin[0],
+        origin[2],
+      ]);
+      for (const material of groundMaterials) {
+        setTerrainGroundOrigin(material, [origin[0], origin[2]]);
+        // Every frame, as the origin is: the snow line is drawn in rendered height.
+        setTerrainGroundSnow(material, weather?.snowCover, origin[1]);
+      }
+      const timing = gpuTimer?.begin() === true;
+      viewer.renderFrame();
+      if (timing) gpuTimer?.end();
+    };
+    /** Bake each frame anchor's building materials once, after its first frame has painted. */
+    const bakeMaterials = (current: EarthStack | undefined): void => {
+      const worldgen = current?.worldgen;
+      if (worldgen !== undefined && worldgen !== bakingFor) {
+        bakingFor = worldgen;
+        // Let the first frame (of each frame anchor) paint before CPU-heavy material baking.
+        setTimeout(() => {
+          void worldgen
+            .prepareMaterials()
+            .catch((error: unknown) => report(error, 'worldgen materials'));
+        }, 0);
+      }
+    };
+
+    /**
+     * A playback's frame (`options.playback`), in place of the live one: the clip's world at the
+     * playback's time, drawn by the stack's visuals with nothing simulated or spawned, from the
+     * playback's camera, then the same scenery steps as a live frame.
+     */
+    /**
+     * The sky and weather clocks a clip was drawn at. A clip from a host with an astronomical sky
+     * (the World Explorer's time of day) is drawn under the same sky at the recorded UTC time, so
+     * a dusk flight replays at dusk and the street lights come on with it; the haze follows the
+     * horizon's color as the host's does. Clouds and precipitation move on the recorded clock.
+     */
+    const playbackSky = (environment: { sky?: number; weather?: number }): void => {
+      if (environment.weather !== undefined) renderer.setWeatherTimeOverride(environment.weather);
+      if (environment.sky === undefined) return;
+      const where = toLatLon(pose.position[0], pose.position[2]);
+      // The observer moves in steps of about 100 m, as the host's does.
+      const observer = {
+        latitude: Math.round(where.latitude * 1000) / 1000,
+        longitude: Math.round(where.longitude * 1000) / 1000,
+        elevation: Math.round(Math.max(-500, pose.position[1]) / 10) * 10,
+      };
+      const key = `${observer.latitude},${observer.longitude},${observer.elevation}`;
+      if (renderer.sky?.frame.earth === undefined) {
+        applyEnvironment(renderer, {
+          sky: {
+            mode: 'earth',
+            observer,
+            time: { epochMs: 0 },
+            palette: EARTH_SKY_PALETTE,
+            lighting: EARTH_LIGHTING,
+            dome: EARTH_SKY_DOME,
+          },
+          toneMapping: EARTH_TONE_MAPPING,
+          exposure: EARTH_EXPOSURE,
+        });
+        // An environment without fog clears the scene's: the view's haze goes back.
+        renderer.scene.fog = fog;
+        playbackObserver = key;
+      } else if (key !== playbackObserver) {
+        renderer.sky.setObserver(observer);
+        playbackObserver = key;
+      }
+      // The renderer draws the sky at its environment clock: hold that at the recorded time
+      // (the host's own did the same), and read this frame's sky now for the haze.
+      renderer.setEnvironmentTimeOverride(environment.sky);
+      const frame = renderer.sky?.update(environment.sky);
+      if (frame?.earth === undefined) return;
+      const horizon = new THREE.Color(EARTH_SKY_PALETTE.nightHorizon)
+        .lerp(new THREE.Color(EARTH_SKY_PALETTE.dayHorizon), frame.daylight)
+        .lerp(
+          new THREE.Color(EARTH_SKY_PALETTE.twilight),
+          Math.sin(Math.PI * frame.daylight) * 0.35,
+        )
+        .multiplyScalar(EARTH_SKY_DOME.brightness);
+      earthHazeColor(renderer.backend, horizon, fog.color);
+    };
+    /**
+     * What a playback's listener hears from: the camera, in the vehicle the player rode (inside
+     * it when the camera is), over the ground and weather the clip shows.
+     */
+    const playbackListener = (
+      current: EarthStack,
+      view: EarthCameraPose,
+      nowMs: number,
+    ): Parameters<EarthAudio['update']>[0] => {
+      const world = current.world;
+      const vehicle = world.get(PLAYER_ID, Mounted)?.vehicle;
+      const at = vehicle !== undefined ? world.get(vehicle, Transform)?.pos : undefined;
+      const [x, , z] = view.position;
+      const ground = groundHeight(x, z);
+      const recordedWeather = weatherOf(world);
+      return {
+        nowMs,
+        position: view.position,
+        forward: view.direction,
+        mode: vehicle === undefined ? 'walk' : world.has(vehicle, Aircraft) ? 'pilot' : 'drive',
+        ...(vehicle !== undefined ? { vehicle } : {}),
+        // A camera within a few meters of what the player rode is in its seat.
+        inVehicle:
+          at !== undefined && Math.hypot(at[0] - x, at[1] - view.position[1], at[2] - z) < 4,
+        location: toLatLon(x, z),
+        terrain: current.audioTerrain.sample(x, z),
+        surfaceAt: (sx, sz) => current.audioTerrain.sample(sx, sz).surface,
+        ...(ground !== undefined ? { heightAboveGround: view.position[1] - ground } : {}),
+        ...(recordedWeather !== undefined ? { weather: recordedWeather } : {}),
+        ...(current.wildlife !== undefined
+          ? { regionalAmbience: current.wildlife.ambience(view.position) }
+          : {}),
+      };
+    };
+    const playbackFrame = (playing: ClipPlayer, now: number, dt: number): void => {
+      playing.advance(dt);
+      const current = posePlayback(playing, now, dt);
+      sceneryDraw(current);
+      if (current === undefined) return;
+      frames++;
+      bakeMaterials(current);
+    };
+    /**
+     * Pose a playback's world, camera and scenery at its current time, `dt` seconds after the
+     * previous frame, without drawing. Undefined while there is no stack to draw.
+     */
+    const posePlayback = (playing: ClipPlayer, now: number, dt: number): EarthStack | undefined => {
+      const current = stack;
+      if (current === undefined || anchoring !== undefined) return undefined;
+      const clip = playing.clip;
+      const t = playing.time;
+      clip.apply(t, current.world);
+      const recordedWeather = weatherOf(current.world);
+      if (recordedWeather !== weather) {
+        weather = recordedWeather;
+        renderer.setWeather(recordedWeather);
+      }
+      playbackSky(clip.environment(playing.time));
+      const next = playing.pose(current.world, { toWorld, groundHeight });
+      if (next !== undefined) pose = next;
+      sceneryView(current, pose, now, () => []);
+      current.vehicles?.present(pose.position, now);
+      current.aircraft?.present(pose.position, renderer.shadowTexelSize);
+      current.ambient?.render(pose.position, dt);
+      const wildlife = clip.wildlife(t);
+      if (wildlife !== undefined) current.wildlife?.present(wildlife, pose.position);
+      if (playbackFigures === undefined) {
+        playbackFigures = new AmbientFigures((object) => renderer.prepareObject(object));
+        playbackFigures.setBudget({ skinned: 8, radius: 300, posesPerFrame: 8 });
+      }
+      if (playbackFigures.group.parent !== current.stream.object)
+        current.stream.object.add(playbackFigures.group);
+      const tick = clip.tickAt(t);
+      playbackFigures.update(clip.figures(t), pose.position, tick, clip.tickRate);
+      sceneryLight(current, pose, tick / clip.tickRate);
+      if (shadowsOn) renderer.setShadowFocus(shadowFocus(pose));
+      renderer.setShadowSubject(undefined);
+      viewer.setCamera(
+        pose.rotation !== undefined
+          ? { position: pose.position, rotation: pose.rotation }
+          : { position: pose.position, lookAt: pose.lookAt },
+      );
+      return current;
+    };
+    if (player !== undefined) {
+      player.offline = {
+        canvas,
+        begin(size) {
+          exporting = true;
+          cancelAnimationFrame(frameHandle);
+          fixedSize = [Math.max(2, Math.round(size.width)), Math.max(2, Math.round(size.height))];
+          resize();
+        },
+        end() {
+          if (!exporting) return;
+          exporting = false;
+          fixedSize = undefined;
+          resize();
+          if (!disposed && !paused) {
+            last = performance.now();
+            frameHandle = requestAnimationFrame(frame);
+          }
+        },
+        pose(dt) {
+          posePlayback(player, performance.now(), dt);
+        },
+        refresh() {
+          const current = stack;
+          if (current === undefined || anchoring !== undefined) return;
+          // Ask the stream again at once, for the same camera.
+          streamTime = Number.NEGATIVE_INFINITY;
+          sceneryView(current, pose, performance.now(), () => []);
+        },
+        readiness() {
+          const current = stack;
+          if (current === undefined || anchoring !== undefined) {
+            return {
+              ready: false,
+              tiles: 1,
+              layers: 0,
+              morphing: 0,
+              incomplete: 0,
+              admission: 0,
+              structures: 0,
+              models: 0,
+            };
+          }
+          const loading = current.stream.loading();
+          let incomplete = 0;
+          for (const band of current.stream.viewCoverage(EXPORT_COVERAGE_EDGES))
+            incomplete += band.tiles - band.complete;
+          const admission = renderer.admission.pending;
+          const structureStats = current.worldgen?.structureStats();
+          const structures = (structureStats?.loading ?? 0) + (structureStats?.queued ?? 0);
+          const models =
+            (current.vehicles?.presentPending ?? 0) + (current.aircraft?.presentPending ?? 0);
+          const morphing = loading.morphing ?? 0;
+          return {
+            ready:
+              loading.tiles === 0 &&
+              loading.layers === 0 &&
+              morphing === 0 &&
+              incomplete === 0 &&
+              admission === 0 &&
+              structures === 0 &&
+              models === 0,
+            tiles: loading.tiles,
+            layers: loading.layers,
+            morphing,
+            incomplete,
+            admission,
+            structures,
+            models,
+          };
+        },
+        render() {
+          sceneryDraw(stack);
+          frames++;
+        },
+        async settle() {
+          const worldgen = stack?.worldgen;
+          if (worldgen === undefined) return;
+          bakingFor = worldgen;
+          await worldgen
+            .prepareMaterials()
+            .catch((error: unknown) => report(error, 'worldgen materials'));
+        },
+        async recordAudio(fps, signal) {
+          const current = stack;
+          const packs = content?.packs;
+          if (current === undefined || packs === undefined) return undefined;
+          // The view's own sound rules, recording instead of playing; no music (a replay's
+          // would not match the session's).
+          const timeline = createTimelineBackend();
+          const hearing = await createEarthAudio(packs, renderer, {
+            ...(options.audio !== false ? options.audio : {}),
+            backend: timeline,
+            music: false,
+            unlockTarget: new EventTarget(),
+          });
+          if (hearing === undefined) return undefined;
+          const clip = player.clip;
+          try {
+            hearing.attachWorld(current.world);
+            const frames = Math.floor(clip.duration * fps + 1e-6) + 1;
+            player.seek(0);
+            let heard = Number.NEGATIVE_INFINITY;
+            for (let k = 0; k < frames; k++) {
+              signal.throwIfAborted();
+              const t = Math.min(clip.duration, k / fps);
+              player.setTime(t);
+              clip.apply(t, current.world);
+              // The recorded world's events since the last frame (boarding, impacts) are heard
+              // again: the sound rules start doors and engines from them.
+              for (const { event } of clip.events(heard, t))
+                current.world.emit(event.type, event.payload);
+              heard = t;
+              const view = player.pose(current.world, { toWorld, groundHeight }) ?? pose;
+              timeline.setTime(t);
+              hearing.update(playbackListener(current, view, t * 1000));
+              // Let the page breathe on a long clip.
+              if (k % 60 === 59) await new Promise((resolve) => setTimeout(resolve, 0));
+            }
+          } finally {
+            hearing.dispose();
+            player.seek(0);
+          }
+          return { batches: timeline.batches, provider: packs.assetProvider() };
+        },
+      };
+    }
+
     const frame = (now: number): void => {
-      if (disposed || paused) return;
+      if (disposed || paused || exporting) return;
       frameHandle = requestAnimationFrame(frame);
       const frameMs = now - last;
       const dt = Math.min(0.1, Math.max(0, frameMs / 1000));
       last = now;
+      if (player !== undefined) {
+        playbackFrame(player, now, dt);
+        return;
+      }
       const current = stack;
       // Portals belong to a stack's landmarks and streamed root: a rebuilt frame drops any trip.
       bindPortals(current);
@@ -5239,36 +5697,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       }
 
       if (current !== undefined) {
-        current.stream.updateTransitions(now);
-        current.worldgen?.updateStructures({
-          position: pose.position,
-          direction: pose.direction,
-          // Degrees here: in radians every landmark measured some sixty times its size on
-          // screen and asked for its finest level.
-          verticalFov: VERTICAL_FOV_DEGREES,
-          viewportHeight: canvas.height,
-          maxPixelError: objectPixelError(),
-        });
-        if (
-          now - streamTime >= 100 ||
-          viewNeedsImmediateUpdate(
-            streamed.position,
-            streamed.direction,
-            pose.position,
-            pose.direction,
-            16,
-            0.035,
-          )
-        ) {
-          streamTime = now;
-          const [w, h] = viewport();
-          const streamView: TerrainPyramidView = {
-            position: pose.position,
-            verticalFov: VERTICAL_FOV,
-            viewportHeight: canvas.height || h,
-            direction: pose.direction,
-            aspect: w / h,
-          };
+        sceneryView(current, pose, now, (streamView) => {
           if (preloadStack !== current) {
             tilePreloader.reset();
             preloadStack = current;
@@ -5278,7 +5707,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             pending === undefined &&
             !(mode === 'orbit' && orbit.flying) &&
             portals.transit === undefined;
-          current.stream.update(streamView, [
+          return [
             ...tilePreloader.views(now, streamView, steady),
             // The ground the staged shots to come will see.
             ...stagePlayer.preloadPoses().map((view) => ({
@@ -5286,9 +5715,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               position: view.position,
               direction: view.direction,
             })),
-          ]);
-          streamed = { position: pose.position, direction: pose.direction };
-        }
+          ];
+        });
         if (anchoring === undefined) {
           // A fly-to or a vehicle entry moves the camera fast for a moment; that is not travel.
           const steady = pending === undefined && !(mode === 'orbit' && orbit.flying);
@@ -5359,30 +5787,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             if (listeners.interactablechange.size > 0) emit('interactablechange', found);
           }
         }
-        current.surface.updateSignals(
+        sceneryLight(
+          current,
+          pose,
           current.ambient
             ? current.ambient.world.tick / current.ambient.world.tickRate
             : now / 1000,
-          current.ambient?.surfaceSignalColor,
         );
-        current.surface.updateDetail(renderer.camera.position);
-        const sunY = renderer.sky?.frame.sunDirection[1];
-        const night =
-          sunY === undefined
-            ? fixedNight
-            : earthNightFactor((Math.asin(Math.max(-1, Math.min(1, sunY))) * 180) / Math.PI);
-        current.worldgen?.setNightFactor(night);
-        current.surface.setNightFactor(night);
-        // Read by the next frame's aircraft and traffic, posed before this point.
-        current.aircraft?.setNightFactor(night);
-        current.ambient?.setNightFactor(night);
-        current.nightLighting.update({
-          camera: pose.position,
-          direction: pose.direction,
-          factor: night,
-          drivenVehicleId: current.vehicles?.mountedId,
-        });
-        updateEarthFog(fog, current.viewDistance, pose.position[1]);
       }
       for (const tap of frameInput.taps) {
         const id = markers.pick(tap.x, tap.y);
@@ -5398,6 +5809,21 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ? { position: pose.position, rotation: pose.rotation }
           : { position: pose.position, lookAt: pose.lookAt },
       );
+      if (recorder !== undefined && current !== undefined && anchoring === undefined) {
+        // A change of camera rig is a cut: playback does not blend the two cameras.
+        const rig = `${mode}|${canopy !== undefined}|${walkView}|${current.vehicles?.view}|${current.aircraft?.view}|${flybyOf ?? ''}|${crashCam.active}|${staged !== undefined}|${pending !== undefined}`;
+        recorder.frame({
+          dt,
+          camera:
+            pose.rotation !== undefined
+              ? { position: [...pose.position], rotation: [...pose.rotation] }
+              : { position: [...pose.position], lookAt: [...pose.lookAt] },
+          cut: rig !== recordedRig,
+          figures: actorDirector.drawn(),
+          ...(current.wildlife !== undefined ? { wildlife: current.wildlife.drawn() } : {}),
+        });
+        recordedRig = rig;
+      }
       const audible = audio !== undefined && !audio.layer.muted && audio.layer.unlocked;
       if (audio !== undefined && (audible || now - audioSilentAt >= SILENT_AUDIO_MS)) {
         audioSilentAt = audible ? Number.NEGATIVE_INFINITY : now;
@@ -5467,19 +5893,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ...(mode === 'walk' ? { grounded: walker.grounded } : {}),
         });
       }
-      const origin = renderer.getWorldOrigin();
-      setTerrainWaterTime(water, current ? current.world.tick * current.world.dt : 0, [
-        origin[0],
-        origin[2],
-      ]);
-      for (const material of groundMaterials) {
-        setTerrainGroundOrigin(material, [origin[0], origin[2]]);
-        // Every frame, as the origin is: the snow line is drawn in rendered height.
-        setTerrainGroundSnow(material, weather?.snowCover, origin[1]);
-      }
-      const timing = gpuTimer?.begin() === true;
-      viewer.renderFrame();
-      if (timing) gpuTimer?.end();
+      sceneryDraw(current);
       instrumentDisplay?.update(
         mode === 'fly'
           ? current?.aircraft?.mountedInstruments()
@@ -5520,16 +5934,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       )
         movedAt = now;
       lastPose = pose;
-      const worldgen = current?.worldgen;
-      if (worldgen !== undefined && worldgen !== bakingFor) {
-        bakingFor = worldgen;
-        // Let the first frame (of each frame anchor) paint before CPU-heavy material baking.
-        setTimeout(() => {
-          void worldgen
-            .prepareMaterials()
-            .catch((error: unknown) => report(error, 'worldgen materials'));
-        }, 0);
-      }
+      bakeMaterials(current);
       if (now - lastEmit > 100 && listeners.camerachange.size > 0) {
         const state = camera();
         const key = `${mode}:${state.latitude.toFixed(6)}:${state.longitude.toFixed(6)}:${state.range.toFixed(1)}:${state.heading.toFixed(3)}:${state.pitch.toFixed(3)}`;
@@ -6004,6 +6409,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         return requestedQuality;
       },
       setQuality,
+      recorder,
+      playback: player,
       get weather() {
         return weather;
       },

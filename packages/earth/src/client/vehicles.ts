@@ -1,3 +1,4 @@
+import type { AmbientOccupant } from '@bendyline/molen-ambient/kernel';
 import {
   measureShadowSubject,
   readModelSignals,
@@ -103,6 +104,12 @@ const PARKED_ENTITY_HEIGHT = 100;
 /** Match ambient traffic's street-distance detail, with hysteresis to prevent boundary churn. */
 const PARKED_MODEL_NEAR = 45;
 const PARKED_MODEL_FAR = 65;
+/** Playback (see `present`): recorded vehicles within this many meters of the camera get models. */
+const PRESENT_RADIUS = 1500;
+/** Playback: at most this many recorded vehicle models, nearest first. */
+const PRESENT_MODELS = 24;
+/** Playback: milliseconds of the host clock between choosing which vehicles have models. */
+const PRESENT_SELECT_MS = 200;
 /** Ambient NPCs share this world; they are never parked cars to cull. */
 const AmbientAgent = componentHandle('ambientAgent');
 const Renderable = componentHandle('renderable');
@@ -168,6 +175,19 @@ interface TrafficCar {
   color?: string;
   speed?: number;
   hidden?: boolean;
+  seed?: number;
+  width?: number;
+}
+
+/** How far past a car's side (m) the people in it step out to. */
+const DOOR_STEP = 0.65;
+
+/** A seed for the people who drive a car on after the ones in it walked away (a 32-bit mix). */
+function otherPeople(seed: number): number {
+  let h = (seed ^ 0x9e3779b9) | 0;
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
 }
 
 /**
@@ -179,6 +199,22 @@ interface Promotion {
   components: ComponentMap;
   at: readonly number[];
   shown: boolean;
+  /** The people who were in it stepped out onto the pavement (see {@link EarthTrafficOccupants}). */
+  alighted: boolean;
+}
+
+/**
+ * The people in traffic cars (`EarthAmbient` is one). When a walker takes a stopped traffic car
+ * its people leave it: they are asked for by the car's type and seed, and handed back with the
+ * point beside the car each one steps out to.
+ */
+export interface EarthTrafficOccupants {
+  /** Who is in a traffic car of `type` whose agent has `seed`. */
+  occupantsOf(car: { type: string; seed: number }): readonly AmbientOccupant[];
+  /** Put them on their feet near `at`, as walkers; the ids of those who found somewhere to walk. */
+  alight(
+    people: readonly { occupant: AmbientOccupant; at: readonly [number, number, number] }[],
+  ): readonly string[];
 }
 
 /**
@@ -235,6 +271,12 @@ export interface EarthVehiclesOptions {
    * berth has its boat back.
    */
   moorings?: () => EarthMooringSource | undefined;
+  /**
+   * The people in traffic cars, read when needed (ambient life may come later than the vehicles).
+   * When a walker takes a stopped traffic car they step out, in the frame the car's model takes
+   * the traffic car's place. Without it a taken car's people vanish with it.
+   */
+  occupants?: () => EarthTrafficOccupants | undefined;
   /** Load a vehicle model by entity type id, e.g. from the entities content pack. */
   loadModel: (kind: string, signal?: AbortSignal) => Promise<THREE.Object3D>;
   /** Entity types: the vehicle components a parked car becomes when it is driven. */
@@ -330,6 +372,9 @@ export class EarthVehicles {
   private retained = new Set<string>();
   private nearby = new Set<string>();
   private disposed = false;
+  /** Drawing a recording (see `present`): nothing is spawned, synced or simulated here. */
+  private presenting = false;
+  private presentedAt = Number.NEGATIVE_INFINITY;
   // Cars move fast and only ever meet geometry near road level: a wider neighborhood rebuilt every
   // 12 m, a vertical band around the car, and 5 Hz rescans keep the tree cheap at speed. Shrubs,
   // hedges and saplings are driven through (`ignoreSoft`): a kerbside bush wrecked a car. A tree
@@ -385,6 +430,7 @@ export class EarthVehicles {
   private readonly types: TypeLibrary;
   private readonly obstacles: ((box: OBB, except?: string) => boolean) | undefined;
   private readonly moorings: (() => EarthMooringSource | undefined) | undefined;
+  private readonly occupants: (() => EarthTrafficOccupants | undefined) | undefined;
   /** Moored boats {@link nearest} has offered, by the id their stand-in would take. */
   private readonly offered = new Map<string, EarthMooredBoat>();
   /** Boat types moored boats are, by entity type: their hull and seats, or null when undrivable. */
@@ -397,13 +443,20 @@ export class EarthVehicles {
     // A main-thread render-side world: the dev freeze and finiteness walk on every write cost
     // more than the whole traffic simulation at city scale.
     this.world =
-      options.world ?? new World({ tickRate: 60, seed: 'earth-vehicles', devFreeze: false });
+      options.world ??
+      new World({
+        tickRate: 60,
+        seed: 'earth-vehicles',
+        devFreeze: false,
+        retainEvents: false,
+      });
     this.root = options.root;
     this.sampleHeight = options.sampleHeight;
     this.loadModel = options.loadModel;
     this.types = options.types;
     this.obstacles = options.obstacles;
     this.moorings = options.moorings;
+    this.occupants = options.occupants;
     this.mapScreen = options.map === undefined ? undefined : new EarthMapScreen(options.map);
     const root = this.root;
     this.object.name = 'earth:vehicles';
@@ -1183,6 +1236,7 @@ export class EarthVehicles {
       },
       at: [t.pos[0], t.pos[2]],
       shown: false,
+      alighted: false,
     });
     return id;
   }
@@ -1212,12 +1266,38 @@ export class EarthVehicles {
     if (this.active.has(taken)) source.setBerth(moored.key, 'away');
     return taken;
   }
-  /** The drivable car's model shows: the traffic car it stands in for leaves in the same frame. */
+  /**
+   * The drivable car's model shows: the traffic car it stands in for leaves in the same frame,
+   * and the people who were drawn in it step out.
+   */
   private showPromoted(id: string): void {
     const promotion = this.promotions.get(id);
     if (promotion === undefined || promotion.shown) return;
     promotion.shown = true;
     if (this.world.exists(promotion.agent)) this.world.destroy(promotion.agent);
+    promotion.alighted = this.alight(promotion);
+  }
+  /**
+   * The people in a taken traffic car leave it, each by the side of the car their seat is on,
+   * level with it (the middle of the car for a saddle). Placed from where the traffic car stood,
+   * not where its stand-in is now: a driver may be pulling away already. True when anyone did.
+   */
+  private alight(promotion: Promotion): boolean {
+    const sink = this.occupants?.();
+    const agent = promotion.components.ambientAgent as TrafficCar | undefined;
+    const t = promotion.components.transform as TransformData | undefined;
+    if (sink === undefined || agent?.type === undefined || agent.seed === undefined || !t)
+      return false;
+    const people = sink.occupantsOf({ type: agent.type, seed: agent.seed });
+    if (people.length === 0) return false;
+    const side = (agent.width ?? 1.8) / 2 + DOOR_STEP;
+    const walkers = sink.alight(
+      people.map((occupant) => {
+        const [x, , z] = occupant.seat.position;
+        return { occupant, at: vehicleLocalPoint(t, [Math.sign(x) * side, 0, z]) };
+      }),
+    );
+    return walkers.length > 0;
   }
   /** A promoted car still standing where it was taken (nobody drove it away). */
   private standsInTraffic(id: string): Promotion | undefined {
@@ -1477,10 +1557,18 @@ export class EarthVehicles {
     // A taken traffic car nobody drove away rejoins traffic where it stopped, as the agent it was.
     if (promotion?.shown && unmoved !== undefined && !this.world.exists(promotion.agent)) {
       const { ambientAgent, transform } = promotion.components;
+      const seed = (ambientAgent as TrafficCar | undefined)?.seed;
       this.world.spawnRaw(
         {
           ...promotion.components,
-          ambientAgent: { ...ambientAgent, speed: 0, state: 'wait', since: this.world.tick },
+          ambientAgent: {
+            ...ambientAgent,
+            // The people who were in it walked away: others drive it on, not their doubles.
+            ...(promotion.alighted && seed !== undefined ? { seed: otherPeople(seed) } : {}),
+            speed: 0,
+            state: 'wait',
+            since: this.world.tick,
+          },
           transform: { ...transform, teleport: true },
         },
         promotion.agent,
@@ -1949,6 +2037,83 @@ export class EarthVehicles {
     }
   }
   /** Move loaded models to their simulated poses and animate wheels and steering. */
+  /**
+   * Draw the vehicles and boats a recording put in this world (a playback view: see
+   * `mountEarthView`'s `playback`). Nothing is spawned, synced or stepped: the nearest recorded
+   * vehicles within {@link PRESENT_RADIUS} of `camera` get their models, the terrain's parked
+   * cars are hidden where a model draws them or the recording moved them from their bay, and every
+   * model is posed from the world. Call it each frame after the clip is applied, in place of
+   * `sync`, `update` and `render`. `now` is the host's clock, milliseconds.
+   */
+  present(camera: readonly [number, number, number], now: number): void {
+    if (this.disposed) return;
+    this.presenting = true;
+    this.observer = [camera[0], camera[1], camera[2]];
+    if (now - this.presentedAt >= PRESENT_SELECT_MS || now < this.presentedAt) {
+      this.presentedAt = now;
+      const distance = (pos: readonly number[]): number =>
+        Math.hypot((pos[0] ?? 0) - camera[0], (pos[1] ?? 0) - camera[1], (pos[2] ?? 0) - camera[2]);
+      const candidates = [
+        ...this.world.query(Transform, Vehicle).without(AmbientAgent),
+        ...this.world.query(Transform, Boat).without(AmbientAgent),
+      ]
+        .map(([id, t, v]) => ({ id, vehicle: v, distance: distance(t.pos) }))
+        .filter(({ distance: d }) => d < PRESENT_RADIUS)
+        .sort((a, b) => a.distance - b.distance || a.id.localeCompare(b.id))
+        .slice(0, PRESENT_MODELS);
+      this.nearby = new Set(candidates.map(({ id }) => id));
+      for (const [id, controller] of this.loading) if (!this.nearby.has(id)) controller.abort();
+      for (const [id, visual] of this.active) {
+        if (this.nearby.has(id) && this.world.exists(id)) continue;
+        visual.dispose();
+        this.active.delete(id);
+      }
+      for (const { id, vehicle } of candidates) void this.activate(id, vehicle);
+    } else {
+      // Between choices, drop models whose vehicles left the recording.
+      for (const [id, visual] of this.active) {
+        if (this.world.exists(id)) continue;
+        visual.dispose();
+        this.active.delete(id);
+      }
+    }
+    // The terrain's parked cars: hidden where a model draws one, or where the recording moved
+    // it from its bay (driven away), so it is never drawn twice or left behind.
+    const placements = new Map<string, VehiclePlacement>();
+    const batches = new Set<THREE.Mesh>();
+    for (const group of taggedTerrainObjects('parked-vehicles')) {
+      if (!shownUnder(group, this.root)) continue;
+      for (const p of (group.userData.vehicles ?? []) as VehiclePlacement[])
+        if (!placements.has(p.id)) placements.set(p.id, p);
+      group.traverseVisible((object) => {
+        if ((object as THREE.Mesh).isMesh && object.userData.vehicleIds)
+          batches.add(object as THREE.Mesh);
+      });
+    }
+    const shown = new Set<string>();
+    for (const mesh of batches) {
+      const ids = mesh.userData.vehicleIds as string[];
+      for (let i = 0; i < ids.length; i++) {
+        const id = ids[i] as string;
+        const at = this.world.get(id, Transform)?.pos;
+        const bay = placements.get(id)?.position;
+        const moved =
+          at !== undefined &&
+          bay !== undefined &&
+          Math.hypot(at[0] - (bay[0] ?? 0), at[1] - (bay[1] ?? 0), at[2] - (bay[2] ?? 0)) > 0.5;
+        const hide = this.active.has(id) || moved || shown.has(id);
+        setParkedVehicleHidden(mesh, i, hide);
+        if (!hide) shown.add(id);
+      }
+    }
+    this.render();
+  }
+
+  /** Vehicle models still loading (a playback waits for them before a frame is final). */
+  get presentPending(): number {
+    return this.loading.size;
+  }
+
   render(): void {
     const seated = this.view === 'cockpit' ? this.mountedId : undefined;
     for (const [id, visual] of this.active) {
@@ -2164,8 +2329,10 @@ export class EarthVehicles {
       // A taken moored boat's model shows: nothing is drawn at its berth from now on.
       const berth = this.berths.get(id);
       if (berth !== undefined) this.moorings?.()?.setBerth(berth, 'away');
-      this.lastSync = -Infinity;
-      this.sync(performance.now(), this.observer);
+      if (!this.presenting) {
+        this.lastSync = -Infinity;
+        this.sync(performance.now(), this.observer);
+      }
       this.render();
     } catch (error) {
       if (controller.signal.aborted) return;

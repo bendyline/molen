@@ -13,16 +13,23 @@ import {
   navigationControlCatalog,
 } from '@bendyline/molen-client/controllers';
 import { composeMarkerImage } from '@bendyline/molen-client/markers';
+import { exportVideo } from '@bendyline/molen-client/video';
 import {
+  createClipVideoSource,
+  EARTH_PLAYBACK_CAMERAS,
   type EarthOverride,
+  type EarthPlaybackCamera,
   type EarthView,
   type EarthViewMode,
+  type EarthViewOptions,
+  earthClipStart,
   loadEarthContent,
   mountEarthView,
   openPacksFromIndex,
 } from '@bendyline/molen-earth/client';
 import type { TerrainPackageDescriptor } from '@bendyline/molen-terrain/kernel';
 import dioramaCatalog from '../../../content/dioramas/placements.json';
+import { openReplayDialog } from '../../shared/replay-dialog';
 import { loadDiorama } from './load-diorama.js';
 import { SAMMAMISH_TERRAIN, SEATTLE_TERRAIN } from './terrain-regions.js';
 
@@ -30,6 +37,8 @@ declare global {
   interface Window {
     /** For tests and the console. */
     __earthView?: EarthView;
+    /** The replay dialog's view while it is open, for tests and the console. */
+    __earthReplay?: EarthView;
   }
 }
 
@@ -147,8 +156,13 @@ async function main(): Promise<void> {
             )
         : new URL(packageParam, location.href);
 
+      new Worker(new URL('./material.worker.ts', import.meta.url), { type: 'module' }),
+  };
+
   const view = await mountEarthView({
     canvas,
+    // The last 30 seconds, kept for the replay (F9 or the Replay button); `?record=0` turns it off.
+    recording: params.get('record') === '0' ? false : { seconds: 30 },
     // The player's keys and controllers, kept in this browser (shared with the World explorer).
     inputSettings: loadControlSettings(),
     onInputSettingsChange: (settings) => {
@@ -172,27 +186,17 @@ async function main(): Promise<void> {
             action: 'page-help',
             keys: ['Slash'],
           },
+          {
+            id: 'page-replay',
+            label: 'Replay the last seconds',
+            kind: 'button',
+            action: 'page-replay',
+            keys: ['F9'],
+          },
         ],
       },
     ],
-    terrainSource: async ({ longitude }, signal) => {
-      const region =
-        fixedManifest !== undefined
-          ? 'package'
-          : longitude < -122.15
-            ? SEATTLE_TERRAIN
-            : SAMMAMISH_TERRAIN;
-      const manifestUrl =
-        fixedManifest ?? new URL(`terrain/${region}/terrain-package.json`, location.href);
-      let terrain = manifests.get(region);
-      if (terrain === undefined) {
-        const response = await fetch(manifestUrl, { signal });
-        if (!response.ok) throw new Error(`Terrain ${region}: HTTP ${response.status}`);
-        terrain = (await response.json()) as TerrainPackageDescriptor;
-        manifests.set(region, terrain);
-      }
-      return { key: region, terrain, baseUrl: manifestUrl };
-    },
+    terrainSource,
     content,
     dioramas: {
       placements:
@@ -206,7 +210,7 @@ async function main(): Promise<void> {
               },
             })),
     },
-    ambient: params.get('ambient') === '0' ? false : { density: 0.6 },
+    ambient,
     // Overrides can be there from the start, or set and removed while the view runs (below).
     ...(params.get('override') === '1' ? { overrides: [NEEDLE_YARD] } : {}),
     camera: {
@@ -226,19 +230,7 @@ async function main(): Promise<void> {
       heading: 0.9,
       pitch: 0.42,
     },
-    // Vite bundles a worker only from the literal `new Worker(new URL(...))` pattern.
-    workers: {
-      elevation: () =>
-        new Worker(new URL('./elevation.worker.ts', import.meta.url), { type: 'module' }),
-      landcover: () =>
-        new Worker(new URL('./landcover.worker.ts', import.meta.url), { type: 'module' }),
-      surface: () =>
-        new Worker(new URL('./surface.worker.ts', import.meta.url), { type: 'module' }),
-      worldgen: () =>
-        new Worker(new URL('./worldgen.worker.ts', import.meta.url), { type: 'module' }),
-      material: () =>
-        new Worker(new URL('./material.worker.ts', import.meta.url), { type: 'module' }),
-    },
+    workers,
     // On touch devices (or `?console=1`): the vehicle's own controls along the bottom.
     console: { container: stage, ...(params.get('console') === '1' ? { touch: 'always' } : {}) },
     // `?snow=1500` lays snow above that height in meters; `?snow=0` covers the lowlands too.
@@ -410,6 +402,72 @@ async function main(): Promise<void> {
   view.input.map.onPress('page-help', () => {
     help.hidden = !help.hidden;
   });
+  // The replay: the last seconds in a second view at Ultra, while this one waits.
+  const replayButton = document.createElement('button');
+  replayButton.type = 'button';
+  replayButton.textContent = 'Replay';
+  replayButton.title = 'Replay the last seconds (F9)';
+  controls.append(replayButton);
+  let replaying = false;
+  const openReplay = (): void => {
+    if (replaying) return;
+    const clip = view.recorder?.snapshot();
+    if (clip === undefined) {
+      show('Nothing recorded yet: play for a moment first');
+      return;
+    }
+    replaying = true;
+    view.setPaused(true);
+    openReplayDialog({
+      cameras: EARTH_PLAYBACK_CAMERAS.map((id) => ({ id, label: REPLAY_CAMERAS[id] })),
+      mount: (replayCanvas) =>
+        mountEarthView({
+          canvas: replayCanvas,
+          terrainSource,
+          content,
+          ambient,
+          workers,
+          overrides: [...view.overrides.list()],
+          quality: 'ultra',
+          audio: false,
+          camera: earthClipStart(clip),
+          playback: { clip },
+        }).then((replay) => {
+          window.__earthReplay = replay;
+          return replay;
+        }),
+      exportVideo: async (replay, settings, signal, onProgress) => {
+        const source = createClipVideoSource(replay, {
+          width: settings.width,
+          height: settings.height,
+          fps: 30,
+        });
+        try {
+          const result = await exportVideo(source, {
+            quality: settings.quality,
+            signal,
+            onProgress,
+          });
+          if (source.incompleteFrames.length > 0)
+            console.warn(
+              `${source.incompleteFrames.length} replay frames were drawn before their scene finished loading`,
+            );
+          return result.blob;
+        } finally {
+          source.dispose();
+        }
+      },
+      fileName: `earth-replay-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.mp4`,
+      onClose: () => {
+        window.__earthReplay = undefined;
+        replaying = false;
+        view.setPaused(false);
+        canvas.focus();
+      },
+    });
+  };
+  replayButton.addEventListener('click', openReplay);
+  view.input.map.onPress('page-replay', openReplay);
   const closeControls = addControlsButton(view, controls, canvas);
   window.addEventListener('pagehide', (event) => {
     if (event.persisted) return;
@@ -420,6 +478,14 @@ async function main(): Promise<void> {
 }
 
 const CONTROL_SETTINGS_KEY = 'molen:input-settings:v1';
+
+/** How the replay dialog names its cameras. */
+const REPLAY_CAMERAS: Record<EarthPlaybackCamera, string> = {
+  recorded: 'As played',
+  chase: 'Chase',
+  flyby: 'Fly-by',
+  orbit: 'Orbit',
+};
 
 /** Stored controls, converting the retired controller dialog's save the first time. */
 function loadControlSettings(): unknown {

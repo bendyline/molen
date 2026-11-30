@@ -1,6 +1,7 @@
 export { sampleAirportPavement } from './airport-surfaces';
 export {
   markTerrainGroundSurface,
+  markTerrainGroundSurfaceKind,
   markTerrainPavementSurface,
   markTerrainWaterSurface,
   setTerrainGroundCutout,
@@ -14,7 +15,9 @@ export {
   type TerrainGroundCutResult,
   type TerrainGroundCutter,
   type TerrainGroundOutline,
+  type TerrainGroundSurfaceKind,
   terrainGroundSourceGeometry,
+  terrainGroundSurfaceKind,
 } from './ground-cutout';
 
 import * as THREE from 'three';
@@ -288,8 +291,14 @@ export {
   type TerrainTileRetryOptions,
 } from './tile-retry';
 export {
+  setTerrainTunnelNight,
+  TERRAIN_TUNNEL_LINING,
+  TERRAIN_TUNNEL_MESHES,
+} from './tunnel-fittings';
+export {
   createTerrainTunnelObject,
   sampleTerrainTunnel,
+  sampleTerrainTunnelFloor,
   setTerrainSurfacePassages,
   type TerrainTunnelClearance,
   type TerrainTunnelObjectOptions,

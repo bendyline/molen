@@ -155,6 +155,15 @@ export {
   worldFromKeyframe,
 } from './snapshot';
 export {
+  createWorldTape,
+  estimateJsonBytes,
+  type WorldTape,
+  type WorldTapeApplyOptions,
+  type WorldTapeEvent,
+  type WorldTapeOptions,
+  type WorldTapeSlice,
+} from './tape';
+export {
   createTypeLibrary,
   type TypeChecks,
   type TypeLibrary,

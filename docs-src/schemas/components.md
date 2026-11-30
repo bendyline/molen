@@ -218,7 +218,7 @@ Required: `kind`, `type`, `lane`, `s`, `speed`, `seed`, `length`, `width`, `stat
     },
     "hidden": {
       "type": "boolean",
-      "description": "Inside a tunnel: simulated but not drawn."
+      "description": "Inside a tunnel the host draws no bore for: simulated but not drawn."
     },
     "consist": {
       "type": "string",
@@ -240,7 +240,7 @@ Required: `kind`, `type`, `lane`, `s`, `speed`, `seed`, `length`, `width`, `stat
       "items": {
         "type": "string"
       },
-      "description": "Train leads: the lanes behind the lead, most recent first."
+      "description": "Train leads and road vehicles: the lanes behind the agent, most recent first."
     },
     "served": {
       "type": "string",

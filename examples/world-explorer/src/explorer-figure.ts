@@ -2,6 +2,7 @@ import {
   EarthAvatar,
   type EarthAvatarFrame,
   type EarthAvatarOptions,
+  type EarthClipFigure,
 } from '@bendyline/molen-earth/client';
 import type { FigureDescriptor, FigureLook } from '@bendyline/molen-figures/look';
 import {
@@ -38,6 +39,8 @@ export interface ExplorerFigure {
     frame: EarthAvatarFrame & { seated: boolean },
     camera: readonly [number, number, number],
   ): void;
+  /** The figure the last frame drew (none, or the viewer's), for the recorder. */
+  drawn(): readonly EarthClipFigure[];
   dispose(): void;
 }
 
@@ -65,7 +68,14 @@ export function createExplorerFigure(options: ExplorerFigureOptions): ExplorerFi
   const controls = document.getElementById('figure-controls') as HTMLFieldSetElement;
   if (!figureWanted(options.params)) {
     controls.hidden = true;
-    return { enabled: false, shown: false, seatedBody: undefined, update() {}, dispose() {} };
+    return {
+      enabled: false,
+      shown: false,
+      seatedBody: undefined,
+      update() {},
+      drawn: () => [],
+      dispose() {},
+    };
   }
   const status = document.getElementById('figure-status') as HTMLElement;
   const storage = browserStorage();
@@ -156,6 +166,7 @@ export function createExplorerFigure(options: ExplorerFigureOptions): ExplorerFi
       }
       avatar.update(dt, frame, camera);
     },
+    drawn: () => avatar.drawn(),
     dispose() {
       close();
       dialog.remove();

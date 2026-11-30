@@ -38,7 +38,7 @@ describe('city-courier: authored scene + scripts', () => {
     command(w, 'drive', { dir: [0, -1] });
     w.stepN(90);
     expect(stateHash(w)).toBe(
-      'sha256:88442f1752f6ba13ea11913128b5ce351dff6f998a98658c7624cafd258effc1',
+      'sha256:82ff4066bf18a02ce3a83319bfc1cd280885fb7266520fdcf1414299acd5f2d0',
     );
   });
 

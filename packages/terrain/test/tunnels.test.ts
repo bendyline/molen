@@ -5,13 +5,16 @@ import { describe, expect, it, vi } from 'vitest';
 import { markTerrainGroundSurface, TerrainGroundCutoutController } from '../src/ground-cutout';
 import { Heightfield } from '../src/heightfield';
 import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
+import { TERRAIN_RAIL_HEIGHT, terrainRailOffset } from '../src/rail-features';
 import {
   createEmptyTerrainSemanticTile,
   type TerrainTransportationFeature,
 } from '../src/semantic-types';
+import { TERRAIN_TUNNEL_MESHES } from '../src/tunnel-fittings';
 import {
   createTerrainTunnelObject,
   sampleTerrainTunnel,
+  sampleTerrainTunnelFloor,
   setTerrainSurfacePassages,
   withTerrainTunnels,
 } from '../src/tunnels';
@@ -195,10 +198,13 @@ describe('mapped tunnels', () => {
     expect(ray.intersectObject(root, true)).toHaveLength(0);
     const down = new THREE.Raycaster(new THREE.Vector3(100, 200, 100), new THREE.Vector3(0, -1, 0));
     expect(down.intersectObject(surface)[0]?.point.y).toBeCloseTo(80);
+    // The lining is what is solid; lamps and the light they throw hang just inside it.
+    const lining = root.getObjectByName('semantic:tunnels');
+    if (!lining) throw new Error('Missing tunnel lining');
     const wall = new THREE.Raycaster(new THREE.Vector3(100, 13, 100), new THREE.Vector3(0, 0, 1));
-    expect(wall.intersectObject(root, true)[0]?.distance).toBeCloseTo(6);
+    expect(wall.intersectObject(lining)[0]?.distance).toBeCloseTo(6);
     const roof = new THREE.Raycaster(new THREE.Vector3(100, 13, 100), new THREE.Vector3(0, 1, 0));
-    expect(roof.intersectObject(root, true)[0]?.point.y).toBeCloseTo(16.82);
+    expect(roof.intersectObject(lining)[0]?.point.y).toBeCloseTo(16.82);
     const collision = new WalkCollision();
     collision.update(root, 100, 100, 13);
     const support = collision.octree.rayIntersect(
@@ -541,6 +547,302 @@ describe('mapped tunnels', () => {
       expect(top).toBeLessThanOrEqual(10 + 0.9 + 0.01);
       if (x >= 96 && x <= 104) expect(top).toBeLessThan(10 + 0.32);
     }
+  });
+
+  /** Two railway bores 6 m wide along the tile, `gap` meters between their centerlines. */
+  function twins(gap: number, secondStart = 0.05) {
+    const result = createEmptyTerrainSemanticTile();
+    for (const [start, v] of [
+      [0.05, 0.5],
+      [secondStart, 0.5 + gap / 200],
+    ] as const)
+      result.transportation.push({
+        class: 'rail',
+        tunnel: true,
+        width: 6,
+        lines: [
+          [
+            [start, v],
+            [0.95, v],
+          ],
+        ],
+      });
+    return result;
+  }
+  /** How far a level ray from a point goes before it meets the lining. */
+  function reach(lining: THREE.Object3D, from: [number, number, number], z: number): number {
+    const ray = new THREE.Raycaster(new THREE.Vector3(...from), new THREE.Vector3(0, 0, z));
+    return ray.intersectObject(lining)[0]?.distance ?? Number.POSITIVE_INFINITY;
+  }
+
+  it('makes one space of two bores that overlap, with no wall between the tracks', () => {
+    const root = new THREE.Group();
+    root.add(createTerrainTunnelObject(twins(4), context()));
+    root.updateMatrixWorld(true);
+    const lining = root.getObjectByName(TERRAIN_TUNNEL_MESHES.lining);
+    if (!lining) throw new Error('Missing tunnel lining');
+    // From the first track: its own wall 3 m one way, and the other track's far wall the other.
+    expect(reach(lining, [100, 13, 100], -1)).toBeCloseTo(3);
+    expect(reach(lining, [100, 13, 100], 1)).toBeCloseTo(7);
+    // And from the second, the same the other way round.
+    expect(reach(lining, [100, 13, 104], 1)).toBeCloseTo(3);
+    expect(reach(lining, [100, 13, 104], -1)).toBeCloseTo(7);
+    // One floor and one roof across both: nothing is drawn twice where they overlap.
+    for (const z of [101, 103]) {
+      const down = new THREE.Raycaster(
+        new THREE.Vector3(101.3, 13, z),
+        new THREE.Vector3(0, -1, 0),
+      );
+      expect(down.intersectObject(lining)).toHaveLength(1);
+      const up = new THREE.Raycaster(new THREE.Vector3(101.3, 13, z), new THREE.Vector3(0, 1, 0));
+      expect(up.intersectObject(lining)).toHaveLength(1);
+    }
+    // A walker crosses from one track to the other.
+    const collision = new WalkCollision();
+    collision.update(root, 100, 102, 11);
+    expect(
+      collision.octree.capsuleIntersect(
+        new Capsule(
+          new THREE.Vector3(100 - collision.origin.x, 11, 102 - collision.origin.z),
+          new THREE.Vector3(100 - collision.origin.x, 12, 102 - collision.origin.z),
+          0.3,
+        ),
+      ),
+    ).toBeFalsy();
+    collision.clear();
+  });
+
+  it('joins bores that pass within two meters of touching, and leaves those farther apart alone', () => {
+    const near = new THREE.Group();
+    near.add(createTerrainTunnelObject(twins(7.5), context()));
+    near.updateMatrixWorld(true);
+    const joined = near.getObjectByName(TERRAIN_TUNNEL_MESHES.lining);
+    if (!joined) throw new Error('Missing tunnel lining');
+    // Walls 1.5 m apart would be a sliver: each bore is built out to the line between them.
+    expect(reach(joined, [100, 13, 100], 1)).toBeCloseTo(10.5);
+    expect(sampleTerrainTunnel(near, 100, 13, 103.5)).toBeDefined();
+    const far = new THREE.Group();
+    far.add(createTerrainTunnelObject(twins(9), context()));
+    far.updateMatrixWorld(true);
+    const apart = far.getObjectByName(TERRAIN_TUNNEL_MESHES.lining);
+    if (!apart) throw new Error('Missing tunnel lining');
+    expect(reach(apart, [100, 13, 100], 1)).toBeCloseTo(3);
+    expect(sampleTerrainTunnel(far, 100, 13, 104.5)).toBeUndefined();
+  });
+
+  it('builds the bore that ends farther in out to the mouth of the one beside it', () => {
+    // Level ground for 20 m at each end, then the hill: both mouths are on the level.
+    const shape = plateau(10, 20, 180);
+    const root = new THREE.Group();
+    root.add(createTerrainTunnelObject(twins(4, 0.07), context(0, 10, shape)));
+    root.updateMatrixWorld(true);
+    // The second track's tunnel is mapped from 14 m: its bore begins at 10 m, with the first's.
+    expect(sampleTerrainTunnelFloor(root, 11, 104)).toBeCloseTo(10.32, 1);
+    const lining = root.getObjectByName(TERRAIN_TUNNEL_MESHES.lining);
+    if (!lining) throw new Error('Missing tunnel lining');
+    // So no stretch of the first bore's wall stands alone beside the second track.
+    expect(reach(lining, [12, 10.45, 100], 1)).toBeCloseTo(7);
+    // A bore with no other beside it keeps the end the map gave it.
+    const alone = new THREE.Group();
+    const single = twins(4, 0.07);
+    single.transportation.shift();
+    alone.add(createTerrainTunnelObject(single, context(0, 10, shape)));
+    expect(sampleTerrainTunnelFloor(alone, 11, 104)).toBeUndefined();
+    expect(sampleTerrainTunnelFloor(alone, 15, 104)).toBeDefined();
+  });
+
+  it('answers the floor of the bore a way runs along, whichever shares its space', () => {
+    const root = new THREE.Group(),
+      bores = createTerrainTunnelObject(twins(4), context());
+    root.add(bores);
+    expect(sampleTerrainTunnelFloor(root, 100, 100)).toBeCloseTo(10.32);
+    expect(sampleTerrainTunnelFloor(root, 100, 104)).toBeCloseTo(10.32);
+    expect(sampleTerrainTunnelFloor(root, 100, 112)).toBeUndefined();
+    // In the root's frame, wherever the tile sits under it.
+    bores.position.set(500, 2, 300);
+    const moved = new THREE.Group();
+    moved.add(bores);
+    expect(sampleTerrainTunnelFloor(moved, 600, 400)).toBeCloseTo(12.32);
+    bores.visible = false;
+    expect(sampleTerrainTunnelFloor(moved, 600, 400)).toBeUndefined();
+  });
+
+  it('lays track through a railway bore and lights it, none of it solid', () => {
+    const root = new THREE.Group();
+    root.add(createTerrainTunnelObject(twins(40), context()));
+    root.updateMatrixWorld(true);
+    const fittings = root.getObjectByName(TERRAIN_TUNNEL_MESHES.fittings) as THREE.Mesh,
+      lamps = root.getObjectByName(TERRAIN_TUNNEL_MESHES.lamps) as THREE.Mesh,
+      glow = root.getObjectByName(TERRAIN_TUNNEL_MESHES.glow) as THREE.Mesh;
+    for (const mesh of [fittings, lamps, glow]) {
+      expect(mesh?.isMesh).toBe(true);
+      expect(mesh.userData.walkIgnore).toBe(true);
+      expect(mesh.castShadow).toBe(false);
+    }
+    // Rail heads at the gauge and height the surface layer lays them outside the portal.
+    const rail = terrainRailOffset(1.435);
+    for (const side of [-1, 1]) {
+      const down = new THREE.Raycaster(
+        new THREE.Vector3(100, 13, 100 + side * rail),
+        new THREE.Vector3(0, -1, 0),
+      );
+      expect(down.intersectObject(fittings)[0]?.point.y).toBeCloseTo(10.32 + TERRAIN_RAIL_HEIGHT);
+    }
+    // Sleepers between them, a little over the ballast.
+    const sleepers = new Set<number>();
+    for (let x = 100; x < 101.2; x += 0.05) {
+      const down = new THREE.Raycaster(new THREE.Vector3(x, 13, 100), new THREE.Vector3(0, -1, 0));
+      const hit = down.intersectObject(fittings)[0];
+      if (hit) {
+        expect(hit.point.y).toBeGreaterThan(10.32);
+        expect(hit.point.y).toBeLessThan(10.32 + 0.1);
+        // Every 0.65 m from the bore's first portal, 10 m into the tile.
+        sleepers.add(Math.round((x - 10) / 0.65));
+      }
+    }
+    expect(sleepers.size).toBe(2);
+    // Lamps on the walls under cover, and none out in the open at the mouths.
+    const position = lamps.geometry.getAttribute('position');
+    expect(position.count).toBeGreaterThan(0);
+    for (let i = 0; i < position.count; i++) {
+      expect(position.getX(i)).toBeGreaterThan(10);
+      expect(position.getX(i)).toBeLessThan(190);
+      expect(position.getY(i)).toBeGreaterThan(10.32 + 2);
+      expect(position.getY(i)).toBeLessThan(10.32 + 6);
+    }
+    // Bare bores on request.
+    const bare = createTerrainTunnelObject(twins(40), context(), undefined, { fittings: false });
+    expect(bare.getObjectByName(TERRAIN_TUNNEL_MESHES.lining)).toBeDefined();
+    expect(bare.getObjectByName(TERRAIN_TUNNEL_MESHES.fittings)).toBeUndefined();
+    expect(bare.getObjectByName(TERRAIN_TUNNEL_MESHES.lamps)).toBeUndefined();
+  });
+
+  it("marks a road bore's lanes where the traffic drives them and lamps its roof", () => {
+    const root = new THREE.Group();
+    // 12 m wide, two ways: four lanes, a solid line down the middle and a broken one each side.
+    root.add(createTerrainTunnelObject(tile(), context()));
+    root.updateMatrixWorld(true);
+    const fittings = root.getObjectByName(TERRAIN_TUNNEL_MESHES.fittings) as THREE.Mesh,
+      lamps = root.getObjectByName(TERRAIN_TUNNEL_MESHES.lamps) as THREE.Mesh;
+    const paint = (x: number, z: number): boolean =>
+      new THREE.Raycaster(new THREE.Vector3(x, 13, z), new THREE.Vector3(0, -1, 0))
+        .intersectObject(fittings)
+        .some((hit) => Math.abs(hit.point.y - 10.332) < 0.005);
+    for (let x = 60; x < 72; x += 1) expect(paint(x, 100)).toBe(true);
+    const dashes = Array.from({ length: 24 }, (_, i) => paint(60.5 + i, 97));
+    expect(dashes.filter(Boolean).length).toBe(6);
+    expect(paint(65, 98.5)).toBe(false);
+    // Roof lamps hang just under the roof, in two rows.
+    const position = lamps.geometry.getAttribute('position');
+    const rows = new Set<number>();
+    for (let i = 0; i < position.count; i++) {
+      expect(position.getY(i)).toBeCloseTo(16.82 - 0.05, 1);
+      rows.add(Math.sign(position.getZ(i) - 100));
+    }
+    expect([...rows].sort()).toEqual([-1, 1]);
+  });
+
+  it('roofs a bore and raises its walls and headwall by the ground this tile draws', () => {
+    // The map's ground stands 80 m over the whole bore. The ground drawn climbs from the mouth
+    // a meter in a meter, as past the end of a cutting, and only then is over the bore's roof.
+    const ramp = (x: number): number => Math.min(80, Math.max(10, x));
+    const built = createTerrainTunnelObject(tile(), context(0, 10, ramp), () => 80, {
+      portalGround: () => 10,
+    });
+    const root = new THREE.Group();
+    root.add(built);
+    root.updateMatrixWorld(true);
+    const lining = built.getObjectByName(TERRAIN_TUNNEL_MESHES.lining) as THREE.Mesh;
+    const roofed = (x: number): boolean =>
+      new THREE.Raycaster(
+        new THREE.Vector3(x, 11, 100),
+        new THREE.Vector3(0, 1, 0),
+      ).intersectObject(lining).length > 0;
+    // By the map alone it was roofed from its mouth, a box standing in the open for 12 m.
+    expect(roofed(13)).toBe(false);
+    expect(roofed(19)).toBe(false);
+    expect(roofed(25)).toBe(true);
+    // An open stretch's walls end a parapet over the ground beside them, not the map's.
+    expect(sampleTerrainTunnel(root, 13, 11, 100)?.ceiling).toBeCloseTo(16 + 0.9, 0);
+    const position = lining.geometry.getAttribute('position');
+    let top = Number.NEGATIVE_INFINITY;
+    for (let i = 0; i < position.count; i++)
+      if (position.getX(i) < 22.5) top = Math.max(top, position.getY(i));
+    // And the headwall where the roof begins holds back the ground 2 m behind it, not 80 m.
+    expect(top).toBeCloseTo(24 + 0.9, 1);
+  });
+
+  it('never roofs a trough, and lids it where a way crosses', () => {
+    // The first 40 m of the way under the hill are its approach, handed to the tunnel.
+    const result = createEmptyTerrainSemanticTile();
+    result.transportation.push(
+      {
+        class: 'highway',
+        tunnel: true,
+        tunnelOpen: true,
+        width: 12,
+        lines: [
+          [
+            [0.3, 0.5],
+            [0.5, 0.5],
+          ],
+        ],
+      },
+      {
+        class: 'highway',
+        tunnel: true,
+        width: 12,
+        lines: [
+          [
+            [0.5, 0.5],
+            [0.7, 0.5],
+          ],
+        ],
+      },
+    );
+    const street: TerrainTransportationFeature = {
+      class: 'minor_road',
+      width: 8,
+      lines: [
+        [
+          [0.4, 0.3],
+          [0.4, 0.7],
+        ],
+      ],
+    };
+    // Ground at 80 m all along: deep enough over both to roof them.
+    const root = new THREE.Group();
+    root.add(
+      createTerrainTunnelObject(
+        result,
+        context(0, 80, () => 80),
+        undefined,
+        {
+          portalGround: () => 60,
+          crossings: [street],
+        },
+      ),
+    );
+    root.updateMatrixWorld(true);
+    const lining = root.getObjectByName(TERRAIN_TUNNEL_MESHES.lining) as THREE.Mesh;
+    const over = (x: number): number | undefined =>
+      new THREE.Raycaster(
+        new THREE.Vector3(x, 61, 100),
+        new THREE.Vector3(0, 1, 0),
+      ).intersectObject(lining)[0]?.point.y;
+    expect(over(65)).toBeUndefined();
+    expect(over(95)).toBeUndefined();
+    // Its walls hold the ground back, 20 m of them, to a parapet.
+    expect(sampleTerrainTunnel(root, 65, 61, 100)?.ceiling).toBeCloseTo(80.9);
+    // The street crosses on a lid: this deep, a slab at the clear height with the ground kept
+    // over it.
+    expect(over(80)).toBeCloseTo(60.32 + 6.5);
+    // The tunnel itself is roofed from where the map's begins.
+    expect(over(105)).toBeCloseTo(60.32 + 6.5);
+    // No lamps hang over a trough.
+    const lamps = root.getObjectByName(TERRAIN_TUNNEL_MESHES.lamps) as THREE.Mesh;
+    const lit = lamps.geometry.getAttribute('position');
+    for (let i = 0; i < lit.count; i++) expect(lit.getX(i)).toBeGreaterThan(100);
   });
 
   it('uses authored floor and clearance measurements instead of inferring them from the DEM', () => {

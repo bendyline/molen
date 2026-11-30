@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { loadFontLibrary } from '@bendyline/molen-materials/text';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
+import { terrainGroundSurfaceKind } from '../src/ground-cutout';
 import { Heightfield } from '../src/heightfield';
 import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
 import { DEFAULT_ROAD_SIGN_PROFILE } from '../src/road-sign-styles';
@@ -177,6 +178,33 @@ const readFont = async (path: string) =>
   );
 const fonts = await loadFontLibrary(await readFont('catalog.json'), readFont);
 describe('surface worker', () => {
+  it('marks the meshes it brings back as the ground openings cut, as a direct build marks them', async () => {
+    const thread = worker(),
+      bridge = createTerrainSurfaceWorkerBridge(thread.bridge);
+    const ctx = context(),
+      tile = fixture();
+    const pending = bridge.generate(tile, ctx, { details: { parkedCars: false } });
+    thread.run();
+    const built = await pending;
+    const direct = createTerrainSurfaceObject(tile, ctx, { details: { parkedCars: false } });
+    const kinds = (object: THREE.Object3D): Record<string, string | undefined> => {
+      const found: Record<string, string | undefined> = {};
+      for (const child of object.children) {
+        const mesh = child as THREE.Mesh;
+        if (mesh.isMesh && !(mesh as THREE.InstancedMesh).isInstancedMesh)
+          found[mesh.name] = terrainGroundSurfaceKind(mesh);
+      }
+      return found;
+    };
+    const expected = kinds(direct);
+    // Roads, areas, markings and the bridge's deck are pavement that a bore or a landmark cuts.
+    expect(expected['semantic:transportation']).toBe('pavement');
+    expect(expected['surface:areas']).toBe('pavement');
+    expect(kinds(built)).toEqual(expected);
+    disposeTerrainSurfaceObject(built);
+    disposeTerrainSurfaceObject(direct);
+    bridge.dispose();
+  });
   it('keeps night lamps and draped pools identical across the worker path, reload and daytime changes', async () => {
     const thread = worker(),
       bridge = createTerrainSurfaceWorkerBridge(thread.bridge);

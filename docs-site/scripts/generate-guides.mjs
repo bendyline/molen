@@ -93,6 +93,7 @@ const GUIDE_ORDER = [
   'earth-view',
   'site-fitting',
   'earth-staging',
+  'earth-replay',
   'worldgen',
   'regional-world',
   'surface-rendering',

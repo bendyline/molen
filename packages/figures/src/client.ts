@@ -18,6 +18,8 @@ export { applyPose, figureBodyToSkinnedMesh, figureGeometry } from './client/upl
 export type { FigureAnchor, FigureData, FigureMode, FigureStateData } from './kernel/components';
 export { descriptorKey, resolveFigureDescriptor } from './kernel/descriptor';
 export { figureStrideRate, strideRateFor } from './kernel/gait';
+export type { FigureHusk, FigureHuskOptions } from './kernel/husk';
+export { figureHusk } from './kernel/husk';
 export type { FigurePose, PoseEvalOptions } from './kernel/pose';
 export { evaluatePose, worldToFigure } from './kernel/pose';
 export { cycleRiderPose } from './kernel/riding';

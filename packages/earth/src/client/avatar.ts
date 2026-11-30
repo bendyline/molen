@@ -154,6 +154,7 @@ export class EarthAvatar {
   private readonly figures: AmbientFigures;
   private readonly motion = new AvatarMotion();
   private current: FigureData | undefined;
+  private lastDrawn: readonly WalkerView[] = [];
 
   constructor(private readonly options: EarthAvatarOptions) {
     this.figures = new AmbientFigures(options.prepare);
@@ -177,6 +178,11 @@ export class EarthAvatar {
     return this.figures.count > 0;
   }
 
+  /** The figure the last frame drew (none, or the viewer's), as a recorder keeps it. */
+  drawn(): readonly WalkerView[] {
+    return this.lastDrawn;
+  }
+
   update(dt: number, frame: EarthAvatarFrame, camera: readonly [number, number, number]): void {
     const { world } = this.options;
     const mounted = world.get(PLAYER, Mounted);
@@ -193,6 +199,7 @@ export class EarthAvatar {
             ),
           ]
         : [];
+    this.lastDrawn = walkers;
     // Nothing drawn and nothing to draw: the common case in a cockpit.
     if (walkers.length === 0 && this.figures.count === 0) return;
     this.figures.update(walkers, camera, world.tick, world.tickRate);

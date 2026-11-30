@@ -106,7 +106,11 @@ near, 1,900 at medium distance and 950 for the rigid distant tier; the most deta
 1,200, and with every accessory worn at once within 9,700, 3,000 and 1,300. The six animal
 presets use about 4,100–6,500 near,
 2,100–2,900 medium and 1,100–1,500 distant triangles. The client
-picks a tier by camera distance unless `lod` pins one. Near humans include separate fingers
+picks a tier by camera distance unless `lod` pins one. For someone only ever seen from the chest
+up, `figureHusk(descriptor)` returns a husk: the rigid distant body cut off at the hip, 400 to 500
+triangles, with its origin at the eye (the point a vehicle seat names) and no skeleton, so a host
+can draw many of one look as instances. Ambient traffic draws the
+[people in its cars](ambient-life.md#people-in-cars) this way. Near humans include separate fingers
 with the default `hands: "fingers"`; `hands: "mitten"` keeps a joined finger silhouette. Medium
 and distant hands merge the fingers while retaining the thumb. Facial details and clothing
 use the canonical joint hierarchy, so gait, IK and attachment APIs are unchanged. The biped

@@ -50,7 +50,10 @@ const ambientAgentSchema = z.strictObject({
     .describe('Moving, waiting (queue, signal, crossing), dwelling at a stop, or idling.'),
   since: z.int().nonnegative().describe('Tick the current state began.'),
   hops: z.int().nonnegative().describe('Lane transitions so far (routing draw stream).'),
-  hidden: z.boolean().describe('Inside a tunnel: simulated but not drawn.').optional(),
+  hidden: z
+    .boolean()
+    .describe('Inside a tunnel the host draws no bore for: simulated but not drawn.')
+    .optional(),
   consist: z.string().describe('Train cars: the lead agent of the consist.').optional(),
   carIndex: z
     .int()
@@ -63,7 +66,7 @@ const ambientAgentSchema = z.strictObject({
     .optional(),
   trail: z
     .array(z.string())
-    .describe('Train leads: the lanes behind the lead, most recent first.')
+    .describe('Train leads and road vehicles: the lanes behind the agent, most recent first.')
     .optional(),
   served: z.string().describe('The last stop served (not stopped at again).').optional(),
   air: z

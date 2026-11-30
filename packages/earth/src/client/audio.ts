@@ -7,6 +7,7 @@
 // bank it stays silent.
 
 import {
+  type AudioBackend,
   type AudioLayer,
   type AudioLayerOptions,
   type AudioListenerSpace,
@@ -264,6 +265,11 @@ export interface EarthAudioOptions {
   maxVoices?: number;
   /** Vehicles voiced at once besides the listener's own (default 8, or 3 on a touch-only device). */
   maxEmitters?: number;
+  /**
+   * Play through this instead of Web Audio: a timeline that records a replay's sound for a video
+   * (`createTimelineBackend`), or a recorder in tests.
+   */
+  backend?: AudioBackend;
   onWarning?: (message: string) => void;
 }
 
@@ -438,6 +444,7 @@ export async function createEarthAudio(
     provider: packs.assetProvider(),
     environment: options.music === false ? withoutMusic : soundscape,
     renderer,
+    ...(options.backend !== undefined ? { backend: options.backend } : {}),
     ...(profileDocs.length > 0 ? { profiles: mergeSoundProfiles(profileDocs) } : {}),
     ...(options.volume !== undefined ? { volume: options.volume } : {}),
     ...(options.muted !== undefined ? { muted: options.muted } : {}),

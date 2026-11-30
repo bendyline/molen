@@ -64,6 +64,12 @@ export interface TransportEdge {
   readonly layer: number;
   readonly bridge: boolean;
   readonly tunnel: boolean;
+  /**
+   * A tunnel whose bore the host draws, with the bore's floor in `ys`: agents on it are in view
+   * through its mouth and are drawn. Absent on a tunnel that is only the map's line, whose agents
+   * stay hidden: its heights are the ground's above it.
+   */
+  readonly bored?: boolean;
   readonly link: boolean;
   readonly oneway: boolean;
   /** Regional road traffic rule, retained through junction rebuilds and export. */

@@ -304,7 +304,11 @@ export {
   terrainTunnelCuttingDepths,
   terrainTunnelCuttingLines,
   terrainTunnelFamily,
+  terrainTunnelTrough,
+  terrainTunnelTroughEnd,
+  terrainTunnelTroughLength,
   terrainTunnelWays,
+  withTerrainTunnelApproaches,
 } from './tunnel-portals';
 export { TERRAIN_UNDERPASS_REACH, withTerrainUnderpasses } from './underpasses';
 

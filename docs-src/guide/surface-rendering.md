@@ -696,8 +696,10 @@ functions are `withTerrainStreetsFitted` (in one go) and `withTerrainStreetsFitt
 ## Tunnels
 
 World explorer and `mountEarthView` render mapped `tunnel: true` corridors in Human mode.
-Roads, paths and railways receive an open-ended floor, walls and ceiling. Portal cuts remove
-terrain and draped paving only below the bore ceiling, leaving the hill above it intact.
+Roads, paths and railways receive an open-ended floor, walls and ceiling, and what each carries
+goes on through it: a railway's track, a road's lane lines and curbs, lamps on the walls or the
+roof. Portal cuts remove terrain and draped paving only below the bore ceiling, leaving the hill
+above it intact.
 Visible mesh collision includes the lining. World explorer's free flight slows near the ground,
 can descend to 2 m above a road, and uses the bore floor and ceiling while underground.
 Aircraft ground support also uses the bore floor at the aircraft's altitude; its existing body
@@ -741,10 +743,67 @@ motorway at grade was a box across the motorway. The inference, in
   the rendered grid is 28 m or finer; where a package's finest tiles render a coarser one (roads
   that end at zoom 13, at a quality that caps the grid), its short underpasses are open stretches
   and lids.
-- **Cuttings hold their ground.** Within a cutting's own carriageway (and at least the grid cell
-  its centerline runs through) its floor is the ground, whatever the roads beside it want, and it
-  stops at its portal rather than rounding off over the bore. Weighed against them, a
-  carriageway at grade 9 m away held the Eastern Distributor's cutting at half its depth.
+- **Cuttings hold their ground.** Within a cutting's own carriageway (and at least three
+  quarters of a grid cell) its floor is the ground, whatever the roads beside it want. Weighed
+  against them, a carriageway at grade 9 m away held the Eastern Distributor's cutting at half
+  its depth.
+- **Troughs.** The ground is drawn on a grid, and where a cutting ends it slopes across a cell,
+  16 m on a city tile at default quality. Cut down to the portal, that slope lay over the bore:
+  its first stretch stood bare as a box, and a street or railway crossing over it was drawn down
+  the slope and through it. So a cutting stops short of its portal, far enough that no vertex it
+  holds shares a cell with ground past the portal (`terrainTunnelTroughLength`: three quarters of
+  a cell or the way's own footprint, a cell's diagonal, a station and a meter; about 41 m on a
+  16 m grid, never more than 64 m). The last of the approach becomes a trough. The road grading
+  (`tunnelApproaches`, applying `withTerrainTunnelApproaches`) hands that stretch to the tunnel
+  as a piece marked `tunnelOpen`. The painter then leaves it, traffic runs on its floor, and the
+  bores build it as walls with a parapet over the ground beside each, open to the sky and never
+  roofed, with a lid where a way crosses. It begins at the cutting's floor where the cutting
+  stops (`terrainTunnelTroughEnd`) and meets its tunnel end to end at the portal, so the roof
+  still begins where the map's tunnel does. The ground at the portal and over the bore is left
+  as the map has it. Between two tunnels (an underground station mapped without the tunnel) each
+  end is a trough, and neither cutting digs into the other's trough. A stretch shorter than two
+  troughs is all trough: Wolli Creek's 84 m between the Airport line's tunnels is.
+- **Bores that meet are one space.** A double track is two ways a few meters apart, each mapped
+  as a tunnel, and a bore for each stood the inner wall of either in the middle of the other.
+  Where two bores overlap at the same depth, each keeps the part of its cross-section that lies
+  deeper inside it than inside the other (up to the line midway between twin tracks) and no wall
+  stands along that line, only a step where their floors or roofs differ. Bores whose walls
+  would stand less than 2 m apart are built out to that line too, and where the two end within
+  12 m of each other along the way, the one that ends farther in is built out to the other's
+  end, so both open in one mouth. The same rule opens a doorway where a cross-passage meets a
+  bore and a chamber where two bores cross. Bores at different depths stay apart.
+- **What stands over the floor follows the ground that is drawn.** The floor is fitted to the
+  map's ground, read alike by every tile a bore passes. A stretch is roofed only where the
+  ground the tile draws lies over the roof, a lid lies under the road as drawn, and an open
+  stretch's walls end a parapet over the ground beside each of them. A bore is cut into pieces
+  at its tile's edges so that each tile reads its own ground. The face over a portal stops a
+  parapet above the ground drawn behind it, and is at least a 0.4 m curb along the roof's edge.
+
+Openings cut the road and rail surfaces the surface layer draws as well as the ground, whether
+the layer is built on the page or in its worker. A worker's marks are its own, so the worker
+hands each mesh's mark back with it (`terrainGroundSurfaceKind`, `markTerrainGroundSurfaceKind`).
+Before that, nothing cut the worker's meshes, and a railway crossing over a bore hung inside it.
+Landmark openings now cut the map's bridge decks and airport pavement under them in the worker
+build too, as they already did in a page build.
+
+What a bore carries is laid on its floor by the same layer (`TERRAIN_TUNNEL_MESHES` names the
+meshes). None of it is solid: a walker steps over a rail, and vehicles read the floor.
+
+- **Track.** A railway bore has sleepers every 0.65 m and two rails at the gauge and height the
+  surface layer lays them outside the portal, a walkway against each wall, and cable runs.
+- **Roads.** A road bore has an edge line each side, lane lines where the surface layer and the
+  traffic put lanes (`inferLaneCount` across the way's width, a solid line between two ways in
+  one bore), a curb against each wall and, under cover, paneling to 2.6 m.
+- **Lamps.** Under cover a railway bore has a lamp on each wall every 12 m, a road two rows on
+  the roof every 8 m (one row under 6.5 m wide), and a path one row every 6 m. A lamp is an unlit
+  bright face and the light it throws is a soft additive patch on the floor and the wall, as for
+  street lamps: no light source is added. They show by day too. The surface renderer's
+  `setNightFactor` passes its factor to `setTerrainTunnelNight`, and the patches count for more
+  as the daylight goes.
+- **Where bores share their space**, each lays its fittings only in its own part of the
+  cross-section and stands nothing against the side that is open to the other.
+
+`createTerrainTunnelObject(tile, context, groundAt, { fittings: false })` builds bare bores.
 
 Fragments are clipped out of their tile buffers and joined across neighboring tiles before
 grading, so tile boundaries do not create portals or conflicting floor heights. Searches are
@@ -773,6 +832,9 @@ elevation source returned by `openTerrainPackagePyramid` with the terrain stream
 begin at their cuttings. `withTerrainTunnels` wraps a custom semantic renderer (its `portals`
 option takes the road grading), and `sampleTerrainTunnel(root, x, y, z)` returns a visible
 bore's floor and ceiling (an open stretch's wall tops) in the root's coordinate frame.
+`sampleTerrainTunnelFloor(root, x, z)` answers without a height, for what follows the map's
+line: the floor of the bore whose centerline passes nearest, which is how ambient traffic comes
+to run on a bore's floor (see [Ambient life](ambient-life.md)).
 Observers above the ceiling continue using the surface height. Static hosts can use
 `createTerrainTunnelObject` with complete route lines and a ground sampler that covers the
 whole route; its `portalGround` option starts a bore at the floor of its cuttings.
