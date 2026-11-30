@@ -156,6 +156,38 @@ async function main(): Promise<void> {
             )
         : new URL(packageParam, location.href);
 
+  // What the live view and a replay of it share: where terrain comes from, the content packs,
+  // ambient life and the worker factories.
+  const terrainSource: EarthViewOptions['terrainSource'] = async ({ longitude }, signal) => {
+    const region =
+      fixedManifest !== undefined
+        ? 'package'
+        : longitude < -122.15
+          ? SEATTLE_TERRAIN
+          : SAMMAMISH_TERRAIN;
+    const manifestUrl =
+      fixedManifest ?? new URL(`terrain/${region}/terrain-package.json`, location.href);
+    let terrain = manifests.get(region);
+    if (terrain === undefined) {
+      const response = await fetch(manifestUrl, { signal });
+      if (!response.ok) throw new Error(`Terrain ${region}: HTTP ${response.status}`);
+      terrain = (await response.json()) as TerrainPackageDescriptor;
+      manifests.set(region, terrain);
+    }
+    return { key: region, terrain, baseUrl: manifestUrl };
+  };
+  const ambient: EarthViewOptions['ambient'] =
+    params.get('ambient') === '0' ? false : { density: 0.6 };
+  // Vite bundles a worker only from the literal `new Worker(new URL(...))` pattern.
+  const workers: EarthViewOptions['workers'] = {
+    elevation: () =>
+      new Worker(new URL('./elevation.worker.ts', import.meta.url), { type: 'module' }),
+    landcover: () =>
+      new Worker(new URL('./landcover.worker.ts', import.meta.url), { type: 'module' }),
+    surface: () => new Worker(new URL('./surface.worker.ts', import.meta.url), { type: 'module' }),
+    worldgen: () =>
+      new Worker(new URL('./worldgen.worker.ts', import.meta.url), { type: 'module' }),
+    material: () =>
       new Worker(new URL('./material.worker.ts', import.meta.url), { type: 'module' }),
   };
 
