@@ -10,7 +10,9 @@
  * Needs the source GLBs (`pnpm assets:fetch`).
  */
 import '../../worldgen/scripts/install-deterministic-math.mjs';
+import { execFileSync } from 'node:child_process';
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { validate } from '@bendyline/molen-schema';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { applyAircraftLights, planAircraftLights } from './aircraft-lights.mjs';
@@ -78,7 +80,17 @@ const document = {
   doc: 'Each aircraft type’s lamps, placed from its model by packages/entities/scripts/aircraft-lights.mjs; merged into types/aircraft.types.json by generate-models.mjs. Regenerate with update-aircraft-lights.mjs.',
   types: Object.fromEntries(Object.entries(types).sort(([a], [b]) => a.localeCompare(b))),
 };
-const text = `${JSON.stringify(document, null, 2)}\n`;
+// Format like `biome check` (short arrays such as positions on one line) so a regenerated file
+// leaves `pnpm lint` clean and `--check` compares against what lint accepts.
+const biome = fileURLToPath(new URL('../node_modules/@biomejs/biome/bin/biome', import.meta.url));
+const text = execFileSync(
+  process.execPath,
+  [biome, 'format', '--stdin-file-path', fileURLToPath(output)],
+  { input: JSON.stringify(document, null, 2), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 },
+).replaceAll('\r\n', '\n');
+// Biome can pass over stdin it would skip on disk with exit 0; never write that as the file.
+if (!text.trim()) throw Error('biome produced no JSON for aircraft-lights.json');
+JSON.parse(text);
 const current = await readFile(output, 'utf8').catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });
