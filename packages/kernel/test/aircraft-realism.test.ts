@@ -138,8 +138,28 @@ describe('landing gear', () => {
     // Struts with little damping throw it back into the air.
     const springy = touchdown({ ...nosewheel, gear: { damping: 0.08 } }, 3);
     expect(springy.aloft).toBeGreaterThan(firm.aloft + 0.2);
-    // Beyond the hard-landing speed it is damage, not a bounce.
-    expect(touchdown(nosewheel, mustang.hardLandingSpeed + 1).end.state.crashed).toBe(true);
+    // Past the hard-landing speed the struts still take it: a hard landing, not a crash. The
+    // engine runs on and nothing comes off.
+    const hard = touchdown(nosewheel, mustang.hardLandingSpeed + 1).end.state;
+    expect(hard.crashed).toBe(false);
+    expect(hard.debris).toBeUndefined();
+    expect(hard.engines?.main?.failed).toBe(false);
+    // Half again past it the legs give way.
+    expect(touchdown(nosewheel, 1.5 * mustang.hardLandingSpeed + 1).end.state.crashed).toBe(true);
+  });
+
+  it('lands banked on one wheel while the wingtips clear the runway', () => {
+    if (!viper.airplane) throw new Error('Missing physics');
+    // Beyond the F-16's hardLandingRoll, short of the bank its wingtips meet the runway at.
+    const banked = airborne(
+      { velocity: [0, -3, 70], gearPosition: 1, flapPosition: 0, pitch: 0.1, roll: 0.3, rpm: 0.3 },
+      0.4,
+    );
+    expect(banked.state.roll).toBeGreaterThan(viper.hardLandingRoll);
+    const end = fly(3, () => ({ ...clean, power: 0, gear: true }), banked, viper);
+    expect(end.state.grounded).toBe(true);
+    expect(end.state.crashed).toBe(false);
+    expect(end.state.damage).toBeUndefined();
   });
 
   it('pitches a taildragger up off its main wheels, and a nosewheel airplane down onto its nose', () => {

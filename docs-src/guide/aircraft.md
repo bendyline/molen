@@ -61,11 +61,14 @@ Arrive firmly and the gear gives part of it back: the airplane skips into the ai
 so the Mustang, whose main wheels sit ahead of its center of mass and pitch the nose up as they
 touch. Ease the stick forward and let it settle. The wheel brakes do little until the wing has
 stopped flying, and braking hard lifts the Mustang's tail.
-Gear-up and hard landings register an impact. To accelerate, ease the nose down toward level
-flight after cleaning up; holding the takeoff attitude spends engine power on climbing. During a
-stall, lower the nose, add power and gently level the wings. Let airspeed rebuild before pulling
-out; hauling back immediately can stall the wing again, and rudder in a stall drops a wing. A
-stall recovery requires altitude. The stall announces itself: a few degrees before it the
+A hard landing is not a crash: the struts take a touchdown sinking at up to about 1,200 feet a
+minute (half again the aircraft's `hardLandingSpeed`), and the airplane rolls on with its engine
+running. Past that the gear gives way and the airframe is wrecked. A gear-up landing, or a
+wingtip, tail or propeller that meets the runway, registers an impact. To accelerate, ease the
+nose down toward level flight after cleaning up; holding the takeoff attitude spends engine
+power on climbing. During a stall, lower the nose, add power and gently level the wings. Let
+airspeed rebuild before pulling out; hauling back immediately can stall the wing again, and
+rudder in a stall drops a wing. A stall recovery requires altitude. The stall announces itself: a few degrees before it the
 airflow starts to break away and the cockpit view shakes, harder the closer you get.
 
 There are no attitude limits: hold A or D to roll through inverted, hold S at speed to loop.
@@ -728,7 +731,12 @@ of mass by where they act, and what the gear does follows from that:
   touching down on them with the tail up pitches the nose up, into more lift and back into the
   air, where a nosewheel airplane pitches down onto its nose gear and stays. The Mustang,
   Beaver, Porter, Beech 18 and DC-3 are taildraggers. Landed banked, an airplane comes level
-  on both wheels. A sink rate beyond `hardLandingSpeed` is still damage, not a bounce.
+  on both wheels. A sink rate beyond `hardLandingSpeed` is a hard landing the struts still take;
+  at half again that speed the legs give way and the airframe is wrecked. On the gear, bank and
+  pitch are judged by the airframe's own collision probes: a wingtip, tail or propeller that
+  meets the runway is damaged where it hits, and a banked or flared touchdown that clears them
+  is a landing. `hardLandingRoll` and `hardLandingPitch` judge only a touchdown off the gear
+  (on the belly) and a helicopter on the assisted model.
 - **Running straight.** With all three wheels down either kind runs straight. A taildragger
   with its tail up is on two wheels ahead of its center of mass: a swing feeds itself into a
   ground loop unless feet on the pedals stop it, and so does a nosewheel airplane held down

@@ -340,6 +340,14 @@ const GROUND_TRACK_HOLD = 3;
  * still holding down, or presses a tail down onto its wheel.
  */
 const GROUND_PITCH_WIND = 5;
+/**
+ * How far past `hardLandingSpeed` a touchdown on locked-down gear can sink before the legs give
+ * way and wreck the airframe. Short of it the struts take a hard landing and the airplane rolls
+ * on. Real gear is certified for about 3 m/s with a fifth more in reserve, and the authored
+ * speeds already sit past that; players land with less care than pilots, so the legs fold only
+ * at half again the authored speed (6 m/s, about 1,200 ft/min, for most airplanes).
+ */
+const GEAR_COLLAPSE = 1.5;
 type Axes = { forward: Vec3; up: Vec3; left: Vec3 };
 
 function cross(a: readonly number[], b: readonly number[]): Vec3 {
@@ -1760,9 +1768,15 @@ export function stepAircraft(
         const touchdown = attitude(bodyAxes(rot));
         const hard =
           (!previous.grounded &&
-            (s.velocity[1] < -spec.hardLandingSpeed ||
-              m.abs(touchdown.roll) > spec.hardLandingRoll ||
-              m.abs(touchdown.pitch) > spec.hardLandingPitch)) ||
+            (onWheels
+              ? // On its gear the struts take the arrival. Its attitude is the airframe's own
+                // probes' to judge: a wingtip, tail or propeller that meets the runway is damaged
+                // there by its contact, and a banked or flared touchdown that clears them is a
+                // landing. Only a sink well past the hard-landing speed folds the legs.
+                s.velocity[1] < -GEAR_COLLAPSE * spec.hardLandingSpeed
+              : s.velocity[1] < -spec.hardLandingSpeed ||
+                m.abs(touchdown.roll) > spec.hardLandingRoll ||
+                m.abs(touchdown.pitch) > spec.hardLandingPitch)) ||
           // Only a locked-down gear carries the airplane: anything less is a belly landing.
           (s.gearPosition ?? 1) < 1 ||
           support - t.pos[1] > spec.maxSupportStep;

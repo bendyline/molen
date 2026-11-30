@@ -675,7 +675,16 @@ export interface AircraftSpec extends JsonObject {
     /** Usable fuel in kg with full tanks. */
     capacity: number;
   };
+  /**
+   * Touchdown sink rate in m/s past which a landing is hard. Airplanes, and helicopters flying
+   * on their rotors, stand on struts that still take up to half again this; beyond that the legs
+   * give way and the airframe is wrecked. A helicopter on the assisted model is wrecked past it.
+   */
   hardLandingSpeed: number;
+  /**
+   * Bank and pitch in radians that wreck a touchdown off the gear (on the belly), or a helicopter
+   * on the assisted model. On the gear the airframe's collision probes judge attitude instead.
+   */
   hardLandingRoll: number;
   hardLandingPitch: number;
   maxSupportStep: number;

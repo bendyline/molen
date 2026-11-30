@@ -449,9 +449,10 @@ describe('aircraft flight and mounting', () => {
     // A legacy boolean obstacle has no surface normal: recoil instead of freezing in midair.
     expect(Math.abs(hit.state.velocity[2])).toBeLessThan(5);
     expect(Math.hypot(...hit.state.velocity)).toBeGreaterThan(0);
+    // Struts take a hard landing; well past half again the hard-landing speed they give way.
     const landing = stepAircraft(
       { ...t, pos: [0, 0.02, 0] },
-      s,
+      { ...s, velocity: [0, -9, 50] },
       running,
       specFor('p51d'),
       1 / 60,
