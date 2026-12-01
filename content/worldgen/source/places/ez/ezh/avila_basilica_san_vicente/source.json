@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.avila_basilica_san_vicente",
+  "kind": "static-structure",
+  "title": "Basilica of San Vicente, Ávila",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.avila_basilica_san_vicente",
+        "output": "assets/places/ez/ezh/avila_basilica_san_vicente/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3bc761fe7572cf52329e680413b7663f38a34a08ce97a317438c328bbe9346b0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "avila_basilica_san_vicente",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-vicente",
+        "path": "models/san-vicente.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

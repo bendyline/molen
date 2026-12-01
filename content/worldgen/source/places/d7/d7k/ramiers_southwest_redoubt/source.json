@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ramiers_southwest_redoubt",
+  "kind": "static-structure",
+  "title": "Ramiers Southwest Redoubt",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "ramiers-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ramiers_southwest_redoubt",
+        "output": "assets/places/d7/d7k/ramiers_southwest_redoubt/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d12fdda35b8a31c0801f92f4adbe72a8e12aaae9d9c76bf0dc5fcb6caf5a7a5c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ramiers_southwest_redoubt",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

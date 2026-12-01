@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Ancient Theatre of Ohrid",
+  "seed": "ohrid_ancient_theatre",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [51.248809159333405, 32, 11.981634268755837],
+    "lookAt": [-2.5991993442000285, 2, -5.407787234082915],
+    "fov": 48
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.ohrid_ancient_theatre",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.52, 0.67, 0.51],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "portable-terrain.height.png"
+  }
+}

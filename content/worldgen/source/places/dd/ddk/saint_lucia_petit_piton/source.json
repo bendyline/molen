@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_lucia_petit_piton",
+  "kind": "static-structure",
+  "title": "Petit Piton, Saint Lucia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_lucia_petit_piton",
+        "output": "assets/places/dd/ddk/saint_lucia_petit_piton/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:62f23f4630f2111c95c26daa6787a892adb5110338cd9b441f14358a1cec2117"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_lucia_petit_piton",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "petit-piton",
+        "path": "models/petit-piton.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

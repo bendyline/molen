@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.engelsberg_blast_furnace",
+  "kind": "static-structure",
+  "title": "Hyttan Blast Furnace, Engelsberg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.engelsberg_blast_furnace",
+        "output": "assets/places/u6/u6e/engelsberg_blast_furnace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77be950ed473c84fe56cc93a6c37f70eb2c27f5d29d49967a474e449de10b416"
+      }
+    ],
+    "generators": [
+      {
+        "id": "engelsberg_blast_furnace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "engelsberg-furnace",
+        "path": "models/engelsberg-furnace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

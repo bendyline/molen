@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arequipa_casa_tristan_del_pozo",
+  "kind": "static-structure",
+  "title": "Casa Tristán del Pozo, Arequipa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "shelter-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arequipa_casa_tristan_del_pozo",
+        "output": "assets/places/6m/6mj/arequipa_casa_tristan_del_pozo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80a962fa39294e7c60aa0117dafc3138b7f99078d8629570d4d18a222e4daf3f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arequipa_casa_tristan_del_pozo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

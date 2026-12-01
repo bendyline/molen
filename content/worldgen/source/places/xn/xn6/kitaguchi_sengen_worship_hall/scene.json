@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Kitaguchi Sengen Worship Hall and Sanctuary",
+  "seed": "kitaguchi_sengen_worship_hall",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [17.37529616008332, 8.1, -20.86490075100751],
+    "lookAt": [6.25213020927249, 6.5, -6.517159492163922],
+    "fov": 66
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.kitaguchi_sengen_worship_hall",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [0.47, 0.76, -0.42],
+            "color": "#fffaf5",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

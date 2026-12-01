@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.schonbrunn_palace",
+  "kind": "static-structure",
+  "title": "Schönbrunn Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.schonbrunn_palace",
+        "output": "assets/places/u2/u2e/schonbrunn_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:95dab8f6a822261e6defc6e159b2678051a90f049dc8e322cc4671df4d13e897"
+      }
+    ],
+    "generators": [
+      {
+        "id": "schonbrunn_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "palace",
+        "path": "models/palace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "palace-layout.json",
+      "architecture-controls.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

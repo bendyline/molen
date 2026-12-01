@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bauhaus_dessau_balcony_house_peterholz_40",
+  "kind": "static-structure",
+  "title": "Balcony-access house at Peterholzstraße 40, Dessau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bauhaus_dessau_balcony_house_peterholz_40",
+        "output": "assets/places/u3/u30/bauhaus_dessau_balcony_house_peterholz_40/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f185b90a1654d1e77f5886a7160d7b30c65a913b853631e979dffcb50dd65e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bauhaus_dessau_balcony_house_peterholz_40",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "peterholz-40",
+        "path": "models/peterholz-40.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

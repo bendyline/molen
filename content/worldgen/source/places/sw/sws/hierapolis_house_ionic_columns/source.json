@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hierapolis_house_ionic_columns",
+  "kind": "static-structure",
+  "title": "House with the Ionic Columns, Hierapolis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hierapolis_house_ionic_columns",
+        "output": "assets/places/sw/sws/hierapolis_house_ionic_columns/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f4bafc47a8d19c3f60bba9d0cc385af8fa69e46142c5da863c3fd58bb5f6cd0b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hierapolis_house_ionic_columns",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

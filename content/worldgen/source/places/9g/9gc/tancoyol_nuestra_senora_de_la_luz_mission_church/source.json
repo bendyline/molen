@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tancoyol_nuestra_senora_de_la_luz_mission_church",
+  "kind": "static-structure",
+  "title": "Mission Church of Nuestra Señora de la Luz, Tancoyol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tancoyol_nuestra_senora_de_la_luz_mission_church",
+        "output": "assets/places/9g/9gc/tancoyol_nuestra_senora_de_la_luz_mission_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:239ba76695dd1ff89531a607df430b214507bc14f650a81f72c0fcf87d54d07e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tancoyol_nuestra_senora_de_la_luz_mission_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mission",
+        "path": "models/mission.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

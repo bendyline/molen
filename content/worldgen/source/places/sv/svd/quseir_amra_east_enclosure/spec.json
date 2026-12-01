@@ -1,0 +1,315 @@
+{
+  "id": "quseir_amra_east_enclosure",
+  "planId": "quseir_amra_east_enclosure",
+  "title": "Eastern Enclosure at Quseir Amra",
+  "assetId": "molen.worldgen.structure.quseir_amra_east_enclosure",
+  "category": "archaeological-ruin",
+  "mapFeatureId": "way/731817542",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.5874805,
+    "latitude": 31.8017609
+  },
+  "visualBrief": "The small roofless limestone stoking enclosure beside Quseir Amra. Its worn masonry surrounds a sunken working court and the arched passage toward the bathhouse.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sv/svd/quseir_amra_east_enclosure/models/enclosure.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/327/",
+    "https://www.openstreetmap.org/way/731817542",
+    "https://commons.wikimedia.org/wiki/File:Qusayr_Amra.jpg",
+    "https://commons.wikimedia.org/wiki/File:Qasr_Amra.jpg",
+    "https://universes.art/en/art-destinations/jordan/desert-castles/qusayr-amra/caldarium/img-3",
+    "https://www.openstreetmap.org/way/731817542"
+  ],
+  "geographicProposal": {
+    "id": "quseir-amra-east-enclosure",
+    "title": "Eastern Enclosure at Quseir Amra",
+    "asset": "molen.worldgen.structure.quseir_amra_east_enclosure",
+    "anchor": [
+      36.5874805,
+      31.8017609
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 569.03907,
+    "bounds": [
+      36.58742546009821,
+      31.801704834005566,
+      36.587535539901786,
+      31.801816966010158
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Eastern Enclosure at Quseir Amra",
+        "Quseir Amra east enclosure",
+        "Qusayr Amra stoking enclosure"
+      ],
+      "maxDistance": 4
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.4380388480715192,
+          -4.2412734742570875
+        ],
+        [
+          3.2072050618893226,
+          -3.1169462148499094
+        ],
+        [
+          1.4380388474697086,
+          4.2412717241916225
+        ],
+        [
+          -3.2072050618893226,
+          3.116945268803516
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Only the separate eastern service court polygon. Retain the adjacent bathhouse and well house."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -1.3827869960589672,
+          -4.150734351593428
+        ],
+        [
+          3.127818093342072,
+          -3.05899485271379
+        ],
+        [
+          1.3827869960589672,
+          4.150734351593428
+        ],
+        [
+          -3.127818093342072,
+          3.05899485271379
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Open the recessed floor and stone threshold inside the standing masonry. Retain external stock grade and visitor paving."
+    },
+    "source": "https://www.openstreetmap.org/way/731817542",
+    "note": "Align the frame to the independently mapped stone walls. Only the separate stoking enclosure is replaced. Preserve the bathhouse, well house, and mapped paths.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:cb6877860d98806c9c80842908054fa0f4a1f36dfa58ae80002fb1a88d3432dd"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "ashlar": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "worn": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "court": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 0.44,
+    "module": "content/worldgen/source/places/sv/svd/quseir_amra_east_enclosure/models/enclosure.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "worn": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "worn": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.063
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "worn": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.16,
+    "focus": {
+      "center": [
+        0,
+        0.75,
+        0
+      ]
+    },
+    "cameraYaw": 0.28,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "eastern-stoking-court-and-stone-arch",
+      "position": [
+        11,
+        5.3,
+        8
+      ],
+      "lookAt": [
+        -0.5,
+        0.68,
+        0.23
+      ],
+      "fov": 51
+    },
+    {
+      "name": "sunken-threshold-and-broken-ashlar",
+      "position": [
+        8.1,
+        2.36,
+        1.75
+      ],
+      "lookAt": [
+        0.81,
+        0.3,
+        -0.82
+      ],
+      "fov": 57
+    },
+    {
+      "name": "roofless-footprint-and-approach",
+      "position": [
+        4.7,
+        12,
+        -7
+      ],
+      "lookAt": [
+        0,
+        0.2,
+        -0.2
+      ],
+      "fov": 51
+    },
+    {
+      "name": "visible-arch-opening-from-east",
+      "position": [
+        6.6,
+        3.2,
+        0.5
+      ],
+      "lookAt": [
+        -1.25,
+        0.66,
+        0.13
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The mapped roofless stoking enclosure represents the visible stone shell, aperture, threshold and excavation. Step rise, the rubble floor and complete wall crest heights are approximated from ordinary daylight photographs.",
+    "The entrance and reference stone colors represent the current weathered exterior. Underground flues, original working equipment and the lost parts of masonry lie outside this reconstruction."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.2018401622772217,
+      -0.7799999713897705,
+      -4.229040145874023
+    ],
+    "max": [
+      3.2061238288879395,
+      2.7100000381469727,
+      4.224882125854492
+    ]
+  },
+  "size": [
+    6.407963991165161,
+    3.490000009536743,
+    8.453922271728516
+  ],
+  "mesh": {
+    "triangles": 7244,
+    "vertices": 14488,
+    "materials": 3,
+    "bytes": 610980,
+    "sha256": "sha256:cf0ee2c0b89f70a4c102ed4793f6c17f950458e40fabe98e2d94b7d37c61f22a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

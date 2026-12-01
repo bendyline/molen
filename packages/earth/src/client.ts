@@ -141,6 +141,10 @@ export type { EarthFleet, EarthFleetContent, EarthFleetOptions } from './client/
 export { createEarthFleet } from './client/fleet';
 export { composeEarthGroundGrading } from './client/ground-grading';
 export {
+  type EarthLandcoverPatches,
+  withEarthLandcoverPatches,
+} from './client/landcover-patches';
+export {
   type EarthLocality,
   type EarthLocateOptions,
   type EarthLocation,

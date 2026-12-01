@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museu_das_bandeiras_goias",
+  "kind": "static-structure",
+  "title": "Museu das Bandeiras, Goiás",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museu_das_bandeiras_goias",
+        "output": "assets/places/6v/6vh/museu_das_bandeiras_goias/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bae33d85a0e22c1e03492c3acc20e92a0560cd1fc6993094158690f03872955b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museu_das_bandeiras_goias",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

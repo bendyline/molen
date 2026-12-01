@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.debno_st_michael_wooden_church",
+  "kind": "static-structure",
+  "title": "Church of the Archangel Michael, Dębno",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.debno_st_michael_wooden_church",
+        "output": "assets/places/u2/u2y/debno_st_michael_wooden_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a9ea9114a0fbdac0f3dddd4cd744e1ae695876f02257af57d2a1298615e0d431"
+      }
+    ],
+    "generators": [
+      {
+        "id": "debno_st_michael_wooden_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "debno",
+        "path": "models/debno.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/debno-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Yi Eon-jeok Memorial Stele Pavilion, Oksanseowon",
+  "seed": "sindobigak_yi_eon_jeok_stele_pavilion",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-7.436101182768497, 4.611, 7.4233922299464234],
+    "lookAt": [-1.0572104604742865, 1.624, 0.2354146177783928],
+    "fov": 48
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.sindobigak_yi_eon_jeok_stele_pavilion",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.5940751337539418, 0.757, -0.3022643469799837],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -1.9725830130000004, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [112, 1.18, 112] },
+          "materialRef": "palette:#a0967e",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

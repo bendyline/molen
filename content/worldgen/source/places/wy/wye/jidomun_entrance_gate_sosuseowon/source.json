@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jidomun_entrance_gate_sosuseowon",
+  "kind": "static-structure",
+  "title": "Jidomun Entrance Gate, Sosuseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jidomun_entrance_gate_sosuseowon",
+        "output": "assets/places/wy/wye/jidomun_entrance_gate_sosuseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80ccff07213f0e29d2e25c0cd5fdc67b4d20b8d70487b0db4633b6d1711507d0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jidomun_entrance_gate_sosuseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

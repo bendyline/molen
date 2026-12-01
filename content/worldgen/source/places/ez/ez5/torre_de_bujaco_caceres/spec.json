@@ -1,0 +1,424 @@
+{
+  "id": "torre_de_bujaco_caceres",
+  "planId": "torre_de_bujaco_caceres",
+  "title": "Bujaco Tower, Cáceres",
+  "assetId": "molen.worldgen.structure.torre_de_bujaco_caceres",
+  "category": "historic-tower",
+  "mapFeatureId": "way/385037728",
+  "wikidataId": "Q6150350",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -6.370970606803894,
+    "latitude": 39.475181216159456
+  },
+  "visualBrief": "Cáceres’s Plaza Mayor stone tower with an exact native base, pale ashlar quoins, a heavily bracketed parapet and peaked crenellations, and the west-facing Fueros balcony.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ez/ez5/torre_de_bujaco_caceres/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/384/",
+    "https://www.spain.info/en/places-of-interest/tower-bujaco/",
+    "https://cacereshistorica.caceres.es/patrimonio-historico/edificios-historicos/arquitectura-militar/torre-de-bujaco/",
+    "https://www.openstreetmap.org/way/385037728"
+  ],
+  "geographicProposal": {
+    "id": "torre-de-bujaco-caceres",
+    "title": "Bujaco Tower, Cáceres",
+    "asset": "molen.worldgen.structure.torre_de_bujaco_caceres",
+    "anchor": [
+      -6.370970606803894,
+      39.475181216159456
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 444.4303588865175,
+    "bounds": [
+      -6.371084175430413,
+      39.47509183437341,
+      -6.3708564245695865,
+      39.475272465688434
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q6150350",
+      "names": [
+        "Bujaco Tower, Cáceres",
+        "Torre de Bujaco",
+        "Torre del Bujaco",
+        "Bujaco Tower"
+      ],
+      "maxDistance": 27
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -0.5751297387007888,
+          -8.157924110064828
+        ],
+        [
+          7.811396161628664,
+          -1.6123339227563132
+        ],
+        [
+          5.1046792982741565,
+          2.2504522488483465
+        ],
+        [
+          1.057493131237268,
+          7.950006423849893
+        ],
+        [
+          -7.7586703664282375,
+          1.5825354698610978
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The exact named native tower perimeter and same-identity archive building, excluding independent chapel, gate and adjoining walls."
+    },
+    "source": "https://www.openstreetmap.org/way/385037728",
+    "note": "The mapped tower and wall-mounted balconies only. Retain all adjoining chapel, wall, pathway, gate and ground surfaces.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:87ad29b07f4e5345fef4cfc3293ff1b54f9828ad2a63e283e7712b1b83d92872"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "ashlar": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "rubble": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "brick",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.22
+      }
+    },
+    "errorMeters": 1.22,
+    "module": "content/worldgen/source/places/ez/ez5/torre_de_bujaco_caceres/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "rubble": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0.56
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "rubble": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "rubble": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0.066
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 444.4303588865175,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        11.1,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "plaza-mayor-crown-and-fueros-balcony",
+      "position": [
+        -37.66600599137847,
+        9.4,
+        -7.0529704846568535
+      ],
+      "lookAt": [
+        -0.40240240777371133,
+        12.8,
+        -0.2967697798259111
+      ],
+      "fov": 53
+    },
+    {
+      "name": "plaza-elevation-and-ashlar-corner",
+      "position": [
+        -27.166204112786623,
+        3.77,
+        -25.502104895526077
+      ],
+      "lookAt": [
+        -0.3707126193893713,
+        11.9,
+        -0.08701812354602434
+      ],
+      "fov": 54
+    },
+    {
+      "name": "corbelled-machicolation-and-pyramid-merlons",
+      "position": [
+        -19.724706931916348,
+        21.6,
+        1.9788725198989372
+      ],
+      "lookAt": [
+        -4.397248718314269,
+        20.93,
+        -2.124665552336066
+      ],
+      "fov": 53
+    },
+    {
+      "name": "low-fueros-balcony-and-deep-port",
+      "position": [
+        -11.80497943136802,
+        8.6,
+        -9.265255561773673
+      ],
+      "lookAt": [
+        -6.493754085734979,
+        7.04,
+        -0.19172343101526623
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rear-grade-and-roof-walk",
+      "position": [
+        5.531092149146019,
+        24.3,
+        26.196316909780567
+      ],
+      "lookAt": [
+        0.4215161229615224,
+        17.9,
+        0.1866123202885777
+      ],
+      "fov": 58
+    },
+    {
+      "name": "roof-deck-rear-stair-and-battlements",
+      "position": [
+        -4.098514029859433,
+        34.7,
+        -17.18755895254022
+      ],
+      "lookAt": [
+        0.08048048155474227,
+        20.63,
+        0.05935395596518222
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The exterior includes the named tower body, towering peaked merlons, projecting stone corbels, the Plaza Mayor balcony and the present upper viewing deck. The adjoining Ermita de la Paz chapel, Arco de la Estrella, walls and stair are independent.",
+    "The tower occupies its exact native five-point perimeter. Stock Terrarium follows the plaza-to-wall slope. The highest crenel cap is represented roughly 25 m above the plaza approach. Stone courses, interior of the upper stair housing and decorative details are photo-based exterior reconstructions."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.8139214515686035,
+      -1.3945189714431763,
+      -8.211982727050781
+    ],
+    "max": [
+      7.867793083190918,
+      24.55765151977539,
+      8.005927085876465
+    ]
+  },
+  "size": [
+    15.681714534759521,
+    25.952170491218567,
+    16.217909812927246
+  ],
+  "mesh": {
+    "triangles": 44351,
+    "vertices": 75205,
+    "materials": 6,
+    "bytes": 3243416,
+    "sha256": "sha256:65b7ee5e98b2b24647fc4bf165399f3b315755a2af749ab97b45f53fe65ae314"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

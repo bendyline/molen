@@ -1,7 +1,7 @@
-# Forth Bridge, Scotland
+# Forth Bridge
 
-![Molen preview](preview.png)
+![The three tubular cantilevers and approach viaducts](detail-preview.webp)
 
-Three vermilion cantilever groups rise from masonry foundations, with deep triangulated arms carrying the railway between the approach viaducts. [Reference observations](reference-observations.json)
+The red cantilevers carry two rail tracks over the Firth of Forth. Twelve granite footings, two suspended trusses and the masonry approach viaducts use the mapped coastline and rail alignment. The eight rail heads meet their procedural continuations within one centimetre in the viewer. The adjoining Fife Circle Line follows the host terrain beyond the modeled crossing.
 
-The source generator rebuilds the master GLB. Four authored detail levels share material graphs with other structures. [Site controls](site-controls.json) · [Placement review](placement-report.json) · [Model review](qa.json)
+[Geographic controls](geographic-controls.json) · [Placement review](placement-report.json) · [Model review](qa.json)

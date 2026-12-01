@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stoclet_house_garden",
+  "kind": "static-structure",
+  "title": "Stoclet House Garden",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stoclet_house_garden",
+        "output": "assets/places/u1/u15/stoclet_house_garden/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:24df1d7d12fead64ef9840985147fb5a274f6842f07b0b21363fe14ff1fc9560"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stoclet_house_garden",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

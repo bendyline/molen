@@ -1,0 +1,50 @@
+{
+  "format": "parts@1",
+  "name": "mailbox",
+  "colors": { "post": "#8b5a2b", "metal": "#b8bec4", "flag": "#d23b2f", "dark": "#5d646b" },
+  "parts": [
+    { "id": "post", "shape": "box", "size": [0.1, 1.0, 0.1], "color": "post" },
+    { "id": "arm", "shape": "box", "size": [0.16, 0.04, 0.42], "color": "post", "on": "post" },
+    { "id": "box", "shape": "box", "size": [0.2, 0.14, 0.48], "color": "metal", "on": "arm" },
+    {
+      "id": "dome",
+      "shape": "cylinder",
+      "axis": "z",
+      "size": [0.2, 0.2, 0.48],
+      "color": "metal",
+      "on": "box",
+      "offset": [0, -0.1, 0]
+    },
+    {
+      "id": "door",
+      "shape": "box",
+      "size": [0.2, 0.22, 0.015],
+      "color": "dark",
+      "against": { "part": "box", "side": "front" }
+    },
+    {
+      "id": "handle",
+      "shape": "box",
+      "size": [0.05, 0.02, 0.03],
+      "color": "metal",
+      "against": { "part": "door", "side": "front" },
+      "offset": [0, 0.17, 0]
+    },
+    {
+      "id": "flag-pole",
+      "shape": "box",
+      "size": [0.015, 0.22, 0.02],
+      "color": "flag",
+      "against": { "part": "box", "side": "right" },
+      "offset": [0, 0.02, 0.12]
+    },
+    {
+      "id": "flag",
+      "shape": "box",
+      "size": [0.012, 0.08, 0.11],
+      "color": "flag",
+      "against": { "part": "flag-pole", "side": "back" },
+      "offset": [0, 0.14, 0]
+    }
+  ]
+}

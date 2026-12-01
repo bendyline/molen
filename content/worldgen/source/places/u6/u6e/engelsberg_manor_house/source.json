@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.engelsberg_manor_house",
+  "kind": "static-structure",
+  "title": "Herrgården Manor House, Engelsberg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.engelsberg_manor_house",
+        "output": "assets/places/u6/u6e/engelsberg_manor_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8aec1c1900f1542d185416622bb6a63589b4d4fcced8d3e5a259831f3731650d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "engelsberg_manor_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "herrgarden",
+        "path": "models/herrgarden.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

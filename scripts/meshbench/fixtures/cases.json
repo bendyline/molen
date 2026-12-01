@@ -1,0 +1,1769 @@
+{
+  "version": 1,
+  "families": [
+    { "id": "objects", "label": "Objects", "weight": 1 },
+    { "id": "buildings", "label": "Buildings", "weight": 1 },
+    { "id": "vehicles", "label": "Vehicles", "weight": 1 },
+    { "id": "organic", "label": "Plants, animals and figures", "weight": 1 },
+    { "id": "scenes", "label": "Small scenes", "weight": 1 },
+    { "id": "spec", "label": "Following a specification", "weight": 1 }
+  ],
+  "cases": [
+    {
+      "id": "dining-chair",
+      "family": "objects",
+      "tier": 1,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A wooden dining chair with four legs, a flat seat and a backrest made of vertical slats.",
+      "checklist": [
+        { "id": "legs", "feature": "Four legs that reach the ground", "importance": 3 },
+        { "id": "seat", "feature": "A flat seat at about knee height", "importance": 3 },
+        {
+          "id": "back",
+          "feature": "A backrest rising from the back edge of the seat",
+          "importance": 3
+        },
+        { "id": "slats", "feature": "Vertical slats in the backrest", "importance": 2 },
+        { "id": "wood", "feature": "Wooden colors", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "dining chair",
+        "choices": [
+          "dining chair",
+          "stool",
+          "bench",
+          "table",
+          "armchair",
+          "crib",
+          "ladder",
+          "easel"
+        ]
+      },
+      "lint": { "size": { "height": [0.75, 1.2] }, "symmetry": "x", "minColors": 1 }
+    },
+    {
+      "id": "desk-lamp",
+      "family": "objects",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "An adjustable desk lamp: a heavy round base, a two-part jointed arm, and a cone-shaped shade pointing down at the desk.",
+      "checklist": [
+        { "id": "base", "feature": "A round base", "importance": 3 },
+        {
+          "id": "arm",
+          "feature": "An arm of two segments with a joint between them",
+          "importance": 3
+        },
+        { "id": "shade", "feature": "A cone-shaped shade at the end of the arm", "importance": 3 },
+        { "id": "down", "feature": "The shade's opening points downward", "importance": 2 },
+        { "id": "bulb", "feature": "A bulb or light visible in the shade", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "desk lamp",
+        "choices": [
+          "desk lamp",
+          "floor lamp",
+          "microphone stand",
+          "crane",
+          "telescope",
+          "faucet",
+          "street light",
+          "metronome"
+        ]
+      },
+      "lint": { "size": { "height": [0.3, 0.95] } }
+    },
+    {
+      "id": "mailbox",
+      "family": "objects",
+      "tier": 1,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A rural mailbox: a rounded-top metal box on a wooden post, with a small red flag on its side.",
+      "checklist": [
+        { "id": "box", "feature": "A box with a rounded, arched top", "importance": 3 },
+        { "id": "post", "feature": "A wooden post holding it up", "importance": 3 },
+        { "id": "flag", "feature": "A red flag on the side of the box", "importance": 2 },
+        { "id": "door", "feature": "A door at the front end of the box", "importance": 2 },
+        { "id": "height", "feature": "The box at about chest height", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "mailbox",
+        "choices": [
+          "mailbox",
+          "signpost",
+          "parking meter",
+          "lantern post",
+          "bird feeder",
+          "trash can",
+          "water pump",
+          "fence post"
+        ]
+      },
+      "lint": { "size": { "height": [0.9, 1.6] } }
+    },
+    {
+      "id": "bookshelf",
+      "family": "objects",
+      "tier": 2,
+      "split": "test",
+      "tags": [],
+      "prompt": "A tall wooden bookshelf with five shelves, filled with books of different colors and heights, some of them leaning.",
+      "checklist": [
+        { "id": "frame", "feature": "A tall upright frame with sides and a top", "importance": 3 },
+        { "id": "shelves", "feature": "Five shelves", "importance": 2 },
+        { "id": "books", "feature": "Books standing on the shelves", "importance": 3 },
+        { "id": "varied", "feature": "Books in varied colors and heights", "importance": 2 },
+        { "id": "open", "feature": "An open front showing the books", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "bookshelf",
+        "choices": [
+          "bookshelf",
+          "wardrobe",
+          "filing cabinet",
+          "kitchen cupboard",
+          "display case",
+          "pantry",
+          "chest of drawers",
+          "radiator"
+        ]
+      },
+      "lint": { "size": { "height": [1.4, 2.5] }, "minColors": 3 }
+    },
+    {
+      "id": "grand-piano",
+      "family": "objects",
+      "tier": 3,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A black grand piano with its lid propped open, a row of white and black keys, three legs, pedals, and a bench in front of it.",
+      "checklist": [
+        { "id": "body", "feature": "A curved, wing-shaped body", "importance": 3 },
+        { "id": "lid", "feature": "The lid propped open on a stick", "importance": 2 },
+        { "id": "keys", "feature": "A keyboard with white and black keys", "importance": 3 },
+        { "id": "legs", "feature": "Three legs", "importance": 2 },
+        { "id": "pedals", "feature": "Pedals under the keyboard", "importance": 1 },
+        { "id": "bench", "feature": "A piano bench in front of the keyboard", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "grand piano",
+        "choices": [
+          "grand piano",
+          "harpsichord",
+          "upright piano",
+          "pool table",
+          "writing desk",
+          "pipe organ",
+          "coffin",
+          "drum kit"
+        ]
+      },
+      "lint": { "size": { "height": [0.9, 2.2], "length": [1.4, 3.4] }, "allowDark": true }
+    },
+    {
+      "id": "teapot",
+      "family": "objects",
+      "tier": 2,
+      "split": "test",
+      "tags": [],
+      "prompt": "A round ceramic teapot with a spout, a curved handle and a lid with a knob, sitting on a saucer.",
+      "checklist": [
+        { "id": "body", "feature": "A round body", "importance": 3 },
+        { "id": "spout", "feature": "A spout coming out of one side", "importance": 3 },
+        { "id": "handle", "feature": "A curved handle on the opposite side", "importance": 3 },
+        { "id": "lid", "feature": "A lid with a knob on top", "importance": 2 },
+        { "id": "saucer", "feature": "A saucer under it", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "teapot",
+        "choices": [
+          "teapot",
+          "watering can",
+          "kettle",
+          "vase",
+          "sugar bowl",
+          "coffee mug",
+          "gravy boat",
+          "lantern"
+        ]
+      },
+      "lint": { "size": { "height": [0.1, 0.45] }, "connected": "single" }
+    },
+    {
+      "id": "office-chair",
+      "family": "objects",
+      "tier": 3,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "An office swivel chair: a five-spoke base with caster wheels, a gas-lift column, a padded seat, armrests and a high mesh back.",
+      "checklist": [
+        { "id": "star", "feature": "A five-spoke star base", "importance": 3 },
+        { "id": "casters", "feature": "Small wheels at the end of the spokes", "importance": 2 },
+        { "id": "column", "feature": "A single central column", "importance": 2 },
+        { "id": "seat", "feature": "A padded seat", "importance": 3 },
+        { "id": "arms", "feature": "Armrests on both sides", "importance": 2 },
+        { "id": "back", "feature": "A tall backrest", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "office chair",
+        "choices": [
+          "office chair",
+          "bar stool",
+          "dining chair",
+          "wheelchair",
+          "recliner",
+          "sofa",
+          "coat stand",
+          "beach chair"
+        ]
+      },
+      "lint": { "size": { "height": [0.85, 1.45] } }
+    },
+    {
+      "id": "fire-hydrant",
+      "family": "objects",
+      "tier": 1,
+      "split": "test",
+      "tags": [],
+      "prompt": "A red fire hydrant with a domed cap, two side outlets and a larger outlet facing front.",
+      "checklist": [
+        { "id": "body", "feature": "An upright red body", "importance": 3 },
+        { "id": "cap", "feature": "A domed cap on top", "importance": 2 },
+        { "id": "sides", "feature": "Outlets on both sides", "importance": 2 },
+        { "id": "front", "feature": "A larger outlet facing front", "importance": 2 },
+        { "id": "flange", "feature": "A wider base flange", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "fire hydrant",
+        "choices": [
+          "fire hydrant",
+          "parking bollard",
+          "mailbox",
+          "water pump",
+          "gas canister",
+          "fire extinguisher",
+          "lamp post",
+          "trash can"
+        ]
+      },
+      "lint": { "size": { "height": [0.5, 1.2] }, "symmetry": "x" }
+    },
+    {
+      "id": "guitar",
+      "family": "objects",
+      "tier": 2,
+      "split": "test",
+      "tags": [],
+      "prompt": "An acoustic guitar standing upright on a guitar stand: an hourglass body with a round sound hole, a long neck, a headstock with tuning pegs, and six strings.",
+      "checklist": [
+        { "id": "body", "feature": "An hourglass-shaped body", "importance": 3 },
+        { "id": "hole", "feature": "A round sound hole", "importance": 2 },
+        { "id": "neck", "feature": "A long neck", "importance": 3 },
+        { "id": "head", "feature": "A headstock with tuning pegs", "importance": 2 },
+        { "id": "strings", "feature": "Strings along the neck", "importance": 1 },
+        { "id": "stand", "feature": "A stand holding it upright", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "acoustic guitar",
+        "choices": [
+          "acoustic guitar",
+          "violin",
+          "banjo",
+          "ukulele",
+          "cello",
+          "mandolin",
+          "tennis racket",
+          "lute"
+        ]
+      },
+      "lint": { "size": { "height": [0.85, 1.5] } }
+    },
+    {
+      "id": "red-barn",
+      "family": "buildings",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A red barn with a gambrel roof, large double doors at the front, a hayloft door above them, and white trim.",
+      "checklist": [
+        { "id": "red", "feature": "Red walls", "importance": 2 },
+        {
+          "id": "gambrel",
+          "feature": "A gambrel roof: two slopes on each side, steeper below",
+          "importance": 3
+        },
+        { "id": "doors", "feature": "Large double doors at the front", "importance": 3 },
+        { "id": "loft", "feature": "A hayloft door above the main doors", "importance": 2 },
+        { "id": "trim", "feature": "White trim on edges or doors", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "barn",
+        "choices": [
+          "barn",
+          "church",
+          "house",
+          "garage",
+          "warehouse",
+          "stable",
+          "schoolhouse",
+          "mill"
+        ]
+      },
+      "lint": { "size": { "height": [5, 18], "length": [8, 40] }, "symmetry": "x" }
+    },
+    {
+      "id": "lighthouse",
+      "family": "buildings",
+      "tier": 1,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A lighthouse on a rocky base: a tall tapering tower with red and white stripes, a lantern room with windows at the top, a gallery railing, and a domed cap.",
+      "checklist": [
+        { "id": "tower", "feature": "A tall, tapering round tower", "importance": 3 },
+        { "id": "stripes", "feature": "Red and white stripes", "importance": 2 },
+        { "id": "lantern", "feature": "A lantern room with windows at the top", "importance": 3 },
+        {
+          "id": "gallery",
+          "feature": "A gallery walkway with a railing below the lantern",
+          "importance": 2
+        },
+        { "id": "dome", "feature": "A domed cap", "importance": 1 },
+        { "id": "rocks", "feature": "A rocky base", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "lighthouse",
+        "choices": [
+          "lighthouse",
+          "water tower",
+          "chimney",
+          "silo",
+          "church steeple",
+          "rocket",
+          "observation tower",
+          "minaret"
+        ]
+      },
+      "lint": { "size": { "height": [10, 60] } }
+    },
+    {
+      "id": "suburban-house",
+      "family": "buildings",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A two-story suburban house with a pitched roof, a chimney, a front door under a small porch roof, and evenly spaced windows on both floors.",
+      "checklist": [
+        { "id": "stories", "feature": "Two stories", "importance": 3 },
+        { "id": "roof", "feature": "A pitched roof", "importance": 3 },
+        { "id": "chimney", "feature": "A chimney", "importance": 2 },
+        { "id": "door", "feature": "A front door", "importance": 3 },
+        { "id": "porch", "feature": "A small roof over the door", "importance": 1 },
+        { "id": "windows", "feature": "Windows on both floors", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "house",
+        "choices": [
+          "house",
+          "barn",
+          "school",
+          "apartment block",
+          "church",
+          "shop",
+          "garage",
+          "cabin"
+        ]
+      },
+      "lint": { "size": { "height": [6, 14] } }
+    },
+    {
+      "id": "pagoda",
+      "family": "buildings",
+      "tier": 3,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A five-tiered pagoda: square tiers that get smaller toward the top, each with a wide roof whose corners curve upward, and a tall spire on top.",
+      "checklist": [
+        { "id": "tiers", "feature": "Five tiers", "importance": 3 },
+        { "id": "taper", "feature": "Tiers get smaller toward the top", "importance": 2 },
+        { "id": "roofs", "feature": "A wide roof on each tier", "importance": 3 },
+        { "id": "curve", "feature": "Roof corners that curve upward", "importance": 1 },
+        { "id": "spire", "feature": "A spire on top", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "pagoda",
+        "choices": [
+          "pagoda",
+          "lighthouse",
+          "wedding cake",
+          "greek temple",
+          "castle tower",
+          "stupa",
+          "bell tower",
+          "christmas tree"
+        ]
+      },
+      "lint": { "size": { "height": [12, 70] }, "symmetry": "x" }
+    },
+    {
+      "id": "windmill",
+      "family": "buildings",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A Dutch windmill: a tapering octagonal tower, a cap on top, four large sails in an X shape on the front, and a wooden gallery around the middle.",
+      "checklist": [
+        { "id": "tower", "feature": "A tapering tower", "importance": 3 },
+        { "id": "sails", "feature": "Four sails in an X", "importance": 3 },
+        { "id": "front", "feature": "The sails mounted on the front of the cap", "importance": 2 },
+        { "id": "cap", "feature": "A cap on top of the tower", "importance": 1 },
+        { "id": "gallery", "feature": "A gallery around the tower", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "windmill",
+        "choices": [
+          "windmill",
+          "wind turbine",
+          "lighthouse",
+          "water tower",
+          "clock tower",
+          "silo",
+          "ferris wheel",
+          "electric fan"
+        ]
+      },
+      "lint": { "size": { "height": [10, 45] } }
+    },
+    {
+      "id": "castle-gatehouse",
+      "family": "buildings",
+      "tier": 3,
+      "split": "test",
+      "tags": [],
+      "prompt": "A stone castle gatehouse: two round towers with crenellated tops on either side of an arched gateway, a raised portcullis, and a wall walk between the towers.",
+      "checklist": [
+        { "id": "towers", "feature": "Two round towers", "importance": 3 },
+        { "id": "crenels", "feature": "Crenellations along the tops", "importance": 3 },
+        { "id": "gate", "feature": "An arched gateway between the towers", "importance": 3 },
+        { "id": "portcullis", "feature": "A portcullis in the gateway", "importance": 1 },
+        { "id": "walk", "feature": "A wall walk joining the towers", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "castle gatehouse",
+        "choices": [
+          "castle gatehouse",
+          "church",
+          "prison",
+          "palace",
+          "lighthouse",
+          "city wall",
+          "bridge",
+          "cathedral"
+        ]
+      },
+      "lint": { "size": { "height": [8, 40] }, "symmetry": "x" }
+    },
+    {
+      "id": "gas-station",
+      "family": "buildings",
+      "tier": 2,
+      "split": "test",
+      "tags": [],
+      "prompt": "A small gas station: a flat canopy on four pillars over two fuel pumps, and a small shop building behind it with a glass front.",
+      "checklist": [
+        { "id": "canopy", "feature": "A flat canopy roof on pillars", "importance": 3 },
+        { "id": "pumps", "feature": "Two fuel pumps under the canopy", "importance": 3 },
+        { "id": "shop", "feature": "A small shop building", "importance": 2 },
+        { "id": "glass", "feature": "A glass shop front", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "gas station",
+        "choices": [
+          "gas station",
+          "bus stop",
+          "car wash",
+          "drive-through restaurant",
+          "toll booth",
+          "carport",
+          "market stall",
+          "train platform"
+        ]
+      },
+      "lint": { "size": { "height": [3.5, 9] } }
+    },
+    {
+      "id": "space-needle",
+      "family": "buildings",
+      "tier": 3,
+      "split": "test",
+      "tags": [],
+      "prompt": "The Space Needle in Seattle: a tall slender tower of curved legs that pinch in at a waist, a flying-saucer-shaped observation deck near the top, and a spire.",
+      "checklist": [
+        { "id": "tower", "feature": "A tall, slender tower", "importance": 3 },
+        {
+          "id": "waist",
+          "feature": "Legs that narrow at a waist and flare out again",
+          "importance": 2
+        },
+        { "id": "saucer", "feature": "A saucer-shaped deck near the top", "importance": 3 },
+        { "id": "spire", "feature": "A spire on top", "importance": 2 },
+        { "id": "base", "feature": "A wide footing on the ground", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "Space Needle",
+        "choices": [
+          "Space Needle",
+          "Eiffel Tower",
+          "CN Tower",
+          "water tower",
+          "Tokyo Tower",
+          "lighthouse",
+          "radio mast",
+          "Stratosphere Tower"
+        ]
+      },
+      "lint": { "size": { "height": [90, 230] } }
+    },
+    {
+      "id": "greenhouse",
+      "family": "buildings",
+      "tier": 1,
+      "split": "test",
+      "tags": [],
+      "prompt": "A small garden greenhouse: a glass box with a pitched glass roof, a thin white frame, and a door at the front.",
+      "checklist": [
+        {
+          "id": "glass",
+          "feature": "Walls and roof of glass (pale or see-through)",
+          "importance": 3
+        },
+        { "id": "roof", "feature": "A pitched roof", "importance": 2 },
+        { "id": "frame", "feature": "A thin frame", "importance": 2 },
+        { "id": "door", "feature": "A door at the front", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "greenhouse",
+        "choices": [
+          "greenhouse",
+          "garden shed",
+          "gazebo",
+          "phone booth",
+          "bus shelter",
+          "chicken coop",
+          "kiosk",
+          "carport"
+        ]
+      },
+      "lint": { "size": { "height": [1.8, 4.5] } }
+    },
+    {
+      "id": "pickup-truck",
+      "family": "vehicles",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A pickup truck: a two-door cab, an open cargo bed at the back, four wheels, headlights and a front grille.",
+      "checklist": [
+        { "id": "wheels", "feature": "Four wheels", "importance": 3 },
+        { "id": "cab", "feature": "A cab with windows", "importance": 3 },
+        { "id": "bed", "feature": "An open cargo bed behind the cab", "importance": 3 },
+        { "id": "front", "feature": "Headlights and a grille at the front", "importance": 2 },
+        { "id": "stance", "feature": "The body sits above the wheels", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "pickup truck",
+        "choices": [
+          "pickup truck",
+          "van",
+          "sedan",
+          "SUV",
+          "delivery truck",
+          "jeep",
+          "tow truck",
+          "tractor"
+        ]
+      },
+      "lint": { "longAxis": "z", "size": { "length": [4.3, 6.8] }, "symmetry": "x" }
+    },
+    {
+      "id": "steam-locomotive",
+      "family": "vehicles",
+      "tier": 3,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A steam locomotive: a long cylindrical boiler, a smokestack at the front, a driver's cab at the back, a cowcatcher, and six large driving wheels with connecting rods.",
+      "checklist": [
+        { "id": "boiler", "feature": "A long horizontal boiler", "importance": 3 },
+        { "id": "stack", "feature": "A smokestack at the front", "importance": 3 },
+        { "id": "cab", "feature": "A cab at the back", "importance": 2 },
+        { "id": "wheels", "feature": "Six large wheels", "importance": 2 },
+        { "id": "cowcatcher", "feature": "A cowcatcher at the front", "importance": 1 },
+        { "id": "rods", "feature": "Connecting rods on the wheels", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "steam locomotive",
+        "choices": [
+          "steam locomotive",
+          "diesel locomotive",
+          "tram",
+          "fire engine",
+          "tractor",
+          "bus",
+          "tanker truck",
+          "submarine"
+        ]
+      },
+      "lint": { "longAxis": "z", "size": { "length": [7, 26] } }
+    },
+    {
+      "id": "sailboat",
+      "family": "vehicles",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A sailboat: a pointed hull, one tall mast with a triangular mainsail and a jib in front of it, and a small cabin on deck.",
+      "checklist": [
+        { "id": "hull", "feature": "A pointed hull", "importance": 3 },
+        { "id": "mast", "feature": "A tall mast", "importance": 3 },
+        { "id": "main", "feature": "A triangular mainsail", "importance": 3 },
+        { "id": "jib", "feature": "A jib in front of the mast", "importance": 2 },
+        { "id": "cabin", "feature": "A cabin on deck", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "sailboat",
+        "choices": [
+          "sailboat",
+          "rowboat",
+          "motorboat",
+          "canoe",
+          "pirate ship",
+          "kayak",
+          "windsurf board",
+          "ferry"
+        ]
+      },
+      "lint": { "longAxis": "z", "ground": "any", "size": { "length": [5, 20] } }
+    },
+    {
+      "id": "biplane",
+      "family": "vehicles",
+      "tier": 3,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A biplane: two stacked wings joined by struts, a propeller at the nose, an open cockpit, a tail with a fin and stabilizers, and fixed landing wheels.",
+      "checklist": [
+        { "id": "wings", "feature": "Two stacked wings", "importance": 3 },
+        { "id": "struts", "feature": "Struts between the wings", "importance": 2 },
+        { "id": "prop", "feature": "A propeller at the nose", "importance": 3 },
+        { "id": "cockpit", "feature": "An open cockpit", "importance": 1 },
+        { "id": "tail", "feature": "A tail fin and horizontal stabilizers", "importance": 2 },
+        { "id": "gear", "feature": "Landing wheels", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "biplane",
+        "choices": [
+          "biplane",
+          "jet airliner",
+          "helicopter",
+          "glider",
+          "fighter jet",
+          "drone",
+          "hot air balloon",
+          "rocket"
+        ]
+      },
+      "lint": { "longAxis": "z", "symmetry": "x", "size": { "length": [4.5, 11] } }
+    },
+    {
+      "id": "city-bus",
+      "family": "vehicles",
+      "tier": 1,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A city bus: a long boxy body, a row of side windows, doors on the right side, wheels, and a destination sign above the windshield.",
+      "checklist": [
+        { "id": "body", "feature": "A long boxy body", "importance": 3 },
+        { "id": "windows", "feature": "A row of side windows", "importance": 3 },
+        { "id": "doors", "feature": "Doors on one side", "importance": 2 },
+        { "id": "wheels", "feature": "Wheels", "importance": 2 },
+        { "id": "sign", "feature": "A destination sign at the top front", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "city bus",
+        "choices": [
+          "city bus",
+          "tram",
+          "delivery truck",
+          "RV",
+          "train carriage",
+          "minivan",
+          "ambulance",
+          "food truck"
+        ]
+      },
+      "lint": { "longAxis": "z", "size": { "length": [8, 16] } }
+    },
+    {
+      "id": "bicycle",
+      "family": "vehicles",
+      "tier": 2,
+      "split": "test",
+      "tags": [],
+      "prompt": "A bicycle: two thin spoked wheels, a diamond frame, handlebars, a saddle, pedals and a chain.",
+      "checklist": [
+        { "id": "wheels", "feature": "Two wheels", "importance": 3 },
+        { "id": "frame", "feature": "A diamond-shaped frame between the wheels", "importance": 3 },
+        { "id": "bars", "feature": "Handlebars at the front", "importance": 2 },
+        { "id": "saddle", "feature": "A saddle", "importance": 2 },
+        { "id": "pedals", "feature": "Pedals", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "bicycle",
+        "choices": [
+          "bicycle",
+          "motorcycle",
+          "kick scooter",
+          "wheelchair",
+          "unicycle",
+          "tricycle",
+          "skateboard",
+          "moped"
+        ]
+      },
+      "lint": { "longAxis": "z", "size": { "length": [1.4, 2.2] } }
+    },
+    {
+      "id": "fire-truck",
+      "family": "vehicles",
+      "tier": 3,
+      "split": "test",
+      "tags": [],
+      "prompt": "A fire truck: a red cab with windows, a long body with equipment lockers, an extending ladder on top, warning lights on the roof, and six wheels.",
+      "checklist": [
+        { "id": "red", "feature": "A red body", "importance": 2 },
+        { "id": "cab", "feature": "A cab at the front with windows", "importance": 2 },
+        { "id": "ladder", "feature": "A ladder on top", "importance": 3 },
+        { "id": "lights", "feature": "Lights on the cab roof", "importance": 1 },
+        { "id": "wheels", "feature": "Six wheels", "importance": 2 },
+        { "id": "lockers", "feature": "Lockers along the sides", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "fire truck",
+        "choices": [
+          "fire truck",
+          "ambulance",
+          "tow truck",
+          "garbage truck",
+          "school bus",
+          "crane truck",
+          "police car",
+          "dump truck"
+        ]
+      },
+      "lint": { "longAxis": "z", "size": { "length": [6.5, 14] } }
+    },
+    {
+      "id": "helicopter",
+      "family": "vehicles",
+      "tier": 2,
+      "split": "test",
+      "tags": [],
+      "prompt": "A helicopter: a rounded cabin with a large windshield, a long tail boom with a small tail rotor, a four-blade main rotor on top, and landing skids.",
+      "checklist": [
+        { "id": "cabin", "feature": "A rounded cabin with a windshield", "importance": 3 },
+        { "id": "rotor", "feature": "A main rotor on top", "importance": 3 },
+        { "id": "boom", "feature": "A long tail boom", "importance": 2 },
+        { "id": "tailrotor", "feature": "A tail rotor", "importance": 2 },
+        { "id": "skids", "feature": "Landing skids", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "helicopter",
+        "choices": [
+          "helicopter",
+          "airplane",
+          "drone",
+          "submarine",
+          "glider",
+          "blimp",
+          "jet ski",
+          "hovercraft"
+        ]
+      },
+      "lint": { "longAxis": "z", "size": { "length": [7, 18] } }
+    },
+    {
+      "id": "rowboat",
+      "family": "vehicles",
+      "tier": 1,
+      "split": "test",
+      "tags": [],
+      "prompt": "A wooden rowboat with two oars resting in oarlocks and two bench seats.",
+      "checklist": [
+        { "id": "hull", "feature": "A wooden boat hull", "importance": 3 },
+        { "id": "bow", "feature": "A pointed bow", "importance": 1 },
+        { "id": "oars", "feature": "Two oars", "importance": 3 },
+        { "id": "benches", "feature": "Bench seats inside", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "rowboat",
+        "choices": ["rowboat", "canoe", "sailboat", "kayak", "raft", "gondola", "bathtub", "sled"]
+      },
+      "lint": { "longAxis": "z", "ground": "any", "size": { "length": [2.4, 6] } }
+    },
+    {
+      "id": "oak-tree",
+      "family": "organic",
+      "tier": 1,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A broad oak tree: a thick trunk that splits into several branches and a wide, rounded, leafy crown.",
+      "checklist": [
+        { "id": "trunk", "feature": "A thick trunk", "importance": 3 },
+        { "id": "branches", "feature": "Branches splitting from the trunk", "importance": 2 },
+        { "id": "crown", "feature": "A wide, rounded crown of leaves", "importance": 3 },
+        { "id": "colors", "feature": "Green leaves and a brown trunk", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "oak tree",
+        "choices": [
+          "oak tree",
+          "pine tree",
+          "palm tree",
+          "bush",
+          "mushroom",
+          "cloud",
+          "broccoli",
+          "cactus"
+        ]
+      },
+      "lint": { "size": { "height": [5, 30] } }
+    },
+    {
+      "id": "cactus",
+      "family": "organic",
+      "tier": 1,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A saguaro cactus in the desert: a tall green column with two arms that bend upward, a pink flower on top, standing on sand with a few rocks.",
+      "checklist": [
+        { "id": "column", "feature": "A tall column", "importance": 3 },
+        { "id": "arms", "feature": "Two arms bending upward", "importance": 3 },
+        { "id": "green", "feature": "Green color", "importance": 2 },
+        { "id": "flower", "feature": "A flower on top", "importance": 1 },
+        { "id": "sand", "feature": "Sandy ground with rocks", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "saguaro cactus",
+        "choices": [
+          "saguaro cactus",
+          "palm tree",
+          "candelabra",
+          "totem pole",
+          "prickly pear",
+          "tree stump",
+          "kelp",
+          "coat rack"
+        ]
+      },
+      "lint": { "size": { "height": [2.5, 16] } }
+    },
+    {
+      "id": "snowman",
+      "family": "organic",
+      "tier": 1,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A snowman: three stacked snowballs getting smaller toward the top, coal eyes, a carrot nose, stick arms, a top hat and a scarf.",
+      "checklist": [
+        {
+          "id": "balls",
+          "feature": "Three stacked balls, smaller toward the top",
+          "importance": 3
+        },
+        { "id": "nose", "feature": "A carrot nose", "importance": 2 },
+        { "id": "eyes", "feature": "Eyes", "importance": 1 },
+        { "id": "arms", "feature": "Stick arms", "importance": 2 },
+        { "id": "hat", "feature": "A top hat", "importance": 2 },
+        { "id": "scarf", "feature": "A scarf", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "snowman",
+        "choices": [
+          "snowman",
+          "scarecrow",
+          "gingerbread man",
+          "chess pawn",
+          "lighthouse",
+          "doll",
+          "lamp",
+          "totem pole"
+        ]
+      },
+      "lint": { "size": { "height": [1.1, 2.6] } }
+    },
+    {
+      "id": "dog",
+      "family": "organic",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A stylized standing dog, like a beagle: a body on four legs, a head with floppy ears and a snout, and a tail pointing up.",
+      "checklist": [
+        { "id": "body", "feature": "A body on four legs", "importance": 3 },
+        { "id": "head", "feature": "A head with a snout", "importance": 3 },
+        { "id": "ears", "feature": "Floppy ears", "importance": 2 },
+        { "id": "tail", "feature": "A tail pointing up", "importance": 1 },
+        { "id": "dog", "feature": "Proportions of a dog, not a horse or a cat", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "dog",
+        "choices": ["dog", "cat", "horse", "cow", "sheep", "fox", "pig", "deer"]
+      },
+      "lint": { "size": { "height": [0.35, 1.0] }, "longAxis": "z", "symmetry": "x" }
+    },
+    {
+      "id": "mushroom-cluster",
+      "family": "organic",
+      "tier": 2,
+      "split": "test",
+      "tags": [],
+      "prompt": "A cluster of five red-capped mushrooms with white spots and white stems, in different sizes, growing from a mossy log.",
+      "checklist": [
+        { "id": "five", "feature": "Five mushrooms", "importance": 2 },
+        { "id": "caps", "feature": "Red caps with white spots", "importance": 3 },
+        { "id": "stems", "feature": "White stems", "importance": 2 },
+        { "id": "sizes", "feature": "Mushrooms of different sizes", "importance": 1 },
+        { "id": "log", "feature": "A mossy log they grow from", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "mushrooms",
+        "choices": [
+          "mushrooms",
+          "umbrellas",
+          "lamps",
+          "jellyfish",
+          "flowers",
+          "parasols",
+          "side tables",
+          "buttons"
+        ]
+      },
+      "lint": {}
+    },
+    {
+      "id": "palm-island",
+      "family": "organic",
+      "tier": 3,
+      "split": "test",
+      "tags": [],
+      "prompt": "A small tropical island: a sandy mound in blue water with two leaning palm trees, coconuts under the fronds, and a few rocks.",
+      "checklist": [
+        { "id": "sand", "feature": "A sandy mound", "importance": 2 },
+        { "id": "water", "feature": "Blue water around it", "importance": 2 },
+        { "id": "palms", "feature": "Two palm trees", "importance": 3 },
+        { "id": "lean", "feature": "Leaning, curved trunks", "importance": 1 },
+        {
+          "id": "fronds",
+          "feature": "Fronds spreading from the top of each trunk",
+          "importance": 2
+        },
+        { "id": "coconuts", "feature": "Coconuts", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "tropical island",
+        "choices": [
+          "tropical island",
+          "desert oasis",
+          "volcano",
+          "pine forest",
+          "beach umbrella",
+          "mountain",
+          "swamp",
+          "golf course"
+        ]
+      },
+      "lint": { "ground": "any", "connected": "any" }
+    },
+    {
+      "id": "sunflower-pot",
+      "family": "organic",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A sunflower in a terracotta flower pot: a tall stem with two leaves and a big flower head with yellow petals around a brown center.",
+      "checklist": [
+        { "id": "pot", "feature": "A terracotta pot", "importance": 2 },
+        { "id": "stem", "feature": "A tall green stem", "importance": 2 },
+        { "id": "leaves", "feature": "Leaves on the stem", "importance": 1 },
+        { "id": "head", "feature": "A big flower head", "importance": 3 },
+        { "id": "petals", "feature": "Yellow petals around a brown center", "importance": 3 }
+      ],
+      "identify": {
+        "answer": "sunflower",
+        "choices": [
+          "sunflower",
+          "daisy",
+          "tulip",
+          "cactus",
+          "lollipop",
+          "desk lamp",
+          "street light",
+          "dandelion"
+        ]
+      },
+      "lint": { "size": { "height": [0.5, 3] } }
+    },
+    {
+      "id": "park-corner",
+      "family": "scenes",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A park corner: a wooden bench facing a path, a street lamp beside it, a trash can, and two trees behind it on a patch of grass.",
+      "checklist": [
+        { "id": "bench", "feature": "A bench", "importance": 3 },
+        { "id": "lamp", "feature": "A street lamp", "importance": 2 },
+        { "id": "can", "feature": "A trash can", "importance": 2 },
+        { "id": "trees", "feature": "Two trees", "importance": 2 },
+        { "id": "ground", "feature": "Grass and a path", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "park",
+        "choices": [
+          "park",
+          "playground",
+          "vegetable garden",
+          "campsite",
+          "farmyard",
+          "cemetery",
+          "golf course",
+          "schoolyard"
+        ]
+      },
+      "lint": {}
+    },
+    {
+      "id": "market-stall",
+      "family": "scenes",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A fruit market stall: a wooden counter under a striped awning on four poles, with crates of apples, oranges and bananas on the counter.",
+      "checklist": [
+        { "id": "counter", "feature": "A counter", "importance": 2 },
+        { "id": "awning", "feature": "A striped awning", "importance": 3 },
+        { "id": "poles", "feature": "Poles holding up the awning", "importance": 2 },
+        { "id": "crates", "feature": "Crates of fruit", "importance": 3 },
+        { "id": "fruit", "feature": "Several kinds of fruit in different colors", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "market stall",
+        "choices": [
+          "market stall",
+          "kiosk",
+          "bus stop",
+          "camping tent",
+          "food truck",
+          "ticket booth",
+          "lemonade stand",
+          "carousel"
+        ]
+      },
+      "lint": { "minColors": 4 }
+    },
+    {
+      "id": "campsite",
+      "family": "scenes",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A campsite: a triangular tent, a campfire ring of stones with logs in it, two folding chairs facing the fire, and a cooler.",
+      "checklist": [
+        { "id": "tent", "feature": "A triangular tent", "importance": 3 },
+        { "id": "ring", "feature": "A ring of stones", "importance": 2 },
+        { "id": "logs", "feature": "Logs or fire inside the ring", "importance": 2 },
+        { "id": "chairs", "feature": "Two chairs facing the fire", "importance": 2 },
+        { "id": "cooler", "feature": "A cooler", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "campsite",
+        "choices": [
+          "campsite",
+          "picnic",
+          "backyard",
+          "beach",
+          "market",
+          "fishing spot",
+          "playground",
+          "farm"
+        ]
+      },
+      "lint": {}
+    },
+    {
+      "id": "desk-setup",
+      "family": "scenes",
+      "tier": 3,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A home office desk: a desk with a computer monitor, keyboard and mouse, a desk lamp, a mug, a stack of books, and an office chair pushed in.",
+      "checklist": [
+        { "id": "desk", "feature": "A desk", "importance": 3 },
+        { "id": "monitor", "feature": "A monitor on the desk", "importance": 3 },
+        { "id": "input", "feature": "A keyboard and a mouse", "importance": 2 },
+        { "id": "lamp", "feature": "A lamp", "importance": 1 },
+        { "id": "mug", "feature": "A mug", "importance": 1 },
+        { "id": "books", "feature": "A stack of books", "importance": 1 },
+        { "id": "chair", "feature": "A chair at the desk", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "home office",
+        "choices": [
+          "home office",
+          "kitchen",
+          "classroom",
+          "library",
+          "bedroom",
+          "reception desk",
+          "workshop",
+          "cafe"
+        ]
+      },
+      "lint": {}
+    },
+    {
+      "id": "playground",
+      "family": "scenes",
+      "tier": 3,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A playground: a swing set with two swings, a slide with a ladder, a sandbox, and a seesaw, on a rubber-tiled ground.",
+      "checklist": [
+        { "id": "swings", "feature": "A swing set with two swings", "importance": 3 },
+        { "id": "slide", "feature": "A slide with a ladder", "importance": 3 },
+        { "id": "sandbox", "feature": "A sandbox", "importance": 2 },
+        { "id": "seesaw", "feature": "A seesaw", "importance": 2 },
+        { "id": "ground", "feature": "A ground surface", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "playground",
+        "choices": [
+          "playground",
+          "gym",
+          "construction site",
+          "park",
+          "sports field",
+          "backyard",
+          "carnival",
+          "schoolyard"
+        ]
+      },
+      "lint": { "connected": "any" }
+    },
+    {
+      "id": "kitchen-table",
+      "family": "scenes",
+      "tier": 1,
+      "split": "test",
+      "tags": [],
+      "prompt": "A kitchen table set for breakfast: a round table with two chairs, two plates, two cups, a bowl of fruit, and a vase of flowers in the middle.",
+      "checklist": [
+        { "id": "table", "feature": "A round table", "importance": 3 },
+        { "id": "chairs", "feature": "Two chairs", "importance": 2 },
+        { "id": "settings", "feature": "Plates and cups for two", "importance": 2 },
+        { "id": "fruit", "feature": "A bowl of fruit", "importance": 1 },
+        { "id": "vase", "feature": "A vase of flowers in the center", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "breakfast table",
+        "choices": [
+          "breakfast table",
+          "office desk",
+          "picnic",
+          "restaurant counter",
+          "bar",
+          "coffee table",
+          "workbench",
+          "altar"
+        ]
+      },
+      "lint": {}
+    },
+    {
+      "id": "bus-stop",
+      "family": "scenes",
+      "tier": 2,
+      "split": "test",
+      "tags": [],
+      "prompt": "A bus stop: a glass shelter with a bench inside, a bus stop sign on a pole, a timetable board, and a curb in front.",
+      "checklist": [
+        { "id": "shelter", "feature": "A shelter with a roof", "importance": 3 },
+        { "id": "glass", "feature": "Glass panels", "importance": 2 },
+        { "id": "bench", "feature": "A bench inside", "importance": 2 },
+        { "id": "sign", "feature": "A bus stop sign on a pole", "importance": 2 },
+        { "id": "curb", "feature": "A curb", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "bus stop",
+        "choices": [
+          "bus stop",
+          "phone booth",
+          "ticket booth",
+          "greenhouse",
+          "newsstand",
+          "kiosk",
+          "carport",
+          "gazebo"
+        ]
+      },
+      "lint": {}
+    },
+    {
+      "id": "staircase-8",
+      "family": "spec",
+      "tier": 1,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A straight concrete staircase with exactly 8 steps, each 0.18 m high and 0.28 m deep, 1.2 m wide, with a metal handrail on its right side.",
+      "checklist": [
+        { "id": "eight", "feature": "Exactly 8 steps", "importance": 3 },
+        { "id": "even", "feature": "Evenly sized steps", "importance": 2 },
+        { "id": "rail", "feature": "A handrail on one side", "importance": 2 },
+        {
+          "id": "rise",
+          "feature": "A total rise of about 1.4 m, about as long as it is tall times 1.5",
+          "importance": 2
+        }
+      ],
+      "identify": {
+        "answer": "staircase",
+        "choices": [
+          "staircase",
+          "ladder",
+          "ramp",
+          "bookshelf",
+          "bleachers",
+          "escalator",
+          "pyramid",
+          "chest of drawers"
+        ]
+      },
+      "lint": { "size": { "width": [1.1, 1.7] } }
+    },
+    {
+      "id": "table-dims",
+      "family": "spec",
+      "tier": 1,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A rectangular table exactly 1.8 m long along X, 0.9 m wide and 0.75 m tall, with four square legs 0.08 m thick set 0.1 m in from each corner.",
+      "checklist": [
+        { "id": "top", "feature": "A rectangular top", "importance": 2 },
+        { "id": "legs", "feature": "Four square legs", "importance": 3 },
+        { "id": "inset", "feature": "Legs set in from the corners", "importance": 1 },
+        {
+          "id": "proportions",
+          "feature": "Proportions of 1.8 × 0.9 × 0.75 m: twice as long as wide, under half as tall as long",
+          "importance": 3
+        }
+      ],
+      "identify": {
+        "answer": "table",
+        "choices": [
+          "table",
+          "bench",
+          "bed",
+          "desk with drawers",
+          "stool",
+          "cabinet",
+          "shelf",
+          "sawhorse"
+        ]
+      },
+      "lint": {
+        "size": { "width": [1.75, 1.85], "depth": [0.87, 0.93], "height": [0.73, 0.77] },
+        "symmetry": "x",
+        "minColors": 1
+      }
+    },
+    {
+      "id": "tower-5-floors",
+      "family": "spec",
+      "tier": 2,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "An office tower with exactly 5 floors, each 4 m tall, on a 20 × 20 m footprint, with a ribbon of windows around every floor and a water tank on the roof.",
+      "checklist": [
+        { "id": "five", "feature": "Exactly 5 floors", "importance": 3 },
+        { "id": "windows", "feature": "Windows around every floor", "importance": 2 },
+        { "id": "height", "feature": "A body about as tall as it is wide", "importance": 2 },
+        { "id": "square", "feature": "A square footprint", "importance": 1 },
+        { "id": "tank", "feature": "A water tank on the roof", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "office building",
+        "choices": [
+          "office building",
+          "apartment block",
+          "parking garage",
+          "school",
+          "hotel",
+          "hospital",
+          "warehouse",
+          "shopping mall"
+        ]
+      },
+      "lint": { "size": { "width": [18, 23], "depth": [18, 23], "height": [19, 30] } }
+    },
+    {
+      "id": "fence-12",
+      "family": "spec",
+      "tier": 1,
+      "split": "test",
+      "tags": ["grid", "explore"],
+      "prompt": "A white picket fence with exactly 12 pointed pickets between two taller square posts, joined by two horizontal rails.",
+      "checklist": [
+        { "id": "twelve", "feature": "Exactly 12 pickets", "importance": 3 },
+        { "id": "points", "feature": "Pointed picket tops", "importance": 2 },
+        { "id": "posts", "feature": "Two taller posts at the ends", "importance": 2 },
+        { "id": "rails", "feature": "Two horizontal rails", "importance": 2 },
+        { "id": "white", "feature": "White", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "picket fence",
+        "choices": [
+          "picket fence",
+          "garden gate",
+          "hair comb",
+          "bookshelf",
+          "piano keyboard",
+          "balcony railing",
+          "crib",
+          "footbridge"
+        ]
+      },
+      "lint": { "minColors": 1 }
+    },
+    {
+      "id": "color-blocks",
+      "family": "spec",
+      "tier": 1,
+      "split": "test",
+      "tags": [],
+      "prompt": "A stack of exactly four cubes, each 0.5 m on a side: red on the bottom, then green, then blue, then yellow on top, each turned 45 degrees from the one below.",
+      "checklist": [
+        { "id": "four", "feature": "Four cubes stacked vertically", "importance": 3 },
+        {
+          "id": "order",
+          "feature": "Colors in order from the bottom: red, green, blue, yellow",
+          "importance": 3
+        },
+        {
+          "id": "turned",
+          "feature": "Each cube turned 45 degrees from the one below",
+          "importance": 2
+        },
+        { "id": "same", "feature": "Cubes of the same size", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "stack of colored cubes",
+        "choices": [
+          "stack of colored cubes",
+          "traffic light",
+          "totem pole",
+          "layer cake",
+          "stack of books",
+          "spinning top",
+          "puzzle cube",
+          "chimney"
+        ]
+      },
+      "lint": { "size": { "height": [1.9, 2.1] }, "minColors": 4, "connected": "single" }
+    },
+    {
+      "id": "bridge-3-arches",
+      "family": "spec",
+      "tier": 3,
+      "split": "test",
+      "tags": ["grid"],
+      "prompt": "A stone arch bridge with exactly three semicircular arches of equal size spanning a river, a flat deck with low parapet walls on both sides, about 30 m long in total.",
+      "checklist": [
+        { "id": "three", "feature": "Exactly three arches", "importance": 3 },
+        { "id": "round", "feature": "Arches that are semicircular and equal", "importance": 2 },
+        { "id": "deck", "feature": "A flat deck on top", "importance": 2 },
+        { "id": "parapets", "feature": "Parapet walls on both sides", "importance": 2 },
+        { "id": "length", "feature": "About 30 m long", "importance": 1 },
+        { "id": "river", "feature": "A river under it", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "arch bridge",
+        "choices": [
+          "arch bridge",
+          "suspension bridge",
+          "castle wall",
+          "tunnel entrance",
+          "dam",
+          "colonnade",
+          "train station",
+          "city gate"
+        ]
+      },
+      "lint": { "size": { "length": [24, 38] }, "ground": "any" }
+    },
+    {
+      "id": "clock-12",
+      "family": "spec",
+      "tier": 2,
+      "split": "test",
+      "tags": [],
+      "prompt": "A round wall clock 0.4 m across standing on a small stand: a white face, exactly 12 hour marks, hour and minute hands showing 3 o'clock, and a black rim.",
+      "checklist": [
+        { "id": "face", "feature": "A round white face", "importance": 2 },
+        { "id": "marks", "feature": "Exactly 12 hour marks", "importance": 3 },
+        { "id": "hands", "feature": "Two hands", "importance": 2 },
+        { "id": "three", "feature": "The hands showing 3 o'clock", "importance": 2 },
+        { "id": "rim", "feature": "A rim around the face", "importance": 1 },
+        { "id": "stand", "feature": "A stand", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "clock",
+        "choices": [
+          "clock",
+          "compass",
+          "dinner plate",
+          "steering wheel",
+          "speedometer",
+          "mirror",
+          "dartboard",
+          "pie chart"
+        ]
+      },
+      "lint": { "size": { "height": [0.35, 0.75] } }
+    },
+    {
+      "id": "dev-stool",
+      "family": "objects",
+      "tier": 1,
+      "split": "dev",
+      "tags": [],
+      "prompt": "A three-legged wooden stool with a round seat and a ring of rungs joining the legs.",
+      "checklist": [
+        { "id": "seat", "feature": "A round seat", "importance": 3 },
+        { "id": "legs", "feature": "Three legs", "importance": 3 },
+        { "id": "rungs", "feature": "Rungs joining the legs", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "stool",
+        "choices": [
+          "stool",
+          "dining chair",
+          "side table",
+          "plant stand",
+          "drum",
+          "tripod",
+          "bench",
+          "bar table"
+        ]
+      },
+      "lint": { "size": { "height": [0.4, 0.9] } }
+    },
+    {
+      "id": "dev-coat-rack",
+      "family": "objects",
+      "tier": 2,
+      "split": "dev",
+      "tags": [],
+      "prompt": "A standing coat rack: a pole on a cross-shaped base with six hooks near the top, and a hat and a coat hanging on it.",
+      "checklist": [
+        { "id": "pole", "feature": "A tall pole", "importance": 3 },
+        { "id": "base", "feature": "A cross-shaped base", "importance": 2 },
+        { "id": "hooks", "feature": "Hooks near the top", "importance": 2 },
+        { "id": "clothes", "feature": "A hat and a coat hanging on it", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "coat rack",
+        "choices": [
+          "coat rack",
+          "floor lamp",
+          "scarecrow",
+          "street sign",
+          "flagpole",
+          "hat stand mannequin",
+          "cactus",
+          "antenna"
+        ]
+      },
+      "lint": { "size": { "height": [1.5, 2.2] } }
+    },
+    {
+      "id": "dev-log-cabin",
+      "family": "buildings",
+      "tier": 2,
+      "split": "dev",
+      "tags": [],
+      "prompt": "A small log cabin with walls of stacked logs, a stone chimney on one side, a covered front porch and a pitched roof.",
+      "checklist": [
+        { "id": "logs", "feature": "Walls of stacked logs", "importance": 3 },
+        { "id": "chimney", "feature": "A stone chimney on one side", "importance": 2 },
+        { "id": "porch", "feature": "A covered front porch", "importance": 2 },
+        { "id": "roof", "feature": "A pitched roof", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "log cabin",
+        "choices": [
+          "log cabin",
+          "barn",
+          "brick house",
+          "shed",
+          "chalet",
+          "church",
+          "garage",
+          "treehouse"
+        ]
+      },
+      "lint": { "size": { "height": [3.5, 9] } }
+    },
+    {
+      "id": "dev-church",
+      "family": "buildings",
+      "tier": 2,
+      "split": "dev",
+      "tags": [],
+      "prompt": "A white country church with a steeple holding a bell, an arched front door, and tall arched windows along the sides.",
+      "checklist": [
+        { "id": "white", "feature": "White walls", "importance": 1 },
+        { "id": "steeple", "feature": "A steeple", "importance": 3 },
+        { "id": "door", "feature": "An arched front door", "importance": 2 },
+        { "id": "windows", "feature": "Tall arched windows along the sides", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "church",
+        "choices": [
+          "church",
+          "barn",
+          "school",
+          "town hall",
+          "lighthouse",
+          "house",
+          "castle",
+          "train station"
+        ]
+      },
+      "lint": { "size": { "height": [10, 35] }, "symmetry": "x" }
+    },
+    {
+      "id": "dev-sedan",
+      "family": "vehicles",
+      "tier": 2,
+      "split": "dev",
+      "tags": [],
+      "prompt": "A four-door sedan with headlights, taillights, windows all around and four wheels.",
+      "checklist": [
+        { "id": "body", "feature": "A sedan body with hood, cabin and trunk", "importance": 3 },
+        { "id": "wheels", "feature": "Four wheels", "importance": 3 },
+        { "id": "windows", "feature": "Windows around the cabin", "importance": 2 },
+        { "id": "lights", "feature": "Headlights and taillights", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "sedan",
+        "choices": [
+          "sedan",
+          "pickup truck",
+          "van",
+          "bus",
+          "sports car",
+          "jeep",
+          "station wagon",
+          "limousine"
+        ]
+      },
+      "lint": { "longAxis": "z", "size": { "length": [3.8, 5.4] }, "symmetry": "x" }
+    },
+    {
+      "id": "dev-tractor",
+      "family": "vehicles",
+      "tier": 2,
+      "split": "dev",
+      "tags": [],
+      "prompt": "A farm tractor with big rear wheels, small front wheels, an exhaust pipe on the hood and an open seat behind a steering wheel.",
+      "checklist": [
+        { "id": "rear", "feature": "Big rear wheels", "importance": 3 },
+        { "id": "front", "feature": "Small front wheels", "importance": 2 },
+        { "id": "exhaust", "feature": "An exhaust pipe", "importance": 1 },
+        { "id": "seat", "feature": "A seat with a steering wheel", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "tractor",
+        "choices": [
+          "tractor",
+          "bulldozer",
+          "go-kart",
+          "pickup truck",
+          "steamroller",
+          "forklift",
+          "golf cart",
+          "jeep"
+        ]
+      },
+      "lint": { "longAxis": "z", "size": { "length": [2.5, 5] } }
+    },
+    {
+      "id": "dev-pine-tree",
+      "family": "organic",
+      "tier": 1,
+      "split": "dev",
+      "tags": [],
+      "prompt": "A tall pine tree with a straight trunk and stacked cone-shaped layers of branches that get smaller toward the top.",
+      "checklist": [
+        { "id": "trunk", "feature": "A straight trunk", "importance": 2 },
+        { "id": "layers", "feature": "Stacked cone-shaped layers", "importance": 3 },
+        { "id": "taper", "feature": "Layers smaller toward the top", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "pine tree",
+        "choices": [
+          "pine tree",
+          "oak tree",
+          "palm tree",
+          "rocket",
+          "lamp",
+          "cactus",
+          "tower",
+          "bush"
+        ]
+      },
+      "lint": { "size": { "height": [6, 30] } }
+    },
+    {
+      "id": "dev-cat",
+      "family": "organic",
+      "tier": 2,
+      "split": "dev",
+      "tags": [],
+      "prompt": "A sitting cat with pointed ears, whiskers and a tail curled around its feet.",
+      "checklist": [
+        { "id": "sitting", "feature": "A sitting pose", "importance": 3 },
+        { "id": "ears", "feature": "Pointed ears", "importance": 2 },
+        { "id": "whiskers", "feature": "Whiskers", "importance": 1 },
+        { "id": "tail", "feature": "A tail curled around its feet", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "cat",
+        "choices": ["cat", "dog", "rabbit", "owl", "fox", "mouse", "bear", "squirrel"]
+      },
+      "lint": { "size": { "height": [0.2, 0.6] } }
+    },
+    {
+      "id": "dev-picnic",
+      "family": "scenes",
+      "tier": 2,
+      "split": "dev",
+      "tags": [],
+      "prompt": "A picnic in a meadow: a checkered blanket, a wicker basket, a tree giving shade, and a bicycle leaning against the tree.",
+      "checklist": [
+        { "id": "blanket", "feature": "A checkered blanket", "importance": 3 },
+        { "id": "basket", "feature": "A basket", "importance": 2 },
+        { "id": "tree", "feature": "A tree", "importance": 2 },
+        { "id": "bicycle", "feature": "A bicycle leaning on the tree", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "picnic",
+        "choices": [
+          "picnic",
+          "campsite",
+          "market",
+          "beach",
+          "playground",
+          "farm",
+          "garden party",
+          "bus stop"
+        ]
+      },
+      "lint": {}
+    },
+    {
+      "id": "dev-street-corner",
+      "family": "scenes",
+      "tier": 2,
+      "split": "dev",
+      "tags": [],
+      "prompt": "A street corner: a traffic light on a pole, a stop sign, a fire hydrant, and a zebra crosswalk on the road.",
+      "checklist": [
+        { "id": "light", "feature": "A traffic light on a pole", "importance": 3 },
+        { "id": "stop", "feature": "A stop sign", "importance": 2 },
+        { "id": "hydrant", "feature": "A fire hydrant", "importance": 1 },
+        { "id": "crosswalk", "feature": "A striped crosswalk", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "street corner",
+        "choices": [
+          "street corner",
+          "parking lot",
+          "train station",
+          "park",
+          "gas station",
+          "playground",
+          "harbor",
+          "airport"
+        ]
+      },
+      "lint": {}
+    },
+    {
+      "id": "dev-shelf-3",
+      "family": "spec",
+      "tier": 1,
+      "split": "dev",
+      "tags": [],
+      "prompt": "An open shelving unit exactly 1.2 m tall and 0.8 m wide with exactly 3 shelves, and a green potted plant on the top shelf.",
+      "checklist": [
+        { "id": "three", "feature": "Exactly 3 shelves", "importance": 3 },
+        { "id": "size", "feature": "Taller than wide, about 1.2 × 0.8 m", "importance": 2 },
+        { "id": "plant", "feature": "A potted plant on the top shelf", "importance": 2 }
+      ],
+      "identify": {
+        "answer": "shelving unit",
+        "choices": [
+          "shelving unit",
+          "ladder",
+          "cabinet",
+          "desk",
+          "bench",
+          "crate",
+          "window",
+          "bunk bed"
+        ]
+      },
+      "lint": { "size": { "width": [0.75, 0.85] } }
+    },
+    {
+      "id": "dev-step-ladder",
+      "family": "spec",
+      "tier": 2,
+      "split": "dev",
+      "tags": [],
+      "prompt": "A free-standing A-frame step ladder about 1.5 m tall with exactly 4 flat steps on its front side and a paint can on the top.",
+      "checklist": [
+        { "id": "aframe", "feature": "An A-frame that stands on its own", "importance": 3 },
+        { "id": "four", "feature": "Exactly 4 steps on the front", "importance": 3 },
+        { "id": "can", "feature": "A paint can on top", "importance": 1 }
+      ],
+      "identify": {
+        "answer": "step ladder",
+        "choices": [
+          "step ladder",
+          "easel",
+          "sawhorse",
+          "staircase",
+          "tent",
+          "chair",
+          "shelf",
+          "swing set"
+        ]
+      },
+      "lint": { "size": { "height": [1.3, 1.9] } }
+    }
+  ]
+}

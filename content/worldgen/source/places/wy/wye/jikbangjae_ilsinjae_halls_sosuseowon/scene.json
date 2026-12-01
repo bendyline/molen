@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Jikbangjae and Ilsinjae Halls, Sosuseowon",
+  "seed": "jikbangjae_ilsinjae_halls_sosuseowon",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-6.072067432704228, 3.12, 15.802306321948475],
+    "lookAt": [0.3411489486495045, 2.589, 0.7248216296685259],
+    "fov": 53
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.jikbangjae_ilsinjae_halls_sosuseowon",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.5465710077332216, 0.757, 0.6158937680359258],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.586, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [112, 1.18, 112] },
+          "materialRef": "palette:#aaa082",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

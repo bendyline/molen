@@ -1,0 +1,399 @@
+{
+  "id": "saschiz_clock_tower",
+  "planId": "saschiz_clock_tower",
+  "title": "Saschiz Clock Tower",
+  "assetId": "molen.worldgen.structure.saschiz_clock_tower",
+  "category": "clock-tower",
+  "mapFeatureId": "way/551425325",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 24.960367832908542,
+    "latitude": 46.194319552727706
+  },
+  "visualBrief": "A tall stone shaft supports projecting defensive masonry, a glazed 1832 roof with corner turrets, timber lantern and an onion spire. The mounted clock and carved figure mark the dial-bearing face.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u8/u81/saschiz_clock_tower/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/596/maps/",
+    "https://visitmures.com/zona-saseasca/patrimoniu/castele-cetati-curiozitati-arhitecturale/turnul-bisercii-evanghelice-saschiz",
+    "https://www.openstreetmap.org/way/551425325"
+  ],
+  "geographicProposal": {
+    "id": "saschiz-clock-tower",
+    "title": "Saschiz Clock Tower",
+    "asset": "molen.worldgen.structure.saschiz_clock_tower",
+    "anchor": [
+      24.960367832908542,
+      46.194319552727706
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 415.173,
+    "bounds": [
+      24.96023147023716,
+      46.19420642374141,
+      24.960540121918097,
+      46.19441523040879
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Saschiz Clock Tower",
+        "Turn cu Ceas",
+        "Turnul cu Ceas din Saschiz",
+        "Keisd Clock Tower",
+        "Uhrturm von Keisd"
+      ],
+      "maxDistance": 8
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -0.8347513360832242,
+          -7.7197030396906845
+        ],
+        [
+          7.549049284357995,
+          -1.8309019767384926
+        ],
+        [
+          0.8296796694113273,
+          7.7203103333901755
+        ],
+        [
+          -7.546415251566632,
+          1.831509270437984
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the mapped tower rectangle. The church, retained masonry, adjoining houses and public streets remain separate."
+    },
+    "source": "https://www.openstreetmap.org/way/551425325",
+    "note": "Use stock terrain at the gate-house shelter and keep the photographed nearby footway clear.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:cbd9a6e719c3ae8381a21e32512f688133ce6322f82d4843b8fe797858458c61"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.92
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.89
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.86
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.78
+      },
+      "ink": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.84
+      }
+    },
+    "errorMeters": 0.462,
+    "module": "content/worldgen/source/places/u8/u81/saschiz_clock_tower/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "ink": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 0.114
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "ink": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 0.047
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "ink": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 0.013
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 415.173,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.033327909093471,
+        20.03,
+        0.07602138169921231
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "clock-tower-with-multicolor-roof",
+      "position": [
+        41.673255793019095,
+        22.424,
+        -8.93618960237529
+      ],
+      "lookAt": [
+        0.5267197314020224,
+        19.91,
+        0.40356452340583837
+      ],
+      "fov": 50
+    },
+    {
+      "name": "dated-glazed-tile-field-and-turrets",
+      "position": [
+        20.05415608428055,
+        34.24,
+        7.6819296890373465
+      ],
+      "lookAt": [
+        1.6129532790966559,
+        32.891,
+        1.374371754457776
+      ],
+      "fov": 48
+    },
+    {
+      "name": "dial-bogdan-and-defensive-pockets",
+      "position": [
+        14.633891077106535,
+        24.053,
+        -13.514000515886542
+      ],
+      "lookAt": [
+        2.734438057152686,
+        23.401,
+        -3.7617193557727093
+      ],
+      "fov": 49
+    },
+    {
+      "name": "east-entry-shelter-and-limestone",
+      "position": [
+        28.458300404956972,
+        6.43,
+        1.3981770493130394
+      ],
+      "lookAt": [
+        4.75381942227004,
+        4.52,
+        3.0448030971555675
+      ],
+      "fov": 50
+    },
+    {
+      "name": "lantern-and-onion-spire",
+      "position": [
+        6.137388296810185,
+        42.877,
+        22.813064456450768
+      ],
+      "lookAt": [
+        -0.019990744768467197,
+        36.25,
+        0.0006083778447654141
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The clock-side orientation follows oblique photographs. Roof pitch, ornament, upper timber recesses, the small figure and entry shelter are picture-scaled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.554702758789062,
+      -1.4040000438690186,
+      -8.716465950012207
+    ],
+    "max": [
+      10.079572677612305,
+      46.11399841308594,
+      9.052364349365234
+    ]
+  },
+  "size": [
+    18.634275436401367,
+    47.517998456954956,
+    17.76883029937744
+  ],
+  "mesh": {
+    "triangles": 4512,
+    "vertices": 9094,
+    "materials": 7,
+    "bytes": 385736,
+    "sha256": "sha256:b1b34551c78f98f57c974307c6c6f5df1768dfe8e67f230da1cbf3825bbdf140"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -69,6 +69,7 @@ import {
   SemanticTileBuffer,
   updateEarthFog,
   withEarthAirports,
+  withEarthLandcoverPatches,
 } from '@bendyline/molen-earth/client';
 import { snowCoverAt, validateByKind } from '@bendyline/molen-schema';
 import type { TerrainSurfaceRenderer } from '@bendyline/molen-terrain/client';
@@ -560,6 +561,7 @@ async function loadWorldgen(options: {
   /** Generate tiles in a Worker by default; `?worker=0` enables in-thread diagnostics. */
   worker: boolean;
   groundMaterial?: THREE.Material;
+  landcoverColors?: Readonly<Record<string, string>>;
   /** Land cover drawn as a texture on distant tiles: see `createEarthWorldgen`'s `farLandcover`. */
   farGroundMaterial?: THREE.Material;
   modelMaterial?: THREE.Material;
@@ -621,6 +623,7 @@ async function loadWorldgen(options: {
       : {},
     ...(materialStore !== undefined ? { materialStore } : {}),
     ...(options.groundMaterial ? { groundMaterial: options.groundMaterial } : {}),
+    ...(options.landcoverColors ? { landcoverColors: options.landcoverColors } : {}),
     // `?farGroundDepth=` and `?farGroundSize=` move where the texture starts and its resolution.
     ...(options.farGroundMaterial
       ? {
@@ -1044,6 +1047,10 @@ async function main(): Promise<void> {
     space.kind === 'geospatial'
       ? webMercatorScaleAtLatitude((space.bounds[1] + space.bounds[3]) / 2)
       : 1;
+  const landcoverPatches =
+    space.kind === 'geospatial' && loaded.descriptor.landcover?.encoding === 'mvt'
+      ? content.landcoverPatches
+      : undefined;
   const useWorker = params.get('worker') !== '0';
   // Map overrides (the "Replace building" controls): one set, read by every tile as it is built.
   const explorerOverrides = createExplorerOverrides({ params, metersPerUnit });
@@ -1092,6 +1099,7 @@ async function main(): Promise<void> {
           ? params.get('compact') !== '0'
           : viewer.renderer.backend === 'webgl',
         worker: useWorker,
+        ...(landcoverPatches ? { landcoverColors: landcoverPatches.colors } : {}),
         ...(fieldMaterial ? { groundMaterial: fieldMaterial } : {}),
         ...(farGroundMaterial ? { farGroundMaterial } : {}),
         ...(scatterMaterial ? { modelMaterial: scatterMaterial } : {}),
@@ -1214,13 +1222,17 @@ async function main(): Promise<void> {
           ? {
               landcoverLayer: {
                 renderer: withEarthAirports(
-                  explorerOverrides.wrap(
-                    wildlifeCover !== undefined
-                      ? observeSemanticTiles(
-                          observeSemanticTiles(worldgen.classification, wildlifeCover),
-                          audioTerrain.observer,
-                        )
-                      : observeSemanticTiles(worldgen.classification, audioTerrain.observer),
+                  withEarthLandcoverPatches(
+                    explorerOverrides.wrap(
+                      wildlifeCover !== undefined
+                        ? observeSemanticTiles(
+                            observeSemanticTiles(worldgen.classification, wildlifeCover),
+                            audioTerrain.observer,
+                          )
+                        : observeSemanticTiles(worldgen.classification, audioTerrain.observer),
+                    ),
+                    landcoverPatches,
+                    metersPerUnit,
                   ),
                   content.airports,
                 ),

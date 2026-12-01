@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skogskyrkogarden_sockenvagen_entrance",
+  "kind": "static-structure",
+  "title": "Sockenvägen Entrance Walls, Skogskyrkogården",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skogskyrkogarden_sockenvagen_entrance",
+        "output": "assets/places/u6/u6s/skogskyrkogarden_sockenvagen_entrance/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7db58d3eaed50b5030b82d411b3d52592d4e162db63aae3d6100ead12a9c6666"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skogskyrkogarden_sockenvagen_entrance",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "entrance-wall",
+        "path": "models/entrance-wall.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "id": "piryarvali_mausoleum",
+  "planId": "piryarvali_mausoleum",
+  "title": "Piryarvali Mausoleum",
+  "assetId": "molen.worldgen.structure.piryarvali_mausoleum",
+  "category": "historic-mausoleum",
+  "mapFeatureId": "way/327393090",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 59.14561856919712,
+    "latitude": 42.32582529586673
+  },
+  "visualBrief": "The restored Piryarvali Mausoleum has a low pale brick dome and a taller east-facing pishtaq with deep pointed arch and concentric rectangular reveals. It stands independently west of Kubra.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tr/trd/piryarvali_mausoleum/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1199/maps/",
+    "https://whc.unesco.org/uploads/nominations/1199.pdf#page=208",
+    "https://www.openstreetmap.org/way/327393090",
+    "https://www.openstreetmap.org/way/327393090"
+  ],
+  "geographicProposal": {
+    "id": "piryarvali-mausoleum",
+    "title": "Piryarvali Mausoleum",
+    "asset": "molen.worldgen.structure.piryarvali_mausoleum",
+    "anchor": [
+      59.14561856919712,
+      42.32582529586673
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 72.0525340321112,
+    "bounds": [
+      59.145515599129844,
+      42.325750334315934,
+      59.14572150087016,
+      42.32590026573565
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Piryarvali Mausoleum",
+        "Pyriar Vali Mausoleum",
+        "Piry ar Vali Mausoleum",
+        "Piryar Vali Mausoleum",
+        "Pirýar Weliniň mawzoleýi"
+      ],
+      "maxDistance": 7
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          2.866630095616038,
+          6.3447479868931
+        ],
+        [
+          6.47143928173812,
+          -2.5719408232614684
+        ],
+        [
+          -2.8615598442155408,
+          -6.345673963722418
+        ],
+        [
+          -6.474599187808148,
+          2.571019651384511
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Native way 327393090 and archived building/POI 35184699481922 identify just Piryarvali. Kubra, Sultan Ali, and Dash Mosque remain distinct."
+    },
+    "source": "https://www.openstreetmap.org/way/327393090",
+    "note": "Replace only the mapped Piryarvali masonry. Nearby memorials, neighboring landmarks and public paths remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:54657fd844ca7e1bf90f30db1922ef7bfd963b040dc27d08b65749f8839d698b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "brick_stack",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "brick_longformat",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "color:#5c4936",
+        "name": "Dark timber door",
+        "roughness": 0.97
+      },
+      "hardware": {
+        "slot": "trim",
+        "localRef": "color:#67534c",
+        "name": "Dark door hardware",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.68,
+    "module": "content/worldgen/source/places/tr/trd/piryarvali_mausoleum/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "color:#5c4936",
+            "name": "Dark timber door",
+            "roughness": 0.97
+          },
+          "hardware": {
+            "slot": "trim",
+            "localRef": "color:#67534c",
+            "name": "Dark door hardware",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.27
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "color:#5c4936",
+            "name": "Dark timber door",
+            "roughness": 0.97
+          },
+          "hardware": {
+            "slot": "trim",
+            "localRef": "color:#67534c",
+            "name": "Dark door hardware",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.095
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "color:#5c4936",
+            "name": "Dark timber door",
+            "roughness": 0.97
+          },
+          "hardware": {
+            "slot": "trim",
+            "localRef": "color:#67534c",
+            "name": "Dark door hardware",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.038
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 72.0525340321112,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-portal-and-single-dome",
+      "position": [
+        18.404222047323902,
+        9,
+        -5.50314553985235
+      ],
+      "lookAt": [
+        0,
+        3.4,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "restored-portal-and-brick-steps",
+      "position": [
+        15.756882324809538,
+        3.3,
+        2.3792140303269744
+      ],
+      "lookAt": [
+        1.7614960614020725,
+        3.4,
+        0.7121317474070271
+      ],
+      "fov": 52
+    },
+    {
+      "name": "north-recess-and-drumless-dome",
+      "position": [
+        2.4659769892064007,
+        7,
+        -14.103863211500052
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "brick-reveals-and-door",
+      "position": [
+        10.24552797751526,
+        2.8,
+        1.337593533907833
+      ],
+      "lookAt": [
+        2.5958889325925276,
+        2.25,
+        1.0494573119682504
+      ],
+      "fov": 59
+    },
+    {
+      "name": "rear-chamber-and-dome",
+      "position": [
+        -18.779028230169704,
+        8,
+        6.430248730063966
+      ],
+      "lookAt": [
+        0,
+        3.4,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "courtyard-approach-level",
+      "position": [
+        9.626013551156191,
+        2.1,
+        8.206086954996113
+      ],
+      "lookAt": [
+        2.6885992516136894,
+        3.1,
+        1.0869379302528308
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "The standing model follows the restored external configuration illustrated in the nomination dossier. The small memorial beside the chamber, surrounding paved area and other tombs remain independent.",
+    "Dossier dimensions are 6.5 m tall and 7.5 m wide for the pishtaq. The north-arrow plan fixes the public entrance on the east-southeast wall. Other elevations and colors approximate the photographs.",
+    "The mapped extent is wider than the standing wall plan and includes the immediate platform. Conserved wall mass sits inside its named outline. Only the compact threshold is authored beyond the wall. No subterranean chambers or inferred burials are depicted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.702301979064941,
+      -0.949999988079071,
+      -4.884718894958496
+    ],
+    "max": [
+      4.866990566253662,
+      6.5,
+      4.863243103027344
+    ]
+  },
+  "size": [
+    9.569292545318604,
+    7.449999988079071,
+    9.74796199798584
+  ],
+  "mesh": {
+    "triangles": 2520,
+    "vertices": 5180,
+    "materials": 6,
+    "bytes": 220336,
+    "sha256": "sha256:aedf5496fe6612714edc8e75f74b0cec7ad9163f4ca11d8de4a2f83dac83d7c4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

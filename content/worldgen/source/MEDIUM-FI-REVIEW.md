@@ -133,6 +133,14 @@ stainless steel and correct). `.artifacts/medium-fi/report.json` holds the per-m
 - Landmark GLBs store linear `COLOR_0`; after the color-space fix they sit in the same space as
   procedural buildings, so a landmark and its neighbors compare honestly.
 - The structure-catalog surfaces come from shared material graphs and look coherent.
+- For landmark color, compare walls, roofs and distinctive accents with the same daylight photos
+  used to build the model. Record an intentionally muted material palette when the photos support
+  it. Use the [medium-fi review checklist](../../../docs-src/guide/medium-fi.md#review-before-submitting).
+- Two reviews found different causes for a similar tan cast. Pamplona Cathedral needed cooler,
+  darker roof colors alongside its buff limestone walls. Liberty Stadium's portable preview
+  needed neutral daylight and tone mapping to show the authored gray canopies, pale cladding and
+  green pitch. Compare the [cathedral review](places/ez/ezw/pamplona_cathedral/QA-REVIEW.md)
+  and [stadium review](places/gc/gcj/liberty_stadium/QA-REVIEW.md).
 
 ### Seattle
 

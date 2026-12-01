@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bauhaus_bernau_adgb_teachers_houses",
+  "kind": "static-structure",
+  "title": "ADGB Teachers’ Houses, Bernau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bauhaus_bernau_adgb_teachers_houses",
+        "output": "assets/places/u3/u33/bauhaus_bernau_adgb_teachers_houses/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:508514368aea6e152c1b0ed200bd931e5b4d4ab13f7f6099c55be63300266a0e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bauhaus_bernau_adgb_teachers_houses",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "bernau-houses",
+        "path": "models/bernau-houses.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

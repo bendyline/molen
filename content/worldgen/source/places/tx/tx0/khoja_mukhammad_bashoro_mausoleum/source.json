@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.khoja_mukhammad_bashoro_mausoleum",
+  "kind": "static-structure",
+  "title": "Mausoleum of Khoja Mukhammad Bashoro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "chor-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.khoja_mukhammad_bashoro_mausoleum",
+        "output": "assets/places/tx/tx0/khoja_mukhammad_bashoro_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61d88519f756a93e139454446b2c3ab6721625c7a95db2ddb63e030018b58da6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "khoja_mukhammad_bashoro_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_die_claude_et_duval_manufacture",
+  "kind": "static-structure",
+  "title": "Manufacture Claude-et-Duval, Saint-Dié-des-Vosges",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_die_claude_et_duval_manufacture",
+        "output": "assets/places/u0/u0s/saint_die_claude_et_duval_manufacture/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8b0bc76a3fa386c5b32f3ad9647d0227427539ffa40909b52b96f237289bf0be"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_die_claude_et_duval_manufacture",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "saint-die",
+        "path": "models/saint-die.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

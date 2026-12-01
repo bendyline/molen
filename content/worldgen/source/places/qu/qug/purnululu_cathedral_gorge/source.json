@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.purnululu_cathedral_gorge",
+  "kind": "static-structure",
+  "title": "Cathedral Gorge Amphitheatre, Purnululu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.purnululu_cathedral_gorge",
+        "output": "assets/places/qu/qug/purnululu_cathedral_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52f987f131134449c95119915f93fc7eab302aecd7cdc5beb8c82d802960b049"
+      }
+    ],
+    "generators": [
+      {
+        "id": "purnululu_cathedral_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "gorge",
+        "path": "models/gorge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "gorge-controls.json",
+      "gorge-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.evora_roman_temple",
+  "kind": "static-structure",
+  "title": "Roman Temple of Évora",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.evora_roman_temple",
+        "output": "assets/places/ey/eyf/evora_roman_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:edf3f0f256eb9d9bb24d7d9947e4bda33ac6d72eb3c4b260d76cb3b3e9f035a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "evora_roman_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

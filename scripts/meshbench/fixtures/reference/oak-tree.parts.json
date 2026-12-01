@@ -1,0 +1,95 @@
+{
+  "format": "parts@1",
+  "name": "oak-tree",
+  "colors": {
+    "bark": "#6b4a2e",
+    "leaf": "#4f8f3a",
+    "leaf2": "#5fa548",
+    "leaf3": "#3f7a30",
+    "grass": "#7fae55"
+  },
+  "parts": [
+    { "id": "grass", "shape": "cylinder", "size": [9, 0.08, 9], "color": "grass" },
+    {
+      "id": "trunk",
+      "shape": "lathe",
+      "profile": [[0.75, 0], [0.55, 0.6], [0.45, 2.5], [0.42, 4.2]],
+      "color": "bark",
+      "on": "grass"
+    },
+    {
+      "id": "branch-a",
+      "shape": "beam",
+      "from": [0, 4.0, 0],
+      "to": [2.2, 6.6, 0.6],
+      "radius": 0.22,
+      "color": "bark"
+    },
+    {
+      "id": "branch-b",
+      "shape": "beam",
+      "from": [0, 4.0, 0],
+      "to": [-2.0, 6.4, -0.9],
+      "radius": 0.22,
+      "color": "bark"
+    },
+    {
+      "id": "branch-c",
+      "shape": "beam",
+      "from": [0, 4.1, 0],
+      "to": [0.3, 7.2, -1.9],
+      "radius": 0.2,
+      "color": "bark"
+    },
+    {
+      "id": "branch-d",
+      "shape": "beam",
+      "from": [0, 4.1, 0],
+      "to": [-0.4, 6.9, 2.0],
+      "radius": 0.18,
+      "color": "bark"
+    },
+    {
+      "id": "crown",
+      "shape": "sphere",
+      "size": [7.5, 5.0, 7.0],
+      "color": "leaf",
+      "at": [0, 5.6, 0]
+    },
+    {
+      "id": "crown-a",
+      "shape": "sphere",
+      "size": [3.6, 3.0, 3.4],
+      "color": "leaf2",
+      "at": [2.6, 6.2, 0.8]
+    },
+    {
+      "id": "crown-b",
+      "shape": "sphere",
+      "size": [3.4, 2.8, 3.4],
+      "color": "leaf3",
+      "at": [-2.6, 6.0, -0.8]
+    },
+    {
+      "id": "crown-c",
+      "shape": "sphere",
+      "size": [3.8, 3.2, 3.6],
+      "color": "leaf2",
+      "at": [0, 8.4, 0]
+    },
+    {
+      "id": "crown-d",
+      "shape": "sphere",
+      "size": [3.2, 2.6, 3.2],
+      "color": "leaf3",
+      "at": [0.6, 6.4, -2.6]
+    },
+    {
+      "id": "crown-e",
+      "shape": "sphere",
+      "size": [3.2, 2.6, 3.2],
+      "color": "leaf",
+      "at": [-0.5, 6.5, 2.7]
+    }
+  ]
+}

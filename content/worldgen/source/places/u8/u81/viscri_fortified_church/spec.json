@@ -1,0 +1,392 @@
+{
+  "id": "viscri_fortified_church",
+  "planId": "viscri_fortified_church",
+  "title": "Viscri Fortified Church",
+  "assetId": "molen.worldgen.structure.viscri_fortified_church",
+  "category": "church",
+  "mapFeatureId": "way/342740064",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 25.088555383104506,
+    "latitude": 46.054860701120646
+  },
+  "visualBrief": "A limewashed nave and polygonal choir sit beneath a clay-tile roof and the exposed-stone western keep. The courtyard façade carries open porches, recessed choir arcades and tall narrow windows.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u8/u81/viscri_fortified_church/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/596/maps/",
+    "https://www.biserica-fortificata-viscri.ro/en/short-history/",
+    "https://www.biserica-fortificata-viscri.ro/en/",
+    "https://www.openstreetmap.org/way/342740064"
+  ],
+  "geographicProposal": {
+    "id": "viscri-fortified-church",
+    "title": "Viscri Fortified Church",
+    "asset": "molen.worldgen.structure.viscri_fortified_church",
+    "anchor": [
+      25.088555383104506,
+      46.054860701120646
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 568.497,
+    "bounds": [
+      25.088317419738036,
+      46.05476367279379,
+      25.08879518056396,
+      46.05493936867812
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Viscri Fortified Church",
+        "Biserica fortificată din Viscri",
+        "The Fortified Church of Viscri",
+        "Kirchenburg Viscri",
+        "Wehrkirche Deutsch-Weißkirch"
+      ],
+      "maxDistance": 10
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -14.900664874312719,
+          -4.4860507293610885
+        ],
+        [
+          -15.07061995029956,
+          3.1838621865280623
+        ],
+        [
+          9.85097440444221,
+          5.45477979835036
+        ],
+        [
+          13.404580543178668,
+          4.130077858252515
+        ],
+        [
+          14.62516699949028,
+          1.5363337225218257
+        ],
+        [
+          14.725594999136657,
+          -0.8125075329752227
+        ],
+        [
+          13.111021775340479,
+          -3.6066267521019975
+        ],
+        [
+          9.426086714200652,
+          -4.55284242382645
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the central church way only. The independent inner curtain, entry gate, tunnel and public approaches remain in the basemap."
+    },
+    "source": "https://www.openstreetmap.org/way/342740064",
+    "note": "Use stock hilltop terrain. The south porches connect to the mapped courtyard without changing the access route.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:478900cd23c9dd311398845f625540ffea00ad57f4b0a840abf4f57602c221a7"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.91
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.72
+      }
+    },
+    "errorMeters": 0.351,
+    "module": "content/worldgen/source/places/u8/u81/viscri_fortified_church/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.096
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.043
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.012
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 568.497,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -3.1053956790327804,
+        9.1,
+        -0.10682076878836878
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "limewashed-nave-and-fortified-keep",
+      "position": [
+        21.591190738547667,
+        15.22,
+        32.68633632715134
+      ],
+      "lookAt": [
+        -1.7899787630873605,
+        9.37,
+        0.02435215999131829
+      ],
+      "fov": 51
+    },
+    {
+      "name": "south-porches-and-courtyard-approach",
+      "position": [
+        -1.0439072056103642,
+        4.344,
+        16.64095798763024
+      ],
+      "lookAt": [
+        -2.7734363506867905,
+        4.103,
+        5.089808523774655
+      ],
+      "fov": 51
+    },
+    {
+      "name": "polygonal-choir-and-deep-arcading",
+      "position": [
+        23.05545582908465,
+        6.93,
+        18.065186312715586
+      ],
+      "lookAt": [
+        12.440197908448326,
+        5.004,
+        2.837286908058102
+      ],
+      "fov": 51
+    },
+    {
+      "name": "keep-lantern-and-two-stage-roof",
+      "position": [
+        -22.802560319367622,
+        19.32,
+        16.248837247064824
+      ],
+      "lookAt": [
+        -11.743018049445123,
+        18.62,
+        -0.44525508464933466
+      ],
+      "fov": 44
+    },
+    {
+      "name": "north-wall-and-joined-clay-ridge",
+      "position": [
+        -6.443057715283662,
+        14.35,
+        -20.697814070029803
+      ],
+      "lookAt": [
+        -3.198860226748761,
+        9.17,
+        -0.08688641852940189
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The model represents the standing church exterior and its permanent roof planes. The operator announced repair and new swallowtail tiling in September 2026.",
+    "Roof heights, window leads and porch depths are photo-scaled. The separately mapped curtain, gate, annexes and tunnel are outside this bundle."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.04364585876465,
+      -1.4900000095367432,
+      -5.529873847961426
+    ],
+    "max": [
+      14.951074600219727,
+      26.040000915527344,
+      9.035232543945312
+    ]
+  },
+  "size": [
+    30.994720458984375,
+    27.530000925064087,
+    14.565106391906738
+  ],
+  "mesh": {
+    "triangles": 5849,
+    "vertices": 11607,
+    "materials": 6,
+    "bytes": 491796,
+    "sha256": "sha256:692b4ca217e414a494b99535237552d76b3e34d0e56d89af3e01ec61ecb9434c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

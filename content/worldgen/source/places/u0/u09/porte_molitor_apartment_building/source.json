@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.porte_molitor_apartment_building",
+  "kind": "static-structure",
+  "title": "Immeuble locatif à la Porte Molitor",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.porte_molitor_apartment_building",
+        "output": "assets/places/u0/u09/porte_molitor_apartment_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97b007de7bc6effcf045d082cc080b1820da2a7881fb50892cdae06816f45f26"
+      }
+    ],
+    "generators": [
+      {
+        "id": "porte_molitor_apartment_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "porte-molitor",
+        "path": "models/porte-molitor.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

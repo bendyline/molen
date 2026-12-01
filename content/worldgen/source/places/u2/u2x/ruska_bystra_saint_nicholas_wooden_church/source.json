@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ruska_bystra_saint_nicholas_wooden_church",
+  "kind": "static-structure",
+  "title": "Wooden Church of the Transfer of Saint Nicholas’s Relics, Ruská Bystrá",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ruska_bystra_saint_nicholas_wooden_church",
+        "output": "assets/places/u2/u2x/ruska_bystra_saint_nicholas_wooden_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dc0c7edcfa5bcdeb0ce51026efe333880892fae05341fdf0b9256903149f2ded"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ruska_bystra_saint_nicholas_wooden_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

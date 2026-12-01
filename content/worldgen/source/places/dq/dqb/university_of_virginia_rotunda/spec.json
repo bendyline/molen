@@ -1,0 +1,445 @@
+{
+  "id": "university_of_virginia_rotunda",
+  "planId": "university_of_virginia_rotunda",
+  "title": "University of Virginia Rotunda",
+  "assetId": "molen.worldgen.structure.university_of_virginia_rotunda",
+  "category": "civic",
+  "mapFeatureId": "relation/4809573",
+  "wikidataId": "Q7761603",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -78.50337926934671,
+    "latitude": 38.03564882801585
+  },
+  "visualBrief": "The red-brick Rotunda at the head of UVA’s Lawn, with its pale stepped dome, distinct north and south Corinthian porticoes, broad stone stairways, open courtyards and connected terrace arcade wings.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqb/university_of_virginia_rotunda/models/uva-rotunda.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/442/maps/",
+    "https://www.openstreetmap.org/relation/4809573",
+    "https://www.openstreetmap.org/way/1042675571",
+    "https://rotunda.virginia.edu/history",
+    "https://officearchitect.virginia.edu/sites/officearchitect/files/2024-02/UVARotundaHSRUpdate2022.pdf",
+    "https://news.virginia.edu/content/10-years-later-rotunda-renovation-remembered",
+    "https://www.openstreetmap.org/relation/4809573"
+  ],
+  "geographicProposal": {
+    "id": "university-of-virginia-rotunda",
+    "title": "University of Virginia Rotunda",
+    "asset": "molen.worldgen.structure.university_of_virginia_rotunda",
+    "anchor": [
+      -78.50337926934671,
+      38.03564882801585
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        -78.50337926934671,
+        38.03564882801585
+      ],
+      "modelHeight": 0,
+      "basis": "Stock Terrarium z15/9238/12635 gives 172.473505 m at the dome centroid. Both stairs and all exterior plinth edges meet the measured stock approach grade."
+    },
+    "bounds": [
+      -78.50385741065475,
+      38.035334136448476,
+      -78.50292798934485,
+      38.03594406481054
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q7761603",
+      "names": [
+        "University of Virginia Rotunda",
+        "The Rotunda",
+        "UVA Rotunda",
+        "University of Virginia Rotunda"
+      ],
+      "maxDistance": 22
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -39.92261562682688,
+          6.9160560430027544
+        ],
+        [
+          -36.21382372174412,
+          -1.8002572120167315
+        ],
+        [
+          -35.66145045962185,
+          -3.1138275773264468
+        ],
+        [
+          -34.60054308362305,
+          -5.618517418857664
+        ],
+        [
+          -26.604282520711422,
+          -24.431545732542872
+        ],
+        [
+          -26.025605771690607,
+          -25.78964768210426
+        ],
+        [
+          -25.33294723369181,
+          -27.437181496061385
+        ],
+        [
+          -23.86871969886124,
+          -30.865834016818553
+        ],
+        [
+          -0.5901322104036808,
+          -20.969499984756112
+        ],
+        [
+          6.827451600693166,
+          -17.819150952156633
+        ],
+        [
+          13.631287340074778,
+          -14.92483842605725
+        ],
+        [
+          37.567462044768035,
+          -4.750224854331464
+        ],
+        [
+          25.97639136388898,
+          22.545284064486623
+        ],
+        [
+          25.599374692887068,
+          23.424705549143255
+        ],
+        [
+          21.513566116802394,
+          33.03154419036582
+        ],
+        [
+          19.532036636024714,
+          32.18551945546642
+        ],
+        [
+          17.67325676884502,
+          31.39515416510403
+        ],
+        [
+          -8.340893543325365,
+          20.34116397704929
+        ],
+        [
+          -35.258130298927426,
+          8.91980490181595
+        ],
+        [
+          -38.96692220401019,
+          7.350201673340052
+        ]
+      ],
+      "basis": "Replace the native building relation, its overlapping address-shell way and the Rotunda’s fully contained portico, dome and shaft polygons. Preserve the corresponding address point and independent Lawn rows, with no ground or water cuts.",
+      "minimumCoverage": 0.88
+    },
+    "source": "https://www.openstreetmap.org/relation/4809573",
+    "note": "Place the Rotunda on its archived drum center and native datum, on the north-south Lawn axis. Preserve both court voids and adjacent Academical Village volumes and walks.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:23315d3e47c958f27daaa00aa9ab7c3097dc8887d1bffb1634771852c95bb152"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "marble": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.85
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.73
+      },
+      "plaster": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_sliding",
+        "roughness": 0.59
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 0.9,
+    "module": "content/worldgen/source/places/dq/dqb/university_of_virginia_rotunda/models/uva-rotunda.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_sliding",
+            "roughness": 0.59
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_sliding",
+            "roughness": 0.59
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_sliding",
+            "roughness": 0.59
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.6787535044690604,
+        7.6,
+        1.5586191581560163
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-lawn-portico",
+      "position": [
+        -29.72319267994775,
+        5.8,
+        78.02116262214183
+      ],
+      "lookAt": [
+        -2.018515323770308,
+        8.2,
+        5.010797929242852
+      ],
+      "fov": 35
+    },
+    {
+      "name": "north-stairs-and-portico",
+      "position": [
+        12.791324214257742,
+        6.5,
+        -54.41858161368912
+      ],
+      "lookAt": [
+        0.8709930591715771,
+        8.4,
+        -3.0018945835713384
+      ],
+      "fov": 46
+    },
+    {
+      "name": "open-courtyards-and-dome",
+      "position": [
+        27.84516010065056,
+        27.8,
+        43.75668016393769
+      ],
+      "lookAt": [
+        -0.11978003020042242,
+        8.1,
+        0.2750504396745911
+      ],
+      "fov": 53
+    },
+    {
+      "name": "east-court-arcade-and-drum",
+      "position": [
+        24.945743989247497,
+        4.85,
+        11.092518056010656
+      ],
+      "lookAt": [
+        1.2457123138419475,
+        6.1,
+        1.1969130424314633
+      ],
+      "fov": 67
+    }
+  ],
+  "limitations": [
+    "The standing Rotunda compound is bounded by the exact building relation and the two mapped open courtyard holes. The Lawn, neighboring pavilions, Thomas Jefferson statue and surrounding routes remain independent map features.",
+    "The archive establishes the 26 metre drum, shell axes, two courtyard boundaries, 16 portico shaft centers and white 19.7 metre dome ring. The documented 28 ft 6½ in column length and ordinary exterior photographs control the principal height proportions. Lesser molding profiles, wing recesses and steps are exterior approximations.",
+    "The visitors’ exterior after the 2016 restoration has off-white marble capitals, pale painted copper over the dome and dark shutters. The 2010 north photograph shows temporary black capital wraps. The reconstructed capitals are exposed in this model.",
+    "Six visitor passages and two open courtyards are represented. The east court has its marble fountain and west court its circular sandstone paving, with both court floors conformed to stock terrain. Rooms, planting, movable furniture and below-grade service layers remain outside this source."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -40.0939826965332,
+      -1.340000033378601,
+      -30.919130325317383
+    ],
+    "max": [
+      37.979793548583984,
+      23.236549377441406,
+      33.18504333496094
+    ]
+  },
+  "size": [
+    78.07377624511719,
+    24.576549410820007,
+    64.10417366027832
+  ],
+  "mesh": {
+    "triangles": 55320,
+    "vertices": 111330,
+    "materials": 6,
+    "bytes": 4675580,
+    "sha256": "sha256:ff44b54eb8bff7ae669f5dd165566ede686ca67538b7b59baf2fbd52882c4076"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_sliding",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

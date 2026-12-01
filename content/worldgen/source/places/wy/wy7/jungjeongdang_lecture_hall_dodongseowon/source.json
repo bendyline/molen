@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jungjeongdang_lecture_hall_dodongseowon",
+  "kind": "static-structure",
+  "title": "Jungjeongdang Lecture Hall, Dodongseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jungjeongdang_lecture_hall_dodongseowon",
+        "output": "assets/places/wy/wy7/jungjeongdang_lecture_hall_dodongseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f970eb16b2a1cc89960763e6a7b8836f3d3b43a029d8a5d4f515c0ac3d8a4e3a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jungjeongdang_lecture_hall_dodongseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oaxaca_santo_domingo_de_guzman_church",
+  "kind": "static-structure",
+  "title": "Church of Santo Domingo de Guzmán, Oaxaca",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oaxaca_santo_domingo_de_guzman_church",
+        "output": "assets/places/9g/9g5/oaxaca_santo_domingo_de_guzman_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2574ad538c52b50f117c9cb1393c4f5c4723a0033602fb84491b17ae32c81e2a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oaxaca_santo_domingo_de_guzman_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mission",
+        "path": "models/mission.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

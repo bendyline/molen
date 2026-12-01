@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.avila_church_san_pedro",
+  "kind": "static-structure",
+  "title": "Church of San Pedro, Ávila",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.avila_church_san_pedro",
+        "output": "assets/places/ez/ezh/avila_church_san_pedro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f3f352cb35914d96b87982445ab3d4bf7eae85a59c8cd56e7d3095abd5a64b27"
+      }
+    ],
+    "generators": [
+      {
+        "id": "avila_church_san_pedro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-pedro",
+        "path": "models/san-pedro.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

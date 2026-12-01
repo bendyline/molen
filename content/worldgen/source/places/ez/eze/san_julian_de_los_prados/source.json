@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_julian_de_los_prados",
+  "kind": "static-structure",
+  "title": "San Julián de los Prados",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_julian_de_los_prados",
+        "output": "assets/places/ez/eze/san_julian_de_los_prados/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e2abaa24565214a51f4e629d265b41eea9fb44534ca0c655f8724dbfadd0d01a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_julian_de_los_prados",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "prados",
+        "path": "models/prados.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/prados-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

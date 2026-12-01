@@ -276,7 +276,13 @@ node packages/tooling/scripts/generate-landmark-lods.mjs --ids=two_prudential_pl
 Validate the changed GLB's attributes, winding, bounds, material bindings and source/runtime
 hashes. During geometry iteration, inspect the silhouette and affected detail views. Once that
 model's geometry is stable, capture and inspect its complete required portable/shared-material
-review set. Re-render when geometry, materials, placement or capture behavior changes; do not
+review set. For real structures, compare the roof, walls and distinctive accents against the
+daylight photos already used for the model. Review color in the placed, shared-material view
+as part of this pass and record the result in the existing QA notes. For an accepted model
+with a reported color mismatch, reuse the reference photos and placement evidence. Compare
+matched views and check the affected levels after a correction. See the
+[medium-fi review checklist](../docs-src/guide/medium-fi.md#review-before-submitting).
+Re-render when geometry, materials, placement or capture behavior changes; do not
 re-render unchanged models. Placement changes additionally require a geographic fit review.
 Register new recipes before the final captures: review input hashes include the recipe files
 listed in the authoring index, so adding that registration later invalidates those reviews.

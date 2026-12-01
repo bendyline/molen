@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_foncalada_oviedo",
+  "kind": "static-structure",
+  "title": "La Foncalada",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_foncalada_oviedo",
+        "output": "assets/places/ez/eze/la_foncalada_oviedo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:327949933977d6e9939a2d7057f3d627d84da11a4b26d8ebf82fb098d3899056"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_foncalada_oviedo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "foncalada",
+        "path": "models/foncalada.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/foncalada-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

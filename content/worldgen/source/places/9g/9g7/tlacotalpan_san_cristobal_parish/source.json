@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tlacotalpan_san_cristobal_parish",
+  "kind": "static-structure",
+  "title": "Parish Church of San Cristóbal, Tlacotalpan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tlacotalpan_san_cristobal_parish",
+        "output": "assets/places/9g/9g7/tlacotalpan_san_cristobal_parish/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4dde56168446c6f5ea5c1761610947c5aacf3c2650dc812625eb3b4ccd69ec07"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tlacotalpan_san_cristobal_parish",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mission",
+        "path": "models/mission.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

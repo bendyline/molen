@@ -1,0 +1,105 @@
+{
+  "format": "molen/structure-placement-fit@1",
+  "candidateId": "sangdeoksa_shrine_dosanseowon",
+  "modelHash": "sha256:3f6f730b8e7c6039c3446220c5e114aef815949c847ffbb10c9b1c01c1e4787c",
+  "geographicFit": {
+    "origin": [128.84372005240633, 36.727575874064414],
+    "frontBearing": 186.16318831662952,
+    "terrainDatum": 190.458,
+    "archiveBuilding": 35185156477136,
+    "nativeWay": 784388304,
+    "maskCoverageByClip": [0.9790545932723773],
+    "formedCoverage": 0.9694132433378714,
+    "formedExcess": 0,
+    "originalStairways": [
+      {
+        "u": -1.275,
+        "half": 0.546,
+        "front": 3.153,
+        "back": 1.937,
+        "ground": -0.8371839712499995,
+        "rise": 0.498,
+        "steps": 7,
+        "areaBeyondRoof": 1.08038169381608,
+        "minDistanceToBuildings": 7.75413921850959,
+        "minDistanceToWalls": 6.1302898566618955
+      },
+      {
+        "u": 2.541,
+        "half": 0.488,
+        "front": 2.818,
+        "back": 1.937,
+        "ground": -0.0980320632500003,
+        "rise": 0.498,
+        "steps": 3,
+        "areaBeyondRoof": 0.638655872861257,
+        "minDistanceToBuildings": 7.989670824487637,
+        "minDistanceToWalls": 5.497311130096847
+      }
+    ],
+    "stairAreaBeyondRoof": 1.719037566677337,
+    "stockTerrainHash": "sha256:151200f1a0fa0df8514988db6b498ccb42c7417ee609ae913259bde798fc7e45",
+    "gradeOpening": {
+      "areaSquareMetres": 10.5536,
+      "affectedStockSamples": 150,
+      "unmaskedAffectedStockSamples": 0,
+      "maxIntrusionMetres": 0.2965143712500009,
+      "courtyardClearance": 9.243269720788343
+    }
+  },
+  "retainedHost": {
+    "independentNativeFeatures": [
+      { "way": 784388297, "minimumClearanceMetres": 17.078591513681, "overlapSquareMetres": 0 },
+      { "way": 787368613, "minimumClearanceMetres": 8.628595829953259, "overlapSquareMetres": 0 },
+      { "way": 787368614, "minimumClearanceMetres": 6.949251126219904, "overlapSquareMetres": 0 },
+      { "way": 787368615, "minimumClearanceMetres": 11.815223564084198, "overlapSquareMetres": 0 }
+    ],
+    "compoundWalls": [
+      { "way": 787368627, "minimumClearanceMetres": 3.5825009988467573 },
+      { "way": 787368628, "minimumClearanceMetres": 11.627204569540774 },
+      { "way": 787368629, "minimumClearanceMetres": 11.296184284702356 },
+      { "way": 787368633, "minimumClearanceMetres": 4.657048338456623 },
+      { "way": 787452116, "minimumClearanceMetres": 11.502333404709205 }
+    ],
+    "routeClearance": 119.15808382071639,
+    "runtimeReplay": [
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 28111,
+          "y": 12785,
+          "hash": "sha256:83a4af8f8e353bea137bd97faad49b1c632329aa218d4770f02ce2445bd869f2"
+        },
+        "initial": 34,
+        "retained": 33,
+        "removed": [35185156477136]
+      }
+    ],
+    "preservedGate": 787368613,
+    "preservedGateClearance": 8.628595829953259,
+    "groundCutout": {
+      "outline": [
+        [0.4575150817800214, -1.6101875511703039],
+        [3.7364531257802893, -1.2561122715930706],
+        [3.3928991856204513, 1.9253921980251396],
+        [0.11396114162018309, 1.5713169184479063]
+      ],
+      "preservePaving": true,
+      "basis": "Under-paving opening where coarse stock terrain rises through the right portion of the shrine chamber. Existing ground outside the shrine stays unchanged."
+    },
+    "retainedRoutes": [35184975704860, 35185063211059, 35185315526670],
+    "roadReplacement": false,
+    "waterCutout": false
+  },
+  "detailChecks": {
+    "results": [
+      { "name": "Skyline", "triangles": 596, "materialGroups": 7, "probes": 465, "passed": 465 },
+      { "name": "District", "triangles": 3466, "materialGroups": 8, "probes": 477, "passed": 477 },
+      { "name": "Street", "triangles": 6102, "materialGroups": 8, "probes": 477, "passed": 477 },
+      { "name": "Closeup", "triangles": 7106, "materialGroups": 8, "probes": 477, "passed": 477 }
+    ],
+    "total": 1896,
+    "passed": 1896
+  },
+  "limitation": "Both attached flights use recorded stock elevations at their first step. The small under-floor cut keeps the closed interior clear. The taller raw bank outside the model is retained. Sammun, its steps and the stone enclosure remain separate."
+}

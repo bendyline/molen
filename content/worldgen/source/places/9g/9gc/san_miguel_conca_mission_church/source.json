@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_miguel_conca_mission_church",
+  "kind": "static-structure",
+  "title": "Mission Church of San Miguel Concá",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_miguel_conca_mission_church",
+        "output": "assets/places/9g/9gc/san_miguel_conca_mission_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f2f0bf646b875483ec0ea8e0cac30cee70e67116712958213e66a08bed9810ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_miguel_conca_mission_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mission",
+        "path": "models/mission.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holei_sea_arch_historical",
+  "kind": "static-structure",
+  "title": "Hōlei Sea Arch, 2022 appearance",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holei_sea_arch_historical",
+        "output": "content/worldgen/assets/places/8e/8e3/holei_sea_arch_historical/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93dbda0d5c749c27ad9d708a064a8e4ebba96428613cb3e4ad63e7e65a780c6b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holei_sea_arch_historical",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "arch-plan.json",
+      "site-fit.json",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

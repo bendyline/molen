@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kitaguchi_sengen_zuishin_gate",
+  "kind": "static-structure",
+  "title": "Kitaguchi Sengen Zuishin Gate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kitaguchi_sengen_zuishin_gate",
+        "output": "assets/places/xn/xn6/kitaguchi_sengen_zuishin_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:584bcb8a6e2e6260499c3e6168d21913a219c9569f632fd78491c3ed504ed8a5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kitaguchi_sengen_zuishin_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "gate-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

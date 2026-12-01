@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stralsund_town_hall",
+  "kind": "static-structure",
+  "title": "Old Town Hall, Stralsund",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stralsund_town_hall",
+        "output": "assets/places/u3/u39/stralsund_town_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:33e96cbfceb9bfbead240a2bce21961342d43369d43aa9e853e829c60fd58290"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stralsund_town_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "town-hall",
+        "path": "models/town-hall.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

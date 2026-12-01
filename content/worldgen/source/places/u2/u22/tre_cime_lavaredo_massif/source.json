@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tre_cime_lavaredo_massif",
+  "kind": "static-structure",
+  "title": "Tre Cime di Lavaredo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tre_cime_lavaredo_massif",
+        "output": "assets/places/u2/u22/tre_cime_lavaredo_massif/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef96e1a627d76da67e9633060f56fee1e428342128ef317ffdbae32fa460aca1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tre_cime_lavaredo_massif",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "ridge-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

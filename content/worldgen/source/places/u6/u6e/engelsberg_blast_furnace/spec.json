@@ -1,0 +1,441 @@
+{
+  "id": "engelsberg_blast_furnace",
+  "planId": "engelsberg_blast_furnace",
+  "title": "Hyttan Blast Furnace, Engelsberg",
+  "assetId": "molen.worldgen.structure.engelsberg_blast_furnace",
+  "category": "industrial",
+  "mapFeatureId": "way/296092434",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.01053972664158,
+    "latitude": 59.96755995088448
+  },
+  "visualBrief": "The preserved Hyttan smelting works combines red board-and-log cladding, a pale framed furnace shaft, charcoal-black seam roofs and a pale roasting chimney. Its elevated timber charcoal railway approaches on braced trestles and masonry pads.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6e/engelsberg_blast_furnace/models/engelsberg-furnace.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/556/",
+    "https://fagersta.se/turism/sevardheter-och-kultur/engelsbergs-bruk/hyttan",
+    "https://www.engelsberg.se/content/vard-och-underhallsplan.pdf",
+    "https://www.raa.se/evenemang-och-upplevelser/upplev-kulturarvet/varldsarv-i-sverige/alla-varldsarv-i-sverige/engelsbergs-bruk/",
+    "https://www.openstreetmap.org/way/296092434",
+    "https://www.openstreetmap.org/way/296092434"
+  ],
+  "geographicProposal": {
+    "id": "engelsberg-blast-furnace",
+    "title": "Hyttan Blast Furnace, Engelsberg",
+    "asset": "molen.worldgen.structure.engelsberg_blast_furnace",
+    "anchor": [
+      16.01053972664158,
+      59.96755995088448
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        16.01053972664158,
+        59.96755995088448
+      ],
+      "modelHeight": 0,
+      "basis": "Stock Terrarium gives 94.832 m on the mapped envelope centroid. The foundation and detached trestle pads use the sampled local grade."
+    },
+    "bounds": [
+      16.009731227036582,
+      59.96736506986279,
+      16.010857658563904,
+      59.96786278962906
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Hyttan Blast Furnace, Engelsberg",
+        "Hyttan",
+        "Engelsberg Blast Furnace",
+        "Smelting house"
+      ],
+      "maxDistance": 38
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.036080370612002,
+          18.947192490160056
+        ],
+        [
+          -9.392259961996718,
+          -31.712363740370087
+        ],
+        [
+          0.022347832492993547,
+          -31.41348730394285
+        ],
+        [
+          -0.7248432624168011,
+          -10.043821990430764
+        ],
+        [
+          2.2639211168731315,
+          -10.043821990430764
+        ],
+        [
+          1.9650446789324967,
+          -2.8707874779928844
+        ],
+        [
+          15.713360823153959,
+          -2.4224728224207084
+        ],
+        [
+          15.115607947389105,
+          19.694383584953435
+        ]
+      ],
+      "basis": "Only the exact Hyttan PMTiles footprint replaces its generic extrusion, with no cutout around trestles, the neighboring outbuilding, terrain or waterways.",
+      "minimumCoverage": 0.985
+    },
+    "source": "https://www.openstreetmap.org/way/296092434",
+    "note": "Use the archived map envelope for the standing furnace building, preserve the shaded stream corridor, public road, western gabled outbuilding and grounds.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f0936ca7a5b7f8ef97a53f37feace02d3a34e15e492032cf0612abf0e20302ef"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "siding": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.98
+      },
+      "logs": {
+        "slot": "wall",
+        "graph": "wood_log",
+        "roughness": 0.98
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "stucco": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.94,
+        "metallic": 0.04
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.96
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.91
+      },
+      "chimney": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.91
+      }
+    },
+    "errorMeters": 1.42,
+    "module": "content/worldgen/source/places/u6/u6e/engelsberg_blast_furnace/models/engelsberg-furnace.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "siding": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.98
+          },
+          "logs": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.98
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.94,
+            "metallic": 0.04
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          },
+          "chimney": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.49
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "siding": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.98
+          },
+          "logs": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.98
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.94,
+            "metallic": 0.04
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          },
+          "chimney": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.175
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "siding": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.98
+          },
+          "logs": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.98
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.94,
+            "metallic": 0.04
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          },
+          "chimney": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.069
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -7.882497596091124,
+        5.8,
+        -4.226846537031792
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "valley-furnace-and-timber-ramp",
+      "position": [
+        -63.9453337595774,
+        16,
+        32.186865184050625
+      ],
+      "lookAt": [
+        -10.909833629371853,
+        7,
+        -3.312933772266958
+      ],
+      "fov": 52
+    },
+    {
+      "name": "casting-shed-and-roasting-chimney",
+      "position": [
+        37.870260189921076,
+        21,
+        40.09792255401367
+      ],
+      "lookAt": [
+        -1.913504851225535,
+        6,
+        -3.055895807179352
+      ],
+      "fov": 51
+    },
+    {
+      "name": "charcoal-run-and-stone-trestles",
+      "position": [
+        -39.55528684994873,
+        4.85,
+        -16.13627225285545
+      ],
+      "lookAt": [
+        -16.981641560272482,
+        7.5,
+        -0.8853529908608706
+      ],
+      "fov": 58
+    },
+    {
+      "name": "timber-framed-shaft-and-ramp-head",
+      "position": [
+        -31.358631740963858,
+        10.4,
+        12.109344133131815
+      ],
+      "lookAt": [
+        -4.9408408845062635,
+        10.3,
+        -2.1419830424145188
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The smelting house and attached casting ranges follow the archived eight-vertex envelope. The roof bands, timber loading head and the ramp’s exact height, rail spacing and endpoint are exterior photograph-based approximations. The west loading end is freestanding because the former charcoal store was demolished in 1963.",
+    "The red west outbuilding, river, native roads and surrounding working landscape remain separate. This exterior reconstruction does not include the machinery interiors."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -41.26468276977539,
+      -1.2734142541885376,
+      -31.938066482543945
+    ],
+    "max": [
+      16.014944076538086,
+      17.502132415771484,
+      19.93172836303711
+    ]
+  },
+  "size": [
+    57.27962684631348,
+    18.775546669960022,
+    51.869794845581055
+  ],
+  "mesh": {
+    "triangles": 8412,
+    "vertices": 16830,
+    "materials": 7,
+    "bytes": 711132,
+    "sha256": "sha256:77be950ed473c84fe56cc93a6c37f70eb2c27f5d29d49967a474e449de10b416"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_log",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

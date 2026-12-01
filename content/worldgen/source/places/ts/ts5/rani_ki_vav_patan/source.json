@@ -1,0 +1,61 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rani_ki_vav_patan",
+  "kind": "static-structure",
+  "title": "Rani-ki-Vav (Queen’s Stepwell)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "terrain-portable.terrain.json",
+      "stepwell-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rani_ki_vav_patan",
+        "output": "assets/places/ts/ts5/rani_ki_vav_patan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:91ff191143aefe306b7e9c3753beb2abbf20651bf9257f33e76420b5c2369b56"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rani_ki_vav_patan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      },
+      {
+        "id": "portable-heightfield",
+        "path": "terrain-portable.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

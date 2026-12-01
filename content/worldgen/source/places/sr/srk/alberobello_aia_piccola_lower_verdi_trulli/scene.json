@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Aia Piccola trulli on lower Via Giuseppe Verdi",
+  "seed": "alberobello_aia_piccola_lower_verdi_trulli",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [39.8039976, 31.185752400000005, 48.5578938],
+    "lookAt": [0.11303999999999981, 1, 5.086844999999999],
+    "fov": 49
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.alberobello_aia_piccola_lower_verdi_trulli",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#e5ecf4", "ground": "#888e96", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.69, 0.82, -0.61],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

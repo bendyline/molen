@@ -1,0 +1,450 @@
+{
+  "id": "kotor_sea_gate",
+  "planId": "kotor_sea_gate",
+  "title": "Sea Gate, Kotor",
+  "assetId": "molen.worldgen.structure.kotor_sea_gate",
+  "category": "fortification",
+  "mapFeatureId": "node/421915233",
+  "wikidataId": "Q136236513",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.769704401493073,
+    "latitude": 42.4247375331276
+  },
+  "visualBrief": "Kotor’s waterfront entrance frames an open stone vault with rose-gray rustication, banded pilasters and carved pale limestone. The road continues to the Square of Arms past a small Gothic relief inside the passage.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srt/kotor_sea_gate/models/sea-gate.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/125/",
+    "https://whc.unesco.org/en/list/1533/maps/",
+    "https://www.openstreetmap.org/node/421915233",
+    "https://www.openstreetmap.org/way/146338061",
+    "https://www.openstreetmap.org/way/165389727",
+    "https://www.openstreetmap.org/way/165389724",
+    "https://www.openstreetmap.org/node/421915233"
+  ],
+  "geographicProposal": {
+    "id": "kotor-sea-gate",
+    "title": "Sea Gate, Kotor",
+    "asset": "molen.worldgen.structure.kotor_sea_gate",
+    "anchor": [
+      18.769704401493073,
+      42.4247375331276
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        18.769704401493073,
+        42.4247375331276
+      ],
+      "modelHeight": 0,
+      "basis": "Stock Terrarium sample at the exact waterfront endpoint of the archived pedestrian through passage."
+    },
+    "bounds": [
+      18.769650150006758,
+      42.42468613433939,
+      18.769880118368288,
+      42.42481706075637
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q136236513",
+      "names": [
+        "Sea Gate, Kotor",
+        "Sea Gate",
+        "Vrata od mora",
+        "Porta Marina",
+        "Main Gate",
+        "Glavna gradska vrata"
+      ],
+      "maxDistance": 7
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.1281379055515166,
+          -2.727362254277535
+        ],
+        [
+          -0.7990934686242783,
+          -2.8305918815009843
+        ],
+        [
+          -0.6612078903708607,
+          -2.4244289281778038
+        ],
+        [
+          8.595702574588358,
+          -5.510065749753267
+        ],
+        [
+          8.512048068444589,
+          -5.751734323149135
+        ],
+        [
+          10.684884123096692,
+          -6.433408379194647
+        ],
+        [
+          12.21750530408113,
+          -1.5481783625426293
+        ],
+        [
+          0.40448327543291895,
+          2.157867762374483
+        ]
+      ],
+      "basis": "Trace the vault corridor across the north side of the Tower of Town Guards. Its two ends extend briefly into public space to suppress degenerate edges. Subtract the exact Duke’s Palace footprint and retain the rest of the tower and the archived roads."
+    },
+    "surfacePassageIds": [
+      35184518426893
+    ],
+    "source": "https://www.openstreetmap.org/node/421915233",
+    "note": "Replace the known masonry portion of the historic waterfront entrance. The archived tunnel route remains a traversable surface passage in the gate while loaded. The bounded overlap with the guard tower preserves the rest of its volume.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6b7492876e2e808d5db70bea96fd94d760303d580a842fdf36860947b05176a2"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "vault": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.98
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.96
+      },
+      "shutter": {
+        "slot": "trim",
+        "graph": "wood_painted_lap",
+        "roughness": 0.78
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "clay_fired",
+        "roughness": 0.93
+      }
+    },
+    "errorMeters": 0.47,
+    "module": "content/worldgen/source/places/sr/srt/kotor_sea_gate/models/sea-gate.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "vault": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "shutter": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.78
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "vault": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "shutter": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.78
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.095
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "vault": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "shutter": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.78
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        4.770732438136736,
+        3.3,
+        -1.4967003720551129
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-pink-limestone-portal",
+      "position": [
+        -23.168921770026255,
+        7,
+        6.325429946999929
+      ],
+      "lookAt": [
+        2.679093666332422,
+        0,
+        5.867065461286204
+      ],
+      "fov": 47
+    },
+    {
+      "name": "arch-and-open-square",
+      "position": [
+        -6.342267829502145,
+        1.55,
+        1.8325225179686468
+      ],
+      "lookAt": [
+        5.429280601840986,
+        0.1,
+        0.6024219007250513
+      ],
+      "fov": 51
+    },
+    {
+      "name": "courtyard-exit-vault",
+      "position": [
+        19.172731774870254,
+        3.5,
+        -5.700557541932247
+      ],
+      "lookAt": [
+        9.992345863133968,
+        0,
+        0.1141234047400621
+      ],
+      "fov": 49
+    },
+    {
+      "name": "inside-gothic-stone-relief",
+      "position": [
+        6.882576663990926,
+        1.83,
+        -1.4465609092905618
+      ],
+      "lookAt": [
+        4.619752788260451,
+        1.91,
+        -3.147186708055273
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "The native gate node and matching pedestrian passage give the exact surveyed map path. Photo proportions set the clear arch opening, facade, carved details, vault width, and bounded thickness above its ceiling.",
+    "The model includes the contributing masonry within the vault corridor, the projecting gate facade and the upper gallery and roof across the same clipped strip. The cap joins the archive-height guard tower across the retained southern edge. The independently mapped palace remains native. Upper gallery and roof profiles are approximate.",
+    "The passage follows the standard terrain surface, which climbs about 0.58 metres between the mapped endpoints. Lamps and relief figures are authored in shared materials at medium fidelity. Temporary flags, pavement paint, and shop fixtures are omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1.3921184539794922,
+      -0.6000000238418579,
+      -6.184694290161133
+    ],
+    "max": [
+      12.052213668823242,
+      14.569999694824219,
+      3.512007474899292
+    ]
+  },
+  "size": [
+    13.444332122802734,
+    15.169999718666077,
+    9.696701765060425
+  ],
+  "mesh": {
+    "triangles": 4496,
+    "vertices": 9426,
+    "materials": 8,
+    "bytes": 398068,
+    "sha256": "sha256:ab7033944f23b284de15b6dc0a3233d46122a87ccf4fc82773b0c45b5fb2caf9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

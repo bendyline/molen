@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ganghakdang_lecture_hall_sosuseowon",
+  "kind": "static-structure",
+  "title": "Ganghakdang Lecture Hall, Sosuseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ganghakdang_lecture_hall_sosuseowon",
+        "output": "assets/places/wy/wye/ganghakdang_lecture_hall_sosuseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f6f15168e3d97beda62b1a0af1e3aab8763ea653a316f23cec8b27b6a93b2ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ganghakdang_lecture_hall_sosuseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

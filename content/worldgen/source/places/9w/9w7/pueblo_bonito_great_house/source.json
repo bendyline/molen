@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pueblo_bonito_great_house",
+  "kind": "static-structure",
+  "title": "Pueblo Bonito Great House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
+        "output": "assets/places/9w/9w7/pueblo_bonito_great_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c194ada318e5174d8dde83aba14f77f7d1d2feb232e1bdd8edc1ddfd126c5acb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pueblo_bonito_great_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "bonito",
+        "path": "models/bonito.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "landmark-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

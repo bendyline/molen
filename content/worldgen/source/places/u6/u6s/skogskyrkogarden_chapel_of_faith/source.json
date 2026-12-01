@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skogskyrkogarden_chapel_of_faith",
+  "kind": "static-structure",
+  "title": "Chapel of Faith, Skogskyrkogården",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skogskyrkogarden_chapel_of_faith",
+        "output": "assets/places/u6/u6s/skogskyrkogarden_chapel_of_faith/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7bf1dafef31fda0660f11da277da7fc1521635cf0766817108204032d88c60b7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skogskyrkogarden_chapel_of_faith",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chapel-of-faith",
+        "path": "models/chapel-of-faith.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

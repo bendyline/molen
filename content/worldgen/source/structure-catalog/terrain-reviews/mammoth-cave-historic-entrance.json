@@ -1,0 +1,71 @@
+{
+  "format": "molen/world-heritage-terrain-review@1",
+  "unescoId": "150",
+  "status": "reviewed",
+  "reviewedOn": "2026-11-29",
+  "scope": "The mapped Historic Entrance, the limestone shelter at the visible mouth and the final staircase and landing of the public approach.",
+  "references": [
+    "https://whc.unesco.org/en/list/150/",
+    "https://www.nps.gov/places/historic-entrance-of-mammoth-cave.htm",
+    "https://www.openstreetmap.org/node/260097671",
+    "https://www.openstreetmap.org/way/1518306738"
+  ],
+  "sources": {
+    "vectorArchive": "https://build.protomaps.com/20261128.pmtiles",
+    "terrain": "Mapzen Terrarium",
+    "placementReport": "content/worldgen/source/places/dn/dnd/mammoth_cave_historic_entrance/placement-report.json"
+  },
+  "authoredFeatures": [
+    {
+      "targetId": "mammoth_cave_historic_entrance",
+      "placementId": "mammoth-cave-historic-entrance",
+      "anchor": [
+        -86.10342085361481,
+        37.18729015946293
+      ],
+      "review": "content/worldgen/source/places/dn/dnd/mammoth_cave_historic_entrance/placement-report.json",
+      "sourceHash": "sha256:d94351271ca3f414bf6c3529a919987e6c6bcc34de48fde059d2650da787d365"
+    }
+  ],
+  "views": [
+    {
+      "name": "Limestone mouth, stairs and railing",
+      "frame": "medium-fi/limestone-mouth-and-rail.png",
+      "sha256": "sha256:a7ef679ef5e86d4b11d92841546b3cdb7953e2d525e522461cd1285dd05ee6c2",
+      "renderer": "Molen medium-fi geographic terrain fixture",
+      "origin": [
+        -86.10342085361481,
+        37.18729015946293
+      ],
+      "cameraLocalMetres": [
+        -10,
+        -1,
+        -4
+      ],
+      "lookAtLocalMetres": [
+        0.6,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "name": "Historic Entrance at native trail grade",
+      "frame": "native-canonical-view.png",
+      "sha256": "sha256:0b656cb5152e0e40586b5eb912125b7c0be5890afe14310d14dcda35569d6906",
+      "renderer": "Molen cutout and archived approach geometry in a geographic fixture",
+      "origin": [
+        -86.10342085361481,
+        37.18729015946293
+      ]
+    }
+  ],
+  "observations": [
+    "The cave opening anchors to the named map feature and the approach follows the mapped path. The visible limestone, retaining walls and stairs are interpreted from exterior reference photographs.",
+    "The bounded terrain opening lets the rock and risers render without blocking the adjacent routes. All 27 terrain and path sample heights restored exactly after unload.",
+    "The upper landing connects to the sampled Terrarium grade. Nearby trail and bridge alignments retain their native grades outside the excavation."
+  ],
+  "openFidelityWork": [
+    "Scope the other significant exposed karst landforms and named entrances in the park.",
+    "Evaluate a separate subterranean representation for the wider cave system."
+  ]
+}

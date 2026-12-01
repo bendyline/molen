@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skogskyrkogarden_new_crematorium",
+  "kind": "static-structure",
+  "title": "New Crematorium, Skogskyrkogården",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skogskyrkogarden_new_crematorium",
+        "output": "assets/places/u6/u6s/skogskyrkogarden_new_crematorium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c18e1c0004d8b0e2f50adfee0784fb2621e3c326bb6eb463df0567db58d93dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skogskyrkogarden_new_crematorium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "crematorium",
+        "path": "models/crematorium.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

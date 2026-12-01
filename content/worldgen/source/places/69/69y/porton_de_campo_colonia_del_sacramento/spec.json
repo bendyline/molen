@@ -1,0 +1,462 @@
+{
+  "id": "porton_de_campo_colonia_del_sacramento",
+  "planId": "porton_de_campo_colonia_del_sacramento",
+  "title": "Portón de Campo, Colonia del Sacramento",
+  "assetId": "molen.worldgen.structure.porton_de_campo_colonia_del_sacramento",
+  "category": "gate",
+  "mapFeatureId": "node/1894012996",
+  "wikidataId": "Q55154208",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -57.8504518,
+    "latitude": -34.472695
+  },
+  "visualBrief": "Colonia del Sacramento’s Portón de Campo has an open ashlar arch, small stone pediment and timber crossing above a short dry ditch. The visitor deck follows the mapped footbridge and leads into the historic town.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/69/69y/porton_de_campo_colonia_del_sacramento/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/747/",
+    "https://commons.wikimedia.org/wiki/Category:Gate_of_Colonia_del_Sacramento",
+    "https://www.openstreetmap.org/way/265143641",
+    "https://www.openstreetmap.org/node/1894012996"
+  ],
+  "geographicProposal": {
+    "id": "porton-de-campo-colonia-del-sacramento",
+    "title": "Portón de Campo, Colonia del Sacramento",
+    "asset": "molen.worldgen.structure.porton_de_campo_colonia_del_sacramento",
+    "anchor": [
+      -57.8504518,
+      -34.472695
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 13.789,
+    "bounds": [
+      -57.85052750948797,
+      -34.472788961632105,
+      -57.850136068901406,
+      -34.47263809184026
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q55154208",
+      "names": [
+        "Portón de Campo, Colonia del Sacramento",
+        "Portón de Campo",
+        "Portón de Campo, Colonia del Sacramento",
+        "Puerta de Campo",
+        "Puerta de la Ciudadela",
+        "Gate of Colonia del Sacramento"
+      ],
+      "maxDistance": 15
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          2.7497807438344353,
+          -3.0948515086894455
+        ],
+        [
+          1.4367368635097764,
+          3.882677836884241
+        ],
+        [
+          23.786451282810734,
+          8.088486840594578
+        ],
+        [
+          25.09949516313539,
+          1.1109574950208922
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Local dry ditch only beneath the photographed timber bridge. DEM grade and paving remain in place on the surrounding approaches and bastion."
+    },
+    "replaceRoads": {
+      "length": 26.72596562481867,
+      "width": 3.07,
+      "outline": [
+        [
+          0.016950593064329555,
+          -1.7663333992751107
+        ],
+        [
+          -0.6262559725369613,
+          1.6516732294439431
+        ],
+        [
+          26.18019869019219,
+          6.696159537541725
+        ],
+        [
+          26.823405255793478,
+          3.278152908822671
+        ]
+      ],
+      "bridgeFeatureIds": [
+        265143641,
+        35184637232473
+      ],
+      "deckEndpoints": [
+        [
+          0,
+          0
+        ],
+        [
+          26.26495907548815,
+          4.942586705554277
+        ]
+      ],
+      "deckHeights": [
+        0.08,
+        -0.304
+      ],
+      "deckProfile": [
+        [
+          0,
+          0.08,
+          0
+        ],
+        [
+          1.7109688155836322,
+          0.08,
+          0.32197315431622986
+        ],
+        [
+          5.663591777259318,
+          0.018184905947365743,
+          1.0657847721564804
+        ],
+        [
+          10.65301663465053,
+          -0.059844739131009225,
+          2.004703614467508
+        ],
+        [
+          15.71614778794569,
+          -0.13902707741026626,
+          2.957492638612951
+        ],
+        [
+          20.74488266981901,
+          -0.21767149219577836,
+          3.9038089112356666
+        ],
+        [
+          26.26495907548815,
+          -0.304,
+          4.942586705554277
+        ]
+      ],
+      "includeConnectedApproaches": false
+    },
+    "source": "https://www.openstreetmap.org/node/1894012996",
+    "note": "Replace only the generated wood footbridge. The model joins the unmodified public approaches and leaves the neighboring wall polygons in place.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:16b15016b347b64b9264527d28915255cdcef580db61161604f1c25beddae1bf"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.96
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.92
+      },
+      "ditch": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.337,
+    "module": "content/worldgen/source/places/69/69y/porton_de_campo_colonia_del_sacramento/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.92
+          },
+          "ditch": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.131
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.92
+          },
+          "ditch": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.038
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.92
+          },
+          "ditch": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.012
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 13.789,
+    "scale": 1,
+    "focus": {
+      "center": [
+        7.105286925140529,
+        2.5,
+        1.337085528837646
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stone-gateway-and-timber-crossing",
+      "position": [
+        36.45224837383022,
+        2.961,
+        10.309150716358335
+      ],
+      "lookAt": [
+        2.9580793422784217,
+        2.202,
+        0.5566566309545387
+      ],
+      "fov": 47
+    },
+    {
+      "name": "stone-bridge-supports-in-the-dry-ditch",
+      "position": [
+        19.37233786771573,
+        2.522,
+        15.042105090015403
+      ],
+      "lookAt": [
+        8.947676315526278,
+        0.87,
+        2.0908105013534994
+      ],
+      "fov": 51
+    },
+    {
+      "name": "segmental-arch-and-carved-shield",
+      "position": [
+        12.653977261391834,
+        1.711,
+        1.6994880017753569
+      ],
+      "lookAt": [
+        1.5223968417157099,
+        2.84,
+        0.2966628664562371
+      ],
+      "fov": 52
+    },
+    {
+      "name": "from-the-old-town-through-the-arch",
+      "position": [
+        -15.532292913519296,
+        2.862,
+        -0.24673234210024475
+      ],
+      "lookAt": [
+        -1.8609991098111538,
+        1.933,
+        -0.6656472889467011
+      ],
+      "fov": 49
+    },
+    {
+      "name": "whole-crossing-bounded-to-native-path",
+      "position": [
+        24.44842251610104,
+        18.34,
+        -8.52567513304394
+      ],
+      "lookAt": [
+        10.651167277072608,
+        1.798,
+        2.0145311205880345
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Ditch depth, timber braces and individual masonry joints are photo-scaled. The supplied elevation is too coarse to resolve the dry ditch.",
+    "Adjacent city walls, old-town stairs, the park and approach routes outside the named wood span remain independent features."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.688348293304443,
+      -1.9956250190734863,
+      -3.8331212997436523
+    ],
+    "max": [
+      26.54883575439453,
+      5.960852146148682,
+      8.088486671447754
+    ]
+  },
+  "size": [
+    31.237184047698975,
+    7.956477165222168,
+    11.921607971191406
+  ],
+  "mesh": {
+    "triangles": 3113,
+    "vertices": 6451,
+    "materials": 6,
+    "bytes": 273464,
+    "sha256": "sha256:dcd4760a1e2cae97a2340576d893849bf61e9241fb3be10e88c6fb636724a084"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

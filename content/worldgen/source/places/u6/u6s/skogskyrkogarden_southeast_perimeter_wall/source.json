@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skogskyrkogarden_southeast_perimeter_wall",
+  "kind": "static-structure",
+  "title": "Skogskyrkogården southeast perimeter wall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skogskyrkogarden_southeast_perimeter_wall",
+        "output": "assets/places/u6/u6s/skogskyrkogarden_southeast_perimeter_wall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b34dad8f7d950c0ac537f2963bd729368feb88a7915e51ebbde76dc481a985c6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skogskyrkogarden_southeast_perimeter_wall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "boundary-wall",
+        "path": "models/boundary-wall.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

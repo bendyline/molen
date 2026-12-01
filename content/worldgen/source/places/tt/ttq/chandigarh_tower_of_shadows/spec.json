@@ -1,0 +1,309 @@
+{
+  "id": "chandigarh_tower_of_shadows",
+  "planId": "chandigarh_tower_of_shadows",
+  "title": "Tower of Shadows, Chandigarh",
+  "assetId": "molen.worldgen.structure.chandigarh_tower_of_shadows",
+  "category": "monument",
+  "mapFeatureId": "way/129782454",
+  "wikidataId": "Q116451393",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.80409597413993,
+    "latitude": 30.759614993773695
+  },
+  "visualBrief": "An open north canopy, deep brise-soleil on the other three faces and a raised clerestory reproduce the built sun-shading pavilion. The covered plaza-side floor has open columns and framed sightlines through the concrete lattice.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tt/ttq/chandigarh_tower_of_shadows/models/tower-shadows.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1321/maps",
+    "https://chandigarhtourism.gov.in/capitol-complex",
+    "https://whc.unesco.org/document/197454",
+    "https://www.openstreetmap.org/way/129782454",
+    "https://www.openstreetmap.org/node/5790192353",
+    "https://www.openstreetmap.org/way/129782454"
+  ],
+  "geographicProposal": {
+    "id": "chandigarh-tower-of-shadows",
+    "title": "Tower of Shadows, Chandigarh",
+    "asset": "molen.worldgen.structure.chandigarh_tower_of_shadows",
+    "anchor": [
+      76.80409597413993,
+      30.759614993773695
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        76.80409597413993,
+        30.759614993773695
+      ],
+      "modelHeight": 0,
+      "basis": "Stock Terrarium 371.951457 m at anchor, with −0.46 m to +0.01 m relative heights at the four sides and final collinear point. Short footing keeps the exact level podium against the site grade."
+    },
+    "bounds": [
+      76.80399119242983,
+      30.759524534191453,
+      76.80420070757017,
+      30.759705465863075
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q116451393",
+      "names": [
+        "Tower of Shadows, Chandigarh",
+        "Tower of Shadows",
+        "The Shadow Tower",
+        "Hall of Shadows",
+        "Tour des Ombres",
+        "Tower of Four Horizons"
+      ],
+      "maxDistance": 10
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.023327369242907,
+          7.468842118512839
+        ],
+        [
+          -7.411108926869929,
+          -8.071359229739755
+        ],
+        [
+          8.018708961084485,
+          -7.470233545638621
+        ],
+        [
+          7.4160564336925745,
+          8.069966934155673
+        ],
+        [
+          5.139369105920196,
+          7.980911407619715
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -8.023327369242907,
+            7.468842118512839
+          ],
+          [
+            -7.411108926869929,
+            -8.071359229739755
+          ],
+          [
+            8.018708961084485,
+            -7.470233545638621
+          ],
+          [
+            7.4160564336925745,
+            8.069966934155673
+          ],
+          [
+            5.139369105920196,
+            7.980911407619715
+          ]
+        ]
+      ],
+      "basis": "Replace only the generic solid shell 35184501871286 that occupies the pavilion plan. The named attraction POI, the existing public esplanade and other Capitol features stay mapped.",
+      "minimumCoverage": 0.96
+    },
+    "source": "https://www.openstreetmap.org/way/129782454",
+    "note": "Place the independently mapped Tower of Shadows with its north edge and internally open cross section aligned to the archive footprint.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:3322d7f208ce179f96e424eaf77b61b3c731f547eebcb3b22a4d41d65c853021"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_boardformed",
+        "roughness": 0.95
+      },
+      "paving": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.74,
+    "module": "content/worldgen/source/places/tt/ttq/chandigarh_tower_of_shadows/models/tower-shadows.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.72,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "wide-north-canopy-and-sun-fins",
+      "position": [
+        20.66089739671936,
+        5.4,
+        -21.712146802244945
+      ],
+      "lookAt": [
+        0.1055052435474338,
+        4.91,
+        0.37439103031990056
+      ],
+      "fov": 52
+    },
+    {
+      "name": "south-and-west-shade-frames",
+      "position": [
+        -18.25363918195616,
+        5.1,
+        19.00380637174971
+      ],
+      "lookAt": [
+        -0.3324730951415738,
+        4.75,
+        0.8276845057188047
+      ],
+      "fov": 54
+    },
+    {
+      "name": "raised-clerestory-and-concrete-lattice",
+      "position": [
+        11.683381199331222,
+        16.1,
+        16.06700357101827
+      ],
+      "lookAt": [
+        0,
+        7.12,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "open-ground-level-looking-through",
+      "position": [
+        0.9467825996453648,
+        1.83,
+        -13.513386056389004
+      ],
+      "lookAt": [
+        1.7614017000588653,
+        3.52,
+        4.622073566163755
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Scope includes only the independently mapped shade pavilion and its podium. The Palace of Assembly, Geometric Hill, public esplanade and approaches keep their native map owners.",
+    "The mapped podium defines the plan and orientation. Photo-derived concrete section depths, clerestory trim and local footings remain exterior approximations; the surrounding embankment uses native terrain.",
+    "The fixed visible concrete channels reproduce the exterior design. It is not a precision solar-instrument calibration model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.986546516418457,
+      -0.5600000023841858,
+      -8.035107612609863
+    ],
+    "max": [
+      7.986546516418457,
+      10.425000190734863,
+      8.023116111755371
+    ]
+  },
+  "size": [
+    15.973093032836914,
+    10.985000193119049,
+    16.058223724365234
+  ],
+  "mesh": {
+    "triangles": 1516,
+    "vertices": 3032,
+    "materials": 2,
+    "bytes": 129352,
+    "sha256": "sha256:d978618673ba7906d51344301d3f93dc66b5aa84c70e49224d78f44cae674c1c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

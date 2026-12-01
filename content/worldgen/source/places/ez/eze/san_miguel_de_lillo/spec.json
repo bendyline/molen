@@ -1,0 +1,394 @@
+{
+  "id": "san_miguel_de_lillo",
+  "planId": "san_miguel_de_lillo",
+  "title": "San Miguel de Lillo",
+  "assetId": "molen.worldgen.structure.san_miguel_de_lillo",
+  "category": "asturian-preromanesque-church",
+  "mapFeatureId": "way/66345229",
+  "wikidataId": "Q1812874",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.86837835,
+    "latitude": 43.380296775020106
+  },
+  "visualBrief": "The standing San Miguel de Lillo church has a recessed round west door, pale perforated stone windows, high layered clay-tile roofs, flanking buttresses and the lower eastern chapel.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ez/eze/san_miguel_de_lillo/models/lillo.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/312/maps/",
+    "https://www.openstreetmap.org/way/66345229",
+    "https://whc.unesco.org/en/list/312/",
+    "https://commons.wikimedia.org/wiki/File:Fachada_de_San_Miguel_de_Lillo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Miguel_de_Lillo_(Oviedo).jpg",
+    "https://www.openstreetmap.org/way/66345229"
+  ],
+  "geographicProposal": {
+    "id": "san-miguel-de-lillo",
+    "title": "San Miguel de Lillo",
+    "asset": "molen.worldgen.structure.san_miguel_de_lillo",
+    "anchor": [
+      -5.86837835,
+      43.380296775020106
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 401.3100273426164,
+    "bounds": [
+      -5.868471058387902,
+      43.38021796613712,
+      -5.868246273868465,
+      43.380374763895844
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1812874",
+      "names": [
+        "San Miguel de Lillo",
+        "San Miguel de Lillo",
+        "San Miguel de Liño",
+        "Iglesia de San Miguel de Lillo"
+      ],
+      "maxDistance": 13
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          0.005534662515856326,
+          6.773037073202431
+        ],
+        [
+          -1.7305673508672044,
+          3.517845799215138
+        ],
+        [
+          -2.381605605885852,
+          3.951871302444488
+        ],
+        [
+          -4.551733122672886,
+          -0.38838373171165586
+        ],
+        [
+          -3.9006948677124456,
+          -0.8224092363379896
+        ],
+        [
+          -5.419784129306208,
+          -3.8605877603404224
+        ],
+        [
+          0.005534662515856326,
+          -6.681753531098366
+        ],
+        [
+          1.3076111724949442,
+          -4.077600507531315
+        ],
+        [
+          5.864878957567271,
+          -6.247728025075048
+        ],
+        [
+          8.686044729314744,
+          -1.0394219877198339
+        ],
+        [
+          3.9117641925113276,
+          1.3477182821370661
+        ],
+        [
+          5.430853454221506,
+          3.951871302444488
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the exact named standing church polygon. Keep the POI, existing path, nearby plots and the distinct Naranco palace."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -5.500870659793531,
+          -0.02054225456668668
+        ],
+        [
+          -3.8052103309148286,
+          -0.8777097114075134
+        ],
+        [
+          -1.5720635354610957,
+          3.539931671723843
+        ],
+        [
+          -3.267723864339798,
+          4.397099128564669
+        ]
+      ],
+      "minHeight": 0.043,
+      "preservePaving": true,
+      "basis": "Keep the historic west threshold clear of the roughly interpolated slope while retaining paths and natural terrain outside the small apron."
+    },
+    "source": "https://www.openstreetmap.org/way/66345229",
+    "note": "The surviving church follows the exact west porch and east chapel outlines. The model’s deep base follows the slope around the sides, and only the small west threshold uses a cap.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:4e80c818693edb5da454e0dd7aa66b4b120e24d48087a096ef8f877da722944c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.97
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.94
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 0.84,
+    "module": "content/worldgen/source/places/ez/eze/san_miguel_de_lillo/models/lillo.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.03,
+    "scale": 1.1,
+    "focus": {
+      "center": [
+        1,
+        5.35,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "recessed-west-door-and-tiered-roofs",
+      "position": [
+        -13.7789604637914,
+        8,
+        19.29093695332794
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "western-stone-tracery-and-timber",
+      "position": [
+        -11.601886460749016,
+        3,
+        5.864829967858288
+      ],
+      "lookAt": [
+        -3.1235848163555042,
+        5.8,
+        1.5789926836541546
+      ],
+      "fov": 59
+    },
+    {
+      "name": "low-eastern-chapel-and-raised-transept",
+      "position": [
+        23.2824027522473,
+        11,
+        6.1587110731180825
+      ],
+      "lookAt": [
+        0.8924528046730013,
+        6,
+        -0.45114076675832987
+      ],
+      "fov": 53
+    },
+    {
+      "name": "stone-buttresses-and-north-transept",
+      "position": [
+        -5.01169207855992,
+        8,
+        -20.997212731924677
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The short surviving church and later eastern chapel are modeled. The collapsed medieval nave is outside the scope. Hidden masonry and individual carvings use photographic estimates. The exact join of the west pavement to the sloping host depends on the terrain resolution."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.632352352142334,
+      -2.640000104904175,
+      -6.943294525146484
+    ],
+    "max": [
+      8.748795509338379,
+      12.630000114440918,
+      6.9213948249816895
+    ]
+  },
+  "size": [
+    14.381147861480713,
+    15.270000219345093,
+    13.864689350128174
+  ],
+  "mesh": {
+    "triangles": 4288,
+    "vertices": 9236,
+    "materials": 5,
+    "bytes": 387212,
+    "sha256": "sha256:3da360e4a73361508b4760d54190ca1b5bb36ddc0bad7397985bfd8134b21d4b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

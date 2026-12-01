@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_harry_rocks",
+  "kind": "static-structure",
+  "title": "Old Harry Rocks and Handfast Point",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_harry_rocks",
+        "output": "assets/places/gc/gcn/old_harry_rocks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f93196e544a01a94be499206dd9f7cae396e881d1703fd5f9a855fb429c71a3f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_harry_rocks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chalk-stacks",
+        "path": "models/chalk-stacks.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "stack-controls.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

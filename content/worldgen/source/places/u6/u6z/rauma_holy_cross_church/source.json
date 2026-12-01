@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rauma_holy_cross_church",
+  "kind": "static-structure",
+  "title": "Church of the Holy Cross, Rauma",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rauma_holy_cross_church",
+        "output": "assets/places/u6/u6z/rauma_holy_cross_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0394dbe4e401c4c923f86e22b6b069ab641d7a748eb438d49232bbb6975c8331"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rauma_holy_cross_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "holy-cross",
+        "path": "models/holy-cross.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "id": "sao_miguel_arcanjo_mission_church",
+  "planId": "sao_miguel_arcanjo_mission_church",
+  "title": "Mission Church of São Miguel Arcanjo",
+  "assetId": "molen.worldgen.structure.sao_miguel_arcanjo_mission_church",
+  "category": "ruin",
+  "mapFeatureId": "relation/4587755",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -54.555626750096536,
+    "latitude": -28.548059339737826
+  },
+  "visualBrief": "The roofless mission church of São Miguel Arcanjo retains its sculpted north elevation, single belfry, open nave arcades and sacristy. Its independent plaza, cemetery, orchard and archaeological walls remain in the host scene.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6f/6fc/sao_miguel_arcanjo_mission_church/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/275/",
+    "https://whc.unesco.org/en/list/275/maps/",
+    "https://www.openstreetmap.org/relation/4587755"
+  ],
+  "geographicProposal": {
+    "id": "sao-miguel-arcanjo-mission-church",
+    "title": "Mission Church of São Miguel Arcanjo",
+    "asset": "molen.worldgen.structure.sao_miguel_arcanjo_mission_church",
+    "anchor": [
+      -54.555626750096536,
+      -28.548059339737826
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 303.987,
+    "bounds": [
+      -54.55585235305882,
+      -28.548513269363088,
+      -54.555368246941185,
+      -28.54764003246835
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Mission Church of São Miguel Arcanjo",
+        "Mission Church of São Miguel Arcanjo",
+        "Igreja da Missão de São Miguel Arcanjo",
+        "Igreja de São Miguel das Missões",
+        "Ruínas da Igreja de São Miguel Arcanjo"
+      ],
+      "maxDistance": 32
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.171913648955524,
+          -35.66000226326287
+        ],
+        [
+          -10.70254620257765,
+          -44.676850121468306
+        ],
+        [
+          15.885163976810873,
+          -43.307625523768365
+        ],
+        [
+          15.415796529501677,
+          -34.257380860857666
+        ],
+        [
+          23.27770126797259,
+          -33.845499941613525
+        ],
+        [
+          22.827890797518194,
+          -25.12920573586598
+        ],
+        [
+          14.39883372746408,
+          -25.563350811600685
+        ],
+        [
+          11.044812178239226,
+          39.44727030675858
+        ],
+        [
+          10.604780196212232,
+          48.53097483981401
+        ],
+        [
+          -15.523341023363173,
+          47.28419144870713
+        ],
+        [
+          -15.122422995977104,
+          38.912934966385365
+        ],
+        [
+          -11.807515401393175,
+          -26.82125824689865
+        ],
+        [
+          -20.060559678822756,
+          -27.233139413874596
+        ],
+        [
+          -19.708534092642367,
+          -34.212853195145726
+        ],
+        [
+          -19.61074920836836,
+          -36.09414694830775
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Church relation/4587755 and corresponding PM building 52776562721003. Mapping preserves the independent attraction POI and precinct walls."
+    },
+    "source": "https://www.openstreetmap.org/relation/4587755",
+    "note": "Replace only the standing church’s procedural extrusion. The old cemetery, outer walls, public routes, museum and cross remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ba83915366d62625bab074ec67c3172b84a88360352b1cd34df042f5c68435af"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "sandstone": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.96
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 2.2,
+    "module": "content/worldgen/source/places/6f/6fc/sao_miguel_arcanjo_mission_church/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "sandstone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.65
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "sandstone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "sandstone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 303.987,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.6158395752377652,
+        6,
+        -11.932688819670755
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-front-and-belfry",
+      "position": [
+        24.98376778017416,
+        12,
+        -76.81673871954166
+      ],
+      "lookAt": [
+        2.695874801077979,
+        7,
+        -32.90489718958126
+      ],
+      "fov": 51
+    },
+    {
+      "name": "belfry-openings-and-forecourt-piers",
+      "position": [
+        33.83906819591799,
+        12,
+        -54.33155127209246
+      ],
+      "lookAt": [
+        8.945085579585793,
+        10,
+        -37.58969864170085
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roofless-nave-and-open-arcades",
+      "position": [
+        -0.16626210172753086,
+        6,
+        11.006014579016746
+      ],
+      "lookAt": [
+        1.6971982120346214,
+        6,
+        -32.9563274384308
+      ],
+      "fov": 55
+    },
+    {
+      "name": "sacristy-and-chancel-entrance",
+      "position": [
+        -2.1516439246353167,
+        6,
+        2.8931692694310045
+      ],
+      "lookAt": [
+        -1.1828957235392816,
+        4,
+        22.96956154799722
+      ],
+      "fov": 52
+    },
+    {
+      "name": "mapped-nave-and-sacristy",
+      "position": [
+        18.769134196425657,
+        91,
+        4.9718810843145755
+      ],
+      "lookAt": [
+        -0.10286049769906797,
+        5,
+        1.9973531780867149
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "The standing church, connected belfry, remaining porch and sacristy are shown. The wider mission, its independent walls, cross and museum remain outside this asset.",
+    "Photographs guide the visible stone courses, carvings and wall heights. Minor collapsed stone and conservation hardware are simplified.",
+    "Both open interiors use the site’s host terrain. The existing route and cemetery are outside the replacement mask."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.912574768066406,
+      -2.7899999618530273,
+      -44.327571868896484
+    ],
+    "max": [
+      23.078022003173828,
+      19.790000915527344,
+      48.42029571533203
+    ]
+  },
+  "size": [
+    42.990596771240234,
+    22.58000087738037,
+    92.74786758422852
+  ],
+  "mesh": {
+    "triangles": 10202,
+    "vertices": 20402,
+    "materials": 4,
+    "bytes": 859832,
+    "sha256": "sha256:c6331fa00bdc8c304c7a12f4a13194932624fa6cdac05ebdc8949f672d7853e4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

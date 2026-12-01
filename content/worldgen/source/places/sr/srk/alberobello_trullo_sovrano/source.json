@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alberobello_trullo_sovrano",
+  "kind": "static-structure",
+  "title": "Trullo Sovrano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alberobello_trullo_sovrano",
+        "output": "assets/places/sr/srk/alberobello_trullo_sovrano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:702de08511f8dd99db71055f3e1b6d6773443973081df684564ef10f8aae3ae0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alberobello_trullo_sovrano",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "trullo-sovrano",
+        "path": "models/trullo-sovrano.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

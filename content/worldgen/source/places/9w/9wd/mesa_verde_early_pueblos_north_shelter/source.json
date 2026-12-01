@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mesa_verde_early_pueblos_north_shelter",
+  "kind": "static-structure",
+  "title": "Mesa Verde Early Pueblos North Shelter",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "shelter-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mesa_verde_early_pueblos_north_shelter",
+        "output": "assets/places/9w/9wd/mesa_verde_early_pueblos_north_shelter/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1c2059f3592bd3cb7efb7344e25607d8efe47b1daf8c07524f46038141919623"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mesa_verde_early_pueblos_north_shelter",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

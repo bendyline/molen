@@ -1,0 +1,409 @@
+{
+  "id": "mammoth_cave_historic_entrance",
+  "planId": "mammoth_cave_historic_entrance",
+  "title": "Mammoth Cave Historic Entrance",
+  "assetId": "molen.worldgen.structure.mammoth_cave_historic_entrance",
+  "category": "natural-feature",
+  "mapFeatureId": "node/260097671",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -86.10342085361481,
+    "latitude": 37.18729015946293
+  },
+  "visualBrief": "Follow the descending stone-edged staircase into Mammoth Cave’s historic limestone mouth, beneath a wooded Kentucky ravine. Thin beds of mossy rock fold around the dark opening, with steel rails and a narrow seasonal seep marking the threshold.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dn/dnd/mammoth_cave_historic_entrance/models/mammoth-entrance.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/150/",
+    "https://www.nps.gov/places/historic-entrance-of-mammoth-cave.htm",
+    "https://npgallery.nps.gov/NRHP/GetAsset/a8b2020c-77f0-43d8-93f5-54eaad3734fc",
+    "https://build.protomaps.com/20261128.pmtiles",
+    "https://www.openstreetmap.org/node/260097671"
+  ],
+  "geographicProposal": {
+    "id": "mammoth-cave-historic-entrance",
+    "title": "Mammoth Cave Historic Entrance",
+    "asset": "molen.worldgen.structure.mammoth_cave_historic_entrance",
+    "anchor": [
+      -86.10342085361481,
+      37.18729015946293
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 203.788,
+    "bounds": [
+      -86.10351512421447,
+      37.187210012670214,
+      -86.10327834803977,
+      37.18739742101672
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Mammoth Cave Historic Entrance",
+        "Mammoth Cave Historic Entrance"
+      ],
+      "maxDistance": 50
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -5.099150264402547,
+          -9.940380605441797
+        ],
+        [
+          -2.5970869730875155,
+          -9.266452355363358
+        ],
+        [
+          -1.2585557178865832,
+          -6.062387112761358
+        ],
+        [
+          1.2657979111160547,
+          -5.352359820510411
+        ],
+        [
+          6.040513583561908,
+          -4.685583810669069
+        ],
+        [
+          9.306826948177898,
+          -2.8547105206429744
+        ],
+        [
+          10.637997558897654,
+          -0.2278331338668056
+        ],
+        [
+          9.515544295831463,
+          4.952909927918063
+        ],
+        [
+          6.891950412361587,
+          6.92195922507125
+        ],
+        [
+          2.7155919447076435,
+          6.766621046714451
+        ],
+        [
+          -1.3118269260657296,
+          5.546991086710789
+        ],
+        [
+          -4.422306336335628,
+          4.143453471152506
+        ],
+        [
+          -6.360315785049997,
+          0.910649830859174
+        ],
+        [
+          -5.77119387222166,
+          -4.057119826826806
+        ],
+        [
+          -5.423079580950172,
+          -6.050513024420434
+        ]
+      ],
+      "minHeight": -10.7,
+      "preservePaving": false,
+      "basis": "Open the photo-derived recess and replace only the last mapped approach flight. The upper approach, Dixon Cave Trail, River Styx Spring Trail, bridge and forest outside this outline use host terrain."
+    },
+    "source": "https://www.openstreetmap.org/node/260097671",
+    "note": "Fix the entrance at the archived cave node and align the final stair flight to native way 1518306738. Apply the small cutout to open the visible limestone recess and preserve surrounding paths.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7dedba6f70be91a815ddcd81f0109f6d8ad134a5cd1056f30b144d0a3913286f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      },
+      "wetLimestone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.82
+      },
+      "moss": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "name": "Ravine moss and duff",
+        "roughness": 0.97
+      },
+      "stair": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.91
+      },
+      "hardware": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63
+      },
+      "drip": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "Thin reflected seep",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 0.95,
+    "module": "content/worldgen/source/places/dn/dnd/mammoth_cave_historic_entrance/models/mammoth-entrance.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "wetLimestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.82
+          },
+          "moss": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "Ravine moss and duff",
+            "roughness": 0.97
+          },
+          "stair": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "hardware": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "drip": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Thin reflected seep",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.42
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "wetLimestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.82
+          },
+          "moss": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "Ravine moss and duff",
+            "roughness": 0.97
+          },
+          "stair": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "hardware": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "drip": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Thin reflected seep",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "wetLimestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.82
+          },
+          "moss": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "Ravine moss and duff",
+            "roughness": 0.97
+          },
+          "stair": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "hardware": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "drip": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Thin reflected seep",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.11,
+    "focus": {
+      "center": [
+        -1,
+        -2,
+        -1
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "route-down-the-ravine",
+      "position": [
+        -7,
+        5,
+        -15
+      ],
+      "lookAt": [
+        1,
+        -4,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "limestone-mouth-and-rail",
+      "position": [
+        -10,
+        -1,
+        -4
+      ],
+      "lookAt": [
+        0.6,
+        -4.7,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "landings-and-mossy-shelves",
+      "position": [
+        -14,
+        8,
+        10
+      ],
+      "lookAt": [
+        -1,
+        -3,
+        -2
+      ],
+      "fov": 54
+    },
+    {
+      "name": "arch-at-the-threshold",
+      "position": [
+        -4,
+        -6,
+        -0.2
+      ],
+      "lookAt": [
+        3,
+        -4,
+        0.35
+      ],
+      "fov": 65
+    }
+  ],
+  "limitations": [
+    "The cave mouth anchors to its exact mapped node and the approach follows the dedicated native footway. The historic register describes an opening about 9 m high and wide.",
+    "The shape of the limestone walls, stair depth and adjoining rock face are reconstructed from photographs and a mapped approach. Only the visible entrance and near passage are modeled.",
+    "The public raster DEM smooths over the recess. The modeled upper stair ties into the measured native grade at the approach, while the lower flight is modeled approximately from photos."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.4313812255859375,
+      -10.699999809265137,
+      -10.034174919128418
+    ],
+    "max": [
+      10.6379976272583,
+      2.287928581237793,
+      7.044334411621094
+    ]
+  },
+  "size": [
+    17.06937885284424,
+    12.98792839050293,
+    17.07850933074951
+  ],
+  "mesh": {
+    "triangles": 4024,
+    "vertices": 9918,
+    "materials": 6,
+    "bytes": 409008,
+    "sha256": "sha256:d94351271ca3f414bf6c3529a919987e6c6bcc34de48fde059d2650da787d365"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

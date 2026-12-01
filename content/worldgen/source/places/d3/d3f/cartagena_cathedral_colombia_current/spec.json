@@ -1,0 +1,389 @@
+{
+  "id": "cartagena_cathedral_colombia_current",
+  "planId": "cartagena_cathedral_colombia_current",
+  "title": "Cathedral of Saint Catherine of Alexandria, Cartagena",
+  "assetId": "molen.worldgen.structure.cartagena_cathedral_colombia_current",
+  "category": "caribbean-renaissance-cathedral",
+  "mapFeatureId": "way/49666923",
+  "wikidataId": "Q5047033",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.5507111,
+    "latitude": 10.423660049999999
+  },
+  "visualBrief": "The standing Cartagena cathedral with its ochre west front, carved limestone portals, long exposed-stone plaza wall, tiled nave roofs and the rose-domed bell tower.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d3/d3f/cartagena_cathedral_colombia_current/models/cathedral-current.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/285/",
+    "https://build.protomaps.com/20261128.pmtiles",
+    "https://commons.wikimedia.org/wiki/File:Catedral_Santa_Catalina_CTG_11_2019_9980.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fachada_lateral_Catedral_Santa_Catalina_CTG_11_2019_1694.jpg",
+    "https://commons.wikimedia.org/wiki/File:Catedral_Santa_Catalina_CTG_11_2019_2699.jpg",
+    "https://www.openstreetmap.org/way/49666923"
+  ],
+  "geographicProposal": {
+    "id": "cartagena-cathedral-colombia-current",
+    "title": "Cathedral of Saint Catherine of Alexandria, Cartagena",
+    "asset": "molen.worldgen.structure.cartagena_cathedral_colombia_current",
+    "anchor": [
+      -75.5507111,
+      10.423660049999999
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 15.035,
+    "bounds": [
+      -75.55102535978082,
+      10.423508563595703,
+      -75.550396056025,
+      10.42381092807539
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q5047033",
+      "names": [
+        "Cathedral of Saint Catherine of Alexandria, Cartagena",
+        "Catedral de Santa Catalina de Alejandría",
+        "Catedral de Cartagena de Indias",
+        "Cartagena Cathedral"
+      ],
+      "maxDistance": 22
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -32.405904872342944,
+          -11.565496959956363
+        ],
+        [
+          -30.643977309577167,
+          14.863416461274028
+        ],
+        [
+          32.49176030885428,
+          10.458597558317706
+        ],
+        [
+          30.436178154312074,
+          -14.795697488822043
+        ]
+      ],
+      "minimumCoverage": 0.993,
+      "basis": "Replace the single named archived cathedral outline, matching its exact published copy. Preserve the other buildings, the palace, Plaza de la Proclamación, and the public streets."
+    },
+    "hiddenDuring": {
+      "validFrom": "1870-01-01",
+      "validUntil": "1871-01-01"
+    },
+    "source": "https://www.openstreetmap.org/way/49666923",
+    "note": "Current shell fits the exact mapped church. Select the independent 1870 appearance in its time interval. Preserve the adjacent urban fabric.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c5e737be1d41a6627bf54cae92756df4aa5691144264c0076a814a2feea912f5"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "clay_fired",
+        "roughness": 0.9
+      },
+      "doors": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.9
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.86
+      }
+    },
+    "errorMeters": 0.45,
+    "module": "content/worldgen/source/places/d3/d3f/cartagena_cathedral_colombia_current/models/cathedral-current.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.9
+          },
+          "doors": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.9
+          },
+          "doors": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.07
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.9
+          },
+          "doors": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.022
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.00019341111063297944,
+    "scale": 1.12,
+    "focus": {
+      "center": [
+        -9.047774170371193,
+        14,
+        -0.3711907352883089
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-portal-and-rose-dome",
+      "position": [
+        -57.4649656926047,
+        8,
+        24.05779952422426
+      ],
+      "lookAt": [
+        -23.222620370604556,
+        15,
+        -2.3895403580568133
+      ],
+      "fov": 57
+    },
+    {
+      "name": "clay-roofs-and-belfry",
+      "position": [
+        -55.16822301803611,
+        47,
+        -29.231270397165957
+      ],
+      "lookAt": [
+        -4.1294969290252315,
+        18,
+        -1.7167571503189323
+      ],
+      "fov": 56
+    },
+    {
+      "name": "carved-reef-stone-portal",
+      "position": [
+        -41.52232361582228,
+        3.2,
+        8.310032583746416
+      ],
+      "lookAt": [
+        -30.883069168241885,
+        6.15,
+        2.756091208503003
+      ],
+      "fov": 52
+    },
+    {
+      "name": "plaza-masonry-and-side-entry",
+      "position": [
+        0.5103872605206434,
+        5.2,
+        36.0519001558073
+      ],
+      "lookAt": [
+        1.8536337337534015,
+        5.4,
+        12.20057547745562
+      ],
+      "fov": 56
+    },
+    {
+      "name": "open-belfry-and-ribbed-dome",
+      "position": [
+        -45.07647490508386,
+        25,
+        -13.896453149323555
+      ],
+      "lookAt": [
+        -27.491313825307262,
+        29,
+        -6.101447710049625
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The map constrains the exterior plan. Heights, relief and rear details are photo-derived approximations. The exposed face material uses shared weathered limestone tinted to resemble coral stone.",
+    "West thresholds follow the sampled street in the viewer’s Terrarium dataset. The source is a coarse urban elevation grid and carries no surveyed absolute threshold height.",
+    "The existing 1870 appearance remains available in its registered date window. The modern model is excluded from that window."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.73194885253906,
+      -2.799999952316284,
+      -15.025394439697266
+    ],
+    "max": [
+      32.72100067138672,
+      35.849998474121094,
+      15.09285831451416
+    ]
+  },
+  "size": [
+    65.45294952392578,
+    38.64999842643738,
+    30.118252754211426
+  ],
+  "mesh": {
+    "triangles": 10324,
+    "vertices": 20186,
+    "materials": 6,
+    "bytes": 854484,
+    "sha256": "sha256:096b6878435555a6764f03cda14dd511cebc26e1e44ee4ab068a78f2ec11d4f3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mont_saint_michel_abbey_church",
+  "kind": "static-structure",
+  "title": "Abbey Church, Mont-Saint-Michel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mont_saint_michel_abbey_church",
+        "output": "assets/places/gb/gbw/mont_saint_michel_abbey_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2667fe2eb71277cbad1cb54afe21e0ed606db0433e706d4239318aacaa073d69"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mont_saint_michel_abbey_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "abbey",
+        "path": "models/abbey.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/abbey-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "preview.png",
+      "site-grade.json",
+      "terrain-fit-study.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.avila_hermitage_san_segundo",
+  "kind": "static-structure",
+  "title": "Hermitage of San Segundo, Ávila",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.avila_hermitage_san_segundo",
+        "output": "assets/places/ez/ezh/avila_hermitage_san_segundo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:18b64ba1ecc37edc631add7bc1df278d18051ae9ba1dfaadcc284d27df0bbdaf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "avila_hermitage_san_segundo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-segundo",
+        "path": "models/san-segundo.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

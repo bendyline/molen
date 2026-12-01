@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kusushi_shrine_fujisan_summit",
+  "kind": "static-structure",
+  "title": "Kusushi Shrine, Fujisan Summit",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kusushi_shrine_fujisan_summit",
+        "output": "assets/places/xn/xn6/kusushi_shrine_fujisan_summit/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:508c984c52444d7193ac0e5c268ff03b35fc7f8ed817de357ee003b1d1ffa579"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kusushi_shrine_fujisan_summit",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "shrine-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

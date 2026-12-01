@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.seongsaengdan_inspection_stand_dodongseowon",
+  "kind": "static-structure",
+  "title": "Seongsaengdan Inspection Stand, Dodongseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.seongsaengdan_inspection_stand_dodongseowon",
+        "output": "assets/places/wy/wy7/seongsaengdan_inspection_stand_dodongseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:87841f62262ba89d53439ae5499bba378df26db5e72bb96fdde4bcc047414ca0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "seongsaengdan_inspection_stand_dodongseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

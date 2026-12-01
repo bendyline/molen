@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.khajuraho_kandariya_mahadeva_temple",
+  "kind": "static-structure",
+  "title": "Kandariya Mahadeva Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "temple-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.khajuraho_kandariya_mahadeva_temple",
+        "output": "assets/places/tu/tu2/khajuraho_kandariya_mahadeva_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a108b6ef46733f1d3c5c16755963d1472f39fe2046f835a1cd04e48b50e51fc0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "khajuraho_kandariya_mahadeva_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

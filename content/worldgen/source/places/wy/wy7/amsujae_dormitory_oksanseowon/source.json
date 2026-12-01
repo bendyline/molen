@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.amsujae_dormitory_oksanseowon",
+  "kind": "static-structure",
+  "title": "Amsujae Dormitory, Oksanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.amsujae_dormitory_oksanseowon",
+        "output": "assets/places/wy/wy7/amsujae_dormitory_oksanseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69b0b7b6ade14e1edecf6c6e475758c7bc1a726038e7549f0c2e109df2de3a5f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "amsujae_dormitory_oksanseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

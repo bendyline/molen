@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.verona_san_zeno_campanile",
+  "kind": "static-structure",
+  "title": "Campanile di San Zeno",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.verona_san_zeno_campanile",
+        "output": "assets/places/u0/u0p/verona_san_zeno_campanile/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4daa6a018fe4243b6036e31a59ea880f5408375540221a45ad914c85000e414a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "verona_san_zeno_campanile",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "campanile",
+        "path": "models/campanile.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

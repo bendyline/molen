@@ -7,6 +7,7 @@ import {
   radialRing,
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
@@ -26,9 +27,10 @@ const tone = {
   pale: [0.875, 0.809, 0.681],
   old: [0.614, 0.542, 0.436],
   trimShade: [0.54, 0.481, 0.385],
-  tile: [0.477, 0.416, 0.334],
-  tileBrown: [0.482, 0.363, 0.269],
-  slate: [0.432, 0.414, 0.36],
+  // Daylight aerial views show cool weathered tile slopes and a few warmer roof ranges.
+  tile: rgb('858981'),
+  tileBrown: rgb('9b8672'),
+  slate: rgb('747c7b'),
   paving: [0.611, 0.56, 0.473],
   lower: [0.47, 0.416, 0.344],
   window: [0.149, 0.159, 0.148],

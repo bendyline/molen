@@ -1,0 +1,364 @@
+{
+  "id": "wadi_rum_umm_fruth_rock_bridge",
+  "planId": "wadi_rum_umm_fruth_rock_bridge",
+  "title": "Umm Fruth Rock Bridge, Wadi Rum",
+  "assetId": "molen.worldgen.structure.wadi_rum_umm_fruth_rock_bridge",
+  "category": "natural-feature",
+  "mapFeatureId": "node/1025849115",
+  "wikidataId": "Q6109900",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.4492316,
+    "latitude": 29.4687267
+  },
+  "visualBrief": "A warm sandstone lintel crosses an open desert cleft between rounded, stratified shoulders at the Umm Fruth arch.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sv/sv1/wadi_rum_umm_fruth_rock_bridge/models/fruth.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1377/",
+    "https://www.naturalarches.org/span-0004-WadiRum.htm",
+    "https://www.openstreetmap.org/node/1025849115"
+  ],
+  "geographicProposal": {
+    "id": "wadi-rum-umm-fruth-rock-bridge",
+    "title": "Umm Fruth Rock Bridge, Wadi Rum",
+    "asset": "molen.worldgen.structure.wadi_rum_umm_fruth_rock_bridge",
+    "anchor": [
+      35.4492316,
+      29.4687267
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1136.5,
+    "bounds": [
+      35.448948055490064,
+      29.4684767395384,
+      35.449475851753164,
+      29.468973559535083
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q6109900",
+      "names": [
+        "Umm Fruth Rock Bridge, Wadi Rum",
+        "Um Fruth",
+        "Umm Fruth Rock Bridge",
+        "Jabal Umm Fruth Bridge",
+        "Um Frouth Rock Bridge"
+      ],
+      "maxDistance": 29
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -22.61079001915686,
+          -15.124555355764894
+        ],
+        [
+          -25.48041325019243,
+          -5.5451366619243885
+        ],
+        [
+          -24.347772560676297,
+          0.43124393743944633
+        ],
+        [
+          -22.27660098179079,
+          6.062429273655695
+        ],
+        [
+          -19.266898513535907,
+          11.34841934672436
+        ],
+        [
+          -14.973469892764067,
+          17.227745046014814
+        ],
+        [
+          -10.43190090891802,
+          20.884813703418935
+        ],
+        [
+          -6.483667551293763,
+          25.825608513340015
+        ],
+        [
+          21.672259129787484,
+          15.469750618912478
+        ],
+        [
+          21.478149329640726,
+          9.14817475640106
+        ],
+        [
+          21.629234792641554,
+          3.765129783259016
+        ],
+        [
+          20.151398839977837,
+          -3.149781705474192
+        ],
+        [
+          19.018758150461704,
+          -9.126162304838026
+        ],
+        [
+          16.947586571576196,
+          -14.757347641054276
+        ],
+        [
+          13.937884103321313,
+          -20.04333771412294
+        ],
+        [
+          5.5451366619243885,
+          -25.48041325019243
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Open only the smooth DEM within the local arch footprint, with replacement floor fading to measured adjoining grade and the retained trail."
+    },
+    "source": "https://www.openstreetmap.org/node/1025849115",
+    "note": "The arch and local sandstone cleft have a bounded ground replacement and retain the independent approach path and broader desert rose rock.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:8fced9c0bcc059c7c31b5efd04b77a78866f89a42a09a8f9f585e9c2e1614953"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98
+      },
+      "varnish": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "sand": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.98
+      },
+      "scrub": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "name": "Dry valley shrubs",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 0.83,
+    "module": "content/worldgen/source/places/sv/sv1/wadi_rum_umm_fruth_rock_bridge/models/fruth.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "varnish": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "sand": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "scrub": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Dry valley shrubs",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.27
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "varnish": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "sand": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "scrub": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Dry valley shrubs",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.103
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "varnish": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "sand": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "scrub": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Dry valley shrubs",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.029
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -13,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        -2.3,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rim-rocks-and-stone-bridge",
+      "position": [
+        42.15784700713139,
+        20,
+        33.506953542858874
+      ],
+      "lookAt": [
+        0.0938530889369375,
+        -2.3,
+        -0.03451952631475846
+      ],
+      "fov": 52
+    },
+    {
+      "name": "under-the-open-lintel",
+      "position": [
+        -5.755695766784614,
+        -5.5,
+        -15.996448550857084
+      ],
+      "lookAt": [
+        0.12200901561801875,
+        -0.92,
+        -0.044875384209186
+      ],
+      "fov": 60
+    },
+    {
+      "name": "desert-approach-and-layered-arch",
+      "position": [
+        -7.573283903663963,
+        2.8,
+        31.553848749629644
+      ],
+      "lookAt": [
+        0.008204641037131005,
+        -2.15,
+        -0.5570751151015919
+      ],
+      "fov": 55
+    },
+    {
+      "name": "reverse-cleft-and-shoulders",
+      "position": [
+        1.596903304300131,
+        13,
+        -30.421208060113514
+      ],
+      "lookAt": [
+        -0.1477835952663717,
+        -2.3,
+        -0.6914911488733207
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The named arch node and nearby trails give the placement. The arch axis, opening and shoulders are reconstructed from the nearby sandstone cleft and exterior photographs. The broader escarpment and other arches are separate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.48041343688965,
+      -17.81999397277832,
+      -25.48041343688965
+    ],
+    "max": [
+      21.672258377075195,
+      4.364314079284668,
+      25.82560920715332
+    ]
+  },
+  "size": [
+    47.152671813964844,
+    22.18430805206299,
+    51.30602264404297
+  ],
+  "mesh": {
+    "triangles": 4480,
+    "vertices": 13440,
+    "materials": 4,
+    "bytes": 540432,
+    "sha256": "sha256:13a53ea1fdab03c768532bfda192e10f160d5287d9fb320356bfe6a94e5340f1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

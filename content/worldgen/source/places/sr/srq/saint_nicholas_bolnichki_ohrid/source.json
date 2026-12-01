@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_nicholas_bolnichki_ohrid",
+  "kind": "static-structure",
+  "title": "Church of Saint Nicholas Bolnički, Ohrid",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_nicholas_bolnichki_ohrid",
+        "output": "assets/places/sr/srq/saint_nicholas_bolnichki_ohrid/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b18e276bdda39c294e31ea2d20d258a7ef42fde1c9f5941ee1ec7f66637028e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_nicholas_bolnichki_ohrid",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

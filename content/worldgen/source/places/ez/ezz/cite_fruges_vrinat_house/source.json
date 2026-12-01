@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cite_fruges_vrinat_house",
+  "kind": "static-structure",
+  "title": "Maison Vrinat, 4 Rue des Arcades",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cite_fruges_vrinat_house",
+        "output": "assets/places/ez/ezz/cite_fruges_vrinat_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1c24c26192fabdb95c1354e9057ea47ad20869fd3938e4c558a7f5d291074f53"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cite_fruges_vrinat_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "vrinat-house",
+        "path": "models/vrinat-house.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

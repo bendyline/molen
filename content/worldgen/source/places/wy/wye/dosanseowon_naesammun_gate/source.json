@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dosanseowon_naesammun_gate",
+  "kind": "static-structure",
+  "title": "Naesammun Gate, Dosanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dosanseowon_naesammun_gate",
+        "output": "assets/places/wy/wye/dosanseowon_naesammun_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2693a1c5ed85c0ddc58a8331729b6316f048dd8d08fc7828d7305465e2c0a3d0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dosanseowon_naesammun_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

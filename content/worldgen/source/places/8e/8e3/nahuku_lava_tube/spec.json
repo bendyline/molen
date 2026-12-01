@@ -1,0 +1,271 @@
+{
+  "id": "nahuku_lava_tube",
+  "planId": "nahuku_lava_tube",
+  "title": "Nāhuku Lava Tube",
+  "assetId": "molen.worldgen.structure.nahuku_lava_tube",
+  "category": "natural-feature",
+  "mapFeatureId": "way/208167946",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": { "longitude": -155.23727050000002, "latitude": 19.41452195 },
+  "visualBrief": "A dark basalt vault carries the mapped public path between two openings in the Kīlauea rainforest. Low orange fixtures, rippled lava shelves and hanging roots follow the interior photograph. The attached east flight returns to the mapped surface path.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/8e/8e3/nahuku_lava_tube/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/409/",
+    "https://home.nps.gov/havo/planyourvisit/day-hike-nahuku.htm",
+    "https://www.openstreetmap.org/way/208167946",
+    "https://build.protomaps.com/20261128.pmtiles",
+    "https://npgallery.nps.gov/AssetDetail/cb996dcd-5af7-441b-8c24-e77c56d43370"
+  ],
+  "geographicProposal": {
+    "id": "nahuku-lava-tube",
+    "title": "Nāhuku Lava Tube",
+    "asset": "molen.worldgen.structure.nahuku_lava_tube",
+    "anchor": [-155.23727050000002, 19.41452195],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1195,
+    "bounds": [-155.2377562619791, 19.414054825381143, -155.23685141123377, 19.4149980564034],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": ["Nāhuku Lava Tube", "Thurston Lava Tube (Nāhuku)"],
+      "maxDistance": 90
+    },
+    "groundCutout": {
+      "outline": [
+        [-38.2011, 46.09499],
+        [-38.90589, 47.16072],
+        [-40.84312, 47.63614],
+        [-44.37224, 48.4968],
+        [-48.83387, 49.97796],
+        [-49.2891, 49.06512],
+        [-49.73071, 48.13455],
+        [-45.76781, 45.62827],
+        [-42.85993, 43.4907],
+        [-41.3383, 42.16102],
+        [-40.06479, 42.26428]
+      ],
+      "additionalOutlines": [
+        [
+          [38.87316, -43.25362],
+          [38.47585, -44.27134],
+          [38.87862, -46.45626],
+          [39.58382, -48.92864],
+          [39.90254, -50.54661],
+          [40.92247, -50.52345],
+          [41.98068, -50.45864],
+          [42.10157, -48.82206],
+          [42.68521, -46.29511],
+          [42.91188, -44.08355],
+          [42.30009, -43.10855]
+        ]
+      ],
+      "preservePaving": true,
+      "pavingOutlines": [
+        [
+          [-38.2011, 46.09499],
+          [-38.90589, 47.16072],
+          [-40.84312, 47.63614],
+          [-44.37224, 48.4968],
+          [-48.83387, 49.97796],
+          [-49.2891, 49.06512],
+          [-49.73071, 48.13455],
+          [-45.76781, 45.62827],
+          [-42.85993, 43.4907],
+          [-41.3383, 42.16102],
+          [-40.06479, 42.26428]
+        ],
+        [
+          [38.87316, -43.25362],
+          [38.47585, -44.27134],
+          [38.87862, -46.45626],
+          [39.58382, -48.92864],
+          [39.90254, -50.54661],
+          [40.92247, -50.52345],
+          [41.98068, -50.45864],
+          [42.10157, -48.82206],
+          [42.68521, -46.29511],
+          [42.91188, -44.08355],
+          [42.30009, -43.10855]
+        ]
+      ],
+      "basis": "Two small cuts follow the native cave entrances and the immediate access apron. Keep the stock terrain above the buried tube and the nearby trails outside the two openings."
+    },
+    "source": "https://www.openstreetmap.org/way/208167946",
+    "note": "The two cave entrances and the ends of the 121 metre gallery follow the named native tunnel. The short attached east steps and exterior cuts follow the locally sampled terrain.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9e6d91bcdc8b688d6838b53cd502b293a14b52c2978eabd21aba5c87a5dda40f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "basalt": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.95,
+        "doubleSided": true
+      },
+      "walk": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.99,
+        "doubleSided": true
+      },
+      "stair": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "doubleSided": true
+      },
+      "root": { "slot": "trim", "graph": "wood_plain", "roughness": 0.9 },
+      "housing": { "slot": "roof", "graph": "metal_painted", "roughness": 0.69 }
+    },
+    "errorMeters": 1.55,
+    "module": "content/worldgen/source/places/8e/8e3/nahuku_lava_tube/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.95,
+            "doubleSided": true
+          },
+          "walk": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99,
+            "doubleSided": true
+          },
+          "stair": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "doubleSided": true
+          },
+          "root": { "slot": "trim", "graph": "wood_plain", "roughness": 0.9 },
+          "housing": { "slot": "roof", "graph": "metal_painted", "roughness": 0.69 }
+        },
+        "errorMeters": 0.46
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.95,
+            "doubleSided": true
+          },
+          "walk": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99,
+            "doubleSided": true
+          },
+          "stair": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "doubleSided": true
+          },
+          "root": { "slot": "trim", "graph": "wood_plain", "roughness": 0.9 },
+          "housing": { "slot": "roof", "graph": "metal_painted", "roughness": 0.69 }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.95,
+            "doubleSided": true
+          },
+          "walk": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99,
+            "doubleSided": true
+          },
+          "stair": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "doubleSided": true
+          },
+          "root": { "slot": "trim", "graph": "wood_plain", "roughness": 0.9 },
+          "housing": { "slot": "roof", "graph": "metal_painted", "roughness": 0.69 }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": { "groundY": -1.35, "scale": 1.5, "focus": { "center": [-38.8, 1.1, 42.9] } },
+  "qaCameras": [
+    {
+      "name": "mossy-western-opening",
+      "position": [-51, 2.3, 50.7],
+      "lookAt": [-40.68, 1.08, 44.88],
+      "fov": 55
+    },
+    {
+      "name": "western-basalt-throat",
+      "position": [-42.9, 1.12, 45.94],
+      "lookAt": [-34.1, 1.5, 38.6],
+      "fov": 57
+    },
+    {
+      "name": "warm-gallery-and-aerial-roots",
+      "position": [-22.5, 1.83, 24.9],
+      "lookAt": [-11.3, 2, 13.4],
+      "fov": 58
+    },
+    {
+      "name": "east-path-and-stairs",
+      "position": [42.1, 7.38, -52.2],
+      "lookAt": [40.68, 3.7, -44.88],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The shell widths, ceiling relief, roots and fixtures are interpreted from the public gallery photograph. The two cave entrances and underground alignment are the native mapped positions."
+  ],
+  "importOptions": { "optimize": false },
+  "actualBounds": {
+    "min": [-50.93070983886719, -1.590000033378601, -237.43405151367188],
+    "max": [214.65713500976562, 7.980541229248047, 51.17795944213867]
+  },
+  "size": [265.5878448486328, 9.570541262626648, 288.61201095581055],
+  "mesh": {
+    "triangles": 8664,
+    "vertices": 23988,
+    "materials": 5,
+    "bytes": 970928,
+    "sha256": "sha256:e1cdc8ec93aef4bf61248dc13c68ccc6d194ac6999354eebee46c1e561130224"
+  },
+  "sharedSurfaces": [
+    { "ref": "matgraph:molen.worldgen.material.stone_basalt_raw", "slot": "wall", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.metal_painted", "slot": "roof", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.wood_plain", "slot": "trim", "uv": "repeats" },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

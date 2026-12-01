@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gros_morne_winter_house_brook_viewing_platform",
+  "kind": "static-structure",
+  "title": "Winter House Brook Viewing Platform",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "platform-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gros_morne_winter_house_brook_viewing_platform",
+        "output": "assets/places/f8/f8y/gros_morne_winter_house_brook_viewing_platform/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c46cf28efd36f26eadcb565fb16bc6b694e21bb963352d833e19c0e9dd8df3a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gros_morne_winter_house_brook_viewing_platform",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

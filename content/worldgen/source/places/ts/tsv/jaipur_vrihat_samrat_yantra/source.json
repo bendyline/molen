@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jaipur_vrihat_samrat_yantra",
+  "kind": "static-structure",
+  "title": "Vrihat Samrat Yantra, Jaipur",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "sundial-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jaipur_vrihat_samrat_yantra",
+        "output": "assets/places/ts/tsv/jaipur_vrihat_samrat_yantra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2cbb1fb4a71ed7b966d995c6288884971d43c6ccbc7a66c825e3690576280423"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jaipur_vrihat_samrat_yantra",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

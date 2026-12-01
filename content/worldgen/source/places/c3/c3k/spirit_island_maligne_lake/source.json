@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spirit_island_maligne_lake",
+  "kind": "static-structure",
+  "title": "Spirit Island, Maligne Lake",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spirit_island_maligne_lake",
+        "output": "assets/places/c3/c3k/spirit_island_maligne_lake/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07d795a6a8fa1b0bd37edd3618ae7c3e676bfe163f155171c1b47d5728c6bfb9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spirit_island_maligne_lake",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "spirit-island",
+        "path": "models/spirit-island.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

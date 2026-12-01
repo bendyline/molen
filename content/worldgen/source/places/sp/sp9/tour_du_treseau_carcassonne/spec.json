@@ -1,0 +1,459 @@
+{
+  "id": "tour_du_treseau_carcassonne",
+  "planId": "tour_du_treseau_carcassonne",
+  "title": "Tour du Tréseau, Carcassonne",
+  "assetId": "molen.worldgen.structure.tour_du_treseau_carcassonne",
+  "category": "tower",
+  "mapFeatureId": "way/26769972",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.3656944466766174,
+    "latitude": 43.20731306343161
+  },
+  "visualBrief": "A low crescent of crenellated stone screens Carcassonneâ€™s Narbonnaise Gate. The dressed masonry rises over a pointed visitor passage at its western end, and the open curve follows the independent defensive work on the map.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/sp9/tour_du_treseau_carcassonne/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/345/",
+    "https://citedecarcassonne.culture.gouv.fr/fr/enceinte-interieure",
+    "https://www.openstreetmap.org/way/26769972"
+  ],
+  "geographicProposal": {
+    "id": "tour-du-treseau-carcassonne",
+    "title": "Tour du Tréseau, Carcassonne",
+    "asset": "molen.worldgen.structure.tour_du_treseau_carcassonne",
+    "anchor": [
+      2.3656944466766174,
+      43.20731306343161
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 137.903,
+    "bounds": [
+      2.365539910049228,
+      43.20720389501106,
+      2.365861245099969,
+      43.20742581791206
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Tour du Tréseau, Carcassonne",
+        "Tour du Tréseau",
+        "Tour du Trésau",
+        "Tour du Trésor",
+        "Tréseau Tower, Carcassonne"
+      ],
+      "maxDistance": 5
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.797227086161667,
+          -5.391934128334238
+        ],
+        [
+          -3.752394728333158,
+          -7.239837675736561
+        ],
+        [
+          -0.44193620213267004,
+          -8.353032584019905
+        ],
+        [
+          2.25186828484217,
+          -8.55340766741599
+        ],
+        [
+          4.531865456073477,
+          -7.96341436564615
+        ],
+        [
+          6.341258228953107,
+          -6.92814310182853
+        ],
+        [
+          7.8342101133145,
+          -5.469857772008989
+        ],
+        [
+          8.856557599324217,
+          -3.822329308793725
+        ],
+        [
+          9.42452842490119,
+          -2.1191410995315163
+        ],
+        [
+          9.611147410428345,
+          -0.3825570426411391
+        ],
+        [
+          9.424528424901188,
+          1.3540270134582642
+        ],
+        [
+          8.91335468189633,
+          2.8902359861615823
+        ],
+        [
+          8.142537132909307,
+          4.292861570725152
+        ],
+        [
+          6.876773578764291,
+          5.717751052916524
+        ],
+        [
+          5.830084485948248,
+          6.530383335710254
+        ],
+        [
+          4.085602664528125,
+          7.354147566922399
+        ],
+        [
+          2.5764230423198704,
+          7.721501886877375
+        ],
+        [
+          -0.3526836438308061,
+          8.200175697344298
+        ],
+        [
+          -6.308263443393486,
+          9.391294248511418
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Only the independently mapped tower polygon. Both adjoining curtains and the separated Porte Narbonnaise and Saint-Louis Barbican retain their own representations."
+    },
+    "source": "https://www.openstreetmap.org/way/26769972",
+    "note": "Keep both exact curtain seams, the lower street and the original ground.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:34e761ff785656c822f502a20c2c231e4030b1525712fdae6753432545d259a3"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.99
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.94
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.94
+      },
+      "shade": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.96
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.87
+      }
+    },
+    "errorMeters": 0.294,
+    "module": "content/worldgen/source/places/sp/sp9/tour_du_treseau_carcassonne/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.105
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.043
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.017
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 137.903,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.5875306269729529,
+        12.774,
+        -0.18798074999522907
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rounded-bossage-and-stepped-rear",
+      "position": [
+        21.125738334413676,
+        13.79,
+        -38.333498037954804
+      ],
+      "lookAt": [
+        0.5875306269729529,
+        12.774,
+        -0.18798074999522907
+      ],
+      "fov": 48
+    },
+    {
+      "name": "city-facade-and-twin-watch-turrets",
+      "position": [
+        -32.214800169942194,
+        11.24,
+        20.128876272924224
+      ],
+      "lookAt": [
+        -7.397847688519195,
+        15.784,
+        2.0459749699033947
+      ],
+      "fov": 47
+    },
+    {
+      "name": "ashlar-course-and-rounded-parapet",
+      "position": [
+        18.178665470358336,
+        21.53,
+        -19.24004068906304
+      ],
+      "lookAt": [
+        6.108194457070676,
+        22.725,
+        0.3390257727829449
+      ],
+      "fov": 45
+    },
+    {
+      "name": "hipped-roof-inside-the-wallwalk",
+      "position": [
+        9.879563704965326,
+        30.559,
+        -29.18876396834117
+      ],
+      "lookAt": [
+        1.3135906813140168,
+        22.37,
+        -0.011023700149083437
+      ],
+      "fov": 49
+    },
+    {
+      "name": "lower-slits-on-outer-rampart",
+      "position": [
+        23.2619168461674,
+        6.09,
+        7.178732871614132
+      ],
+      "lookAt": [
+        6.847144422919808,
+        10.532,
+        0.017698917429138872
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "Battlement heights, slit positions and roof proportions are photo-scaled. The independent rampart curtains and public routes belong to the host."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.797429084777832,
+      -7.315000057220459,
+      -8.680057525634766
+    ],
+    "max": [
+      9.737420082092285,
+      30.92300033569336,
+      9.391294479370117
+    ]
+  },
+  "size": [
+    19.534849166870117,
+    38.23800039291382,
+    18.071352005004883
+  ],
+  "mesh": {
+    "triangles": 1436,
+    "vertices": 2974,
+    "materials": 7,
+    "bytes": 128512,
+    "sha256": "sha256:bb1bb4184ca6834b83fb37b7c64c68b2dbf1d04345a6a3b4416638718e020360"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

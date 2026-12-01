@@ -1,0 +1,441 @@
+{
+  "id": "avila_convent_san_jose_church",
+  "planId": "avila_convent_san_jose_church",
+  "title": "Church of San José, Ávila",
+  "assetId": "molen.worldgen.structure.avila_convent_san_jose_church",
+  "category": "religious",
+  "mapFeatureId": "relation/3868903",
+  "wikidataId": "Q5166337",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.692125351120871,
+    "latitude": 40.65528173034093
+  },
+  "visualBrief": "The standing Francisco de Mora church retains its three deep, iron-gated arcades and pale stone front, a carved niche and high circular opening beneath a triangular pediment, and a small bell at the right edge.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ez/ezh/avila_convent_san_jose_church/models/san-jose-church.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/348/maps/",
+    "https://www.openstreetmap.org/relation/3868903",
+    "https://www.wikidata.org/wiki/Q5166337",
+    "https://www.avilaturismo.com/que-ver/convento-de-san-jose",
+    "https://commons.wikimedia.org/wiki/File:Convento_de_San_Jos%C3%A9_%C3%81vila.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fachada_del_Convento_de_San_Jos%C3%A9,_Ávila.jpg",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/relation/3868903"
+  ],
+  "geographicProposal": {
+    "id": "avila-convent-san-jose-church",
+    "title": "Church of San José, Ávila",
+    "asset": "molen.worldgen.structure.avila_convent_san_jose_church",
+    "anchor": [
+      -4.692125351120871,
+      40.65528173034093
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        -4.692125351120871,
+        40.65528173034093
+      ],
+      "modelHeight": 0,
+      "basis": "Stock Terrarium at 1133.540377 m. Existing Calle Madres, courtyard and museum ground remain native."
+    },
+    "bounds": [
+      -4.692259682159282,
+      40.65504783579664,
+      -4.691965117840718,
+      40.65549056501363
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q5166337",
+      "names": [
+        "Church of San José, Ávila",
+        "Iglesia de San José",
+        "Monasterio de San José",
+        "Convento de San José",
+        "Las Madres"
+      ],
+      "maxDistance": 38
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          8.956203664536584,
+          -19.421899001114063
+        ],
+        [
+          -8.483084497100204,
+          -21.24754364974796
+        ],
+        [
+          -9.226259973191187,
+          -16.99512815056368
+        ],
+        [
+          -9.344492435338903,
+          15.076021289452903
+        ],
+        [
+          -2.39593426070589,
+          15.740645658460107
+        ],
+        [
+          -3.082610914679333,
+          20.10451452348289
+        ],
+        [
+          2.03265963808251,
+          22.802370762592886
+        ],
+        [
+          2.0441846697187884,
+          22.852914629019935
+        ],
+        [
+          5.308298543964835,
+          24.26167751543023
+        ],
+        [
+          5.575072864675128,
+          23.640359279705397
+        ],
+        [
+          9.124094500797549,
+          17.83199400936725
+        ],
+        [
+          10.756284759939064,
+          13.931384544752046
+        ],
+        [
+          11.67632210462168,
+          7.830066247645392
+        ],
+        [
+          6.711756818850191,
+          7.40714973197123
+        ]
+      ],
+      "basis": "Subtract only the church from the merged archive shell. Local tolerance covers up to 10 cm of archive quantization outside its wall and the shallow step in the front outline, retaining the adjoining ranges, courtyard holes and museum."
+    },
+    "source": "https://www.openstreetmap.org/relation/3868903",
+    "note": "Use the scoped church-only mask in the larger San José convent relation. The replacement spans the standing nave and side mass and three-arch portico.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f7ab501b5c09d446658a43a36778d187aa24ec270cfa8d1f450138e19b78dfeb"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "clay_fired",
+        "roughness": 0.94
+      },
+      "grille": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.9
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.88
+      },
+      "window": {
+        "slot": "window",
+        "localRef": "palette:#cbd1cf",
+        "roughness": 0.74
+      },
+      "bell": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 0.53,
+    "module": "content/worldgen/source/places/ez/ezh/avila_convent_san_jose_church/models/san-jose-church.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.94
+          },
+          "grille": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#cbd1cf",
+            "roughness": 0.74
+          },
+          "bell": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.195
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.94
+          },
+          "grille": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#cbd1cf",
+            "roughness": 0.74
+          },
+          "bell": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.073
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.94
+          },
+          "grille": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#cbd1cf",
+            "roughness": 0.74
+          },
+          "bell": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        2.755718923799546,
+        6.22,
+        5.262700182702133
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "madres-street-front",
+      "position": [
+        -9.56366555166525,
+        3.35,
+        35.31357814235044
+      ],
+      "lookAt": [
+        0.9362317782462242,
+        5.91,
+        20.701351889608606
+      ],
+      "fov": 57
+    },
+    {
+      "name": "three-arched-portico",
+      "position": [
+        1.2555210290880172,
+        1.32,
+        31.24064287023424
+      ],
+      "lookAt": [
+        1.0451811888928368,
+        2.91,
+        21.859078120597502
+      ],
+      "fov": 69
+    },
+    {
+      "name": "niche-and-high-pediment",
+      "position": [
+        -10.7559225461423,
+        5.07,
+        29.70724036630443
+      ],
+      "lookAt": [
+        1.596899220692996,
+        7.92,
+        20.469795135246223
+      ],
+      "fov": 61
+    },
+    {
+      "name": "rear-clay-roofs-and-east-chapel",
+      "position": [
+        40.638687965088735,
+        22,
+        -2.5839969961575218
+      ],
+      "lookAt": [
+        -1.2562091965844207,
+        7.88,
+        0.941296156592984
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Church exterior only within component 348-010. The unnamed convent ranges, both rear courtyards, the museum, and Calle Madres retain their independent archived geometry.",
+    "The north side roof and simplified carved stone figure proportions are estimated from the public exterior photographs and aerial plan. The gates reflect the closed position in the documented photographs.",
+    "The portico represents the standing exterior and recessed church entrance. Private interiors remain outside the asset scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.404582023620605,
+      -2.309999942779541,
+      -21.312191009521484
+    ],
+    "max": [
+      11.596254348754883,
+      14.12399959564209,
+      24.340044021606445
+    ]
+  },
+  "size": [
+    21.00083637237549,
+    16.43399953842163,
+    45.65223503112793
+  ],
+  "mesh": {
+    "triangles": 4747,
+    "vertices": 9627,
+    "materials": 7,
+    "bytes": 407728,
+    "sha256": "sha256:2ceefe3875278b29ebfe319fa5b343288ba7e6a68fdfd7361306437e916d9199"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

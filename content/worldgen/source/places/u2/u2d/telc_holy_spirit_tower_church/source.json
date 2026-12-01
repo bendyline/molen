@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.telc_holy_spirit_tower_church",
+  "kind": "static-structure",
+  "title": "Holy Spirit Tower and Church, Telč",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.telc_holy_spirit_tower_church",
+        "output": "assets/places/u2/u2d/telc_holy_spirit_tower_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e98c78080e8a11d3febe4afc79c0a5c939c0dc8dabed50f346a637eb0ba1fbc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "telc_holy_spirit_tower_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "telc-holy-spirit",
+        "path": "models/telc-holy-spirit.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -737,8 +737,20 @@ record the completed result once. Revisit it when a defect or relevant change wa
 2. **Budget.** Record triangles, materials and draw calls per level, and check them against the
    tables above. A level far over target usually means the master repeats a framed part per
    cell or per floor; find the helper that emits most of the triangles before tuning anything.
-3. **Palette.** Every large surface falls inside its band. Hex palettes are sRGB, and colors
-   moved into a GLB are converted to linear.
+3. **Palette and material accuracy.** Every large surface falls inside its band. For a real
+   structure, compare the roof, walls and recognizable accents with the daylight reference
+   photos from the build. Check material, hue and relative lightness between surfaces. A nearly
+   uniform earth or stone palette can be accurate. Preserve the contrast the photos show, such
+   as weathered roof tiles over pale stone or painted wood against mud brick. Hex palettes are
+   sRGB, and colors moved into a GLB are converted to linear.
+   Check the placed view with shared materials and make sure those distinctions still read at
+   skyline and district distances as surface detail drops away. If a thumbnail looks muddy or
+   washed out, keep the model and camera fixed and try neutral tone mapping and neutral daylight
+   as separate changes. If the mismatch persists, compare the portable and shared-material
+   renders under the same lighting to check the authored colors and shared-material tinting.
+   Record the observed colors and any correction in the existing model review. For previously
+   approved assets, reuse the original photos and do a targeted color pass where a visible
+   mismatch warrants it.
 4. **Context.** View the model in an Earth scene beside procedural buildings at three distances
    (street, block, skyline), and at noon and late afternoon. It should look like it belongs.
    Neither the brightest nor the dullest thing in the frame, unless it is meant to be.

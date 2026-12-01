@@ -2,10 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { matchesEvidenceText } from '../../../../packages/worldgen/scripts/evidence-text-hash.mjs';
 import {
+  hashBytes,
   readOptionalJson,
   writeIndex,
 } from '../../../../packages/worldgen/scripts/structure-model-files.mjs';
+import { readPlacementSourcesSync } from '../../../../packages/worldgen-earth/scripts/placement-sources.mjs';
 import { normalize } from '../qualla-structures/classify.mjs';
 import { readImportantLandmarks } from '../qualla-structures/work-ownership.mjs';
 import {
@@ -30,7 +33,9 @@ assert.equal(propertyById.size, properties.length, 'UNESCO property numbers must
 const records = new Map(
   properties.map(({ id }) => [id, { models: new Set(), reservations: new Set() }]),
 );
-const coverage = loadLandmarkCoverage(root);
+const placements = readPlacementSourcesSync(resolve(root, 'content/earth/source/placements'))
+  .catalog.entries;
+const coverage = loadLandmarkCoverage(root, placements);
 const important = readImportantLandmarks(root);
 const registered = read('content/worldgen/project.json').assets;
 const sourceModels = new Map(
@@ -38,9 +43,8 @@ const sourceModels = new Map(
     .filter((row) => row.hasModel && registered[row.assetId])
     .map((row) => [row.assetId, row]),
 );
-const placedAssets = new Set(
-  coverage.filter((row) => row.source === 'Earth placement catalog').map((row) => row.assetId),
-);
+const placedAssets = new Set(placements.map((row) => row.asset));
+const placementsById = new Map(placements.map((placement) => [placement.id, placement]));
 const propertyIdsByQid = new Map();
 for (const binding of read(wikidataPath).results.bindings) {
   const id = binding.unesco.value.match(/^\d+/)?.[0];
@@ -124,14 +128,38 @@ for (const { unescoId, assetId } of backlog.confirmedMemberships) {
   link(unescoId, { assetId });
 }
 
+const targetsById = new Map(backlog.targets.map((target) => [target.id, target]));
+assert.equal(targetsById.size, backlog.targets.length, 'Duplicate World Heritage target IDs');
 const terrainByProperty = new Map();
+const terrainByTarget = new Map();
 for (const { unescoId, report } of backlog.terrainReviews ?? []) {
   const property = propertyById.get(unescoId);
+  const bytes = readFileSync(resolve(root, report));
+  const evidence = JSON.parse(bytes);
+  const landscape = targetsById.get(evidence.targetId);
+  const authoredTerrain =
+    property?.category === 'Cultural' &&
+    evidence.authoredFeatures?.some(({ targetId }) => {
+      const target = targetsById.get(targetId);
+      const model = sourceModels.get(target?.assetId);
+      const placement = placementsById.get(target?.placementId);
+      return (
+        target?.status === 'reviewed' &&
+        target.unescoId === unescoId &&
+        evidence.componentId !== undefined &&
+        target.componentId === evidence.componentId &&
+        placement?.groundCutout &&
+        model &&
+        read(`${model.source}/spec.json`).category === 'natural-feature'
+      );
+    });
   assert(
-    property && property.category !== 'Cultural',
-    `Terrain review must name a natural or mixed property: ${unescoId}`,
+    property &&
+      (property.category !== 'Cultural' ||
+        landscape?.representation === 'landscape' ||
+        authoredTerrain),
+    `Terrain review must name a natural or mixed property or a scoped cultural landscape: ${unescoId}`,
   );
-  const evidence = read(report);
   assert.equal(evidence.format, 'molen/world-heritage-terrain-review@1');
   assert.equal(evidence.unescoId, unescoId);
   assert(evidence.scope?.trim() && evidence.reviewedOn && evidence.views?.length, report);
@@ -140,25 +168,61 @@ for (const { unescoId, report } of backlog.terrainReviews ?? []) {
     evidence.views.every(({ sha256 }) => /^sha256:[0-9a-f]{64}$/.test(sha256)),
     `Missing capture hashes: ${report}`,
   );
+  if (evidence.targetId !== undefined) {
+    assert(landscape?.representation === 'landscape' && landscape.status === 'reviewed', report);
+    assert.equal(landscape.unescoId, unescoId);
+    assert.equal(landscape.componentId, evidence.componentId);
+    assert.equal(landscape.review, report);
+    assert(
+      matchesEvidenceText(bytes, landscape.reviewHash),
+      `Landscape review has changed: ${report}`,
+    );
+    assert(!terrainByTarget.has(landscape.id), `Duplicate landscape review: ${landscape.id}`);
+    terrainByTarget.set(landscape.id, report);
+  }
+  for (const feature of evidence.authoredFeatures ?? []) {
+    const target = targetsById.get(feature.targetId);
+    assert(target?.status === 'reviewed', `Missing reviewed terrain feature: ${feature.targetId}`);
+    assert(
+      target.unescoId === unescoId ||
+        backlog.confirmedMemberships.some(
+          (member) => member.unescoId === unescoId && member.assetId === target.assetId,
+        ),
+      `Terrain feature ${feature.targetId} has no confirmed membership in ${unescoId}`,
+    );
+    assert.equal(feature.placementId, target.placementId);
+    const placement = placementsById.get(feature.placementId);
+    assert.equal(placement?.asset, target.assetId);
+    if (feature.anchor) assert.deepEqual(feature.anchor, placement.anchor);
+    const review = read(target.review);
+    if (feature.sourceHash) assert.equal(feature.sourceHash, review.sourceHash);
+    assert(
+      matchesEvidenceText(
+        readFileSync(resolve(root, feature.review)),
+        review.geographicReview.reportHash,
+      ),
+      `Terrain feature placement review has changed: ${feature.targetId}`,
+    );
+  }
   const reports = terrainByProperty.get(unescoId) ?? [];
   assert(!reports.includes(report), `Duplicate terrain review: ${report}`);
   terrainByProperty.set(unescoId, [...reports, report]);
 }
 
 const targetsByProperty = new Map();
-const targetIds = new Set();
 const targetCounts = { queued: 0, claimed: 0, reviewed: 0 };
 const findOverlap = createLandmarkOverlapIndex(coverage);
 for (const target of backlog.targets) {
   assert(propertyById.has(target.unescoId), `Unknown property for target ${target.id}`);
-  assert(!targetIds.has(target.id), `Duplicate target: ${target.id}`);
-  targetIds.add(target.id);
   assert(Object.hasOwn(targetCounts, target.status), `Invalid status for ${target.id}`);
   targetCounts[target.status]++;
-  if (target.status === 'reviewed') {
+  if (target.status === 'reviewed' && target.representation === 'landscape') {
+    assert(terrainByTarget.has(target.id), `Missing landscape review for ${target.id}`);
+  } else if (target.status === 'reviewed') {
     const model = sourceModels.get(target.assetId);
+    const placement = placementsById.get(target.placementId);
     assert(
-      model && placedAssets.has(target.assetId),
+      model && placement?.asset === target.assetId,
       `Missing model or placement for ${target.id}`,
     );
     assert.equal(target.sourceBundle, `${model.source}/source.json`);
@@ -167,14 +231,33 @@ for (const target of backlog.targets) {
     assert.equal(review.assetId, target.assetId);
     assert.equal(review.sourceHash, sidecar.sourceHash);
     assert.equal(review.runtimeHash, sidecar.hash);
-    assert.equal(review.geographicReview.placementId, target.placementId);
-    for (const name of [
-      'geometryValidation',
-      'fidelityReview',
-      'runtimeLodReview',
-      'geographicReview',
-    ]) {
-      assert.equal(review[name]?.status, 'passed', `${target.id} needs ${name}`);
+    assert.equal(review.geographicReview?.status, 'passed', `${target.id} needs geographic review`);
+    const placementHash = hashBytes(JSON.stringify(placement));
+    assert.equal(review.geographicReview.placementHash, placementHash, target.id);
+    let modelReview = review;
+    if (review.format === 'molen/structure-placement-qa@1') {
+      assert.equal(review.candidateId, target.id);
+      assert.equal(review.placementId, target.placementId);
+      assert.deepEqual(review.geographicReview.anchor, placement.anchor);
+      assert.equal(review.assetReview, `${model.source}/qa.json`);
+      const assetReview = readFileSync(resolve(root, review.assetReview));
+      assert(matchesEvidenceText(assetReview, review.assetReviewHash), target.id);
+      modelReview = JSON.parse(assetReview);
+      assert.equal(modelReview.assetId, target.assetId);
+      for (const key of ['sourceHash', 'runtimeHash', 'inputHash'])
+        assert.equal(review[key], modelReview[key], `${target.id} ${key}`);
+      const report = readFileSync(resolve(root, target.placementReport));
+      assert(matchesEvidenceText(report, review.geographicReview.reportHash), target.id);
+      const reportDoc = JSON.parse(report);
+      assert.equal(reportDoc.placementId, target.placementId);
+      assert.equal(reportDoc.assetId, target.assetId);
+      assert.deepEqual(reportDoc.anchor, placement.anchor);
+      assert.equal(reportDoc.placementHash, placementHash);
+    } else {
+      assert.equal(review.geographicReview.placementId, target.placementId);
+    }
+    for (const name of ['geometryValidation', 'fidelityReview', 'runtimeLodReview']) {
+      assert.equal(modelReview[name]?.status, 'passed', `${target.id} needs ${name}`);
     }
     link(target.unescoId, target);
   } else if (target.status === 'queued') {
@@ -190,6 +273,26 @@ for (const target of backlog.targets) {
   targetsByProperty.get(target.unescoId).push(target.id);
 }
 
+const reviewedPropertyScopes = new Map();
+for (const review of backlog.propertyReviews ?? []) {
+  const { unescoId, reference, components } = review;
+  assert(propertyById.has(unescoId) && !reviewedPropertyScopes.has(unescoId));
+  assert(reference.startsWith(`https://whc.unesco.org/en/list/${unescoId}/`));
+  assert(components.length && new Set(components).size === components.length);
+  const scoped = backlog.targets.filter((target) => target.unescoId === unescoId);
+  assert(
+    scoped.every((target) => target.status === 'reviewed'),
+    `Open targets for ${unescoId}`,
+  );
+  for (const component of components) {
+    assert(
+      scoped.some((target) => target.componentId === component),
+      `No reviewed feature for ${component}`,
+    );
+  }
+  reviewedPropertyScopes.set(unescoId, review);
+}
+
 const counts = {
   comparedProperties: properties.length,
   registeredModels: sourceModels.size,
@@ -197,6 +300,7 @@ const counts = {
   existingQueue: 0,
   needsFeatureReview: 0,
   natural: 0,
+  reviewedPropertyScopes: reviewedPropertyScopes.size,
 };
 const sites = properties.map(({ id, title, category }) => {
   const { models, reservations } = records.get(id);
@@ -223,6 +327,7 @@ const sites = properties.map(({ id, title, category }) => {
     ...(reservations.size ? { reservations: [...reservations].sort() } : {}),
     ...(modelTargets ? { targets: modelTargets } : {}),
     ...(terrainReviews ? { terrainReviews } : {}),
+    ...(reviewedPropertyScopes.has(id) ? { propertyReview: reviewedPropertyScopes.get(id) } : {}),
   };
 });
 const output = `${JSON.stringify({ ...backlog, counts, targetCounts, sites }, null, 2)}\n`;

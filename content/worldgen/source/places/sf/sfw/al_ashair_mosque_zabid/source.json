@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.al_ashair_mosque_zabid",
+  "kind": "static-structure",
+  "title": "Al-Asha’ir Mosque, Zabid",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "mosque-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.al_ashair_mosque_zabid",
+        "output": "assets/places/sf/sfw/al_ashair_mosque_zabid/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76462db248c4b81166da6ce1cff228fc4084200ac2ed9ef03ddba419c74834cb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "al_ashair_mosque_zabid",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

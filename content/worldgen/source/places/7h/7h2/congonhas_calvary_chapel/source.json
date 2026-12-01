@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.congonhas_calvary_chapel",
+  "kind": "static-structure",
+  "title": "Carrying the Cross Chapel, Congonhas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.congonhas_calvary_chapel",
+        "output": "assets/places/7h/7h2/congonhas_calvary_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:41065fe3a1500f1d2959b835515602d1f3997737264626485cd7fd0623f66b92"
+      }
+    ],
+    "generators": [
+      {
+        "id": "congonhas_calvary_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chapel",
+        "path": "models/chapel.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/chapel-fit.json",
+      "orientation-study.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

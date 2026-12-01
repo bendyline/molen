@@ -64,6 +64,7 @@ import {
 } from '@bendyline/molen-worldgen-earth/kernel';
 import { createEarthAirports, type EarthAirportIndex, type EarthAirports } from './airports';
 import type { EarthFleetContent } from './fleet';
+import { type EarthLandcoverPatches, readEarthLandcoverPatches } from './landcover-patches';
 import { withModelArchives } from './model-archives';
 import { type EarthRoadAlignments, readEarthRoadAlignments } from './road-alignments';
 import type { EarthRoadSignContent } from './road-signs';
@@ -195,6 +196,8 @@ export interface EarthContent {
   airports?: EarthAirports;
   /** Stable rendered water levels and line controls for selected mapped water features. */
   waterFeatures?: EarthWaterFeatures;
+  /** Observed, geographically bounded ground cover missing from the native vector tiles. */
+  landcoverPatches?: EarthLandcoverPatches;
   siteGrades?: EarthSiteGrades;
   /** Source-checked corrections to selected mapped approaches and their landmark origins. */
   roadAlignments?: EarthRoadAlignments;
@@ -716,6 +719,11 @@ export async function loadEarthContent(
     earthPack && waterPath
       ? earthPack.readJson(waterPath).then(readEarthWaterFeatures)
       : Promise.resolve(undefined);
+  const landcoverPath = earthPack?.manifest.provides['landcover-patches']?.[0];
+  const landcoverRead =
+    earthPack && landcoverPath
+      ? earthPack.readJson(landcoverPath).then(readEarthLandcoverPatches)
+      : Promise.resolve(undefined);
   const gradePath = earthPack?.manifest.provides['site-grades']?.[0];
   const siteGradesRead =
     earthPack && gradePath
@@ -734,6 +742,7 @@ export async function loadEarthContent(
     airportsResult,
     roadSignsResult,
     waterFeaturesResult,
+    landcoverResult,
     siteGradesResult,
     roadAlignmentsResult,
   ] = await Promise.allSettled([
@@ -744,6 +753,7 @@ export async function loadEarthContent(
     airportsRead,
     roadSignsRead,
     waterFeaturesRead,
+    landcoverRead,
     siteGradesRead,
     roadAlignmentsRead,
   ]);
@@ -755,6 +765,7 @@ export async function loadEarthContent(
     airportsResult,
     roadSignsResult,
     waterFeaturesResult,
+    landcoverResult,
     siteGradesResult,
     roadAlignmentsResult,
   ];
@@ -776,6 +787,7 @@ export async function loadEarthContent(
   const airports = value(airportsResult);
   const roadSigns = value(roadSignsResult);
   const waterFeatures = value(waterFeaturesResult);
+  const landcoverPatches = value(landcoverResult);
   const siteGrades = value(siteGradesResult);
   const roadAlignments = value(roadAlignmentsResult);
   const styleIndex =
@@ -802,6 +814,7 @@ export async function loadEarthContent(
     packs,
     ...(airports ? { airports } : {}),
     ...(waterFeatures ? { waterFeatures } : {}),
+    ...(landcoverPatches ? { landcoverPatches } : {}),
     ...(siteGrades ? { siteGrades } : {}),
     ...(roadAlignments ? { roadAlignments } : {}),
     ...(fonts ? { fonts } : {}),

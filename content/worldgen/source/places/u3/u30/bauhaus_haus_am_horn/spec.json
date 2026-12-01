@@ -1,0 +1,379 @@
+{
+  "id": "bauhaus_haus_am_horn",
+  "planId": "bauhaus_haus_am_horn",
+  "title": "Haus am Horn, Weimar",
+  "assetId": "molen.worldgen.structure.bauhaus_haus_am_horn",
+  "category": "museum",
+  "mapFeatureId": "way/35984274",
+  "wikidataId": "Q525226",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.339419484129529,
+    "latitude": 50.97383476752397
+  },
+  "visualBrief": "The experimental Bauhaus house in Weimar uses a low square of white render around a raised central clerestory. The standing envelope has dark roof edging, precisely recessed windows, two mapped entrances, and a small chimney beside the upper roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u30/bauhaus_haus_am_horn/models/haus-am-horn.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/729/maps/",
+    "https://whc.unesco.org/document/155922",
+    "https://www.klassik-stiftung.de/en/about-us/our-profile/construction-projects/haus-am-horn/",
+    "https://www.openstreetmap.org/way/35984274",
+    "https://www.openstreetmap.org/way/996277408",
+    "https://www.openstreetmap.org/way/35984274"
+  ],
+  "geographicProposal": {
+    "id": "bauhaus-haus-am-horn",
+    "title": "Haus am Horn, Weimar",
+    "asset": "molen.worldgen.structure.bauhaus_haus_am_horn",
+    "anchor": [
+      11.339419484129529,
+      50.97383476752397
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        11.339419484129529,
+        50.97383476752397
+      ],
+      "modelHeight": 0,
+      "basis": "Stock Terrarium ground is 230.817 m at the footprint center. The entrance stairs approach stock terrain at 230.836 m and 231.536 m. The rendered footway sits 0.43 m above those heights."
+    },
+    "bounds": [
+      11.33927561649625,
+      50.97374333419834,
+      11.33956335178073,
+      50.97392620092979
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q525226",
+      "names": [
+        "Haus am Horn, Weimar",
+        "Haus am Horn",
+        "Haus am Horn, Weimar",
+        "Musterhaus Am Horn",
+        "The House Am Horn"
+      ],
+      "maxDistance": 17
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.57218513591215,
+          8.178420837037265
+        ],
+        [
+          -8.084419785183854,
+          -3.6661951136775315
+        ],
+        [
+          3.572186392149888,
+          -8.178429764229804
+        ],
+        [
+          8.084421041538008,
+          3.6661861916072667
+        ]
+      ],
+      "basis": "Retire only the mapped house perimeter and its internal clerestory building part. Leave neighbouring houses, Am Horn and garden footways and access steps in use.",
+      "minimumCoverage": 0.987
+    },
+    "source": "https://www.openstreetmap.org/way/35984274",
+    "note": "Place the standing Haus am Horn and its independently mapped clerestory on the exact plan. Use the native terrain and native surrounding paths.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ec63db6d7251d2c91db30ae93b882bf802058a5dc76d5eb7f54e31d0bdbaac7d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.86
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.98
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 0.43,
+    "module": "content/worldgen/source/places/u3/u30/bauhaus_haus_am_horn/models/haus-am-horn.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.98
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.98
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.067
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.98
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.02
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.65,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-garden-and-stepped-roof",
+      "position": [
+        -19,
+        8.6,
+        25
+      ],
+      "lookAt": [
+        0.2,
+        2.75,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "main-entrance-from-the-north",
+      "position": [
+        -4,
+        3.4,
+        -16.3
+      ],
+      "lookAt": [
+        -1.2,
+        2.36,
+        -3.1
+      ],
+      "fov": 56
+    },
+    {
+      "name": "northeast-skylights-and-two-entrances",
+      "position": [
+        19,
+        14,
+        -16
+      ],
+      "lookAt": [
+        0.4,
+        2.75,
+        -0.8
+      ],
+      "fov": 48
+    },
+    {
+      "name": "upper-clerestory-and-roof-membrane",
+      "position": [
+        -17,
+        18,
+        17
+      ],
+      "lookAt": [
+        -0.14,
+        3.21,
+        0.03
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The two exact building outlines and mapped doorway points set placement. Roof and door heights are derived from exterior photographs, with a fitted foundation on stock terrain and treads contacting the existing viewer path deck.",
+    "This exterior covers the standing house and its raised clerestory. Nearby gardens, trails, neighbouring buildings and separate public steps remain independently mapped."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.365166664123535,
+      -0.831213116645813,
+      -8.459613800048828
+    ],
+    "max": [
+      8.365167617797852,
+      5.538000106811523,
+      8.45960521697998
+    ]
+  },
+  "size": [
+    16.730334281921387,
+    6.369213223457336,
+    16.91921901702881
+  ],
+  "mesh": {
+    "triangles": 1030,
+    "vertices": 2062,
+    "materials": 6,
+    "bytes": 90396,
+    "sha256": "sha256:522310f9e605efe3a38b4d606094440830d3fce48e073d5bb6536edcfacb01e3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

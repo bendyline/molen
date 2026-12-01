@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
+  "kind": "static-structure",
+  "title": "Angel Falls (Kerepakupai Vená)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.angel_falls_kerepakupai_vena",
+        "output": "assets/places/d9/d95/angel_falls_kerepakupai_vena/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96334d80a3c27f9d7d3e797e97d3b24b30e6767ab4587e8ddf3646c45836691d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "angel_falls_kerepakupai_vena",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "angel-falls",
+        "path": "models/angel-falls.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

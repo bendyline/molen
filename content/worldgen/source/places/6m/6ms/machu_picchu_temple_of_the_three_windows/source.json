@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.machu_picchu_temple_of_the_three_windows",
+  "kind": "static-structure",
+  "title": "Machu Picchu Temple of the Three Windows",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "windows-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.machu_picchu_temple_of_the_three_windows",
+        "output": "assets/places/6m/6ms/machu_picchu_temple_of_the_three_windows/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df0eee2d3c408e3d7aff67159a8f7d3a86458e8ff658fc8bce3cd644c32f139e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "machu_picchu_temple_of_the_three_windows",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

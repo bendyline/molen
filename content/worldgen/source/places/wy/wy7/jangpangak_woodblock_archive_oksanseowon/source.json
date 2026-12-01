@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jangpangak_woodblock_archive_oksanseowon",
+  "kind": "static-structure",
+  "title": "Jangpangak Woodblock Archive, Oksanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jangpangak_woodblock_archive_oksanseowon",
+        "output": "assets/places/wy/wy7/jangpangak_woodblock_archive_oksanseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4af6ab91d4aeea2eeaed12e2ab7d78daf2c9d0fbc565a8d2167b552e7a59a675"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jangpangak_woodblock_archive_oksanseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

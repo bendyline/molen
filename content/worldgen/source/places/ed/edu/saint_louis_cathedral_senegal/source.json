@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_louis_cathedral_senegal",
+  "kind": "static-structure",
+  "title": "Saint-Louis Cathedral, Senegal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_louis_cathedral_senegal",
+        "output": "assets/places/ed/edu/saint_louis_cathedral_senegal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a044093b4bf7313253c171caa0cd226763bf1aee38e44f50207ed73f8fa2f1c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_louis_cathedral_senegal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

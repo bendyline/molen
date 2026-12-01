@@ -1,0 +1,120 @@
+{
+  "format": "molen/structure-geographic-fixture@1",
+  "candidateId": "porton_de_campo_colonia_del_sacramento",
+  "modelHash": "sha256:dcd4760a1e2cae97a2340576d893849bf61e9241fb3be10e88c6fb636724a084",
+  "detailChecks": {
+    "total": 988,
+    "passed": 988,
+    "levels": [
+      { "level": "Skyline", "triangles": 795, "groups": 5, "passed": 247 },
+      { "level": "District", "triangles": 1447, "groups": 5, "passed": 247 },
+      { "level": "Street", "triangles": 2743, "groups": 6, "passed": 247 },
+      { "level": "Closeup", "triangles": 3113, "groups": 6, "passed": 247 }
+    ]
+  },
+  "bridge": {
+    "origin": [-57.8504518, -34.472695],
+    "bearing": 100.65738696119826,
+    "lengthMeters": 26.72596562481867,
+    "deckWidthMeters": 3.07,
+    "archClearWidthMeters": 3.336,
+    "bridgeFeatureId": 35184637232473,
+    "endpointErrorsMeters": [0.09620552280146026, 0.07464264053577424],
+    "pierStationsMeters": [6.721, 12.584, 18.476, 23.644],
+    "archEdgeClearHeightMeters": 2.9659999999999997,
+    "thresholdContacts": [
+      {
+        "point": [-1.38, -4.163],
+        "modelY": 0.08,
+        "relativeHostY": 0.1354272500000001,
+        "rise": -0.05542725000000011
+      },
+      {
+        "point": [0, -4.163],
+        "modelY": 0.08,
+        "relativeHostY": 0.049315249999999956,
+        "rise": 0.030684750000000045
+      },
+      {
+        "point": [1.38, -4.163],
+        "modelY": 0.08,
+        "relativeHostY": -0.0367277500000002,
+        "rise": 0.1167277500000002
+      },
+      {
+        "point": [-1.38, 26.72596562481867],
+        "modelY": -0.304,
+        "relativeHostY": -0.22716205027756298,
+        "rise": -0.07683794972243702
+      },
+      {
+        "point": [0, 26.72596562481867],
+        "modelY": -0.304,
+        "relativeHostY": -0.3132300960916194,
+        "rise": 0.0092300960916194
+      },
+      {
+        "point": [1.38, 26.72596562481867],
+        "modelY": -0.304,
+        "relativeHostY": -0.3993420960916195,
+        "rise": 0.09534209609161953
+      }
+    ],
+    "routeApproaches": [
+      { "stationMeters": -4.163, "archiveOffsetMeters": 0.10572641597304548 },
+      { "stationMeters": 0, "archiveOffsetMeters": 0.09620552280146037 },
+      { "stationMeters": 26.72596562481867, "archiveOffsetMeters": 0.0644585990317748 },
+      { "stationMeters": 29.42596562481867, "archiveOffsetMeters": 0.19186634053012364 }
+    ]
+  },
+  "retainedHost": {
+    "mapArchive": "https://build.protomaps.com/20261128.pmtiles",
+    "tiles": [
+      {
+        "zoom": 15,
+        "x": 11118,
+        "y": 19730,
+        "hash": "sha256:cd2d96e728611a4645b30ebaa98afa2805971c8e651a762e56c9a950d93ba667"
+      }
+    ],
+    "terrainDatum": 13.789,
+    "terrainSource": [
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 11118,
+          "y": 19730,
+          "hash": "sha256:321fa7aa85ec5741461c8d6180302f7a4de691a438eaf17ede7bea5a3ec67214"
+        },
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11118/19730.png"
+      }
+    ],
+    "preservedWalls": [
+      {
+        "pmtilesId": 35184917826877,
+        "gateContactSquareMeters": 0.17675158384201684,
+        "bridgeContactSquareMeters": 0,
+        "ditchContactSquareMeters": 0
+      },
+      {
+        "pmtilesId": 35184917826879,
+        "gateContactSquareMeters": 0.00013846514577808833,
+        "bridgeContactSquareMeters": 0,
+        "ditchContactSquareMeters": 0
+      },
+      {
+        "pmtilesId": 35184917826880,
+        "gateContactSquareMeters": 0,
+        "bridgeContactSquareMeters": 0,
+        "ditchContactSquareMeters": 0
+      }
+    ],
+    "retainedRoadIds": [35184446444360, 35184550994101, 35184637232470],
+    "replaceBridgeOnly": true,
+    "preservePaving": true,
+    "ditchAreaSquareMeters": 161.4682,
+    "ditchLocalStationsMeters": [2.13, 24.872],
+    "approximatePhotoScaledDepthMeters": 1.66,
+    "terrainLimit": "Host elevation is too coarse to resolve the dry bridge ditch. The local strip is photo-scaled and blends into unadjusted Terrarium on its four edges."
+  }
+}

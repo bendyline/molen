@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.patio_de_los_naranjos_valencia",
+  "kind": "static-structure",
+  "title": "Patio de los Naranjos, València",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.patio_de_los_naranjos_valencia",
+        "output": "assets/places/ez/ezp/patio_de_los_naranjos_valencia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:41797f7110a079ec2e8b0722738a62b07ba9250d81b23e1dd1fbac5d0de3c771"
+      }
+    ],
+    "generators": [
+      {
+        "id": "patio_de_los_naranjos_valencia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "reference-rights/placement-fit.json",
+      "paving-triangulation.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

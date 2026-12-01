@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.engelsberg_hammer_forge",
+  "kind": "static-structure",
+  "title": "Herrsmedjan Hammer Forge, Engelsberg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.engelsberg_hammer_forge",
+        "output": "assets/places/u6/u6e/engelsberg_hammer_forge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7ba353ae3c2b4f3b884dc341993cdd4d8835abe6988a9010cdf1736f65b725a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "engelsberg_hammer_forge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "herr-smedjan",
+        "path": "models/herr-smedjan.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

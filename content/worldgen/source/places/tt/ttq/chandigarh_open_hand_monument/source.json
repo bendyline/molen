@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chandigarh_open_hand_monument",
+  "kind": "static-structure",
+  "title": "Open Hand Monument, Chandigarh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chandigarh_open_hand_monument",
+        "output": "assets/places/tt/ttq/chandigarh_open_hand_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c94fd9669e1ebd9edd25345ad71cf8fdc90d14122daa0184cc62d6e9b5b8b31a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chandigarh_open_hand_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "open-hand",
+        "path": "models/open-hand.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

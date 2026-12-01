@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
+  "kind": "static-structure",
+  "title": "Dettifoss and its Basalt Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dettifoss_waterfall_and_gorge",
+        "output": "assets/places/ge/ges/dettifoss_waterfall_and_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e37a079aa82f2ec97905488da055a346d45ccd5a4319c2f8f6f381e36fcdce28"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dettifoss_waterfall_and_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "falls",
+        "path": "models/falls.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-fit.json",
+      "native-water.json",
+      "water-shape.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

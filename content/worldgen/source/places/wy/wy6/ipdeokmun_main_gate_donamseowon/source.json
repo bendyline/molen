@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ipdeokmun_main_gate_donamseowon",
+  "kind": "static-structure",
+  "title": "Ipdeokmun Main Gate, Donamseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ipdeokmun_main_gate_donamseowon",
+        "output": "assets/places/wy/wy6/ipdeokmun_main_gate_donamseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe0d04d41a72f67ab4bc3e445461fa59a661b269c0cb2cd7c0ad259cb2dc36dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ipdeokmun_main_gate_donamseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/aerial-identity.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

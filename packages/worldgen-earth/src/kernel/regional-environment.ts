@@ -111,11 +111,13 @@ export function createRegionalEnvironment(
     }
     return selected;
   };
-  const scatterUsesRegions = library.profiles.some(
-    (profile) => profile.scatter !== undefined && profile.match.regions !== undefined,
+  const scatterRegions = new Set(
+    library.profiles.flatMap((profile) =>
+      profile.scatter === undefined ? [] : (profile.match.regions ?? []),
+    ),
   );
   const at = (x: number, z: number) => selectAt(x, z, true);
-  const scatterAt = (x: number, z: number) => selectAt(x, z, scatterUsesRegions).scatter;
+  const scatterAt = (x: number, z: number) => selectAt(x, z, scatterRegions.size > 0).scatter;
   const agricultureUsesRegions = library.profiles.some(
     (profile) => profile.agriculture !== undefined && profile.match.regions !== undefined,
   );
@@ -163,6 +165,9 @@ export function createRegionalEnvironment(
       if (!hasEcology) return undefined;
       const documents = new Map<string, ScatterDoc>();
       const architecturalRegions = [undefined, ...(regions?.intersecting(bounds) ?? [])];
+      const usesRegions = architecturalRegions.some(
+        (region) => region !== undefined && scatterRegions.has(region.id),
+      );
       for (const ecoregion of ecology?.intersecting(bounds) ?? [undefined]) {
         for (const region of architecturalRegions) {
           const selection = library.select({
@@ -207,7 +212,7 @@ export function createRegionalEnvironment(
         doc,
         pack: { name: 'molen.ecology', version: '1' },
         acceptsRule: (rule, x, z) =>
-          scatterAt(bounds[0] + x, bounds[1] + z)?.id === owner.get(rule.id),
+          selectAt(bounds[0] + x, bounds[1] + z, usesRegions).scatter?.id === owner.get(rule.id),
         modelAt: (model, x, z) => modelAt(model, bounds[0] + x, bounds[1] + z),
         // Mountain forest gives out with height: no trees on the glaciers and summits.
         treeline: (_x, z) => treelineAt(bounds[1] + z),

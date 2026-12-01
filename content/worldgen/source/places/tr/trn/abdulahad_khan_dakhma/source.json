@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abdulahad_khan_dakhma",
+  "kind": "static-structure",
+  "title": "Abdulahad Khan Dakhma",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "abdulahad-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abdulahad_khan_dakhma",
+        "output": "assets/places/tr/trn/abdulahad_khan_dakhma/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55c686e2d0b74ee083f657591cc89293a69e14c61fcff0063bd1235d8ceb130e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abdulahad_khan_dakhma",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

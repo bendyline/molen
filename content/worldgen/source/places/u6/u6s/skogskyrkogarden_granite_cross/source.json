@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skogskyrkogarden_granite_cross",
+  "kind": "static-structure",
+  "title": "The Granite Cross, Skogskyrkogården",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skogskyrkogarden_granite_cross",
+        "output": "assets/places/u6/u6s/skogskyrkogarden_granite_cross/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df7268cef6a807712f99049bd5663285a06ae129b5f637c1e40f59397073deac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skogskyrkogarden_granite_cross",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "granite-cross",
+        "path": "models/granite-cross.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

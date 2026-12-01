@@ -18,9 +18,16 @@ model's placement and heading.
 | `needsFeatureReview` | The scan found no confirmed catalog or queue match. Identify a physical structure and check aliases, nearby models and property membership before claiming it. |
 | `natural` | The property belongs in terrain and landscape coverage. Model identifiable structures there when their scope warrants it. |
 
-Terrain review records in `terrainReviews` identify the part of a natural or mixed property that
-was rendered and checked. Each report records the host data, geographic extent, views and known
-resolution limits. Further terrain or structure work can remain open for the same property.
+Terrain review records in `terrainReviews` identify a rendered part of a natural or mixed property
+or a scoped cultural landscape. Each report records the host data, geographic extent, views and
+known resolution limits. A reviewed `landscape` target links to its terrain report and checksum.
+An authored model in a terrain review links to its current placement and review. A single
+cross-border asset can appear under both properties when its membership is confirmed. Further
+terrain or structure work can remain open for the same property.
+
+The `propertyReviews` records identify complete, explicitly scoped property reviews. Each one
+links to the official component list and names the reviewed components. For example, the Wooden
+Churches of Southern Małopolska review covers the placed exteriors of all six inscribed churches.
 
 ## Modeling queue
 
@@ -43,9 +50,21 @@ shows reviewed World Heritage features alongside the other Molen models. The fir
 [Great Mosque of Kilwa](../places/ky/kyk/great_mosque_of_kilwa/README.md), and the
 [Zollverein Shaft XII headframe](../places/u1/u1j/zollverein_shaft_xii_headframe/README.md).
 
+Several placements can share a model. Each additional placement has its own geographic review in
+`content/worldgen/source/placement-reviews/`, linked to the reviewed model and exact placement.
+The backlog checks those links against the current source, runtime and placement hashes.
+
 Sync the manifest before starting on another device. Claim an entry under `targets` using its
-existing ID and set `owner` before work starts. Keep separately located members independent. Once
-the normal import, placement and render checks pass, record the asset, bundle, placement and QA
+existing ID and set `owner` before work starts. Keep separately located members independent.
+
+During the placed visual review, compare the dominant materials and distinctive accents with the
+daylight photos used for the brief. Check that the same color relationships survive in the shared
+materials at district and skyline distances. Record the observed palette in the existing QA notes,
+including when a muted earth or stone palette matches the site. If an earlier review shows a
+visible mismatch, reuse its references for a targeted check of the model and preview lighting.
+Follow the [medium-fi palette check](../../../../docs-src/guide/medium-fi.md#review-before-submitting).
+
+Once the import, placement and render checks pass, record the asset, bundle, placement and QA
 paths and set the target to `reviewed`. The refresh checks the recorded model and review hashes
 against the runtime sidecar.
 

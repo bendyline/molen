@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.huanglong_multicolored_pond",
+  "kind": "static-structure",
+  "title": "Huanglong Multicolored Pond",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.huanglong_multicolored_pond",
+        "output": "assets/places/wm/wmc/huanglong_multicolored_pond/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99283c31c70f45f33b6efb091ace1e3537cb2552c427d900f5c7a2e91c2c514f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "huanglong_multicolored_pond",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "huanglong-pond",
+        "path": "models/huanglong-pond.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

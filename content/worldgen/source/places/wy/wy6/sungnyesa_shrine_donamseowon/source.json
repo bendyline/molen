@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sungnyesa_shrine_donamseowon",
+  "kind": "static-structure",
+  "title": "Sungnyesa Shrine, Donamseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sungnyesa_shrine_donamseowon",
+        "output": "assets/places/wy/wy6/sungnyesa_shrine_donamseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9b4b912b51deb39d6867ab0223957cd80e70c2742f2b300d8b9a17000776968"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sungnyesa_shrine_donamseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/aerial-identity.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

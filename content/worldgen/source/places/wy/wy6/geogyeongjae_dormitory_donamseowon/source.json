@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.geogyeongjae_dormitory_donamseowon",
+  "kind": "static-structure",
+  "title": "Geogyeongjae Dormitory, Donamseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.geogyeongjae_dormitory_donamseowon",
+        "output": "assets/places/wy/wy6/geogyeongjae_dormitory_donamseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94c57f209789503e7e5238ac30c9b3f2ebc4568b29e283a0bf248fc014133911"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geogyeongjae_dormitory_donamseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/aerial-identity.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

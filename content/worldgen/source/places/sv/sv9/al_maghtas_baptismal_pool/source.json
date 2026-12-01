@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.al_maghtas_baptismal_pool",
+  "kind": "static-structure",
+  "title": "Baptismal Pool and Mantle Chapel Piers, Al-Maghtas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "pool-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.al_maghtas_baptismal_pool",
+        "output": "assets/places/sv/sv9/al_maghtas_baptismal_pool/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f126cc348333404e76b40619f7aca1611fb32768b3bfc04dccea96e06c326f81"
+      }
+    ],
+    "generators": [
+      {
+        "id": "al_maghtas_baptismal_pool",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

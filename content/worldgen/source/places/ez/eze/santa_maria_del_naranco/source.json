@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.santa_maria_del_naranco",
+  "kind": "static-structure",
+  "title": "Santa María del Naranco",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.santa_maria_del_naranco",
+        "output": "assets/places/ez/eze/santa_maria_del_naranco/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0d0dbb0a470840e4636307408e58424fe0fc5a03347e715f0c6b531edabcd4fa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "santa_maria_del_naranco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "naranco",
+        "path": "models/naranco.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/naranco-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

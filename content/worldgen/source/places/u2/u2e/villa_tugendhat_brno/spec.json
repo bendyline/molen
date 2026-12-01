@@ -1,0 +1,478 @@
+{
+  "id": "villa_tugendhat_brno",
+  "planId": "villa_tugendhat_brno",
+  "title": "Villa Tugendhat",
+  "assetId": "molen.worldgen.structure.villa_tugendhat_brno",
+  "category": "other",
+  "mapFeatureId": "way/50555386",
+  "wikidataId": "Q457453",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.616071946620405,
+    "latitude": 49.20715638851727
+  },
+  "visualBrief": "Mies van der Rohe’s Villa Tugendhat steps down a Brno hillside. From the garden its long glazed living floor sits under white terraces, while the street entrance meets a shallow covered court with a curved milk-glass screen and detached-looking but adjoining garage.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2e/villa_tugendhat_brno/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1052/maps/",
+    "https://www.vilatugendhat.cz/en/about-the-house/dum/",
+    "https://www.bam.brno.cz/en/object/c327-villa-tugendhat",
+    "https://www.openstreetmap.org/way/50555386"
+  ],
+  "geographicProposal": {
+    "id": "villa-tugendhat-brno",
+    "title": "Villa Tugendhat",
+    "asset": "molen.worldgen.structure.villa_tugendhat_brno",
+    "anchor": [
+      16.616071946620405,
+      49.20715638851727
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 233.697,
+    "bounds": [
+      16.61570983180766,
+      49.20692797453304,
+      16.616400070843653,
+      49.20738227293195
+    ],
+    "minLevel": 11,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q457453",
+      "names": [
+        "Villa Tugendhat",
+        "Vila Tugendhat",
+        "Villa Tugendhat in Brno",
+        "Tugendhat Villa in Brno"
+      ],
+      "maxDistance": 24
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.727060263709547,
+          -22.476729336270196
+        ],
+        [
+          0.760252586442212,
+          -17.500730026100513
+        ],
+        [
+          -2.5706862876576877,
+          -14.450567125563479
+        ],
+        [
+          -4.316156440057168,
+          -12.84756248227298
+        ],
+        [
+          -2.279774595548044,
+          -10.643431861377637
+        ],
+        [
+          8.011226511248013,
+          0.4885274861098455
+        ],
+        [
+          9.683968740555487,
+          -0.9363620532762678
+        ],
+        [
+          17.48767488055048,
+          7.579573852910372
+        ],
+        [
+          5.000290498287855,
+          19.156772777215984
+        ],
+        [
+          -11.181672373017937,
+          1.7130416407194227
+        ],
+        [
+          -7.34891082991909,
+          -1.7601264871155997
+        ],
+        [
+          -15.7708043152918,
+          -11.222294363648302
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact named native way 50555386 around the villa itself, corroborated by polygon 35184422644218. The forecourt and garden stair adjoin the outline and do not suppress independent mapped objects."
+    },
+    "source": "https://www.openstreetmap.org/way/50555386",
+    "note": "UNESCO 1052. Named museum and house share exact PMTiles and native identity. The model is an exterior interpretation sized to the native outline. The entry court follows the mapped hillside. Original streets, garden paths and independent Arnold and Löw-Beer villas stay supplied by the host.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:4f2ec8ea5f7258a062e94d2d9c471bdb47aa7a92e20bb559eccb8529a9ff3888"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "aggregate": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_travertine",
+        "roughness": 0.91
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.34,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.66
+        ],
+        "doubleSided": true
+      },
+      "frost": {
+        "slot": "window",
+        "localRef": "palette:#e1e1e1",
+        "roughness": 0.41,
+        "metallic": 0.15
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 4,
+    "module": "content/worldgen/source/places/u2/u2e/villa_tugendhat_brno/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "aggregate": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.66
+            ],
+            "doubleSided": true
+          },
+          "frost": {
+            "slot": "window",
+            "localRef": "palette:#e1e1e1",
+            "roughness": 0.41,
+            "metallic": 0.15
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "aggregate": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.66
+            ],
+            "doubleSided": true
+          },
+          "frost": {
+            "slot": "window",
+            "localRef": "palette:#e1e1e1",
+            "roughness": 0.41,
+            "metallic": 0.15
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "aggregate": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.66
+            ],
+            "doubleSided": true
+          },
+          "frost": {
+            "slot": "window",
+            "localRef": "palette:#e1e1e1",
+            "roughness": 0.41,
+            "metallic": 0.15
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 233.697,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.8044890717810875,
+        1.6,
+        0.7501981960687484
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southwest-glass-front-and-terraces",
+      "position": [
+        -17.224954291425203,
+        10,
+        47.511061340053345
+      ],
+      "lookAt": [
+        -1.462707403238341,
+        1,
+        1.363996720124997
+      ],
+      "fov": 44
+    },
+    {
+      "name": "front-ribbon-window-and-terrace-rails",
+      "position": [
+        -18.48126390670595,
+        4.1,
+        22.703367248289137
+      ],
+      "lookAt": [
+        -2.245211730760365,
+        1.55,
+        7.563003654901672
+      ],
+      "fov": 48
+    },
+    {
+      "name": "garden-stair-and-travertine",
+      "position": [
+        -25.2779148020159,
+        2.8,
+        6.6171763813597515
+      ],
+      "lookAt": [
+        -13.034247456751539,
+        -0.27,
+        4.497598607720127
+      ],
+      "fov": 46
+    },
+    {
+      "name": "street-overhang-and-garage",
+      "position": [
+        25.009603668856357,
+        5.4,
+        -17.168859144588687
+      ],
+      "lookAt": [
+        2.6256951840369522,
+        3.51,
+        -8.328008453437421
+      ],
+      "fov": 47
+    },
+    {
+      "name": "curved-milk-glass-entry",
+      "position": [
+        7.954706137545562,
+        3.54,
+        -13.023926069557326
+      ],
+      "lookAt": [
+        6.011458134657653,
+        3.34,
+        -4.990478042758861
+      ],
+      "fov": 53
+    },
+    {
+      "name": "upper-rooms-and-flat-roof",
+      "position": [
+        -6.417071075391791,
+        24,
+        29.77551340973603
+      ],
+      "lookAt": [
+        -0.48771874144162874,
+        2.8,
+        0.7966369494610412
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The photographs and native building outline guide the exterior, including the concrete roof levels, lightly tinted glazing and granite-gray framing. Roof fields, stair dimensions and hidden rooms are approximate. The model contains limited internal planes visible through glass, without a furnished interior. The archive provides the garden and neighboring paths independently."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.032358169555664,
+      -3.259999990463257,
+      -22.44017219543457
+    ],
+    "max": [
+      17.5035343170166,
+      6.150000095367432,
+      19.175195693969727
+    ]
+  },
+  "size": [
+    37.535892486572266,
+    9.410000085830688,
+    41.6153678894043
+  ],
+  "mesh": {
+    "triangles": 3480,
+    "vertices": 7500,
+    "materials": 7,
+    "bytes": 315860,
+    "sha256": "sha256:682ecf8b4009d2bb6556a99e617dc93bab0a8a3e669b247e3cf74819858a7e13"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-placement-fit@1",
+  "candidateId": "dosan_seodang_study_hall",
+  "modelHash": "sha256:b2aac46cb08bbdf5adf1bdcfdc3cb0a94545c30c10315973817d062c513186d8",
+  "geographicFit": {
+    "origin": [128.8437061013202, 36.72702580141288],
+    "frontBearing": 187.8000942117646,
+    "terrainDatum": 184.715,
+    "archiveBuilding": 35185156477132,
+    "nativeWay": 784388300,
+    "maskCoverageByClip": [0.978444106216614],
+    "formedCoverage": 0.9738920611781937,
+    "formedExcess": 0,
+    "courtyardMasonry": {
+      "apronExcessSquareMetres": 0,
+      "nearestArchivedRouteMetres": 60.38776497390426,
+      "originalWallJunctions": [787368623, 787368624]
+    },
+    "gradeOpening": {
+      "areaSquareMetres": 14.25837,
+      "affectedStockSamples": 223,
+      "unmaskedAffectedStockSamples": 0,
+      "maxIntrusionMetres": 0.4490652887500005
+    },
+    "stockTerrainHash": "sha256:580b9cb635904116b0645f7b4381ca01a08dcf47061778bf8e798d8768919fa9"
+  },
+  "retainedHost": {
+    "independentNativeFeatures": [
+      { "way": 784388297, "minimumClearanceMetres": 31.894206888568945, "overlapSquareMetres": 0 },
+      { "way": 784388301, "minimumClearanceMetres": 11.586614660838158, "overlapSquareMetres": 0 },
+      { "way": 786237855, "minimumClearanceMetres": 10.95889269130825, "overlapSquareMetres": 0 },
+      { "way": 787368608, "minimumClearanceMetres": 13.468963572670297, "overlapSquareMetres": 0 },
+      { "way": 787452120, "minimumClearanceMetres": 4.699911052735, "overlapSquareMetres": 0 }
+    ],
+    "compoundWalls": [
+      { "way": 787368623, "minimumClearanceMetres": 0.06412448913544905 },
+      { "way": 787368624, "minimumClearanceMetres": 0.03813260783429051 },
+      { "way": 787368625, "minimumClearanceMetres": 5.188499807832532 },
+      { "way": 787368626, "minimumClearanceMetres": 4.943970318453063 }
+    ],
+    "routeClearance": 60.38776497390426,
+    "runtimeReplay": [
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 28111,
+          "y": 12785,
+          "hash": "sha256:83a4af8f8e353bea137bd97faad49b1c632329aa218d4770f02ce2445bd869f2"
+        },
+        "initial": 34,
+        "retained": 33,
+        "removed": [35185156477132]
+      }
+    ],
+    "groundCutout": {
+      "outline": [
+        [-0.5000586420354911, -1.6178353916655488],
+        [3.97316685012929, -1.0050722267746202],
+        [3.5445719277094554, 2.123708748697446],
+        [-0.9286535644553258, 1.5109455838065173]
+      ],
+      "preservePaving": true,
+      "basis": "Local opening underneath the occupied original timber floor to keep stock Terrarium from crossing its east half."
+    },
+    "retainedRoutes": [35184975704860, 35185063211059, 35185315526670],
+    "roadReplacement": false,
+    "waterCutout": false
+  },
+  "detailChecks": {
+    "results": [
+      { "name": "Skyline", "triangles": 702, "materialGroups": 7, "probes": 407, "passed": 407 },
+      { "name": "District", "triangles": 2698, "materialGroups": 8, "probes": 407, "passed": 407 },
+      { "name": "Street", "triangles": 5720, "materialGroups": 8, "probes": 407, "passed": 407 },
+      { "name": "Closeup", "triangles": 6576, "materialGroups": 8, "probes": 407, "passed": 407 }
+    ],
+    "total": 1628,
+    "passed": 1628
+  },
+  "limitation": "The original walls, retaining steps and garden stay independent. The local under-floor opening clears the stock hillside within the hall boundary. The courtyard outside the modeled roof keeps stock terrain. The stone supports and lime patches are approximate."
+}

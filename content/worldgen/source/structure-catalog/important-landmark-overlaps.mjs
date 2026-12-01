@@ -27,7 +27,11 @@ export function landmarkDistanceKm(a, b) {
 }
 
 /** Catalog identity and work-state evidence. Source specs supply QIDs absent from the source index. */
-export function loadLandmarkCoverage(repository) {
+export function loadLandmarkCoverage(
+  repository,
+  placements = readPlacementSourcesSync(join(repository, 'content/earth/source/placements')).catalog
+    .entries,
+) {
   const worldgen = join(repository, 'content/worldgen');
   const sources = join(worldgen, 'source');
   const catalog = join(sources, 'structure-catalog');
@@ -61,9 +65,7 @@ export function loadLandmarkCoverage(repository) {
       source: 'original structure catalog',
     });
   }
-  for (const { asset, title, anchor, mapIdentity } of readPlacementSourcesSync(
-    join(repository, 'content/earth/source/placements'),
-  ).catalog.entries) {
+  for (const { asset, title, anchor, mapIdentity } of placements) {
     coverage.push({
       assetId: asset,
       names: keys([title, ...(mapIdentity?.names ?? [])]),

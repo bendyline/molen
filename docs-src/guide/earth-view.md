@@ -660,6 +660,15 @@ header through CORS when hosting across origins). A server returning `200 OK` fo
 uses the compatible whole-file fallback, which downloads the entire archive before models can
 load. Packs below the small-pack threshold are intentionally fetched in one request.
 
+The Earth pack's optional `landcover-patches` document applies reviewed ground cover within
+bounded WGS84 outlines and colors. With worldgen enabled over geospatial vector land cover,
+`mountEarthView` applies the patches to decoded tiles before host map overrides. Patches preserve
+mapped water and physical cover by default. Within a generic park boundary, exposed rock can
+override inferred park vegetation. A patch can also list the source classes its surface may
+cover in `overlapClasses`, as the short grass on Monks Mound does. Elevation and navigation use the
+host's data. The World Explorer uses the same adapter. The Gros Morne Tablelands use the native
+plateau geometry with an ochre peridotite surface.
+
 The world-explorer sample builds the worldgen collection as a small style core plus regional
 model archives. All material graphs, style documents, asset sidecars and catalogs remain in
 `molen.worldgen.default`. Its `model-archives` document routes the existing model paths to

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palacio_de_mayoralgo_caceres",
+  "kind": "static-structure",
+  "title": "Palacio de Mayoralgo, Cáceres",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "mayoralgo-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palacio_de_mayoralgo_caceres",
+        "output": "assets/places/ez/ez5/palacio_de_mayoralgo_caceres/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39a0d08ca84b0f13916fe538283470734d2b2e26fce586b67eb671ecc27dee79"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palacio_de_mayoralgo_caceres",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

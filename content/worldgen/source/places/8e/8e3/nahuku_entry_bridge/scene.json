@@ -1,0 +1,39 @@
+{
+  "format": "molen/scene@3",
+  "name": "Nāhuku Entry Bridge",
+  "seed": "nahuku_entry_bridge",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": { "mode": "fixed", "position": [-7.6, 1.69, 0.27], "lookAt": [1.5, 0.34, 0], "fov": 55 },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.nahuku_entry_bridge",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.55 },
+          "sun": {
+            "direction": [-0.55, 0.63, -0.53],
+            "color": "#fff1d3",
+            "intensity": 1.75,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ]
+}

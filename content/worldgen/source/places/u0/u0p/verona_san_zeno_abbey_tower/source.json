@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.verona_san_zeno_abbey_tower",
+  "kind": "static-structure",
+  "title": "Torre abbaziale di San Zeno",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.verona_san_zeno_abbey_tower",
+        "output": "assets/places/u0/u0p/verona_san_zeno_abbey_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b06a9735b1226abafa5226abe616c07b073ae10905f047d03412548b413b277f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "verona_san_zeno_abbey_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "abbey-tower",
+        "path": "models/abbey-tower.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

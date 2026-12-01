@@ -1,0 +1,448 @@
+{
+  "id": "skogskyrkogarden_holy_cross_chapel",
+  "planId": "skogskyrkogarden_holy_cross_chapel",
+  "title": "Chapel of the Holy Cross, Skogskyrkogården",
+  "assetId": "molen.worldgen.structure.skogskyrkogarden_holy_cross_chapel",
+  "category": "chapel",
+  "mapFeatureId": "way/117573208",
+  "wikidataId": "Q10670368",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.101209812633375,
+    "latitude": 59.27596045122604
+  },
+  "visualBrief": "The largest of Asplund’s three cemetery chapels joins the open Monument Hall through a broad glass partition. The softly curved dark roof covers the main stone chamber and rounded eastern end, with a low waiting room tucked beside it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6s/skogskyrkogarden_holy_cross_chapel/models/holy-cross-chapel.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/558/",
+    "https://skogskyrkogarden.stockholm/en/explore/woodland-crematorium/",
+    "https://begravning.stockholm/hitta-kapell/kapell/skogskyrkogarden-heliga-korsets-kapell/",
+    "https://skogskyrkogarden.stockholm/en/visiting/outdoor-exhibition/the-woodland-crematorium-1940/",
+    "https://www.openstreetmap.org/way/117573208",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/77169/144252",
+    "https://www.openstreetmap.org/way/117573208"
+  ],
+  "geographicProposal": {
+    "id": "skogskyrkogarden-holy-cross-chapel",
+    "title": "Chapel of the Holy Cross, Skogskyrkogården",
+    "asset": "molen.worldgen.structure.skogskyrkogarden_holy_cross_chapel",
+    "anchor": [
+      18.101209812633375,
+      59.27596045122604
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        18.101209812633375,
+        59.27596045122604
+      ],
+      "modelHeight": 0,
+      "basis": "Stock Terrarium gives 52.575 metres at the footprint centroid. The entrance aligns beneath the adjacent Hall’s ceiling at 57.771 metres."
+    },
+    "bounds": [
+      18.100841642424367,
+      59.27579782555029,
+      18.10154497523616,
+      59.27610919401008
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q10670368",
+      "names": [
+        "Chapel of the Holy Cross, Skogskyrkogården",
+        "Heliga korsets kapell",
+        "Holy Cross Chapel",
+        "The Chapel of the Holy Cross, Skogskyrkogården"
+      ],
+      "maxDistance": 19
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -18.939140572678298,
+          -6.778332247398794
+        ],
+        [
+          4.095411613467149,
+          -14.100574002601206
+        ],
+        [
+          9.739639632753097,
+          -14.558214110322297
+        ],
+        [
+          12.02784018102102,
+          -13.185293783433735
+        ],
+        [
+          15.536414355156012,
+          -8.303799280896783
+        ],
+        [
+          17.061881387140602,
+          -0.9815575256943703
+        ],
+        [
+          15.994054464739747,
+          2.8321100529283285
+        ],
+        [
+          12.02784018102102,
+          4.510123786516488
+        ],
+        [
+          13.400760510005057,
+          12.900192463770509
+        ],
+        [
+          9.587092929519713,
+          12.137458951212466
+        ],
+        [
+          2.1123044716659933,
+          16.103673238307238
+        ],
+        [
+          -0.48098948306869715,
+          10.306898511946201
+        ],
+        [
+          -12.532179037458263,
+          14.27311279810965
+        ]
+      ],
+      "basis": "Replace only the separately named Chapel of the Holy Cross footprint and attached low wing. Maintain the exact shared seam with Monument Hall and preserve the other chapels and approaches.",
+      "minimumCoverage": 0.989
+    },
+    "source": "https://www.openstreetmap.org/way/117573208",
+    "note": "Place the Chapel of the Holy Cross on the mapped rounded chamber and lower wing, with the glass front at the Monument Hall edge.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:33d640074b463bae6a19bc89382d66cdb7d60973499c9a09af6139dc0bfb5d73"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "chapel": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "annex": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.97
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.93,
+        "metallic": 0.025
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.82,
+        "alphaMode": "OPAQUE"
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.94
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 0.89,
+    "module": "content/worldgen/source/places/u6/u6s/skogskyrkogarden_holy_cross_chapel/models/holy-cross-chapel.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "chapel": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "annex": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.93,
+            "metallic": 0.025
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.82,
+            "alphaMode": "OPAQUE"
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "chapel": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "annex": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.93,
+            "metallic": 0.025
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.82,
+            "alphaMode": "OPAQUE"
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "chapel": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "annex": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.93,
+            "metallic": 0.025
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.82,
+            "alphaMode": "OPAQUE"
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.038
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.30987914823158225,
+        3.95,
+        0.35563311641531514
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "barrel-vault-and-waiting-wing",
+      "position": [
+        -24.644751050836017,
+        11.5,
+        40.94980153361329
+      ],
+      "lookAt": [
+        -0.3077994223936384,
+        4.4,
+        -0.32443722901994865
+      ],
+      "fov": 52
+    },
+    {
+      "name": "curve-of-the-east-sanctuary",
+      "position": [
+        39.847546845682295,
+        9.2,
+        0.4159451660439579
+      ],
+      "lookAt": [
+        4.843265505999223,
+        4.42,
+        -2.2893621903049968
+      ],
+      "fov": 54
+    },
+    {
+      "name": "north-wall-and-gentle-vault",
+      "position": [
+        -16.155310223681166,
+        8.5,
+        -37.626399662691924
+      ],
+      "lookAt": [
+        0.4026349201172625,
+        4.23,
+        -0.39431601679638334
+      ],
+      "fov": 56
+    },
+    {
+      "name": "recessed-glass-partition",
+      "position": [
+        -31.63262982909741,
+        2.1,
+        8.372976179071387
+      ],
+      "lookAt": [
+        -14.911634179793422,
+        3.35,
+        4.067943717410128
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The wide wall in its ordinary glazed position meets the mapped Monument Hall seam. The separate canopy, bronze courtyard sculpture and two other chapels each retain their own map identities.",
+    "The archive sets the 13-corner outline and the lower wing. The vault rises to a photo-derived crest. The glazed partition uses the city’s documented breadth. Exterior details are simplified and the real moving mechanism and sanctuary interior are outside this model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -18.952533721923828,
+      -1.2176032066345215,
+      -14.502923965454102
+    ],
+    "max": [
+      16.96126365661621,
+      8.379376411437988,
+      16.103673934936523
+    ]
+  },
+  "size": [
+    35.91379737854004,
+    9.59697961807251,
+    30.606597900390625
+  ],
+  "mesh": {
+    "triangles": 4501,
+    "vertices": 11395,
+    "materials": 7,
+    "bytes": 468580,
+    "sha256": "sha256:5b6798c5417e871f128ccff3d5658fa19aae374c7628ae22ebdd0bdf9aecaf1a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

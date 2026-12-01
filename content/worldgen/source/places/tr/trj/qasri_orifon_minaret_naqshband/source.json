@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.qasri_orifon_minaret_naqshband",
+  "kind": "static-structure",
+  "title": "Qasri Orifon Minaret",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "chor-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.qasri_orifon_minaret_naqshband",
+        "output": "assets/places/tr/trj/qasri_orifon_minaret_naqshband/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e8122ab6937f8e4ad9ab24956189c16c07e0b5cb704662ac4369fd5e81e9eae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "qasri_orifon_minaret_naqshband",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

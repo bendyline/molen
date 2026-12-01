@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arena_di_verona",
+  "kind": "static-structure",
+  "title": "Arena di Verona",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arena_di_verona",
+        "output": "assets/places/u0/u0p/arena_di_verona/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7559bc35f632ac50b5bb25789d245df50401bc0535539a12784712b75012f407"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arena_di_verona",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "verona-arena",
+        "path": "models/verona-arena.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

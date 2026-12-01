@@ -1,0 +1,447 @@
+{
+  "id": "nasr_ibn_saud_palace",
+  "planId": "nasr_ibn_saud_palace",
+  "title": "Nasr ibn Saud Palace",
+  "assetId": "molen.worldgen.structure.nasr_ibn_saud_palace",
+  "category": "palace",
+  "mapFeatureId": "relation/310435",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 46.57200247049332,
+    "latitude": 24.7340616972744
+  },
+  "visualBrief": "The restored Nasr ibn Saud Palace surrounds one broad court with white columns and palm-beam galleries. Decorated wooden doors, a low well and grounded adobe walls give this single-storey Najdi palace its character.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/th/th3/nasr_ibn_saud_palace/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1329/",
+    "https://whc.unesco.org/document/168964",
+    "https://www.alriyadh.com/2172577",
+    "https://www.openstreetmap.org/relation/310435"
+  ],
+  "geographicProposal": {
+    "id": "nasr-ibn-saud-palace",
+    "title": "Nasr ibn Saud Palace",
+    "asset": "molen.worldgen.structure.nasr_ibn_saud_palace",
+    "anchor": [
+      46.57200247049332,
+      24.7340616972744
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 662.085,
+    "bounds": [
+      46.57168611897517,
+      24.73384133474489,
+      46.57209828102482,
+      24.734242665684977
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Nasr ibn Saud Palace",
+        "palace of Nasr",
+        "Nasser ibn Saud Palace",
+        "Nasir bin Saud Palace",
+        "قصر ناصر بن سعود"
+      ],
+      "maxDistance": 26
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -21.18904306087643,
+          -18.145392302889377
+        ],
+        [
+          -29.985351726412773,
+          10.241085953079164
+        ],
+        [
+          0.3770792167633772,
+          22.530743191950023
+        ],
+        [
+          7.687115039676428,
+          -6.41230756836012
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Use the outer way and its sole inner open courtyard way of relation/310435 to replace the exact archive palace only.",
+      "holes": [
+        [
+          [
+            -21.42158915195614,
+            2.96079472405836
+          ],
+          [
+            -18.135611777193844,
+            -8.04870493663475
+          ],
+          [
+            -5.537680056877434,
+            -3.094985601492226
+          ],
+          [
+            -7.185724094510078,
+            10.118634603451937
+          ]
+        ]
+      ]
+    },
+    "source": "https://www.openstreetmap.org/relation/310435",
+    "note": "The restored single-storey roof and covered galleries surround the mapped court. Unrelated adjacent earthen walls, quays and native grade remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:5363a1939368b4d4c1f4943c61ade6f7326139410667059adbceba0fa875d028"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "lime": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "stucco": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.99
+      },
+      "clay": {
+        "slot": "wall",
+        "graph": "earth_adobe",
+        "roughness": 0.98
+      },
+      "limestone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.99
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.97
+      },
+      "carved": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      },
+      "logs": {
+        "slot": "trim",
+        "graph": "wood_log",
+        "roughness": 0.97
+      },
+      "shade": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 0.48,
+    "module": "content/worldgen/source/places/th/th3/nasr_ibn_saud_palace/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.99
+          },
+          "clay": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "limestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.97
+          },
+          "carved": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "logs": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.97
+          },
+          "shade": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.172
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.99
+          },
+          "clay": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "limestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.97
+          },
+          "carved": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "logs": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.97
+          },
+          "shade": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lime": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.99
+          },
+          "clay": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "limestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.97
+          },
+          "carved": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "logs": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.97
+          },
+          "shade": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.023
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 662.085,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -10.27809399669517,
+        2.1,
+        1.6525083343507516
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "low-najdi-palace-and-single-open-court",
+      "position": [
+        11.25938295911611,
+        18,
+        46.67147196500197
+      ],
+      "lookAt": [
+        -9.670157359483639,
+        2.4,
+        2.5471663948050987
+      ],
+      "fov": 43
+    },
+    {
+      "name": "white-colonnade-and-low-well",
+      "position": [
+        -18.457154588754896,
+        1.91,
+        3.1864470004699657
+      ],
+      "lookAt": [
+        -9.811943159968765,
+        1.39,
+        1.302217887122636
+      ],
+      "fov": 58
+    },
+    {
+      "name": "palm-beams-and-carved-timber-doors",
+      "position": [
+        -18.273535695859376,
+        2.19,
+        2.2032460534749845
+      ],
+      "lookAt": [
+        -16.51937418098555,
+        1.79,
+        7.44947492569697
+      ],
+      "fov": 56
+    },
+    {
+      "name": "south-approach-and-shadowed-passage",
+      "position": [
+        -13.077895558807821,
+        2.1,
+        26.474396079097147
+      ],
+      "lookAt": [
+        -7.172573051458281,
+        1.5,
+        17.917985261225503
+      ],
+      "fov": 44
+    },
+    {
+      "name": "courtyard-roofline-and-north-approach",
+      "position": [
+        -23.941029358476634,
+        24,
+        -36.7127649906209
+      ],
+      "lookAt": [
+        -9.588088112976102,
+        1.5,
+        0.43251166204665514
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Standing palace exterior and current photographed internal gallery, well and two identifiable approach fragments. Neighboring remains stay separate.",
+    "The public imagery supports the approximate gate offsets, well position, gallery height and door patterns. The native map locates the outer and inner envelopes.",
+    "The third legacy gate position remains uncertain in current photography and is left outside this model scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -30.002544403076172,
+      -1.3700000047683716,
+      -18.162065505981445
+    ],
+    "max": [
+      7.704569339752197,
+      4.494999885559082,
+      22.547426223754883
+    ]
+  },
+  "size": [
+    37.70711374282837,
+    5.864999890327454,
+    40.70949172973633
+  ],
+  "mesh": {
+    "triangles": 5504,
+    "vertices": 11702,
+    "materials": 8,
+    "bytes": 491960,
+    "sha256": "sha256:fcf8d5ede79709d3ec4ce7a013eace401aefee72ba1de6aa005167874cbd3680"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_log",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

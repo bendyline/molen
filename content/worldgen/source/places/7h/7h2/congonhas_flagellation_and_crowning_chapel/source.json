@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.congonhas_flagellation_and_crowning_chapel",
+  "kind": "static-structure",
+  "title": "Flagellation and Crowning with Thorns Chapel, Congonhas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.congonhas_flagellation_and_crowning_chapel",
+        "output": "assets/places/7h/7h2/congonhas_flagellation_and_crowning_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0aca521a32a80496b605aa3580fca13a02b045cf5b2e37ee0ec9c240a293df7c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "congonhas_flagellation_and_crowning_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chapel",
+        "path": "models/chapel.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/chapel-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "orientation-study.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

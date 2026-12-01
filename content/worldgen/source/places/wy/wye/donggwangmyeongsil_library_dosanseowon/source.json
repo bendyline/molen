@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.donggwangmyeongsil_library_dosanseowon",
+  "kind": "static-structure",
+  "title": "Donggwangmyeongsil Library, Dosanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.donggwangmyeongsil_library_dosanseowon",
+        "output": "assets/places/wy/wye/donggwangmyeongsil_library_dosanseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce1825a1caa89694afec58da81733180de50dc2aa7e18aed7d84df99fc226e20"
+      }
+    ],
+    "generators": [
+      {
+        "id": "donggwangmyeongsil_library_dosanseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hagojiksa_lower_quarters_dosanseowon",
+  "kind": "static-structure",
+  "title": "Hagojiksa Lower Quarters, Dosanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hagojiksa_lower_quarters_dosanseowon",
+        "output": "assets/places/wy/wye/hagojiksa_lower_quarters_dosanseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c84b719310327b0fbe5224fd3175d31e2580bd1baeb300689ddc935b28d814cc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hagojiksa_lower_quarters_dosanseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.avila_santa_maria_de_la_cabeza",
+  "kind": "static-structure",
+  "title": "Church of Santa María de la Cabeza, Ávila",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.avila_santa_maria_de_la_cabeza",
+        "output": "assets/places/ez/ezh/avila_santa_maria_de_la_cabeza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9be61b5fc1b3c7c5fc71ff5f4a8d82e934b35378200b4dfab887853851d96972"
+      }
+    ],
+    "generators": [
+      {
+        "id": "avila_santa_maria_de_la_cabeza",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "santa-maria-de-la-cabeza",
+        "path": "models/santa-maria-de-la-cabeza.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}
