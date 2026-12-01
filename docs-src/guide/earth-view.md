@@ -189,6 +189,12 @@ lays out around it with the `--molen-console-height` CSS property it sets on the
   has landed, stopped and shut down, or after a crash (see below). Ctrl+R ejects (see **Ejecting**).
   See [aircraft](aircraft.md) for the flight model.
 
+Drive and fly take `livery: '<variant id>'` to dress the car, boat or aircraft they add in one of
+its type's [liveries](liveries.md) (an id the type does not carry is ignored).
+`vehicleStatus().livery` names the variant the vehicle aboard wears, and
+`view.setVehicleLivery(id)` repaints it in place, an owned vehicle for good; it returns false on
+foot, while boarding, or for a variant the type lacks.
+
 Drive and fly need the ground under their start, and drive a road lane, so `setMode` switches at
 once and boards when that has streamed in, keeping the orbit camera on the spot meanwhile. Fly also
 waits for the aircraft's model, which loads while the ground streams: the aircraft appears, and the
@@ -681,6 +687,11 @@ place asked about; 0 inside the footprint) and:
 - `use`: what worldgen argued the building is for, from the map around it: `station`, `terminal`,
   `mall`, `hotel`, `school`, `office` and the other uses of the
   [building generator](worldgen.md). It is there once the building's tile has been generated.
+- `land`: the land the building stands on, as worldgen read the map's land cover for it
+  (`aerodrome`, `residential`, `commercial`, `industrial`…), the same reading the generator's styles
+  and uses rest on. Like `use`, it is there once the tile has been generated, and only where land use
+  is mapped. A host can tell an airside building from one across the road with it, even where the
+  map does not say what the building is.
 - `interior`: present only where a walker can go in, with the `profile` its rooms are laid out by,
   whether they are `loaded` (built as a walker comes near), and the `door` nearest the place asked
   about (`id`, `latitude`, `longitude`, `heading` of the way in, `open`, `locked`). See
@@ -1902,6 +1913,16 @@ taxiways and aprons have airport markings; airside areas do not become car parks
 The pavement is drawn about half a metre above the terrain, and aircraft stand on it. A host
 placing its own objects there reads that height with `sampleAirportPavement(root, x, z, ground)`
 from `@bendyline/molen-terrain/client`, which returns undefined off the pavement.
+
+That half metre, like the lifts that keep land cover, streets, paths and sidewalks apart in the
+depth buffer, is not a ledge to anything that drives. Beside the open edge of a draped surface the
+ground a wheel stands on rises to the edge at a grade: 1 in 12.5 at airport pavement for aircraft
+(`sampleAirportSupport(root, x, z, ground, { grade: AIRPORT_SHOULDER_GRADE, ground })`, which a
+wheel within its reach reads in place of `sampleAirportPavement`), 1 in 10 at any draped edge for
+cars. A driver feels the rise; an airliner taxiing off a taxiway and back keeps its wheels down,
+and a car crossing a lawn edge at speed neither strikes it nor goes over. The higher surface is
+not lowered, so whatever stands on it stands where it is drawn. A curb, whose face is a riser
+under its edge, stays a curb, and anything taller than the lifts (about 55 cm) stays a ledge.
 The airport overlay also supplies mapped hangar/building footprints and suppresses inferred
 vegetation and buildings on the airfield. Aircraft traffic uses the runway approach/departure
 corridors and remains simulated, rather than live aviation tracking.

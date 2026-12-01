@@ -72,6 +72,14 @@ export interface SignageBoardKind {
   setback: number;
   /** The structure's color. */
   frame: string;
+  /**
+   * How it stands to its road. `traffic`: across it, back to back, each face looking along the
+   * road at the traffic coming and turned a little toward it, as roadside boards stand where
+   * drivers read them. `road`: square to the road, one face to it, as a poster on a town street
+   * stands against a wall or fence. Default `traffic` for a pole, `road` on posts; a stand or
+   * pylon stands across the pavement, a face each way along it, unless this is given.
+   */
+  facing?: 'road' | 'traffic';
 }
 
 export interface SignageRoadside {
@@ -199,6 +207,7 @@ const profileSchema = z.strictObject({
             contexts: z.array(z.string().min(1)).max(20).optional(),
             setback: z.number().nonnegative().max(60),
             frame: color,
+            facing: z.enum(['road', 'traffic']).optional(),
           }),
         )
         .max(8),

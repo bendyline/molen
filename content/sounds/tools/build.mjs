@@ -73,6 +73,9 @@ function shape(sound, clip) {
   if (clip.duration !== undefined) input.push('-t', String(clip.duration + x));
   const filters = [];
   if (clip.highpass !== undefined) filters.push(`highpass=f=${clip.highpass}`);
+  // Rolls off a recording's top (12 dB per octave above `lowpass` Hz): a close turbine's whine
+  // and hiss, which over an engine's drone read as a jet.
+  if (clip.lowpass !== undefined) filters.push(`lowpass=f=${clip.lowpass}`);
   if (clip.evenLevel !== undefined) {
     // A slow automatic gain (Gaussian over about `evenLevel` seconds) takes out a pass-by's rise
     // or fall before the loop is joined, so it does not swell and drop back at every repeat.
@@ -212,6 +215,7 @@ for (const [id, sound] of Object.entries(sources.sounds)) {
   if (first.clip.crossfade) edits.push(`${first.clip.crossfade}s crossfade loop`);
   if (first.clip.periodic) edits.push('periodic loop');
   if (first.clip.highpass) edits.push(`${first.clip.highpass} Hz high-pass`);
+  if (first.clip.lowpass) edits.push(`${first.clip.lowpass} Hz low-pass`);
   if (first.clip.evenLevel) edits.push(`level evened over ${first.clip.evenLevel}s`);
   edits.push(
     sound.kind === 'oneshot'

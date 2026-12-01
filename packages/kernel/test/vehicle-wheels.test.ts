@@ -728,6 +728,41 @@ describe('each wheel on its own road', () => {
     expect(wall.transform.pos[1]).toBeCloseTo(0, 1);
   });
 
+  it('crosses a graded pavement edge at any speed without striking it or going over', () => {
+    // A street 14 cm above a lawn, or 30 cm above bare ground, as Earth drapes them, with the
+    // ground beside it rising to its edge at 10 cm a meter (molen-earth's VEHICLE_PAVEMENT_EDGES):
+    // up onto it, and off it again 25 m on, met square and at 45 degrees. Met as ledges, the 30 cm
+    // edge stopped a sedan nearly dead at 13 m/s and rolled it over at 36.
+    for (const spec of [sedan, coupe])
+      for (const height of [0.14, 0.3])
+        for (const angle of [0, Math.PI / 4])
+          for (const speed of [13, 22, 36]) {
+            const across = (x: number, z: number): number =>
+              Math.sin(angle) * x + Math.cos(angle) * z - 20;
+            const side = (s: number): number => Math.max(0, Math.min(height, height + 0.1 * s));
+            const env: VehicleEnvironment = {
+              groundHeight: (x, z) => {
+                const s = across(x, z);
+                return s < 12.5 ? side(s) : side(25 - s);
+              },
+            };
+            let tilt = 0;
+            let struck = 0;
+            let slowest = speed;
+            drive(3 + 60 / speed, holding(speed), rolling(speed), spec, env, (result) => {
+              const [qx, , qz] = result.transform.rot;
+              tilt = Math.max(tilt, Math.acos(Math.min(1, 1 - 2 * (qx * qx + qz * qz))));
+              struck = Math.max(struck, (result as Drive & { impact?: number }).impact ?? 0);
+              slowest = Math.min(slowest, result.state.speed);
+            });
+            // Felt, and a car at speed is off its wheels a moment coming off the far side, but
+            // it never meets the edge as something to hit, and it lands upright.
+            expect(tilt).toBeLessThan(0.2);
+            if (speed < 30) expect(struck).toBe(0);
+            expect(slowest).toBeGreaterThan(0.9 * speed);
+          }
+  });
+
   it('is carried by the road once a strut is closed solid, and opens it again slowly', () => {
     // The foot of a 17 degree ramp, met at 25 m/s: far more than the struts can take up.
     const env: VehicleEnvironment = {

@@ -2586,17 +2586,6 @@
       "verified": "2026-11-27",
       "hash": "sha256:89c4223b564ed1dae6f739a3c7628bdc67bb441cad53ea1d20a6046b259b6fca"
     },
-    "fs-502671": {
-      "site": "freesound",
-      "title": "Turbo Commander 690 Takeoff L to R",
-      "author": "highflyer500",
-      "page": "https://freesound.org/people/highflyer500/sounds/502671/",
-      "download": "https://cdn.freesound.org/previews/502/502671_10785049-hq.mp3",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "verified": "2026-11-28",
-      "hash": "sha256:dab16d95454af8c8b1dc654323830e4da4739aca32c89223af71a4043fb9f48f"
-    },
     "fs-315660": {
       "site": "freesound",
       "title": "ATR 72 (AT72) plane flyby at 300 m altitude landing towards airport",
@@ -2607,6 +2596,17 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "verified": "2026-11-28",
       "hash": "sha256:21bbef5f1d1ce1724a81042048509a81cea7bdfde55d60c1d9cf27c43bd14b27"
+    },
+    "fs-483072": {
+      "site": "freesound",
+      "title": "Skydive plane Pilatus PC6",
+      "author": "Astounded",
+      "page": "https://freesound.org/people/Astounded/sounds/483072/",
+      "download": "https://cdn.freesound.org/previews/483/483072_10201334-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-11-30",
+      "hash": "sha256:76ff0c236252148d335968de8b5c7df102a616c258fd4b3ffeedbff40a64263b"
     }
   },
   "sounds": {
@@ -5909,16 +5909,17 @@
         "refDistance": 10,
         "maxDistance": 1200
       },
-      "description": "A Twin Commander 690 (Garrett TPE331, the civil relative of the OV-10's T76) at take-off power, approaching along the runway: propeller drone near 94 Hz over the turbine. Cut before it passes, where the pitch holds; its rise in level is evened out. Pitch it by rpm.",
-      "tags": ["aircraft", "engine", "turboprop", "tpe331"],
+      "description": "A Pilatus PC-6 Porter (Pratt & Whitney Canada PT6A, the Caravan's engine family) taxiing toward the microphone on a skydiving aerodrome: a three-blade propeller drone near 89 Hz with its harmonics, and the PT6 whine near 6 kHz, rolled off to sit about 18 dB under the drone. Cut on the approach, before it passes and brightens; its rise in level is evened out. Pitch it by rpm.",
+      "tags": ["aircraft", "engine", "turboprop", "pt6"],
       "clips": [
         {
-          "origin": "fs-502671",
-          "file": "502671_10785049-hq.mp3",
-          "start": 1,
-          "duration": 3,
-          "crossfade": 0.6,
-          "evenLevel": 1.2,
+          "origin": "fs-483072",
+          "file": "483072_10201334-hq.mp3",
+          "start": 22,
+          "duration": 7,
+          "crossfade": 1.5,
+          "lowpass": 3000,
+          "evenLevel": 2,
           "loopPadding": 0.1
         }
       ]
@@ -6383,15 +6384,15 @@
         "refDistance": 4,
         "maxDistance": 150
       },
-      "description": "Peugeot 308 held at raised revs (a short hold).",
+      "description": "Peugeot 308 held at steady raised revs (a short hold; pitch it with rpm).",
       "tags": ["vehicle", "engine", "car", "rev"],
       "clips": [
         {
           "origin": "fs-522221",
           "file": "522221_9250976-hq.mp3",
-          "start": 32.5,
-          "duration": 3.6,
-          "crossfade": 0.4,
+          "start": 32.85,
+          "duration": 1,
+          "crossfade": 0.2,
           "loopPadding": 0.1
         }
       ]

@@ -147,6 +147,38 @@ export function textGeometry(text, height) {
   g.computeVertexNormals();
   return g;
 }
+/** Width of `textGeometry(text, height)`: four pixel columns a character, less the last gap. */
+export const textWidth = (text, height) =>
+  (Math.max(1, [...String(text)].length * 4 - 1) * height) / 5;
+/**
+ * Lay a legend out inside `maxWidth` by `maxHeight`: one line at `height` when it fits, else broken
+ * at a space into the two lines that letter largest (MASTER over WARN, as push-lights read), shrunk
+ * only as far as the widest line or the stack's height needs. A `\n` in `text` fixes the lines.
+ * Lines sit 1.4 letter heights apart. Returns `{ lines, height }`.
+ */
+export function fitLegend(text, maxWidth, maxHeight, height) {
+  const value = String(text),
+    words = value.split(' ');
+  const options = value.includes('\n')
+    ? [value.split('\n')]
+    : [
+        [value],
+        ...words
+          .slice(1)
+          .map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]),
+      ];
+  let best;
+  for (const lines of options) {
+    const size = Math.min(
+      height,
+      maxHeight / (lines.length * 1.4 - 0.4),
+      ...lines.map((line) => (height * maxWidth) / textWidth(line, height)),
+    );
+    // A tie keeps the earlier layout: one line before two.
+    if (!best || size > best.height * (1 + 1e-9)) best = { lines, height: size };
+  }
+  return best;
+}
 
 /** Common telemetry: the same named readings the ATR and C-17 decks use. */
 function telemetry(engines) {
@@ -850,14 +882,27 @@ export function flightDeck(ctx, style) {
     for (const [cx, cy, text, size = h * 0.07] of spec.labels ?? [])
       label(d, text, [x + cx, y + cy, front], size);
   }
-  /** Annunciator lens: a warning or caution push-light. */
+  /**
+   * Annunciator lens: a warning or caution push-light. The legend stays inside the lens: a long
+   * one breaks into two lines (MASTER over WARN) before it shrinks (`fitLegend`).
+   */
   function lamp(S, x, y, w, h, color, text) {
     const lens =
       { red: m.lensRed, amber: m.lensAmber, green: m.lensGreen, white: m.lensWhite }[color] ??
       m[color];
     S.d.box([w + 0.008, h + 0.008, 0.016], [x, y, -0.006], m.bezel);
     S.d.box([w, h, 0.004], [x, y, -0.015], lens);
-    if (text) label(S.d, text, [x, y, -0.0175], h * 0.3, m.ink);
+    if (!text) return;
+    const fit = fitLegend(text, w * 0.84, h * 0.8, h * 0.3),
+      step = fit.height * 1.4;
+    for (const [i, line] of fit.lines.entries())
+      label(
+        S.d,
+        line,
+        [x, y + ((fit.lines.length - 1) / 2 - i) * step, -0.0175],
+        fit.height,
+        m.ink,
+      );
   }
   /** Flight management keypad: screen, line keys each side, alpha and numeric keys. */
   function cdu(S, name, x, y, w, h, { screenColor = 'green' } = {}) {

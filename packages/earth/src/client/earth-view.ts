@@ -337,6 +337,12 @@ export interface EarthModeOptions {
   /** Fly: the aircraft entity type (default the first flyable type, the P-51D in the stock pack). */
   aircraft?: string;
   /**
+   * Drive or fly: the livery the car, boat or aircraft `setMode` adds wears, a variant id of its
+   * type's `livery` component. An id the type does not carry is ignored (it keeps its own
+   * selection). A parked vehicle taken within reach, or with `board`, keeps the livery it has.
+   */
+  livery?: string;
+  /**
    * Fly: start in the air (default) or parked on the ground with the engine off. `altitude` is
    * meters above the ground (default from the orbit camera, 150-1500 m), `speed` m/s.
    */
@@ -385,8 +391,10 @@ export type EarthVehicleStatus =
        * a boat's in knots): empty until the model has loaded.
        */
       instruments: EarthInstrument[];
+      /** The livery variant it wears, when its type carries liveries (see `setVehicleLivery`). */
+      livery?: string;
     }
-  | ({ kind: 'aircraft' } & EarthFlightStatus);
+  | ({ kind: 'aircraft'; livery?: string } & EarthFlightStatus);
 
 /** The vehicle console (`EarthViewOptions.console`). */
 export interface EarthConsoleOptions {
@@ -1188,6 +1196,12 @@ export interface EarthView {
   setMode(mode: EarthViewMode, options?: EarthModeOptions): boolean;
   /** The car or aircraft the viewer is in, or undefined on foot and in orbit. */
   vehicleStatus(): EarthVehicleStatus | undefined;
+  /**
+   * Repaint the car, boat or aircraft the viewer is in with a variant of its type's `livery`
+   * component (an owned vehicle keeps it, as {@link EarthOwnedVehicles.setLivery}). False on foot,
+   * in orbit, while boarding, or when the type has no such variant.
+   */
+  setVehicleLivery(selected: string): boolean;
   /** Set the mounted aircraft's throttle or collective directly, 0..1 (e.g. an on-screen lever). */
   setThrottle(power: number): void;
   /**
@@ -2863,6 +2877,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const carTypes = content?.types !== undefined ? EarthVehicles.typeIds(content.types) : [];
     const boatTypes = content?.types !== undefined ? EarthVehicles.boatTypeIds(content.types) : [];
     const defaultCar = carTypes.find((id) => /sedan/.test(id)) ?? carTypes[0];
+    /** `setMode`'s livery for a type it adds, when the type carries that variant. */
+    const liveryOption = (type: string, selected: string | undefined): { livery?: string } => {
+      if (selected === undefined) return {};
+      const livery = content?.types?.components(type).livery as LiveryData | undefined;
+      return livery?.variants.some((variant) => variant.id === selected) ? { livery: selected } : {};
+    };
     const compass = (heading: number): number =>
       ((heading % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
 
@@ -3433,6 +3453,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           boatSearchAt = last + 1000;
           const id = vehicles.spawnNear(requested, entry.x, entry.z, Math.PI - entry.heading, {
             radius: 160,
+            ...liveryOption(requested, entry.options.livery),
           });
           if (!id) {
             if (waited > (vehicles.message === 'Water is still loading' ? 60_000 : 12_000))
@@ -3466,12 +3487,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         pending = undefined;
         const kind = typeof entry.options.vehicle === 'string' ? entry.options.vehicle : defaultCar;
         const yaw = road?.yaw ?? Math.PI - entry.heading;
-        const avoid = { avoid: nearLandmark };
+        const paint = kind !== undefined ? liveryOption(kind, entry.options.livery) : {};
+        const avoid = { avoid: nearLandmark, ...paint };
         const id =
           kind === undefined
             ? undefined
             : road !== undefined
-              ? (vehicles.spawn(kind, road.position, yaw) ??
+              ? (vehicles.spawn(kind, road.position, yaw, paint) ??
                 vehicles.spawnNear(kind, road.position[0], road.position[2], yaw, avoid))
               : vehicles.spawnNear(kind, entry.x, entry.z, yaw, avoid);
         if (id === undefined || !vehicles.board(id)) {
@@ -3514,7 +3536,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             ? { airborne: choice.speed !== undefined ? { speed: choice.speed } : {} }
             : {}),
         },
-        { staged: true },
+        { staged: true, ...liveryOption(typeId, entry.options.livery) },
       );
       if (!aircraft.board(id)) {
         aircraft.remove(id);
@@ -6066,16 +6088,39 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         return vehicleConsole;
       },
       setMode,
+      setVehicleLivery(selected) {
+        const current = stack;
+        if (current === undefined || pending !== undefined) return false;
+        const id =
+          mode === 'fly'
+            ? current.aircraft?.mountedId
+            : mode === 'drive'
+              ? current.vehicles?.mountedId
+              : undefined;
+        if (id === undefined) return false;
+        try {
+          // An owned vehicle remembers it through re-anchors (and reports `painted`).
+          if (owned.has(id)) ownedApi.setLivery(id, selected);
+          else if (mode === 'fly') current.aircraft?.setLivery(id, selected);
+          else current.vehicles?.setLivery(id, selected);
+        } catch {
+          // The type carries no such variant (or no livery at all).
+          return false;
+        }
+        return true;
+      },
       vehicleStatus() {
         const current = stack;
         if (current === undefined) return undefined;
         if (mode === 'fly') {
           const flight = current.aircraft?.status();
           if (flight === undefined) return undefined;
+          const livery = current.aircraft?.liveryOf(flight.id);
           return {
             kind: 'aircraft',
             ...flight,
             ...(flybyOf !== undefined && flybyOf === flight.id ? { view: 'flyby' as const } : {}),
+            ...(livery !== undefined ? { livery } : {}),
           };
         }
         if (mode === 'drive' && current.vehicles?.mountedId !== undefined) {
@@ -6107,6 +6152,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               : {}),
             ...(vehicles.snow
               ? { snowDepth: vehicles.snow.depth, stuck: vehicles.snow.stuck }
+              : {}),
+            ...(vehicles.liveryOf(vehicles.mountedId as string) !== undefined
+              ? { livery: vehicles.liveryOf(vehicles.mountedId as string) as string }
               : {}),
             // Its model loaded, the speedometer draws (`mountedInstruments`).
             instruments:

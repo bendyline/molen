@@ -466,6 +466,11 @@ export interface WorldgenBuildingHit {
   tags?: Readonly<Record<string, string>>;
   /** What worldgen argued the building is for (`station`, `mall`, `hotel`…), once generated. */
   use?: string;
+  /**
+   * The land it stands on, as worldgen read the map's land cover for it (`aerodrome`,
+   * `residential`, `commercial`, `industrial`…: its `BuildingRequest.context`), once generated.
+   */
+  land?: string;
   /** Present when a walker can go in: the building's registered interior. */
   interior?: WorldgenBuildingInterior;
 }
@@ -480,6 +485,17 @@ export interface WorldgenBuildingInterior {
   loaded: boolean;
   /** Its doors, world coordinates; empty when it has only open doorways. */
   doors: InteriorSiteDoor[];
+}
+
+/**
+ * What a tile's generation recorded about one mapped building (its base identity, `f:<id>`): the
+ * identities of its pieces with a use or rooms (`f:<id>|poly:1`, `f:<id>|remainder:0`), the use
+ * argued for it and the land it stands on.
+ */
+interface RecordedBuilding {
+  identities?: string[];
+  use?: string;
+  land?: string;
 }
 
 /** What `WorldgenSemanticRenderers.buildingsNear` keeps and how it orders them. */
@@ -708,11 +724,8 @@ export function createWorldgenSemanticRenderers(
     placed: readonly PlacedStructure[];
     /** Its footprints for buildingsNear, indexed on the first query (building-index.ts). */
     index?: TileBuildingIndex;
-    /**
-     * Each mapped building's generated records by its base identity (`f:<id>`): the identities of
-     * its pieces (`f:<id>|poly:1`, `f:<id>|remainder:0`) and the use argued for it.
-     */
-    uses?: ReadonlyMap<string, { identities: string[]; use?: string }>;
+    /** Each mapped building's generated records by its base identity (`f:<id>`). */
+    uses?: ReadonlyMap<string, RecordedBuilding>;
   }
   interface PlacedStructure {
     entry: StructurePlacement;
@@ -1817,22 +1830,23 @@ export function createWorldgenSemanticRenderers(
   }
 
   /**
-   * A tile's generated buildings by base identity: their pieces' identities (for their rooms) and
-   * the use argued for any of them. Only buildings with a use or rooms are kept.
+   * A tile's generated buildings by base identity: their pieces' identities (for their rooms), the
+   * use argued for any of them and the land they stand on. Buildings with none of those are left
+   * out; a piece with neither a use nor rooms adds no identity.
    */
-  function recordUses(
-    output: WorldgenTileOutput,
-  ): ReadonlyMap<string, { identities: string[]; use?: string }> | undefined {
-    let uses: Map<string, { identities: string[]; use?: string }> | undefined;
+  function recordUses(output: WorldgenTileOutput): ReadonlyMap<string, RecordedBuilding> | undefined {
+    let uses: Map<string, RecordedBuilding> | undefined;
     for (const record of output.records) {
       const use = buildingUseOf(record.interiorLabels);
-      if (use === undefined && record.interior === undefined) continue;
+      const roomsOrUse = use !== undefined || record.interior !== undefined;
+      if (!roomsOrUse && record.context === undefined) continue;
       if (!record.identity.startsWith('f:')) continue;
       const base = record.identity.split('|')[0] as string;
       uses ??= new Map();
-      const entry = uses.get(base) ?? { identities: [] };
-      entry.identities.push(record.identity);
+      const entry = uses.get(base) ?? {};
+      if (roomsOrUse) (entry.identities ??= []).push(record.identity);
       if (use !== undefined && entry.use === undefined) entry.use = use;
+      if (record.context !== undefined && entry.land === undefined) entry.land = record.context;
       uses.set(base, entry);
     }
     return uses;
@@ -2577,7 +2591,7 @@ export function createWorldgenSemanticRenderers(
         level: number;
         /** Base identities of its records: its own (`f:<id>`) and its folded parts'. */
         bases?: string[];
-        uses?: ReadonlyMap<string, { identities: string[]; use?: string }>;
+        uses?: ReadonlyMap<string, RecordedBuilding>;
       };
       const hits = new Map<string, Gathered>();
       const boxDistance = (box: readonly [number, number, number, number]): number =>
@@ -2685,7 +2699,8 @@ export function createWorldgenSemanticRenderers(
           });
         }
       }
-      // What worldgen made of each building: its use, and its rooms when a walker can go in.
+      // What worldgen made of each building: its use, its land, and its rooms when a walker can
+      // go in.
       const finished: WorldgenBuildingHit[] = [];
       for (const { level: _level, bases, uses, ...hit } of hits.values()) {
         // Its own records first, then its parts': a parted building's rooms and use are its
@@ -2696,9 +2711,11 @@ export function createWorldgenSemanticRenderers(
         });
         const use = records.find((record) => record.use !== undefined)?.use;
         if (use !== undefined) hit.use = use;
+        const land = records.find((record) => record.land !== undefined)?.land;
+        if (land !== undefined) hit.land = land;
         const identities = [
           ...(bases?.[0] !== undefined ? [bases[0]] : []),
-          ...records.flatMap((record) => record.identities),
+          ...records.flatMap((record) => record.identities ?? []),
         ];
         for (const identity of identities) {
           const site = interiors?.site(identity);

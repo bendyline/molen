@@ -205,6 +205,13 @@ Where signs go and what free-standing ones show, by region: storefront sign form
                     "frame": {
                       "type": "string",
                       "pattern": "^#[0-9a-fA-F]{6}$"
+                    },
+                    "facing": {
+                      "type": "string",
+                      "enum": [
+                        "road",
+                        "traffic"
+                      ]
                     }
                   },
                   "required": [

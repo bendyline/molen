@@ -3,9 +3,11 @@ import { dmath } from '@bendyline/molen-kernel/determinism';
 import {
   isAeroway,
   type TerrainPoiFeature,
+  type TerrainSemanticPoint,
   type TerrainSemanticTile,
   type TerrainTransportationFeature,
   transportKind,
+  transportWidth,
 } from '@bendyline/molen-terrain/kernel';
 import {
   hashString,
@@ -177,6 +179,82 @@ function lampSite(
     arterial: served !== undefined && arterial(served.road),
   };
 }
+/** Furniture used on foot, which never stands in a lane (lamps and trees do stand in medians). */
+const KERBSIDE_FURNITURE = new Set(['bench', 'bicycle_parking', 'charging_station']);
+/** How far past a carriageway's drawn edge (m) moved furniture stands: mid-sidewalk, which is 1.8 m. */
+const KERB_CLEARANCE = 0.9;
+/** The furthest (m) furniture is moved off drawn carriageways; any deeper in is left out. */
+const KERB_SHIFT_LIMIT = 6;
+
+/**
+ * The deepest drawn carriageway around a point (meters in the tile): how far inside its edge plus
+ * KERB_CLEARANCE the point is, and the unit direction out of it. A point on the centre line goes
+ * out to the right of the line's direction.
+ */
+function carriagewayAround(
+  x: number,
+  z: number,
+  tile: TerrainSemanticTile,
+  size: number,
+): { depth: number; nx: number; nz: number } | undefined {
+  let deepest: { depth: number; nx: number; nz: number } | undefined;
+  for (const road of tile.transportation) {
+    // A bridge deck passes over what stands below it.
+    if (road.bridge || road.tunnel || !carriageway(road)) continue;
+    const reach = transportWidth(road) / 2 + KERB_CLEARANCE;
+    for (const line of road.lines)
+      for (let i = 1; i < line.length; i++) {
+        const ax = (line[i - 1] as Vec2)[0] * size,
+          az = (line[i - 1] as Vec2)[1] * size,
+          dx = (line[i] as Vec2)[0] * size - ax,
+          dz = (line[i] as Vec2)[1] * size - az,
+          length = Math.sqrt(dx * dx + dz * dz);
+        if (length === 0) continue;
+        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (length * length)));
+        const ox = x - (ax + t * dx),
+          oz = z - (az + t * dz),
+          distance = Math.sqrt(ox * ox + oz * oz),
+          depth = reach - distance;
+        // A millimetre's tolerance: a point just stepped out stands on the clearance line.
+        if (depth <= 1e-3 || (deepest !== undefined && depth <= deepest.depth)) continue;
+        deepest =
+          distance > 1e-6
+            ? { depth, nx: ox / distance, nz: oz / distance }
+            : { depth, nx: -dz / length, nz: dx / length };
+      }
+  }
+  return deepest;
+}
+
+/**
+ * Where a mapped bench, bike rack or charger stands (tile units), or undefined to leave it out.
+ * The painter draws a road as wide as its class implies when no width or lanes are mapped, often
+ * wider than the road is: San Francisco's Market Street maps each direction as a one-lane bus and
+ * taxi carriageway, drawn 8 m wide, which took in the racks mapped beside it. Furniture inside a
+ * drawn carriageway steps out past the nearer edge, on the side it was mapped on. One deeper in
+ * than KERB_SHIFT_LIMIT, or boxed in by carriageways, is a mapping slip and is left out. A host's
+ * props (map overrides) stand where the host put them, and lamps and trees where they are mapped.
+ */
+function furnitureSite(
+  poi: TerrainPoiFeature,
+  tile: TerrainSemanticTile,
+  size: number,
+): TerrainSemanticPoint | undefined {
+  if (!KERBSIDE_FURNITURE.has(poi.class) || isMapOverrideFeature(poi)) return poi.point;
+  let x = poi.point[0] * size,
+    z = poi.point[1] * size,
+    moved = 0;
+  for (let pass = 0; pass < 4; pass++) {
+    const around = carriagewayAround(x, z, tile, size);
+    if (around === undefined) return moved === 0 ? poi.point : [x / size, z / size];
+    moved += around.depth;
+    if (moved > KERB_SHIFT_LIMIT) return undefined;
+    x += around.nx * around.depth;
+    z += around.nz * around.depth;
+  }
+  return undefined;
+}
+
 /** How far below the finest level a map override's props are still placed. */
 const OVERRIDE_PROP_LEVELS = 1;
 
@@ -205,7 +283,8 @@ export function mappedPropRequests(
     seen.add(identity);
     let model: string | undefined,
       scale: [number, number, number] = [1, 1, 1];
-    let yaw = 0;
+    let yaw = 0,
+      at: [number, number] = [u * geom.size, v * geom.size];
     if (poi.class === 'tree' && trees) {
       const plant = mappedPlant(
         poi,
@@ -254,6 +333,10 @@ export function mappedPropRequests(
         } as Record<string, string>
       )[poi.class];
       if (!model) continue;
+      const site = furnitureSite(poi, tile, geom.size);
+      if (site === undefined) continue;
+      const placed = site === poi.point ? poi : { ...poi, point: site };
+      at = [site[0] * geom.size, site[1] * geom.size];
       if (
         poi.class === 'charging_station' &&
         /tesla|supercharger/i.test(poi.brand ?? poi.name ?? '')
@@ -271,9 +354,9 @@ export function mappedPropRequests(
       }
       if (poi.class === 'bicycle_parking' && poi.capacity !== undefined)
         scale = [Math.max(0.5, Math.min(3, poi.capacity / 6)), 1, 1];
-      yaw = lamp?.yaw ?? heading(poi, tile);
+      yaw = lamp?.yaw ?? heading(placed, tile);
     }
-    if (model) output.push({ identity, model, at: [u * geom.size, v * geom.size], yaw, scale });
+    if (model) output.push({ identity, model, at, yaw, scale });
   }
   return output;
 }
@@ -328,6 +411,7 @@ export function overridePropRequests(
 /**
  * Exclude around mapped crowns (including neighbors' buffered records) before scattering. With
  * `hostOnly`, around a host's (map overrides) alone: the ones a coarser tile still places.
+ * Furniture is excluded where it stands, off the carriageways (see furnitureSite).
  */
 export function mappedPropExclusions(
   tile: TerrainSemanticTile,
@@ -347,16 +431,20 @@ export function mappedPropExclusions(
         ].includes(p.class) &&
         (!hostOnly || isMapOverrideFeature(p)),
     )
-    .map((p) => {
-      const x = p.point[0] * size,
-        z = p.point[1] * size;
-      return {
-        polyline: [
-          [x - 0.01, z],
-          [x + 0.01, z],
-        ],
-        width: p.class === 'tree' ? (p.crownDiameter ?? 4) + 1 : 2,
-        radius: 0,
-      };
+    .flatMap((p): ScatterExclusion[] => {
+      const site = furnitureSite(p, tile, size);
+      if (site === undefined) return [];
+      const x = site[0] * size,
+        z = site[1] * size;
+      return [
+        {
+          polyline: [
+            [x - 0.01, z],
+            [x + 0.01, z],
+          ],
+          width: p.class === 'tree' ? (p.crownDiameter ?? 4) + 1 : 2,
+          radius: 0,
+        },
+      ];
     });
 }

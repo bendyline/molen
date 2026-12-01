@@ -1293,7 +1293,7 @@ const PROFILES = {
   // own whine; a generated one on top made them sound like jets (owner, 2026-11-27).
   'aircraft.prop.turboprop': {
     description:
-      'A light turboprop, single or twin (a Twin Commander recording, Garrett TPE331, also stands in for PT6 aircraft).',
+      "A light turboprop, single or twin (a Pilatus PC-6 recording, Pratt & Whitney Canada PT6A; also stands in for the OV-10's T76).",
     start: 'aircraft.start.turbine',
     maxDistance: 4000,
     ...propeller({

@@ -83,6 +83,7 @@ import { OBB } from 'three/addons/math/OBB.js';
 import type { EarthBerthState, EarthMooredBoat } from './harbors';
 import { Livery, selectLivery, tintLivery } from './liveries';
 import { EarthMapScreen, type EarthMovingMap } from './moving-map';
+import { gradedSupport } from './pavement-edges';
 import { EARTH_WATER_CONDITIONS, EarthWater, shownUnder } from './water';
 
 const PLAYER = 'world-player';
@@ -877,7 +878,18 @@ export class EarthVehicles {
       }
       if (!raised) break;
     }
-    return height;
+    // Beside the open edge of a higher draped surface (a street beside a lawn, a taxiway beside
+    // the grass), the ground rises to it at a grade instead of meeting it as a ledge.
+    const east = this.sampleHeight(x + 1, z);
+    const south = this.sampleHeight(x, z + 1);
+    return gradedSupport(
+      this.collision.octree,
+      x - this.collision.origin.x,
+      z - this.collision.origin.z,
+      height,
+      top,
+      [east === undefined ? 0 : east - ground, south === undefined ? 0 : south - ground],
+    );
   }
   private vehicleBox(
     pos: [number, number, number],
@@ -1955,6 +1967,10 @@ export class EarthVehicles {
     );
     this.world.set(id, Livery, data);
     this.active.get(id)?.setLivery(data);
+  }
+  /** The livery variant `id` wears, when its type carries liveries. */
+  liveryOf(id: string): string | undefined {
+    return this.world.get(id, Livery)?.selected;
   }
 
   /** Repaint a car's `paintMaterial` (its `vehicle.color`): the loaded model now, later loads too. */

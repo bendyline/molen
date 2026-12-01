@@ -2180,10 +2180,24 @@ describe('map overrides in the worldgen renderers', () => {
       tier: 0,
       // A use the adapter argued, ahead of a business inside it.
       interiorLabels: ['station', 'cafe'],
+      context: 'railway',
+    };
+    // The shed: no use and no rooms, only the land it stands on.
+    const { interiorLabels: _labels, ...plain } = record;
+    const shedRecord = {
+      ...plain,
+      identity: 'f:shed',
+      area: 100,
+      centroid: [75, 25] as [number, number],
+      bounds: [70, 20, 80, 30] as [number, number, number, number],
+      context: 'aerodrome',
     };
     const renderers = createWorldgenSemanticRenderers(pack, {
       roads: { renderTransportation: false },
-      generator: { generate: async () => ({ ...output(), records: [record] }), dispose() {} },
+      generator: {
+        generate: async () => ({ ...output(), records: [record, shedRecord] }),
+        dispose() {},
+      },
     });
     const tile = {
       ...createEmptyTerrainSemanticTile(),
@@ -2222,7 +2236,13 @@ describe('map overrides in the worldgen renderers', () => {
   it('reports what a building is for, its area and its public tags', async () => {
     const t = await station();
     const [hall] = t.renderers.buildingsNear(40, 35, 5);
-    expect(hall).toMatchObject({ id: 'hall', name: 'Central', use: 'station', distance: 0 });
+    expect(hall).toMatchObject({
+      id: 'hall',
+      name: 'Central',
+      use: 'station',
+      land: 'railway',
+      distance: 0,
+    });
     expect(hall?.area).toBeCloseTo(1200, 6);
     // molen's own tags stay inside.
     expect(hall?.tags).toEqual({ building: 'train_station' });
@@ -2232,6 +2252,10 @@ describe('map overrides in the worldgen renderers', () => {
     const [shed] = t.renderers.buildingsNear(75, 25, 1);
     expect(shed?.use).toBeUndefined();
     expect(shed?.interior).toBeUndefined();
+    // Its land is reported all the same: a host can tell an airside shed from one in town.
+    expect(shed?.land).toBe('aerodrome');
+    // The block was not generated here: nothing says what land it is on.
+    expect(t.renderers.buildingsNear(105, 105, 1)[0]?.land).toBeUndefined();
     // Inside the courtyard is beside the block, not in it.
     expect(t.renderers.buildingsNear(120, 120, 15)[0]?.distance).toBeCloseTo(10, 6);
     expect(t.renderers.interiorAt([40, 1, 35])).toBeUndefined();

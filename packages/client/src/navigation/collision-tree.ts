@@ -40,6 +40,23 @@ export class CollisionTree extends Octree {
     this.triangles = [];
     return this;
   }
+
+  /**
+   * Visit every triangle in a leaf whose bounds meet `box`, each once: the tree stores each
+   * triangle once, so nothing is gathered or searched for duplicates, as Octree's
+   * `getSphereTriangles` does for every triangle it adds. The visitor sees whole leaves and does
+   * its own exact test. A vehicle's ground queries ask this hundreds of times a second.
+   */
+  forEachTriangleIn(box: THREE.Box3, visit: (triangle: THREE.Triangle) => void): void {
+    // Before `build`, the triangles have not been partitioned yet.
+    for (const triangle of this.triangles) visit(triangle);
+    const walk = (node: Octree): void => {
+      if (node.box !== undefined && !node.box.intersectsBox(box)) return;
+      for (const triangle of node.triangles) visit(triangle);
+      for (const child of node.subTrees) walk(child);
+    };
+    for (const child of this.subTrees) walk(child);
+  }
 }
 
 interface Entries {

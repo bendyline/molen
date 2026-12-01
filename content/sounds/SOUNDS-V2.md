@@ -64,6 +64,17 @@ after it passed overhead (Freesound 315660, CC0). Both mixes now peak at the pro
 are cut where the propeller tone holds its pitch, and the new `evenLevel` recipe option evens
 out their rise or fall. Commons, the NPS sound gallery and DVIDS had no usable turboprop audio.
 
+The fifth report (2026-11-30: the Caravan's outside engine "has a really bad loop") was that light
+turboprop loop: 3 s of the Twin Commander pass-by. Each period the propeller band (60–300 Hz) rose
+11 dB and the hiss above 1.5 kHz 18 dB, then fell back at the seam, a pulse every 3 s (4 s at idle
+pitch). `drift.mjs` read it as steady (1.9 dB, 62 cents): its half-second points against the first
+second see the broadband sum, which moved 7 dB at most, and miss bands swelling in turn. No window
+of that 15 s recording holds still for longer. Light turboprops now play a Pilatus PC-6 (PT6A, the
+Caravan's engine family) taxiing toward the microphone at Gap-Tallard (Freesound 483072, CC0),
+cut to 7 s on its approach: blade-pass 89 Hz with clean harmonics, each band within 4–6 dB across
+the loop, as steady as the outside Cessna. Its PT6 whine at 6.09 kHz stood 8 dB under the drone,
+so the new `lowpass` recipe option (3 kHz) sets it about 18 dB down.
+
 **Phase 0** went into Phase 4: the catalog replaced the region boxes instead of patching them.
 The fallback regions (packs without a catalog) were corrected for Hawaii, Florida, the US–Mexico
 border and the Middle East. The atlas is `packages/earth/test/audio-atlas.ts` (`listen(place,
@@ -126,9 +137,9 @@ Still open:
   `aircraft.heli.medium` (centroid 412 cents, 4.2 dB) needs a new recording;
   `aircraft.heli.twoblade` still swells 2.5 dB and `aircraft.turboprop.large` (ATR) wanders
   3.5 dB, as a plane 300 m up does.
-- The light turboprop loop is only 3 s (the steady part of a short take-off recording), and it
-  is a TPE331 standing in for the PT6 aircraft. A steady close recording of a PT6 turboprop (a
-  run-up, or a King Air, Caravan or PC-12 holding power) would replace it.
+- The light turboprop is now a PT6 taxiing, not holding power: a run-up or a King Air, Caravan
+  or PC-12 at cruise power, heard from outside, would still be closer. `drift.mjs` should also
+  measure each band's envelope across the loop (it missed the 3 s Twin Commander pulse).
 - The Qualla Audio menu needs the same World and Vehicles sliders; the touch console has no horn.
 - The pack grew from 50 MB; splitting it into core, music and regional world packs is not done.
 - Golden suites and the full unit run were not run for this.

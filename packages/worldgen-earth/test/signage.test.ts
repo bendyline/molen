@@ -196,6 +196,39 @@ describe('roadside boards', () => {
     }
   });
 
+  it('turns a board to the traffic, or square to the road, as its kind stands', () => {
+    // The strip's road runs along +x. A board facing traffic stands across it, its first face
+    // turned toward the road on whichever side it stands; one facing the road stands square to it.
+    const stood = (facing: 'road' | 'traffic') => {
+      const custom = structuredClone(profile('north_american'));
+      for (const kind of custom.roadside?.boards ?? []) kind.facing = facing;
+      return (
+        semanticTileToBatch(strip(), geom, {
+          pack,
+          places: {
+            ...places,
+            signage: { ...signage, at: () => ({ id: 'north_american', profile: custom }) },
+          },
+        }).boards ?? []
+      ).filter((board) => board.identity.startsWith('board:north_american:'));
+    };
+    const across = stood('traffic');
+    expect(across.length).toBeGreaterThan(0);
+    for (const board of across) {
+      expect(Math.abs(Math.sin(board.yaw))).toBeGreaterThan(0.9);
+      expect(Math.cos(board.yaw) * (500 - board.at[1])).toBeGreaterThan(0);
+    }
+    const square = stood('road');
+    expect(square.length).toBeGreaterThan(0);
+    for (const board of square) expect(Math.abs(Math.cos(board.yaw))).toBeCloseTo(1, 6);
+    // The region's own boards stand to the traffic.
+    expect(
+      boards('north_american').filter((board) =>
+        board.identity.startsWith('board:north_american:'),
+      ),
+    ).toEqual(across);
+  });
+
   it('stands none where the law has none, and none without names on signs', () => {
     for (const id of ['no_billboards', 'kyoto', 'clean_city', 'hong_kong'])
       expect(boards(id).filter((board) => board.identity.startsWith('board:'))).toEqual([]);

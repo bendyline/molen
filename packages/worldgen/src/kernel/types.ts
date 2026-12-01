@@ -555,6 +555,11 @@ export interface BuildingRecord {
    * the building is for, as the adapter argued it, for a host that asks what stands where.
    */
   interiorLabels?: string[];
+  /**
+   * The request's surrounding label (`BuildingRequest.context`): the land the building stands
+   * on, for a host that asks what stands where.
+   */
+  context?: string;
 }
 
 export interface WorldgenStats {

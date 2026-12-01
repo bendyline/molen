@@ -42,6 +42,12 @@ export interface EarthBuildingHit {
    * nothing argued for one.
    */
   use?: string;
+  /**
+   * The land the generated building stands on, as worldgen read the map's land cover for it
+   * (`aerodrome`, `residential`, `commercial`, `industrial`, `retail`…): absent until its tile's
+   * buildings are generated, and where no land use is mapped around it.
+   */
+  land?: string;
   /** Present only when a walker can go in: the building's rooms (see the Building interiors guide). */
   interior?: EarthBuildingInterior;
 }

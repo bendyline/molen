@@ -81,7 +81,12 @@ import {
   type LiveryData,
   type VehicleSpec,
 } from '@bendyline/molen-schema';
-import { sampleAirportPavement } from '@bendyline/molen-terrain/client';
+import {
+  AIRPORT_SHOULDER_GRADE,
+  type AirportShoulder,
+  sampleAirportPavement,
+  sampleAirportSupport,
+} from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { OBB } from 'three/addons/math/OBB.js';
 import { Livery, selectLivery } from './liveries';
@@ -98,6 +103,8 @@ const PRESENT_MODELS = 12;
 const WRECK_EXIT_SPEED = 5;
 /** Throttle/collective travel per second at full lever input. */
 const POWER_RATE = 0.22;
+/** Height (m) above the terrain beyond which a wheel is flying, and pavement shoulders are not read. */
+const SHOULDER_CLEARANCE = 2;
 
 /** Height (m) above the ground beyond which no car can touch an airframe's collision probes. */
 const CAR_CLEARANCE = 8;
@@ -448,12 +455,25 @@ export class EarthAircraft {
     });
   }
 
-  /** Airport pavement is drawn about half a metre above the terrain: aircraft stand on top of it. */
+  /** The terrain beside airport pavement, for how its shoulders slope (`sampleAirportSupport`). */
+  private readonly shoulder: AirportShoulder = {
+    grade: AIRPORT_SHOULDER_GRADE,
+    ground: (x, z) => this.sampleHeight(x, z),
+  };
+
+  /**
+   * Airport pavement is drawn about half a metre above the terrain: aircraft stand on top of it,
+   * and beside it the ground rises to its edge over a few meters instead of meeting it as a ledge
+   * (`sampleAirportSupport`). A wheel well above the ground (flying) has no shoulder to ride.
+   */
   private support(x: number, z: number, y?: number): number | undefined {
     const ground = this.sampleHeight(x, z, y);
-    return ground === undefined
-      ? undefined
-      : (sampleAirportPavement(this.root, x, z, ground) ?? ground);
+    if (ground === undefined) return undefined;
+    const pavement =
+      y !== undefined && y > ground + SHOULDER_CLEARANCE
+        ? sampleAirportPavement(this.root, x, z, ground)
+        : sampleAirportSupport(this.root, x, z, ground, this.shoulder);
+    return pavement ?? ground;
   }
 
   /**
@@ -778,6 +798,11 @@ export class EarthAircraft {
     const data = selectLivery(this.world.get(id, Livery), selected);
     this.world.set(id, Livery, data);
     this.visuals.get(id)?.setLivery(data);
+  }
+
+  /** The livery variant `id` wears, when its type carries liveries. */
+  liveryOf(id: string): string | undefined {
+    return this.world.get(id, Livery)?.selected;
   }
 
   /** Put the pilot in `id`'s seat, wherever the pilot is. False when it is occupied. */

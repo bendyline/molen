@@ -45,9 +45,9 @@ after adding vehicle or aircraft types; `--list` prints each type's family. Seve
 in for aircraft no CC0 recording exists of: the Black Hawk and the Chinook are medium and
 two-blade helicopter recordings pitched down, the Osprey a large turboprop (no rotor yet), and
 jets are a recorded idle, thrust or afterburner under generated whine and roar. Light turboprops
-(the PT6 singles and twins and the OV-10) share a Twin Commander recording, whose Garrett TPE331
-descends from the OV-10's T76; large ones (ATR 72, Q400, C-130J, A400M) an ATR 72. Turboprops
-carry no generated whine: on top of a recording it made them sound like jets.
+(the PT6 singles and twins and the OV-10) share a Pilatus PC-6 recording, a PT6A heard from
+outside; large ones (ATR 72, Q400, C-130J, A400M) an ATR 72. Turboprops carry no generated whine:
+on top of a recording it made them sound like jets.
 
 ## Generated sounds
 
@@ -155,6 +155,8 @@ recordings include a verified CC0 license URL/date and a SHA-256 source hash; fe
 changed bytes. `downloadBytes` pins only the leading preview bytes needed by the trim, keeping
 long field recordings small. Raw sources stay in the ignored `.cache/` directory.
 
+Per-clip `lowpass` (Hz, 12 dB per octave) rolls off a close recording's top, such as a turbine's
+whine over its propeller drone.
 Per-clip `highpass` removes low-frequency wind/traffic before normalization; it does not remove
 every background sound. Downloaded originals stay in the ignored `.cache/` directory.
 

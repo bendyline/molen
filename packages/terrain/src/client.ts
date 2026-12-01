@@ -1,4 +1,9 @@
-export { sampleAirportPavement } from './airport-surfaces';
+export {
+  AIRPORT_SHOULDER_GRADE,
+  type AirportShoulder,
+  sampleAirportPavement,
+  sampleAirportSupport,
+} from './airport-surfaces';
 export {
   markTerrainGroundSurface,
   markTerrainGroundSurfaceKind,

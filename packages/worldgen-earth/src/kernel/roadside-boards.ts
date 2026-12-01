@@ -156,11 +156,6 @@ export interface RoadsideBoardsInput {
   stats?: Record<string, number>;
 }
 
-/** Whether a kind of board is a fast road's (it stands by motorways and trunk roads only). */
-function kindOf(spec: SignageBoardKind): 'fast' | 'town' {
-  return spec.roads.every((road) => road === 'motorway' || road === 'trunk') ? 'fast' : 'town';
-}
-
 /** The tile's free-standing signs (see the module comment), in identity order. */
 export function roadsideBoards(input: RoadsideBoardsInput): BoardRequest[] {
   const { tile, geom, buildings, signage, glyphs } = input;
@@ -352,11 +347,13 @@ export function roadsideBoards(input: RoadsideBoardsInput): BoardRequest[] {
     const nx = -dz,
       nz = dx;
     const toward = -side;
-    // How it stands to the road: a big board on a mast or legs by a fast road looks back along
-    // it at the traffic coming, turned a little toward it; a poster board by a town street faces
-    // the street; a street panel stands across the pavement, a face to each way along it.
-    const along = spec.mount === 'stand' || (spec.mount === 'pole' && kindOf(spec) === 'fast');
-    const turn = spec.mount === 'stand' ? 0 : TOE;
+    // How it stands to the road (the kind's `facing`): across it, a face looking back along it at
+    // the traffic coming each way, turned a little toward it; square to it, one face to the road;
+    // or, a street panel, across the pavement with a face to each way along it.
+    const facing =
+      spec.facing ?? (spec.mount === 'pole' ? 'traffic' : spec.mount === 'posts' ? 'road' : null);
+    const along = facing !== 'road';
+    const turn = facing === 'traffic' ? TOE : 0;
     const fx = along ? -dx * dmath.cos(turn) + nx * toward * dmath.sin(turn) : nx * toward,
       fz = along ? -dz * dmath.cos(turn) + nz * toward * dmath.sin(turn) : nz * toward;
     const yaw = dmath.atan2(fx, fz);

@@ -397,6 +397,7 @@ export function generateBuilding(
   };
   if (input.request.interiorLabels?.length)
     record.interiorLabels = [...input.request.interiorLabels];
+  if (input.request.context) record.context = input.request.context;
   if (recipe.box) {
     record.roof = 'box';
     // A stand-in shows the building's mean colors, glass and textures included: the wall tint

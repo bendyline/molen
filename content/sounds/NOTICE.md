@@ -241,5 +241,5 @@ loudness-normalized and re-encoded as MP3 by `tools/build.mjs`.
 | [Bicycle tires rolling on pavement](tools/synth.mjs) | Molen contributors | molen | `vehicle.bicycle.tire` |
 | [hawk jets.wav](https://freesound.org/people/Vax6131/sounds/105222/) | Vax6131 | freesound | `aircraft.turbofan.thrust` |
 | [DR0000_0029.mp3](https://freesound.org/people/drewkelly/sounds/127095/) | drewkelly | freesound | `aircraft.piston.flat` |
-| [Turbo Commander 690 Takeoff L to R](https://freesound.org/people/highflyer500/sounds/502671/) | highflyer500 | freesound | `aircraft.turboprop` |
 | [ATR 72 (AT72) plane flyby at 300 m altitude landing towards airport](https://freesound.org/people/Hoscalegeek/sounds/315660/) | Hoscalegeek | freesound | `aircraft.turboprop.large` |
+| [Skydive plane Pilatus PC6](https://freesound.org/people/Astounded/sounds/483072/) | Astounded | freesound | `aircraft.turboprop` |

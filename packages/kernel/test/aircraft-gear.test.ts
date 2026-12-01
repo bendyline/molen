@@ -531,3 +531,57 @@ describe('strut travel', () => {
     for (const leg of travel(parked)) expect(Math.abs(leg)).toBeLessThan(0.002);
   });
 });
+
+describe('off the pavement and back', () => {
+  // Taxiing off half a metre of pavement onto the grass and back onto it at z = 60, the way a
+  // host reports an edge: sheer, or with the ground beside it rising to it at 8 cm a meter
+  // (molen-terrain's AIRPORT_SHOULDER_GRADE).
+  const edges = (grade: number | undefined): AircraftEnvironment => {
+    const side = (s: number): number =>
+      grade === undefined ? (s > 0 ? 0.48 : 0) : Math.max(0, Math.min(0.48, 0.48 + s * grade));
+    return { groundHeight: (_x, z) => (z < 45 ? side(30 - z) : side(z - 60)) };
+  };
+  const taxi = (spec: AircraftSpec, speed: number, env: AircraftEnvironment) => {
+    let airborne = 0;
+    let climb = 0;
+    const end = fly(
+      spec,
+      90 / speed,
+      (state) => ({
+        ...running,
+        brake: state.velocity[2] > speed * 1.05,
+        power: state.velocity[2] < speed ? 0.35 : 0,
+      }),
+      {
+        transform: { pos: [0, 0.48, 0], rot: [0, 0, 0, 1] },
+        state: { ...initialAircraftState(), velocity: [0, 0, speed], gearPosition: 1 },
+      },
+      env,
+      (flight) => {
+        climb = Math.max(climb, flight.state.velocity[1]);
+        if (sum(loads(flight)) <= 0) airborne++;
+      },
+    );
+    return { airborne, climb, end };
+  };
+  const a320 = molenAircraft('molen.entities.aircraft.airbus_a320neo').spec;
+
+  it('keeps its wheels on the ground over a graded edge at taxiing speeds', () => {
+    for (const spec of [a320, airliner, cessna])
+      for (const speed of [2.5, 5.1, 10]) {
+        const run = taxi(spec, speed, edges(0.08));
+        // Felt (the struts take the rise), never thrown off them.
+        expect(run.airborne).toBe(0);
+        expect(run.climb).toBeLessThan(1.2);
+        expect(run.end.transform.pos[2]).toBeGreaterThan(85);
+        expect(run.end.transform.pos[1]).toBeCloseTo(0.48, 1);
+      }
+  });
+
+  it('is thrown into the air by the same edge met as a ledge', () => {
+    // What an airliner at 10 kt did at every taxiway edge before the host graded them.
+    const run = taxi(a320, 5.1, edges(undefined));
+    expect(run.airborne).toBeGreaterThan(20);
+    expect(run.climb).toBeGreaterThan(3);
+  });
+});
