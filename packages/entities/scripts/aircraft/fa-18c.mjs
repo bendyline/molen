@@ -3,7 +3,7 @@
  */
 
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { cockpitBulkhead } from './cockpit-fit.mjs';
+import { cockpitBulkhead, windscreenHood } from './cockpit-fit.mjs';
 import { leverGeometry, pedalGeometry, stickGeometry } from './cockpit-parts.mjs';
 import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
@@ -903,6 +903,28 @@ function fa18Cockpit(root, m) {
       [0, 1, 0],
     );
   }
+  // Glareshield hood over the whole windscreen floor (cockpit-fit windscreenHood). From the seat
+  // the real hood edge is flat and the outside shows straight beyond it (VFA-151 catapult
+  // photograph, US Navy); from ahead its black top fills the windscreen to the sill (US Navy
+  // head-on photograph). The FO-5 brow alone stood 6° below the windscreen tip, so the sill rails
+  // met in a V ahead of the HUD over the nose deck and the open cockpit cut-out. The crest hides
+  // the tip from the eye with 6 cm of head room; the hood then falls away unseen to the glass.
+  windscreenHood(
+    d,
+    canopy,
+    [
+      [6.65, 2.7],
+      [6.75, 2.755],
+      [6.85, 2.8],
+      [7, 2.775],
+      [7.15, 2.735],
+      [7.3, 2.69],
+      [7.42, 2.65],
+      [7.5, 2.625],
+    ],
+    black,
+    { brow: edge.slice(1, 11).map((p) => at(...p)), deck: canopy[1][2] + 0.006 },
+  );
   const display = (u, v, w, h, label, hole = false) => {
     sheet(
       d,

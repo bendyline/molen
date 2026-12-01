@@ -219,6 +219,8 @@ export interface MountableData extends JsonObject {
   exits: [number, number, number][];
   entries?: [number, number, number][];
   reach: number;
+  /** What a player boards, as a prompt names it ("Ferris wheel"); rides in dioramas carry one. */
+  title?: string;
 }
 export interface MountedData extends JsonObject {
   vehicle: string;

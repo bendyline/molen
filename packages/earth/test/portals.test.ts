@@ -1,9 +1,11 @@
 import { WalkCollision, WalkController } from '@bendyline/molen-client/navigation';
 import type { WorldgenStructureFrame } from '@bendyline/molen-worldgen-earth/client';
 import type { StructurePlacement } from '@bendyline/molen-worldgen-earth/kernel';
+import { structurePortalIssues } from '@bendyline/molen-worldgen-earth/kernel';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import {
+  createPortalCab,
   createPortalFloor,
   type EarthPortalScene,
   EarthPortals,
@@ -427,5 +429,121 @@ describe('earth portals', () => {
     portals.bind(undefined);
     expect(root.getObjectByName('portal-floor:test.tower/deck')).toBeUndefined();
     expect(portals.reach(walker.feet)).toBeUndefined();
+  });
+});
+
+describe('cab rides', () => {
+  const withCar = (seconds = 4): StructurePlacement['portals'] => [
+    {
+      ...(elevator?.[0] as NonNullable<StructurePlacement['portals']>[number]),
+      car: {
+        path: [
+          [14, 0, 0],
+          [8, DECK, 0],
+        ],
+        facing: [1, 0],
+        seconds,
+      },
+    },
+  ];
+
+  /** Step a trip at 30 Hz until it leaves the ride phase, keeping each ride frame. */
+  function ride(portals: EarthPortals, walker: WalkController, limit = 10) {
+    const frames: Extract<ReturnType<EarthPortals['update']>, { kind: 'ride' }>[] = [];
+    for (let t = 0; t < limit && portals.transit?.phase === 'ride'; t += 1 / 30) {
+      const frame = portals.update(1 / 30, walker);
+      if (frame?.kind === 'ride') frames.push(frame);
+    }
+    return frames;
+  }
+
+  it('rides the cab up in view, from outside and then inside, and arrives on the deck', () => {
+    const t = tower(withCar());
+    const changes: string[] = [];
+    const portals = new EarthPortals({
+      onTransit: (transit, outcome) =>
+        changes.push(
+          transit ? `${transit.phase}${transit.shot ? `:${transit.shot}` : ''}` : `end:${outcome}`,
+        ),
+    });
+    portals.bind(t.scene);
+    const [bx, , bz] = portalModelToWorld(t.frame, [14, 0, 0]);
+    const walker = standing(bx, bz);
+    expect(portals.use(walker.feet)).toBe(true);
+    expect(portals.transit).toMatchObject({ phase: 'ride', shot: 'outside' });
+    // The landmark is held at street detail for the ride, and the cab stands at the base.
+    expect(t.pins).toEqual(['test.structure.tower']);
+    const cab = t.root.getObjectByName('portal-cab');
+    expect(cab?.position.y).toBeCloseTo(0, 5);
+    const frames = ride(portals, walker);
+    const shots = frames.map((frame) => frame.shot).filter((shot, i, all) => shot !== all[i - 1]);
+    expect(shots).toEqual(['outside', 'inside']);
+    // Each shot starts with a cut; outside, the camera looks at the cab as it climbs.
+    expect(frames.filter((frame) => frame.cut)).toHaveLength(2);
+    const outside = frames.filter((frame) => frame.shot === 'outside');
+    expect(outside.at(-1)?.lookAt[1] ?? 0).toBeGreaterThan(outside[0]?.lookAt[1] ?? 0);
+    // Inside, the eyes ride the cab, facing its front (model +X, turned by the heading).
+    const inside = frames.filter((frame) => frame.shot === 'inside');
+    expect(inside.at(-1)?.position[1] ?? 0).toBeGreaterThan(DECK - 1);
+    expect(Math.cos((inside[0]?.yaw ?? 0) - -HEADING)).toBeCloseTo(1, 5);
+    // The walker never moved during the ride.
+    expect(walker.feet.y).toBeCloseTo(0, 1);
+    run(portals, walker, 3);
+    expect(walker.feet.y).toBeCloseTo(DECK, 1);
+    expect(t.root.getObjectByName('portal-cab')).toBeUndefined();
+    expect(changes).toEqual(['ride:outside', 'ride:inside', 'out', 'wait', 'in', 'end:arrived']);
+  });
+
+  it('rides down from inside first, and skips the rest of a ride', () => {
+    const t = tower(withCar(30));
+    const portals = new EarthPortals();
+    portals.bind(t.scene);
+    const [dx, , dz] = portalModelToWorld(t.frame, [8, DECK, 0]);
+    const walker = standing(dx, dz, DECK);
+    run(portals, walker, 0.2);
+    expect(portals.use(walker.feet)).toBe(true);
+    const first = portals.update(1 / 30, walker);
+    expect(first).toMatchObject({ kind: 'ride', shot: 'inside', cut: true });
+    expect(portals.skip()).toBe(true);
+    expect(portals.transit?.phase).toBe('out');
+    expect(portals.skip()).toBe(false);
+    run(portals, walker, 3);
+    expect(walker.feet.y).toBeCloseTo(0, 1);
+    expect(t.root.getObjectByName('portal-cab')).toBeUndefined();
+  });
+
+  it('builds a cab that is not walk collision, glazed but for its back', () => {
+    const cab = createPortalCab({ size: [2, 3, 2] });
+    let meshes = 0;
+    cab.traverse((object) => {
+      if ((object as THREE.Mesh).isMesh) {
+        meshes++;
+        expect(object.userData.walkIgnore).toBe(true);
+      }
+    });
+    expect(meshes).toBeGreaterThan(6);
+    const box = new THREE.Box3().setFromObject(cab);
+    expect(box.min.y).toBeCloseTo(0, 5);
+    expect(box.max.y).toBeCloseTo(3, 5);
+  });
+
+  it('refuses a cab on anything but an elevator, or with a path that does not match its stops', () => {
+    const door = [
+      {
+        ...(withCar()?.[0] as NonNullable<StructurePlacement['portals']>[number]),
+        kind: 'door' as const,
+      },
+    ];
+    expect(structurePortalIssues(door)).toContain('portals.0.car: only an elevator has a cab');
+    const short = [
+      {
+        ...(withCar()?.[0] as NonNullable<StructurePlacement['portals']>[number]),
+        car: { path: [[0, 0, 0]] as [number, number, number][] },
+      },
+    ];
+    expect(structurePortalIssues(short)).toContain(
+      'portals.0.car.path: path needs one [x, y, z] per stop, in stop order',
+    );
+    expect(structurePortalIssues(withCar())).toEqual([]);
   });
 });

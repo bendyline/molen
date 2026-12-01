@@ -4,9 +4,12 @@ import {
   type DioramaDefinition,
   DioramaDirector,
   type DioramaLoader,
+  type DioramaMount,
+  type DioramaPose,
   type DioramaStatus,
 } from '@bendyline/molen-dioramas/client';
 import type { JsonObject, Vec3 } from '@bendyline/molen-schema';
+import type { WorldgenStructureFrame } from '@bendyline/molen-worldgen-earth/client';
 import type * as THREE from 'three';
 import type { EarthContent } from './content';
 
@@ -180,6 +183,32 @@ export class EarthDioramaDirector implements EarthDioramas {
   retry(id: string): void {
     this.director?.retry(id);
   }
+
+  /** Scenes that are playing now (stepped, not held): where a rider may board. */
+  playing(): string[] {
+    const director = this.director;
+    if (!director) return [];
+    return [...this.specs.keys()].filter((id) => director.status(id) === 'playing');
+  }
+  /** A playing or held scene's mounts, in the scene's own frame (see `DioramaMount`). */
+  mounts(id: string): readonly DioramaMount[] {
+    return this.director?.mounts(id) ?? [];
+  }
+  /** Where an entity of a loaded scene is drawn this frame, in the view's world frame. */
+  pose(id: string, entity: string): DioramaPose | undefined {
+    return this.director?.pose(id, entity);
+  }
+  /**
+   * Keep a scene playing while a rider is aboard (`DioramaDirector.pin`). A pin is the current
+   * frame's: a re-anchor rebuilds the scenes from their seeds, and the pin goes with them.
+   */
+  pin(id: string): () => void {
+    return this.director?.pin(id) ?? (() => undefined);
+  }
+  /** The streamed root the scenes hang from now (a new one means they were rebuilt). */
+  get frameRoot(): THREE.Object3D | undefined {
+    return this.root;
+  }
   scenes(): readonly string[] {
     const content = this.options.content;
     if (content === undefined) return [];
@@ -292,5 +321,111 @@ export class EarthDioramaDirector implements EarthDioramas {
     this.director?.dispose();
     this.specs.clear();
     this.anchors.clear();
+  }
+}
+
+/** Metres round the viewer searched for landmarks that carry a scene. */
+const LANDMARK_SEARCH = 1500;
+/** A landmark's scene is let go once its landmark has not been seen for this long, ms. */
+const LANDMARK_FORGET_MS = 5000;
+
+/** What `EarthLandmarkScenes.update` reads of the current frame. */
+export interface EarthLandmarkFrame {
+  /** The scenery the landmarks belong to: a new one (a re-anchor) starts again. */
+  stack: object | undefined;
+  now: number;
+  /** Where the viewer is, world units. */
+  position: readonly [number, number, number];
+  /** Placed landmarks near a point (the worldgen renderers' `structureFrames`). */
+  frames?: (
+    x: number,
+    z: number,
+    radius: number,
+  ) => readonly Pick<WorldgenStructureFrame, 'entry' | 'position' | 'heading'>[];
+  toGeo: (x: number, z: number) => { latitude: number; longitude: number };
+  /** Stop drawing a landmark, or draw it again (`setStructureHidden`). */
+  setHidden?: (id: string, hidden: boolean) => void;
+}
+
+/**
+ * Scenes that play in placed landmarks' places (`StructurePlacement.scene`): each is a diorama
+ * (`landmark:<placement id>`) in the model's frame, and the model is hidden while it is drawn, so
+ * a wheel's turning stand-in replaces it near the viewer. Call `update` every frame, after the
+ * scenes have stepped: the swap happens in the frame the scene appears or goes.
+ */
+export class EarthLandmarkScenes {
+  private readonly bound = new Map<
+    string,
+    { placement: string; seenAt: number; hidden: boolean }
+  >();
+  private stack: object | undefined;
+  private setHidden: ((id: string, hidden: boolean) => void) | undefined;
+  private searchedAt = Number.NEGATIVE_INFINITY;
+
+  constructor(private readonly dioramas: Pick<EarthDioramas, 'add' | 'remove' | 'status'>) {}
+
+  update(frame: EarthLandmarkFrame): void {
+    if (frame.stack !== this.stack) {
+      this.reset();
+      this.stack = frame.stack;
+    }
+    this.setHidden = frame.setHidden;
+    if (frame.frames !== undefined && frame.now - this.searchedAt >= 250) {
+      this.searchedAt = frame.now;
+      for (const found of frame.frames(frame.position[0], frame.position[2], LANDMARK_SEARCH)) {
+        const scene = found.entry.scene;
+        if (scene === undefined) continue;
+        const id = `landmark:${found.entry.id}`;
+        const known = this.bound.get(id);
+        if (known !== undefined) {
+          known.seenAt = frame.now;
+          continue;
+        }
+        const geo = frame.toGeo(found.position[0], found.position[2]);
+        try {
+          this.dioramas.add({
+            id,
+            latitude: geo.latitude,
+            longitude: geo.longitude,
+            altitude: found.position[1],
+            yaw: found.heading,
+            ref: scene.ref,
+            ...(scene.enterDistance !== undefined ? { enterDistance: scene.enterDistance } : {}),
+            ...(scene.exitDistance !== undefined ? { exitDistance: scene.exitDistance } : {}),
+            ...(scene.config !== undefined ? { config: { ...scene.config } } : {}),
+          });
+        } catch {
+          continue; // a host's own diorama under that id, or bad distances: the model stands
+        }
+        this.bound.set(id, { placement: found.entry.id, seenAt: frame.now, hidden: false });
+      }
+      for (const [id, entry] of this.bound)
+        if (frame.now - entry.seenAt > LANDMARK_FORGET_MS) this.release(id, entry);
+    }
+    // The model goes while its scene is drawn, and comes back the frame the scene goes.
+    for (const [id, entry] of this.bound) {
+      const status = this.dioramas.status(id);
+      const drawn = status === 'playing' || status === 'held';
+      if (drawn === entry.hidden) continue;
+      entry.hidden = drawn;
+      this.setHidden?.(entry.placement, drawn);
+    }
+  }
+
+  /** The landmark scenes bound now (their diorama ids). */
+  list(): string[] {
+    return [...this.bound.keys()];
+  }
+
+  reset(): void {
+    for (const [id, entry] of this.bound) this.release(id, entry);
+    // New scenery is searched at once.
+    this.searchedAt = Number.NEGATIVE_INFINITY;
+  }
+
+  private release(id: string, entry: { placement: string; seenAt: number; hidden: boolean }): void {
+    this.dioramas.remove(id);
+    if (entry.hidden) this.setHidden?.(entry.placement, false);
+    this.bound.delete(id);
   }
 }

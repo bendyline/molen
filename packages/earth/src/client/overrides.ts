@@ -182,6 +182,13 @@ export interface EarthOverrideFeatures {
    * (its base on the ground): fences, posts, hoarding, thinner than the 1.5 m a building needs.
    */
   readonly boxProps: boolean;
+  /**
+   * `boards`: free-standing signs (`MapOverrideBoard`), lettered like the map's roadside boards.
+   * They are drawn with the view's sign lettering; a view without it draws none.
+   */
+  readonly boards: boolean;
+  /** A board face's `graphic`: a host picture (colored polygons) filling the panel. */
+  readonly boardGraphics: boolean;
 }
 
 /** The override features of this version: see {@link EarthOverrideFeatures}. */
@@ -192,6 +199,8 @@ export const EARTH_OVERRIDE_FEATURES: EarthOverrideFeatures = Object.freeze({
   modelGround: true,
   maxProps: MAP_OVERRIDE_LIMITS.props,
   boxProps: true,
+  boards: true,
+  boardGraphics: true,
 });
 
 /** Host replacements of mapped places: see the "Overrides" section of the Earth view guide. */

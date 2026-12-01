@@ -330,7 +330,9 @@ where a walker can go in, and `walker.building()` says `where: 'inside'` once th
 its rooms. See [Earth view](earth-view.md#buildings-what-stands-here-and-where-the-walker-is).
 
 A building mapped as an outline with `building_part`s inside it is generated as its parts and what
-remains round them (`<identity>|remainder:<n>`), each a site of its own. The Earth view's answers
+remains round them (`<identity>|remainder:<n>`), each a site of its own; so is a building mapped
+inside a grouping of buildings or a copy of its own footprint (see [Worldgen](worldgen.md)). The
+Earth view's answers
 name the outline, with the use argued for any of its pieces and the rooms of the first that has
 them, and `inside` holds anywhere in their rooms.
 

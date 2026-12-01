@@ -1183,6 +1183,92 @@ A serialized generation request: labeled building outlines, optional labeled pol
                         "type": "string",
                         "maxLength": 40,
                         "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                      },
+                      "graphic": {
+                        "description": "A host's picture filling the panel in place of the headline.",
+                        "type": "object",
+                        "properties": {
+                          "aspect": {
+                            "type": "number",
+                            "minimum": 0.05,
+                            "maximum": 20,
+                            "description": "Width over height of the unit box."
+                          },
+                          "shapes": {
+                            "minItems": 1,
+                            "maxItems": 4096,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "points": {
+                                  "minItems": 3,
+                                  "maxItems": 2048,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      },
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      }
+                                    ],
+                                    "items": false,
+                                    "minItems": 2,
+                                    "maxItems": 2
+                                  }
+                                },
+                                "holes": {
+                                  "maxItems": 64,
+                                  "type": "array",
+                                  "items": {
+                                    "minItems": 3,
+                                    "maxItems": 2048,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "array",
+                                      "prefixItems": [
+                                        {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
+                                        },
+                                        {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
+                                        }
+                                      ],
+                                      "items": false,
+                                      "minItems": 2,
+                                      "maxItems": 2
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "color",
+                                "points"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "aspect",
+                          "shapes"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -1328,6 +1414,92 @@ A serialized generation request: labeled building outlines, optional labeled pol
                         "type": "string",
                         "maxLength": 40,
                         "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                      },
+                      "graphic": {
+                        "description": "A host's picture filling the panel in place of the headline.",
+                        "type": "object",
+                        "properties": {
+                          "aspect": {
+                            "type": "number",
+                            "minimum": 0.05,
+                            "maximum": 20,
+                            "description": "Width over height of the unit box."
+                          },
+                          "shapes": {
+                            "minItems": 1,
+                            "maxItems": 4096,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "points": {
+                                  "minItems": 3,
+                                  "maxItems": 2048,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      },
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      }
+                                    ],
+                                    "items": false,
+                                    "minItems": 2,
+                                    "maxItems": 2
+                                  }
+                                },
+                                "holes": {
+                                  "maxItems": 64,
+                                  "type": "array",
+                                  "items": {
+                                    "minItems": 3,
+                                    "maxItems": 2048,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "array",
+                                      "prefixItems": [
+                                        {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
+                                        },
+                                        {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
+                                        }
+                                      ],
+                                      "items": false,
+                                      "minItems": 2,
+                                      "maxItems": 2
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "color",
+                                "points"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "aspect",
+                          "shapes"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -1465,6 +1637,92 @@ A serialized generation request: labeled building outlines, optional labeled pol
                         "type": "string",
                         "maxLength": 40,
                         "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                      },
+                      "graphic": {
+                        "description": "A host's picture filling the panel in place of the headline.",
+                        "type": "object",
+                        "properties": {
+                          "aspect": {
+                            "type": "number",
+                            "minimum": 0.05,
+                            "maximum": 20,
+                            "description": "Width over height of the unit box."
+                          },
+                          "shapes": {
+                            "minItems": 1,
+                            "maxItems": 4096,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "points": {
+                                  "minItems": 3,
+                                  "maxItems": 2048,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      },
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      }
+                                    ],
+                                    "items": false,
+                                    "minItems": 2,
+                                    "maxItems": 2
+                                  }
+                                },
+                                "holes": {
+                                  "maxItems": 64,
+                                  "type": "array",
+                                  "items": {
+                                    "minItems": 3,
+                                    "maxItems": 2048,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "array",
+                                      "prefixItems": [
+                                        {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
+                                        },
+                                        {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
+                                        }
+                                      ],
+                                      "items": false,
+                                      "minItems": 2,
+                                      "maxItems": 2
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "color",
+                                "points"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "aspect",
+                          "shapes"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -1613,6 +1871,92 @@ A serialized generation request: labeled building outlines, optional labeled pol
                   "type": "string",
                   "maxLength": 40,
                   "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                },
+                "graphic": {
+                  "description": "A host's picture filling the panel in place of the headline.",
+                  "type": "object",
+                  "properties": {
+                    "aspect": {
+                      "type": "number",
+                      "minimum": 0.05,
+                      "maximum": 20,
+                      "description": "Width over height of the unit box."
+                    },
+                    "shapes": {
+                      "minItems": 1,
+                      "maxItems": 4096,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "color": {
+                            "type": "string",
+                            "pattern": "^#[0-9a-fA-F]{6}$"
+                          },
+                          "points": {
+                            "minItems": 3,
+                            "maxItems": 2048,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          },
+                          "holes": {
+                            "maxItems": 64,
+                            "type": "array",
+                            "items": {
+                              "minItems": 3,
+                              "maxItems": 2048,
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                  },
+                                  {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "color",
+                          "points"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "aspect",
+                    "shapes"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "required": [

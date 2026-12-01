@@ -425,7 +425,9 @@ Ctrl+F5 still reloads the page. In a car, on a ride, a boat or a train V steps t
 three views, and on foot through your own eyes, the view from behind you and a flyby view. On the
 ground the flyby camera stands at eye height at the roadside or beside the way ahead, a few
 seconds or steps on, and keeps in front of facades, walls and slopes rather than behind them. On
-foot the mouse still turns you while it watches. F5 is the aircraft's alone. In a flyby the
+foot the mouse still turns you while it watches. F5 is the aircraft's alone. In a vehicle or an
+aircraft, hold = or − (or turn the mouse wheel) to zoom the view in or out. Each view keeps its own
+zoom, and the vehicle's flyby starts at 2×. In a flyby the
 camera is the ear: the vehicle is heard approaching, rising in pitch, and fading away behind,
 where a chase view keeps its engine close. A compact corner panel in chase and flyby views shows live
 miniatures of the aircraft’s authored airspeed and altitude instruments, including their
@@ -434,7 +436,7 @@ exit/ejection and with `?hud=0`. Aircraft without live speed or altitude instrum
 leave that instrument out; the panel stays hidden when neither is defined.
 
 In an aircraft W/S pitch, A/D bank, Q/E work the rudder or pedals and Z/C lower and raise the
-power (−/=, the numpad's −/+ and Page Down/Up do too).
+power (the numpad's −/+ and Page Down/Up do too).
 
 R leaves an aircraft once it is stopped and shut down. In flight, Ctrl+R ejects (R alone never
 fires the seat): the seat fires clear,

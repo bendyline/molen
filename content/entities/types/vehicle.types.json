@@ -1296,7 +1296,45 @@
                 }
               }
             }
-          ]
+          ],
+          "anchors": {
+            "role-front-door-l": {
+              "slot": "body",
+              "position": [1, 0.43, 0.6],
+              "size": [0.19, 0.06, 0.09],
+              "rotation": [0, 1.5708, 0]
+            },
+            "role-front-door-r": {
+              "slot": "body",
+              "position": [0, 0.43, 0.6],
+              "size": [0.19, 0.06, 0.09],
+              "rotation": [0, -1.5708, 0]
+            },
+            "role-rear-door-l": {
+              "slot": "body",
+              "position": [1, 0.43, 0.4],
+              "size": [0.07, 0.07, 0.09],
+              "rotation": [0, 1.5708, 0]
+            },
+            "role-rear-door-r": {
+              "slot": "body",
+              "position": [0, 0.43, 0.4],
+              "size": [0.07, 0.07, 0.09],
+              "rotation": [0, -1.5708, 0]
+            }
+          },
+          "roles": {
+            "title": [
+              {
+                "anchors": ["role-front-door-l", "role-front-door-r"]
+              }
+            ],
+            "emblem": [
+              {
+                "anchors": ["role-rear-door-l", "role-rear-door-r"]
+              }
+            ]
+          }
         }
       },
       "assets": ["molen.entities.vehicle.sedan"],

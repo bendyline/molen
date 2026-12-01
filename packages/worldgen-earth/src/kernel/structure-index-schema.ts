@@ -137,6 +137,34 @@ const portalStop = z
     area: portalArea.optional(),
   })
   .describe('One end or level of a portal.');
+const portalTriple = z.tuple([finite, finite, finite]);
+const portalCar = z
+  .strictObject({
+    path: z
+      .array(portalTriple)
+      .min(2)
+      .max(STRUCTURE_PORTAL_LIMITS.stops)
+      .describe("Where the cab's floor stands (its centre) at each stop, in stop order."),
+    facing: portalPoint
+      .optional()
+      .describe('The way the cab looks out (its front), a native model X/Z direction.'),
+    size: portalTriple.optional().describe("The cab's width, height and depth in metres."),
+    eye: portalTriple
+      .optional()
+      .describe("The rider's eyes in the cab's own metres (+Z its front)."),
+    seconds: finite
+      .min(2)
+      .max(STRUCTURE_PORTAL_LIMITS.carSeconds)
+      .optional()
+      .describe('Seconds from one stop to the next (default 16).'),
+    vantage: portalTriple
+      .optional()
+      .describe(
+        "The outside shot's camera, native model metres (default: out in front of the line).",
+      ),
+    finish: z.enum(['gold', 'glass']).optional().describe("The cab's finish (default gold)."),
+  })
+  .describe("An elevator's cab, ridden between stops in view: seen climbing, then from inside.");
 const portal = z
   .strictObject({
     id: portalId.describe('Unique within its placement, e.g. `elevator`.'),
@@ -147,6 +175,7 @@ const portal = z
       .min(2)
       .max(STRUCTURE_PORTAL_LIMITS.stops)
       .describe('Lowest first. With two the interact key toggles; with more it goes up and wraps.'),
+    car: portalCar.optional(),
   })
   .describe('A door or lift that moves a walker between stops on this structure.');
 const portals = z
@@ -371,6 +400,34 @@ const placementSchema = (runtime: boolean) =>
         .optional(),
       portals: portals.optional(),
       guideways: guideways.optional(),
+      scene: z
+        .strictObject({
+          ref: z
+            .string()
+            .regex(/^[a-z0-9][a-z0-9./-]*$/)
+            .describe('The scene by ref (a data-only diorama of the content packs).'),
+          enterDistance: finite
+            .positive()
+            .max(5000)
+            .optional()
+            .describe('Metres from the anchor within which it plays (default 350).'),
+          exitDistance: finite
+            .positive()
+            .max(6000)
+            .optional()
+            .describe('Metres out to which it keeps playing once it plays (default 1.2 × enter).'),
+          config: z
+            .record(z.string(), z.union([z.string(), finite, z.boolean()]))
+            .optional()
+            .describe("Handed to the scene (its `config` entity's vars)."),
+        })
+        .refine((scene) => (scene.exitDistance ?? Infinity) >= (scene.enterDistance ?? 0), {
+          message: 'exitDistance must be at least enterDistance',
+        })
+        .optional()
+        .describe(
+          "A scene that plays in the model's place near the viewer, in the model's frame; the model is not drawn meanwhile.",
+        ),
       source: z.string().url(),
       note: runtime ? z.never().optional() : z.string().optional(),
     })

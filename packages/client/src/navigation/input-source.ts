@@ -58,6 +58,8 @@ export const NAVIGATION_ACTIONS: {
   readonly flapsExtend: 'nav-flaps-extend';
   readonly flapsRetract: 'nav-flaps-retract';
   readonly brakePedal: 'nav-brake-pedal';
+  readonly zoomIn: 'nav-zoom-in';
+  readonly zoomOut: 'nav-zoom-out';
 } = {
   forward: 'nav-forward',
   back: 'nav-back',
@@ -104,6 +106,16 @@ export const NAVIGATION_ACTIONS: {
   flapsExtend: 'nav-flaps-extend',
   flapsRetract: 'nav-flaps-retract',
   brakePedal: 'nav-brake-pedal',
+  zoomIn: 'nav-zoom-in',
+  zoomOut: 'nav-zoom-out',
+};
+
+/** How fast a held zoom key zooms: e-folds per second (three times as large each second). */
+const ZOOM_KEY_RATE = Math.log(3);
+/** The view zoom keys of the drive and pilot profiles: = zooms in, − out. */
+const ZOOM_BINDINGS: Readonly<Record<string, string>> = {
+  Equal: NAVIGATION_ACTIONS.zoomIn,
+  Minus: NAVIGATION_ACTIONS.zoomOut,
 };
 
 /** How many engines get levers of their own (`nav-power-1` … `nav-power-4`). */
@@ -183,10 +195,11 @@ const STICKS: NonNullable<InputProfile['axes']> = [
  * or pull the handbrake, and V to switch the vehicle view; on foot Q/E step sideways as A/D do
  * (and F interacts too), and in a vehicle Q/E lean the rider of a cycle and Backspace recovers
  * a stopped vehicle; H (or a gamepad's B) sounds the horn while held. Pilot flies an aircraft: W/S (or ↑/↓) pitch the nose down/up, A/D (or ←/→)
- * bank, Q/E work the rudder or pedals, Z/C (or −/=, numpad −/+, Page Down/Up) lower and raise
+ * bank, Q/E work the rudder or pedals, Z/C (or numpad −/+, Page Down/Up) lower and raise
  * throttle or collective, and Ctrl stays free for browser shortcuts such as Ctrl+W and for a
- * host's own chords. I toggles the engine, G the gear, F the flaps, L the landing and taxi
- * lights, M a helicopter's cyclic between assisted and direct, Backspace recovers after an
+ * host's own chords. In a vehicle or an aircraft − and = zoom the view out and in while held
+ * (`NavigationInput.zoom`, which the wheel adds to; see view-zoom.ts). I toggles the engine, G
+ * the gear, F the flaps, L the landing and taxi lights, M a helicopter's cyclic between assisted and direct, Backspace recovers after an
  * impact, Space brakes, V switches the view and R leaves. In a car L is the headlights. The
  * other light switches have actions (`nav-actuator-navLights`, ...) but no default key. T
  * toggles travel boost in walk, drive and pilot. Hosts may replace
@@ -234,12 +247,11 @@ export function navigationInputProfiles(): Record<NavigationProfileName, InputPr
       ArrowRight: A.right,
       KeyQ: A.yawLeft,
       KeyE: A.yawRight,
+      ...ZOOM_BINDINGS,
       KeyC: A.throttleUp,
-      Equal: A.throttleUp,
       NumpadAdd: A.throttleUp,
       PageUp: A.throttleUp,
       KeyZ: A.throttleDown,
-      Minus: A.throttleDown,
       NumpadSubtract: A.throttleDown,
       PageDown: A.throttleDown,
       Space: A.jump,
@@ -274,6 +286,7 @@ export function navigationInputProfiles(): Record<NavigationProfileName, InputPr
       bindings: {
         ...ground.bindings,
         ...ACTUATOR_BINDINGS,
+        ...ZOOM_BINDINGS,
         KeyQ: A.leanLeft,
         KeyE: A.leanRight,
         Backspace: A.recover,
@@ -360,7 +373,7 @@ export interface NavigationInput {
   look: [number, number];
   /** Pan delta in CSS pixels (secondary-button, shift or two-finger drag). */
   pan: [number, number];
-  /** Log-scale zoom; positive zooms in. */
+  /** Log-scale zoom (wheel, pinch and held zoom keys); positive zooms in. */
   zoom: number;
   /** Two-finger twist in radians, clockwise positive. */
   twist: number;
@@ -553,7 +566,7 @@ export class NavigationInputSource {
         gestures.look[1] + stickY * this.lookSpeed * dt,
       ],
       pan: gestures.pan,
-      zoom: gestures.zoom,
+      zoom: gestures.zoom + (v(A.zoomIn) - v(A.zoomOut)) * ZOOM_KEY_RATE * dt,
       twist: gestures.twist,
       sprint: v(A.sprint) !== 0,
       jump: v(A.jump) !== 0,

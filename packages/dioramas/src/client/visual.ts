@@ -5,10 +5,18 @@ import {
   ThreeSceneBackend,
 } from '@bendyline/molen-client';
 import { figureKind } from '@bendyline/molen-figures/client';
-import type { SceneManifest } from '@bendyline/molen-schema';
+import type { SceneManifest, Vec3 } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { dioramaHasScripts } from '../scene-kind';
-import type { DioramaBounds, DioramaDefinition, DioramaInstance, DioramaPlacement } from '../types';
+import type {
+  DioramaBounds,
+  DioramaDefinition,
+  DioramaInstance,
+  DioramaMount,
+  DioramaPlacement,
+  DioramaPose,
+  DioramaSeat,
+} from '../types';
 
 export interface DioramaVisualOptions {
   /** Attach below the host's floating-origin root. */
@@ -64,9 +72,26 @@ export async function createDioramaVisual(
   const backend = new ThreeSceneBackend(root, options.assets);
   backend.registerKind(figureKind());
   backend.bindMirror(mirror);
+  // The tick the models were last drawn at, so `pose` reads an entity where its model is.
+  let drawnTick = playback.tick;
+  // Moving parts are not walk collision: a host's walker scans its collision a few times a second,
+  // so a gondola or a carousel horse was met where it stood at the last scan, and every scan of a
+  // turning wheel rebuilt the collision tree. An entity is marked the first time it moves (again
+  // after its model is rebuilt).
+  const moving = new Set<string>();
+  const markMoving = (id: string): void => {
+    if (moving.has(id)) return;
+    const object = backend.getObject(id);
+    if (!object) return;
+    moving.add(id);
+    object.traverse((child) => {
+      child.userData.walkIgnore = true;
+    });
+  };
   const sync = (): void => {
     interpolation.sampleActive(timeMs, (id, transform) => backend.setTransform(id, transform));
     const renderTick = interpolation.estimateRenderTick(timeMs) ?? playback.tick;
+    drawnTick = renderTick;
     if (options.camera) backend.updateLiveAnimations(renderTick, playback.tickRate, options.camera);
     else backend.setAnimationTick(renderTick, playback.tickRate);
     backend.prepareFrame();
@@ -102,16 +127,98 @@ export async function createDioramaVisual(
       timeMs += Math.min(seconds, 0.2) * 1000;
       if (delta) {
         mirror.applyDelta(delta);
-        interpolation.pushDelta(delta.tick, mirror.transformChanges(delta), timeMs);
+        const changes = mirror.transformChanges(delta);
+        interpolation.pushDelta(delta.tick, changes, timeMs);
         mirror.reconcile(backend);
         for (const [id, changed] of Object.entries(delta.changed)) {
           if (changed.renderable || changed.light) interpolation.activate(id);
+          if (changed.renderable) moving.delete(id);
         }
+        for (const [id, transform] of changes) if (transform) markMoving(id);
       }
       sync();
     },
+    mounts() {
+      return readMounts(mirror);
+    },
+    pose(entity) {
+      const local = interpolation.sampleAt(drawnTick, entity);
+      if (!local) return undefined;
+      return composePose(root, local.pos, local.rot);
+    },
     dispose,
   };
+}
+
+const UP = new THREE.Vector3(0, 1, 0);
+const yawTurn = new THREE.Quaternion();
+const point = new THREE.Vector3();
+const turn = new THREE.Quaternion();
+
+/** A scene-local pose in the frame the root is placed in (its position and yaw applied). */
+function composePose(
+  root: THREE.Object3D,
+  position: readonly number[],
+  rotation: readonly number[],
+): DioramaPose {
+  yawTurn.setFromAxisAngle(UP, root.rotation.y);
+  point
+    .set(position[0] ?? 0, position[1] ?? 0, position[2] ?? 0)
+    .applyQuaternion(yawTurn)
+    .add(root.position);
+  turn
+    .set(rotation[0] ?? 0, rotation[1] ?? 0, rotation[2] ?? 0, rotation[3] ?? 1)
+    .premultiply(yawTurn);
+  return { position: [point.x, point.y, point.z], rotation: [turn.x, turn.y, turn.z, turn.w] };
+}
+
+interface MountableLike {
+  seats?: { id?: unknown; role?: unknown; position?: unknown }[];
+  entries?: unknown[];
+  exits?: unknown[];
+  reach?: unknown;
+  title?: unknown;
+}
+
+const isVec3 = (value: unknown): value is Vec3 =>
+  Array.isArray(value) && value.length === 3 && value.every((n) => Number.isFinite(n));
+
+/** The scene's mounts as its state has them now (validated by the scene schema on load). */
+function readMounts(mirror: SceneMirror): DioramaMount[] {
+  const taken = new Set<string>();
+  const ids = mirror.entities();
+  for (const id of ids) {
+    const mounted = mirror.peek(id, 'mounted') as { vehicle?: unknown; seat?: unknown } | undefined;
+    if (typeof mounted?.vehicle === 'string' && typeof mounted.seat === 'string')
+      taken.add(`${mounted.vehicle}\u0000${mounted.seat}`);
+  }
+  const mounts: DioramaMount[] = [];
+  for (const id of ids) {
+    const data = mirror.peek(id, 'mountable') as MountableLike | undefined;
+    if (!data || !Array.isArray(data.seats)) continue;
+    const seats: DioramaSeat[] = [];
+    for (const seat of data.seats) {
+      if (typeof seat.id !== 'string' || !isVec3(seat.position)) continue;
+      seats.push({
+        id: seat.id,
+        role: seat.role === 'driver' ? 'driver' : 'passenger',
+        position: [...seat.position],
+        occupied: taken.has(`${id}\u0000${seat.id}`),
+      });
+    }
+    if (seats.length === 0) continue;
+    const entries = (data.entries ?? []).filter(isVec3).map((entry): Vec3 => [...entry]);
+    mounts.push({
+      entity: id,
+      ...(typeof data.title === 'string' ? { title: data.title } : {}),
+      seats,
+      // The kernel's rule: seat anchors remain valid entry points beside any the scene names.
+      entries: [...entries, ...seats.map((seat): Vec3 => [...seat.position])],
+      exits: (data.exits ?? []).filter(isVec3).map((exit): Vec3 => [...exit]),
+      reach: typeof data.reach === 'number' && data.reach > 0 ? data.reach : 2,
+    });
+  }
+  return mounts;
 }
 
 /**

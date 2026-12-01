@@ -1,6 +1,7 @@
 import { AircraftInput, AircraftState } from '@bendyline/molen-kernel/aircraft';
-import { Vehicle } from '@bendyline/molen-kernel/vehicles';
+import { Vehicle, vehicleRotation } from '@bendyline/molen-kernel/vehicles';
 import { Transform } from '@bendyline/molen-kernel/world';
+import type { AircraftStateData } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { EarthAircraft } from '../src/client/aircraft';
@@ -181,6 +182,53 @@ describe('earth aircraft', () => {
     vehicles.dispose();
     wall.geometry.dispose();
     (wall.material as THREE.Material).dispose();
+  });
+  it('reports a wreck and repairs it where it lies, at rest with the pilot still aboard', async () => {
+    const { vehicles, aircraft } = setup(async () => new THREE.Group());
+    const id = aircraft.spawn(P51, { position: [0, 12, 0], heading: 0 });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(aircraft.damage(id)).toEqual({ broken: 0, crashed: false });
+    // Whole: nothing to repair.
+    expect(aircraft.repair(id)).toBe(false);
+    expect(aircraft.board(id)).toBe(true);
+    // Down in a field on its back, a wing gone, at rest.
+    const yaw = vehicles.world.get(id, AircraftState)?.yaw ?? 0;
+    vehicles.world.set(id, Transform, {
+      pos: [40, 13.5, 25],
+      rot: vehicleRotation(yaw, 0.4, Math.PI),
+    });
+    vehicles.world.set(id, AircraftState, {
+      ...(vehicles.world.get(id, AircraftState) as AircraftStateData),
+      crashed: true,
+      grounded: true,
+      damage: { 'left-wing': { integrity: 0, detached: true } },
+      velocity: [0, 0, 0],
+    });
+    expect(aircraft.damage(id)).toEqual({ broken: 1, crashed: true });
+    expect(aircraft.status()?.crashed).toBe(true);
+    expect(aircraft.repair(id)).toBe(true);
+    expect(aircraft.damage(id)).toEqual({ broken: 0, crashed: false });
+    const state = vehicles.world.get(id, AircraftState);
+    expect(state?.grounded).toBe(true);
+    expect(state?.debris).toBeUndefined();
+    expect(state?.yaw).toBeCloseTo(yaw, 6);
+    // On the ground under the wreck, where it lay, level and engine off.
+    const t = vehicles.world.get(id, Transform);
+    expect(t?.pos).toEqual([40, 12, 25]);
+    expect(vehicles.world.get(id, AircraftInput)?.engine).toBe(false);
+    expect(aircraft.mountedId).toBe(id);
+    expect(aircraft.status()?.crashed).toBe(false);
+    // An aircraft in flight with a part off flies on until it is down.
+    const flying = aircraft.spawn(P51, { position: [0, 300, 200], heading: 0, airborne: {} });
+    vehicles.world.set(flying, AircraftState, {
+      ...(vehicles.world.get(flying, AircraftState) as AircraftStateData),
+      damage: { 'left-wing': { integrity: 0, detached: true } },
+    });
+    expect(aircraft.damage(flying)).toEqual({ broken: 1, crashed: false });
+    expect(aircraft.repair(flying)).toBe(false);
+    expect(aircraft.damage('no-such-aircraft')).toBeUndefined();
+    aircraft.dispose();
+    vehicles.dispose();
   });
   it('toggles a helicopter between assisted and direct cyclic, and only a helicopter', async () => {
     const { aircraft, vehicles, fly } = setup(async () => new THREE.Group());

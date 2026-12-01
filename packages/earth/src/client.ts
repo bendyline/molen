@@ -3,6 +3,13 @@
 // cars, flyable aircraft, sky and haze, performance tiers, credits) are exported for hosts that
 // compose their own.
 
+// A board's faces, as a host composes them (`MapOverrideBoard`), without the worldgen kernel.
+export type {
+  BoardFace,
+  BoardGraphic,
+  BoardMount,
+} from '@bendyline/molen-worldgen/kernel';
+export type { MapOverrideBoard } from '@bendyline/molen-worldgen-earth/kernel';
 // The map override declaration a view takes, and the frame its contents are laid out in. The
 // pieces a host composing its own view needs (`createMapOverrideSet`, `withMapOverrides`,
 // `withMapOverrideStructures`) are `@bendyline/molen-worldgen-earth`'s.
@@ -186,7 +193,9 @@ export {
   type EarthMarker,
   type EarthModeOptions,
   type EarthOwnedVehicles,
+  type EarthRiding,
   type EarthTerrainSource,
+  type EarthVehicleDamage,
   type EarthVehiclePose,
   type EarthVehicleSpec,
   type EarthVehicleStatus,
@@ -194,6 +203,7 @@ export {
   type EarthViewEvents,
   type EarthViewMode,
   type EarthViewOptions,
+  type EarthViewRides,
   type EarthViewStats,
   type EarthViewStyle,
   type EarthWalker,
@@ -366,6 +376,17 @@ export {
   isRunningTrack,
 } from './client/rail';
 export { createRegionalGroundColor } from './client/regional-ground';
+export {
+  type EarthRideEnd,
+  type EarthRideFrame,
+  type EarthRideScene,
+  type EarthRideSeat,
+  type EarthRideStatus,
+  EarthRides,
+  type EarthRidesOptions,
+  RIDE_EYE_HEIGHT,
+  rideSeatId,
+} from './client/rides';
 export { createEarthRoadAlignments, type EarthRoadAlignments } from './client/road-alignments';
 export {
   createEarthRoadSigns,

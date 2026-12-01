@@ -1,4 +1,11 @@
-import type { Delta, JsonObject, Keyframe, SceneManifest, Vec3 } from '@bendyline/molen-schema';
+import type {
+  Delta,
+  JsonObject,
+  Keyframe,
+  Quat,
+  SceneManifest,
+  Vec3,
+} from '@bendyline/molen-schema';
 
 /** Local meters, Y up. Bounds constrain entity origins, not mesh extents. */
 export interface DioramaBounds {
@@ -58,10 +65,50 @@ export interface DioramaPlacement {
 /** `held`: loaded and drawn in its hold band, not stepped (see `DioramaPlacement.holdDistance`). */
 export type DioramaStatus = 'idle' | 'loading' | 'playing' | 'held' | 'failed';
 
+/** A seat of a mount in a diorama (see `DioramaMount`). */
+export interface DioramaSeat {
+  id: string;
+  role: 'driver' | 'passenger';
+  /** Mount-local meters: where the rider sits (the pelvis), turned with the mount. */
+  position: Vec3;
+  /** A rider of the scene's own (`mounted` names this seat). A host tracks its own riders. */
+  occupied: boolean;
+}
+
+/**
+ * Something a host can seat a rider on: an entity of a playing scene with a `mountable`
+ * component, such as a Ferris wheel's gondola or a carousel's horse. Positions are mount-local,
+ * turned with the mount's pose (`DioramaInstance.pose`).
+ */
+export interface DioramaMount {
+  entity: string;
+  title?: string;
+  seats: readonly DioramaSeat[];
+  /** Where a rider boards from; the seats themselves when the scene gives none. */
+  entries: readonly Vec3[];
+  /** Where a rider stands after getting off, best first. */
+  exits: readonly Vec3[];
+  /** Meters from a boarding rider to an entry. */
+  reach: number;
+}
+
+/** An entity's pose in the frame the placement's position is given in (its yaw applied). */
+export interface DioramaPose {
+  position: Vec3;
+  rotation: Quat;
+}
+
 export interface DioramaInstance {
   update(seconds: number): void;
   /** Re-anchor scenery without restarting local simulation (e.g. terrain LOD refinement). */
   setPosition?(position: Vec3): void;
+  /** The scene's mounts (entities with `mountable`), read from its current state. */
+  mounts?(): readonly DioramaMount[];
+  /**
+   * Where an entity is drawn this frame, interpolated as its model is: any entity with a
+   * transform, drawn or not (a wheel's hub). Undefined for an unknown entity.
+   */
+  pose?(entity: string): DioramaPose | undefined;
   dispose(): void;
 }
 

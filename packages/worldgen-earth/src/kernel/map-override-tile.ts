@@ -31,6 +31,8 @@ import { clipRingToRect } from '@bendyline/molen-worldgen/kernel';
 import polygonClipping, { type MultiPolygon, type Polygon } from 'polygon-clipping';
 import { isLandcoverDesignation } from './labels';
 import {
+  MAP_OVERRIDE_BOARD_CLASS,
+  MAP_OVERRIDE_BOARD_TAG,
   MAP_OVERRIDE_COLOR_TAG,
   MAP_OVERRIDE_COVER_CLASS,
   MAP_OVERRIDE_MODEL_TAG,
@@ -623,6 +625,26 @@ export function applyMapOverrides(
           }),
         );
   if (hostProps.length > 0) pois = [...(pois ?? []), ...hostProps];
+  // Boards stand only on the finest tiles, as the map's roadside boards do.
+  const hostBoards =
+    geom.levelBelowMax !== 0
+      ? []
+      : active.flatMap((override) =>
+          override.boards.flatMap((board): TerrainPoiFeature[] => {
+            const point = toUv(board.point);
+            if (!reach([point[0], point[1], point[0], point[1]], PROTOMAPS_TILE_BUFFER)) return [];
+            return [
+              {
+                id: board.featureId,
+                class: MAP_OVERRIDE_BOARD_CLASS,
+                point,
+                heading: board.rotation,
+                tags: { [MAP_OVERRIDE_TAG]: override.id, [MAP_OVERRIDE_BOARD_TAG]: board.spec },
+              },
+            ];
+          }),
+        );
+  if (hostBoards.length > 0) pois = [...(pois ?? []), ...hostBoards];
 
   if (
     buildings === tile.buildings &&

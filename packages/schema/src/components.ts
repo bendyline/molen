@@ -2524,6 +2524,14 @@ registerComponent(
     reach: num
       .positive()
       .describe('Maximum distance in meters from the actor to the seat to enter.'),
+    title: z
+      .string()
+      .min(1)
+      .max(60)
+      .optional()
+      .describe(
+        'What a player boards, as a prompt names it ("Ferris wheel"). Hosts that list rides show it.',
+      ),
   }),
   {
     description:

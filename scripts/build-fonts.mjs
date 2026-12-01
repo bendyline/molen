@@ -6,6 +6,8 @@
 // sign glyph atlas (distance fields; see scripts/glyph-atlas.mjs) into content/earth/fonts. The
 // atlas also holds the display faces only storefronts use (source/sign-fonts, apart from
 // source/fonts, which the asset build reads) and the sign pictograms (scripts/sign-icons.mjs).
+// Beside the atlas it writes the same faces and pictograms as outlines (molen/glyph-outlines@1,
+// scripts/glyph-outlines.mjs), for hosts that draw sign lettering themselves.
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -14,6 +16,7 @@ import opentype from 'three/addons/libs/opentype.module.js';
 import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
 import { compileVectorFont } from '../packages/client/dist/text.mjs';
 import { buildGlyphAtlas } from './glyph-atlas.mjs';
+import { buildGlyphOutlines } from './glyph-outlines.mjs';
 import { rasterizeSignIcon, SIGN_ICONS } from './sign-icons.mjs';
 
 const root = fileURLToPath(new URL('../content/earth/', import.meta.url));
@@ -130,23 +133,33 @@ for (const [id, file, weight, family, license] of signSpecs) {
 // Storefront sign lettering: one distance-field atlas for the sign faces, shared by every sign.
 // 48 texels per em keeps a sign's letters crisp at street distance; a 4-texel distance range
 // antialiases them down to a few pixels tall, past which the renderer stops drawing them.
+const signFaces = [
+  'overpass.semibold',
+  'overpass.regular',
+  'sign.serif',
+  ...signSpecs.map(([id]) => id),
+].map((id) => {
+  const { parsed, family, weight } = parsedFonts.get(id);
+  return {
+    id,
+    font: parsed,
+    family,
+    weight,
+    characters: chars,
+    // Pair kerning for Basic Latin only: the accented pairs would treble the document.
+    kerning: chars.slice(0, 95),
+  };
+});
+const signRoles = {
+  bold: 'overpass.semibold',
+  sans: 'overpass.regular',
+  serif: 'sign.serif',
+  ...Object.fromEntries(signSpecs.map(([id, , , , , role]) => [role, id])),
+};
 const signAtlas = buildGlyphAtlas({
   id: 'molen.earth.signs',
   faces: [
-    ...['overpass.semibold', 'overpass.regular', 'sign.serif', ...signSpecs.map(([id]) => id)].map(
-      (id) => {
-        const { parsed, family, weight } = parsedFonts.get(id);
-        return {
-          id,
-          font: parsed,
-          family,
-          weight,
-          characters: chars,
-          // Pair kerning for Basic Latin only: the accented pairs would treble the document.
-          kerning: chars.slice(0, 95),
-        };
-      },
-    ),
+    ...signFaces,
     {
       id: ICON_FACE,
       family: 'Molen Sign Icons',
@@ -162,12 +175,25 @@ const signAtlas = buildGlyphAtlas({
   distanceRange: 4,
   pagePrefix: 'signs.glyphs',
   defaultFace: 'overpass.semibold',
-  roles: {
-    bold: 'overpass.semibold',
-    sans: 'overpass.regular',
-    serif: 'sign.serif',
-    ...Object.fromEntries(signSpecs.map(([id, , , , , role]) => [role, id])),
-  },
+  roles: signRoles,
+  icons: { face: ICON_FACE, glyphs: iconChars },
+});
+// The same faces and pictograms as outlines: an index and one document per face, so a host fetches
+// only the faces it draws with.
+const signOutlines = buildGlyphOutlines({
+  id: 'molen.earth.signs',
+  faces: [
+    ...signFaces,
+    {
+      id: ICON_FACE,
+      family: 'Molen Sign Icons',
+      weight: 400,
+      drawings: iconNames.map((name) => ({ char: iconChars[name], shape: SIGN_ICONS[name] })),
+    },
+  ],
+  pathPrefix: 'signs.outlines',
+  defaultFace: 'overpass.semibold',
+  roles: signRoles,
   icons: { face: ICON_FACE, glyphs: iconChars },
 });
 for (const record of signProvenance)
@@ -184,6 +210,18 @@ console.log(
   `signs.glyphs: ${Object.values(signAtlas.doc.faces).reduce((n, f) => n + Object.keys(f.glyphs).length, 0)} glyphs, ` +
     `${signAtlas.doc.pages.map((p) => `${p.width}x${p.height}`).join(', ')}, ${(atlasJson.length / 1024).toFixed(0)} KB metrics`,
 );
+const outlinesJson = `${JSON.stringify(signOutlines.index)}\n`;
+await emit('signs.outlines.json', outlinesJson);
+const outlineFaces = [];
+for (const { path, doc } of signOutlines.faces) {
+  const json = `${JSON.stringify(doc)}\n`;
+  await emit(path, json);
+  outlineFaces.push({ id: doc.id, path, sha256: sha256(json) });
+}
+console.log(
+  `signs.outlines: ${signOutlines.faces.length} faces, ` +
+    `${(signOutlines.faces.reduce((n, f) => n + JSON.stringify(f.doc).length, 0) / 1024).toFixed(0)} KB`,
+);
 await emit(
   'build.json',
   `${JSON.stringify(
@@ -198,6 +236,14 @@ await emit(
           icons: { source: 'scripts/sign-icons.mjs', count: iconNames.length },
           outputSha256: sha256(atlasJson),
           pages: atlasPages,
+        },
+      ],
+      glyphOutlines: [
+        {
+          id: signOutlines.index.id,
+          generator: 'scripts/glyph-outlines.mjs',
+          outputSha256: sha256(outlinesJson),
+          faces: outlineFaces,
         },
       ],
     },

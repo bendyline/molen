@@ -1,5 +1,12 @@
 import type { Vec3 } from '@bendyline/molen-schema';
-import type { DioramaFactory, DioramaInstance, DioramaPlacement, DioramaStatus } from '../types';
+import type {
+  DioramaFactory,
+  DioramaInstance,
+  DioramaMount,
+  DioramaPlacement,
+  DioramaPose,
+  DioramaStatus,
+} from '../types';
 
 interface Entry {
   placement: DioramaPlacement;
@@ -8,6 +15,8 @@ interface Entry {
   instance?: DioramaInstance;
   /** Within its play radius when last updated: stepped (`playing`) rather than `held`. */
   stepping: boolean;
+  /** Holds on it (`pin`): it plays wherever the observer is, ahead of every other scene. */
+  pins: number;
 }
 
 export interface DioramaDirectorOptions {
@@ -53,7 +62,35 @@ export class DioramaDirector {
       placement: { ...placement, position: [...placement.position] },
       status: 'idle',
       stepping: false,
+      pins: 0,
     });
+  }
+
+  /**
+   * Keep a scene playing (a rider is aboard): it is selected first, stepped whatever the
+   * observer's distance or its `active` schedule, until every pin is released. A pin does not
+   * keep a scene that is removed, fails or is disposed. Returns the release (idempotent).
+   */
+  pin(id: string): () => void {
+    const entry = this.entries.get(id);
+    if (!entry) return () => undefined;
+    entry.pins += 1;
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      entry.pins = Math.max(0, entry.pins - 1);
+    };
+  }
+
+  /** A loaded scene's mounts (`DioramaInstance.mounts`); empty while it is not loaded. */
+  mounts(id: string): readonly DioramaMount[] {
+    return this.entries.get(id)?.instance?.mounts?.() ?? [];
+  }
+
+  /** Where an entity of a loaded scene is drawn this frame (`DioramaInstance.pose`). */
+  pose(id: string, entity: string): DioramaPose | undefined {
+    return this.entries.get(id)?.instance?.pose?.(entity);
   }
 
   remove(id: string): void {
@@ -146,16 +183,18 @@ export class DioramaDirector {
         const exit = p.exitDistance ?? enter * 1.2;
         const hold = p.holdDistance ?? 0;
         // Hysteresis: a scene that plays keeps playing until its exit radius.
-        const plays = distance <= (retained && entry.stepping ? exit : enter);
+        const pinned = entry.pins > 0;
+        const plays = pinned || distance <= (retained && entry.stepping ? exit : enter);
         const kept = distance <= Math.max(retained ? exit : enter, hold);
         return {
           entry,
           distance,
           plays,
-          // Retained scenes that play, then new ones that would, then held ones, then new ones
-          // in a hold band: a scene held from afar never keeps a nearer one from playing.
-          rank: plays ? (retained ? 0 : 1) : retained ? 2 : 3,
-          eligible: entry.status !== 'failed' && kept && (p.active?.(timeMs) ?? true),
+          // Pinned scenes (a rider aboard), retained scenes that play, then new ones that would,
+          // then held ones, then new ones in a hold band: a scene held from afar never keeps a
+          // nearer one from playing.
+          rank: pinned ? -1 : plays ? (retained ? 0 : 1) : retained ? 2 : 3,
+          eligible: entry.status !== 'failed' && (pinned || (kept && (p.active?.(timeMs) ?? true))),
         };
       })
       .filter((candidate) => candidate.eligible)

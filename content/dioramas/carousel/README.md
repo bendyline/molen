@@ -14,6 +14,8 @@ This scene is data only: it has no scripts, so a host can build it with `buildDa
   `quadInOut`), in quarter phases around the ring. Heads, necks, saddles and riders are the
   horse's children, so they ride along.
 - Onlookers stand idle; two of them watch a rider (`figureIntent.lookAt`).
+- The six riderless horses are [rides](../../../docs-src/guide/rides.md) (`mountable`, titled
+  "Carousel"): a saddle each, boarded from and left onto the deck beside the horse's outer flank.
 
 A buried 16 × 10 × 16 m foundation under a 16 × 16 m sand pad closes the edges where the stage
 stands on the highest of its ground samples. Give the placement `groundFootprint: [8, 8]` (half-extents).

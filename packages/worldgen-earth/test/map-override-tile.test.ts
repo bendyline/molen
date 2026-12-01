@@ -12,6 +12,7 @@ import {
   type TerrainSemanticTile,
 } from '@bendyline/molen-terrain/kernel';
 import { describe, expect, it } from 'vitest';
+import { MAP_OVERRIDE_BOARD_CLASS, MAP_OVERRIDE_BOARD_TAG } from '../src/kernel/map-override-tags';
 import {
   applyMapOverrides,
   MAP_OVERRIDE_CLEAR_SHARE,
@@ -25,6 +26,7 @@ import {
   type ResolvedMapOverride,
   resolveMapOverride,
 } from '../src/kernel/map-overrides';
+import { overrideBoardRequests } from '../src/kernel/mapped-props';
 import { projectWgs84 } from '../src/kernel/projection';
 import type { TileGeometry } from '../src/kernel/semantic-adapter';
 import { PROTOMAPS_TILE_BUFFER } from '../src/kernel/tile-edges';
@@ -494,6 +496,82 @@ describe('map overrides applied to a tile', () => {
     // A tile the props' points do not reach gets none, though the rectangle's cover reaches it.
     const east = geometry({ originX: CX + 30 });
     expect(applyMapOverrides(tile(), east, [lot]).pois).toBeUndefined();
+  });
+
+  it('stands host boards on the finest tiles as signs the semantic adapter builds, ahead of the roadside', () => {
+    const graphic = {
+      aspect: 2,
+      shapes: [
+        {
+          color: '#1f7a7a',
+          points: [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ] as [number, number][],
+        },
+      ],
+    };
+    const lot = override({
+      boards: [
+        {
+          id: 'gate',
+          position: [10, -25],
+          heading: Math.PI,
+          size: [1.6, 1.1],
+          faces: [
+            {
+              plate: '#fbf8f1',
+              ink: '#1f2a44',
+              graphic,
+              foot: { text: 'Harbor Park', plate: '#1f2a44', ink: '#fbf8f1' },
+            },
+          ],
+        },
+      ],
+    });
+    expect(lot.boards).toHaveLength(1);
+    const pois = applyMapOverrides(tile(), geometry(), [lot]).pois ?? [];
+    expect(pois).toHaveLength(1);
+    const [poi] = pois;
+    expect(poi).toMatchObject({
+      id: 'override:lot:board.gate',
+      class: MAP_OVERRIDE_BOARD_CLASS,
+      point: [0.5125, 0.46875],
+      tags: { 'molen:override': 'lot' },
+    });
+    expect(poi?.heading).toBeCloseTo(-Math.PI, 12);
+    const spec = JSON.parse(poi?.tags?.[MAP_OVERRIDE_BOARD_TAG] ?? '{}');
+    expect(spec).toEqual({
+      mount: 'stand',
+      width: 1.6,
+      height: 1.1,
+      clearance: 0.35,
+      frame: '#3a3f45',
+      faces: [
+        {
+          plate: '#fbf8f1',
+          ink: '#1f2a44',
+          graphic,
+          foot: { text: 'Harbor Park', plate: '#1f2a44', ink: '#fbf8f1' },
+        },
+      ],
+    });
+    // Only the finest tiles stand them.
+    expect(
+      applyMapOverrides(tile(), geometry({ level: 14, levelBelowMax: 1 }), [lot]).pois,
+    ).toBeUndefined();
+    // The tile whose square holds the point builds it, where it stands, looking as declared.
+    const edited = applyMapOverrides(tile(), geometry(), [lot]);
+    const requests = overrideBoardRequests(edited, geometry());
+    expect(requests).toHaveLength(1);
+    expect(requests[0]).toMatchObject({ mount: 'stand', width: 1.6, height: 1.1 });
+    expect(requests[0]?.at[0]).toBeCloseTo(410, 6);
+    expect(requests[0]?.at[1]).toBeCloseTo(375, 6);
+    expect(requests[0]?.identity.startsWith('!')).toBe(true);
+    expect(requests[0]?.yaw).toBeCloseTo(-Math.PI, 12);
+    expect(overrideBoardRequests(edited, geometry({ level: 14, levelBelowMax: 1 }))).toEqual([]);
   });
 
   it('lays ground patches over the cleared ground, and cuts them from kept cover', () => {

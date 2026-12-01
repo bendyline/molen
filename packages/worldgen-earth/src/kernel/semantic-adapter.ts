@@ -74,7 +74,12 @@ import {
   MAP_OVERRIDE_TRIM_TAG,
   MAP_OVERRIDE_WALL_TAG,
 } from './map-override-tags';
-import { mappedPropExclusions, mappedPropRequests, overridePropRequests } from './mapped-props';
+import {
+  mappedPropExclusions,
+  mappedPropRequests,
+  overrideBoardRequests,
+  overridePropRequests,
+} from './mapped-props';
 import { applyParkingStructure, associateParkingStructures } from './parking-structures';
 import { associatePartyWalls, isAttached, type PartyWalls } from './party-walls';
 import type { PlacesContent } from './places';
@@ -871,8 +876,9 @@ export function semanticTileToBatch(
       if (turf !== undefined) scatter.turf = turf;
     }
   }
-  // Free-standing signs by the road, with the buildings, at the finest level.
-  const boards =
+  // Free-standing signs by the road, with the buildings, at the finest level; a host's own boards
+  // (map overrides) whatever the region's signage, ahead of them.
+  const roadside =
     signageAt !== undefined &&
     options.places?.signage !== undefined &&
     options.places.signs !== undefined &&
@@ -886,6 +892,8 @@ export function semanticTileToBatch(
           glyphs: options.places.signs.glyphs,
         })
       : [];
+  const hostBoards = overrideBoardRequests(tile, geom);
+  const boards = hostBoards.length > 0 ? [...hostBoards, ...roadside] : roadside;
   return {
     buildings,
     ...(standIns.length > 0 ? { standIns } : {}),

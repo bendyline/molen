@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { COLOR_RE, MODEL_REF_RE } from './schema-common';
 import type {
   BoardFace,
+  BoardGraphic,
   BoardRequest,
   BuildingAppearance,
   BuildingSignage,
@@ -21,6 +22,34 @@ const signIcon = z
   .string()
   .regex(/^[a-z0-9][a-z0-9_-]*$/)
   .max(40);
+/** Most points a board graphic carries, over all its rings: what one host picture may cost. */
+export const BOARD_GRAPHIC_MAX_POINTS = 8192;
+const unitPoint = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
+const unitRing = z.array(unitPoint).min(3).max(2048);
+export const boardGraphicSchema: z.ZodType<BoardGraphic> = z
+  .strictObject({
+    aspect: z.number().min(0.05).max(20).describe('Width over height of the unit box.'),
+    shapes: z
+      .array(
+        z.strictObject({
+          color: z.string().regex(COLOR_RE),
+          points: unitRing,
+          holes: z.array(unitRing).max(64).optional(),
+        }),
+      )
+      .min(1)
+      .max(4096),
+  })
+  .superRefine((graphic, ctx) => {
+    let points = 0;
+    for (const shape of graphic.shapes)
+      points += shape.points.length + (shape.holes ?? []).reduce((n, h) => n + h.length, 0);
+    if (points > BOARD_GRAPHIC_MAX_POINTS)
+      ctx.addIssue({
+        code: 'custom',
+        message: `a board graphic carries at most ${BOARD_GRAPHIC_MAX_POINTS} points`,
+      });
+  });
 const storefrontSignSchema: z.ZodType<StorefrontSign> = z.strictObject({
   text: z.string().min(1).max(64).describe('The name as shown; it may break over two lines.'),
   plate: z.string().regex(COLOR_RE),
@@ -97,7 +126,7 @@ export const buildingSignageSchema: z.ZodType<BuildingSignage> = z.strictObject(
     .describe('Outline edge whose wall carries a large sign naming the first storefront.'),
   roof: z.boolean().optional().describe('A sign on posts on the flat roof over the frontage.'),
 });
-const boardFaceSchema: z.ZodType<BoardFace> = z.strictObject({
+export const boardFaceSchema: z.ZodType<BoardFace> = z.strictObject({
   plate: z.string().regex(COLOR_RE),
   ink: z.string().regex(COLOR_RE),
   text: z.string().min(1).max(64).optional(),
@@ -122,6 +151,9 @@ const boardFaceSchema: z.ZodType<BoardFace> = z.strictObject({
     .describe('A strip across the panel foot: directions or a telephone number.'),
   accent: z.string().regex(COLOR_RE).optional().describe('A band across the panel top.'),
   art: signIcon.optional().describe('A picture-only panel: one large pictogram.'),
+  graphic: boardGraphicSchema
+    .optional()
+    .describe("A host's picture filling the panel in place of the headline."),
 });
 export const boardRequestSchema: z.ZodType<BoardRequest> = z.strictObject({
   identity: z.string().min(1),

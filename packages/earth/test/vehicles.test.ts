@@ -1108,3 +1108,52 @@ describe('getting out of a crashed car', () => {
     }
   });
 });
+
+it('reports what is wrong with a car nobody is in, and repairs it where it lies', () => {
+  const vehicles = new EarthVehicles({
+    root: new THREE.Group(),
+    sampleHeight: () => 0,
+    loadModel: async () => new THREE.Group(),
+    types: ENTITY_TYPES,
+  });
+  try {
+    const id = vehicles.spawn(SEDAN, [0, 0, 0], 0) as string;
+    expect(vehicles.damage(id)).toEqual({ broken: 0, overturned: false });
+    // Whole: nothing to repair.
+    expect(vehicles.repair(id)).toBe(false);
+    // A wheel off and the car at rest on its roof, nobody aboard.
+    vehicles.world.patch(id, Transform, {
+      pos: [3, 1.4, 4],
+      rot: vehicleRotation(0.5, 0, Math.PI),
+    });
+    vehicles.world.set(id, VehicleState, {
+      ...(vehicles.world.get(id, VehicleState) as VehicleStateData),
+      yaw: 0.5,
+      roll: Math.PI,
+      damage: { 'wheel-front-right': { integrity: 0, detached: true } },
+      freeBody: { velocity: [0, 0, 0], omega: [0, 0, 0] },
+    });
+    expect(vehicles.damage(id)).toEqual({ broken: 1, overturned: true });
+    // Still sliding: not yet.
+    vehicles.world.set(id, VehicleState, {
+      ...(vehicles.world.get(id, VehicleState) as VehicleStateData),
+      freeBody: { velocity: [4, 0, 0], omega: [0, 0, 0] },
+    });
+    expect(vehicles.repair(id)).toBe(false);
+    vehicles.world.set(id, VehicleState, {
+      ...(vehicles.world.get(id, VehicleState) as VehicleStateData),
+      freeBody: { velocity: [0, 0, 0], omega: [0, 0, 0] },
+    });
+    expect(vehicles.repair(id)).toBe(true);
+    expect(vehicles.damage(id)).toEqual({ broken: 0, overturned: false });
+    const t = vehicles.world.get(id, Transform);
+    expect(t?.pos[1]).toBeCloseTo(0, 6);
+    expect(vehicles.world.get(id, VehicleState)?.yaw).toBeCloseTo(0.5, 6);
+    expect(vehicles.damage('no-such-car')).toBeUndefined();
+    expect(vehicles.repair('no-such-car')).toBe(false);
+    // The recover key does the same for the car being driven.
+    expect(vehicles.recover()).toBe(false);
+  } finally {
+    vehicles.dispose();
+  }
+});

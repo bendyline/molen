@@ -51,6 +51,11 @@ export {
 } from './kernel/footprint';
 export type { Bounds2 } from './kernel/geometry2d';
 export { clipRingToRect, pointInRing, ringArea, ringCentroid } from './kernel/geometry2d';
+export {
+  BOARD_GRAPHIC_MAX_POINTS,
+  boardFaceSchema,
+  boardGraphicSchema,
+} from './kernel/identity-schema';
 export { resolveInteriorProfile, validateInteriorCatalog } from './kernel/interior-catalog';
 export {
   buildInteriorDoorFrame,
@@ -166,6 +171,7 @@ export type {
 export { readTurfRow, sampleTurfCover, turfCoverArea } from './kernel/turf';
 export type {
   BoardFace,
+  BoardGraphic,
   BoardMount,
   BoardRequest,
   BuildingAppearance,

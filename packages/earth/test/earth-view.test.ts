@@ -34,6 +34,8 @@ const viewerState = vi.hoisted(() => ({
   cameraRotation: undefined as [number, number, number, number] | undefined,
   /** The latest camera position the view set. */
   cameraPosition: undefined as [number, number, number] | undefined,
+  /** The latest viewer's vertical field of view, degrees. */
+  fov: 60,
 }));
 
 vi.mock('@bendyline/molen-client', async (importOriginal) => {
@@ -46,6 +48,7 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
       let size: [number, number] = [options.width, options.height];
       const origin: [number, number, number] = [0, 0, 0];
       const camera = new THREE.PerspectiveCamera(60, size[0] / size[1], 1, 500_000);
+      viewerState.fov = 60;
       const renderer = {
         backend: 'webgl' as const,
         scene: new THREE.Scene(),
@@ -57,6 +60,10 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
         setCameraClip: (near: number, far: number) => {
           camera.near = near;
           camera.far = far;
+        },
+        setFov: (fov: number) => {
+          camera.fov = fov;
+          viewerState.fov = fov;
         },
         setPixelRatio: () => {},
         setSize: (width: number, height: number) => {
@@ -861,25 +868,53 @@ describe('mountEarthView', () => {
       await pump(10);
       // Behind the aircraft, the chase camera travels with it.
       expect(apart(camera(), chase)).toBeGreaterThan(5);
+      // The chase view draws at the plain lens.
+      expect(viewerState.fov).toBe(60);
       await pressView(view);
       expect(flight(view).view).toBe('flyby');
+      // The flyby looks through a 2x lens: half the tangent of the half-angle.
+      const halfTan = () => Math.tan((viewerState.fov * Math.PI) / 360);
+      expect(halfTan()).toBeCloseTo(Math.tan(Math.PI / 6) / 2, 6);
       // The flyby camera stands still beside the path ahead while the aircraft flies toward it.
       const standing = [...camera()];
       const before = view.getCamera();
       await pump(10);
       expect(apart(camera(), standing)).toBeLessThan(1e-6);
       expect(view.getCamera()).not.toEqual(before);
+      // = (zoom in) held narrows it further.
+      view.input.map.setVirtual('test', 'nav-zoom-in', 1);
+      await pump(10);
+      view.input.map.setVirtual('test', 'nav-zoom-in', 0);
+      await pump(1);
+      const zoomed = viewerState.fov;
+      expect(halfTan()).toBeLessThan(Math.tan(Math.PI / 6) / 2.1);
       await pressView(view);
       expect(flight(view).view).toBe('cockpit');
+      // Each view keeps a zoom of its own: the cockpit starts at 1x, and − widens it.
+      expect(viewerState.fov).toBe(60);
+      view.input.map.setVirtual('test', 'nav-zoom-out', 1);
+      await pump(10);
+      view.input.map.setVirtual('test', 'nav-zoom-out', 0);
+      await pump(1);
+      expect(viewerState.fov).toBeGreaterThan(60);
       await pressView(view);
       expect(flight(view).view).toBe('chase');
+      expect(viewerState.fov).toBe(60);
       // Leaving the aircraft ends the flyby: the next flight starts in its own view.
       await pressView(view);
       expect(flight(view).view).toBe('flyby');
+      expect(viewerState.fov).toBe(zoomed);
       expect(view.setMode('orbit', { force: true })).toBe(true);
+      await pump(1);
+      expect(viewerState.fov).toBe(60);
       expect(view.setMode('fly')).toBe(true);
       await pump(60);
       expect(flight(view).view).not.toBe('flyby');
+      // A new flight starts every view at its default again.
+      for (let press = 0; press < 3 && flight(view).view !== 'flyby'; press++)
+        await pressView(view);
+      expect(flight(view).view).toBe('flyby');
+      expect(halfTan()).toBeCloseTo(Math.tan(Math.PI / 6) / 2, 6);
     } finally {
       view.dispose();
     }
@@ -1424,6 +1459,14 @@ describe('mountEarthView game hooks', () => {
     expect(parked?.altitude).toBeCloseTo(100, 0);
     expect(parked?.occupied).toBe(false);
     expect(view.vehicles.pose('plane-1')?.kind).toBe('aircraft');
+    // Whole: no damage to report and nothing to repair (aircraft.test.ts and vehicles.test.ts
+    // break them).
+    expect(parked?.damage).toBeUndefined();
+    expect(view.vehicles.pose('plane-1')?.damage).toBeUndefined();
+    expect(view.vehicles.repair('car-1')).toBe(false);
+    expect(view.vehicles.repair('plane-1')).toBe(false);
+    expect(view.vehicles.repair('no-such-car')).toBe(false);
+    expect(changes.some((change) => change.endsWith(':repaired'))).toBe(false);
     // From the orbit camera the car is out of reach; force boards it anyway.
     const messages: string[] = [];
     view.on('message', ({ text }) => messages.push(text));
@@ -1563,6 +1606,169 @@ describe('mountEarthView game hooks', () => {
     view.input.map.release('KeyR');
     await pump(1);
     expect(view.mode).toBe('walk');
+    view.dispose();
+  });
+
+  it("boards a scene's ride with the interact key, rides it, and gets off", async () => {
+    const { view, errors } = await mountWithContent();
+    await pump(10);
+    view.setMode('walk', { at: { latitude: 47.6, longitude: -122.33, heading: 0 } });
+    await pump(30);
+    const here = view.walker.pose();
+    if (here === undefined) throw new Error('not walking');
+    // A lift-like ride 2 m north of the walker, going 10 m up and back down every 4 s. Its entry
+    // and exit are 1.5 m south of it (scene +Z is south), half a meter from the walker.
+    view.dioramas.add({
+      id: 'lift',
+      latitude: here.latitude + 2 / 111_320,
+      longitude: here.longitude,
+      load: async () => ({
+        scene: {
+          format: 'molen/scene@3',
+          name: 'lift',
+          tickRate: 30,
+          entities: [
+            {
+              id: 'car',
+              components: {
+                transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
+                renderable: { kind: 'primitive', ref: 'box' },
+                path: { points: [[0, 10, 0]], ticks: 60, loop: 'pingpong' },
+                mountable: {
+                  title: 'Test lift',
+                  seats: [{ id: 'seat', role: 'passenger', position: [0, 0.5, 0] }],
+                  entries: [[0, 0, 1.5]],
+                  exits: [[0, 0, 1.5]],
+                  reach: 3,
+                },
+              },
+            },
+          ],
+        },
+        bounds: { min: [-5, -5, -5], max: [5, 15, 5] },
+      }),
+    });
+    for (let i = 0; i < 200 && view.dioramas.status('lift') !== 'playing'; i++) await pump(1);
+    expect(view.dioramas.status('lift')).toBe('playing');
+    // Wait for the car to come by its entry.
+    for (let i = 0; i < 300 && view.interactable().kind !== 'ride'; i++) await pump(1);
+    expect(view.interactable()).toMatchObject({ kind: 'ride', title: 'Test lift', riding: false });
+    expect(view.rides.list().map((seat) => seat.id)).toEqual(['lift#car#seat']);
+    const changes: string[] = [];
+    view.on('ridechange', ({ change, reason }) =>
+      changes.push(`${change}${reason ? `:${reason}` : ''}`),
+    );
+    view.input.map.press('KeyR');
+    view.input.map.release('KeyR');
+    await pump(1);
+    expect(changes).toEqual(['boarded']);
+    expect(view.riding()?.seat).toMatchObject({ id: 'lift#car#seat', title: 'Test lift' });
+    expect(view.interactable()).toMatchObject({ kind: 'ride', riding: true });
+    // Carried up: the walker's pose is the seat's.
+    let top = 0;
+    for (let i = 0; i < 120; i++) {
+      await pump(1);
+      top = Math.max(top, view.walker.pose()?.altitude ?? 0);
+    }
+    expect(top).toBeGreaterThan(here.altitude + 5);
+    // Asked twice, it gets off at once, where it boarded.
+    view.rides.leave();
+    view.rides.leave();
+    for (let i = 0; i < 40 && view.riding() !== undefined; i++) await pump(1);
+    expect(view.riding()).toBeUndefined();
+    expect(changes).toEqual(['boarded', 'leaving', 'left:forced']);
+    const after = view.walker.pose();
+    expect(after?.altitude).toBeCloseTo(here.altitude, 0);
+    expect(Math.abs((after?.latitude ?? 0) - here.latitude) * 111_320).toBeLessThan(1);
+    expect(errors).toEqual([]);
+    view.dispose();
+  });
+
+  it('seats an actor beside the viewer on a ride, carries it, and lets it off', async () => {
+    const { view, errors } = await mountWithContent();
+    await pump(10);
+    view.setMode('walk', { at: { latitude: 47.6, longitude: -122.33, heading: 0 } });
+    await pump(30);
+    const here = view.walker.pose();
+    if (here === undefined) throw new Error('not walking');
+    view.dioramas.add({
+      id: 'lift',
+      latitude: here.latitude + 2 / 111_320,
+      longitude: here.longitude,
+      load: async () => ({
+        scene: {
+          format: 'molen/scene@3',
+          name: 'lift',
+          tickRate: 30,
+          entities: [
+            {
+              id: 'car',
+              components: {
+                transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
+                renderable: { kind: 'primitive', ref: 'box' },
+                path: { points: [[0, 10, 0]], ticks: 60, loop: 'pingpong' },
+                mountable: {
+                  title: 'Test lift',
+                  seats: [
+                    { id: 'a', role: 'passenger', position: [-0.4, 0.5, 0] },
+                    { id: 'b', role: 'passenger', position: [0.4, 0.5, 0] },
+                  ],
+                  exits: [[0, 0, 1.5]],
+                  reach: 3,
+                },
+              },
+            },
+          ],
+        },
+        bounds: { min: [-5, -5, -5], max: [5, 15, 5] },
+      }),
+    });
+    for (let i = 0; i < 200 && view.dioramas.status('lift') !== 'playing'; i++) await pump(1);
+    expect(view.rides.board('lift#car#a')).toBe(true);
+    const changes: string[] = [];
+    view.on('actorchange', ({ id, change, reason }) => {
+      if (id === 'friend') changes.push(`${change}${reason ? `:${reason}` : ''}`);
+    });
+    view.actors.add({
+      id: 'friend',
+      figure: { preset: 'human.adult', height: 1.7 },
+      latitude: here.latitude,
+      longitude: here.longitude + 1 / 75_000,
+    });
+    await pump(20);
+    // Following the viewer onto a ride: it stands and says the target is mounted.
+    view.actors.setBehaviour('friend', { kind: 'follow', target: 'viewer' });
+    await pump(5);
+    expect(changes).toContain('stuck:target-mounted');
+    // On the viewer's own mount, beside them.
+    view.actors.setBehaviour('friend', { kind: 'ride' });
+    expect(view.actors.pose('friend')).toMatchObject({ ride: 'lift#car#b', mode: 'sit' });
+    expect(view.rides.list().find((seat) => seat.seat === 'b')?.free).toBe(false);
+    let top = 0;
+    for (let i = 0; i < 90; i++) {
+      await pump(1);
+      top = Math.max(top, view.actors.pose('friend')?.altitude ?? 0);
+    }
+    expect(top).toBeGreaterThan(here.altitude + 5);
+    view.actors.setBehaviour('friend', { kind: 'alight' });
+    await pump(2);
+    const off = view.actors.pose('friend');
+    expect(off?.ride).toBeUndefined();
+    expect(off?.altitude).toBeCloseTo(here.altitude, 0);
+    expect(changes.filter((change) => change !== 'added')).toEqual([
+      'stuck:target-mounted',
+      'boarded',
+      'alighted',
+    ]);
+    expect(view.rides.list().find((seat) => seat.seat === 'b')?.free).toBe(true);
+    // A ride that ends takes its riders off: the viewer's ends where it began.
+    view.actors.setBehaviour('friend', { kind: 'ride', seat: 'lift#car#b' });
+    view.dioramas.remove('lift');
+    await pump(3);
+    expect(view.riding()).toBeUndefined();
+    expect(view.actors.pose('friend')?.ride).toBeUndefined();
+    expect(changes.at(-1)).toBe('alighted:ride-ended');
+    expect(errors).toEqual([]);
     view.dispose();
   });
 

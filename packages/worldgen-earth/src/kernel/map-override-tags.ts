@@ -19,8 +19,16 @@ export const MAP_OVERRIDE_SCALE_TAG = 'molen:scale';
 /** On a `MAP_OVERRIDE_PROP_CLASS` POI: a tint, `#rrggbb`. */
 export const MAP_OVERRIDE_COLOR_TAG = 'molen:color';
 
+/**
+ * On a `MAP_OVERRIDE_BOARD_CLASS` POI: the sign as JSON, a `BoardRequest` without its identity,
+ * place and yaw (the POI carries those).
+ */
+export const MAP_OVERRIDE_BOARD_TAG = 'molen:board';
+
 /** POI class of a host prop that names its own model (see `MAP_OVERRIDE_MODEL_TAG`). */
 export const MAP_OVERRIDE_PROP_CLASS = 'molen_prop';
+/** POI class of a host's free-standing sign (see `MAP_OVERRIDE_BOARD_TAG`). */
+export const MAP_OVERRIDE_BOARD_CLASS = 'molen_board';
 /**
  * Land cover class of the ground a map override cleared. Its look is the feature's subclass and
  * its `density` is 0: no plants are scattered on it, no parking, home canopy or synthetic homes

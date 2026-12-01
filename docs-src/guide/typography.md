@@ -145,8 +145,10 @@ face has no Latin Extended-A) leaves a name with that letter to the default face
 A document may also hold **icons**: drawings in a face of their own, one private-use character
 each, named in `icons.glyphs`. `set.icon('cup')` returns the quad round the icon's unit em box
 (`box`) and its texture coordinates (`uv`), so an icon is two triangles in the same material as a
-letter. The Earth atlas draws 51 for storefront signs, from `burger`, `pizza` and `cup` to
-`scissors`, `book` and `wrench`. Private-use characters are stripped from mapped names, so a name
+letter. The Earth atlas draws 63: 51 for storefront signs, from `burger`, `pizza` and `cup` to
+`scissors`, `book` and `wrench`, and twelve travel pictograms for a host's own signs and marks
+(`plane`, `compass`, `globe`, `mountain`, `bus`, `map-pin`, `binoculars`, `suitcase`, `ship`,
+`balloon`, `palm`, `tent`). Private-use characters are stripped from mapped names, so a name
 cannot ask for one.
 
 In the engine repository, `node scripts/build-fonts.mjs` rasterizes the Earth atlas from the same
@@ -157,6 +159,44 @@ Icons are Molen's own drawings, written as signed distance functions in `scripts
 and sampled straight into the atlas; `node scripts/sign-sheet.mjs --icons` draws them all at sign
 size and at the size a sign across the street shows them, and `--signs` draws sample names
 through the real looks and sign mesh.
+
+## Glyph outlines
+
+A host that draws sign lettering itself, as SVG in a page or as polygons for a livery marking or
+a printed logo, reads the same faces and icons as **outlines** (`molen/glyph-outlines@1`): no
+WebGL, no distance-field atlas, crisp at any size. The Earth pack lists the index under its
+`glyph-outlines` role; the index names every face with its metrics and roles, and the icons, and
+points at one document per face (25–130 KB gzipped), fetched only when that face is used.
+
+```ts
+import { createGlyphOutlineSet, outlineSvgPath } from '@bendyline/molen-materials/text';
+
+const indexPath = pack.manifest.provides['glyph-outlines'][0]; // 'fonts/signs.outlines.json'
+const base = indexPath.slice(0, indexPath.lastIndexOf('/') + 1);
+const outlines = createGlyphOutlineSet([await pack.readJson(indexPath)], (_doc, path) =>
+  pack.readJson(base + path),
+);
+const script = await outlines.face('script'); // an id or a role; unknown names: the default face
+const line = script.line('Harbor Tours', { letterSpacing: 0.02 }); // em, Y up; undefined if a letter is missing
+const d = line.glyphs
+  .map(({ x, glyph }) => outlineSvgPath(glyph.shapes, [48, 0, 0, -48, 48 * x, 48]))
+  .join('');
+// <path d={d} />: 48 px to the em, baseline 48 px down. The fill rule is nonzero (the default).
+const plane = await outlines.icon('plane'); // the drawing in its unit em box
+```
+
+A glyph is an advance and **shapes**: each an outer ring, counterclockwise, with the holes it
+holds, clockwise (Y up), the letters keeping their fonts' quadratic curves and the pictograms
+traced from their distance functions. `outlinePolygons(shapes, transform, tolerance)` flattens
+them into rings with holes (a livery graphic's shape is one), `outlineSvgPath` writes SVG path
+data, `transformOutline` moves shapes without flattening them, and `bounds` (or
+`outlineBounds`) is the exact ink extent. Layout is the atlas's: per character, pair kerning in
+Basic Latin, no shaping or ligatures, and no fallback across faces (check with `face.has(text)`
+and fall back yourself). Transforms are 2D affine maps in SVG's matrix order (`composeAffine`
+multiplies them).
+
+In the engine repository `node scripts/build-fonts.mjs` writes the outlines beside the atlas
+(`scripts/glyph-outlines.mjs`), in integer units of 1000 to the em; `--check` covers them too.
 
 ## Compiling another face
 

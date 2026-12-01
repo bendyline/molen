@@ -1,10 +1,11 @@
-import type {
-  LiveryData,
-  LiveryGraphic,
-  LiveryPaint,
-  LiverySlot,
-  LiveryVariant,
-  LiveryZone,
+import {
+  type LiveryData,
+  type LiveryGraphic,
+  type LiveryPaint,
+  type LiverySlot,
+  type LiveryVariant,
+  type LiveryZone,
+  withLiveryMarkings,
 } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
@@ -727,7 +728,9 @@ function projectPaint(
 }
 
 /** Apply to an instance, never a cache template. Does not mutate shared materials or geometry. */
-export function applyLivery(model: THREE.Object3D, data: LiveryData): LiveryVisual {
+export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVisual {
+  // A host's role markings (`markings`, placed by the type's `roles`) join the variant's own.
+  const data = withLiveryMarkings(recipe);
   const variant = data.variants.find((v) => v.id === data.selected);
   if (!variant) throw new Error(`Unknown livery: ${data.selected}`);
   const warnings: string[] = [];

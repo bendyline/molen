@@ -13,7 +13,12 @@
 import { dmath, hashJson } from '@bendyline/molen-kernel/determinism';
 import type { JsonValue } from '@bendyline/molen-schema';
 import { clipRoadLine } from '@bendyline/molen-terrain/kernel';
-import type { Vec2 } from '@bendyline/molen-worldgen/kernel';
+import {
+  type BoardFace,
+  type BoardMount,
+  boardFaceSchema,
+  type Vec2,
+} from '@bendyline/molen-worldgen/kernel';
 import polygonClipping, {
   type MultiPolygon as ClipMultiPolygon,
   type Polygon as ClipPolygon,
@@ -212,6 +217,33 @@ export type MapOverrideProp = {
     }
 );
 
+/**
+ * A free-standing sign a host stands in its rectangle: a panel with a face each way on a low frame
+ * (`stand`, the default), two legs, a mast or a plinth, drawn like the map's roadside boards with
+ * their lettering, pictograms and, here, a host picture (`BoardFace.graphic`). It needs the view's
+ * sign lettering (the Earth pack's glyph atlas); without it no board is drawn.
+ */
+export interface MapOverrideBoard {
+  /** Unique among the override's boards. */
+  id: string;
+  position: MapOverridePoint;
+  /**
+   * Compass heading added to the area's, radians: where the first face looks, as a prop's front
+   * faces (default 0, toward +z in the frame).
+   */
+  heading?: number;
+  /** Default `'stand'`. */
+  mount?: BoardMount;
+  /** The panel's width and height, meters: each 0.2 to 12. */
+  size: [width: number, height: number];
+  /** The panel's lower edge above the ground, meters, 0 to 10 (default by mount). */
+  clearance?: number;
+  /** The structure's color, `#rrggbb` (default a dark grey). */
+  frame?: string;
+  /** The first face, and the one looking the other way (default the first). */
+  faces: [BoardFace] | [BoardFace, BoardFace];
+}
+
 /** A host's replacement for one rectangle of the mapped world. */
 export interface MapOverride {
   /** Stable id, lowercase: letters, digits, `.`, `_` and `-`; names the features it generates. */
@@ -227,6 +259,8 @@ export interface MapOverride {
   models?: readonly MapOverrideModel[];
   /** At most 1024. */
   props?: readonly MapOverrideProp[];
+  /** Free-standing signs, at most 16. */
+  boards?: readonly MapOverrideBoard[];
   /** Patches of other ground inside the cleared rectangle, at most 64. */
   ground?: readonly MapOverrideGround[];
   /** Footways, paths, cycleways and service roads laid in the rectangle, at most 64. */
@@ -241,6 +275,7 @@ export const MAP_OVERRIDE_LIMITS: {
   readonly buildings: number;
   readonly models: number;
   readonly props: number;
+  readonly boards: number;
   readonly ground: number;
   readonly paths: number;
   readonly outlinePoints: number;
@@ -251,6 +286,7 @@ export const MAP_OVERRIDE_LIMITS: {
   buildings: 64,
   models: 16,
   props: 1024,
+  boards: 16,
   ground: 64,
   paths: 64,
   outlinePoints: 256,
@@ -325,6 +361,26 @@ export interface ResolvedMapOverrideProp {
   readonly scale?: string;
   readonly color?: string;
 }
+
+/** A host board as the tile edit injects it. */
+export interface ResolvedMapOverrideBoard {
+  readonly featureId: string;
+  /** Web Mercator meters. */
+  readonly point: Vec2;
+  /** Rotation about +Y, radians, as a prop's: the way the first face looks. */
+  readonly rotation: number;
+  /** The sign as `MAP_OVERRIDE_BOARD_TAG` carries it: mount, size, clearance, frame and faces. */
+  readonly spec: string;
+}
+
+/** Clearance of a board's panel by mount when the host gives none, meters. */
+const BOARD_CLEARANCE: Readonly<Record<BoardMount, number>> = {
+  stand: 0.35,
+  posts: 1.2,
+  pole: 4,
+  pylon: 0.8,
+};
+const BOARD_FRAME = '#3a3f45';
 
 /** A host model as the structure index offers it. */
 export interface ResolvedMapOverrideModel {
@@ -406,6 +462,8 @@ export interface ResolvedMapOverride {
   readonly geoBounds: readonly [number, number, number, number];
   readonly buildings: readonly ResolvedMapOverrideBuilding[];
   readonly props: readonly ResolvedMapOverrideProp[];
+  /** Free-standing signs (empty without any). */
+  readonly boards: readonly ResolvedMapOverrideBoard[];
   readonly models: readonly ResolvedMapOverrideModel[];
   /** Ground patches, in declaration order (empty without any). */
   readonly ground: readonly ResolvedMapOverrideGround[];
@@ -848,6 +906,48 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
     };
   });
 
+  const sourceBoards = override.boards ?? [];
+  unique('boards', sourceBoards, MAP_OVERRIDE_LIMITS.boards);
+  const boards = sourceBoards.map((board): ResolvedMapOverrideBoard => {
+    const what = `board "${board.id}"`;
+    const point = place(frame, position(board.position, what));
+    grow(bounds, [point[0], point[1], point[0], point[1]]);
+    const mount = board.mount ?? 'stand';
+    if (!Object.hasOwn(BOARD_CLEARANCE, mount))
+      fail(`${what} mount must be stand, posts, pole or pylon`);
+    if (!isPair(board.size) || board.size.some((side) => side < 0.2 || side > 12))
+      fail(`${what} size must be [width, height], each 0.2 to 12 m`);
+    if (
+      board.clearance !== undefined &&
+      !(finite(board.clearance) && board.clearance >= 0 && board.clearance <= 10)
+    )
+      fail(`${what} clearance must be 0 to 10 m`);
+    color(board.frame, `${what} frame`);
+    if (!Array.isArray(board.faces) || board.faces.length < 1 || board.faces.length > 2)
+      fail(`${what} needs one or two faces`);
+    const faces = board.faces.map((face, index) => {
+      const parsed = boardFaceSchema.safeParse(face);
+      if (!parsed.success)
+        fail(
+          `${what} face ${index + 1}: ${parsed.error.issues[0]?.message ?? 'is not a sign face'}`,
+        );
+      return parsed.data as BoardFace;
+    });
+    return {
+      featureId: mapOverrideFeatureId(override.id, `board.${board.id}`),
+      point,
+      rotation: -(frame.heading + heading(board.heading, what)) || 0,
+      spec: JSON.stringify({
+        mount,
+        width: board.size[0],
+        height: board.size[1],
+        clearance: board.clearance ?? BOARD_CLEARANCE[mount as BoardMount],
+        frame: (board.frame ?? BOARD_FRAME).toLowerCase(),
+        faces,
+      }),
+    };
+  });
+
   const sourceModels = override.models ?? [];
   unique('models', sourceModels, MAP_OVERRIDE_LIMITS.models);
   const models = sourceModels.map((model): ResolvedMapOverrideModel => {
@@ -1053,6 +1153,7 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
         // Left out when absent (plain drops undefined), so older overrides hash as they did.
         ground: override.ground,
         paths: override.paths,
+        boards: sourceBoards.length > 0 ? sourceBoards : undefined,
       }),
     ),
     minLevel,
@@ -1070,6 +1171,7 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
     geoBounds: [west, south, east, north],
     buildings,
     props,
+    boards,
     models,
     ground,
     ...(clearedCover !== undefined ? { clearedCover } : {}),

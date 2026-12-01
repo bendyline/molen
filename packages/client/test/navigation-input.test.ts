@@ -480,14 +480,19 @@ describe('navigation input source', () => {
     source.dispose();
   });
 
-  it('sets pilot power with Z/C or −/= and leaves Ctrl chords to the browser and the host', () => {
+  it('sets pilot power with Z/C and leaves Ctrl chords to the browser and the host', () => {
     const surface = new FakeSurface();
     const source = new NavigationInputSource({ element: surface, profile: 'pilot' });
     for (const [code, throttle] of [
       ['KeyC', 1],
       ['KeyZ', -1],
-      ['Equal', 1],
-      ['Minus', -1],
+      ['NumpadAdd', 1],
+      ['NumpadSubtract', -1],
+      ['PageUp', 1],
+      ['PageDown', -1],
+      // − and = zoom the view instead.
+      ['Equal', 0],
+      ['Minus', 0],
     ] as const) {
       surface.emit('keydown', { code });
       expect(source.read(0).pilot?.throttle).toBe(throttle);
@@ -510,6 +515,33 @@ describe('navigation input source', () => {
     surface.emit('keydown', { code: 'KeyR' });
     expect(source.read(0).interact).toBe(1);
     source.dispose();
+  });
+});
+
+describe('view zoom keys', () => {
+  it('zooms in on = and out on − while held, in a vehicle and an aircraft, on top of the wheel', () => {
+    for (const profile of ['drive', 'pilot'] as const) {
+      const surface = new FakeSurface();
+      const source = new NavigationInputSource({ element: surface, profile });
+      surface.emit('keydown', { code: 'Equal' });
+      // Three times as large each second held.
+      expect(source.read(0.5).zoom).toBeCloseTo(Math.log(3) / 2, 6);
+      surface.emit('keyup', { code: 'Equal' });
+      surface.emit('keydown', { code: 'Minus' });
+      expect(source.read(0.25).zoom).toBeCloseTo(-Math.log(3) / 4, 6);
+      surface.emit('keyup', { code: 'Minus' });
+      expect(source.read(0.25).zoom).toBe(0);
+      // A wheel notch toward the screen zooms in as well.
+      surface.emit('wheel', { deltaY: -100 });
+      expect(source.read(0.1).zoom).toBeCloseTo(0.25, 6);
+      source.dispose();
+    }
+    // On foot − and = are free.
+    const surface = new FakeSurface();
+    const walk = new NavigationInputSource({ element: surface, profile: 'walk' });
+    surface.emit('keydown', { code: 'Equal' });
+    expect(walk.read(0.5).zoom).toBe(0);
+    walk.dispose();
   });
 });
 

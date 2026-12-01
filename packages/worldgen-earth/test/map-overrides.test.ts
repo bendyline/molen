@@ -280,6 +280,103 @@ describe('map override declarations', () => {
     expect(
       resolveMapOverride({ ...warehouse(), scene: { ref: 'ferris-wheel' } } as MapOverride).hash,
     ).toBe(base.hash);
+    // Boards are part of the edit; a warehouse without any hashes as it did.
+    const sign = {
+      id: 's',
+      position: [0, 0] as [number, number],
+      size: [2, 1] as [number, number],
+      faces: [{ plate: '#ffffff', ink: '#000000', text: 'OPEN' }] as [
+        { plate: string; ink: string; text: string },
+      ],
+    };
+    expect(resolveMapOverride(warehouse({ boards: [] })).hash).toBe(base.hash);
+    expect(resolveMapOverride(warehouse({ boards: [sign] })).hash).not.toBe(base.hash);
+  });
+
+  it('resolves free-standing boards with their defaults, and rejects ones it cannot draw', () => {
+    const face = { plate: '#fbf8f1', ink: '#1f2a44', text: 'Harbor Park' };
+    const resolved = resolveMapOverride(
+      warehouse({
+        boards: [
+          { id: 'gate', position: [5, -20], size: [1.6, 1.1], faces: [face] },
+          {
+            id: 'mast',
+            position: [-5, -20],
+            heading: 0.5,
+            mount: 'pole',
+            size: [6, 3],
+            clearance: 5,
+            frame: '#AABBCC',
+            faces: [face, { ...face, text: 'This way' }],
+          },
+        ],
+      }),
+    );
+    expect(resolved.boards.map((b) => b.featureId)).toEqual([
+      'override:needle-warehouse:board.gate',
+      'override:needle-warehouse:board.mast',
+    ]);
+    expect(JSON.parse(resolved.boards[0]?.spec ?? '{}')).toEqual({
+      mount: 'stand',
+      width: 1.6,
+      height: 1.1,
+      clearance: 0.35,
+      frame: '#3a3f45',
+      faces: [face],
+    });
+    expect(JSON.parse(resolved.boards[1]?.spec ?? '{}')).toMatchObject({
+      mount: 'pole',
+      clearance: 5,
+      frame: '#aabbcc',
+    });
+    const board = (extra: object) =>
+      warehouse({
+        boards: [{ id: 'b', position: [0, 0], size: [2, 1], faces: [face], ...extra }] as never,
+      });
+    const cases: Array<[string, MapOverride]> = [
+      ['mount must be', board({ mount: 'kiosk' })],
+      ['size must be', board({ size: [20, 1] })],
+      ['clearance must be', board({ clearance: 12 })],
+      ['#rrggbb', board({ frame: 'grey' })],
+      ['one or two faces', board({ faces: [] })],
+      ['face 1', board({ faces: [{ plate: 'white', ink: '#000000' }] })],
+      [
+        'face 1',
+        board({
+          faces: [
+            {
+              ...face,
+              graphic: {
+                aspect: 1,
+                shapes: [
+                  {
+                    color: '#000000',
+                    points: [
+                      [0, 0],
+                      [2, 0],
+                      [1, 1],
+                    ],
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      ],
+      [
+        'at most 16 boards',
+        warehouse({
+          boards: Array.from({ length: 17 }, (_, i) => ({
+            id: `b${i}`,
+            position: [0, 0] as [number, number],
+            size: [1, 1] as [number, number],
+            faces: [face] as [typeof face],
+          })),
+        }),
+      ],
+    ];
+    for (const [message, override] of cases)
+      expect(() => resolveMapOverride(override), message).toThrow(message);
   });
 
   it('resolves ground patches, paths, a model ground fit and up to 1024 props', () => {

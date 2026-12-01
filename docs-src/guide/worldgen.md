@@ -348,6 +348,19 @@ The adapter also decides tile-edge ownership: a footprint that appears complete 
 rendered by the tile holding more of it, and a footprint cut by both buffers is rendered piecewise
 with seam walls and a flat roof. Both tiles reach the same verdict from their own copy.
 
+Buildings that stand on the same ground are reconciled before generation, since two buildings on
+one footprint put coincident walls and roofs in the same place, which z-fight. The basemap carries
+no relation between an outline and its parts, so the footprints decide: a `building_part` belongs
+to the smallest outline holding all of it, and the outline is generated as its parts and what
+remains round them. A mapped building lying at least 90% inside a larger one is treated as its part
+when the larger one has little ground of its own left round what it holds (a grouping relation such
+as Miami International's "North Terminal", drawn on the same ways as "Concourse D", or a second copy
+of the same footprint), or when the inner one is mapped at least as tall (a tower on its podium).
+Of two copies of one footprint, the one with a height or floor count, a use or a name is kept. A
+building inside a taller one with ground of its own (a kiosk under a canopy, a shop in a hall) is
+left as mapped, since cutting it out would open a pit in the roof. Raised buildings (a minimum
+height above zero) and invented ones are never nested.
+
 Stock Protomaps buildings should be extracted through zoom 15. At zoom 14 and below the
 basemap merges footprints and rounds heights; zoom 15 retains individual features and the
 available unrounded heights. The adapter consumes height, minimum height, and building parts.

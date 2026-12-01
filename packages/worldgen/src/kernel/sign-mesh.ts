@@ -231,6 +231,16 @@ export class SignBuilder {
     for (const point of outline) this.vertex(point, normal, color, color, 0, 0);
     for (let i = 1; i + 1 < outline.length; i++) this.solid.push(base, base + i, base + i + 1);
   }
+
+  /**
+   * Solid triangles of one color: `indices` into `points`, each triangle counterclockwise seen
+   * from the side `normal` faces (a host picture's shapes, triangulated).
+   */
+  triangles(points: readonly Point[], indices: readonly number[], normal: Point, color: Rgb): void {
+    const base = this.positions.length / 3;
+    for (const point of points) this.vertex(point, normal, color, color, 0, 0);
+    for (const index of indices) this.solid.push(base + index);
+  }
 }
 
 /** A sign's own axes on the wall: `at(side, up, forward)` in batch meters. */

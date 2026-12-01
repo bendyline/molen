@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { liverySchema, validate } from '@bendyline/molen-schema';
 import { applyAircraftLights } from './aircraft-lights.mjs';
 import { stringifyWithCompactOutlines } from './livery-json.mjs';
+import { applyLiveryRoles } from './livery-roles.mjs';
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // The entities content (a Molen project: types, assets, scenes, source bundles) lives outside the
@@ -24,6 +25,16 @@ for (const [id, livery] of Object.entries(liveries)) {
 const aircraftLights = JSON.parse(
   await readFile(resolve(root, 'lights/aircraft-lights.json'), 'utf8'),
 ).types;
+// Where a host's own artwork goes on each model (livery-roles.mjs), kept beside the livery catalog
+// for the same reason: placing a role rebuilds no model. Checked against the merged livery below.
+const liveryRoles = JSON.parse(
+  await readFile(resolve(root, 'liveries/livery-roles.json'), 'utf8'),
+).types;
+for (const [id, entry] of Object.entries(liveryRoles)) {
+  if (!liveries[id]) throw new Error(`Livery roles for ${id}, which has no livery`);
+  const checked = liverySchema.safeParse(applyLiveryRoles(liveries[id], entry));
+  if (!checked.success) throw new Error(`Invalid livery roles for ${id}: ${checked.error.message}`);
+}
 const biome = resolve(packageRoot, 'node_modules/@biomejs/biome/bin/biome');
 
 function formatJson(value, path) {
@@ -144,7 +155,8 @@ function aggregateTypes(bundles, kind, doc) {
   for (const bundle of bundles.filter((candidate) => candidate.manifest.kind === kind)) {
     const definition = structuredClone(bundle.definition.types[bundle.manifest.id]);
     const livery = liveries[bundle.manifest.id];
-    if (livery) definition.components.livery = livery;
+    if (livery)
+      definition.components.livery = applyLiveryRoles(livery, liveryRoles[bundle.manifest.id]);
     const lights = kind === 'aircraft' ? aircraftLights[bundle.manifest.id] : undefined;
     if (lights) applyAircraftLights(definition.components, lights);
     if (definition.scripts !== undefined) {

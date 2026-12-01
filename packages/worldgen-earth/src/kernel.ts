@@ -54,6 +54,8 @@ export type { MapOverrideStructureOptions } from './kernel/map-override-structur
 export { withMapOverrideStructures } from './kernel/map-override-structures';
 export {
   isMapOverrideFeature,
+  MAP_OVERRIDE_BOARD_CLASS,
+  MAP_OVERRIDE_BOARD_TAG,
   MAP_OVERRIDE_COLOR_TAG,
   MAP_OVERRIDE_COVER_CLASS,
   MAP_OVERRIDE_ID_PREFIX,
@@ -76,6 +78,7 @@ export {
 export type {
   MapOverride,
   MapOverrideArea,
+  MapOverrideBoard,
   MapOverrideBuilding,
   MapOverrideChange,
   MapOverrideClear,
@@ -90,6 +93,7 @@ export type {
   MapOverrideSet,
   MapOverrideSurface,
   ResolvedMapOverride,
+  ResolvedMapOverrideBoard,
   ResolvedMapOverrideBuilding,
   ResolvedMapOverrideGround,
   ResolvedMapOverrideModel,
@@ -229,6 +233,7 @@ export type {
   StructurePlacement,
   StructureQueryOptions,
   StructureRoadReplacement,
+  StructureScene,
   StyleSuggestion,
 } from './kernel/structure-index';
 export {
@@ -246,10 +251,12 @@ export {
 export {
   portalAreaContains,
   portalAreaRing,
+  STRUCTURE_PORTAL_CAR,
   STRUCTURE_PORTAL_LIMITS,
   STRUCTURE_PORTAL_REACH,
   type StructurePortal,
   type StructurePortalArea,
+  type StructurePortalCar,
   type StructurePortalProblem,
   type StructurePortalStop,
   structurePortalIssues,

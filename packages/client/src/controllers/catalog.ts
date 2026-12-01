@@ -126,6 +126,15 @@ const LOOK_Y: ControlAction = {
   roles: ['look-y', 'look'],
 };
 
+/** The lens zoom of a vehicle's or an aircraft's view (−/= and the wheel). */
+const ZOOM: ControlAction = {
+  id: 'zoom',
+  label: 'Zoom out / in',
+  kind: 'axis',
+  negative: side(A.zoomOut, 'Zoom out'),
+  positive: side(A.zoomIn, 'Zoom in'),
+};
+
 const button = (
   action: string,
   label: string,
@@ -285,6 +294,7 @@ function driveMode(): ControlMode {
           button(A.boost, 'Travel boost', ['boost']),
           LOOK_X,
           LOOK_Y,
+          ZOOM,
           ...actuators([
             'headlights',
             'wipers',
@@ -432,6 +442,7 @@ function pilotMode(): ControlMode {
           button(A.view, 'Change view', ['view']),
           LOOK_X,
           LOOK_Y,
+          ZOOM,
           button(A.interact, 'Leave the aircraft', ['interact']),
           button(A.recover, 'Recover after a crash', ['recover']),
           button(A.boost, 'Travel boost', ['boost']),

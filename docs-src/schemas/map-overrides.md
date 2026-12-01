@@ -675,6 +675,778 @@ Rectangles of the mapped world to clear, with the buildings, models and props a 
               ]
             }
           },
+          "boards": {
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+                  "description": "Lowercase letters, digits, \".\", \"_\" and \"-\"; at most 64 characters."
+                },
+                "position": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "[x, z] in meters from the area center: +x east, +z south before the area heading."
+                },
+                "heading": {
+                  "type": "number",
+                  "description": "Where the first face looks, added to the area heading, as a prop front faces."
+                },
+                "mount": {
+                  "type": "string",
+                  "enum": [
+                    "stand",
+                    "posts",
+                    "pole",
+                    "pylon"
+                  ],
+                  "description": "Default stand."
+                },
+                "size": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": 0.2,
+                      "maximum": 12
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0.2,
+                      "maximum": 12
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "The panel's [width, height], meters."
+                },
+                "clearance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 10,
+                  "description": "The panel's lower edge above the ground, meters; default by mount."
+                },
+                "frame": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "The structure's color; default a dark grey."
+                },
+                "faces": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "plate": {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            },
+                            "ink": {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            },
+                            "font": {
+                              "description": "Glyph atlas role or face id.",
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            "letterSpacing": {
+                              "type": "number",
+                              "minimum": -0.1,
+                              "maximum": 0.5
+                            },
+                            "second": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 48
+                                },
+                                "above": {
+                                  "type": "boolean"
+                                },
+                                "font": {
+                                  "description": "Glyph atlas role or face id.",
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100
+                                },
+                                "letterSpacing": {
+                                  "type": "number",
+                                  "minimum": -0.1,
+                                  "maximum": 0.5
+                                },
+                                "ink": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "rules": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "text"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "icon": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                                },
+                                "side": {
+                                  "type": "string",
+                                  "enum": [
+                                    "left",
+                                    "right",
+                                    "both"
+                                  ]
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "foot": {
+                              "description": "A strip across the panel foot: directions or a telephone number.",
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 48
+                                },
+                                "plate": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "ink": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "font": {
+                                  "description": "Glyph atlas role or face id.",
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100
+                                }
+                              },
+                              "required": [
+                                "text",
+                                "plate",
+                                "ink"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "accent": {
+                              "description": "A band across the panel top.",
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            },
+                            "art": {
+                              "description": "A picture-only panel: one large pictogram.",
+                              "type": "string",
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                            },
+                            "graphic": {
+                              "description": "A host's picture filling the panel in place of the headline.",
+                              "type": "object",
+                              "properties": {
+                                "aspect": {
+                                  "type": "number",
+                                  "minimum": 0.05,
+                                  "maximum": 20,
+                                  "description": "Width over height of the unit box."
+                                },
+                                "shapes": {
+                                  "minItems": 1,
+                                  "maxItems": 4096,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "color": {
+                                        "type": "string",
+                                        "pattern": "^#[0-9a-fA-F]{6}$"
+                                      },
+                                      "points": {
+                                        "minItems": 3,
+                                        "maxItems": 2048,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "array",
+                                          "prefixItems": [
+                                            {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 1
+                                            },
+                                            {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 1
+                                            }
+                                          ],
+                                          "items": false,
+                                          "minItems": 2,
+                                          "maxItems": 2
+                                        }
+                                      },
+                                      "holes": {
+                                        "maxItems": 64,
+                                        "type": "array",
+                                        "items": {
+                                          "minItems": 3,
+                                          "maxItems": 2048,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "array",
+                                            "prefixItems": [
+                                              {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 1
+                                              },
+                                              {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 1
+                                              }
+                                            ],
+                                            "items": false,
+                                            "minItems": 2,
+                                            "maxItems": 2
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "color",
+                                      "points"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": [
+                                "aspect",
+                                "shapes"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "plate",
+                            "ink"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 1,
+                      "maxItems": 1
+                    },
+                    {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "plate": {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            },
+                            "ink": {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            },
+                            "font": {
+                              "description": "Glyph atlas role or face id.",
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            "letterSpacing": {
+                              "type": "number",
+                              "minimum": -0.1,
+                              "maximum": 0.5
+                            },
+                            "second": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 48
+                                },
+                                "above": {
+                                  "type": "boolean"
+                                },
+                                "font": {
+                                  "description": "Glyph atlas role or face id.",
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100
+                                },
+                                "letterSpacing": {
+                                  "type": "number",
+                                  "minimum": -0.1,
+                                  "maximum": 0.5
+                                },
+                                "ink": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "rules": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "text"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "icon": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                                },
+                                "side": {
+                                  "type": "string",
+                                  "enum": [
+                                    "left",
+                                    "right",
+                                    "both"
+                                  ]
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "foot": {
+                              "description": "A strip across the panel foot: directions or a telephone number.",
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 48
+                                },
+                                "plate": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "ink": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "font": {
+                                  "description": "Glyph atlas role or face id.",
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100
+                                }
+                              },
+                              "required": [
+                                "text",
+                                "plate",
+                                "ink"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "accent": {
+                              "description": "A band across the panel top.",
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            },
+                            "art": {
+                              "description": "A picture-only panel: one large pictogram.",
+                              "type": "string",
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                            },
+                            "graphic": {
+                              "description": "A host's picture filling the panel in place of the headline.",
+                              "type": "object",
+                              "properties": {
+                                "aspect": {
+                                  "type": "number",
+                                  "minimum": 0.05,
+                                  "maximum": 20,
+                                  "description": "Width over height of the unit box."
+                                },
+                                "shapes": {
+                                  "minItems": 1,
+                                  "maxItems": 4096,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "color": {
+                                        "type": "string",
+                                        "pattern": "^#[0-9a-fA-F]{6}$"
+                                      },
+                                      "points": {
+                                        "minItems": 3,
+                                        "maxItems": 2048,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "array",
+                                          "prefixItems": [
+                                            {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 1
+                                            },
+                                            {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 1
+                                            }
+                                          ],
+                                          "items": false,
+                                          "minItems": 2,
+                                          "maxItems": 2
+                                        }
+                                      },
+                                      "holes": {
+                                        "maxItems": 64,
+                                        "type": "array",
+                                        "items": {
+                                          "minItems": 3,
+                                          "maxItems": 2048,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "array",
+                                            "prefixItems": [
+                                              {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 1
+                                              },
+                                              {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 1
+                                              }
+                                            ],
+                                            "items": false,
+                                            "minItems": 2,
+                                            "maxItems": 2
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "color",
+                                      "points"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": [
+                                "aspect",
+                                "shapes"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "plate",
+                            "ink"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "plate": {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            },
+                            "ink": {
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            },
+                            "font": {
+                              "description": "Glyph atlas role or face id.",
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            "letterSpacing": {
+                              "type": "number",
+                              "minimum": -0.1,
+                              "maximum": 0.5
+                            },
+                            "second": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 48
+                                },
+                                "above": {
+                                  "type": "boolean"
+                                },
+                                "font": {
+                                  "description": "Glyph atlas role or face id.",
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100
+                                },
+                                "letterSpacing": {
+                                  "type": "number",
+                                  "minimum": -0.1,
+                                  "maximum": 0.5
+                                },
+                                "ink": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "rules": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "text"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "icon": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                                },
+                                "side": {
+                                  "type": "string",
+                                  "enum": [
+                                    "left",
+                                    "right",
+                                    "both"
+                                  ]
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "foot": {
+                              "description": "A strip across the panel foot: directions or a telephone number.",
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 48
+                                },
+                                "plate": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "ink": {
+                                  "type": "string",
+                                  "pattern": "^#[0-9a-fA-F]{6}$"
+                                },
+                                "font": {
+                                  "description": "Glyph atlas role or face id.",
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100
+                                }
+                              },
+                              "required": [
+                                "text",
+                                "plate",
+                                "ink"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "accent": {
+                              "description": "A band across the panel top.",
+                              "type": "string",
+                              "pattern": "^#[0-9a-fA-F]{6}$"
+                            },
+                            "art": {
+                              "description": "A picture-only panel: one large pictogram.",
+                              "type": "string",
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                            },
+                            "graphic": {
+                              "description": "A host's picture filling the panel in place of the headline.",
+                              "type": "object",
+                              "properties": {
+                                "aspect": {
+                                  "type": "number",
+                                  "minimum": 0.05,
+                                  "maximum": 20,
+                                  "description": "Width over height of the unit box."
+                                },
+                                "shapes": {
+                                  "minItems": 1,
+                                  "maxItems": 4096,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "color": {
+                                        "type": "string",
+                                        "pattern": "^#[0-9a-fA-F]{6}$"
+                                      },
+                                      "points": {
+                                        "minItems": 3,
+                                        "maxItems": 2048,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "array",
+                                          "prefixItems": [
+                                            {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 1
+                                            },
+                                            {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 1
+                                            }
+                                          ],
+                                          "items": false,
+                                          "minItems": 2,
+                                          "maxItems": 2
+                                        }
+                                      },
+                                      "holes": {
+                                        "maxItems": 64,
+                                        "type": "array",
+                                        "items": {
+                                          "minItems": 3,
+                                          "maxItems": 2048,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "array",
+                                            "prefixItems": [
+                                              {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 1
+                                              },
+                                              {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 1
+                                              }
+                                            ],
+                                            "items": false,
+                                            "minItems": 2,
+                                            "maxItems": 2
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "color",
+                                      "points"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": [
+                                "aspect",
+                                "shapes"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "plate",
+                            "ink"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  ],
+                  "description": "The first face, and the one looking the other way (default the first): lettering, a pictogram, a foot strip, or a host picture (graphic)."
+                }
+              },
+              "required": [
+                "id",
+                "position",
+                "size",
+                "faces"
+              ],
+              "additionalProperties": false,
+              "description": "A free-standing sign drawn like the map's roadside boards."
+            },
+            "description": "Free-standing signs; they need the view to have sign lettering."
+          },
           "ground": {
             "maxItems": 64,
             "type": "array",

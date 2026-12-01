@@ -659,3 +659,71 @@ describe('geographic structure ground cutouts', () => {
     }
   });
 });
+
+describe('landmarks a scene stands in for', () => {
+  it('hides a placed landmark by id everywhere, also when placed later, and shows it again', async () => {
+    const models = new StructureModelLibrary(async () =>
+      new THREE.Group().add(
+        new THREE.Mesh(new THREE.BoxGeometry(8, 12, 6), new THREE.MeshStandardMaterial()),
+      ),
+    );
+    const entry: StructurePlacement = {
+      ...base,
+      groundCutout: undefined as never,
+      scene: { ref: 'great-wheel', enterDistance: 300 },
+    };
+    delete (entry as { groundCutout?: unknown }).groundCutout;
+    registerStructurePlacementsSchema();
+    const schema = getSchema('structure-placements')?.zod;
+    if (!schema) throw new Error('Missing placements schema');
+    expect(schema.safeParse(catalog(entry)).success).toBe(true);
+    expect(
+      schema.safeParse(
+        catalog({ ...entry, scene: { ref: 'great-wheel', enterDistance: 300, exitDistance: 100 } }),
+      ).success,
+    ).toBe(false);
+    expect(schema.safeParse(catalog({ ...entry, scene: { ref: '' } as never })).success).toBe(
+      false,
+    );
+    const r = createWorldgenSemanticRenderers(pack, {
+      structures: createStructureIndex(catalog(entry)),
+      structureObjects: models,
+      roads: { renderTransportation: false },
+      generator: {
+        generate: async () => ({
+          placements: [],
+          records: [],
+          stats: emptyWorldgenStats(),
+          hash: 'empty',
+          skippedByOwnership: 0,
+          clippedPieces: 0,
+        }),
+        dispose() {},
+      },
+    });
+    const abort = new AbortController();
+    try {
+      const first = await r.humanFeatures.createTile(
+        createEmptyTerrainSemanticTile(),
+        context(abort.signal),
+      );
+      const placed = (root: THREE.Object3D | undefined) => root?.getObjectByName('structure:bowl');
+      expect(placed(first)?.visible).toBe(true);
+      r.setStructureHidden('bowl', true);
+      expect(placed(first)?.visible).toBe(false);
+      // A copy placed while it is hidden (another tile, another level) is hidden too.
+      const second = await r.humanFeatures.createTile(
+        createEmptyTerrainSemanticTile(),
+        context(abort.signal),
+      );
+      expect(placed(second)?.visible).toBe(false);
+      r.setStructureHidden('bowl', false);
+      expect(placed(first)?.visible).toBe(true);
+      expect(placed(second)?.visible).toBe(true);
+      if (first) r.humanFeatures.disposeTile?.(first);
+      if (second) r.humanFeatures.disposeTile?.(second);
+    } finally {
+      r.dispose();
+    }
+  });
+});

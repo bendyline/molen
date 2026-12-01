@@ -6,7 +6,7 @@
  */
 import '../../../worldgen/scripts/install-deterministic-math.mjs';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
-import { quad, sheet, T } from './mesh-kit.mjs';
+import { loft, quad, sheet, T } from './mesh-kit.mjs';
 
 const a = new T.Vector3(),
   b = new T.Vector3(),
@@ -106,6 +106,77 @@ export function cockpitBulkhead(
     holes.map((hole) => hole.map(([x, y]) => [x, y, z])),
   );
   return outline;
+}
+/**
+ * A glareshield hood over the windscreen floor ahead of the instrument panel. From the seat a
+ * real hood's edge is the lowest thing ahead and the outside shows straight beyond it. A panel
+ * brow set low under a long windscreen showed the sill rails meeting in a V at the windscreen
+ * tip instead, over the nose deck and the open cockpit cut-out. The hood rises from the brow to
+ * a crest that hides the tip from the eye, then falls away, unseen, to the glass.
+ *
+ * `canopy` rows are [z, half-width at the rail, rail height, crown] of an elliptical glass loft,
+ * and `profile` is [z, crown height] pairs from the brow forward. Each section spans the glass
+ * from sill to sill with a flat-topped superellipse (`squareness`) kept `clearance` inside the
+ * glass. Its edges sit `inset` inboard of and `lift` above the sill line, inside the sill rail.
+ * `brow` (points at the first section's z, from the pilot's left to right) is joined to the
+ * hood's rear edge by a face toward the pilot; `deck` closes the hood's nose down to that height.
+ */
+export function windscreenHood(
+  d,
+  canopy,
+  profile,
+  material,
+  { brow, deck, inset = 0.008, lift = 0.018, clearance = 0.01, squareness = 4, count = 21 } = {},
+) {
+  const rows = [...canopy].sort((p, q) => q[0] - p[0]);
+  const glassAt = (z) => {
+    const i = Math.min(
+        rows.length - 1,
+        Math.max(
+          1,
+          rows.findIndex(([q]) => q <= z),
+        ),
+      ),
+      [z0, w0, b0, t0] = rows[i - 1],
+      [z1, w1, b1, t1] = rows[i],
+      f = (z - z1) / (z0 - z1);
+    return { w: w1 + (w0 - w1) * f, b: b1 + (b0 - b1) * f, t: t1 + (t0 - t1) * f };
+  };
+  const sections = profile.map(([z, top]) => {
+    const { w, b, t } = glassAt(z),
+      half = w - inset,
+      sill = b + lift;
+    return {
+      z,
+      points: Array.from({ length: count }, (_, j) => {
+        const x = half * Math.cos((j * Math.PI) / (count - 1)),
+          u = Math.min(1, Math.abs(x) / half),
+          crown = sill + (top - sill) * (1 - u ** squareness) ** (1 / squareness),
+          inside = b + (t - b) * Math.sqrt(Math.max(0, 1 - (x / w) ** 2)) - clearance;
+        return [x, Math.max(sill, Math.min(crown, inside))];
+      }),
+    };
+  });
+  loft(d, sections, material, { caps: false, skip: (_, j) => j === count - 1 });
+  const first = sections[0],
+    last = sections.at(-1);
+  if (brow)
+    sheet(
+      d,
+      [...first.points.map(([x, y]) => [x, y, first.z]), ...[...brow].reverse()],
+      material,
+      [0, 0, -1],
+    );
+  if (deck !== undefined) {
+    const edge = last.points[0][0];
+    sheet(
+      d,
+      [...last.points.map(([x, y]) => [x, y, last.z]), [-edge, deck, last.z], [edge, deck, last.z]],
+      material,
+      [0, 0, 1],
+    );
+  }
+  return sections;
 }
 /**
  * Line the exterior surfaces the crew sees directly from a seat (canopy bows, sills, the inside

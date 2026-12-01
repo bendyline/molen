@@ -1,0 +1,284 @@
+{
+  "format": "molen/livery-roles@1",
+  "doc": "Where a host's own artwork goes on each model, by role: emblem (a compact mark) and title (a wide lockup). Merged into the types' livery component by packages/entities/scripts/generate-models.mjs; review with preview-livery-roles.mjs.",
+  "types": {
+    "molen.entities.vehicle.sedan": {
+      "anchors": {
+        "role-front-door-l": {
+          "slot": "body",
+          "position": [1, 0.43, 0.6],
+          "size": [0.19, 0.06, 0.09],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-front-door-r": {
+          "slot": "body",
+          "position": [0, 0.43, 0.6],
+          "size": [0.19, 0.06, 0.09],
+          "rotation": [0, -1.5708, 0]
+        },
+        "role-rear-door-l": {
+          "slot": "body",
+          "position": [1, 0.43, 0.4],
+          "size": [0.07, 0.07, 0.09],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-rear-door-r": {
+          "slot": "body",
+          "position": [0, 0.43, 0.4],
+          "size": [0.07, 0.07, 0.09],
+          "rotation": [0, -1.5708, 0]
+        }
+      },
+      "roles": {
+        "title": [{ "anchors": ["role-front-door-l", "role-front-door-r"] }],
+        "emblem": [{ "anchors": ["role-rear-door-l", "role-rear-door-r"] }]
+      }
+    },
+    "molen.entities.aircraft.cessna_172s": {
+      "slots": { "role-skin": { "materials": ["Skyhawk-white", "Skyhawk-navy"] } },
+      "anchors": {
+        "role-fin-l": {
+          "slot": "role-skin",
+          "position": [0.5141, 0.7, 0.075],
+          "size": [0.06, 0.06, 0.0265],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-fin-r": {
+          "slot": "role-skin",
+          "position": [0.4859, 0.7, 0.075],
+          "size": [0.06, 0.06, 0.0265],
+          "rotation": [0, -1.5708, 0]
+        },
+        "role-cowl-l": {
+          "slot": "role-skin",
+          "position": [0.546, 0.37, 0.89],
+          "size": [0.085, 0.028, 0.04],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-cowl-r": {
+          "slot": "role-skin",
+          "position": [0.454, 0.37, 0.89],
+          "size": [0.085, 0.028, 0.04],
+          "rotation": [0, -1.5708, 0]
+        }
+      },
+      "roles": {
+        "emblem": [{ "anchors": ["role-fin-l", "role-fin-r"] }],
+        "title": [{ "anchors": ["role-cowl-l", "role-cowl-r"] }]
+      }
+    },
+    "molen.entities.aircraft.cessna_182t": {
+      "slots": { "role-skin": { "materials": ["Skylane-white", "Skylane-green"] } },
+      "anchors": {
+        "role-fin-l": {
+          "slot": "role-skin",
+          "position": [0.5142, 0.69, 0.1],
+          "size": [0.055, 0.055, 0.0266],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-fin-r": {
+          "slot": "role-skin",
+          "position": [0.4858, 0.69, 0.1],
+          "size": [0.055, 0.055, 0.0266],
+          "rotation": [0, -1.5708, 0]
+        },
+        "role-cowl-l": {
+          "slot": "role-skin",
+          "position": [0.55, 0.35, 0.9],
+          "size": [0.086, 0.028, 0.04],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-cowl-r": {
+          "slot": "role-skin",
+          "position": [0.45, 0.35, 0.9],
+          "size": [0.086, 0.028, 0.04],
+          "rotation": [0, -1.5708, 0]
+        }
+      },
+      "roles": {
+        "emblem": [{ "anchors": ["role-fin-l", "role-fin-r"] }],
+        "title": [{ "anchors": ["role-cowl-l", "role-cowl-r"] }]
+      }
+    },
+    "molen.entities.aircraft.pa_28_180": {
+      "slots": {
+        "role-skin": { "materials": ["Cherokee-ivory", "Cherokee-blue", "Cherokee-gold"] }
+      },
+      "anchors": {
+        "role-fin-l": {
+          "slot": "role-skin",
+          "position": [0.5142, 0.74, 0.075],
+          "size": [0.06, 0.06, 0.0262],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-fin-r": {
+          "slot": "role-skin",
+          "position": [0.4858, 0.74, 0.075],
+          "size": [0.06, 0.06, 0.0262],
+          "rotation": [0, -1.5708, 0]
+        },
+        "role-cowl-l": {
+          "slot": "role-skin",
+          "position": [0.56, 0.46, 0.889],
+          "size": [0.098, 0.033, 0.048],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-cowl-r": {
+          "slot": "role-skin",
+          "position": [0.44, 0.46, 0.889],
+          "size": [0.098, 0.033, 0.048],
+          "rotation": [0, -1.5708, 0]
+        }
+      },
+      "roles": {
+        "emblem": [{ "anchors": ["role-fin-l", "role-fin-r"] }],
+        "title": [{ "anchors": ["role-cowl-l", "role-cowl-r"] }]
+      }
+    },
+    "molen.entities.aircraft.bonanza_g36": {
+      "slots": { "role-skin": { "materials": ["Bonanza-ivory", "Bonanza-navy"] } },
+      "anchors": {
+        "role-fin-l": {
+          "slot": "role-skin",
+          "position": [0.5128, 0.76, 0.095],
+          "size": [0.055, 0.055, 0.0236],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-fin-r": {
+          "slot": "role-skin",
+          "position": [0.4872, 0.76, 0.095],
+          "size": [0.055, 0.055, 0.0236],
+          "rotation": [0, -1.5708, 0]
+        },
+        "role-cowl-l": {
+          "slot": "role-skin",
+          "position": [0.554, 0.42, 0.898],
+          "size": [0.088, 0.029, 0.044],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-cowl-r": {
+          "slot": "role-skin",
+          "position": [0.446, 0.42, 0.898],
+          "size": [0.088, 0.029, 0.044],
+          "rotation": [0, -1.5708, 0]
+        }
+      },
+      "roles": {
+        "emblem": [{ "anchors": ["role-fin-l", "role-fin-r"] }],
+        "title": [{ "anchors": ["role-cowl-l", "role-cowl-r"] }]
+      }
+    },
+    "molen.entities.aircraft.baron_g58": {
+      "anchors": {
+        "role-fin-l": {
+          "slot": "skin",
+          "position": [0.503, 0.7186, 0.0814],
+          "size": [0.07, 0.07, 0.0174],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-fin-r": {
+          "slot": "skin",
+          "position": [0.497, 0.7186, 0.0814],
+          "size": [0.07, 0.07, 0.0174],
+          "rotation": [0, -1.5708, 0]
+        },
+        "role-nose-l": {
+          "slot": "skin",
+          "position": [0.537, 0.3, 0.9],
+          "size": [0.08, 0.026, 0.04],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-nose-r": {
+          "slot": "skin",
+          "position": [0.463, 0.3, 0.9],
+          "size": [0.08, 0.026, 0.04],
+          "rotation": [0, -1.5708, 0]
+        }
+      },
+      "roles": {
+        "emblem": [{ "anchors": ["role-fin-l", "role-fin-r"] }],
+        "title": [{ "anchors": ["role-nose-l", "role-nose-r"] }]
+      }
+    },
+    "molen.entities.aircraft.cirrus_sr22t": {
+      "slots": { "role-skin": { "materials": ["Cirrus-pearl", "Cirrus-graphite"] } },
+      "anchors": {
+        "role-fin-l": {
+          "slot": "role-skin",
+          "position": [0.5034, 0.7494, 0.0683],
+          "size": [0.05, 0.05, 0.0069],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-fin-r": {
+          "slot": "role-skin",
+          "position": [0.4966, 0.7494, 0.0683],
+          "size": [0.05, 0.05, 0.0069],
+          "rotation": [0, -1.5708, 0]
+        },
+        "role-cowl-l": {
+          "slot": "role-skin",
+          "position": [0.547, 0.39, 0.893],
+          "size": [0.077, 0.026, 0.045],
+          "rotation": [0, 1.5708, 0]
+        },
+        "role-cowl-r": {
+          "slot": "role-skin",
+          "position": [0.453, 0.39, 0.893],
+          "size": [0.077, 0.026, 0.045],
+          "rotation": [0, -1.5708, 0]
+        }
+      },
+      "roles": {
+        "emblem": [{ "anchors": ["role-fin-l", "role-fin-r"], "avoid": ["usaf-academy-t53a"] }],
+        "title": [{ "anchors": ["role-cowl-l", "role-cowl-r"] }]
+      }
+    },
+    "molen.entities.aircraft.p51d": {
+      "anchors": {
+        "role-fin-l": {
+          "slot": "tail-skin",
+          "position": [0.5171, 0.4105, 0.098],
+          "size": [0.065, 0.065, 0.0308],
+          "rotation": [-0.2269, 1.5708, 0]
+        },
+        "role-fin-r": {
+          "slot": "tail-skin",
+          "position": [0.4829, 0.4105, 0.098],
+          "size": [0.065, 0.065, 0.0308],
+          "rotation": [-0.2269, -1.5708, 0]
+        },
+        "role-nose-l": {
+          "slot": "body-fuselage",
+          "position": [0.9576, 0.5958, 0.831],
+          "size": [0.12, 0.036, 0.061],
+          "rotation": [-0.2269, 1.5708, 0]
+        },
+        "role-nose-r": {
+          "slot": "body-fuselage",
+          "position": [0.0424, 0.5958, 0.831],
+          "size": [0.12, 0.036, 0.061],
+          "rotation": [-0.2269, -1.5708, 0]
+        }
+      },
+      "roles": {
+        "emblem": [
+          {
+            "anchors": ["role-fin-l", "role-fin-r"],
+            "avoid": [
+              "raaf-77-squadron-a68-809",
+              "swedish-air-force-j26",
+              "357th-fg-hurry-home-honey",
+              "4th-fg-334th-fs-qp-f"
+            ]
+          }
+        ],
+        "title": [
+          {
+            "anchors": ["role-nose-l", "role-nose-r"],
+            "avoid": ["332nd-fg-bunnie", "357th-fg-hurry-home-honey", "4th-fg-334th-fs-qp-f"]
+          }
+        ]
+      }
+    }
+  }
+}
