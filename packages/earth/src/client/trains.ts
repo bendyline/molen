@@ -23,6 +23,7 @@ import {
 } from '@bendyline/molen-kernel/vehicles';
 import { Transform } from '@bendyline/molen-kernel/world';
 import type { VehicleData, VehicleSpec } from '@bendyline/molen-schema';
+import { sampleTerrainTunnelFloor } from '@bendyline/molen-terrain/client';
 import { type EarthRailNetwork, isLightRailTrack, isMonorailTrack, isRunningTrack } from './rail';
 import type { EarthVehicles } from './vehicles';
 
@@ -182,6 +183,8 @@ export class EarthTrains {
   private count = 0;
   private clock = 0;
   private refreshedAt = 0;
+  /** When tunnel lines were last checked for the bores they run in (`EarthRailNetwork.admitBored`). */
+  private boredAt = 0;
   private nextYard = 0;
   private yardSeed = 0;
   /** When each driven train last stopped against standing cars (seconds of this clock). */
@@ -195,6 +198,9 @@ export class EarthTrains {
     this.vehicles = options.vehicles;
     this.rail = options.rail;
     this.types = options.types;
+    // Trains run through the tunnels the terrain draws, on their bores' floors.
+    const root = this.vehicles.root;
+    if (!this.rail.boring) this.rail.bores((x, z) => sampleTerrainTunnelFloor(root, x, z));
     // Power toward standing cars a train is up against does nothing; the brakes hold it.
     this.removeFilter = this.vehicles.addInputFilter((id, input) => {
       const train = this.trainOf(id);
@@ -559,6 +565,11 @@ export class EarthTrains {
    */
   update(dt: number): void {
     this.clock += dt;
+    // A tile's bores are built after its track is handed over, and shown later still.
+    if (this.clock - this.boredAt > 0.5) {
+      this.boredAt = this.clock;
+      this.rail.admitBored();
+    }
     // Terrain refines as finer tiles stream in: stand every train on the current heights.
     if (this.clock - this.refreshedAt > 2) {
       this.refreshedAt = this.clock;

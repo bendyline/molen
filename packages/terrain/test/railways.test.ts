@@ -583,3 +583,44 @@ describe('railway land', () => {
     }
   });
 });
+
+describe('platforms beside tunnel track', () => {
+  /** Vertices of platform deck (a plaza surface) in the rail bed between x0 and x1. */
+  function deckVertices(object: THREE.Object3D, x0: number, x1: number): number {
+    const bed = object.getObjectByName(TERRAIN_RAIL_MESHES.bed) as THREE.Mesh | undefined;
+    if (!bed) return 0;
+    const position = bed.geometry.getAttribute('position');
+    const detail = bed.geometry.getAttribute('surfaceDetail');
+    let count = 0;
+    for (let i = 0; i < position.count; i++) {
+      const x = position.getX(i);
+      if (x < x0 || x > x1) continue;
+      if (Math.floor(detail.getZ(i) / 128 + 0.001) === TERRAIN_SURFACE_KIND.plaza) count++;
+    }
+    return count;
+  }
+  const station = (tunnel: boolean): TerrainSemanticTile => {
+    const tile = createEmptyTerrainSemanticTile();
+    tile.transportation.push(
+      rail(
+        [
+          [-20, 200],
+          [420, 200],
+        ],
+        tunnel ? { tunnel: true } : {},
+      ),
+    );
+    tile.landcover.push({
+      class: 'platform',
+      polygons: [{ outer: [at(120, 202), at(260, 202), at(260, 205), at(120, 205)] }],
+    });
+    return tile;
+  };
+
+  it('leaves a platform beside track in a tunnel to the bore, and draws one beside open track', () => {
+    const open = createTerrainSurfaceObject(station(false), context());
+    expect(deckVertices(open, 120, 260)).toBeGreaterThan(0);
+    const underground = createTerrainSurfaceObject(station(true), context());
+    expect(deckVertices(underground, 120, 260)).toBe(0);
+  });
+});

@@ -37,6 +37,8 @@ export const TERRAIN_TUNNEL_LINING: {
   readonly asphalt: string;
   readonly ballast: string;
   readonly paving: string;
+  readonly platform: string;
+  readonly tactile: string;
 } = {
   concrete: '#8b8e88',
   // A roof under cover, a shade darker than the walls: soot, and no sky to light it.
@@ -46,6 +48,9 @@ export const TERRAIN_TUNNEL_LINING: {
   asphalt: '#3d4448',
   ballast: '#66635e',
   paving: '#8d8c85',
+  // A platform's deck and the strip along its edge, as the surface layer draws them.
+  platform: '#b8b4a9',
+  tactile: '#c9a227',
 };
 
 /** Mesh names; hosts and tests can find each part of a tile's tunnels by them. */

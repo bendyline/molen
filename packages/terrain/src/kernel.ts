@@ -300,6 +300,7 @@ export {
   type TerrainTunnelWay,
   terrainTunnelBoreProfile,
   terrainTunnelClearance,
+  terrainTunnelCutStart,
   terrainTunnelCutting,
   terrainTunnelCuttingDepths,
   terrainTunnelCuttingLines,

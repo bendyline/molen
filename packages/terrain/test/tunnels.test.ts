@@ -371,6 +371,136 @@ describe('mapped tunnels', () => {
     expect(sampleTerrainTunnel(root, 100, 13, 100)?.floor).toBeCloseTo(10.32);
   });
 
+  /** A tunnel line under the hill, and the roads that surface from its portals. */
+  function forked(lines: [number, number][][], roads: [number, number][][]) {
+    const result = createEmptyTerrainSemanticTile();
+    for (const line of lines)
+      result.transportation.push({ class: 'highway', tunnel: true, width: 12, lines: [line] });
+    for (const line of roads)
+      result.transportation.push({ class: 'highway', width: 12, lines: [line] });
+    return result;
+  }
+  async function buildForked(lines: [number, number][][], roads: [number, number][][]) {
+    const renderer = withTerrainTunnels(
+      { createTile: () => new THREE.Group() },
+      { load: async () => undefined },
+      { load: async () => undefined },
+      2,
+    );
+    const built = await renderer.createTile(
+      forked(lines, roads),
+      context(0, 10, plateau(10, 20, 180)),
+    );
+    const root = new THREE.Group();
+    if (built) root.add(built);
+    root.updateMatrixWorld(true);
+    return root;
+  }
+  /** Highest point of the lining within `reach` of X/Z. */
+  function highestNear(root: THREE.Object3D, x: number, z: number, reach: number): number {
+    const lining = root.getObjectByName(TERRAIN_TUNNEL_MESHES.lining) as THREE.Mesh;
+    const position = lining.geometry.getAttribute('position');
+    let top = Number.NEGATIVE_INFINITY;
+    for (let i = 0; i < position.count; i++)
+      if (Math.hypot(position.getX(i) - x, position.getZ(i) - z) < reach)
+        top = Math.max(top, position.getY(i));
+    return top;
+  }
+  const roads: [number, number][][] = [
+    [
+      [0, 0.5],
+      [0.1, 0.5],
+    ],
+    [
+      [0.9, 0.5],
+      [1, 0.5],
+    ],
+    [
+      [0.9, 0.8],
+      [1, 0.8],
+    ],
+  ];
+
+  it('builds every bore of a tunnel that forks inside the hill, its floors meeting at the fork', async () => {
+    // The main line from x 20 to 180, a branch leaving it at x 100 for a portal at (180, 160).
+    const root = await buildForked(
+      [
+        [
+          [0.1, 0.5],
+          [0.5, 0.5],
+        ],
+        [
+          [0.5, 0.5],
+          [0.9, 0.5],
+        ],
+        [
+          [0.5, 0.5],
+          [0.9, 0.8],
+        ],
+      ],
+      roads,
+    );
+    // Every bore is there, under the hill on the straight grade between portals at 10 m.
+    expect(sampleTerrainTunnel(root, 60, 13, 100)?.floor).toBeCloseTo(10.32);
+    expect(sampleTerrainTunnel(root, 140, 13, 100)?.floor).toBeCloseTo(10.32);
+    expect(sampleTerrainTunnel(root, 140, 13, 130)?.floor).toBeCloseTo(10.32);
+    // They meet at one floor at the fork, a road's clear height under one roof.
+    for (const [x, z] of [
+      [97, 100],
+      [103, 100],
+      [102.4, 101.8],
+    ] as const)
+      expect(sampleTerrainTunnelFloor(root, x, z)).toBeCloseTo(10.32, 1);
+    // No portal's face stands over the fork, 70 m under the hilltop.
+    expect(highestNear(root, 100, 100, 14)).toBeLessThan(10.32 + 6.5 + 0.5);
+  });
+
+  it('builds a branch that leaves a line running straight on through the fork', async () => {
+    const root = await buildForked(
+      [
+        [
+          [0.1, 0.5],
+          [0.5, 0.5],
+          [0.9, 0.5],
+        ],
+        [
+          [0.5, 0.5],
+          [0.9, 0.8],
+        ],
+      ],
+      roads,
+    );
+    expect(sampleTerrainTunnel(root, 60, 13, 100)?.floor).toBeCloseTo(10.32);
+    expect(sampleTerrainTunnel(root, 140, 13, 130)?.floor).toBeCloseTo(10.32);
+    expect(highestNear(root, 100, 100, 14)).toBeLessThan(10.32 + 6.5 + 0.5);
+  });
+
+  it('leaves out a branch with no way out, and keeps the line it leaves', async () => {
+    // The branch stops inside the hill at (160, 145), with no road from it.
+    const root = await buildForked(
+      [
+        [
+          [0.1, 0.5],
+          [0.5, 0.5],
+        ],
+        [
+          [0.5, 0.5],
+          [0.9, 0.5],
+        ],
+        [
+          [0.5, 0.5],
+          [0.8, 0.725],
+        ],
+      ],
+      roads.slice(0, 2),
+    );
+    expect(sampleTerrainTunnel(root, 60, 13, 100)?.floor).toBeCloseTo(10.32);
+    expect(sampleTerrainTunnel(root, 140, 13, 100)?.floor).toBeCloseTo(10.32);
+    expect(sampleTerrainTunnel(root, 140, 13, 130)).toBeUndefined();
+    // The two halves of the line meet as one bore: no face across it where the branch would leave.
+    expect(highestNear(root, 100, 100, 14)).toBeLessThan(10.32 + 6.5 + 0.5);
+  });
+
   it('omits an authored surface passage only when the renderer supplies its exact map ID', async () => {
     const id = 35185020923307;
     const input = surfacing(tile(0.1, 0.9), [0, 0.1], [0.9, 1]);
@@ -843,6 +973,81 @@ describe('mapped tunnels', () => {
     const lamps = root.getObjectByName(TERRAIN_TUNNEL_MESHES.lamps) as THREE.Mesh;
     const lit = lamps.geometry.getAttribute('position');
     for (let i = 0; i < lit.count; i++) expect(lit.getX(i)).toBeGreaterThan(100);
+  });
+
+  /** A rectangle of platform, from x0 to x1 and z0 to z1 meters, in normalized tile coordinates. */
+  const platform = (x0: number, x1: number, z0: number, z1: number) => ({
+    outer: [
+      [x0 / 200, z0 / 200],
+      [x1 / 200, z0 / 200],
+      [x1 / 200, z1 / 200],
+      [x0 / 200, z1 / 200],
+    ] as [number, number][],
+  });
+  /** Railway bores along the tile at each z (meters), under the hill. */
+  function railBores(...zs: number[]) {
+    const result = createEmptyTerrainSemanticTile();
+    for (const z of zs)
+      result.transportation.push({
+        class: 'rail',
+        subclass: 'rail',
+        tunnel: true,
+        width: 6,
+        lines: [
+          [
+            [0.05, z / 200],
+            [0.95, z / 200],
+          ],
+        ],
+      });
+    return result;
+  }
+
+  it('widens a railway bore over the platform beside its track and draws it at track level', () => {
+    // A side platform from 1.2 m to 3.9 m south of the track, from x 60 to 140.
+    const root = new THREE.Group();
+    root.add(
+      createTerrainTunnelObject(railBores(100), context(), undefined, {
+        platforms: [platform(60, 140, 101.2, 103.9)],
+      }),
+    );
+    root.updateMatrixWorld(true);
+    const lining = root.getObjectByName(TERRAIN_TUNNEL_MESHES.lining) as THREE.Mesh;
+    // The wall on the platform's side stands past its far edge; the other where it was.
+    expect(reach(lining, [100, 13, 100], 1)).toBeCloseTo(3.9 + 0.3, 1);
+    expect(reach(lining, [100, 13, 100], -1)).toBeCloseTo(3);
+    // Beyond the platform's ends, the bore is as wide as ever.
+    expect(reach(lining, [40, 13, 100], 1)).toBeCloseTo(3);
+    // The deck stands a main line's platform height over the floor, its edge on the track side.
+    const down = (x: number, z: number) =>
+      new THREE.Raycaster(new THREE.Vector3(x, 13, z), new THREE.Vector3(0, -1, 0)).intersectObject(
+        lining,
+      )[0]?.point.y;
+    expect(down(100, 103)).toBeCloseTo(10.32 + 0.9);
+    expect(down(100, 100)).toBeCloseTo(10.32);
+    // Walkers and queries find the widened bore, and its floor under the platform.
+    expect(sampleTerrainTunnel(root, 100, 13, 103.5)?.floor).toBeCloseTo(10.32);
+  });
+
+  it('splits an island platform between the two bores it lies between, with no wall down it', () => {
+    // Tracks 12 m apart, a 6 m island between them.
+    const root = new THREE.Group();
+    root.add(
+      createTerrainTunnelObject(railBores(94, 106), context(), undefined, {
+        platforms: [platform(60, 140, 97, 103)],
+      }),
+    );
+    root.updateMatrixWorld(true);
+    const lining = root.getObjectByName(TERRAIN_TUNNEL_MESHES.lining) as THREE.Mesh;
+    // From one track to the far wall of the other: one space across the island.
+    expect(reach(lining, [100, 13, 94], 1)).toBeCloseTo(15);
+    // One deck over the island, drawn once.
+    const hits = new THREE.Raycaster(
+      new THREE.Vector3(101.3, 13, 100.7),
+      new THREE.Vector3(0, -1, 0),
+    ).intersectObject(lining);
+    expect(hits[0]?.point.y).toBeCloseTo(10.32 + 0.9);
+    expect(hits.filter((hit) => Math.abs(hit.point.y - 11.22) < 0.01)).toHaveLength(1);
   });
 
   it('uses authored floor and clearance measurements instead of inferring them from the DEM', () => {

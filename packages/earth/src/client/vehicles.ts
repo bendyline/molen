@@ -424,7 +424,8 @@ export class EarthVehicles {
     { front: THREE.Object3D | undefined; rear: THREE.Object3D | undefined }
   >();
 
-  private readonly root: THREE.Object3D;
+  /** The streamed scene the vehicles drive in (`EarthVehiclesOptions.root`). */
+  readonly root: THREE.Object3D;
   private readonly sampleHeight: (x: number, z: number) => number | undefined;
   private readonly loadModel: (kind: string, signal?: AbortSignal) => Promise<THREE.Object3D>;
   private readonly types: TypeLibrary;

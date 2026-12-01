@@ -293,14 +293,20 @@ describe('road grading across tiles', () => {
     const full = 6.5 + 1.5 + 0.32;
     expect(graded.sampleHeight(1350, 1400)).toBeCloseTo(-(full - 0.08 * 50), 1);
     expect(graded.sampleHeight(1250, 1400)).toBeCloseTo(0, 1);
-    // The cutting stops a trough short of the portal, 23.8 m for this 10 m street on a 6.25 m
-    // grid: the ground slopes across a cell where a cutting ends, and that cell is kept clear.
-    const trough = terrainTunnelTroughLength(SIZE / 64, 5);
-    expect(trough).toBeCloseTo(5 + 7 + (SIZE / 64) * Math.SQRT2 + 1);
+    // The cutting stops short of the portal, 21.8 m for this 10 m street on a 6.25 m grid: the
+    // ground slopes across a cell where a cutting ends, and that cell is kept clear of it. The
+    // trough begins a cell and a half farther out, where the ground has reached the floor.
+    const spacing = SIZE / 64;
+    const trough = terrainTunnelTroughLength(spacing, 5);
+    expect(trough).toBeCloseTo(5 + 7 + spacing * Math.SQRT2 + 1 + 1.5 * spacing);
     expect(graded.sampleHeight(1400 - trough - 7, 1400)).toBeCloseTo(
       -(full - 0.08 * (trough + 7)),
       1,
     );
+    // So the street meets the trough's floor where the trough begins: no step down into it.
+    expect(
+      Math.abs(graded.sampleHeight(1400 - trough, 1400) + (full - 0.08 * trough)),
+    ).toBeLessThan(0.15);
     // So the ground at the portal and over the bore is left as it was.
     for (const x of [1395, 1400, 1420, 1440, 1445])
       expect(Math.abs(graded.sampleHeight(x, 1400))).toBeLessThan(0.05);

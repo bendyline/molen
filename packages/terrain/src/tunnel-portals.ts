@@ -28,12 +28,14 @@
  * on a city tile. So the first stretch of a bore stood bare in that slope, its roof and headwall
  * with nothing over or behind them, and a street or a railway crossing over the bore there was
  * drawn down the slope and through it. The cutting therefore stops short of the portal, by enough
- * that no vertex it holds shares a cell with ground past the portal (`terrainTunnelTroughLength`),
+ * that no vertex it holds shares a cell with ground past the portal (`terrainTunnelCutStart`),
  * and the last of the approach is the bore's to build: a trough, walled and open to the sky, down
  * to the portal (`terrainTunnelTrough`, `withTerrainTunnelApproaches`). The ground at the portal
- * and over the bore is then the ground the map has. Between two tunnels (an underground station's
- * tracks, mapped without the tunnel) each end is a trough, and neither cutting digs into the
- * other's: a stretch shorter than two troughs is all trough.
+ * and over the bore is then the ground the map has. The trough begins a cell and a half before
+ * the cutting stops, where the ground has come down to its floor: begun where the cutting stopped,
+ * the ground there still had a cell to fall, and the track stepped down metres into the trough.
+ * Between two tunnels (an underground station's tracks, mapped without the tunnel) each end is a
+ * trough, and neither cutting digs into the other's: a stretch shorter than two is all trough.
  *
  * Related: tunnels.ts (the bores), road-grading.ts (where cuttings are found and applied),
  * road-earthworks.ts (`RoadEarthworkLine.depths`), underpasses.ts (tunnel ways that are streets).
@@ -584,18 +586,32 @@ export function terrainTunnelCutting(
   };
 }
 
+/** Cells of ground a trough and its cutting share, where the ground comes down to the floor. */
+const TROUGH_OVERLAP = 1.5;
+
 /**
  * Meters short of its portal a cutting stops in ground drawn `spacing` meters between vertices,
- * for an approach `halfWidth` meters either side of its centerline. The earthworks hold down
- * every vertex within the cutting's footprint (and at least three quarters of a cell) of a
- * stretch they sink, the last stretch reaching the station after the last sunk one (stations
- * stand 5 m apart); and a vertex moves the ground a cell every way round it. So the last sunk
- * station lies farther from the portal than all of that and a cell's diagonal, and no ground
- * past the portal moves. Never more than 64 m: past that the grid is seen from too far to tell.
+ * for an approach `halfWidth` meters either side of its centerline (ignoring how long the cutting
+ * is: see `terrainTunnelCutStart`). The earthworks hold down every vertex within the cutting's
+ * footprint (and at least three quarters of a cell) of a stretch they sink, the last stretch
+ * reaching the station after the last sunk one (stations stand 5 m apart); and a vertex moves
+ * the ground a cell every way round it. So the last sunk station lies farther from the portal
+ * than all of that and a cell's diagonal, and no ground past the portal moves.
+ */
+function cutReach(spacing: number, halfWidth: number): number {
+  const holds = Math.max(halfWidth + 2, spacing * 0.75);
+  return EARTHWORK_STATION + holds + spacing * Math.SQRT2 + 1;
+}
+
+/**
+ * Meters of trough at a portal in ground drawn `spacing` meters between vertices, for an approach
+ * `halfWidth` meters either side of its centerline, where the cutting is long enough to need it
+ * all: as far as the cutting stops short of the portal (`terrainTunnelCutStart`), and a cell and
+ * a half more, over which the ground comes down to the cutting's floor. Never more than 96 m: past
+ * that the grid is seen from too far to tell.
  */
 export function terrainTunnelTroughLength(spacing: number, halfWidth = 0): number {
-  const holds = Math.max(halfWidth + 2, spacing * 0.75);
-  return Math.min(64, Math.max(10, EARTHWORK_STATION + holds + spacing * Math.SQRT2 + 1));
+  return Math.min(96, Math.max(10, cutReach(spacing, halfWidth) + TROUGH_OVERLAP * spacing));
 }
 
 /**
@@ -610,6 +626,16 @@ export function terrainTunnelTrough(cutting: TerrainTunnelCutting, spacing: numb
     cutting.depth / cutting.grade,
     terrainTunnelTroughLength(spacing, transportWidth(cutting.approach) / 2),
   );
+}
+
+/**
+ * Meters out from its portal at which a cutting begins to dig in ground drawn `spacing` meters
+ * between vertices: a cell and a half inside the trough, so that by the trough's outer end the
+ * ground has come down to the cutting's floor. 0 for a portal with no cutting.
+ */
+export function terrainTunnelCutStart(cutting: TerrainTunnelCutting, spacing: number): number {
+  const trough = terrainTunnelTrough(cutting, spacing);
+  return trough > 0 ? Math.max(0, trough - TROUGH_OVERLAP * spacing) : 0;
 }
 
 /** The cut ground at the outer end of a cutting's trough: where the bore that includes it begins. */
@@ -691,7 +717,10 @@ function alongApproach(
   return undefined;
 }
 
-/** Which stations of a graded line lie in a cutting's trough, for ground `spacing` m apart. */
+/**
+ * Which stations of a graded line lie short of where a cutting begins to dig (`terrainTunnelCutStart`),
+ * for ground `spacing` m apart: no cutting digs there.
+ */
 function troughStations(
   points: Float64Array,
   bounds: readonly [number, number, number, number],
@@ -701,7 +730,7 @@ function troughStations(
   let found: Uint8Array | undefined;
   const stations = points.length >> 1;
   for (const cutting of cuttings) {
-    const trough = terrainTunnelTrough(cutting, spacing);
+    const trough = terrainTunnelCutStart(cutting, spacing);
     if (trough <= 0) continue;
     const reach = trough + 1;
     if (
@@ -737,8 +766,8 @@ function troughStations(
  * How far below its profile each station of a graded line (`points`, world X/Z pairs) is cut,
  * where it is the approach to one of `cuttings`; undefined when none of it is. A station belongs
  * to an approach when it lies on the approach's centerline, running along it. With `spacing`
- * (meters between vertices of the ground being graded), nothing is cut within each cutting's
- * trough: that is its bore's.
+ * (meters between vertices of the ground being graded), nothing is cut short of where a cutting
+ * begins to dig (`terrainTunnelCutStart`): the ground nearer the portal is its bore's trough.
  */
 export function terrainTunnelCuttingDepths(
   points: Float64Array,
@@ -748,14 +777,14 @@ export function terrainTunnelCuttingDepths(
 ): Float32Array | undefined {
   let depths: Float32Array | undefined;
   const stations = points.length >> 1;
-  // Stations in any cutting's trough, where no cutting digs: between two tunnels, the far
-  // portal's cutting reached this one's trough and took its ground down again.
+  // Stations short of where any cutting digs: between two tunnels, the far portal's cutting
+  // reached this one's trough and took its ground down again.
   const troughed =
     spacing === undefined ? undefined : troughStations(points, bounds, cuttings, spacing);
   for (const cutting of cuttings) {
     if (cutting.depth <= 0) continue;
     const reach = cutting.depth / cutting.grade;
-    const trough = spacing === undefined ? 0 : terrainTunnelTrough(cutting, spacing);
+    const trough = spacing === undefined ? 0 : terrainTunnelCutStart(cutting, spacing);
     if (trough >= reach - 1e-6) continue;
     const { chain, distances } = cutting;
     let minX = Number.POSITIVE_INFINITY,
@@ -829,7 +858,7 @@ export function terrainTunnelCuttingLines(
   for (const cutting of cuttings) {
     if (cutting.depth <= 0 || isRoadEarthworkGraded(cutting.approach)) continue;
     const reach = cutting.depth / cutting.grade;
-    const trough = spacing === undefined ? 0 : terrainTunnelTrough(cutting, spacing);
+    const trough = spacing === undefined ? 0 : terrainTunnelCutStart(cutting, spacing);
     const { chain, distances } = cutting;
     const stations: number[] = [];
     const along: number[] = [];
@@ -862,8 +891,8 @@ export function terrainTunnelCuttingLines(
           cuttings.some(
             (other) =>
               other !== cutting &&
-              (alongApproach(other, x, z, terrainTunnelTrough(other, spacing)) ?? Infinity) <
-                terrainTunnelTrough(other, spacing) - 1e-6,
+              (alongApproach(other, x, z, terrainTunnelCutStart(other, spacing)) ?? Infinity) <
+                terrainTunnelCutStart(other, spacing) - 1e-6,
           )
         ) {
           stations.length = i;

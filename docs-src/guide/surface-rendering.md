@@ -751,9 +751,11 @@ motorway at grade was a box across the motorway. The inference, in
   16 m on a city tile at default quality. Cut down to the portal, that slope lay over the bore:
   its first stretch stood bare as a box, and a street or railway crossing over it was drawn down
   the slope and through it. So a cutting stops short of its portal, far enough that no vertex it
-  holds shares a cell with ground past the portal (`terrainTunnelTroughLength`: three quarters of
-  a cell or the way's own footprint, a cell's diagonal, a station and a meter; about 41 m on a
-  16 m grid, never more than 64 m). The last of the approach becomes a trough. The road grading
+  holds shares a cell with ground past the portal (`terrainTunnelCutStart`: three quarters of a
+  cell or the way's own footprint, a cell's diagonal, a station and a meter). The trough begins a
+  cell and a half before that, where the ground has come down to the cutting's floor, so the way
+  meets the trough's floor without a step (`terrainTunnelTroughLength`: about 64 m on a 16 m grid,
+  35 m on an 8 m one, never more than 96 m). The last of the approach becomes a trough. The road grading
   (`tunnelApproaches`, applying `withTerrainTunnelApproaches`) hands that stretch to the tunnel
   as a piece marked `tunnelOpen`. The painter then leaves it, traffic runs on its floor, and the
   bores build it as walls with a parapet over the ground beside each, open to the sky and never
@@ -763,6 +765,23 @@ motorway at grade was a box across the motorway. The inference, in
   as the map has it. Between two tunnels (an underground station mapped without the tunnel) each
   end is a trough, and neither cutting digs into the other's trough. A stretch shorter than two
   troughs is all trough: Wolli Creek's 84 m between the Airport line's tunnels is.
+- **Forks.** A tunnel that forks inside the hill is built when every branch reaches a portal (or
+  another fork that does). A branch may leave partway along a line that runs straight on: the line
+  is cut there. The floor at a fork is where a straight bore between the two portals that run most
+  nearly through it would have it, raised no higher than the clear height and cover under the
+  ground allow and kept within each branch's grade of its portal, so every branch meets it at one
+  floor. No portal's face stands over a fork. A branch with no way out is left out, and the line
+  it leaves is built on through the fork.
+- **Platforms.** A railway bore widens over a platform the map has beside its track, one that
+  begins within the bore or a meter past its wall, out to the platform's far edge. It draws the
+  platform at the height over its floor that the surface layer gives platforms by their track
+  (0.9 m for a main line, 1 m for a metro, 0.36 m for light rail), with its faces down to the floor
+  and a tactile strip along each edge beside a track. Two bores either side of an island platform
+  each take the half nearer their own track, with no wall down the middle. The surface layer
+  leaves out a platform whose nearest track runs in a tunnel or trough; drawn on the ground,
+  Wolli Creek's platforms stood on the street eight meters over the trains that stop at them.
+  `createTerrainTunnelObject` takes the tile's platforms as `options.platforms`; `withTerrainTunnels`
+  passes them from the tile's land cover (`isTerrainPlatform`).
 - **Bores that meet are one space.** A double track is two ways a few meters apart, each mapped
   as a tunnel, and a bore for each stood the inner wall of either in the middle of the other.
   Where two bores overlap at the same depth, each keeps the part of its cross-section that lies

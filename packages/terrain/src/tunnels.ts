@@ -26,6 +26,12 @@
  * roofed, that meets its tunnel end to end at the portal, so the roof still begins where the
  * map's tunnel does.
  *
+ * A tunnel may fork inside the hill. Its pieces then end at the fork as well as at portals. The
+ * floor there is where a straight bore between the two portals that run most nearly through the
+ * fork would have it, raised no higher than the clear height and cover under the ground allow,
+ * and within each piece's grade of its portal. Every piece meeting there works it out alike, so
+ * their floors meet, and no portal's face stands over a fork.
+ *
  * Bores that run into each other are one space. A double-track railway is two ways a few meters
  * apart, each mapped as a tunnel, and a bore of its own for each stood the inner wall of either
  * in the middle of the other. So wherever two bores overlap at the same depth, each keeps the
@@ -36,6 +42,13 @@
  * meters apart the one that ends farther in is built out to the other's end, so both open in
  * one mouth. The same rule opens a doorway where a cross-passage meets a bore, and a chamber
  * where two bores cross.
+ *
+ * A railway bore widens over a platform the map has beside its track (an underground station's,
+ * or one in the trough to its portal), out to the platform's far edge, and draws the platform at
+ * the height over its floor that the surface layer gives platforms by their track; the surface
+ * layer leaves such platforms out. Drawn on the ground, a station's platforms stood on the street
+ * eight meters over the trains that stop at them. Where two bores widen toward one platform, each
+ * takes the side of it nearer its own track.
  *
  * What a bore carries is laid in it by tunnel-fittings.ts: track, lane lines, walkways, lamps.
  *
@@ -52,14 +65,17 @@ import {
   terrainLinePath,
 } from './line-path';
 import { TerrainSurfaceMeshBuilder } from './linear-features';
+import { pointInPolygon, ringSignedArea } from './polygon';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { type TerrainPyramidTileAddress, terrainPyramidTileKey } from './pyramid-types';
+import { terrainRailTrack } from './rail-features';
 import type { TerrainSemanticTileRenderer, TerrainSemanticTileSource } from './semantic-client';
 import { clipTerrainSemanticLine } from './semantic-overzoom';
 import {
   createEmptyTerrainSemanticTile,
   type TerrainSemanticLine,
   type TerrainSemanticPoint,
+  type TerrainSemanticPolygon,
   type TerrainSemanticTile,
   type TerrainTransportationFeature,
 } from './semantic-types';
@@ -79,6 +95,7 @@ import {
   terrainTunnelLiningMaterial,
 } from './tunnel-fittings';
 import {
+  TERRAIN_TUNNEL_COVER,
   TERRAIN_TUNNEL_GRADE,
   type TerrainTunnelBoreProfile,
   type TerrainTunnelFamily,
@@ -125,6 +142,14 @@ const CLAIM_OVERREACH = 0.5;
 const SECTION_TOLERANCE = 0.12;
 /** Side of the cells bore pieces are kept in for those questions, meters. */
 const CLAIM_CELL = 24;
+/** Meters past its own wall a railway bore looks for a platform beside its track. */
+const PLATFORM_REACH = 8;
+/** Meters across the tactile strip along a platform's edge beside a track. */
+const TACTILE_WIDTH = 0.55;
+/** Meters between a platform's far edge and the wall the bore is widened out to. */
+const PLATFORM_CLEARANCE = 0.3;
+/** Meters between the places across a bore where a platform is looked for. */
+const PLATFORM_STEP = 0.2;
 /** Meters a roof may stand out of the ground the tile draws and still be a roof. */
 const ROOF_PROUD = 0.5;
 /** Meters outside a wall at which the ground it holds back is read. */
@@ -188,6 +213,10 @@ interface Bore {
   height: number;
   profile: TerrainTunnelBoreProfile;
   pieces: BorePiece[];
+  /** The tunnel line it was made from. */
+  line: TerrainSemanticLine;
+  /** The platforms (indices into the builder's list) it may widen over: a railway bore's only. */
+  platforms: number[];
 }
 /** The bore a point across another was given to, as it is there. */
 interface Claim {
@@ -422,6 +451,25 @@ export interface TerrainTunnelObjectOptions {
   crossings?: readonly TerrainTransportationFeature[];
   /** Lay track, lane lines, walkways and lamps in the bores (default true); false for bare bores. */
   fittings?: boolean;
+  /**
+   * The tile's platforms (normalized tile coordinates, as `TerrainSemanticTile.landcover` has
+   * them): a railway bore widens over one beside its track and draws it at track level.
+   */
+  platforms?: readonly TerrainSemanticPolygon[];
+}
+
+/** Whether a land cover feature is a railway platform. */
+export function isTerrainPlatform(feature: { class?: string; subclass?: string }): boolean {
+  return /platform/.test(`${feature.class ?? ''} ${feature.subclass ?? ''}`);
+}
+
+/**
+ * Height of a platform's deck over the rails' ballast, by its track: 0.36 m for light rail and
+ * trams, 1 m for a metro, 0.9 m for a main line (the surface layer's, outside North America).
+ */
+function platformHeight(feature: TerrainTransportationFeature): number {
+  const mode = terrainRailTrack(feature)?.mode;
+  return mode === 'light' || mode === 'tram' ? 0.36 : mode === 'subway' ? 1 : 0.9;
 }
 
 /**
@@ -543,7 +591,9 @@ export function createTerrainTunnelObject(
   const openings: [number, number][][] = [];
   const ceilings: number[] = [];
   const concrete = new THREE.Color(TERRAIN_TUNNEL_LINING.concrete),
-    soffit = new THREE.Color(TERRAIN_TUNNEL_LINING.soffit);
+    soffit = new THREE.Color(TERRAIN_TUNNEL_LINING.soffit),
+    deckColor = new THREE.Color(TERRAIN_TUNNEL_LINING.platform),
+    tactile = new THREE.Color(TERRAIN_TUNNEL_LINING.tactile);
   const floors: Record<TerrainTunnelFamily, THREE.Color> = {
     road: new THREE.Color(TERRAIN_TUNNEL_LINING.asphalt),
     rail: new THREE.Color(TERRAIN_TUNNEL_LINING.ballast),
@@ -551,6 +601,31 @@ export function createTerrainTunnelObject(
   };
   const size = context.tileSize;
 
+  // The tile's platforms in tile-local meters, with their bounds.
+  const platforms = (options.platforms ?? []).flatMap((polygon) => {
+    const scale = (ring: readonly TerrainSemanticPoint[]): TerrainSemanticPoint[] =>
+      ring.map(([u, v]): TerrainSemanticPoint => [u * size, v * size]);
+    const outer = scale(polygon.outer);
+    if (outer.length < 3) return [];
+    let minX = Number.POSITIVE_INFINITY,
+      minZ = Number.POSITIVE_INFINITY,
+      maxX = Number.NEGATIVE_INFINITY,
+      maxZ = Number.NEGATIVE_INFINITY;
+    for (const [x, z] of outer) {
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x);
+      minZ = Math.min(minZ, z);
+      maxZ = Math.max(maxZ, z);
+    }
+    return [
+      {
+        polygon: { outer, holes: (polygon.holes ?? []).map(scale) } as TerrainSemanticPolygon,
+        bounds: [minX, minZ, maxX, maxZ] as const,
+        /** The bores that widened over it, and the floor and height to draw it at. */
+        used: new Set<number>(),
+      },
+    ];
+  });
   // Every bore's floor and roof along it first: what one bore gives up to another depends on both.
   interface Draft {
     feature: TerrainTransportationFeature;
@@ -561,8 +636,102 @@ export function createTerrainTunnelObject(
     profile: TerrainTunnelBoreProfile;
     /** A trough: a stretch of approach, never roofed. */
     open: boolean;
+    /** The tunnel line it was made from. */
+    line: TerrainSemanticLine;
   }
   const drafts: Draft[] = [];
+  /**
+   * Where a bore's line meets another bore's line end to end, other than a trough: a fork, or
+   * where a branch the route left out leaves (completeRoutes keeps a piece's fork only where
+   * another piece goes on). Inside the hill, not a portal.
+   */
+  const lineEnds: { x: number; z: number; trough: boolean; line: TerrainSemanticLine }[] = [];
+  for (const feature of tile.transportation) {
+    if (!feature.tunnel) continue;
+    for (const line of feature.lines)
+      for (const p of [line[0], line.at(-1)] as TerrainSemanticPoint[])
+        if (p)
+          lineEnds.push({
+            x: p[0] * size,
+            z: p[1] * size,
+            trough: feature.tunnelOpen === true,
+            line,
+          });
+  }
+  const inside = (x: number, z: number, line: TerrainSemanticLine): boolean =>
+    lineEnds.some(
+      (end) => end.line !== line && !end.trough && Math.hypot(end.x - x, end.z - z) < 0.5,
+    );
+  /** A portal's floor: the pavement on its cutting's floor, or on the ground. */
+  const portalFloor = (x: number, z: number, lift: number): number | undefined => {
+    const ground = options.portalGround?.(x, z) ?? groundAt(x, z);
+    return ground === undefined ? undefined : ground + lift;
+  };
+  /** The floor at a fork (see the header), once per fork, for every piece that meets there. */
+  const forkFloors: { x: number; z: number; floor: number | undefined }[] = [];
+  const forkFloor = (
+    x: number,
+    z: number,
+    height: number,
+    lift: number,
+    grade: number,
+  ): number | undefined => {
+    const known = forkFloors.find((fork) => Math.hypot(fork.x - x, fork.z - z) < 0.5);
+    if (known) return known.floor;
+    const ground = groundAt(x, z);
+    let floor: number | undefined;
+    if (ground !== undefined) {
+      // As high as the clear height and cover under the ground there allow, at most.
+      const envelope = ground - height - TERRAIN_TUNNEL_COVER;
+      // The pieces that meet here and run to a portal: their floor there, length and direction.
+      const arms: { floor: number; length: number; dx: number; dz: number }[] = [];
+      for (const end of lineEnds) {
+        if (end.trough || Math.hypot(end.x - x, end.z - z) >= 0.5) continue;
+        const line = end.line;
+        const start = line[0] as TerrainSemanticPoint;
+        const atStart = Math.hypot(start[0] * size - x, start[1] * size - z) < 0.5;
+        const far = (atStart ? line.at(-1) : line[0]) as TerrainSemanticPoint;
+        const next = (atStart ? line[1] : line.at(-2)) as TerrainSemanticPoint | undefined;
+        if (!next || inside(far[0] * size, far[1] * size, line)) continue;
+        const floorThere = portalFloor(far[0] * size, far[1] * size, lift);
+        if (floorThere === undefined) continue;
+        const dx = next[0] * size - x,
+          dz = next[1] * size - z,
+          span = Math.hypot(dx, dz) || 1;
+        arms.push({
+          floor: floorThere,
+          length: terrainLinePath(line, size).length,
+          dx: dx / span,
+          dz: dz / span,
+        });
+      }
+      // The two that run most nearly through it: the straight bore between their portals.
+      let straight: number | undefined;
+      let through = 0;
+      for (let i = 0; i < arms.length; i++)
+        for (let j = i + 1; j < arms.length; j++) {
+          const a = arms[i] as (typeof arms)[number],
+            b = arms[j] as (typeof arms)[number];
+          const dot = a.dx * b.dx + a.dz * b.dz;
+          if (dot >= through) continue;
+          through = dot;
+          straight = (a.floor * b.length + b.floor * a.length) / (a.length + b.length);
+        }
+      if (straight === undefined && arms.length === 1)
+        straight = (arms[0] as (typeof arms)[number]).floor;
+      floor = Math.min(envelope, straight ?? envelope);
+      // And within each piece's grade of its portal, where they allow one floor.
+      let low = Number.NEGATIVE_INFINITY,
+        high = Number.POSITIVE_INFINITY;
+      for (const arm of arms) {
+        low = Math.max(low, arm.floor - grade * arm.length);
+        high = Math.min(high, arm.floor + grade * arm.length);
+      }
+      if (low <= high) floor = Math.max(low, Math.min(high, floor));
+    }
+    forkFloors.push({ x, z, floor });
+    return floor;
+  };
   /** The ground this tile draws at a tile-local point; undefined beyond the tile. */
   const drawnAt = (x: number, z: number): number | undefined =>
     x < -1e-6 || x > size + 1e-6 || z < -1e-6 || z > size + 1e-6
@@ -590,16 +759,19 @@ export function createTerrainTunnelObject(
       else {
         const a = path.points[0] as TerrainSemanticPoint,
           b = path.points.at(-1) as TerrainSemanticPoint;
-        const startGround = options.portalGround?.(...a) ?? groundAt(...a),
-          endGround = options.portalGround?.(...b) ?? groundAt(...b);
-        if (startGround === undefined || endGround === undefined) continue;
-        profile = terrainTunnelBoreProfile(
-          path.length,
-          groundAlong,
-          startGround + lift,
-          endGround + lift,
-          { grade, clearance: height },
-        );
+        // A portal's floor is the pavement on its cutting's floor (or the ground); a fork's is
+        // where every bore meeting there puts it.
+        const floorAtEnd = (point: TerrainSemanticPoint): number | undefined =>
+          !feature.tunnelOpen && inside(point[0], point[1], line)
+            ? forkFloor(point[0], point[1], height, lift, grade)
+            : portalFloor(point[0], point[1], lift);
+        const startFloor = floorAtEnd(a),
+          endFloor = floorAtEnd(b);
+        if (startFloor === undefined || endFloor === undefined) continue;
+        profile = terrainTunnelBoreProfile(path.length, groundAlong, startFloor, endFloor, {
+          grade,
+          clearance: height,
+        });
       }
       drafts.push({
         feature,
@@ -609,6 +781,7 @@ export function createTerrainTunnelObject(
         path,
         profile,
         open: feature.tunnelOpen === true,
+        line,
       });
     }
   }
@@ -635,13 +808,24 @@ export function createTerrainTunnelObject(
     });
   });
   /** The end of another bore that goes on from this one: the same place, the other way out. */
-  const onward = (own: (typeof mouths)[number]): (typeof mouths)[number] | undefined =>
-    mouths.find(
-      (other) =>
-        other.draft !== own.draft &&
-        Math.hypot(other.x - own.x, other.z - own.z) < 0.5 &&
-        own.outX * other.outX + own.outZ * other.outZ < 0,
-    );
+  /**
+   * The end of another bore that goes on from this one: the same place, the other way out; at a
+   * fork, the one that goes on straightest.
+   */
+  const onward = (own: (typeof mouths)[number]): (typeof mouths)[number] | undefined => {
+    let best: (typeof mouths)[number] | undefined;
+    let straightest = 0;
+    for (const other of mouths) {
+      if (other.draft === own.draft || Math.hypot(other.x - own.x, other.z - own.z) >= 0.5)
+        continue;
+      const dot = own.outX * other.outX + own.outZ * other.outZ;
+      if (dot < straightest) {
+        straightest = dot;
+        best = other;
+      }
+    }
+    return best;
+  };
   const bores: Bore[] = [];
   /** Each draft's bore, and the drafts that go on from its ends. */
   const built = new Map<number, Bore>();
@@ -799,6 +983,8 @@ export function createTerrainTunnelObject(
       height,
       profile,
       pieces: [],
+      line: draft.line,
+      platforms: [],
     };
     // Pieces between the line's vertices, and between the places it crosses the tile's edge:
     // each piece then lies in one tile, which reads the ground it draws for it.
@@ -913,6 +1099,58 @@ export function createTerrainTunnelObject(
           if (apart < reach) p.near = q.near = true;
         }
   }
+  // A railway bore's pieces that a platform lies beside are worked out in detail, like those
+  // another bore comes near: the platform may begin and end along them.
+  if (platforms.length)
+    for (const bore of bores) {
+      if (bore.family !== 'rail') continue;
+      const reach = bore.half + PLATFORM_REACH;
+      for (const piece of bore.pieces) {
+        const minX = Math.min(piece.ax, piece.bx) - reach,
+          maxX = Math.max(piece.ax, piece.bx) + reach,
+          minZ = Math.min(piece.az, piece.bz) - reach,
+          maxZ = Math.max(piece.az, piece.bz) + reach;
+        platforms.forEach((platform, index) => {
+          const [x0, z0, x1, z1] = platform.bounds;
+          if (x1 < minX || x0 > maxX || z1 < minZ || z0 > maxZ) return;
+          piece.near = true;
+          if (!bore.platforms.includes(index)) bore.platforms.push(index);
+        });
+      }
+    }
+  /** The railway bore other than `self` whose centerline is nearer the point than `own`, there. */
+  const nearerBore = (self: Bore, x: number, z: number, own: number): Claim | undefined => {
+    let best: Claim | undefined;
+    let nearest = own;
+    for (const other of bores) {
+      if (other === self || other.family !== 'rail') continue;
+      for (const piece of other.pieces) {
+        if (
+          x < Math.min(piece.ax, piece.bx) - nearest ||
+          x > Math.max(piece.ax, piece.bx) + nearest ||
+          z < Math.min(piece.az, piece.bz) - nearest ||
+          z > Math.max(piece.az, piece.bz) + nearest
+        )
+          continue;
+        const distance = segmentDistance(x, z, piece.ax, piece.az, piece.bx, piece.bz);
+        if (distance >= nearest) continue;
+        const dx = piece.bx - piece.ax,
+          dz = piece.bz - piece.az;
+        const span = dx * dx + dz * dz;
+        const t =
+          span > 0
+            ? Math.max(0, Math.min(1, ((x - piece.ax) * dx + (z - piece.az) * dz) / span))
+            : 0;
+        nearest = distance;
+        best = {
+          floor: piece.y0 + (piece.y1 - piece.y0) * t,
+          top: piece.c0 + (piece.c1 - piece.c0) * t,
+          open: piece.over === 'open',
+        };
+      }
+    }
+    return best;
+  };
 
   /**
    * The bore other than `self` that the point is deeper inside than `depth` (how far it lies
@@ -1080,7 +1318,73 @@ export function createTerrainTunnelObject(
       }
     }
     if (section.lo >= section.hi) section.gone = true;
+    if (bore.platforms.length && !section.gone) widenOverPlatforms(bore, section);
     return section;
+  };
+  /**
+   * Widen a railway bore's own side out over a platform beside its track: one that begins within
+   * the bore, or within a meter past its wall, out to its far edge and a little more. Not past
+   * the line midway to another railway bore's track: there the two share the platform's space.
+   */
+  const widenOverPlatforms = (bore: Bore, section: Cut): void => {
+    for (const sign of [-1, 1]) {
+      if ((sign < 0 ? section.left : section.right) !== undefined) continue;
+      const edge = Math.abs(sign < 0 ? section.lo : section.hi);
+      const at = (o: number): TerrainSemanticPoint => [
+        section.x + section.nx * sign * o,
+        section.z + section.nz * sign * o,
+      ];
+      const on = (o: number): number | undefined => {
+        const [x, z] = at(o);
+        for (const index of bore.platforms) {
+          const platform = platforms[index] as (typeof platforms)[number];
+          const [x0, z0, x1, z1] = platform.bounds;
+          if (x < x0 || x > x1 || z < z0 || z > z1) continue;
+          if (pointInPolygon([x, z], platform.polygon)) return index;
+        }
+        return undefined;
+      };
+      let reach: number | undefined;
+      let used: number | undefined;
+      for (let o = Math.max(0.5, edge - 2); o <= edge + PLATFORM_REACH; o += PLATFORM_STEP) {
+        const index = on(o);
+        if (index !== undefined) {
+          reach = o;
+          used = index;
+        } else if (reach !== undefined || o > edge + 1) break;
+      }
+      if (reach === undefined || used === undefined) continue;
+      // The platform's far edge, between the last place on it and the next step off it.
+      let last: number = reach,
+        off: number = reach + PLATFORM_STEP;
+      for (let k = 0; k < 6; k++) {
+        const middle: number = (last + off) / 2;
+        if (on(middle) !== undefined) last = middle;
+        else off = middle;
+      }
+      reach = last;
+      if (reach + PLATFORM_CLEARANCE <= edge) continue;
+      let far = reach + PLATFORM_CLEARANCE;
+      let claim: Claim | undefined;
+      for (let o = edge; o <= far; o += PLATFORM_STEP) {
+        const [x, z] = at(o);
+        const other = nearerBore(bore, x, z, o);
+        if (other) {
+          far = o;
+          claim = other;
+          break;
+        }
+      }
+      if (far <= edge) continue;
+      (platforms[used] as (typeof platforms)[number]).used.add(bore.index);
+      if (sign < 0) {
+        section.lo = -far;
+        if (claim) section.left = claim;
+      } else {
+        section.hi = far;
+        if (claim) section.right = claim;
+      }
+    }
   };
   const point = (section: Cut, o: number, y: number): [number, number, number] => [
     section.x + section.nx * o,
@@ -1209,6 +1513,12 @@ export function createTerrainTunnelObject(
   for (const bore of bores) {
     const { path, profile } = bore;
     const width = bore.half * 2;
+    /** Whether the bore goes on into another (not a trough) at its end `d` along it: no portal. */
+    const forkAt = (d: number): boolean => {
+      if (bore.feature.tunnelOpen) return false;
+      const end = sampleTerrainLine(path, d);
+      return inside(end.x, end.z, bore.line);
+    };
     /**
      * The face over a portal or the end of an open stretch: up to the ground behind it and a
      * parapet. `forward` is the way along the bore that it looks, so the ground it holds back
@@ -1255,7 +1565,7 @@ export function createTerrainTunnelObject(
       // Where a closed stretch meets an open one, or the bore meets its portal, a face
       // closes the ground above the roof.
       if (previous === undefined) {
-        if (piece.over !== 'open') headwall(piece, piece.d0, piece.c0, false);
+        if (piece.over !== 'open' && !forkAt(0)) headwall(piece, piece.d0, piece.c0, false);
       } else if ((previous.over === 'open') !== (piece.over === 'open'))
         headwall(
           piece,
@@ -1279,9 +1589,19 @@ export function createTerrainTunnelObject(
         to = cut(bore, piece, piece.d1);
       if (piece.near) shared(bore, piece, from, to, 0);
       else lining(bore, piece, from, to);
-      // What the piece was built out to toward a bore beside it is its space too.
-      const low = Math.min(-bore.half, from.gone ? 0 : from.lo, to.gone ? 0 : to.lo),
-        high = Math.max(bore.half, from.gone ? 0 : from.hi, to.gone ? 0 : to.hi);
+      // What the piece was built out to toward a bore beside it, or over a platform beside its
+      // track (which may begin or end along it), is its space too.
+      const extents = [from, to];
+      if (bore.platforms.length && piece.near)
+        for (let k = 1; k < 4; k++)
+          extents.push(cut(bore, piece, piece.d0 + ((piece.d1 - piece.d0) * k) / 4));
+      let low = -bore.half,
+        high = bore.half;
+      for (const section of extents)
+        if (!section.gone) {
+          low = Math.min(low, section.lo);
+          high = Math.max(high, section.hi);
+        }
       const widened = low < -bore.half || high > bore.half;
       const edge = (section: Cut, o: number): [number, number] => [
         section.x + section.nx * o,
@@ -1321,8 +1641,86 @@ export function createTerrainTunnelObject(
       });
     }
     const last = bore.pieces.at(-1);
-    if (last && previous && previous.over !== 'open')
+    if (last && previous && previous.over !== 'open' && !forkAt(path.length))
       headwall(last, path.length, previous.top, true);
+  }
+  // The platforms the bores widened over, at the height over the floor of the nearest of them
+  // that the surface layer gives a platform by its track: a deck, its face down to the floor, and
+  // a tactile strip along each edge beside a track.
+  for (const platform of platforms) {
+    if (platform.used.size === 0) continue;
+    const served = [...platform.used].map((index) => bores[index] as Bore);
+    /** The nearest serving bore's centerline at X/Z: its floor there, and how far it is. */
+    const nearest = (x: number, z: number): { floor: number; distance: number; bore: Bore } => {
+      let best = { floor: 0, distance: Number.POSITIVE_INFINITY, bore: served[0] as Bore };
+      for (const bore of served)
+        for (const piece of bore.pieces) {
+          const distance = segmentDistance(x, z, piece.ax, piece.az, piece.bx, piece.bz);
+          if (distance >= best.distance) continue;
+          const dx = piece.bx - piece.ax,
+            dz = piece.bz - piece.az;
+          const span = dx * dx + dz * dz;
+          const t =
+            span > 0
+              ? Math.max(0, Math.min(1, ((x - piece.ax) * dx + (z - piece.az) * dz) / span))
+              : 0;
+          best = { floor: piece.y0 + (piece.y1 - piece.y0) * t, distance, bore };
+        }
+      return best;
+    };
+    const deckAt = (x: number, z: number): number => {
+      const near = nearest(x, z);
+      return near.floor + platformHeight(near.bore.feature);
+    };
+    const { outer, holes = [] } = platform.polygon;
+    const rings = [outer, ...holes].map((ring) => ring.map(([x, z]) => new THREE.Vector2(x, z)));
+    const points = rings.flat().map((v): TerrainSemanticPoint => [v.x, v.y]);
+    for (const face of THREE.ShapeUtils.triangulateShape(
+      rings[0] as THREE.Vector2[],
+      rings.slice(1),
+    ))
+      builder.profiledPolygon(
+        face.map((i) => points[i] as TerrainSemanticPoint),
+        deckColor,
+        deckAt,
+      );
+    // Its faces down to the floor, and a strip along each edge a track runs beside.
+    const clockwise = ringSignedArea(outer) < 0;
+    for (const ring of [outer, ...holes])
+      for (let i = 0; i < ring.length; i++) {
+        const a = ring[i] as TerrainSemanticPoint,
+          b = ring[(i + 1) % ring.length] as TerrainSemanticPoint;
+        const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (length < 0.05) continue;
+        const near = nearest((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+        const floorA = nearest(...a).floor,
+          floorB = nearest(...b).floor;
+        const topA = deckAt(...a),
+          topB = deckAt(...b);
+        builder.face(
+          [
+            [a[0], floorA, a[1]],
+            [b[0], floorB, b[1]],
+            [b[0], topB, b[1]],
+            [a[0], topA, a[1]],
+          ],
+          concrete,
+        );
+        if (near.distance > near.bore.half - 0.2 || ring !== outer) continue;
+        // Inward across the edge: to the left of it, going round a counterclockwise ring.
+        const side = clockwise ? -1 : 1;
+        const ix = (-(b[1] - a[1]) / length) * side * TACTILE_WIDTH,
+          iz = ((b[0] - a[0]) / length) * side * TACTILE_WIDTH;
+        builder.face(
+          [
+            [a[0], topA + 0.005, a[1]],
+            [b[0], topB + 0.005, b[1]],
+            [b[0] + ix, topB + 0.005, b[1] + iz],
+            [a[0] + ix, topA + 0.005, a[1] + iz],
+          ],
+          tactile,
+        );
+      }
   }
   // Bore openings go in owners of up to 64 (the cutout limit), each with its own ceilings, and
   // clipped to this tile they open only its ground (withinScope). An owner per 6 m segment made
@@ -1508,6 +1906,7 @@ export function withTerrainTunnels(
         const tunnels = createTerrainTunnelObject(routes, context, groundAt, {
           portalGround: (x, z) => portals.find(([px, pz]) => Math.hypot(px - x, pz - z) < 0.5)?.[2],
           crossings: tile.transportation,
+          platforms: tile.landcover.filter(isTerrainPlatform).flatMap((cover) => cover.polygons),
         });
         const group = new THREE.Group();
         if (inner) {
@@ -1572,6 +1971,100 @@ class PixelIndex {
             best = entry;
     return best?.point;
   }
+}
+
+/**
+ * The routes among one group's joined tunnel lines that a bore can be built for. A line is one
+ * where both ends are portals (`portal`) or forks inside the tunnel, where a branch leaves: three
+ * or more lines end there, once each line a branch leaves partway along has been cut at that
+ * point. A fork counts only while another kept line goes on from it, and only lines that reach a
+ * portal through their forks are kept: a buried network with no way out is not built.
+ */
+function completeForks(
+  joined: readonly TerrainSemanticLine[],
+  portal: (p: TerrainSemanticPoint) => boolean,
+): TerrainSemanticLine[] {
+  const keyOf = (p: TerrainSemanticPoint): number =>
+    pixelKey(Math.round(p[0] * 4096), Math.round(p[1] * 4096));
+  /** The key of an indexed point within a source pixel of `p`, or `p`'s own. */
+  const near = (keys: ReadonlyMap<number, unknown>, p: TerrainSemanticPoint): number => {
+    const i = Math.round(p[0] * 4096),
+      j = Math.round(p[1] * 4096);
+    for (let di = -1; di <= 1; di++)
+      for (let dj = -1; dj <= 1; dj++) {
+        const key = pixelKey(i + di, j + dj);
+        if (keys.has(key)) return key;
+      }
+    return keyOf(p);
+  };
+  // Cut each line where another line's end sits on one of its inner vertices.
+  const ends = new Map<number, true>();
+  for (const line of joined)
+    for (const p of [line[0], line.at(-1)] as TerrainSemanticPoint[]) ends.set(keyOf(p), true);
+  const pieces: TerrainSemanticLine[] = [];
+  for (const line of joined) {
+    let start = 0;
+    for (let i = 1; i < line.length - 1; i++) {
+      const key = near(ends, line[i] as TerrainSemanticPoint);
+      if (!ends.has(key)) continue;
+      pieces.push(line.slice(start, i + 1));
+      start = i;
+    }
+    pieces.push(start === 0 ? line : line.slice(start));
+  }
+  // The pieces ending at each point.
+  const at = new Map<number, number[]>();
+  const endKey = (piece: TerrainSemanticLine, last: boolean): number =>
+    near(at, (last ? piece.at(-1) : piece[0]) as TerrainSemanticPoint);
+  pieces.forEach((piece, index) => {
+    for (const last of [false, true]) {
+      const key = endKey(piece, last);
+      const list = at.get(key);
+      if (list) list.push(index);
+      else at.set(key, [index]);
+    }
+  });
+  const kind = (piece: TerrainSemanticLine, last: boolean): 'portal' | 'fork' | 'open' => {
+    const p = (last ? piece.at(-1) : piece[0]) as TerrainSemanticPoint;
+    if ((at.get(endKey(piece, last))?.length ?? 0) >= 3) return 'fork';
+    return portal(p) ? 'portal' : 'open';
+  };
+  const kept = new Set<number>();
+  pieces.forEach((piece, index) => {
+    if (kind(piece, false) !== 'open' && kind(piece, true) !== 'open') kept.add(index);
+  });
+  // A fork no other kept piece goes on from is the end of a tunnel this does not have.
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const index of [...kept]) {
+      const piece = pieces[index] as TerrainSemanticLine;
+      for (const last of [false, true]) {
+        if (kind(piece, last) !== 'fork') continue;
+        const others = at.get(endKey(piece, last)) ?? [];
+        if (others.some((other) => other !== index && kept.has(other))) continue;
+        kept.delete(index);
+        changed = true;
+        break;
+      }
+    }
+  }
+  // Only what reaches a portal: pieces joined at forks, taken together.
+  const reaches = new Set<number>();
+  const queue = [...kept].filter((index) => {
+    const piece = pieces[index] as TerrainSemanticLine;
+    return kind(piece, false) === 'portal' || kind(piece, true) === 'portal';
+  });
+  for (const index of queue) reaches.add(index);
+  while (queue.length) {
+    const piece = pieces[queue.pop() as number] as TerrainSemanticLine;
+    for (const last of [false, true])
+      for (const other of at.get(endKey(piece, last)) ?? [])
+        if (kept.has(other) && !reaches.has(other)) {
+          reaches.add(other);
+          queue.push(other);
+        }
+  }
+  return pieces.filter((_, index) => reaches.has(index));
 }
 
 async function completeRoutes(
@@ -1733,16 +2226,11 @@ async function completeRoutes(
     for (const l of lines)
       for (const p of [l[0], l.at(-1)] as TerrainSemanticPoint[])
         endCounts.set(p, (endCounts.get(p) ?? 0) + 1);
-    const complete = joinTerrainLines(lines).filter((line) => {
-      const realEnd = (p: TerrainSemanticPoint) =>
-        known.first(p) !== undefined && endCounts.get(p) === 1 && surfaces(p, trough);
-      const intersects = clipTerrainSemanticLine(line, [0, 0, 1, 1]).length > 0;
-      return (
-        intersects &&
-        realEnd(line[0] as TerrainSemanticPoint) &&
-        realEnd(line.at(-1) as TerrainSemanticPoint)
-      );
-    });
+    const realEnd = (p: TerrainSemanticPoint) =>
+      known.first(p) !== undefined && endCounts.get(p) === 1 && surfaces(p, trough);
+    const complete = completeForks(joinTerrainLines(lines), realEnd).filter(
+      (line) => clipTerrainSemanticLine(line, [0, 0, 1, 1]).length > 0,
+    );
     if (complete.length) result.transportation.push({ ...feature, lines: complete });
   }
   return result;

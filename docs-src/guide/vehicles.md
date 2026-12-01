@@ -611,8 +611,17 @@ starting point by line tags and `tagsAt(pose)` reads a line's tags back.
 
 `EarthRailNetwork` observes the human-features tiles: wrap the features renderer with
 `observeSemanticTiles(renderer, rail)`. It builds a `TrackNetwork` from their live railway lines
-(not disused lines, tunnels or platforms) and collects stations and platforms. Pass `rail.network`
+(not disused lines or platforms) and collects stations and platforms. Pass `rail.network`
 as `track` to `EarthVehicles`. Then `EarthTrains` makes up and runs trains on it.
+
+Track in a tunnel, and in the trough down to its portal, runs on the floor of the bore the
+terrain draws (see [Tunnels](surface-rendering.md#tunnels)). `EarthTrains` hands the network
+`rail.bores((x, z) => sampleTerrainTunnelFloor(vehicles.root, x, z))` unless the host already
+gave it one, and calls `rail.admitBored()` twice a second. A tunnel line joins the network only
+once a bore is found along most of it, and its rail heads stand the rail height over the bore's
+floor (`rail.network.elevation`). Where the terrain draws no bore (a tile too coarse for bores, a
+tunnel it could not follow to its portals), a train stops at the portal as at the end of the line
+rather than run over the hill above.
 
 ```js
 const rail = new EarthRailNetwork();

@@ -297,6 +297,7 @@ export {
 } from './tunnel-fittings';
 export {
   createTerrainTunnelObject,
+  isTerrainPlatform,
   sampleTerrainTunnel,
   sampleTerrainTunnelFloor,
   setTerrainSurfacePassages,
