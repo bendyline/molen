@@ -889,11 +889,12 @@ export class WorldAircraft {
     flyAircraft(this.world, PLAYER, this.inputs);
   }
   /**
-   * `camera` (absolute, like the aircraft) keeps distant cockpits out of the frame. `shadowTexel`
+   * `camera` (absolute, like the aircraft) keeps distant cockpits out of the frame, judged at its
+   * lens `zoom`. `shadowTexel`
    * (`Renderer.shadowTexelSize`) takes the flown aircraft out of a sun shadow map too coarse for it;
    * leave it `undefined` while the aircraft casts from a map of its own ({@link shadowSubject}).
    */
-  render(camera?: readonly [number, number, number], shadowTexel?: number): void {
+  render(camera?: readonly [number, number, number], shadowTexel?: number, zoom = 1): void {
     // A cockpit shows within tens of meters of the camera. A pilot rolling or flying past the
     // parked aircraft never looks into theirs, and each is a hundred more draws switched on for
     // the seconds it takes to pass: on a takeoff roll, enough to push adaptive quality down.
@@ -925,7 +926,7 @@ export class WorldAircraft {
         const distantApron =
           this.apron.has(kind) &&
           Math.hypot(t.pos[0] - camera[0], t.pos[1] - camera[1], t.pos[2] - camera[2]) > 12;
-        visual.updateView(kind !== pilot && (passing || distantApron) ? FAR_AWAY : camera);
+        visual.updateView(kind !== pilot && (passing || distantApron) ? FAR_AWAY : camera, zoom);
       }
       visual.updateShadows(kind === pilot ? shadowTexel : undefined);
       const channels = this.world.get(`aircraft-${kind}`, Aircraft)?.spec.visual;

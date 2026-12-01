@@ -103,9 +103,11 @@ export interface AircraftVisual {
    * shadow pass. Boarded and chase views are always near enough, but within the cabin a part too
    * small to see from the camera (CABIN_DETAIL_ANGLE) leaves the frame through its render layers,
    * so a binding's or damage's own `visible` is never overridden. The next `update` also turns the
-   * afterburner flames (`spec.visual.exhausts`) to face this camera; call this first.
+   * afterburner flames (`spec.visual.exhausts`) to face this camera; call this first. `zoom` is
+   * the camera's lens zoom (2 draws everything twice as large; see `ViewZoom`): the cabin and its
+   * parts are judged as if that many times nearer.
    */
-  updateView(camera: readonly [number, number, number]): void;
+  updateView(camera: readonly [number, number, number], zoom?: number): void;
   /**
    * The sun shadow map's texel size in meters (`Renderer.shadowTexelSize`) for the aircraft a view
    * is built around: the one flown or followed. Hosts pass `undefined` for every other aircraft.
@@ -457,11 +459,12 @@ export function createAircraftVisual(
         texel !== undefined && texel > (shadowsOut ? SELF_SHADOW_RETURN : SELF_SHADOW_TEXEL);
       if (out !== shadowsOut) castShadows(!out);
     },
-    updateView(camera) {
+    updateView(camera, zoom = 1) {
       viewer = camera;
       if (cabin.length === 0) return;
       const p = model.position;
-      const distance = Math.hypot(p.x - camera[0], p.y - camera[1], p.z - camera[2]);
+      const lens = zoom > 0 && Number.isFinite(zoom) ? zoom : 1;
+      const distance = Math.hypot(p.x - camera[0], p.y - camera[1], p.z - camera[2]) / lens;
       // A little hysteresis, so a camera at the edge does not flicker the cabin.
       const shown = distance < cabinRange * (cabinShown ? 1.1 : 1);
       if (shown !== cabinShown) {
@@ -470,7 +473,7 @@ export function createAircraftVisual(
       }
       if (!shown) return;
       eye.fromArray(spec.pilotEye).applyQuaternion(model.quaternion).add(p);
-      const near = Math.hypot(eye.x - camera[0], eye.y - camera[1], eye.z - camera[2]);
+      const near = Math.hypot(eye.x - camera[0], eye.y - camera[1], eye.z - camera[2]) / lens;
       // The same hysteresis per part: drawn again within its reach, left out beyond a tenth more.
       for (let next = details[detailed]; next !== undefined && near < next.reach; ) {
         next.mesh.layers.mask = next.layers;

@@ -25,6 +25,10 @@ export function stubCreateViewer(actual: typeof Client) {
         camera.near = near;
         camera.far = far;
       },
+      setFov: (fov: number) => {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      },
       setPixelRatio: () => {},
       setSize: (width: number, height: number) => {
         size = [width, height];

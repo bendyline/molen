@@ -206,3 +206,55 @@ describe('on-demand lifecycle', () => {
     director.dispose();
   });
 });
+
+describe('pins', () => {
+  it('keeps a pinned scene playing past its exit, its schedule and other scenes, until released', async () => {
+    const updates: string[] = [];
+    const disposed: string[] = [];
+    const director = new DioramaDirector({
+      maxActive: 1,
+      create: (_definition, placement) => ({
+        update: () => updates.push(placement.id),
+        dispose: () => disposed.push(placement.id),
+        mounts: () => [{ entity: 'car', seats: [], entries: [], exits: [], reach: 2 }],
+        pose: (entity) =>
+          entity === 'car' ? { position: [1, 2, 3], rotation: [0, 0, 0, 1] } : undefined,
+      }),
+    });
+    let open = true;
+    director.add({
+      id: 'ride',
+      position: [0, 0, 0],
+      enterDistance: 10,
+      load: async () => definition,
+      active: () => open,
+    });
+    director.add({
+      id: 'other',
+      position: [100, 0, 0],
+      enterDistance: 10,
+      load: async () => definition,
+    });
+    director.update([0, 0, 0], 0, 0);
+    await director.whenIdle();
+    expect(director.status('ride')).toBe('playing');
+    expect(director.mounts('ride').map((mount) => mount.entity)).toEqual(['car']);
+    expect(director.pose('ride', 'car')?.position).toEqual([1, 2, 3]);
+    expect(director.mounts('other')).toEqual([]);
+    const release = director.pin('ride');
+    open = false;
+    // Far beyond its exit, beside another scene that would play, and out of its schedule.
+    director.update([100, 0, 0], 0.1, 1);
+    await director.whenIdle();
+    expect(director.status('ride')).toBe('playing');
+    expect(director.status('other')).toBe('idle');
+    expect(updates.at(-1)).toBe('ride');
+    release();
+    release();
+    director.update([100, 0, 0], 0.1, 2);
+    await director.whenIdle();
+    expect(disposed).toContain('ride');
+    expect(director.status('other')).toBe('playing');
+    director.dispose();
+  });
+});

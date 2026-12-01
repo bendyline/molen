@@ -183,6 +183,39 @@ An explicit livery takes precedence over the legacy `vehicle.color`; put custom 
 paint recipe. Earth handles that conversion for its `color` and `setColor` APIs and restores
 the type's original recipe when a named livery is selected again.
 
+## Roles: a host's own artwork
+
+A host that puts its own artwork on a vehicle (an operator's emblem on the fin, its name on the
+doors) names a **role**, never a model's anchors. A type's livery lists its `roles`, each a list of
+places best first; a place is the `anchors` that each take a copy (one per side) and the variants
+whose own art already stands there (`avoid`), for which the role tries its next place:
+
+```json
+"roles": {
+  "emblem": [{ "anchors": ["role-fin-l", "role-fin-r"] }],
+  "title": [{ "anchors": ["role-nose-l", "role-nose-r"], "avoid": ["357th-fg-hurry-home-honey"] }]
+}
+```
+
+An instance carries its host artwork as `markings` (like `selected`, it belongs to the instance):
+`[{ role: 'title', graphic }]`. Give the graphic its `aspect` (width over height): the anchor is
+shrunk on one axis so the art fills it without stretching. When the livery is drawn
+(`withLiveryMarkings` in `@bendyline/molen-schema`, which `applyLivery` calls), the markings join
+the selected variant's own through copies of their places' anchors, so they ride over any
+livery; a role the type lacks, or whose every place the variant fills, is left out.
+`liveryRoles(data)` lists the roles the selected variant leaves room for, with each place's aspect
+and number of copies. Earth's owned vehicles take them as `spawn({ markings })` and
+`vehicles.setMarkings(id, markings)` and keep them through `setLivery`, `setColor` and re-anchors.
+
+The roles of the shipped types live in `content/entities/liveries/livery-roles.json` (with any
+marking-only slots that join a two-tone scheme's materials, so a logo is not cut where the color
+changes) and are merged into the types by `generate-models.mjs`. Review a placement with
+`node packages/entities/scripts/preview-livery-roles.mjs --ids=<type>`, which renders every variant
+wearing a test emblem and title from the left front and the right rear into
+`.artifacts/livery-roles/`. Text and arrows read left to right on both sides: no flip is needed.
+Today the sedan, the six light aircraft and the P-51D have roles; a type without them takes no
+host artwork.
+
 ## Reference evidence and the fleet
 
 Every variant records `provenance.kind` (`photo`, `inspired` or `original`), an honest scope

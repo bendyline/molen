@@ -734,6 +734,29 @@ part poking out (the F-22 and Typhoon tops were trimmed for that); the remaining
 existing cockpit tub and trim, below the 2026-11-25 baseline. The F-14's seating took its entry
 off the attachment list (ceiling 288 → 287).
 
+### Windscreen floor and frames (2026-12-01)
+
+The owner flew the F/A-18 in the Earth view and asked why the cockpit came to a point ahead of
+the pilot. They expected the instrument panel and glareshield to fill more of the view, with no
+tubing meeting in the middle. All 54 seat views were rendered at the design eye and again with
+the head 6 cm higher. Two had the fault; the photographs (kept under `.artifacts/hud-pass/refs/`,
+studied only) show neither aircraft that way.
+
+| Type | What showed | Evidence | Change |
+| --- | --- | --- | --- |
+| F/A-18C | The FO-5 brow stood 17° below the eye, the windscreen tip 11°. Over the brow showed the sill rails meeting at the tip, the dark nose deck between them, and a pale band where the open cockpit cut-out showed the inside of the fuselage. From the front the same band filled the windscreen floor. | The VFA-151 catapult photograph: a flat glareshield edge with the deck straight beyond it, and only the HUD camera on it. The US Navy head-on photograph: the black hood fills the windscreen to the sill. | A black hood (`windscreenHood` in `cockpit-fit.mjs`) from the brow over the whole windscreen floor to the glass. Its crest, 2.80 m at z 6.85, hides the tip from the eye with 6 cm of head room. A face joins it to the FO-5 brow. The visible glareshield edge is now about 7° higher, the "about 6° higher" noted above. |
+| F-14D | The windscreen posts followed ring points into the windscreen tip, so they crossed in an X behind the HUD. Behind the HUD body the sill rails made a shallow V. | The head-on photograph: the posts stand parallel about 0.22 m either side of the centreline. The VF-33 seat view: an upright aperture, the outside visible down to the HUD unit. | The posts run on the glass at x = ±0.218 from the bow to the sill (z 8.84). A hood like the Hornet's sits on the pilot's panel. |
+
+The AV-8B's sill rails meet in a V behind its HUD body, but only with the head well above the
+design eye; no photograph shows that area, so it is unchanged. The F-15C, F-16B, MiG-29A, Gripen,
+Rafale, Typhoon, F-22A and F-35A seat views show no windscreen floor. The pale shapes ahead of
+some of them are real: the Typhoon's PIRATE IRST, the Rafale's OSF heads, the MiG-29's IRST ball
+and the AV-8B's FLIR hump.
+
+The F/A-18 combiner is unchanged, so its lower 8° now stands in front of the hood. That follows
+from the open eye question above: with this eye and windscreen, no hood that hides the tip can
+also sit at the combiner's base.
+
 ## The human review of 2026-11-23
 
 Seen in the world explorer's designer, the twelve faces looked like one person, braids and locks

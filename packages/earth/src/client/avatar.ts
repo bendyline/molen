@@ -23,7 +23,18 @@ export interface EarthAvatarFrame {
   feet?: readonly [number, number, number];
   velocity?: readonly [number, number];
   heading?: number;
+  /**
+   * Riding a scene's seat (a Ferris wheel's gondola): where the figure sits, its pelvis at `pos`,
+   * turned with the seat. Takes the place of `feet`.
+   */
+  seat?: {
+    pos: readonly [number, number, number];
+    rot: readonly [number, number, number, number];
+  };
 }
+
+/** How a figure riding a scene's seat is drawn: sitting, by its pelvis. */
+export const RIDE_SEATED: SeatedPose = { mode: 'sit', anchor: 'pelvis' };
 
 const PLAYER = 'world-player';
 const TAU = 2 * Math.PI;
@@ -91,6 +102,12 @@ export class AvatarMotion {
     tick: number,
     dt: number,
   ): { pos: [number, number, number]; rot: [number, number, number, number] } | undefined {
+    if (frame.seat !== undefined && !seated) {
+      this.speed = 0;
+      const [x, y, z] = frame.seat.pos;
+      const [qx, qy, qz, qw] = frame.seat.rot;
+      return { pos: [x, y, z], rot: [qx, qy, qz, qw] };
+    }
     if (frame.feet === undefined || seated) {
       this.speed = 0;
       return undefined;
@@ -195,7 +212,11 @@ export class EarthAvatar {
               PLAYER,
               this.current,
               at,
-              mounted && seatedPose(world, mounted, this.options.cockpitFloor),
+              mounted
+                ? seatedPose(world, mounted, this.options.cockpitFloor)
+                : frame.seat !== undefined
+                  ? RIDE_SEATED
+                  : undefined,
             ),
           ]
         : [];

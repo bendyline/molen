@@ -198,6 +198,8 @@ describe('overrides with scenes by ref', () => {
       modelGround: true,
       maxProps: 1024,
       boxProps: true,
+      boards: true,
+      boardGraphics: true,
     });
     expect(Object.isFrozen(EARTH_OVERRIDE_FEATURES)).toBe(true);
   });

@@ -482,7 +482,7 @@ describe('world aircraft', () => {
     flight.dispose();
     vehicles.dispose();
   });
-  it('sets power with Z/C or −/= and ignores Ctrl', async () => {
+  it('sets power with Z/C or numpad −/+ and ignores Ctrl', async () => {
     const { vehicles, flight } = await setup();
     expect(flight.enter(flight.visitPosition('oh6'))).toBe(true);
     const listeners = new Map<string, Set<(event: Event) => void>>();
@@ -513,8 +513,12 @@ describe('world aircraft', () => {
     expect(hold('ControlLeft')).toBe(raised);
     const lowered = hold('KeyZ');
     expect(lowered).toBeLessThan(raised);
-    expect(hold('Equal')).toBeGreaterThan(lowered);
-    expect(hold('Minus')).toBeCloseTo(lowered);
+    expect(hold('NumpadAdd')).toBeGreaterThan(lowered);
+    expect(hold('NumpadSubtract')).toBeCloseTo(lowered);
+    // − and = zoom the view, not the power.
+    const held = flight.power;
+    expect(hold('Equal')).toBe(held);
+    expect(hold('Minus')).toBe(held);
     source.dispose();
     flight.dispose();
     vehicles.dispose();

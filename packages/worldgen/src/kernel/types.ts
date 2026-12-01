@@ -277,6 +277,16 @@ export interface BuildingSignage {
  * (`stand`).
  */
 export type BoardMount = 'pole' | 'posts' | 'pylon' | 'stand';
+/**
+ * A host's picture for a board face: filled polygons in a unit box (x and y 0..1, y up) whose
+ * width over height is `aspect`, painted in order, each even-odd with its holes. The same shape as
+ * a livery graphic (`LiveryGraphic` in molen-schema), so one logo serves a sign and a vehicle.
+ */
+export interface BoardGraphic {
+  /** Width over height of the box the points fill; the picture is fitted, never stretched. */
+  aspect: number;
+  shapes: { color: string; points: Vec2[]; holes?: Vec2[][] }[];
+}
 /** What one face of a free-standing sign shows. */
 export interface BoardFace {
   /** Panel and letter colors, `#rrggbb`. */
@@ -297,6 +307,11 @@ export interface BoardFace {
   accent?: string;
   /** A picture-only panel: one large pictogram, in the letter color. */
   art?: string;
+  /**
+   * A host's picture filling the panel between its accent band and its foot strip, in place of
+   * the headline and pictogram: drawn as colored triangles in the sign mesh, sharp up close.
+   */
+  graphic?: BoardGraphic;
 }
 /** A free-standing sign: a structure on the ground holding one panel with a face each way. */
 export interface BoardRequest {

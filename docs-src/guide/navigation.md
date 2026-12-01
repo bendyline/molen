@@ -150,11 +150,22 @@ camera in front of walls and facades: `collisionObstruction(walkCollision)` is i
 `WalkCollision` that `prepare` builds round the way ahead. Call `reset()` when the view is left
 or its subject changes. The [Earth view](earth-view.md)'s V cycle uses it.
 
+## View zoom
+
+`ViewZoom` keeps a lens zoom for each view from a vehicle or an aircraft: `cockpit`, `chase` and
+`flyby`. The flyby starts at 2× (`VIEW_ZOOM_DEFAULTS`), the others at 1×, and each stays between
+`VIEW_ZOOM_MIN` (0.5×) and `VIEW_ZOOM_MAX` (8×). Each frame, call
+`update(subjectId, view, input.zoom)` and draw with `zoomedFov(60, zoom)`. A zoom narrows the field
+of view rather than moving the camera, so at 2× everything looks twice as large. Pass no view (a
+crash camera, a cutscene) to draw at 1× and keep the zooms set. Another subject, or none, starts
+every view at its default again. Pass the zoom to `AircraftVisual.updateView(camera, zoom)` too, so
+a cockpit seen through a long lens keeps its parts.
+
 ## Input
 
 `NavigationInputSource` combines an `InputMap` (keyboard, gamepad, software controls) with
 `NavigationPointer` gestures into one `NavigationInput` per frame: `move` (forward/right/up,
--1..1), `look`, `pan`, `zoom`, `twist`, `sprint`, `jump`, edge-triggered `interact`/`view` press
+-1..1), `look`, `pan`, `zoom` (the wheel, a pinch and the held zoom keys), `twist`, `sprint`, `jump`, edge-triggered `interact`/`view` press
 counts, and element-relative `taps` for picking. You can also build a `NavigationInput` yourself,
 which is useful in tests, replays and agent-driven cameras (`idleNavigationInput()` is the neutral
 value).
@@ -164,8 +175,8 @@ Default profiles come from `navigationInputProfiles()`:
 | Profile | Keys | Gamepad (standard mapping) |
 |---|---|---|
 | `orbit`, `fly` | WASD/arrows move, Q/E down/up, Shift sprint | left stick move, right stick look, bumpers up/down |
-| `walk`, `drive` | WASD/arrows move, Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do; in a vehicle Q/E lean a cycle's rider and Backspace recovers | left stick move, right stick look, A jump, X interact, Y view |
-| `pilot` | W/S or ↑/↓ nose down/up, A/D or ←/→ bank, Q/E rudder, Z/C (or −/=, numpad −/+, Page Down/Up) power, I engine, G gear, F flaps, Backspace recover, Space brake, V view, R exit | left stick pitch/bank, right stick look, triggers power, bumpers rudder, A brake, B engine, X exit, Y view |
+| `walk`, `drive` | WASD/arrows move, Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do; in a vehicle Q/E lean a cycle's rider, Backspace recovers and −/= zoom the view out/in | left stick move, right stick look, A jump, X interact, Y view |
+| `pilot` | W/S or ↑/↓ nose down/up, A/D or ←/→ bank, Q/E rudder, Z/C (or numpad −/+, Page Down/Up) power, −/= zoom the view out/in, I engine, G gear, F flaps, Backspace recover, Space brake, V view, R exit | left stick pitch/bank, right stick look, triggers power, bumpers rudder, A brake, B engine, X exit, Y view |
 
 The left-stick bindings (axes 0 and 1) apply to any controller, so a flight stick moves and flies
 without setup. The right-stick look bindings (axes 2 and 3) carry `device: { mapping: 'standard' }`

@@ -20,8 +20,18 @@ root, after materials/client builds) regenerates the glyph meshes and `build.jso
 
 `signs.glyphs.json` and its pages `signs.glyphs.0.r8` and `signs.glyphs.1.r8` are the storefront
 sign atlas (`molen/glyph-atlas@1`): ten faces and a face of pictograms as signed distance fields,
-48 texels to the em with a 4-texel range, on two pages of raw bytes 2048 wide (2048 and 816 rows).
+48 texels to the em with a 4-texel range, on two pages of raw bytes 2048 wide (2048 and 832 rows).
 The same build writes them; `build.json` records their hashes.
+
+`signs.outlines.json` and `signs.outlines.<face id>.json` hold the same ten faces and the
+pictograms as outlines (`molen/glyph-outlines@1`, an index, and one `molen/glyph-outline-face@1`
+document per face): each character's advance and filled shapes in units of 1000 to the em, the
+letters keeping their fonts' quadratic curves and the pictograms traced from their distance
+functions, with the atlas's kerning. They are for hosts that draw sign lettering themselves, as
+SVG or polygons (`createGlyphOutlineSet` in `@bendyline/molen-materials/text`); the pack lists the
+index under the `glyph-outlines` role. The same build writes them (`scripts/glyph-outlines.mjs`)
+and records their hashes under `glyphOutlines`. They are outline derivatives of the same OFL
+fonts, under the same names as the atlas faces.
 
 | Role | Face id | Source |
 | --- | --- | --- |
@@ -48,11 +58,13 @@ One Project Authors; 2020 The Anton Project Authors; 2011 Juan Montoreano; 2011 
 distance fields ship as Molen Sign Slab, Molen Sign Round and Molen Sign Display; the other four
 state no reserved name and keep theirs. See the `*-OFL.txt` beside this file for each.
 
-The pictogram face (`sign.icons`, "Molen Sign Icons") is not a font: its 51 drawings are Molen's
+The pictogram face (`sign.icons`, "Molen Sign Icons") is not a font: its 63 drawings are Molen's
 own, written as signed distance functions in `scripts/sign-icons.mjs` and sampled straight into
 the atlas, one private-use character each (U+E000 onward, in declaration order; append new icons
-so existing ones keep their characters). `icons.glyphs` in the document names them. Review them
-with `node scripts/sign-sheet.mjs --icons`.
+so existing ones keep their characters). The last twelve, from `plane` to `tent` (U+E033 to
+U+E03E), are travel pictograms for hosts' own signs and marks; no business sign rule asks for them
+yet. `icons.glyphs` in the document names them. Review them with
+`node scripts/sign-sheet.mjs --icons`.
 
 The subset retains available Basic Latin, Latin-1, Latin Extended-A, typographic punctuation
 and arrows (Molen Sign Round has no Latin Extended-A, and the display faces no arrows; a sign

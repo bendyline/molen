@@ -251,6 +251,13 @@ parachute V keeps its own views. `mountEarthView({ flyby: false })` keeps V to c
 The camera is exported for hosts with their own vehicles: `FlybyCamera` in
 `@bendyline/molen-client/navigation`, with tunings for aircraft, road vehicles and walkers.
 
+**View zoom.** While driving or flying, hold = or − (`nav-zoom-in`, `nav-zoom-out`) or turn the
+mouse wheel to zoom the view in or out. The zoom narrows or widens the lens, from 0.5× (about 98°)
+to 8×. The cockpit, chase and flyby views each keep their own zoom until you leave the vehicle. The
+cockpit and chase start at 1× and the flyby at 2×. The crash camera and staged shots draw at 1×.
+The ground and landmarks stream for the zoomed lens, and a recording keeps it (`EarthClipCamera.fov`).
+The zoom is `ViewZoom` in `@bendyline/molen-client/navigation`.
+
 **Crash camera.** `mountEarthView({ crashCam: true })` (off by default; `{ seconds }` sets the
 shortest shot, 4 by default, half as long again for an aircraft) cuts to a camera beside the
 vehicle's path, a little ahead of it, when a part breaks off the car being driven or the aircraft
@@ -409,13 +416,30 @@ const car = view.vehicles.spawn({
 });
 await view.vehicles.whenPlaced(car);     // the ground under it has streamed and the entity exists
                                          // (an aircraft's model has loaded too: board it at once)
-view.vehicles.pose(car);                 // { kind, type, latitude, longitude, altitude, heading, speed, occupied, placed }
+view.vehicles.pose(car);                 // { kind, type, latitude, longitude, altitude, heading, speed, occupied, placed, damage? }
 view.vehicles.board(car);                // within reach of the door; { force: true } from anywhere
 view.vehicles.release();                 // step out at once; the car stays
 view.vehicles.setColor(car, '#123456');  // cars only: the type's paintMaterial
+view.vehicles.setMarkings(car, [         // a host's own artwork by role, over any livery
+  { role: 'title', graphic: lockup },    // (see "Roles" in the liveries guide)
+  { role: 'emblem', graphic: mark },
+]);
+view.vehicles.markingRoles(car);         // [{ role, aspect, copies }]: where the worn livery leaves room
+view.vehicles.repair(car);               // damaged and at rest: whole again where it is
 view.vehicles.remove(car);
 view.on('vehiclechange', ({ id, change }) => save(id, view.vehicles.pose(id)));
 ```
+
+A crash leaves its mark on an owned vehicle: `pose(id).damage` is `{ broken, crashed, overturned }`
+(parts broken off it, an aircraft that has come down, a car off its wheels) while anything is
+wrong, and absent while it is whole. `repair(id)` makes it whole where it is, with whoever is
+aboard still aboard: parts back on, a car set on its wheels, a crashed aircraft standing at rest
+on the ground under it with its engine off (`recover()` instead puts a crashed aircraft back in
+the air). It returns false while the vehicle is still moving, for an aircraft in flight, and when
+nothing is wrong. A game that charges for repairs listens for `vehiclechange`: `repaired` comes
+from `repair()` and from the recover key (Backspace) or `recover()` on a car, which rights and
+repairs it, and `recovered` from the recover key or `recover()` on an aircraft. A re-anchor places
+every owned vehicle again whole.
 
 Owned vehicles differ from the car `setMode('drive', { vehicle: true })` adds: they survive
 stepping out, forced exits and re-anchors, and they are never removed by the view. The registry
@@ -423,8 +447,8 @@ is geographic: a vehicle whose ground has not streamed (parked out of view) is p
 viewer gets there, and after a long trip rebuilds the frame every owned vehicle is placed again
 from its last known place. An aircraft spawned `airborne` flies once; after a re-anchor it is parked
 where it was. `vehiclechange` reports `placed`, `boarded`, `left` (read `pose()` then to persist
-where it was parked), `painted`, `removed` and `blocked` (no room within 30 m of the spot; the
-view retries every few seconds). `type` must be a car (`vehicle`) or aircraft type from the content
+where it was parked), `painted`, `removed`, `repaired`, `recovered` and `blocked` (no room within
+30 m of the spot; the view retries every few seconds). `type` must be a car (`vehicle`) or aircraft type from the content
 packs; `spawn` throws otherwise, and when the id is already taken. `setMode('drive' | 'fly', {
 board: id })` is the same boarding through the mode API. The entities pack's cars and the OH-6
 carry a `passenger` seat and the P-51D a rear seat, so a companion can ride along (see
@@ -460,7 +484,8 @@ until `remove(id)`. A behaviour decides what it does:
 | `{ kind: 'follow', target, distance?, jogBeyond?, teleportBeyond? }` | Keeps `distance` (2.5 m) behind the viewer on foot or another actor (`{ actor: id }`), jogs past `jogBeyond` (8 m), and teleports behind the target past `teleportBeyond` (60 m; `Infinity` never). |
 | `{ kind: 'goTo', to, arriveWithin? }` | Walks to a place, emits `arrived` within `arriveWithin` (1 m), then idles facing `to.heading`. |
 | `{ kind: 'board', vehicle, seat?, force? }` | Walks to the door nearest the seat and sits: `seat` names one, otherwise the first free `passenger` seat. `force` seats it at once, from anywhere and whatever the vehicle is doing. |
-| `{ kind: 'alight' }` | Steps out by the vehicle's exits once it has stopped, then idles. |
+| `{ kind: 'ride', seat? }` | Sits on a [ride](rides.md)'s seat at once (rides never stop): `seat` names one (an `EarthRideSeat.id`), otherwise the free seat on the viewer's own mount when the viewer rides, then the nearest on that ride, else the free seat nearest the actor. |
+| `{ kind: 'alight' }` | Steps out by the vehicle's exits once it has stopped, then idles; off a ride, stands on the ground under the seat. |
 
 `stuck` carries a reason: `blocked` (a goal and no progress for three seconds), `target-mounted`,
 `no-vehicle`, `no-seat`, `moving` (the vehicle has not stopped) or `unreachable`. Each is reported
@@ -487,6 +512,12 @@ vehicle needs an `alight` first. When the vehicle is removed it stands where the
 (`alighted` with reason `vehicle-gone`). An actor seated in an owned vehicle is seated again when a
 re-anchor places that vehicle again. A passenger never drives and does not start an engine sound.
 
+On a ride the viewer's followers stand and report `target-mounted` too (the viewer's `vehicle` is
+then its seat id), and `{ kind: 'ride' }` sits them beside the viewer. A riding actor's pose has
+`ride` (its seat id) and `mode: 'sit'`, and its figure sits by its pelvis on the seat as it moves;
+when the ride's scene goes away it stands on the ground under the seat (`alighted` with
+`ride-ended`).
+
 Actors walk straight at their goal; there is no pathfinding, so a building between an actor and
 its goal leaves it `stuck`. The few nearest the viewer walk with the walker's capsule collision
 against buildings and props; the rest move over the bare terrain, through walls, until they come
@@ -500,7 +531,7 @@ walker. `actors.adopt(pedestrianId)` turns an ambient pedestrian into an actor (
 ```ts
 const view = await mountEarthView({ /* … */ interaction: { reach: 2.5, pedestrians: true } });
 view.setInteraction({ pedestrians: false }); // change it later, e.g. only while a game runs
-view.interactable();   // { kind: 'actor' | 'vehicle' | 'pedestrian' | 'elevator' | 'door' | 'portal' | 'host' | 'none', id?, distance?, open?, title?, to? }
+view.interactable();   // { kind: 'actor' | 'vehicle' | 'pedestrian' | 'elevator' | 'door' | 'portal' | 'ride' | 'host' | 'none', id?, distance?, open?, title?, to?, riding? }
 view.on('interact', (interaction) => {
   if (interaction.kind === 'actor') {
     interaction.claim();   // the view does nothing else with this press
@@ -523,10 +554,12 @@ foot that is the nearest of: a car or aircraft within reach of its door (aircraf
 foot too), a boat within reach of its hull (one moored in a harbor too, under the `id` its
 drivable stand-in takes when boarded), a building's door within 1.8 m and in front of the walker (`open` says whether it is
 open), a landmark's [portal](#portals-landmark-doors-and-lifts) stop the walker stands at (`title`
-says where it goes, e.g. "Elevator to Observation level"), an interactable actor within
+says where it goes, e.g. "Elevator to Observation level"), a free seat of a [ride](rides.md) in a
+scene whose entry is within reach (`title` names the ride), an interactable actor within
 `interaction.reach` (2.5 m) of the walker's eyes and in sight, and, with
-`interaction.pedestrians`, an ambient pedestrian. Standing in a lift, it is the `elevator`. Aboard,
-it is the vehicle the viewer is in; otherwise `none`. A handler that calls `claim()` synchronously
+`interaction.pedestrians`, an ambient pedestrian. Standing in a lift, it is the `elevator`. On a
+ride, it is the ride (`riding: true`: the key gets off). Aboard, it is the vehicle the viewer is in;
+otherwise `none`. A handler that calls `claim()` synchronously
 takes the press, and nothing else happens. Unclaimed, the view boards or leaves a vehicle as it
 always did (or explains why there is nothing to board), opens or shuts a door (away from the
 walker, so it never swings into them), takes a lift up a floor, takes a portal to its next stop,
@@ -603,6 +636,31 @@ resolved elevation; the fields are in [structure placements](../schemas/structur
 `snap: 'ground'` stands a stop on the drawn ground at its X/Z. A stop more than 3 m up needs an
 `area`, and must stand inside it. `{ id: 'observation', title: 'Observation level', position: [0, 158.5, -3],
 facing: [0, -1], area: { circle: { radius: 17.6 }, rail: 1.5 } }` is the Needle's.
+
+#### Riding an elevator's cab
+
+An elevator with a `car` is ridden in view before the shade falls: the view builds its cab (brass
+and glass, or a clear `glass` finish, from its `size`) on the lift line at the stop the walker left,
+and moves it to the next stop over `seconds` (16), eased in and out. Going up, the camera first
+watches it climb from outside (from `vantage`, or out in front of the line), then cuts inside the
+cab, at its `eye`, looking out its front, where the walker can look round; going down, inside first.
+The landmark is held at its street level of detail meanwhile. Then the shade falls on the last view
+and the trip arrives as any other. The view key or the interact key skips the rest of a ride
+(`view.portals.skip()`). `transit.phase` is `ride` while it runs, with `shot` `outside` or `inside`.
+
+```json
+"car": {
+  "path": [[0, 0, -3.4], [0, 158.5, -3.4]],
+  "facing": [0, -1],
+  "size": [2.7, 3.4, 1.9],
+  "eye": [0, 1.6, 0.45],
+  "seconds": 16
+}
+```
+
+`path` holds the cab floor's centre at each stop, in stop order; `facing` is where its front looks
+(its back, toward the shaft, is closed). A trip a host starts with `travel` from nowhere in
+particular has no stop to leave from and fades as before; so does an `instant` one.
 
 `EarthPortals` in `@bendyline/molen-earth/client` is the same machinery for a host that runs its own
 walk loop (World Explorer does): `bind` it to the stream's root and the worldgen renderers'
@@ -843,6 +901,27 @@ What stands there:
   (default 2.4 for a path, 4.5 for a service road). They are drawn, ambient walkers walk the
   footways and paths, and an actor that `wander`s strolls them. Like mapped ways, they join the
   network where they cross a way of their kind or end on one. At most 64.
+- **`boards`** are free-standing signs, drawn as the map's roadside boards are: a panel with a
+  face each way on a low frame (`mount: 'stand'`, the default), two legs (`posts`), a mast
+  (`pole`) or a plinth (`pylon`), `size: [width, height]` (each 0.2 to 12 m), `clearance` (its
+  lower edge above the ground, default by mount) and a `frame` color. `heading` turns the first
+  face as a prop's front turns. Each face is a `BoardFace`: lettering (`text`, a `font` role or
+  face id, `letterSpacing`, a `second` line), a pictogram (`icon`), an `accent` band, a `foot`
+  strip with its own lettering, one large pictogram (`art`), or a host's own picture: `graphic`,
+  colored polygons in a unit box with its `aspect` (the shape of a livery graphic, so one logo
+  serves a sign and a vehicle), fitted to the panel without stretching and drawn as colored
+  triangles, sharp up close. Boards stand on the finest tiles only, like roadside boards, and
+  need the view's sign lettering (the Earth pack's glyph atlas); a view without it draws none.
+  At most 16. `features.boards` and `features.boardGraphics` say a view takes them.
+
+  ```ts
+  boards: [{
+    id: 'gate-sign', position: [3.3, -13.2], heading: Math.PI, size: [1.6, 0.72],
+    frame: '#1f7a7a',
+    faces: [{ plate: '#fbf8f1', ink: '#1f7a7a', graphic: logo,
+              foot: { text: 'Plateau Park', plate: '#1f7a7a', ink: '#ffffff' } }],
+  }]
+  ```
 
 A change does not flash. The view goes on showing what stood there, emits `overridechange` with
 `state: 'pending'`, builds the map tiles around the rectangle again, swaps them in, and emits
@@ -881,9 +960,10 @@ the [schema](../schemas/map-overrides.md)).
 A host that composes overrides as data and must also run against an older view reads
 `view.overrides.features` (before mounting, `EARTH_OVERRIDE_FEATURES` from
 `@bendyline/molen-earth/client`, and `content.dioramaScenes` for the refs):
-`{ sceneRefs, ground, paths, modelGround, maxProps }`. A view without the property takes none of
-those: no scene by ref, ground patches, paths or model ground fit, and at most 256 props. Leave out
-what a view does not take, rather than have it refuse the override.
+`{ sceneRefs, ground, paths, modelGround, maxProps, boxProps, boards, boardGraphics }`. A view
+without the property takes none of those: no scene by ref, ground patches, paths or model ground
+fit, and at most 256 props. Leave out what a view does not take, rather than have it refuse the
+override.
 
 Limits of this version:
 
@@ -1885,6 +1965,30 @@ waits for terrain, plays nearby, and releases its local world when out of range.
 never load SES: a page that must not be hardened, or that forbids `unsafe-eval`, mounts with it.
 See [Dioramas](dioramas.md) for the full contract and current prototype limits. A diorama does not clear what the map shows
 under it; an [override](#overrides-replacing-mapped-places) does, and can carry a scene of its own.
+A scene's `mountable` entities are [rides](rides.md): the walker boards them with R (`view.rides`,
+`view.riding()`, the `ridechange` event). Scenes step before the camera each frame, so a rider's
+eyes are where the seat is drawn.
+
+### Landmarks with a scene
+
+A placed landmark can carry a `scene`: a data-only diorama by ref that plays in the model's place
+near the viewer, in the model's own frame (origin at the anchor and resolved elevation, turned by
+`heading`). The Seattle Great Wheel's is `great-wheel`: within 300 m its wheel turns and its
+gondolas can be ridden from the boarding platform.
+
+```json
+{ "id": "seattle.great-wheel", "asset": "molen.worldgen.structure.a11_seattle_great_wheel",
+  "scene": { "ref": "great-wheel", "enterDistance": 300, "exitDistance": 380 } }
+```
+
+The view registers each such landmark's scene as it streams in (`view.dioramas.list()` shows it
+as `landmark:<placement id>`) and lets it go once the landmark has been out of reach for five
+seconds. While the scene is drawn (playing, or held still in its hold band) the landmark's model is
+hidden on every tile and level it is placed on (the worldgen renderers' `setStructureHidden`), and
+it is drawn again in the frame the scene goes, so there is never a frame with two wheels or none.
+A hidden model is not walk collision and its frame reports `drawn: false`; the scene draws
+everything the model shows there, its deck and platforms too. A scene stands in only for a
+landmark that is not scaled.
 
 ## Airport layouts
 

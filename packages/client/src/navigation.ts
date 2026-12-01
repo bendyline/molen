@@ -80,6 +80,14 @@ export {
   type TouchZone,
   type TouchZoneRect,
 } from './navigation/touch-lever';
+export {
+  VIEW_ZOOM_DEFAULTS,
+  VIEW_ZOOM_MAX,
+  VIEW_ZOOM_MIN,
+  ViewZoom,
+  type ViewZoomView,
+  zoomedFov,
+} from './navigation/view-zoom';
 export { WalkCollision, type WalkCollisionOptions } from './navigation/walk-collision';
 export {
   CLIMB_OUT_RISE,

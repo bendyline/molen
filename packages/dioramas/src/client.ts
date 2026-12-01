@@ -7,7 +7,10 @@ export type {
   DioramaFactory,
   DioramaInstance,
   DioramaLoader,
+  DioramaMount,
   DioramaPlacement,
   DioramaPlayback,
+  DioramaPose,
+  DioramaSeat,
   DioramaStatus,
 } from './types';

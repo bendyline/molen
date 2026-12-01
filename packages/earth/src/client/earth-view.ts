@@ -1,11 +1,13 @@
 import type { BoatEnvironment } from '@bendyline/molen-kernel/boats';
-import type {
-  InputSettings,
-  LiveryData,
-  LiveryVariant,
-  Quat,
-  WaterSettings,
-  WeatherData,
+import {
+  type InputSettings,
+  type LiveryData,
+  type LiveryRoleMarking,
+  type LiveryVariant,
+  liveryRoles,
+  type Quat,
+  type WaterSettings,
+  type WeatherData,
 } from '@bendyline/molen-schema';
 import {
   CrashCam,
@@ -78,11 +80,13 @@ import {
   OrbitController,
   type TouchJoystick,
   VEHICLE_FLYBY,
+  ViewZoom,
   viewNeedsImmediateUpdate,
   WALK_EYE_HEIGHT,
   WALK_PLACEMENT_RADIUS,
   WalkCollision,
   WalkController,
+  zoomedFov,
 } from '@bendyline/molen-client/navigation';
 import type { FigureData } from '@bendyline/molen-figures/client';
 import { Aircraft, AircraftState } from '@bendyline/molen-kernel/aircraft';
@@ -218,7 +222,12 @@ import {
 } from './clip-recorder';
 import type { EarthContent } from './content';
 import { earthDetailPackage } from './detail-levels';
-import { EarthDioramaDirector, type EarthDioramaOptions, type EarthDioramas } from './dioramas';
+import {
+  EarthDioramaDirector,
+  type EarthDioramaOptions,
+  type EarthDioramas,
+  EarthLandmarkScenes,
+} from './dioramas';
 import { createEarthFleet, type EarthFleetOptions } from './fleet';
 import { FrameWaiters } from './frame-waiters';
 import { composeEarthGroundGrading } from './ground-grading';
@@ -293,6 +302,13 @@ import {
 } from './prefetch';
 import { createEarthTilePreloader } from './preload';
 import { createRegionalGroundColor } from './regional-ground';
+import {
+  type EarthRideEnd,
+  type EarthRideFrame,
+  type EarthRideSeat,
+  type EarthRideStatus,
+  EarthRides,
+} from './rides';
 import { createEarthRoadAlignments } from './road-alignments';
 import { createEarthRoadSigns } from './road-signs';
 import { createEarthSiteGrading } from './site-grades';
@@ -880,6 +896,11 @@ export interface EarthVehicleSpec {
   color?: string;
   /** A variant from the type's livery component. */
   livery?: string;
+  /**
+   * A host's artwork by role (the type's livery `roles`, see {@link EarthOwnedVehicles.markingRoles}),
+   * drawn over whichever livery it wears and kept through repaints and re-anchors.
+   */
+  markings?: readonly LiveryRoleMarking[];
   /** Aircraft: start flying at `altitude` meters above the ground (default 300) and `speed` m/s. */
   airborne?: boolean | { altitude?: number; speed?: number };
 }
@@ -900,6 +921,21 @@ export interface EarthVehiclePose {
   occupied: boolean;
   /** Its entity exists in the current terrain frame (false while its ground has not streamed). */
   placed: boolean;
+  /**
+   * What is wrong with it, while placed and not whole: see {@link EarthVehicleDamage}. Absent
+   * when nothing is (and while it is not placed). A re-anchor places it again whole.
+   */
+  damage?: EarthVehicleDamage;
+}
+
+/** What is wrong with an owned vehicle ({@link EarthVehiclePose.damage}). */
+export interface EarthVehicleDamage {
+  /** Parts broken off it (a door, a wheel, a wing, a rotor). */
+  broken: number;
+  /** An aircraft that has come down: it cannot fly until recovered or repaired. */
+  crashed: boolean;
+  /** A car at rest (or tumbling) off its wheels: on its side or its roof. */
+  overturned: boolean;
 }
 
 /**
@@ -917,12 +953,31 @@ export interface EarthOwnedVehicles {
   /** Step out of whatever the viewer is in, at once; owned vehicles stay where they are. */
   release(): void;
   remove(id: string): void;
+  /**
+   * Make a damaged owned vehicle whole where it is ({@link EarthVehiclePose.damage}): its broken
+   * parts back on, a car set back on its wheels, a crashed aircraft standing at rest on the ground
+   * under it with its engine off. Whoever is aboard stays aboard. Emits `vehiclechange`
+   * `repaired`. False when nothing is wrong, it is not placed, it is still moving, or it is an
+   * aircraft in flight.
+   */
+  repair(id: string): boolean;
   /** Available livery recipes for this owned vehicle. */
   liveries(id: string): readonly LiveryVariant[];
   /** Select a livery for a car, boat or aircraft; retained across terrain re-anchors. */
   setLivery(id: string, selected: string): void;
   /** Repaint a car's base paint. */
   setColor(id: string, color: string): void;
+  /**
+   * Put a host's artwork on an owned vehicle by role, over whatever livery it wears (none, or an
+   * empty list, takes it off); kept through `setLivery`, `setColor` and re-anchors. A role its
+   * type lacks, or whose places the worn livery's own art fills, is left out.
+   */
+  setMarkings(id: string, markings: readonly LiveryRoleMarking[] | undefined): void;
+  /**
+   * The roles the vehicle's type offers host artwork (`emblem`, `title`, …), with the width over
+   * height of the place the worn livery leaves each and how many copies it takes; empty without.
+   */
+  markingRoles(id: string): readonly { role: string; aspect: number; copies: number }[];
   /**
    * Resolves once the vehicle's entity is placed (an aircraft's with its model loaded); rejects
    * on abort, removal or when it cannot be placed.
@@ -943,8 +998,21 @@ export interface EarthInteractable {
    * which the key takes them through; `id` is `<placement>/<portal>` and `title` says where to.
    * `host`: the host's own offer (`interaction.offer`), on foot with nothing else in reach; `id`
    * and `title` are the offer's. A press does nothing unless the host claims it.
+   * `ride`: a free seat of a ride in a scene (a Ferris wheel's gondola) whose entry is within
+   * reach, which the key boards; or, while riding, the seat the viewer is in, which the key gets
+   * them off (see {@link EarthView.rides}). `id` is the seat's, `title` the ride's ("Ferris
+   * wheel"), and `riding` says which.
    */
-  kind: 'actor' | 'vehicle' | 'pedestrian' | 'elevator' | 'door' | 'portal' | 'host' | 'none';
+  kind:
+    | 'actor'
+    | 'vehicle'
+    | 'pedestrian'
+    | 'elevator'
+    | 'door'
+    | 'portal'
+    | 'ride'
+    | 'host'
+    | 'none';
   id?: string;
   /** Meters from the viewer, on foot. */
   distance?: number;
@@ -952,11 +1020,49 @@ export interface EarthInteractable {
   open?: boolean;
   /**
    * For a `portal`: what a prompt says, e.g. "Elevator to Observation level". For `host`: the
-   * offer's title.
+   * offer's title. For a `ride`: the ride's ("Ferris wheel").
    */
   title?: string;
   /** For a `portal`: the stop the key takes the walker to. */
   to?: string;
+  /** For a `ride`: the viewer is aboard it (the key gets them off). */
+  riding?: boolean;
+}
+
+/** The ride the viewer is on: see {@link EarthView.riding}. */
+export interface EarthRiding {
+  /** The seat: its id (what `rides.board` took), scene, mount entity, seat, and the ride's title. */
+  seat: { id: string; scene: string; mount: string; seat: string; title: string };
+  /** From the seat, or from outside with the viewer's figure drawn seated (V switches). */
+  view: 'seat' | 'outside';
+  /** Seconds since boarding. */
+  elapsed: number;
+  /** Getting off at the next exit that has a floor under it (the platform). */
+  leaving: boolean;
+  /** Where the seat is now. */
+  latitude: number;
+  longitude: number;
+  /** Meters, the seat's height in the view's frame. */
+  altitude: number;
+}
+
+/** Rides in the view's scenes round the walker: see {@link EarthView.rides}. */
+export interface EarthViewRides {
+  /** Every seat of the rides playing now, the nearest mount to the walker first. */
+  list(): EarthRideSeat[];
+  /**
+   * Board a seat (in walk mode): by id, or the free one in reach. False when not walking, riding
+   * already, or the seat is taken or not playing (or, without an id, out of reach).
+   */
+  board(id?: string): boolean;
+  /**
+   * Get off: at the next exit with a floor under it (a wheel's gondola back at the platform), or
+   * with `force` (or asked a second time) at once, behind the portal shade, where the walker
+   * boarded. False when not riding.
+   */
+  leave(options?: { force?: boolean }): boolean;
+  /** From the seat, or from outside with the viewer's figure seated (needs an avatar). */
+  setView(view: 'seat' | 'outside'): void;
 }
 
 /** Landmark doors and lifts round the walker: see {@link EarthView.portals}. */
@@ -973,6 +1079,11 @@ export interface EarthViewPortals {
   readonly transit: EarthPortalTransit | undefined;
   /** Call off a trip that has not arrived; the walker stays where they are. */
   cancel(): void;
+  /**
+   * End an elevator's cab ride in view (`transit.phase` `ride`) now: the shade falls and the trip
+   * arrives. The view key and the interact key do the same. False when no cab is being ridden.
+   */
+  skip(): boolean;
 }
 
 /** The interact key was pressed. A handler that `claim()`s it keeps the view's own action from running. */
@@ -987,10 +1098,23 @@ export interface EarthViewEvents {
   interact: EarthInteraction;
   /** An actor was added or removed, arrived, boarded, alighted, got stuck or teleported. */
   actorchange: EarthActorChange;
-  /** An owned vehicle was placed, boarded, left, painted, removed, or could not be placed. */
+  /**
+   * An owned vehicle was placed, boarded, left, painted, removed, or could not be placed; made
+   * whole where it is (`repaired`: `vehicles.repair`, or the recover key on a car, which rights
+   * and repairs it); or put back in the air after an impact (`recovered`: `recover()` or the
+   * recover key on an aircraft).
+   */
   vehiclechange: {
     id: string;
-    change: 'placed' | 'boarded' | 'left' | 'painted' | 'removed' | 'blocked';
+    change:
+      | 'placed'
+      | 'boarded'
+      | 'left'
+      | 'painted'
+      | 'removed'
+      | 'blocked'
+      | 'repaired'
+      | 'recovered';
     reason?: string;
   };
   camerachange: EarthCameraState;
@@ -1011,6 +1135,15 @@ export interface EarthViewEvents {
    * `outcome` says whether the walker arrived or the trip was called off.
    */
   transit: { transit: EarthPortalTransit | undefined; outcome?: 'arrived' | 'cancelled' };
+  /**
+   * The viewer boarded a ride, asked to get off (`leaving`), switched its view, or got off
+   * (`left`: `riding` is undefined and `reason` says how: at an exit, forced, or its scene ended).
+   */
+  ridechange: {
+    riding: EarthRiding | undefined;
+    change: 'boarded' | 'leaving' | 'view' | 'left';
+    reason?: EarthRideEnd;
+  };
   /** Sound loaded: `view.audio` is now set (volume, mute, bus gains). */
   audioready: Record<string, never>;
   /**
@@ -1230,7 +1363,11 @@ export interface EarthView {
    * their value. Switched off during a shot, the view cuts back at once.
    */
   setCrashCam(settings: boolean | EarthCrashCamOptions): void;
-  /** Recover an impacted aircraft, or repair a stopped road vehicle's parts (the Backspace key). */
+  /**
+   * Recover an impacted aircraft, or right and repair a stopped road vehicle (the recover key,
+   * Backspace). For an owned vehicle it emits `vehiclechange`: `recovered` for the aircraft,
+   * `repaired` for the car.
+   */
   recover(): boolean;
   /**
    * Leave the flown aircraft by whatever way is open (Ctrl+R, see `ejectKey`): the normal exit
@@ -1277,6 +1414,13 @@ export interface EarthView {
   interactable(): EarthInteractable;
   /** Landmark doors and lifts: what is near, a trip under way, and trips a host starts. */
   readonly portals: EarthViewPortals;
+  /**
+   * Rides in the view's scenes (dioramas whose entities carry `mountable` seats: a Ferris wheel's
+   * gondolas, a carousel's horses): the seats near the walker, boarding, getting off, the view.
+   */
+  readonly rides: EarthViewRides;
+  /** The ride the viewer is on, or undefined. */
+  riding(): EarthRiding | undefined;
   /**
    * Staged sequences (`molen/earth-sequence@1`): scripted movers on geographic paths, camera shots
    * and markers, played over the live map while the walker waits; `runwayDeparture` and
@@ -2354,7 +2498,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             viewShape: () => {
               const [w, h] = viewport();
               return {
-                verticalFov: VERTICAL_FOV,
+                verticalFov: THREE.MathUtils.degToRad(lensFov),
                 viewportHeight: canvas.height || h,
                 aspect: w / h,
               };
@@ -2645,6 +2789,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       boostchange: new Set(),
       message: new Set(),
       transit: new Set(),
+      ridechange: new Set(),
       audioready: new Set(),
       crash: new Set(),
       crashcam: new Set(),
@@ -2732,6 +2877,56 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       portals.cancel();
       portals.release();
     };
+    // Rides in the scenes (rides.ts): bound to each stack's scenes; a forced exit shares the
+    // portals' shade. While riding, the walker stays where it boarded (walk mode, not stepped).
+    const toRiding = (status: EarthRideStatus | undefined): EarthRiding | undefined => {
+      if (status === undefined) return undefined;
+      const [x, y, z] = status.position;
+      const geo = toLatLon(x, z);
+      return {
+        seat: { ...status.seat },
+        view: status.view,
+        elapsed: status.elapsed,
+        leaving: status.leaving,
+        latitude: geo.latitude,
+        longitude: geo.longitude,
+        altitude: y,
+      };
+    };
+    const rides = new EarthRides({
+      ...(portalOptions?.shade !== undefined ? { shade: portalOptions.shade } : {}),
+      onChange: (status, change, reason) =>
+        emit('ridechange', {
+          riding: toRiding(status),
+          change,
+          ...(reason !== undefined ? { reason } : {}),
+        }),
+    });
+    /** This frame's ride step (rideFrame), read by the avatar and the actors' viewer. */
+    let rideNow: Extract<EarthRideFrame, { kind: 'riding' }> | undefined;
+    /** Look while riding: relative to the seat's facing, so a carousel horse turns the view. */
+    const rideLook = { yaw: 0, pitch: 0, seat: '' };
+    /** The view's look yaw of the last ride frame, so the walker faces it on getting off. */
+    let rideYaw = 0;
+    let rideStack: EarthStack | undefined;
+    const bindRides = (current: EarthStack | undefined): void => {
+      if (current === rideStack) return;
+      rideStack = current;
+      rides.bind(
+        current !== undefined
+          ? {
+              root: current.stream.object,
+              playing: () => dioramaDirector.playing(),
+              mounts: (scene) => dioramaDirector.mounts(scene),
+              pose: (scene, entity) => dioramaDirector.pose(scene, entity),
+              pin: (scene) => dioramaDirector.pin(scene),
+              groundHeight: (x, z) => groundHeight(x, z),
+            }
+          : undefined,
+      );
+    };
+    /** The viewer is on a ride (walk mode, carried by a seat). */
+    const ridingNow = (): boolean => mode === 'walk' && rides.riding;
     // Third person: a chase camera behind the walker's feet (see EarthWalker.setView).
     let walkView: 'first' | 'third' =
       options.walkView === 'third' && options.avatar !== undefined ? 'third' : 'first';
@@ -2821,6 +3016,28 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         ? vehicleFlyby.pose(subject.transform, subject.velocity, subject.size, ground, flybySight)
         : undefined;
     };
+    // The lens zoom of the views from a vehicle or an aircraft (view-zoom.ts in molen-client): −/=
+    // held and the wheel, each view its own, the flyby from 2×. The crash camera, staged shots and
+    // every other mode draw at 1×. `lensFov` is the vertical field of view drawn and streamed with.
+    const viewZoom = new ViewZoom();
+    let lensFov = VERTICAL_FOV_DEGREES;
+    /** This frame's zoom of the view aboard, after `zoom` (the frame's log-scale zoom input). */
+    const zoomView = (
+      facade: { view: 'cockpit' | 'chase'; readonly mountedId: string | undefined },
+      zoom: number,
+    ): number =>
+      viewZoom.update(
+        facade.mountedId,
+        crashCam.active ? undefined : flybyOf !== undefined ? 'flyby' : facade.view,
+        zoom,
+      );
+    const setLens = (fov: number): void => {
+      if (fov === lensFov) return;
+      lensFov = fov;
+      renderer.setFov(fov);
+      // The ground and landmarks are chosen for what a pixel covers: ask again at once.
+      streamTime = Number.NEGATIVE_INFINITY;
+    };
     // After an ejection (eject()): the parachute carrying the viewer down in walk mode, made in the
     // stack it was fired in (its model hangs under that stack's streamed root). Once landed, its
     // canopy lies on the ground a while before it goes.
@@ -2848,6 +3065,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // Placed on foot somewhere: whoever was under the canopy is not any more.
       if (chute?.parachute.active === true) dropParachute();
       leavePortals();
+      rides.abandon();
       walker.reset(x, z);
       collision.clear();
       follow.reset();
@@ -2881,7 +3099,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const liveryOption = (type: string, selected: string | undefined): { livery?: string } => {
       if (selected === undefined) return {};
       const livery = content?.types?.components(type).livery as LiveryData | undefined;
-      return livery?.variants.some((variant) => variant.id === selected) ? { livery: selected } : {};
+      return livery?.variants.some((variant) => variant.id === selected)
+        ? { livery: selected }
+        : {};
     };
     const compass = (heading: number): number =>
       ((heading % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
@@ -2896,6 +3116,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       geo: { latitude: number; longitude: number; heading: number; altitude: number | undefined };
       color: string | undefined;
       livery: string | undefined;
+      markings: readonly LiveryRoleMarking[] | undefined;
       airborne: EarthVehicleSpec['airborne'];
       placed: boolean;
       blocked: boolean;
@@ -3000,6 +3221,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             retain: true,
             ...(entry.color !== undefined ? { color: entry.color } : {}),
             ...(entry.livery !== undefined ? { livery: entry.livery } : {}),
+            ...(entry.markings !== undefined ? { markings: entry.markings } : {}),
           };
           const yaw = Math.PI - entry.geo.heading;
           const placed =
@@ -3036,6 +3258,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               retain: true,
               staged: true,
               ...(entry.livery !== undefined ? { livery: entry.livery } : {}),
+              ...(entry.markings !== undefined ? { markings: entry.markings } : {}),
             },
           );
           // A flight placed once is parked after that: nobody flies it while the host is away.
@@ -3290,6 +3513,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // Any switch takes the viewer out from under a canopy (eject() opens one after this).
       if (chute?.parachute.active === true) dropParachute();
       if (next !== 'walk') leavePortals();
+      // Off a ride, where it was boarded: the walker never left that spot.
+      rides.abandon();
       mode = next;
       // The flyby watched what was driven or flown; the next vehicle starts in its own view.
       endFlyby();
@@ -3564,9 +3789,20 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // Nothing is in reach from under a canopy, or on the way through a portal.
       if (mode !== 'walk' || underCanopy() || portals.transit !== undefined)
         return { kind: 'none' };
+      // Aboard a ride, the key gets the viewer off it; nothing else is in reach.
+      const aboard = rides.status();
+      if (aboard !== undefined)
+        return {
+          kind: 'ride',
+          id: aboard.seat.id,
+          distance: 0,
+          title: aboard.seat.title,
+          riding: true,
+        };
       if (current.worldgen?.elevatorAt([walker.feet.x, walker.feet.y, walker.feet.z]))
         return { kind: 'elevator', distance: 0 };
       const portal = walker.ready ? portals.reach(walker.feet) : undefined;
+      const seat: EarthRideSeat | undefined = walker.ready ? rides.reach(walker.feet) : undefined;
       const eye = walkerEye();
       const door = current.worldgen?.doorAt(eye, { facing: cameraForward(look.yaw, 0) });
       const distanceTo = (position: [number, number, number] | undefined): number =>
@@ -3575,7 +3811,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           : Math.hypot(position[0] - eye[0], position[1] - eye[1], position[2] - eye[2]);
       const car = current.vehicles?.nearest(eye);
       const plane = current.aircraft?.nearest(eye);
-      // Nearest wins; on a tie the earlier kind (portal, door, car, aircraft, actor, pedestrian).
+      // Nearest wins; on a tie the earlier kind (portal, ride, door, car, aircraft, actor,
+      // pedestrian).
       const candidates: EarthInteractable[] = [];
       if (portal !== undefined)
         candidates.push({
@@ -3584,6 +3821,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           distance: portal.distance,
           title: portalPrompt(portal),
           to: portal.to.id,
+        });
+      if (seat !== undefined)
+        candidates.push({
+          kind: 'ride',
+          id: seat.id,
+          distance: seat.distance,
+          title: seat.title,
+          riding: false,
         });
       if (door !== undefined)
         candidates.push({ kind: 'door', id: door.id, distance: door.distance, open: door.open });
@@ -3621,8 +3866,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
      * what the view always did (enter a car or aircraft on foot; leave one when aboard).
      */
     const handleInteract = (current: EarthStack): void => {
-      // On the way through a portal the key does nothing (a trip ends by itself or times out).
-      if (mode === 'walk' && portals.transit !== undefined) return;
+      // On the way through a portal the key does nothing (a trip ends by itself or times out),
+      // except in a cab ridden in view, which it skips.
+      if (mode === 'walk' && portals.transit !== undefined) {
+        if (portals.transit.phase === 'ride') portals.skip();
+        return;
+      }
       const found = interactable();
       let claimed = false;
       emit('interact', {
@@ -3636,6 +3885,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if (found.kind === 'host') return;
       if (found.kind === 'portal') {
         portals.use(walker.feet);
+        return;
+      }
+      if (found.kind === 'ride') {
+        // Aboard: get off at the next exit (a second press, at once). On foot: board the seat.
+        if (found.riding === true) rides.leave();
+        else rides.board(walker.feet, walkerEye(), found.id);
         return;
       }
       if (found.kind === 'elevator') {
@@ -3774,6 +4029,82 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       return { position: view.position, lookAt: view.lookAt, direction };
     };
 
+    /**
+     * On a ride (rides.ts): the seat carries the viewer. Look turns freely, relative to the seat's
+     * facing (a carousel horse turns the view with it); the view key switches between the seat
+     * and an outside view with the viewer's figure seated (with an avatar). The walker is not
+     * stepped: it stays where it boarded.
+     */
+    const rideFrame = (
+      dt: number,
+      frameInput: NavigationInput,
+      step: Extract<EarthRideFrame, { kind: 'riding' }>,
+    ): NavigationPose => {
+      const status = rides.status();
+      if (status !== undefined && rideLook.seat !== status.seat.id) {
+        // Boarding keeps the view where it looked.
+        rideLook.seat = status.seat.id;
+        rideLook.yaw = look.yaw - step.yaw;
+        rideLook.pitch = look.pitch;
+        follow.reset();
+      }
+      const turned = applyCameraLookDelta(
+        rideLook.yaw,
+        rideLook.pitch,
+        frameInput.look[0],
+        frameInput.look[1],
+      );
+      rideLook.yaw = turned.yaw;
+      rideLook.pitch = turned.pitch;
+      if (frameInput.view > 0 && status !== undefined) {
+        rides.setView(status.view === 'seat' && actorDirector.hasAvatar ? 'outside' : 'seat');
+        follow.reset();
+      }
+      rideYaw = step.yaw + rideLook.yaw;
+      if (rides.status()?.view === 'outside') {
+        // Behind the seated figure along the look heading, its head (not its feet) followed.
+        const view = follow.update(
+          dt,
+          {
+            position: [step.seat[0], step.seat[1] - 0.5, step.seat[2]],
+            heading: compass(rideYaw + Math.PI / 2),
+          },
+          { ...frameInput, look: [0, frameInput.look[1]] },
+          environment,
+        );
+        const dx = view.lookAt[0] - view.position[0];
+        const dy = view.lookAt[1] - view.position[1];
+        const dz = view.lookAt[2] - view.position[2];
+        const span = Math.hypot(dx, dy, dz) || 1;
+        return {
+          position: view.position,
+          lookAt: view.lookAt,
+          direction: [dx / span, dy / span, dz / span],
+        };
+      }
+      const direction = cameraForward(rideYaw, rideLook.pitch);
+      return {
+        position: step.eye,
+        lookAt: [
+          step.eye[0] + direction[0],
+          step.eye[1] + direction[1],
+          step.eye[2] + direction[2],
+        ],
+        direction,
+      };
+    };
+
+    /** Off a ride: stand where it let the viewer off (or where they boarded), facing the view. */
+    const leaveRide = (step: Extract<EarthRideFrame, { kind: 'left' }>): void => {
+      rideLook.seat = '';
+      if (step.feet !== undefined) walker.stand(step.feet[0], step.feet[1], step.feet[2]);
+      walker.velocity.set(0, 0, 0);
+      look.yaw = rideYaw;
+      look.pitch = rideLook.pitch;
+      collision.invalidate();
+      follow.reset();
+    };
+
     // Ctrl+R ejects (options.ejectKey), wherever focus is, except while typing in a field. It is
     // never a reload while an aircraft is flown, its pilot is under the canopy, or the R that fired
     // the seat is still down (a held key repeats); Ctrl+Shift+R still reloads. The input profiles
@@ -3844,6 +4175,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         emit: (change) => emit('actorchange', change),
         ownsVehicle: (id) => owned.has(id),
         cockpitFloor: (id) => stack?.aircraft?.cockpitFloor(id),
+        // Actors ride the scenes' rides too (`kind: 'ride'`), on seats the view's rides hold.
+        rides: {
+          pick: (near) => rides.pick(near),
+          hold: (seat, holder) => rides.hold(seat, holder),
+          release: (holder) => rides.release(holder),
+          seatPose: (seat) => rides.seatPose(seat),
+        },
       },
       options.actors,
     );
@@ -3862,6 +4200,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       (error, id) => report(error, `diorama ${id}`),
     );
     disposers.push(() => dioramaDirector.dispose());
+    // Scenes that stand in for placed landmarks near the viewer (`StructurePlacement.scene`).
+    const landmarkScenes = new EarthLandmarkScenes(dioramaDirector);
+    disposers.push(() => landmarkScenes.reset());
     // Ghosts of overrides a host is about to set (override-preview.ts), on the same root.
     const overridePreviews = new EarthOverridePreviews({
       prepareObject: (object, signal, parent) => renderer.prepareObject(object, signal, parent),
@@ -3908,6 +4249,16 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     /** The viewer as actors follow and look at it. */
     const actorViewer = (current: EarthStack): EarthActorViewer => {
       if (pending !== undefined) return NO_VIEWER;
+      if (mode === 'walk' && rideNow !== undefined) {
+        // On a ride: followers stand where they are and look at the seat, reporting the target
+        // mounted (the seat id stands for the vehicle) so a host can have them ride along.
+        return {
+          position: [...rideNow.seat],
+          heading: compass(rideYaw + Math.PI / 2),
+          vehicle: rides.status()?.seat.id,
+          eye: [...rideNow.eye],
+        };
+      }
       if (mode === 'walk') {
         if (!walker.ready) return NO_VIEWER;
         const feet: [number, number, number] = [walker.feet.x, walker.feet.y, walker.feet.z];
@@ -3932,6 +4283,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     /** The viewer's own figure: on foot in third person, seated in a chase view. */
     const avatarFrame = (current: EarthStack): EarthAvatarFrame => {
       if (pending !== undefined) return { visible: false };
+      if (mode === 'walk' && rideNow !== undefined)
+        return {
+          visible: rides.status()?.view === 'outside',
+          seat: { pos: rideNow.seat, rot: rideNow.rotation },
+        };
       if (mode === 'walk')
         return walker.ready
           ? {
@@ -3987,6 +4343,21 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       },
       pose() {
         if (mode !== 'walk' || pending !== undefined) return undefined;
+        const aboard = rides.status();
+        if (aboard !== undefined) {
+          // On a ride: where the seat is, not where the walker boarded.
+          const [x, y, z] = aboard.position;
+          const geo = toLatLon(x, z);
+          return {
+            latitude: geo.latitude,
+            longitude: geo.longitude,
+            altitude: y,
+            heading: compass(rideYaw + Math.PI / 2),
+            speed: 0,
+            grounded: false,
+            swimming: false,
+          };
+        }
         if (underCanopy() && chute !== undefined) {
           // Not on foot yet: where the pilot hangs under the canopy.
           const { position, velocity } = chute.parachute;
@@ -4020,7 +4391,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         return placed !== undefined ? Promise.resolve(placed) : walkerPlaced.wait(placedOptions);
       },
       building(buildingOptions = {}) {
-        if (!walkerApi.ready || underCanopy()) return undefined;
+        if (!walkerApi.ready || underCanopy() || rides.riding) return undefined;
         return walkerBuildingAt(
           stack?.worldgen,
           [walker.feet.x, walker.feet.y, walker.feet.z],
@@ -4049,6 +4420,45 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // override brings is stamped with the mount time instead of throwing in the temporal dead zone.
     let last = performance.now();
 
+    /** What is wrong with a placed owned vehicle, or undefined when it is whole (or not placed). */
+    const ownedDamage = (
+      current: EarthStack,
+      entry: { id: string; kind: 'car' | 'boat' | 'aircraft' },
+    ): EarthVehicleDamage | undefined => {
+      if (entry.kind === 'aircraft') {
+        const found = current.aircraft?.damage(entry.id);
+        return found !== undefined && (found.broken > 0 || found.crashed)
+          ? { ...found, overturned: false }
+          : undefined;
+      }
+      const found = current.vehicles?.damage(entry.id);
+      return found !== undefined && (found.broken > 0 || found.overturned)
+        ? { ...found, crashed: false }
+        : undefined;
+    };
+
+    /**
+     * The recover key and `recover()`: an impacted aircraft back in the air, or a stopped car
+     * righted and repaired. An owned vehicle's `vehiclechange` says which (`recovered`,
+     * `repaired`). False when there was nothing to do.
+     */
+    const recoverMounted = (current: EarthStack | undefined): boolean => {
+      const facade =
+        mode === 'drive' ? current?.vehicles : mode === 'fly' ? current?.aircraft : undefined;
+      if (current === undefined || facade === undefined) return false;
+      const id = facade.mountedId;
+      if (!facade.recover()) return false;
+      const entry = id === undefined ? undefined : owned.get(id);
+      if (entry !== undefined) {
+        syncOwnedEntry(current, entry);
+        emit('vehiclechange', {
+          id: entry.id,
+          change: mode === 'fly' ? 'recovered' : 'repaired',
+        });
+      }
+      return true;
+    };
+
     const ownedApi: EarthOwnedVehicles = {
       spawn(spec) {
         const kind = ownedKind(spec.type);
@@ -4073,6 +4483,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           },
           color: spec.color,
           livery: spec.livery,
+          markings:
+            spec.markings !== undefined && spec.markings.length > 0
+              ? [...spec.markings]
+              : undefined,
           airborne: spec.airborne,
           placed: false,
           blocked: false,
@@ -4097,6 +4511,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               ? current.vehicles?.pose(id)
               : current.aircraft?.pose(id)
             : undefined;
+        const damage =
+          entry.placed && current !== undefined ? ownedDamage(current, entry) : undefined;
         return {
           kind: entry.kind,
           type: entry.type,
@@ -4107,6 +4523,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           speed: live === undefined ? 0 : Math.abs(live.speed),
           occupied: live?.occupied ?? false,
           placed: entry.placed,
+          ...(damage === undefined ? {} : { damage }),
         };
       },
       board(id, boardOptions = {}) {
@@ -4136,6 +4553,19 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         settleOwned(entry, new Error(`Vehicle ${id} was removed`));
         emit('vehiclechange', { id, change: 'removed' });
       },
+      repair(id) {
+        const entry = owned.get(id);
+        const current = stack;
+        if (entry === undefined || !entry.placed || current === undefined) return false;
+        const repaired =
+          entry.kind === 'aircraft'
+            ? (current.aircraft?.repair(id) ?? false)
+            : (current.vehicles?.repair(id) ?? false);
+        if (!repaired) return false;
+        syncOwnedEntry(current, entry);
+        emit('vehiclechange', { id, change: 'repaired' });
+        return true;
+      },
       liveries(id) {
         const entry = owned.get(id);
         return entry === undefined
@@ -4164,6 +4594,27 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         entry.color = color;
         if (entry.kind !== 'aircraft' && entry.placed) stack?.vehicles?.setColor(id, color);
         emit('vehiclechange', { id, change: 'painted' });
+      },
+      setMarkings(id, markings) {
+        const entry = owned.get(id);
+        if (entry === undefined) return;
+        entry.markings = markings !== undefined && markings.length > 0 ? [...markings] : undefined;
+        if (entry.placed) {
+          if (entry.kind === 'aircraft') stack?.aircraft?.setMarkings(id, entry.markings);
+          else stack?.vehicles?.setMarkings(id, entry.markings);
+        }
+        emit('vehiclechange', { id, change: 'painted' });
+      },
+      markingRoles(id) {
+        const entry = owned.get(id);
+        const livery =
+          entry === undefined
+            ? undefined
+            : (content?.types?.components(entry.type).livery as LiveryData | undefined);
+        if (entry === undefined || livery === undefined) return [];
+        return liveryRoles(
+          entry.livery !== undefined ? { ...livery, selected: entry.livery } : livery,
+        );
       },
       whenPlaced(id, placeOptions = {}) {
         const entry = owned.get(id);
@@ -4740,6 +5191,37 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // A portal trip holds the walker (and keeps the ground placement below from running) until
       // the destination's floor is there; then the walker stands on it and walks on.
       const trip = portals.update(dt, walker);
+      if (trip?.kind === 'ride') {
+        // An elevator's cab ridden in view (portals.ts): the view key skips it. Outside, the
+        // portal's camera watches the cab climb; inside, the walker looks where they like, turned
+        // to the cab's front as the shot starts.
+        if (frameInput.view > 0) portals.skip();
+        if (trip.shot === 'inside') {
+          if (trip.cut) {
+            look.yaw = trip.yaw;
+            look.pitch = -0.08;
+          }
+          const direction = cameraForward(look.yaw, look.pitch);
+          return {
+            position: trip.position,
+            lookAt: [
+              trip.position[0] + direction[0],
+              trip.position[1] + direction[1],
+              trip.position[2] + direction[2],
+            ],
+            direction,
+          };
+        }
+        const dx = trip.lookAt[0] - trip.position[0];
+        const dy = trip.lookAt[1] - trip.position[1];
+        const dz = trip.lookAt[2] - trip.position[2];
+        const span = Math.hypot(dx, dy, dz) || 1;
+        return {
+          position: trip.position,
+          lookAt: trip.lookAt,
+          direction: [dx / span, dy / span, dz / span],
+        };
+      }
       if (trip?.kind === 'hold') {
         const direction = cameraForward(look.yaw, look.pitch);
         return {
@@ -4988,9 +5470,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       current: EarthStack,
     ): NavigationPose => {
       const vehicles = current.vehicles as EarthVehicles;
-      if ((frameInput.recover ?? 0) > 0 && !vehicles.recover())
+      if ((frameInput.recover ?? 0) > 0 && !recoverMounted(current))
         emit('message', { text: 'Stop the damaged vehicle before repairing (Backspace)' });
       stepVehicleView(vehicles, frameInput.view > 0);
+      const zoom = zoomView(vehicles, frameInput.zoom);
       vehicles.lookYaw = Math.max(
         -1.45,
         Math.min(1.45, vehicles.lookYaw + frameInput.look[0] * 0.003),
@@ -5026,7 +5509,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // This frame's camera (see flyFrame): parked cockpits beside the road draw their small parts
       // by their distance from it.
       const view = flybyPose(current) ?? vehicles.cameraPose();
-      current.aircraft?.render(view?.position ?? pose.position, renderer.shadowTexelSize);
+      current.aircraft?.render(view?.position ?? pose.position, renderer.shadowTexelSize, zoom);
       // The street ahead of the car is where the buildings' detail goes (the renderers' viewer
       // focus); a walker's follows them through `updateInteriors`.
       const driven =
@@ -5051,6 +5534,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const pilot = frameInput.pilot;
       if (pilot?.power !== undefined) aircraft.setPower(pilot.power);
       stepVehicleView(aircraft, frameInput.view > 0);
+      const zoom = zoomView(aircraft, frameInput.zoom);
       const reach = aircraft.view === 'chase' ? Math.PI : 1.45;
       aircraft.lookYaw = Math.max(
         -reach,
@@ -5060,7 +5544,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         -0.8,
         Math.min(0.8, aircraft.lookPitch - frameInput.look[1] * 0.003),
       );
-      if ((pilot?.recover ?? 0) > 0 && !aircraft.recover())
+      if ((pilot?.recover ?? 0) > 0 && !recoverMounted(current))
         emit('message', { text: 'Recover (Backspace) works after an impact' });
       aircraft.input(dt, {
         ...(frameInput.actuators ? { actuators: frameInput.actuators } : {}),
@@ -5102,6 +5586,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       aircraft.render(
         view?.position ?? pose.position,
         ownShadow ? undefined : renderer.shadowTexelSize,
+        zoom,
       );
       if (view === undefined) return pose;
       const direction = new THREE.Vector3()
@@ -5207,6 +5692,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     disposers.push(() => {
       bindPortals(undefined);
       portals.dispose();
+      bindRides(undefined);
+      rides.dispose();
     });
 
     // The scenery half of a frame, shared by the live frame and a playback (`playbackFrame`), so
@@ -5228,7 +5715,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         direction: view.direction,
         // Degrees here: in radians every landmark measured some sixty times its size on
         // screen and asked for its finest level.
-        verticalFov: VERTICAL_FOV_DEGREES,
+        verticalFov: lensFov,
         viewportHeight: canvas.height,
         maxPixelError: objectPixelError(),
       });
@@ -5247,7 +5734,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const [w, h] = viewport();
         const streamView: TerrainPyramidView = {
           position: view.position,
-          verticalFov: VERTICAL_FOV,
+          verticalFov: THREE.MathUtils.degToRad(lensFov),
           viewportHeight: canvas.height || h,
           direction: view.direction,
           aspect: w / h,
@@ -5431,6 +5918,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       playbackSky(clip.environment(playing.time));
       const next = playing.pose(current.world, { toWorld, groundHeight });
       if (next !== undefined) pose = next;
+      // A zoomed view was recorded with its lens.
+      setLens(next?.fov ?? VERTICAL_FOV_DEGREES);
       sceneryView(current, pose, now, () => []);
       current.vehicles?.present(pose.position, now);
       current.aircraft?.present(pose.position, renderer.shadowTexelSize);
@@ -5596,6 +6085,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const current = stack;
       // Portals belong to a stack's landmarks and streamed root: a rebuilt frame drops any trip.
       bindPortals(current);
+      // So do rides: a rebuilt frame rebuilds the scenes, and a rider gets off where they boarded.
+      bindRides(current);
       // A staged sequence holding the player swallows travel input (and skips on V or R).
       const frameInput = stagePlayer.input(input.read(dt));
       const workStart = performance.now();
@@ -5698,13 +6189,52 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         chute.parachute.update(dt, { forward: 0, right: 0, flare: false });
         if (chute.parachute.phase === undefined) dropParachute();
       }
+      // Scenes step before the camera (from last frame's place, which only picks the scenes that
+      // play), so a rider's eyes are where the seat is drawn this frame.
+      if (current !== undefined) {
+        dioramaDirector.update({
+          root: current.stream.object,
+          camera: renderer.camera,
+          position: pose.position,
+          dt,
+          timeMs: Date.now(),
+          toWorld,
+          groundHeight,
+        });
+        // Landmarks with a scene of their own (a wheel that turns): the scene stands in for the
+        // model near the viewer, swapped in the frame it appears or goes.
+        const worldgen = current.worldgen;
+        landmarkScenes.update({
+          stack: current,
+          now,
+          position: pose.position,
+          toGeo: (x, z) => toLatLon(x, z),
+          ...(worldgen !== undefined
+            ? {
+                frames: (x: number, z: number, radius: number) =>
+                  worldgen.structureFrames(x, z, radius),
+                setHidden: (id: string, hidden: boolean) => worldgen.setStructureHidden(id, hidden),
+              }
+            : {}),
+        });
+      }
+      // A ride carries the viewer in walk mode (rides.ts), after its scene has stepped.
+      rideNow = undefined;
+      const rideStep =
+        mode === 'walk' && canopy === undefined && current !== undefined && pending === undefined
+          ? rides.update(dt)
+          : undefined;
+      if (rideStep?.kind === 'riding') rideNow = rideStep;
+      else if (rideStep?.kind === 'left') leaveRide(rideStep);
       if (mode === 'orbit' || current === undefined || pending !== undefined)
         pose = orbitFrame(dt, frameInput);
       else if (mode === 'walk')
         pose =
           canopy !== undefined
             ? chuteFrame(dt, frameInput, current, canopy)
-            : walkFrame(dt, frameInput, current);
+            : rideNow !== undefined
+              ? rideFrame(dt, frameInput, rideNow)
+              : walkFrame(dt, frameInput, current);
       else if (mode === 'fly') pose = flyFrame(dt, crashCamInput(frameInput, current), current);
       else pose = driveFrame(dt, crashCamInput(frameInput, current), current);
       pose = crashCamFrame(dt, pose, current);
@@ -5717,6 +6247,16 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const span = Math.hypot(dx, dy, dz) || 1;
         pose = { ...staged, direction: [dx / span, dy / span, dz / span] };
       }
+      // The view aboard draws at the zoom its frame set; the crash camera, a staged shot and every
+      // other mode at the plain lens. Off the vehicle, its zooms start again from the defaults.
+      const aboard =
+        (mode === 'drive' || mode === 'fly') && current !== undefined && pending === undefined;
+      if (!aboard) viewZoom.update(undefined, undefined);
+      setLens(
+        aboard && staged === undefined && !crashCam.active
+          ? zoomedFov(VERTICAL_FOV_DEGREES, viewZoom.zoom)
+          : VERTICAL_FOV_DEGREES,
+      );
 
       if (current !== undefined) {
         sceneryView(current, pose, now, (streamView) => {
@@ -5747,7 +6287,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         current.vehicles?.sync(now, pose.position);
         // Ambient cars stop for the walker, for actors on foot and for cars a driver left standing.
         current.ambient?.sync(now, pose, [
-          ...(mode === 'walk' ? [{ x: walker.feet.x, z: walker.feet.z, radius: 0.5 }] : []),
+          ...(mode === 'walk' && !rides.riding
+            ? [{ x: walker.feet.x, z: walker.feet.z, radius: 0.5 }]
+            : []),
           ...actorDirector.solids(),
           ...(current.vehicles?.trafficSolids() ?? []),
         ]);
@@ -5763,15 +6305,6 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         current.ambient?.render(pose.position, dt);
         current.wildlife?.update(dt, pose.position);
         current.harbors?.update(dt, pose.position);
-        dioramaDirector.update({
-          root: current.stream.object,
-          camera: renderer.camera,
-          position: pose.position,
-          dt,
-          timeMs: Date.now(),
-          toWorld,
-          groundHeight,
-        });
         if (overridePreviews.size > 0)
           overridePreviews.update({
             root: current.stream.object,
@@ -5789,7 +6322,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (listeners.buildingchange.size > 0)
           buildingWatch.update(
             now,
-            mode === 'walk' && walkerApi.ready && !underCanopy()
+            mode === 'walk' && walkerApi.ready && !underCanopy() && !rides.riding
               ? () => walkerApi.building()
               : undefined,
           );
@@ -5805,7 +6338,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             walkConsole =
               found.kind === 'host' && found.title !== undefined
                 ? { kind: 'walk', use: found.title }
-                : ON_FOOT;
+                : found.kind === 'ride'
+                  ? { kind: 'walk', use: found.riding === true ? 'Get off' : 'Ride' }
+                  : ON_FOOT;
             if (listeners.interactablechange.size > 0) emit('interactablechange', found);
           }
         }
@@ -5833,13 +6368,16 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       );
       if (recorder !== undefined && current !== undefined && anchoring === undefined) {
         // A change of camera rig is a cut: playback does not blend the two cameras.
-        const rig = `${mode}|${canopy !== undefined}|${walkView}|${current.vehicles?.view}|${current.aircraft?.view}|${flybyOf ?? ''}|${crashCam.active}|${staged !== undefined}|${pending !== undefined}`;
+        const rig = `${mode}|${canopy !== undefined}|${walkView}|${current.vehicles?.view}|${current.aircraft?.view}|${flybyOf ?? ''}|${crashCam.active}|${staged !== undefined}|${pending !== undefined}|${rideNow !== undefined ? (rides.status()?.view ?? '') : ''}`;
         recorder.frame({
           dt,
-          camera:
-            pose.rotation !== undefined
-              ? { position: [...pose.position], rotation: [...pose.rotation] }
-              : { position: [...pose.position], lookAt: [...pose.lookAt] },
+          camera: {
+            position: [...pose.position],
+            ...(pose.rotation !== undefined
+              ? { rotation: [...pose.rotation] }
+              : { lookAt: [...pose.lookAt] }),
+            ...(lensFov !== VERTICAL_FOV_DEGREES ? { fov: lensFov } : {}),
+          },
           cut: rig !== recordedRig,
           figures: actorDirector.drawn(),
           ...(current.wildlife !== undefined ? { wildlife: current.wildlife.drawn() } : {}),
@@ -6181,9 +6719,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           canvas === undefined ? undefined : createAircraftInstrumentDisplay(canvas);
       },
       recover() {
-        return mode === 'drive'
-          ? (stack?.vehicles?.recover() ?? false)
-          : mode === 'fly' && (stack?.aircraft?.recover() ?? false);
+        return recoverMounted(stack);
       },
       eject() {
         const current = stack;
@@ -6191,6 +6727,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       },
       parachute() {
         return underCanopy() ? chute?.parachute.status() : undefined;
+      },
+      riding() {
+        return ridingNow() ? toRiding(rides.status()) : undefined;
       },
       flyTo(target, flyOptions = {}) {
         deferredMode = undefined;
@@ -6345,6 +6884,23 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           return portals.transit;
         },
         cancel: () => portals.cancel(),
+        skip: () => portals.skip(),
+      },
+      rides: {
+        list: () => rides.list(walker.feet),
+        board: (id) =>
+          mode === 'walk' &&
+          pending === undefined &&
+          !underCanopy() &&
+          walker.ready &&
+          portals.transit === undefined
+            ? rides.board(walker.feet, walkerEye(), id)
+            : false,
+        leave: (leaveOptions) => (ridingNow() ? rides.leave(leaveOptions) : false),
+        setView: (next) => {
+          if (next === 'outside' && !actorDirector.hasAvatar) return;
+          rides.setView(next);
+        },
       },
       stage: earthViewStage(stagePlayer, {
         runway: (id) => airfields.runway(id),

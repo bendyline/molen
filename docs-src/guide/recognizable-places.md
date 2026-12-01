@@ -290,6 +290,16 @@ mapped lamp height scales the arm's 7.2 m pole or the post's 4.8 m.
 A charging POI denotes a station, so the renderer places a representative pedestal rather than
 inventing a surveyed bank of connectors. The library includes a red/white fast-charger variant.
 
+Benches, bicycle parking and charging stations never stand in a lane. A road with no mapped width
+or lanes is drawn as wide as its class implies (8 m for a secondary), often wider than it is: San
+Francisco's Market Street maps each direction as a one-lane bus and taxi carriageway, and the
+racks mapped beside them fell inside the drawn asphalt. Such a point steps out past the nearer
+edge of the drawn carriageway, on the side it was mapped on, to the middle of the 1.8 m sidewalk
+(0.9 m past the edge), and faces the street from there. One that would move more than 6 m, or
+that carriageways box in, is a mapping slip and is left out. Bridges do not count (furniture
+stands below them), and neither do paths. Lamps and trees stay where they are mapped, since
+medians hold real ones, and a host's props (map overrides) stand where the host put them.
+
 Mapped crowns reserve space from procedural scatter. Surface renderers can opt into
 `details.preferMappedProps` to suppress inferred lamps near mapped ones; the explorer enables
 this when its worldgen library is active. Synthetic and unmapped areas keep procedural fallbacks.

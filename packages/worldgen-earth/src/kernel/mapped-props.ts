@@ -10,6 +10,7 @@ import {
   transportWidth,
 } from '@bendyline/molen-terrain/kernel';
 import {
+  type BoardRequest,
   hashString,
   type LandmarkLibrary,
   type ModelPlacementRequest,
@@ -20,6 +21,8 @@ import {
 } from '@bendyline/molen-worldgen/kernel';
 import {
   isMapOverrideFeature,
+  MAP_OVERRIDE_BOARD_CLASS,
+  MAP_OVERRIDE_BOARD_TAG,
   MAP_OVERRIDE_COLOR_TAG,
   MAP_OVERRIDE_MODEL_TAG,
   MAP_OVERRIDE_PROP_CLASS,
@@ -409,6 +412,38 @@ export function overridePropRequests(
 }
 
 /**
+ * The free-standing signs a map override stands: its `MAP_OVERRIDE_BOARD_CLASS` POIs, the sign
+ * their tag carries (validated when the override was resolved), on the finest tiles. The tile whose
+ * unit square holds the point builds it. Identities sort ahead of the map's roadside boards (`!`),
+ * so a tile's board budget never leaves a host's sign out for a billboard.
+ */
+export function overrideBoardRequests(
+  tile: TerrainSemanticTile,
+  geom: TileGeometry,
+): BoardRequest[] {
+  if (geom.levelBelowMax !== 0) return [];
+  const output: BoardRequest[] = [],
+    seen = new Set<string>();
+  for (const poi of tile.pois ?? []) {
+    if (poi.class !== MAP_OVERRIDE_BOARD_CLASS) continue;
+    const spec = poi.tags?.[MAP_OVERRIDE_BOARD_TAG];
+    const [u, v] = poi.point;
+    if (!spec || u < 0 || v < 0 || u >= 1 || v >= 1) continue;
+    const identity = `!${mappedPoiIdentity(poi, geom)}`;
+    if (seen.has(identity)) continue;
+    let board: Omit<BoardRequest, 'identity' | 'at' | 'yaw'>;
+    try {
+      board = JSON.parse(spec) as Omit<BoardRequest, 'identity' | 'at' | 'yaw'>;
+    } catch {
+      continue;
+    }
+    seen.add(identity);
+    output.push({ ...board, identity, at: [u * geom.size, v * geom.size], yaw: poi.heading ?? 0 });
+  }
+  return output;
+}
+
+/**
  * Exclude around mapped crowns (including neighbors' buffered records) before scattering. With
  * `hostOnly`, around a host's (map overrides) alone: the ones a coarser tile still places.
  * Furniture is excluded where it stands, off the carriageways (see furnitureSite).
@@ -428,6 +463,7 @@ export function mappedPropExclusions(
           'bicycle_parking',
           'charging_station',
           MAP_OVERRIDE_PROP_CLASS,
+          MAP_OVERRIDE_BOARD_CLASS,
         ].includes(p.class) &&
         (!hostOnly || isMapOverrideFeature(p)),
     )

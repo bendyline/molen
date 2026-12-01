@@ -14,11 +14,13 @@ import {
   cameraPlanarForward,
   cameraRight,
   NavigationInputSource,
+  ViewZoom,
   viewNeedsImmediateUpdate,
   WALK_EYE_HEIGHT,
   WALK_PLACEMENT_RADIUS,
   WalkCollision,
   WalkController,
+  zoomedFov,
 } from '@bendyline/molen-client/navigation';
 import { exportVideo } from '@bendyline/molen-client/video';
 import {
@@ -2078,6 +2080,9 @@ async function main(): Promise<void> {
     flybyOf = flybySubject();
     flyby = flybyOf !== undefined;
   };
+  // The lens zoom of the views from a vehicle or an aircraft: − and = held, or the wheel, each view
+  // its own and the flyby from 2×. On foot and under a canopy the view stays at 1×.
+  const viewZoom = new ViewZoom();
   const groundFlyby = createGroundFlyby({
     root: stream.object,
     world: vehicles.world,
@@ -2830,6 +2835,12 @@ async function main(): Promise<void> {
         else walkView = 'third';
       }
     }
+    const zoom = viewZoom.update(
+      parachute.active ? undefined : vehicles.mountedId,
+      flyby ? 'flyby' : vehicles.view,
+      frameInput.zoom,
+    );
+    const lensFov = zoomedFov(60, zoom);
     if (vehicles.mountedId || parachute.active) {
       // Under a canopy the view turns all the way round, and down to the landing.
       const turn = parachute.active ? Math.PI : 1.45;
@@ -3016,7 +3027,7 @@ async function main(): Promise<void> {
       vehicles.lookYaw,
       vehicles.lookPitch,
     );
-    flight.render(flightCamera?.position ?? camera.pos, shadowTexel);
+    flight.render(flightCamera?.position ?? camera.pos, shadowTexel, zoom);
     cockpitPointer.update();
     // On a touch console the dials are the console's.
     flightInstruments.update(
@@ -3202,7 +3213,7 @@ async function main(): Promise<void> {
     worldgen?.updateStructures({
       position: viewPosition,
       direction: viewDirection,
-      verticalFov: 60,
+      verticalFov: lensFov,
       viewportHeight: canvas.height,
       maxPixelError: lodPolicy.maxPixelError,
     });
@@ -3222,7 +3233,7 @@ async function main(): Promise<void> {
       else {
         const streamView: TerrainPyramidView = {
           position: viewPosition,
-          verticalFov: THREE.MathUtils.degToRad(60),
+          verticalFov: THREE.MathUtils.degToRad(lensFov),
           viewportHeight: canvas.height,
           direction: viewDirection,
           aspect: window.innerWidth / window.innerHeight,
@@ -3250,7 +3261,7 @@ async function main(): Promise<void> {
         viewHeight: aerialOrtho,
         cameraHeight: camera.pos[1],
       });
-    else
+    else {
       viewer.setCamera({
         position: viewPosition,
         ...(flightCamera
@@ -3263,6 +3274,10 @@ async function main(): Promise<void> {
               ],
             }),
       });
+      const lens = viewer.renderer.camera;
+      if (lens instanceof THREE.PerspectiveCamera && lens.fov !== lensFov)
+        viewer.renderer.setFov(lensFov);
+    }
     const waterOrigin = viewer.renderer.getWorldOrigin();
     if (airportPopulation) {
       const [longitude, latitude] = webMercatorToWgs84(

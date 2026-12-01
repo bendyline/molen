@@ -24,7 +24,8 @@ import {
   type SignMeshBuffers,
   shade,
 } from './sign-mesh';
-import type { BoardFace, BoardRequest, HeightSampler } from './types';
+import { triangulatePolygon } from './triangulate';
+import type { BoardFace, BoardGraphic, BoardRequest, HeightSampler } from './types';
 
 /** Panel depth by mount: a deep box on a mast, thinner on legs, a slab on a plinth, a frame. */
 const DEPTH: Record<BoardRequest['mount'], number> = {
@@ -40,6 +41,81 @@ const MARGIN_X = 0.09;
 const MARGIN_Y = 0.12;
 /** A pylon's head panel takes this share of its height; its tenant rows share the rest. */
 const PYLON_HEAD = 0.4;
+/**
+ * A host picture's shapes stand on the panel like bands; where one overlaps an earlier shape of
+ * another color it stands this much prouder (meters), at most GRAPHIC_LAYERS steps.
+ */
+const GRAPHIC_LAYER = 0.003;
+const GRAPHIC_LAYERS = 6;
+
+/**
+ * A host picture fitted (never stretched) into `maxW` × `maxH` centred on (0, `middle`), at
+ * `depth`: each shape triangulated with its holes, in its own color. Shapes that cannot be
+ * triangulated (a ring that crosses itself) are left out.
+ */
+function graphicContent(
+  out: SignBuilder,
+  frame: Frame,
+  graphic: BoardGraphic,
+  maxW: number,
+  maxH: number,
+  middle: number,
+  depth: number,
+): void {
+  const gw = Math.min(maxW, maxH * graphic.aspect);
+  const gh = gw / graphic.aspect;
+  if (!(gw > 0) || !(gh > 0)) return;
+  const x0 = -gw / 2,
+    y0 = middle - gh / 2;
+  // Paint order without z-fighting: a shape over an earlier one of another color steps forward.
+  const boxes: [number, number, number, number][] = [];
+  const layers: number[] = [];
+  graphic.shapes.forEach((shape, i) => {
+    let minX = Infinity,
+      minY = Infinity,
+      maxX = -Infinity,
+      maxY = -Infinity;
+    for (const [x, y] of shape.points) {
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
+    }
+    let layer = 0;
+    for (let j = 0; j < i; j++) {
+      const b = boxes[j] as [number, number, number, number];
+      if (b[0] > maxX || b[2] < minX || b[1] > maxY || b[3] < minY) continue;
+      const step =
+        (graphic.shapes[j]?.color ?? '').toLowerCase() === shape.color.toLowerCase() ? 0 : 1;
+      layer = Math.max(layer, (layers[j] as number) + step);
+    }
+    layer = Math.min(layer, GRAPHIC_LAYERS);
+    boxes.push([minX, minY, maxX, maxY]);
+    layers.push(layer);
+    const triangulated = triangulatePolygon(shape.points, shape.holes ?? []);
+    if (triangulated === undefined) return;
+    const { vertices } = triangulated;
+    const indices: number[] = [];
+    for (let k = 0; k + 2 < triangulated.indices.length; k += 3) {
+      const a = triangulated.indices[k] as number,
+        b = triangulated.indices[k + 1] as number,
+        c = triangulated.indices[k + 2] as number;
+      const [ax, ay] = vertices[a] as [number, number];
+      const [bx, by] = vertices[b] as [number, number];
+      const [cx, cy] = vertices[c] as [number, number];
+      // Counterclockwise in (side, up): the way the face looks.
+      if ((bx - ax) * (cy - ay) - (by - ay) * (cx - ax) >= 0) indices.push(a, b, c);
+      else indices.push(a, c, b);
+    }
+    const z = depth + layer * GRAPHIC_LAYER;
+    out.triangles(
+      vertices.map(([x, y]) => frame.at(x0 + x * gw, y0 + y * gh, z)),
+      indices,
+      frame.out,
+      linear(shape.color),
+    );
+  });
+}
 
 /** A box from (x0, y0, z0) to (x1, y1, z1) in a frame's axes: its four sides and its top. */
 function prism(
@@ -116,6 +192,18 @@ function faceContent(
   }
   const room = high - low;
   const middle = (high + low) / 2;
+  if (content.graphic !== undefined) {
+    graphicContent(
+      out,
+      frame,
+      content.graphic,
+      2 * w * (1 - 2 * MARGIN_X),
+      room * (1 - 2 * MARGIN_Y),
+      middle,
+      depth + BAND_PROUD,
+    );
+    return undefined;
+  }
   if (content.art !== undefined && glyphs.icon(content.art) !== undefined) {
     const size = Math.min(room * (1 - 2 * MARGIN_Y), w);
     iconQuad(

@@ -144,6 +144,8 @@ export interface PlaybackPose {
   lookAt: [number, number, number];
   direction: [number, number, number];
   rotation?: [number, number, number, number];
+  /** Vertical field of view, degrees, when the recorded view was zoomed. */
+  fov?: number;
 }
 
 const PLAYER = 'world-player';
@@ -413,6 +415,7 @@ function rotateY(q: readonly [number, number, number, number]): [number, number,
 /** A recorded camera as a view pose (a rotation keeps its own up; a look point takes world up). */
 export function cameraPose(camera: EarthClipCamera): PlaybackPose {
   const position: [number, number, number] = [...camera.position];
+  const lens = camera.fov !== undefined ? { fov: camera.fov } : {};
   if (camera.rotation !== undefined) {
     // Cameras look down their local -Z.
     const back = rotateZ(camera.rotation);
@@ -422,9 +425,13 @@ export function cameraPose(camera: EarthClipCamera): PlaybackPose {
       lookAt: [position[0] + direction[0], position[1] + direction[1], position[2] + direction[2]],
       direction,
       rotation: [...camera.rotation],
+      ...lens,
     };
   }
-  return lookPose(position, camera.lookAt ?? [position[0], position[1], position[2] - 1]);
+  return {
+    ...lookPose(position, camera.lookAt ?? [position[0], position[1], position[2] - 1]),
+    ...lens,
+  };
 }
 
 function lookPose(

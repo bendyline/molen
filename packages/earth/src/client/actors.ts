@@ -44,6 +44,7 @@ import {
   AvatarMotion,
   type EarthAvatarFrame,
   headingRotation,
+  RIDE_SEATED,
   seatedPose,
   turnToward,
 } from './avatar';
@@ -79,6 +80,14 @@ export type EarthActorBehaviour =
    * decides when the vehicle leaves.
    */
   | { kind: 'board'; vehicle: string; seat?: string; force?: boolean }
+  /**
+   * Sit on a ride's seat in a scene (see `EarthView.rides`): `seat` names one (an
+   * `EarthRideSeat.id`), otherwise the free seat nearest the viewer's on the ride the viewer is
+   * on, else the free seat nearest the actor. Rides never stop, so the actor hops in at once;
+   * `boarded`, or `stuck` with `no-seat`. It rides until `alight` (it stands on the ground under
+   * the seat) or the ride ends (`alighted` with `ride-ended`).
+   */
+  | { kind: 'ride'; seat?: string }
   /** Step out of the vehicle by its exits once it has stopped, then idle. On foot: just idle. */
   | { kind: 'alight' };
 
@@ -115,6 +124,8 @@ export interface EarthActorPose {
   behaviour: EarthActorBehaviour['kind'];
   /** The vehicle and seat it sits in. */
   mounted?: { vehicle: string; seat: string };
+  /** The ride's seat it sits on (an `EarthRideSeat.id`). */
+  ride?: string;
   /** Its entity exists in the current terrain frame (false until its ground has streamed). */
   placed: boolean;
 }
@@ -179,6 +190,20 @@ export interface EarthActorHost {
   ownsVehicle?(id: string): boolean;
   /** Height of an aircraft's cockpit floor in its own frame, for the feet of whoever sits in it. */
   cockpitFloor?: (aircraft: string) => number | undefined;
+  /** The rides in the view's scenes, for actors that ride them (`kind: 'ride'`). */
+  rides?: EarthActorRides;
+}
+
+/** What actors need of the view's rides (rides.ts `EarthRides`). */
+export interface EarthActorRides {
+  /** A free seat to sit an actor on: nearest the viewer's seat when it rides, else `near`. */
+  pick(near: readonly [number, number, number]): string | undefined;
+  hold(seat: string, holder: string): boolean;
+  release(holder: string): void;
+  /** Where a held seat is this frame (the rider's pelvis, and the seat's rotation). */
+  seatPose(
+    seat: string,
+  ): { seat: [number, number, number]; rotation: [number, number, number, number] } | undefined;
 }
 
 /** The pieces of one terrain stack the director works in. */
@@ -245,7 +270,7 @@ function seededRandom(text: string): () => number {
 }
 
 function checkBehaviour(behaviour: EarthActorBehaviour): EarthActorBehaviour {
-  const kinds = ['idle', 'wander', 'follow', 'goTo', 'board', 'alight'];
+  const kinds = ['idle', 'wander', 'follow', 'goTo', 'board', 'ride', 'alight'];
   if (behaviour === null || typeof behaviour !== 'object' || !kinds.includes(behaviour.kind))
     throw new Error(`Unknown actor behaviour ${JSON.stringify(behaviour)}`);
   return behaviour;
@@ -302,6 +327,8 @@ interface Actor {
   geo: { latitude: number; longitude: number; altitude: number | undefined; heading: number };
   /** The seat it holds, also while unplaced (a re-anchor seats it again). */
   seat: { vehicle: string; seat: string } | undefined;
+  /** The ride's seat it sits on (rides end with their frame, so not kept across a re-anchor). */
+  ride: string | undefined;
   placed: boolean;
   /** World feet (on foot) or eye point (seated) while placed. */
   pos: [number, number, number];
@@ -341,6 +368,8 @@ export class EarthActorDirector {
   private figures: AmbientFigures | undefined;
   private avatar: FigureData | undefined;
   private avatarVisible = false;
+  /** The viewer sits on a scene's seat (`EarthAvatarFrame.seat`): drawn seated by its pelvis. */
+  private avatarRiding = false;
   private readonly avatarMotion = new AvatarMotion();
   /** The figures the last frame drew, for a recorder (see `drawn`). */
   private lastDrawn: readonly WalkerView[] = [];
@@ -501,7 +530,7 @@ export class EarthActorDirector {
   solids(): { x: number; z: number; radius: number }[] {
     const out: { x: number; z: number; radius: number }[] = [];
     for (const actor of this.actors.values())
-      if (actor.placed && actor.seat === undefined)
+      if (actor.placed && actor.seat === undefined && actor.ride === undefined)
         out.push({ x: actor.pos[0], z: actor.pos[2], radius: 0.5 });
     return out;
   }
@@ -516,7 +545,7 @@ export class EarthActorDirector {
     for (const actor of this.actors.values()) {
       if (!actor.placed || !actor.interactable) continue;
       const point: [number, number, number] =
-        actor.seat !== undefined
+        actor.seat !== undefined || actor.ride !== undefined
           ? [actor.pos[0], actor.pos[1] - 0.2, actor.pos[2]]
           : [actor.pos[0], actor.pos[1] + 1.1, actor.pos[2]];
       const distance = Math.hypot(point[0] - eye[0], point[1] - eye[1], point[2] - eye[2]);
@@ -630,6 +659,7 @@ export class EarthActorDirector {
     if (actor === undefined) return;
     const world = this.stack?.world;
     if (actor.placed && world?.exists(id) === true) world.destroy(id);
+    if (actor.ride !== undefined) this.host.rides?.release(id);
     this.deactivate(actor);
     this.actors.delete(id);
     this.emit(id, 'removed');
@@ -646,9 +676,11 @@ export class EarthActorDirector {
       altitude: placed ? actor.pos[1] : (actor.geo.altitude ?? 0),
       heading: placed ? actor.heading : actor.geo.heading,
       speed: placed ? actor.speed : 0,
-      mode: actor.seat !== undefined ? 'sit' : placed ? actor.mode : 'idle',
+      mode:
+        actor.seat !== undefined || actor.ride !== undefined ? 'sit' : placed ? actor.mode : 'idle',
       behaviour: actor.behaviour.kind,
       ...(actor.seat !== undefined ? { mounted: { ...actor.seat } } : {}),
+      ...(actor.ride !== undefined ? { ride: actor.ride } : {}),
       placed,
     };
   }
@@ -663,16 +695,18 @@ export class EarthActorDirector {
     actor.face = undefined;
     actor.retryAt = 0;
     actor.wander = { goal: undefined, until: 0 };
-    // A forced boarding is immediate, so the host can drive off in the same breath.
+    // A forced boarding is immediate, so the host can drive off in the same breath; so is hopping
+    // on a ride, which never stops.
     if (
-      behaviour.kind === 'board' &&
-      behaviour.force === true &&
+      ((behaviour.kind === 'board' && behaviour.force === true) || behaviour.kind === 'ride') &&
       this.stack !== undefined &&
-      !actor.seat
+      !actor.seat &&
+      actor.ride === undefined
     ) {
       const outer = this.raising;
       this.raising = new Set();
-      this.board(actor, behaviour);
+      if (behaviour.kind === 'ride') this.boardRide(actor, behaviour);
+      else this.board(actor, behaviour as Extract<EarthActorBehaviour, { kind: 'board' }>);
       actor.raised = this.raising;
       this.raising = outer;
       for (const reason of actor.raised) this.emit(actor.id, 'stuck', reason);
@@ -727,6 +761,7 @@ export class EarthActorDirector {
       look: null,
       geo,
       seat: undefined,
+      ride: undefined,
       placed: false,
       pos: [0, 0, 0],
       heading: geo.heading,
@@ -883,8 +918,12 @@ export class EarthActorDirector {
       this.stepSeated(world, actor);
       return;
     }
+    if (actor.ride !== undefined) {
+      this.stepRiding(world, actor);
+      return;
+    }
     const steer = this.steer(world, actor);
-    if (actor.seat !== undefined) return; // boarded this frame
+    if (actor.seat !== undefined || actor.ride !== undefined) return; // boarded this frame
     this.move(world, actor, steer, dt);
     this.watchProgress(actor, steer);
   }
@@ -911,6 +950,49 @@ export class EarthActorDirector {
     if (behaviour.kind === 'alight') this.alight(world, actor);
     else if (behaviour.kind === 'board' && behaviour.vehicle === mounted.vehicle)
       actor.behaviour = IDLE;
+  }
+
+  /** Sit on a ride's seat at once (rides never stop), or report `no-seat`. */
+  private boardRide(actor: Actor, behaviour: Extract<EarthActorBehaviour, { kind: 'ride' }>): void {
+    const rides = this.host.rides;
+    const world = this.stack?.world;
+    const seat = behaviour.seat ?? rides?.pick(actor.pos);
+    if (!rides || !world || seat === undefined || !rides.hold(seat, actor.id)) {
+      this.raise('no-seat');
+      return;
+    }
+    actor.ride = seat;
+    actor.behaviour = IDLE;
+    this.stepRiding(world, actor);
+    if (actor.ride !== undefined) this.emit(actor.id, 'boarded');
+  }
+
+  /** Carried by a ride's seat; off on `alight` (onto the ground under it) or when it ends. */
+  private stepRiding(world: World, actor: Actor): void {
+    const id = actor.ride as string;
+    const rides = this.host.rides;
+    const pose = rides?.seatPose(id);
+    const getOff = (reason?: string): void => {
+      rides?.release(actor.id);
+      actor.ride = undefined;
+      const [x, , z] = actor.pos;
+      const ground = this.host.groundHeight(x, z) ?? actor.pos[1] - 1;
+      this.standUp(world, actor, [x, ground, z]);
+      this.emit(actor.id, 'alighted', reason);
+    };
+    if (pose === undefined) {
+      getOff('ride-ended');
+      return;
+    }
+    actor.pos = [...pose.seat];
+    actor.heading = rotationHeading(pose.rotation);
+    actor.speed = 0;
+    world.patch(actor.id, Transform, { pos: [...pose.seat], rot: [...pose.rotation] });
+    this.setMode(world, actor, 'sit');
+    if (actor.behaviour.kind === 'alight') {
+      actor.behaviour = IDLE;
+      getOff();
+    }
   }
 
   private readSeat(world: World, actor: Actor): void {
@@ -943,6 +1025,9 @@ export class EarthActorDirector {
         return this.wanderStep(actor, behaviour);
       case 'board':
         return this.board(actor, behaviour);
+      case 'ride':
+        this.boardRide(actor, behaviour);
+        return STAND;
       case 'alight':
         actor.behaviour = IDLE;
         return this.standing(actor);
@@ -1340,6 +1425,7 @@ export class EarthActorDirector {
 
   private updateAvatar(world: World, frame: EarthAvatarFrame, dt: number): void {
     this.avatarVisible = frame.visible && this.avatar !== undefined;
+    this.avatarRiding = frame.seat !== undefined;
     if (this.avatar === undefined || !world.exists(PLAYER)) return;
     const at = this.avatarMotion.update(frame, world.has(PLAYER, Mounted), world.tick, dt);
     if (at !== undefined) world.patch(PLAYER, Transform, at);
@@ -1362,7 +1448,14 @@ export class EarthActorDirector {
         mounted !== undefined ? seatedPose(world, mounted, this.host.cockpitFloor) : undefined;
       if (id === PLAYER) {
         if (this.avatarVisible)
-          walkers.push(this.avatarMotion.walker(id, figure as FigureData, t, seated));
+          walkers.push(
+            this.avatarMotion.walker(
+              id,
+              figure as FigureData,
+              t,
+              seated ?? (this.avatarRiding ? RIDE_SEATED : undefined),
+            ),
+          );
         continue;
       }
       const actor = this.actors.get(id);
@@ -1375,7 +1468,12 @@ export class EarthActorDirector {
         speed: seated !== undefined ? 0 : (actor?.speed ?? 0),
         since: actor?.modeSince ?? 0,
         hidden: false,
-        ...(seated ?? (actor !== undefined ? { mode: actor.mode } : {})),
+        ...(seated ??
+          (actor?.ride !== undefined
+            ? RIDE_SEATED
+            : actor !== undefined
+              ? { mode: actor.mode }
+              : {})),
         ...(look !== undefined ? { lookAt: look } : {}),
       });
     }

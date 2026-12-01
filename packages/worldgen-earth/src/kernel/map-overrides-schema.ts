@@ -1,4 +1,5 @@
 import { getSchema, registerSchema } from '@bendyline/molen-schema';
+import { boardFaceSchema } from '@bendyline/molen-worldgen/kernel';
 import { z } from 'zod';
 import { MAP_OVERRIDE_LIMITS, type MapOverride, resolveMapOverride } from './map-overrides';
 
@@ -259,6 +260,31 @@ const prop = z.union([
   }),
 ]);
 
+const board = z
+  .strictObject({
+    id,
+    position: point,
+    heading: heading
+      .describe('Where the first face looks, added to the area heading, as a prop front faces.')
+      .optional(),
+    mount: z.enum(['stand', 'posts', 'pole', 'pylon']).describe('Default stand.').optional(),
+    size: z
+      .tuple([finite.min(0.2).max(12), finite.min(0.2).max(12)])
+      .describe("The panel's [width, height], meters."),
+    clearance: finite
+      .min(0)
+      .max(10)
+      .describe("The panel's lower edge above the ground, meters; default by mount.")
+      .optional(),
+    frame: color.describe("The structure's color; default a dark grey.").optional(),
+    faces: z
+      .union([z.tuple([boardFaceSchema]), z.tuple([boardFaceSchema, boardFaceSchema])])
+      .describe(
+        'The first face, and the one looking the other way (default the first): lettering, a pictogram, a foot strip, or a host picture (graphic).',
+      ),
+  })
+  .describe("A free-standing sign drawn like the map's roadside boards.");
+
 const override = z
   .strictObject({
     id: id.describe('Stable id; names the features the override generates.'),
@@ -268,6 +294,11 @@ const override = z
     buildings: z.array(building).max(MAP_OVERRIDE_LIMITS.buildings).optional(),
     models: z.array(model).max(MAP_OVERRIDE_LIMITS.models).optional(),
     props: z.array(prop).max(MAP_OVERRIDE_LIMITS.props).optional(),
+    boards: z
+      .array(board)
+      .max(MAP_OVERRIDE_LIMITS.boards)
+      .describe('Free-standing signs; they need the view to have sign lettering.')
+      .optional(),
     ground: z
       .array(groundPatch)
       .max(MAP_OVERRIDE_LIMITS.ground)

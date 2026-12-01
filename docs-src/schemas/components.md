@@ -2775,6 +2775,12 @@ Required: `selected`, `slots`, `variants`
             "type": "string",
             "maxLength": 256
           },
+          "aspect": {
+            "description": "Width over height of the artwork box; fitted artwork keeps it.",
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 20
+          },
           "shapes": {
             "minItems": 1,
             "maxItems": 4096,
@@ -3096,6 +3102,12 @@ Required: `selected`, `slots`, `variants`
                           "type": "string",
                           "maxLength": 256
                         },
+                        "aspect": {
+                          "description": "Width over height of the artwork box; fitted artwork keeps it.",
+                          "type": "number",
+                          "minimum": 0.05,
+                          "maximum": 20
+                        },
                         "shapes": {
                           "minItems": 1,
                           "maxItems": 4096,
@@ -3206,6 +3218,165 @@ Required: `selected`, `slots`, `variants`
         "additionalProperties": false
       },
       "description": "Available livery recipes for this model."
+    },
+    "roles": {
+      "description": "Places a host's own artwork may go, by role (emblem, title), best first; see markings.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "additionalProperties": {
+        "minItems": 1,
+        "maxItems": 8,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "anchors": {
+              "minItems": 1,
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "description": "Anchors that each take a copy of the artwork (one per side, say)."
+            },
+            "avoid": {
+              "description": "Variants whose own artwork already stands here: the role's next place.",
+              "maxItems": 64,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            }
+          },
+          "required": [
+            "anchors"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "markings": {
+      "description": "This instance's host artwork by role, drawn over the selected variant.",
+      "maxItems": 16,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "A role of this model; one it lacks is skipped."
+          },
+          "graphic": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "description": "Optional descriptive label; rendered lettering belongs in the polygon artwork.",
+                "type": "string",
+                "maxLength": 256
+              },
+              "aspect": {
+                "description": "Width over height of the artwork box; fitted artwork keeps it.",
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 20
+              },
+              "shapes": {
+                "minItems": 1,
+                "maxItems": 4096,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "description": "Flat polygon color as an sRGB hex triplet."
+                    },
+                    "points": {
+                      "minItems": 3,
+                      "maxItems": 2048,
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "description": "Polygon vertices in normalized 0–1 coordinates with positive Y upward."
+                    },
+                    "holes": {
+                      "description": "Rings cut out of the polygon (even-odd), such as lettering counters.",
+                      "maxItems": 64,
+                      "type": "array",
+                      "items": {
+                        "minItems": 3,
+                        "maxItems": 2048,
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "color",
+                    "points"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Original flat artwork polygons, painted in order."
+              }
+            },
+            "required": [
+              "shapes"
+            ],
+            "additionalProperties": false,
+            "description": "Resolution-independent artwork rasterized for the surface projector."
+          }
+        },
+        "required": [
+          "role",
+          "graphic"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
@@ -12871,6 +13042,12 @@ Required: `seats`, `exits`, `reach`
       "type": "number",
       "exclusiveMinimum": 0,
       "description": "Maximum distance in meters from the actor to the seat to enter."
+    },
+    "title": {
+      "description": "What a player boards, as a prompt names it (\"Ferris wheel\"). Hosts that list rides show it.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
     }
   },
   "required": [

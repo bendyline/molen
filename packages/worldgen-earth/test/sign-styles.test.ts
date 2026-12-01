@@ -127,6 +127,14 @@ describe('sign looks', () => {
     expect(icon('Rudy’s Barbershop', 'hairdresser')).toBe('scissors');
     expect(sign(n, 'Grillparzer Antiques', 'retail')?.icon).toBeUndefined();
     expect(sign(n, 'Bulldog News', 'retail')?.icon).toBeUndefined();
+    // Travel trades: a trade's own word comes before a theme's (Sunset Travel is a plane, not a sun),
+    // and a ship is a cruise, the anchor keeping boats.
+    expect(icon('Sunset Travel', 'retail')).toBe('plane');
+    expect(icon('Lakeside Camping Supply', 'retail')).toBe('tent');
+    expect(icon('Puget Sound Cruises')).toBe('ship');
+    expect(icon('Alpine Ski Shop', 'sports')).toBe('mountain');
+    expect(icon('Tiki Hut')).toBe('palm');
+    expect(icon('Elliott Bay Boats')).toBe('anchor');
     // With no word to go by, the place's class decides; the projecting sign always carries it.
     expect(sign(n, 'Solstice', 'cafe')?.blade).toEqual({ icon: 'cup' });
     expect(sign(n, 'Bulldog News', 'retail')?.blade).toBeUndefined();

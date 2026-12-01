@@ -398,3 +398,43 @@ it('draws every camouflage style deterministically with each color represented',
     visual.dispose();
   }
 });
+
+it("projects a host's role markings over the selected variant, on its own anchors' places", () => {
+  const { root, mesh } = fixture();
+  const withRoles: LiveryData = {
+    ...data,
+    selected: 'authored',
+    anchors: {
+      ...data.anchors,
+      other: {
+        slot: 'body',
+        position: [0, 0.5, 0.5],
+        size: [0.5, 0.25, 0.1],
+        rotation: [0, -Math.PI / 2, 0],
+      },
+    },
+    roles: { title: [{ anchors: ['side', 'other'] }] },
+    markings: [{ role: 'title', graphic: { ...graphic, aspect: 2 } }],
+  };
+  const appearance = applyLivery(root, withRoles);
+  expect(appearance.warnings).toEqual([]);
+  // The authored variant has no markings of its own: the two decals are the host's.
+  const decal = mesh.children[0] as THREE.Mesh;
+  expect(decal).toBeDefined();
+  const positions = decal.geometry.getAttribute('position');
+  let minX = Infinity,
+    maxX = -Infinity;
+  for (let i = 0; i < positions.count; i++) {
+    minX = Math.min(minX, positions.getX(i));
+    maxX = Math.max(maxX, positions.getX(i));
+  }
+  // On both sides of the box.
+  expect(minX).toBeLessThan(-0.9);
+  expect(maxX).toBeGreaterThan(0.9);
+  appearance.dispose();
+  expect(mesh.children).toHaveLength(0);
+  // Without markings the same variant draws no decal.
+  const plain = applyLivery(root, { ...withRoles, markings: [] });
+  expect(mesh.children).toHaveLength(0);
+  plain.dispose();
+});

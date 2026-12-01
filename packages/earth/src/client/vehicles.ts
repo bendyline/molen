@@ -81,7 +81,7 @@ import * as THREE from 'three';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import { OBB } from 'three/addons/math/OBB.js';
 import type { EarthBerthState, EarthMooredBoat } from './harbors';
-import { Livery, selectLivery, tintLivery } from './liveries';
+import { Livery, markLivery, selectLivery, tintLivery } from './liveries';
 import { EarthMapScreen, type EarthMovingMap } from './moving-map';
 import { gradedSupport } from './pavement-edges';
 import { EARTH_WATER_CONDITIONS, EarthWater, shownUnder } from './water';
@@ -319,6 +319,8 @@ export interface EarthSpawnOptions {
   /** Paint for the type's `paintMaterial` (CSS color); without it the authored paint stays. */
   color?: string;
   livery?: string;
+  /** A host's artwork by role (the type's livery `roles`), over the livery it wears. */
+  markings?: readonly import('@bendyline/molen-schema').LiveryRoleMarking[];
   /** @internal The traffic car this one takes over, which is no obstacle to it. */
   replaces?: string;
   /**
@@ -1436,6 +1438,11 @@ export class EarthVehicles {
         components.livery as import('@bendyline/molen-schema').LiveryData,
         options.color,
       );
+    if (options.markings !== undefined && components.livery)
+      components.livery = markLivery(
+        components.livery as import('@bendyline/molen-schema').LiveryData,
+        options.markings,
+      );
     components.transform = { pos: [...position], rot: vehicleRotation(yaw, 0, 0) };
     if (components.boat) components.boatState = initialBoatState(yaw);
     else components.vehicleState = initialVehicleState(yaw);
@@ -1468,6 +1475,7 @@ export class EarthVehicles {
       ...(options.retain !== undefined ? { retain: options.retain } : {}),
       ...(options.color !== undefined ? { color: options.color } : {}),
       ...(options.livery !== undefined ? { livery: options.livery } : {}),
+      ...(options.markings !== undefined ? { markings: options.markings } : {}),
     };
     const components = this.types.components(kind);
     const vehicle = (components.vehicle ?? components.boat) as unknown as
@@ -1847,14 +1855,39 @@ export class EarthVehicles {
     this.world.set(id, VehicleInput, { ...input, actuators });
   }
   /**
-   * Set the mounted road vehicle back on its wheels if it has come to rest off them, and
-   * restore its broken parts, once it has stopped.
+   * What is wrong with a road vehicle: how many of its parts have broken off, and whether it is
+   * off its wheels (on its side or roof, or tumbling). Undefined for no such car; a boat reports
+   * nothing wrong.
    */
-  recover(): boolean {
-    const id = this.mountedId;
-    if (id === undefined) return false;
+  damage(id: string): { broken: number; overturned: boolean } | undefined {
+    const state = this.world.get(id, VehicleState);
+    if (state === undefined)
+      return this.world.has(id, Boat) ? { broken: 0, overturned: false } : undefined;
+    let broken = 0;
+    for (const part of Object.values(state.damage ?? {})) if (part.detached === true) broken++;
+    return { broken, overturned: state.freeBody !== undefined };
+  }
+  /**
+   * Set a stopped road vehicle back on its wheels if it has come to rest off them, and restore
+   * its broken parts, where it lies, whether or not anyone is aboard. False when nothing was
+   * wrong or it is still moving.
+   */
+  repair(id: string): boolean {
+    // Off its wheels it is still tumbling or sliding until its free body rests (as
+    // `rightVehicle` judges it): its wheel speed says nothing then, so parts wait too.
+    const body = this.world.get(id, VehicleState)?.freeBody;
+    if (
+      body !== undefined &&
+      (Math.hypot(...body.velocity) > 0.7 || Math.hypot(...body.omega) > 0.5)
+    )
+      return false;
     const righted = rightVehicle(this.world, id, this.environment);
     return repairVehicle(this.world, id) || righted;
+  }
+  /** {@link repair} the mounted road vehicle (the recover key). */
+  recover(): boolean {
+    const id = this.mountedId;
+    return id !== undefined && this.repair(id);
   }
   /**
    * Drive the mounted vehicle and step the world this facade owns. `lean` (-1..1, right
@@ -1955,18 +1988,36 @@ export class EarthVehicles {
       occupied: this.mountedId === id,
     };
   }
-  /** Restore a named type recipe, clearing any custom instance color. */
+  /** Restore a named type recipe, clearing any custom instance color (a host's markings stay). */
   setLivery(id: string, selected: string): void {
     const vehicle = this.data(id);
     const source = vehicle && this.types.components(vehicle.kind).livery;
     // A named preset resets instance tinting, including when reselecting the same preset.
-    const data = selectLivery(
-      (source as import('@bendyline/molen-schema').LiveryData | undefined) ??
-        this.world.get(id, Livery),
-      selected,
+    const data = markLivery(
+      selectLivery(
+        (source as import('@bendyline/molen-schema').LiveryData | undefined) ??
+          this.world.get(id, Livery),
+        selected,
+      ),
+      this.world.get(id, Livery)?.markings,
     );
     this.world.set(id, Livery, data);
     this.active.get(id)?.setLivery(data);
+  }
+  /**
+   * Put a host's artwork on a car by role (its type's livery `roles`), over whatever it wears;
+   * none takes it off. False when its type carries no livery.
+   */
+  setMarkings(
+    id: string,
+    markings: readonly import('@bendyline/molen-schema').LiveryRoleMarking[] | undefined,
+  ): boolean {
+    const livery = this.world.get(id, Livery);
+    if (!livery) return false;
+    const data = markLivery(livery, markings);
+    this.world.set(id, Livery, data);
+    this.active.get(id)?.setLivery(data);
+    return true;
   }
   /** The livery variant `id` wears, when its type carries liveries. */
   liveryOf(id: string): string | undefined {

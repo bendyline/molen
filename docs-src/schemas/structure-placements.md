@@ -1032,6 +1032,122 @@ WGS84 anchors for authored models; draft entries are indexed but not rendered.
                     "description": "One end or level of a portal."
                   },
                   "description": "Lowest first. With two the interact key toggles; with more it goes up and wraps."
+                },
+                "car": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "minItems": 2,
+                      "maxItems": 16,
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "description": "Where the cab's floor stands (its centre) at each stop, in stop order."
+                    },
+                    "facing": {
+                      "description": "The way the cab looks out (its front), a native model X/Z direction.",
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "size": {
+                      "description": "The cab's width, height and depth in metres.",
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "eye": {
+                      "description": "The rider's eyes in the cab's own metres (+Z its front).",
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "seconds": {
+                      "description": "Seconds from one stop to the next (default 16).",
+                      "type": "number",
+                      "minimum": 2,
+                      "maximum": 60
+                    },
+                    "vantage": {
+                      "description": "The outside shot's camera, native model metres (default: out in front of the line).",
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "finish": {
+                      "description": "The cab's finish (default gold).",
+                      "type": "string",
+                      "enum": [
+                        "gold",
+                        "glass"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false,
+                  "description": "An elevator's cab, ridden between stops in view: seen climbing, then from inside."
                 }
               },
               "required": [
@@ -1084,6 +1200,47 @@ WGS84 anchors for authored models; draft entries are indexed but not rendered.
               "description": "A stretch of monorail guideway this structure carries at a fixed height."
             },
             "description": "Monorail guideways the structure carries (a station): the host holds mapped monorail track level inside each outline."
+          },
+          "scene": {
+            "description": "A scene that plays in the model's place near the viewer, in the model's frame; the model is not drawn meanwhile.",
+            "type": "object",
+            "properties": {
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9./-]*$",
+                "description": "The scene by ref (a data-only diorama of the content packs)."
+              },
+              "enterDistance": {
+                "description": "Metres from the anchor within which it plays (default 350).",
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 5000
+              },
+              "exitDistance": {
+                "description": "Metres out to which it keeps playing once it plays (default 1.2 × enter).",
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 6000
+              },
+              "config": {
+                "description": "Handed to the scene (its `config` entity's vars).",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "ref"
+            ],
+            "additionalProperties": false
           },
           "source": {
             "type": "string",

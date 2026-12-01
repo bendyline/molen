@@ -1034,6 +1034,223 @@ export const SIGN_ICONS = {
     rect(0.1, 0.46, 0.9, 0.54),
     mirror(union(rect(0.66, 0.2, 0.78, 0.8, 0.04), rect(0.83, 0.3, 0.92, 0.7, 0.035))),
   ),
+
+  // Travel: what a tour operator, a travel agent or a visitor centre signs with.
+
+  // An airliner seen from above, climbing to the upper right.
+  plane: turn(
+    union(
+      box(0.5, 0.5, 0.062, 0.4, 0.062),
+      mirror(
+        union(
+          poly(
+            [
+              [0.5, 0.63],
+              [0.89, 0.42],
+              [0.89, 0.35],
+              [0.5, 0.45],
+            ],
+            0.012,
+          ),
+          poly(
+            [
+              [0.5, 0.25],
+              [0.68, 0.15],
+              [0.68, 0.1],
+              [0.5, 0.13],
+            ],
+            0.01,
+          ),
+        ),
+      ),
+    ),
+    -45,
+  ),
+  // A compass: a ring round a needle pointing north-east.
+  compass: union(
+    outline(circle(0.5, 0.5, 0.39), 0.07),
+    cut(
+      turn(
+        poly(
+          [
+            [0.5, 0.79],
+            [0.585, 0.5],
+            [0.5, 0.21],
+            [0.415, 0.5],
+          ],
+          0.008,
+        ),
+        -35,
+      ),
+      circle(0.5, 0.5, 0.035),
+    ),
+  ),
+  // A globe: its rim, a meridian, the equator and two parallels.
+  globe: union(
+    outline(circle(0.5, 0.5, 0.39), 0.065),
+    outline(ellipse(0.5, 0.5, 0.165, 0.39), 0.055),
+    both(
+      union(rect(0.1, 0.4725, 0.9, 0.5275), rect(0.1, 0.6725, 0.9, 0.7275), rect(0.1, 0.2725, 0.9, 0.3275)),
+      circle(0.5, 0.5, 0.39),
+    ),
+  ),
+  // Two peaks, the taller with a snow line.
+  mountain: cut(
+    poly(
+      [
+        [0.06, 0.14],
+        [0.42, 0.82],
+        [0.61, 0.46],
+        [0.71, 0.62],
+        [0.94, 0.14],
+      ],
+      0.012,
+    ),
+    stroke(
+      [
+        [0.26, 0.54],
+        [0.33, 0.6],
+        [0.4, 0.53],
+        [0.47, 0.6],
+        [0.55, 0.53],
+      ],
+      0.05,
+    ),
+  ),
+  // A coach from the side: windows, a door and two wheels.
+  bus: union(
+    cut(
+      rect(0.06, 0.2, 0.94, 0.8, [0.08, 0.12, 0.05, 0.05]),
+      rect(0.12, 0.5, 0.27, 0.72, 0.02),
+      rect(0.32, 0.5, 0.47, 0.72, 0.02),
+      rect(0.52, 0.5, 0.67, 0.72, 0.02),
+      rect(0.73, 0.32, 0.88, 0.72, 0.02),
+      circle(0.27, 0.2, 0.14),
+      circle(0.66, 0.2, 0.14),
+    ),
+    cut(circle(0.27, 0.2, 0.095), circle(0.27, 0.2, 0.03)),
+    cut(circle(0.66, 0.2, 0.095), circle(0.66, 0.2, 0.03)),
+  ),
+  // A map pin: a teardrop with a hole.
+  'map-pin': cut(
+    union(
+      circle(0.5, 0.62, 0.28),
+      poly([
+        [0.2606, 0.4748],
+        [0.5, 0.07],
+        [0.7394, 0.4748],
+        [0.5, 0.62],
+      ]),
+    ),
+    circle(0.5, 0.62, 0.11),
+  ),
+  // Binoculars: two barrels with their lenses, joined by a bridge.
+  binoculars: union(
+    mirror(
+      union(
+        cut(rect(0.56, 0.12, 0.92, 0.62, [0.06, 0.06, 0.16, 0.16]), circle(0.74, 0.31, 0.1)),
+        rect(0.62, 0.58, 0.86, 0.86, 0.04),
+      ),
+    ),
+    rect(0.42, 0.4, 0.58, 0.58),
+  ),
+  // A suitcase with its handle and two straps.
+  suitcase: union(
+    cut(
+      rect(0.07, 0.12, 0.93, 0.7, 0.07),
+      rect(0.255, 0.12, 0.305, 0.7),
+      rect(0.695, 0.12, 0.745, 0.7),
+    ),
+    cut(rect(0.34, 0.66, 0.66, 0.88, 0.06), rect(0.41, 0.66, 0.59, 0.81, 0.02)),
+  ),
+  // A steamer: hull with portholes, a deckhouse with windows and a raked funnel.
+  ship: union(
+    cut(
+      poly(
+        [
+          [0.06, 0.42],
+          [0.94, 0.42],
+          [0.81, 0.14],
+          [0.17, 0.14],
+        ],
+        0.01,
+      ),
+      circle(0.33, 0.3, 0.035),
+      circle(0.5, 0.3, 0.035),
+      circle(0.67, 0.3, 0.035),
+    ),
+    cut(
+      rect(0.22, 0.4, 0.74, 0.6, [0.03, 0.03, 0, 0]),
+      rect(0.29, 0.47, 0.39, 0.54, 0.01),
+      rect(0.44, 0.47, 0.54, 0.54, 0.01),
+      rect(0.59, 0.47, 0.69, 0.54, 0.01),
+    ),
+    poly(
+      [
+        [0.47, 0.58],
+        [0.51, 0.84],
+        [0.65, 0.84],
+        [0.61, 0.58],
+      ],
+      0.01,
+    ),
+  ),
+  // A hot-air balloon: an envelope with gores, ropes and a basket.
+  balloon: union(
+    cut(
+      union(
+        circle(0.5, 0.62, 0.3),
+        poly(
+          [
+            [0.208, 0.55],
+            [0.4, 0.27],
+            [0.6, 0.27],
+            [0.792, 0.55],
+          ],
+          0.01,
+        ),
+      ),
+      outline(ellipse(0.5, 0.6, 0.12, 0.36), 0.05),
+    ),
+    seg(0.41, 0.27, 0.44, 0.17, 0.05),
+    seg(0.59, 0.27, 0.56, 0.17, 0.05),
+    rect(0.41, 0.06, 0.59, 0.19, 0.025),
+  ),
+  // A palm: a leaning trunk under five fronds, each a leaf-shaped lens from the crown.
+  palm: union(
+    stroke(
+      [
+        [0.5, 0.6],
+        [0.49, 0.44],
+        [0.465, 0.27],
+        [0.43, 0.08],
+      ],
+      0.09,
+    ),
+    ...[-22, 28, 152, 202].map((deg) =>
+      turn(both(circle(0.71, 0.33, 0.35), circle(0.71, 0.89, 0.35)), deg, 0.5, 0.61),
+    ),
+    turn(both(circle(0.65, 0.39, 0.27), circle(0.65, 0.83, 0.27)), 88, 0.5, 0.61),
+  ),
+  // A tent with its door open and the tip of its pole.
+  tent: union(
+    cut(
+      poly(
+        [
+          [0.07, 0.12],
+          [0.5, 0.84],
+          [0.93, 0.12],
+        ],
+        0.012,
+      ),
+      poly([
+        [0.358, 0.06],
+        [0.5, 0.44],
+        [0.642, 0.06],
+      ]),
+    ),
+    seg(0.5, 0.8, 0.5, 0.92, 0.05),
+  ),
 };
 
 /**

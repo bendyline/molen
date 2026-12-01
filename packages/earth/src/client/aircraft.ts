@@ -89,7 +89,7 @@ import {
 } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { OBB } from 'three/addons/math/OBB.js';
-import { Livery, selectLivery } from './liveries';
+import { Livery, markLivery, selectLivery } from './liveries';
 import { EarthMapScreen, type EarthMovingMap } from './moving-map';
 import type { EarthEjectionSeat } from './parachute';
 
@@ -684,7 +684,14 @@ export class EarthAircraft {
   spawn(
     typeId: string,
     placement: EarthAircraftPlacement,
-    options: { id?: string; retain?: boolean; livery?: string; staged?: boolean } = {},
+    options: {
+      id?: string;
+      retain?: boolean;
+      livery?: string;
+      staged?: boolean;
+      /** A host's artwork by role (the type's livery `roles`), over the livery it wears. */
+      markings?: readonly import('@bendyline/molen-schema').LiveryRoleMarking[];
+    } = {},
   ): string {
     const data = this.types.component<AircraftData>(typeId, 'aircraft');
     const id = options.id ?? `earth-aircraft-${++this.sequence}`;
@@ -696,6 +703,11 @@ export class EarthAircraft {
       components.livery = selectLivery(
         components.livery as import('@bendyline/molen-schema').LiveryData | undefined,
         options.livery,
+      );
+    if (options.markings !== undefined && components.livery)
+      components.livery = markLivery(
+        components.livery as import('@bendyline/molen-schema').LiveryData,
+        options.markings,
       );
     const [x, y, z] = placement.position;
     components.transform = {
@@ -745,10 +757,11 @@ export class EarthAircraft {
         visual.dispose();
         return;
       }
-      // Built wearing another livery (a staged model wears the type's own, and `setLivery` may
-      // have chosen another while it loaded): paint it as this aircraft is.
+      // Built wearing another livery (a staged model wears the type's own, and `setLivery` or
+      // `setMarkings` may have changed it while it loaded): paint it as this aircraft is.
       const wears = this.world.get(id, Livery);
-      if (wears?.selected !== livery?.selected) visual.setLivery(wears);
+      if (wears?.selected !== livery?.selected || wears?.markings !== livery?.markings)
+        visual.setLivery(wears);
       this.visuals.set(id, visual);
       this.object.add(visual.object);
       this.render();
@@ -793,11 +806,27 @@ export class EarthAircraft {
     return id;
   }
 
-  /** Select a named appearance, including while its model is still loading. */
+  /** Select a named appearance, including while its model is still loading (a host's markings stay). */
   setLivery(id: string, selected: string): void {
     const data = selectLivery(this.world.get(id, Livery), selected);
     this.world.set(id, Livery, data);
     this.visuals.get(id)?.setLivery(data);
+  }
+
+  /**
+   * Put a host's artwork on an aircraft by role (its type's livery `roles`), over whatever it
+   * wears, including while its model loads; none takes it off. False without a livery.
+   */
+  setMarkings(
+    id: string,
+    markings: readonly import('@bendyline/molen-schema').LiveryRoleMarking[] | undefined,
+  ): boolean {
+    const livery = this.world.get(id, Livery);
+    if (!livery) return false;
+    const data = markLivery(livery, markings);
+    this.world.set(id, Livery, data);
+    this.visuals.get(id)?.setLivery(data);
+    return true;
   }
 
   /** The livery variant `id` wears, when its type carries liveries. */
@@ -1069,6 +1098,76 @@ export class EarthAircraft {
   }
 
   /**
+   * What is wrong with an aircraft: how many of its parts have broken off, and whether it has
+   * come down (an impact: it cannot fly until recovered or repaired). Undefined for no such
+   * aircraft.
+   */
+  damage(id: string): { broken: number; crashed: boolean } | undefined {
+    const state = this.world.get(id, AircraftState);
+    if (state === undefined) return undefined;
+    let broken = 0;
+    for (const part of Object.values(state.damage ?? {})) if (part.detached === true) broken++;
+    return { broken, crashed: state.crashed };
+  }
+
+  /**
+   * Make an aircraft whole where it is, as {@link spawn} parks one: its parts back on, standing
+   * at rest on the ground (or pavement) under it, gear down, engine off. A wreck is righted where
+   * it lies; whoever is aboard stays aboard. False when nothing is wrong, when it is flying, or
+   * while it (or its wreck) is still moving.
+   */
+  repair(id: string): boolean {
+    const t = this.world.get(id, Transform);
+    const aircraft = this.world.get(id, Aircraft);
+    const state = this.world.get(id, AircraftState);
+    const broken = this.damage(id)?.broken ?? 0;
+    if (!t || !aircraft || !state) return false;
+    if (!state.crashed && broken === 0 && !state.debris?.length) return false;
+    if (!state.crashed && !state.grounded) return false;
+    if (Math.hypot(...state.velocity) > (state.crashed ? WRECK_EXIT_SPEED : 0.7)) return false;
+    const ground = this.support(t.pos[0], t.pos[2], t.pos[1]) ?? t.pos[1];
+    this.world.set(id, Transform, {
+      pos: [t.pos[0], ground, t.pos[2]],
+      rot: vehicleRotation(state.yaw, 0, 0),
+    });
+    const spec = aircraft.spec;
+    const parked = this.world.get(id, AircraftInput);
+    const input: AircraftInputData = {
+      ...IDLE_AIRCRAFT_INPUT,
+      ...(parked?.thrustVector === undefined ? {} : { thrustVector: parked.thrustVector }),
+    };
+    // At rest from the first tick, as an airport stand's aircraft is (see `spawn`): settling on
+    // its struts would read as a fall.
+    this.world.set(id, AircraftState, {
+      ...initialAircraftState(state.yaw),
+      ...(input.thrustVector === undefined ? {} : { thrustVectorPosition: input.thrustVector }),
+      gearPosition: 1,
+      flapPosition: Number(input.flaps),
+      ...(spec.actuators
+        ? { actuators: stepActuators(spec.actuators, undefined, input.actuators, 1e6) }
+        : {}),
+    });
+    this.world.set(id, AircraftInput, input);
+    if (this.abandoned === id) this.abandoned = undefined;
+    if (this.mountedId === id) {
+      const { cyclicMode, controlMode } = this.controls;
+      this.lightCrew.reset();
+      this.pointerAxes.clear();
+      this.cockpitBrake = false;
+      this.wreckRefused = undefined;
+      // The pilot's choice of controls survives the repair.
+      this.controls = {
+        ...input,
+        ...(cyclicMode === undefined ? {} : { cyclicMode }),
+        ...(controlMode === undefined ? {} : { controlMode }),
+      };
+      this.message = '';
+    }
+    this.render();
+    return true;
+  }
+
+  /**
    * After an impact, put the mounted aircraft back in the air above where it came down (or on the
    * ground, when it was parked) with the engine running. False when there is nothing to recover.
    */
@@ -1173,11 +1272,12 @@ export class EarthAircraft {
 
   /**
    * Move models to their simulated poses and animate controls, gear and propellers. `camera`
-   * (in the same frame) keeps distant cockpits out of the frame. `shadowTexel`
+   * (in the same frame) keeps distant cockpits out of the frame, judged at its lens `zoom` (see
+   * `AircraftVisual.updateView`). `shadowTexel`
    * (`Renderer.shadowTexelSize`) takes the flown aircraft out of a sun shadow map too coarse for it;
    * leave it `undefined` while the aircraft casts from a map of its own ({@link shadowSubject}).
    */
-  render(camera?: readonly [number, number, number], shadowTexel?: number): void {
+  render(camera?: readonly [number, number, number], shadowTexel?: number, zoom = 1): void {
     for (const [id, visual] of this.visuals) {
       let t = this.world.get(id, Transform);
       const state = this.world.get(id, AircraftState);
@@ -1207,7 +1307,7 @@ export class EarthAircraft {
           apron &&
           id !== this.mountedId &&
           Math.hypot(t.pos[0] - camera[0], t.pos[1] - camera[1], t.pos[2] - camera[2]) > 12;
-        visual.updateView(distantApron ? [Infinity, Infinity, Infinity] : camera);
+        visual.updateView(distantApron ? [Infinity, Infinity, Infinity] : camera, zoom);
       }
       visual.updateShadows(id === this.mountedId ? shadowTexel : undefined);
       const channels = this.world.get(id, Aircraft)?.spec.visual;

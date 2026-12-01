@@ -3,7 +3,7 @@
  */
 
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { cockpitBulkhead } from './cockpit-fit.mjs';
+import { cockpitBulkhead, windscreenHood } from './cockpit-fit.mjs';
 import {
   bar,
   contour,
@@ -483,11 +483,27 @@ export function buildF14D(s) {
       paint,
       false,
     );
-  // Three-pane windscreen posts stop at the bow, leaving the canopy itself unobstructed.
-  for (const j of [5, 11])
+  // Three-pane windscreen posts stop at the bow, leaving the canopy itself unobstructed. They
+  // stand near-parallel 0.22 m either side of the centreline, framing the flat centre pane from
+  // the sill to the bow (US Navy head-on photograph; the VF-33 seat view shows an upright
+  // aperture). Following ring points instead ran them into the windscreen tip, an X from the seat.
+  const glassAt = (z) => {
+    const i = canopy.findIndex(([q]) => q <= z),
+      [z0, w0, b0, t0] = canopy[i - 1],
+      [z1, w1, b1, t1] = canopy[i],
+      f = (z - z1) / (z0 - z1);
+    return { w: w1 + (w0 - w1) * f, b: b1 + (b0 - b1) * f, t: t1 + (t0 - t1) * f };
+  };
+  const POST_X = 0.218,
+    postFoot = 8.84;
+  for (const side of [-1, 1])
     outline(
       d,
-      cr.slice(0, bow + 1).map((r) => [...r.points[j], r.z]),
+      Array.from({ length: 9 }, (_, i) => {
+        const z = canopy[bow][0] + ((postFoot - canopy[bow][0]) * i) / 8,
+          { w, b, t } = glassAt(z);
+        return [side * POST_X, b + (t - b) * Math.sqrt(Math.max(0, 1 - (POST_X / w) ** 2)), z];
+      }),
       0.014,
       paint,
       false,
@@ -1343,6 +1359,30 @@ function f14Cockpits(root, m) {
       const p = at(...edge[j], -0.021);
       d.add(new T.SphereGeometry(0.0035, 6, 4), m.metal, p);
     }
+    // Black glareshield hood over the windscreen floor (cockpit-fit windscreenHood). The VF-33
+    // seat view shows the outside straight down to the HUD unit; here the sill rails met in a
+    // shallow V at the windscreen tip above the HUD body. Edges sit inside the 24 mm sill rail.
+    if (!rear)
+      windscreenHood(
+        d,
+        canopy,
+        [
+          [8.28, 3.13],
+          [8.37, 3.15],
+          [8.45, 3.162],
+          [8.6, 3.125],
+          [8.75, 3.095],
+          [8.9, 3.055],
+          [9, 2.995],
+        ],
+        black,
+        {
+          brow: edge.slice(1, 9).map((p) => at(...p)),
+          deck: canopy[1][2] + 0.006,
+          inset: 0.006,
+          lift: 0.0235,
+        },
+      );
     ins.horizon(
       `${prefix}-standby`,
       at(standby[0], standby[1], 0.01),

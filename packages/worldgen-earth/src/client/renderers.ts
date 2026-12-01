@@ -545,6 +545,13 @@ export interface WorldgenSemanticRenderers {
    */
   structureFrames(x: number, z: number, radius: number): WorldgenStructureFrame[];
   /**
+   * Stop drawing a placed landmark everywhere it is placed (every tile and level, and copies placed
+   * later), or draw it again: a scene that stands in its place (`StructurePlacement.scene`) is
+   * drawing it. A hidden landmark is not walk collision either, and its frame reports
+   * `drawn: false`.
+   */
+  setStructureHidden(id: string, hidden: boolean): void;
+  /**
    * Mapped buildings and placed landmarks within `radius` world units of a point (default 30),
    * nearest first, from the detailed tiles in memory; `query` filters, orders and limits them.
    * Each tile's footprints are indexed the first time it is asked about (the index goes with the
@@ -1601,6 +1608,21 @@ export function createWorldgenSemanticRenderers(
     return exclusions;
   }
 
+  // Landmarks a scene stands in for (`setStructureHidden`), and every object placed for each, held
+  // weakly: a tile that goes takes its copies with it.
+  const hiddenStructures = new Set<string>();
+  const placedObjects = new Map<string, Set<WeakRef<THREE.Object3D>>>();
+  function registerPlaced(id: string, object: THREE.Object3D): void {
+    let refs = placedObjects.get(id);
+    if (refs === undefined) {
+      refs = new Set();
+      placedObjects.set(id, refs);
+    }
+    for (const ref of refs) if (ref.deref() === undefined) refs.delete(ref);
+    refs.add(new WeakRef(object));
+    if (hiddenStructures.has(id)) object.visible = false;
+  }
+
   async function placeStructures(
     group: THREE.Group,
     context: TerrainPyramidTileLayerContext,
@@ -1714,6 +1736,7 @@ export function createWorldgenSemanticRenderers(
         }
         object.name = `structure:${entry.id}`;
         object.userData.structureElevation = elevation;
+        registerPlaced(entry.id, object);
         object.traverse((part) => {
           part.castShadow = true;
           part.receiveShadow = true;
@@ -1834,7 +1857,9 @@ export function createWorldgenSemanticRenderers(
    * use argued for any of them and the land they stand on. Buildings with none of those are left
    * out; a piece with neither a use nor rooms adds no identity.
    */
-  function recordUses(output: WorldgenTileOutput): ReadonlyMap<string, RecordedBuilding> | undefined {
+  function recordUses(
+    output: WorldgenTileOutput,
+  ): ReadonlyMap<string, RecordedBuilding> | undefined {
     let uses: Map<string, RecordedBuilding> | undefined;
     for (const record of output.records) {
       const use = buildingUseOf(record.interiorLabels);
@@ -2529,6 +2554,18 @@ export function createWorldgenSemanticRenderers(
       // Distant tiles place landmarks too, without being residents.
       for (const [root, shared] of sharedFootprints)
         if (reaches(shared.origin, shared.tileSize)) superseded.add(root);
+    },
+    setStructureHidden(id, hidden): void {
+      if (hidden === hiddenStructures.has(id)) return;
+      if (hidden) hiddenStructures.add(id);
+      else hiddenStructures.delete(id);
+      const refs = placedObjects.get(id);
+      if (refs === undefined) return;
+      for (const ref of refs) {
+        const object = ref.deref();
+        if (object === undefined) refs.delete(ref);
+        else object.visible = !hidden;
+      }
     },
     structureFrames(x, z, radius): WorldgenStructureFrame[] {
       const best = new Map<string, WorldgenStructureFrame & { level: number }>();

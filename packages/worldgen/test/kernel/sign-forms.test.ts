@@ -6,7 +6,12 @@ import { generateWorldgenBatch, hashWorldgenOutput } from '../../src/kernel/batc
 import { buildBoardMesh } from '../../src/kernel/boards';
 import { buildingSigns } from '../../src/kernel/building-signs';
 import { MeshBufferBuilder } from '../../src/kernel/mesh-buffers';
-import { buildSignMesh, type SignPlacement, verticalText } from '../../src/kernel/sign-mesh';
+import {
+  buildSignMesh,
+  linear,
+  type SignPlacement,
+  verticalText,
+} from '../../src/kernel/sign-mesh';
 import { buildStorefronts } from '../../src/kernel/storefronts';
 import type { BoardRequest, StorefrontRequest, Vec2 } from '../../src/kernel/types';
 import '../../src/kernel';
@@ -371,5 +376,141 @@ describe('free-standing boards', () => {
         boards: [{ ...boards[0], mount: 'kiosk' }],
       }).ok,
     ).toBe(false);
+  });
+
+  describe('a host picture on a face', () => {
+    const flat = { sampleHeight: () => 0 };
+    const teal = '#1f7a7a';
+    const graphic = {
+      aspect: 2,
+      shapes: [
+        // A plate with a hole, a bar of another color over it, and a ring that crosses itself.
+        {
+          color: teal,
+          points: [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ] as Vec2[],
+          holes: [
+            [
+              [0.4, 0.3],
+              [0.4, 0.7],
+              [0.6, 0.7],
+              [0.6, 0.3],
+            ] as Vec2[],
+          ],
+        },
+        {
+          color: '#ffffff',
+          points: [
+            [0.1, 0.2],
+            [0.3, 0.2],
+            [0.3, 0.8],
+            [0.1, 0.8],
+          ] as Vec2[],
+        },
+        {
+          color: '#ffffff',
+          points: [
+            [0, 0],
+            [0.5, 0.5],
+            [1, 0],
+            [0, 0.5],
+          ] as Vec2[],
+        },
+      ],
+    };
+    const foot = { text: 'PARK', plate: '#1f2a44', ink: '#fbf8f1' };
+    const board = (withGraphic: boolean): BoardRequest => ({
+      identity: 'g',
+      at: [0, 0],
+      yaw: 0,
+      mount: 'stand',
+      width: 2,
+      height: 1.2,
+      clearance: 0.4,
+      frame: '#2f3338',
+      faces: [{ plate: '#fbf8f1', ink: '#1f2a44', foot, ...(withGraphic ? { graphic } : {}) }],
+    });
+    /** Vertices of the face looking +Z drawn in `hex`. */
+    const verticesOf = (mesh: NonNullable<ReturnType<typeof buildBoardMesh>>, hex: string) => {
+      const [r, g, b] = linear(hex);
+      const out: [number, number, number][] = [];
+      for (let i = 0; i < mesh.positions.length / 3; i++)
+        if (
+          mesh.plate[i * 4] === r &&
+          mesh.plate[i * 4 + 1] === g &&
+          mesh.plate[i * 4 + 2] === b &&
+          (mesh.positions[i * 3 + 2] as number) > 0
+        )
+          out.push([
+            mesh.positions[i * 3] as number,
+            mesh.positions[i * 3 + 1] as number,
+            mesh.positions[i * 3 + 2] as number,
+          ]);
+      return out;
+    };
+
+    it('draws its shapes as solid triangles on both faces, leaving out a ring that crosses itself', () => {
+      const plain = buildBoardMesh([board(false)], glyphs, flat, 1);
+      const pictured = buildBoardMesh([board(true)], glyphs, flat, 1);
+      // Per face: the plate with its hole in eight triangles, the bar in two.
+      expect((pictured?.plateIndexCount ?? 0) - (plain?.plateIndexCount ?? 0)).toBe(2 * 10 * 3);
+      expect(pictured?.count).toBe(1);
+      expect(buildBoardMesh([board(true)], glyphs, flat, 1)?.positions).toEqual(
+        pictured?.positions,
+      );
+    });
+
+    it('fits the picture at its own aspect and stacks a color over another a step forward', () => {
+      const mesh = buildBoardMesh([board(true)], glyphs, flat, 1);
+      if (!mesh) throw new Error('no mesh');
+      const plate = verticesOf(mesh, teal);
+      const xs = plate.map((p) => p[0]);
+      const ys = plate.map((p) => p[1]);
+      const width = Math.max(...xs) - Math.min(...xs);
+      const height = Math.max(...ys) - Math.min(...ys);
+      expect(width / height).toBeCloseTo(2, 5);
+      // Inside the panel, above its foot strip.
+      expect(width).toBeLessThan(2);
+      expect(Math.min(...ys)).toBeGreaterThan(0.4 + 1.2 * 0.2 - 1e-6);
+      const bar = verticesOf(mesh, '#ffffff');
+      const z = (points: [number, number, number][]) => Math.max(...points.map((p) => p[2]));
+      expect(z(bar) - z(plate)).toBeCloseTo(0.003, 6);
+    });
+
+    it('validates in a batch document, and refuses a point outside its box', () => {
+      const doc = {
+        format: 'molen/worldgen-batch@1',
+        name: 'pictures',
+        ground: { kind: 'flat' },
+        buildings: [],
+        boards: [board(true)],
+      };
+      expect(validateByKind('worldgen-batch' as never, doc).ok).toBe(true);
+      const outside = {
+        ...graphic,
+        shapes: [
+          {
+            color: teal,
+            points: [
+              [0, 0],
+              [1.5, 0],
+              [1, 1],
+            ],
+          },
+        ],
+      };
+      expect(
+        validateByKind('worldgen-batch' as never, {
+          ...doc,
+          boards: [
+            { ...board(true), faces: [{ plate: '#fbf8f1', ink: '#1f2a44', graphic: outside }] },
+          ],
+        }).ok,
+      ).toBe(false);
+    });
   });
 });

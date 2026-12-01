@@ -531,6 +531,17 @@ class Ghost implements EarthOverridePreview {
         box(center, heading, [0.25, height, 0.25], height / 2);
       } else box(center, heading, [1.2, 0.9, 0.6], 0.45);
     }
+    // Boards: the panel as a thin slab where it hangs, on its clearance.
+    for (const board of resolved.boards) {
+      const spec = JSON.parse(board.spec) as { width: number; height: number; clearance: number };
+      const center: [number, number] = [board.point[0] * k, board.point[1] * k];
+      box(
+        center,
+        -board.rotation,
+        [spec.width, spec.height, 0.15],
+        spec.clearance + spec.height / 2,
+      );
+    }
 
     // Removals: the mapped buildings the override would clear, slightly larger than they stand.
     if (this.removals.length > 0 && frame.buildings !== undefined) {

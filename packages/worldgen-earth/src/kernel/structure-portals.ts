@@ -33,6 +33,27 @@ export interface StructurePortalStop {
   area?: StructurePortalArea;
 }
 
+/**
+ * A lift's cab, ridden between stops instead of a fade: the view shows it climbing from outside,
+ * then from inside, looking out. Native model metres, like the stops.
+ */
+export interface StructurePortalCar {
+  /** Where the cab's floor stands (its centre) at each stop, in stop order. */
+  path: [number, number, number][];
+  /** The way the cab looks out (its front, +Z), a native model X/Z direction; default [0, 1]. */
+  facing?: [number, number];
+  /** The cab's width, height and depth in metres (default [2.6, 3.2, 2.2]). */
+  size?: [number, number, number];
+  /** The rider's eyes in the cab, its own metres (+Z its front; default [0, 1.6, 0.4]). */
+  eye?: [number, number, number];
+  /** Seconds from one stop to the next (default 16, 2 to 60). */
+  seconds?: number;
+  /** The outside shot's camera, native model metres; default out in front of the cab's line. */
+  vantage?: [number, number, number];
+  /** The cab's finish: `gold` (brass and glass, the default) or `glass` (clear, a thin frame). */
+  finish?: 'gold' | 'glass';
+}
+
 export interface StructurePortal {
   /** Unique within its placement, e.g. `elevator`. */
   id: string;
@@ -41,6 +62,8 @@ export interface StructurePortal {
   title?: string;
   /** Two to sixteen stops, lowest first. With two the key toggles; with more it goes up and wraps. */
   stops: StructurePortalStop[];
+  /** An elevator's cab, ridden between stops in view (see `StructurePortalCar`). */
+  car?: StructurePortalCar;
 }
 
 export const STRUCTURE_PORTAL_LIMITS = {
@@ -50,6 +73,18 @@ export const STRUCTURE_PORTAL_LIMITS = {
   rail: 4,
   /** A stop higher than this above the model origin needs an `area`. */
   elevated: 3,
+  /** A cab's longest ride between stops, seconds. */
+  carSeconds: 60,
+  /** A cab's largest side, metres. */
+  carSize: 8,
+} as const;
+
+/** A cab's defaults (`StructurePortalCar`). */
+export const STRUCTURE_PORTAL_CAR = {
+  facing: [0, 1] as [number, number],
+  size: [2.6, 3.2, 2.2] as [number, number, number],
+  eye: [0, 1.6, 0.4] as [number, number, number],
+  seconds: 16,
 } as const;
 
 /** The default distance at which a stop can be used. */
@@ -216,6 +251,35 @@ export function structurePortalProblems(portals: unknown): StructurePortalProble
       if (problems.length === before && !portalAreaContains(area, position[0], position[2]))
         add(here, 'the stop must stand inside its area');
     });
+    const car = portal?.car;
+    if (car === undefined) return;
+    const here = [p, 'car'];
+    if (portal.kind !== 'elevator') add(here, 'only an elevator has a cab');
+    const triple = (value: unknown): boolean =>
+      Array.isArray(value) && value.length === 3 && value.every(finite);
+    if (!Array.isArray(car.path) || car.path.length !== stops.length || !car.path.every(triple))
+      add([...here, 'path'], 'path needs one [x, y, z] per stop, in stop order');
+    if (car.facing !== undefined && (!pair(car.facing) || Math.hypot(...car.facing) < 1e-6))
+      add([...here, 'facing'], 'facing must be a nonzero [x, z] direction');
+    if (
+      car.size !== undefined &&
+      (!triple(car.size) ||
+        !car.size.every((side) => side > 0 && side <= STRUCTURE_PORTAL_LIMITS.carSize))
+    )
+      add(
+        [...here, 'size'],
+        `size sides must be above 0 and at most ${STRUCTURE_PORTAL_LIMITS.carSize} m`,
+      );
+    if (car.eye !== undefined && !triple(car.eye)) add([...here, 'eye'], 'eye must be [x, y, z]');
+    if (car.vantage !== undefined && !triple(car.vantage))
+      add([...here, 'vantage'], 'vantage must be [x, y, z] metres');
+    if (
+      car.seconds !== undefined &&
+      (!finite(car.seconds) || car.seconds < 2 || car.seconds > STRUCTURE_PORTAL_LIMITS.carSeconds)
+    )
+      add([...here, 'seconds'], `seconds must be 2 to ${STRUCTURE_PORTAL_LIMITS.carSeconds}`);
+    if (car.finish !== undefined && car.finish !== 'gold' && car.finish !== 'glass')
+      add([...here, 'finish'], 'finish must be gold or glass');
   });
   return problems;
 }
