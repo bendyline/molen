@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_afghanistan",
+  "kind": "static-structure",
+  "title": "National Museum of Afghanistan",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_afghanistan",
+        "output": "assets/places/tw/tw1/national_museum_afghanistan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb949aa92b2c5387119f17b40ead2006e18d24d2b58215757e7687417fff5e37"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

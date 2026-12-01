@@ -1,0 +1,338 @@
+{
+  "id": "all_saints_anglican_cathedral_onitsha",
+  "assetId": "molen.worldgen.structure.all_saints_anglican_cathedral_onitsha",
+  "title": "All Saints Anglican Cathedral",
+  "wikidataId": "Q125374505",
+  "category": "cathedral",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.78954111,
+    "latitude": 6.15470194
+  },
+  "visualBrief": "A modernist ironstone and white-concrete church with a deep geometric entrance screen, dark eight-point window and separate brick bell tower with open arches.",
+  "sourceFacts": {
+    "heightMeters": 38,
+    "approximateNaveLengthMeters": 69,
+    "constructionStartYear": 1949,
+    "dedicationYear": 1992
+  },
+  "actualBounds": {
+    "min": [
+      -32.77000045776367,
+      0,
+      -35.36000061035156
+    ],
+    "max": [
+      21.540000915527344,
+      38,
+      39.01333236694336
+    ]
+  },
+  "size": [
+    54.310001373291016,
+    38,
+    74.37333297729492
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the freestanding bell tower and main entrance plaza",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://dioceseontheniger.org/about-us/",
+    "https://www.nigerianheritage.ng/tour-detail.php?id=1011",
+    "https://commons.wikimedia.org/wiki/File:All_saints_Cathedral_Onitsha.jpg",
+    "https://travel2unlimited.com/nigeria-onitsha-all-saints-cathedral/",
+    "https://www.wikidata.org/wiki/Q125374505",
+    "https://vymaps.com/NG/All-Saints-Cathedral-Onitsha-113703/",
+    "https://whc.unesco.org/en/statesparties/ng/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      6.78954111,
+      6.15470194
+    ],
+    "heading": null,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q125374505",
+    "note": "Wikidata Q125374505 and an independent venue map agree within approximately 2.3 m on the Ozalla Road venue. Reference photographs establish the entry and detached tower in model space. Signed ground yaw remains unresolved pending a verified building polygon or other geographic witness."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s1h/all_saints_anglican_cathedral_onitsha/models/all-saints-cathedral.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "ironstone": {
+        "slot": "wall",
+        "graph": "brick_stack",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "trim",
+        "graph": "concrete_panel",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "clay_fired",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.74,
+        "metallic": 0.18
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.08
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "ironstone": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "clay_fired",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.08
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "ironstone": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "clay_fired",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.08
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "ironstone": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "clay_fired",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Nave span, tower height, roof curvature and contemporary grade are photographic estimates. The detached tower and main body are separately represented.",
+    "The historic exterior, entrance terrace and bell tower are modeled. Independent sculptures, graves, public grounds and interior worship fittings are outside the recipe.",
+    "The draft has a geographic identity and an anchor. Native footprint, signed azimuth and tower orientation need Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "parabolic-front-with-detached-tower",
+      "position": [
+        -62,
+        32,
+        100
+      ],
+      "lookAt": [
+        -9,
+        16,
+        13
+      ],
+      "fov": 49
+    },
+    {
+      "name": "nave-and-bell-tower",
+      "position": [
+        -62,
+        95,
+        49
+      ],
+      "lookAt": [
+        -9,
+        12,
+        4
+      ],
+      "fov": 56
+    },
+    {
+      "name": "long-side-arcades",
+      "position": [
+        77,
+        32,
+        -63
+      ],
+      "lookAt": [
+        -8,
+        12,
+        1
+      ],
+      "fov": 56
+    },
+    {
+      "name": "star-window-and-entrance",
+      "position": [
+        7,
+        4.9,
+        65
+      ],
+      "lookAt": [
+        0,
+        13,
+        34
+      ],
+      "fov": 66
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 12482,
+    "vertices": 26122,
+    "materials": 6,
+    "bytes": 1093888,
+    "sha256": "sha256:b31cce31fc93377810944a9b0ccb5e0b9a232ce6fb601a7dcfe31563d8a7e144"
+  }
+}

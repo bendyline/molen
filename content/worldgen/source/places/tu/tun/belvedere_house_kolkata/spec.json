@@ -1,0 +1,190 @@
+{
+  "id": "belvedere_house_kolkata",
+  "assetId": "molen.worldgen.structure.belvedere_house_kolkata",
+  "title": "Belvedere House",
+  "category": "historic house",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 88.33335,
+    "latitude": 22.53311944
+  },
+  "visualBrief": "Pale raised colonial mansion with a broad sandstone stair, tall classical porch columns, green arched windows and cornice balustrades.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points south to the broader restored entrance stairs. The older north entrance is on the opposite side.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "heritageGrade": "I",
+    "estateAreaAcres": 30,
+    "documentedRestorationUse": "Museum of Word"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.kmcgov.in/KMCPortal/downloads/HCC89_27_08_2022.pdf#page=1",
+    "https://cpwd-qa.cpwdcld.net/documents/126193/620b23c9-2531-f363-dd8c-d84fb9ebd0de#page=31",
+    "https://www.incredibleindia.gov.in/en/west-bengal/kolkata/national-library",
+    "https://www.telegraphindia.com/amp/west-bengal/national-library-skids-on-colour/cid/1723905",
+    "https://gyanganga.ai/admin/fileupload/20%20Report_Kolkata_Part-III.pdf#page=94",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      88.33335,
+      22.53311944
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://gyanganga.ai/admin/fileupload/20%20Report_Kolkata_Part-III.pdf#page=94",
+    "sourceDocument": "site-reference.json",
+    "note": "INTACH documents the historic National Library building at 1A Belvedere Road. The anchor is its reported decimal coordinate. CPWD documents north and south approaches, and restoration photographs identify the southern staircase. The original mansion footprint remains to be fitted at the quoted site."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tun/belvedere_house_kolkata/models/belvedere-house.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "plaster": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "pane": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.6,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The overall dimensions, column spacing, stair runs and bay geometry are photo-based approximations. The model represents the old Belvedere House and excludes Bhasha Bhawan and estate buildings.",
+    "The exterior shows simplified capitals, smooth plaster and louver tones. Stucco reliefs, interior stairs and the displayed exhibition are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "southern-overview",
+      "position": [
+        47,
+        31,
+        70
+      ],
+      "lookAt": [
+        0,
+        7,
+        3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "grand-stair",
+      "position": [
+        -12,
+        6,
+        43
+      ],
+      "lookAt": [
+        0,
+        8.3,
+        12
+      ],
+      "fov": 61
+    },
+    {
+      "name": "north-approach",
+      "position": [
+        -47,
+        24,
+        -66
+      ],
+      "lookAt": [
+        0,
+        7,
+        -5
+      ],
+      "fov": 53
+    },
+    {
+      "name": "porticoes-and-roof",
+      "position": [
+        30,
+        78,
+        23
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 59
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    66.80000305175781,
+    15.300000190734863,
+    48.400001525878906
+  ],
+  "actualBounds": {
+    "min": [
+      -33.400001525878906,
+      0,
+      -24.200000762939453
+    ],
+    "max": [
+      33.400001525878906,
+      15.300000190734863,
+      24.200000762939453
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8912,
+    "vertices": 18152,
+    "materials": 4,
+    "bytes": 763192,
+    "sha256": "sha256:10dff09ea07ca744b4353b47fbe7e34ce98fb09c2a971b4f7eea0e67383cd9d2"
+  }
+}

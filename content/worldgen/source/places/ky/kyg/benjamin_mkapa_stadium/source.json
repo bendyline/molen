@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.benjamin_mkapa_stadium",
+  "kind": "static-structure",
+  "title": "Benjamin Mkapa National Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.benjamin_mkapa_stadium",
+        "output": "assets/places/ky/kyg/benjamin_mkapa_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5515f0d63059c672b2c7761ffbf20de90235266aabfe66bca47710610a8f94bc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/white-peaked-oval.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

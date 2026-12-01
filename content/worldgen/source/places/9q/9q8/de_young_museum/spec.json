@@ -1,0 +1,242 @@
+{
+  "id": "de_young_museum",
+  "assetId": "molen.worldgen.structure.de_young_museum",
+  "title": "de Young Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.46861,
+    "latitude": 37.77139
+  },
+  "visualBrief": "Three low interlocking copper gallery bands with carved courtyards and cantilevered eaves beside the twisted northeast observation tower.",
+  "size": [
+    174.38019561767578,
+    48.768001556396484,
+    114.98711395263672
+  ],
+  "actualBounds": {
+    "min": [
+      -88.10108184814453,
+      0,
+      -54.71177673339844
+    ],
+    "max": [
+      86.27911376953125,
+      48.768001556396484,
+      60.27533721923828
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X northeast along the gallery bands",
+    "front": "+Z southeast toward the Music Concourse",
+    "origin": "Grade under the published central museum marker"
+  },
+  "sourceFacts": {
+    "address": "50 Hagiwara Tea Garden Drive, San Francisco",
+    "architect": "Herzog & de Meuron with Fong & Chan Architects",
+    "openingYear": 2005,
+    "towerEnvelopeHeightMeters": 48.768,
+    "towerRotationDegrees": 30,
+    "eavesCantileverMeters": 18.9,
+    "galleryBands": 3
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.herzogdemeuron.com/projects/173-de-young-museum/",
+    "https://www.fca-arch.com/cultural/de-young-museum",
+    "https://www.sgh.com/project/de-young-museum-golden-gate-park/",
+    "https://legacy.seaonc.org/structure/deyoung-museum/",
+    "https://www.usmodernist.org/AJ/A-2005-12.pdf#page=61",
+    "https://commissions.sfplanning.org/hpcpackets/2019-022126COA.pdf#page=24",
+    "https://mapcarta.com/25027254",
+    "https://sfrecpark.org/Facilities/Facility/Details/de-Young-Museum-37",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -122.46861,
+      37.77139
+    ],
+    "heading": 0.6981317007977318,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/25027254",
+    "note": "GeoNames identifies a central museum point. The municipal site map puts the Music Concourse southeast of the museum. +Z points toward the concourse, using the architect's documented roughly 40-degree departure from the city grid. The tower remains northeast of the origin. Exact footprint, surveyed bearing and retained terrain are unavailable for this model."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Published overall tower figures vary. The model follows the enclosure engineer's 160-foot envelope and sets its observation glazing lower.",
+    "The galleries and pergola cuts approximate the architect's three-band plan. Tinted procedural markings represent the copper perforations. No source graphics, landscaping or interior art are incorporated.",
+    "Native gallery edge, terrain fit and plaza contact still need review."
+  ],
+  "qaCameras": [
+    {
+      "name": "music-concourse-eaves",
+      "position": [
+        19,
+        11,
+        81
+      ],
+      "lookAt": [
+        9,
+        14,
+        10
+      ],
+      "fov": 69
+    },
+    {
+      "name": "tower-curtain-wall",
+      "position": [
+        105,
+        30,
+        39
+      ],
+      "lookAt": [
+        55,
+        27,
+        -21
+      ],
+      "fov": 58
+    },
+    {
+      "name": "three-gallery-bands",
+      "position": [
+        -34,
+        178,
+        44
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 64
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9q8/de_young_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "copper": {
+        "slot": "wall",
+        "graph": "metal_copper",
+        "roughness": 0.75,
+        "metallic": 0.19
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.81,
+        "metallic": 0.12
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.18
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#4b5147",
+        "name": "Museum glazing",
+        "roughness": 0.4,
+        "metallic": 0.14
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#37362e",
+        "name": "Carved entry vestibule",
+        "roughness": 0.53,
+        "metallic": 0.14
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "copper": {
+            "slot": "wall",
+            "graph": "metal_copper",
+            "roughness": 0.75,
+            "metallic": 0.19
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81,
+            "metallic": 0.12
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4b5147",
+            "name": "Museum glazing",
+            "roughness": 0.4,
+            "metallic": 0.14
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#37362e",
+            "name": "Carved entry vestibule",
+            "roughness": 0.53,
+            "metallic": 0.14
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6592,
+    "vertices": 13136,
+    "materials": 6,
+    "bytes": 555616,
+    "sha256": "sha256:73973cdd1e59c78eb55980d1bdd0978f3856186b450393b6dbbfe4cab019c6b0"
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "id": "caleido_tower",
+  "assetId": "molen.worldgen.structure.caleido_tower",
+  "title": "Caleido Tower",
+  "wikidataId": "Q22970105",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.68909,
+    "latitude": 40.47771
+  },
+  "visualBrief": "A dark, finely lined monolith on a wide terraced academic, commercial and public podium, with a 20-metre difference between upper and lower public grades.",
+  "sourceFacts": {
+    "heightMeters": 181,
+    "heightFromCastellanaPlatformMeters": 161,
+    "publishedTotalFloors": 36,
+    "podiumHeightMeters": 20,
+    "publishedNarrowestTowerSpanMeters": 17
+  },
+  "actualBounds": {
+    "min": [
+      -48.5,
+      -2.4000000953674316,
+      -109.4000015258789
+    ],
+    "max": [
+      44.5,
+      181.0008087158203,
+      106
+    ]
+  },
+  "size": [
+    93,
+    183.40080881118774,
+    215.4000015258789
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X follows the tower's elongated west-east axis toward Castellana and +Z follows the base toward the academic south terrace",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.fenwickiribarren.com/project/torre-caleido/",
+    "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Todas-las-noticias/Caleido-el-complejo-arquitectonico-que-revitalizara-el-norte-de-la-Castellana/?vgnextchannel=e40362215c483510VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=553fde0266789510VgnVCM1000001d4a900aRCRD",
+    "https://www.esmadrid.com/en/tourist-information/caleido-tower",
+    "https://www.saint-gobain-glass.com/torre-caleido-spain",
+    "https://mapcarta.com/W762323937",
+    "https://whc.unesco.org/en/list/1618/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -3.68909,
+      40.47771
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W762323937",
+    "note": "Mapped way 762323937 is Caleido, corroborated by Q22970105. Madrid's municipal design description signs the tower's west-east axis and the podium's north-south axis, with the academic terrace south and public terrace north. Cardinal orientation is a planning description rather than surveyed azimuth."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ez/ezj/caleido_tower/models/caleido-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "structure": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.81,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.69,
+        "metallic": 0.16
+      },
+      "plaza": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.32,
+        "metallic": 0.19
+      },
+      "planting": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 1,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "structure": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.16
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.19
+          },
+          "planting": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "structure": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.16
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.19
+          },
+          "planting": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "structure": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.16
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.19
+          },
+          "planting": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model uses the lower Monforte grade as its y datum. Small course changes and the podium's reflective west frontage, tower mullions and accessible terraces are generalized. Podium ends and local slope need geographic review."
+  ],
+  "qaCameras": [
+    {
+      "name": "monforte-inverted-t",
+      "position": [
+        -294,
+        143,
+        89
+      ],
+      "lookAt": [
+        0,
+        78,
+        2
+      ],
+      "fov": 54
+    },
+    {
+      "name": "castellana-narrow-end",
+      "position": [
+        278,
+        115,
+        -24
+      ],
+      "lookAt": [
+        0,
+        79,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "upper-terrace-and-atrium",
+      "position": [
+        -85,
+        56,
+        134
+      ],
+      "lookAt": [
+        1,
+        25,
+        54
+      ],
+      "fov": 59
+    },
+    {
+      "name": "dark-curtainwall",
+      "position": [
+        94,
+        160,
+        134
+      ],
+      "lookAt": [
+        0,
+        119,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 15358,
+    "vertices": 30716,
+    "materials": 5,
+    "bytes": 1293208,
+    "sha256": "sha256:5e7fad2cc076a1420204e0e1dda55be4ce749c3d30c3df7e460afebdd3345e55"
+  }
+}

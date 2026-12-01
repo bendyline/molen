@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hanoi_childrens_palace_nam_tu_liem",
+  "kind": "static-structure",
+  "title": "Hanoi Children’s Palace, Nam Từ Liêm",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hanoi_childrens_palace_nam_tu_liem",
+        "output": "assets/places/w7/w7e/hanoi_childrens_palace_nam_tu_liem/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10d07337b4a609b14e45a2171ee167e2e9e0f6c0c5820d5971edf245a26d52d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/childrens-palace.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

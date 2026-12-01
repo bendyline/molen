@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kathipara_interchange",
+  "kind": "static-structure",
+  "title": "Kathipara Interchange",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kathipara_interchange",
+        "output": "assets/places/tf/tf3/kathipara_interchange/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ecff38427cdaf8158e4e11ca1cc45d1dabbe800359081905adde00fdbace79a5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "road-network.json",
+      "import-report.json"
+    ]
+  }
+}

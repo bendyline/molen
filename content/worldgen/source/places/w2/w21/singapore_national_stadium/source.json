@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.singapore_national_stadium",
+  "kind": "static-structure",
+  "title": "Singapore National Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.singapore_national_stadium",
+        "output": "assets/places/w2/w21/singapore_national_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b6d80c58ff60410d889e8daaf38bacc3c2e24a98451bed9a5fcc1abdbb22a9c0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/national-stadium.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

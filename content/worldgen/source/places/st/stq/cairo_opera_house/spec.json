@@ -1,0 +1,188 @@
+{
+  "id": "cairo_opera_house",
+  "assetId": "molen.worldgen.structure.cairo_opera_house",
+  "title": "Cairo Opera House (Gezira)",
+  "category": "opera house",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.224072,
+    "latitude": 30.042584
+  },
+  "visualBrief": "Stepped pale limestone theatre wings and arcades around a shadowed, tall entrance bay.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the garden and fountain approach northwards from the primary hall."
+  },
+  "sourceFacts": {
+    "opened": 1988,
+    "mainHallCapacity": 1200
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.cairo.gov.eg/en/culture/cairo-history/modern-landmarks/cairo-opera-house/",
+    "https://cairoopera.org/en/theaters/main-hall/",
+    "https://www.bibalex.org/Attachments/Publications/Files/201608231017052559_hassanfathiwebsite.pdf#page=109",
+    "https://commons.wikimedia.org/wiki/Category:Cairo_Opera_House",
+    "https://www.mapmasr.com/en/place/cairo-opera-house",
+    "https://whc.unesco.org/en/list/89/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      31.224072,
+      30.042584
+    ],
+    "heading": 2.9845130209103035,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/2844528",
+    "sourceDocument": "site-reference.json",
+    "note": "The named Gezira opera campus relation and published visitor point identify the modern venue. The aerial view from north places the garden in front of the hall. The model uses a near-north bearing as an estimate. The main hall footprint and signed entry bearing need native verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/st/stq/cairo_opera_house/models/gezira-arcades.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "body": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "plinth": {
+            "graph": "stone_travertine",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.74
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "theatre entrance glazing",
+            "slot": "window",
+            "metallic": 0.12,
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "fountain-approach",
+      "position": [
+        42,
+        26,
+        114
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "recessed-arcades",
+      "position": [
+        -5,
+        5,
+        67
+      ],
+      "lookAt": [
+        0,
+        12,
+        27
+      ],
+      "fov": 57
+    },
+    {
+      "name": "stepped-rear",
+      "position": [
+        -92,
+        77,
+        -92
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    108,
+    28.299999237060547,
+    87
+  ],
+  "actualBounds": {
+    "min": [
+      -54,
+      0,
+      -41
+    ],
+    "max": [
+      54,
+      28.299999237060547,
+      46
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1844,
+    "vertices": 3688,
+    "materials": 5,
+    "bytes": 158088,
+    "sha256": "sha256:bd3de9b06d7d2c3b5c17fee8cff4ef24b4214362f462c27854f70614e31a6dae"
+  }
+}

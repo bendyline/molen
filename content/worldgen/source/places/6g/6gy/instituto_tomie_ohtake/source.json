@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.instituto_tomie_ohtake",
+  "kind": "static-structure",
+  "title": "Instituto Tomie Ohtake",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.instituto_tomie_ohtake",
+        "output": "assets/places/6g/6gy/instituto_tomie_ohtake/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb9f07f8bc4a7deed48ce543b92c4475705e82ebb3616d8ab422ab3a922a4528"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "marriott_grand_chateau",
+  "assetId": "molen.worldgen.structure.marriott_grand_chateau",
+  "title": "Marriott’s Grand Chateau",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1694639,
+    "latitude": 36.1076889
+  },
+  "visualBrief": "Three spreading cream-colored hotel wings · Stepped flat crowns with broad cornices · Vertical banks of recessed green-blue glazing",
+  "size": [
+    112.37165069580078,
+    129.1999969482422,
+    63.907493591308594
+  ],
+  "actualBounds": {
+    "min": [
+      -57.11247253417969,
+      0,
+      -30.907493591308594
+    ],
+    "max": [
+      55.259178161621094,
+      129.1999969482422,
+      33
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://cmdintl.com/projects/marriott-grand-chateau-las-vegas-nv/",
+    "https://en.wikipedia.org/wiki/Marriott%27s_Grand_Chateau",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1694639,
+      36.1076889
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/marriott_grand_chateau/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        15.929100418090819,
+        3,
+        65
+      ],
+      "lookAt": [
+        -0.9266471862792969,
+        22,
+        1.0462532043457031
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1100,
+    "vertices": 2080,
+    "materials": 4,
+    "bytes": 90812,
+    "sha256": "sha256:7ba7b718adf3a1eccdf849500ad60a40afda08ea4cc2e57fda68361748acf396"
+  }
+}

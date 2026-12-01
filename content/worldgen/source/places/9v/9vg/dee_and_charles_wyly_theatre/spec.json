@@ -1,0 +1,179 @@
+{
+  "id": "dee_and_charles_wyly_theatre",
+  "assetId": "molen.worldgen.structure.dee_and_charles_wyly_theatre",
+  "title": "Dee and Charles Wyly Theatre",
+  "category": "theatre",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -96.79639,
+    "latitude": 32.78999
+  },
+  "visualBrief": "Stacked compact theater with irregular lengths of silver aluminum tubing and a low recessed glazed perimeter.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the northwest approach facing Flora Street and Sammons Park."
+  },
+  "sourceFacts": {
+    "approximateModeledHeightMeters": 38.1,
+    "stackedLevels": 12,
+    "opened": 2009
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://rex-ny.com/project/wyly-theatre/",
+    "https://azahner.com/projects/wyly-theater/",
+    "https://sah-archipedia.org/buildings/TX-02-DS40",
+    "https://attpac-website-assets.s3.amazonaws.com/assets/File/1856.pdf#page=6",
+    "https://commons.wikimedia.org/wiki/File:Dallas_Wyly_Theatre_May_2009.jpg",
+    "https://mapcarta.com/W361449421",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -96.79639,
+      32.78999
+    ],
+    "heading": -2.63,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/361449421",
+    "sourceDocument": "site-reference.json",
+    "note": "The individually named Dallas Arts District building way is distinct from the Winspear Opera House northwest of the site. The public site plan places Wyly south of Flora, and a geotagged northwest view supplies the approximate signed model face. Actual sloping grade and entrances remain to review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9v/9vg/dee_and_charles_wyly_theatre/models/suspended-aluminum-box.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "siding": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.43,
+            "roughness": 0.55
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.28,
+            "roughness": 0.64
+          },
+          "grade": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Wyly transparent stage level",
+            "slot": "window",
+            "metallic": 0.23,
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "silver-stacked-box",
+      "position": [
+        48,
+        32,
+        65
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "glazed-theater-base",
+      "position": [
+        12,
+        4,
+        35
+      ],
+      "lookAt": [
+        0,
+        11,
+        3
+      ],
+      "fov": 58
+    },
+    {
+      "name": "aluminum-tubes",
+      "position": [
+        -33,
+        39,
+        -48
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    29.820000648498535,
+    38.099998474121094,
+    33.359999656677246
+  ],
+  "actualBounds": {
+    "min": [
+      -15.100000381469727,
+      0,
+      -14.4399995803833
+    ],
+    "max": [
+      14.720000267028809,
+      38.099998474121094,
+      18.920000076293945
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6462,
+    "vertices": 12356,
+    "materials": 4,
+    "bytes": 525172,
+    "sha256": "sha256:f7aa3a93525524f02b6b87600577bcafaf6567ac10355a61b7a07b8e5064b8be"
+  }
+}

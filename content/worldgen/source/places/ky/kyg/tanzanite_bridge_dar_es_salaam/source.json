@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tanzanite_bridge_dar_es_salaam",
+  "kind": "static-structure",
+  "title": "Tanzanite Bridge (New Selander Bridge)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tanzanite_bridge_dar_es_salaam",
+        "output": "assets/places/ky/kyg/tanzanite_bridge_dar_es_salaam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f67c4585328c3cbf0dde8635113bd25e6b76a69abff74b4e1e3785d6229fac8f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/coastal-sails.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

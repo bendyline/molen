@@ -1,0 +1,249 @@
+{
+  "id": "chennai_airport_terminal_2",
+  "assetId": "molen.worldgen.structure.chennai_airport_terminal_2",
+  "title": "Chennai International Airport Terminal 2",
+  "category": "airport_terminal",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.1642,
+    "latitude": 12.9821
+  },
+  "visualBrief": "A long undulating silver canopy frames a broad glass concourse and a rhythm of pale yellow branching columns over its public apron.",
+  "size": [
+    330,
+    31.702228546142578,
+    120.20000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -165,
+      0,
+      -55.20000076293945
+    ],
+    "max": [
+      165,
+      31.702228546142578,
+      65
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X roughly southwest along the terminal wing",
+    "front": "+Z north-northwest toward the modeled passenger drop-off",
+    "origin": "Ground at the provisional Terminal 2 address point"
+  },
+  "sourceFacts": {
+    "phaseOneOpenedYear": 2023,
+    "phaseOnePublishedAreaSquareMeters": 136295,
+    "project": "New Integrated Terminal Building, Phase I"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.aai.aero/sites/default/files/MAAPRE18042023.pdf#page=1",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1917709&lang=2&reg=3",
+    "https://www.anandabazar.com/photogallery/chennai-airports-new-terminal-inaugurated-by-pm-narendra-modi-here-are-photos-dgtl-photogallery/cid/1420791",
+    "https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/11062018ODUYTFYV31stEACFinalMinutes.pdf#page=67",
+    "https://www.distancesfrom.com/Terminal-2-latitude-longitude-Terminal-2-latitude-Terminal-2-longitude/LatLongHistory/14514340.aspx",
+    "https://whc.unesco.org/en/list/0249/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.1642,
+      12.9821
+    ],
+    "heading": -2.792526803,
+    "groundModelY": 0,
+    "source": "https://www.distancesfrom.com/Terminal-2-latitude-longitude-Terminal-2-latitude-Terminal-2-longitude/LatLongHistory/14514340.aspx",
+    "note": "Address pin for Terminal 2 in Meenambakkam. The approximate long axis follows the terminal strip next to the runway and faces the public approach on its north side. Terminal steps and apron boundaries need construction-era footprint review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The release gives Phase I total constructed area. The modeled exterior length, roof waves, mullion rhythm and supporting columns use approximate proportions from the completed facade.",
+    "Original terminal exterior only. Signage, passenger interiors, runway assets, airside equipment and future terminal phases are outside the model.",
+    "The standard-viewer terrain tile 15/23680/15192 is absent from local cache. Exact terminal footprint, apron elevations and native appearance remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "column-apron",
+      "position": [
+        62,
+        9,
+        112
+      ],
+      "lookAt": [
+        0,
+        14,
+        32
+      ],
+      "fov": 57
+    },
+    {
+      "name": "long-glass-wall",
+      "position": [
+        -183,
+        33,
+        131
+      ],
+      "lookAt": [
+        -6,
+        14,
+        17
+      ],
+      "fov": 46
+    },
+    {
+      "name": "wave-roof",
+      "position": [
+        164,
+        193,
+        -185
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tf/tf3/chennai_airport_terminal_2/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "shell": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.81,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.54,
+        "metallic": 0.26
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.49,
+        "metallic": 0.18
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#b89a4e",
+        "name": "pale gold public canopy supports",
+        "roughness": 0.54,
+        "metallic": 0.09
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#789ca0",
+        "name": "continuous terminal glazing",
+        "roughness": 0.26,
+        "metallic": 0.19
+      },
+      "rooflight": {
+        "slot": "roof",
+        "localRef": "palette:#b0c8bc",
+        "name": "diffuse upper rooflight bands",
+        "roughness": 0.35,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "shell": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.54,
+            "metallic": 0.26
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.49,
+            "metallic": 0.18
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#b89a4e",
+            "name": "pale gold public canopy supports",
+            "roughness": 0.54,
+            "metallic": 0.09
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#789ca0",
+            "name": "continuous terminal glazing",
+            "roughness": 0.26,
+            "metallic": 0.19
+          },
+          "rooflight": {
+            "slot": "roof",
+            "localRef": "palette:#b0c8bc",
+            "name": "diffuse upper rooflight bands",
+            "roughness": 0.35,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5046,
+    "vertices": 10092,
+    "materials": 7,
+    "bytes": 427884,
+    "sha256": "sha256:f757d21594feb74b4df17caec494994560fb51c46f9c8ce29283c1bc5b757978"
+  }
+}

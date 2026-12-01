@@ -1,0 +1,195 @@
+{
+  "id": "rawalpindi_railway_station",
+  "assetId": "molen.worldgen.structure.rawalpindi_railway_station",
+  "title": "Rawalpindi railway station",
+  "category": "railway station",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.0483,
+    "latitude": 33.60375
+  },
+  "visualBrief": "Long buff sandstone station with repeated deep arches, a projecting central bay and several green roofs over pointed gables.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces approximately west-southwest toward the Station Road forecourt."
+  },
+  "sourceFacts": {
+    "opened": 1881
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.dawn.com/news/1986684/rawalpindi-railway-station-undergoes-overhaul",
+    "https://redamco.com/wp-content/uploads/2026/11/RWP-Railway-Station.pdf#page=9",
+    "https://urbanunit.gov.pk/Download/publications/Files/20/2024/tourism.pdf#page=47",
+    "https://en.wikivoyage.org/wiki/File:Rawalpindi_railway_station_4.JPG",
+    "https://commons.wikimedia.org/wiki/File:The_Rawalpindi_Railway_Station.jpg",
+    "https://mapcarta.com/26422406",
+    "https://whc.unesco.org/en/list/139/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      73.0483,
+      33.60375
+    ],
+    "heading": -1.06,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/810454622",
+    "sourceDocument": "site-reference.json",
+    "note": "The mapped railway station building is distinct from the nearby footbridge and independent station points. The geotagged front photograph [73.047628,33.603437] establishes an approximate west-southwest public view. The detailed envelope, platform side and native grade remain open. Model coverage is the public historic frontage and attached rear shelter."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/ttg/rawalpindi_railway_station/models/saddar-station-arches-and-gables.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "wall": {
+            "graph": "stone_sandstone",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.17,
+            "roughness": 0.72
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.2,
+            "roughness": 0.68
+          },
+          "doors": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed dark arcade and timber doors",
+            "slot": "door",
+            "metallic": 0,
+            "roughness": 0.7
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "smoke grey station windows",
+            "slot": "window",
+            "metallic": 0.09,
+            "roughness": 0.48
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "long-colonial-station-front",
+      "position": [
+        133,
+        41,
+        115
+      ],
+      "lookAt": [
+        0,
+        9,
+        1
+      ],
+      "fov": 52
+    },
+    {
+      "name": "central-arches-and-green-gables",
+      "position": [
+        12,
+        5,
+        55
+      ],
+      "lookAt": [
+        0,
+        10,
+        8
+      ],
+      "fov": 56
+    },
+    {
+      "name": "station-wings-and-platform-cover",
+      "position": [
+        -100,
+        82,
+        -95
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    166,
+    19.979999542236328,
+    58.79999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -83,
+      0,
+      -38
+    ],
+    "max": [
+      83,
+      19.979999542236328,
+      20.799999237060547
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4474,
+    "vertices": 8956,
+    "materials": 6,
+    "bytes": 379696,
+    "sha256": "sha256:7c6f33c1ed1aa1682e9e2c152d49017d6eb579a2606a0fd661c711bfa4cdc330"
+  }
+}

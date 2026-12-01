@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dee_and_charles_wyly_theatre",
+  "kind": "static-structure",
+  "title": "Dee and Charles Wyly Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dee_and_charles_wyly_theatre",
+        "output": "assets/places/9v/9vg/dee_and_charles_wyly_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f7aa3a93525524f02b6b87600577bcafaf6567ac10355a61b7a07b8e5064b8be"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/suspended-aluminum-box.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

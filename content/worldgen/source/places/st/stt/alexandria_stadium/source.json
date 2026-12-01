@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alexandria_stadium",
+  "kind": "static-structure",
+  "title": "Alexandria Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alexandria_stadium",
+        "output": "assets/places/st/stt/alexandria_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:64e1750db77436c6b2388af6e064591529b3ec9be4cdf4b574906202a9c200b7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/alexandria-stadium.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

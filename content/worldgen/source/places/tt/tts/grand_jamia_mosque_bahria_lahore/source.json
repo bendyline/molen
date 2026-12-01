@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_jamia_mosque_bahria_lahore",
+  "kind": "static-structure",
+  "title": "Grand Jamia Mosque, Bahria Town",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_jamia_mosque_bahria_lahore",
+        "output": "assets/places/tt/tts/grand_jamia_mosque_bahria_lahore/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef25d6f1e13c39becdc8e041ee61b4da2fa1528a4424f19da788e29e8cdec499"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/bahria-grand-mosque.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

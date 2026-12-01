@@ -1,0 +1,209 @@
+{
+  "id": "hanoi_childrens_palace_nam_tu_liem",
+  "assetId": "molen.worldgen.structure.hanoi_childrens_palace_nam_tu_liem",
+  "title": "Hanoi Children’s Palace, Nam Từ Liêm",
+  "category": "youth and cultural center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.7808034,
+    "latitude": 21.0252655
+  },
+  "visualBrief": "Two broad circular buildings with white balcony rims and continuous curved glazing flank a raised crossover. The slender B2 astronomy tower rises beside Phạm Hùng.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the road-side arrival near the astronomy tower. The lake adjoins the opposite side of the campus.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "design": "CCU, CDC and UAI design consortium",
+    "opened": 2024,
+    "architecturalHeightMeters": 68,
+    "towerStoreys": 18,
+    "siteAreaSquareMetersApprox": 40000,
+    "builtAreaSquareMetersApprox": 10280,
+    "largeCircularBuildings": 2,
+    "bridgeForm": "X",
+    "theaterCapacity": 800
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://dtinews.dantri.com.vn/vietnam-today/hanois-new-childrens-centre-opens-20240921062910777.htm",
+    "https://www.tapchikientruc.com.vn/tac-gia-tac-pham/cung-thieu-nhi-ha-noi.html",
+    "https://vnexpress.net/khanh-thanh-cung-thieu-nhi-ha-noi-4795249.html",
+    "https://vnanet.vn/vi/anh/anh-thoi-su-trong-nuoc-1014/cung-thieu-nhi-ha-noi-cong-trinh-chao-mung-ky-niem-ngay-giai-phong-thu-do-7611613.html",
+    "https://cityguide.vn/vn/hanoi/dia-diem/cung-thieu-nhi-ha-noi",
+    "https://dangkybay.vn/wp-content/uploads/2025/05/25.4.25.-Phep-bay-Cty-LACOSCOS-29-thiet-bi-bay.pdf#page=13",
+    "https://hanoi.gov.vn/tin-so-nganh/cung-thieu-nhi-moi-cua-ha-noi-sap-khai-truong-40002864521.htm",
+    "https://whc.unesco.org/en/list/1328/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      105.7808034,
+      21.0252655
+    ],
+    "heading": -1.139,
+    "groundModelY": 0,
+    "source": "https://cityguide.vn/vn/hanoi/dia-diem/cung-thieu-nhi-ha-noi",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the independently mapped western Hanoi campus at 17 Phạm Hùng, confirmed by official Hanoi and TTXVN accounts from its 2024 opening. The model center comes from the site’s published direction link. A separately recorded Cung Thiếu nhi waypoint southwest of the center supports the initial street-facing orientation. Verify the exact centers of both circular halls and B2 independently on native map and terrain."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w7/w7e/hanoi_childrens_palace_nam_tu_liem/models/childrens-palace.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "white": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0.03
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.48,
+            "metallic": 0.21
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the two circular halls, crossover and B2 tower from the modern Nam Từ Liêm campus. The larger lake and park are site context.",
+    "The exterior hall separation, roof details and window count are visual approximations. Precise building-level positions require native map and site confirmation."
+  ],
+  "qaCameras": [
+    {
+      "name": "phạm-hùng-arrival",
+      "position": [
+        72,
+        42,
+        135
+      ],
+      "lookAt": [
+        4,
+        20,
+        13
+      ],
+      "fov": 53
+    },
+    {
+      "name": "paired-circular-halls",
+      "position": [
+        -81,
+        76,
+        -131
+      ],
+      "lookAt": [
+        0,
+        18,
+        2
+      ],
+      "fov": 53
+    },
+    {
+      "name": "curving-glass-and-crossover",
+      "position": [
+        -2,
+        4.7,
+        65
+      ],
+      "lookAt": [
+        7,
+        10,
+        -3
+      ],
+      "fov": 62
+    },
+    {
+      "name": "circular-roofs-and-observatory",
+      "position": [
+        62,
+        114,
+        74
+      ],
+      "lookAt": [
+        2,
+        22,
+        8
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    157.15999603271484,
+    68,
+    104.15999984741211
+  ],
+  "actualBounds": {
+    "min": [
+      -75.38999938964844,
+      0,
+      -45.2599983215332
+    ],
+    "max": [
+      81.7699966430664,
+      68,
+      58.900001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5904,
+    "vertices": 11392,
+    "materials": 5,
+    "bytes": 484216,
+    "sha256": "sha256:10d07337b4a609b14e45a2171ee167e2e9e0f6c0c5820d5971edf245a26d52d8"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "id": "titanium_la_portada",
+  "assetId": "molen.worldgen.structure.titanium_la_portada",
+  "title": "Titanium La Portada",
+  "category": "tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -70.60372,
+    "latitude": -33.41309
+  },
+  "visualBrief": "A slim blue-green glass tower with two bowed curtain walls, narrow silver service edges and a raised oval deck above the roof.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X follows the mapped southwest-to-northeast long axis through the two deck features. Local +Z faces the Vitacura street side.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Abraham Senerman L.",
+    "opening": 2010,
+    "architectHelipadHeightMeters": 191.9,
+    "architectAboveGradeFloorCount": 55,
+    "structuralTypicalFloorOverallLengthMeters": 61,
+    "structuralTypicalFloorCenterWidthMeters": 34,
+    "structuralTypicalFloorEndWidthMeters": 16,
+    "roofDeckOverallSizeMeters": [
+      45,
+      23
+    ],
+    "roofMarkingDiscs": 2,
+    "roofMarkingDiameterMeters": 12,
+    "buildingAddress": "Isidora Goyenechea 2800, Las Condes, Santiago"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://aslarquitectos.com/portfolio-item/edificio-titanium-la-portada/",
+    "https://msc-sahc.org/wp-content/uploads/2020/07/1-2012_boroschek-porto.pdf#page=105",
+    "https://catalogo.extension.cchc.cl/documentos/documentos/21232.pdf#page=6",
+    "https://www.dgac.gob.cl/transparencia/pdf5/HelipuertoTitanium.pdf#page=2",
+    "https://buildingclerkdataprod.s3.amazonaws.com/prod/proyectos/proyecto/ecee6ed8585953febc82f4efb9287adf7add5298.pdf#page=4",
+    "https://www.green-group.cl/detalle.php?a=titanium---la-portada&d=486&t=21",
+    "https://mapcarta.com/W40519640",
+    "https://mapcarta.com/W1242287634",
+    "https://mapcarta.com/W1242287635",
+    "https://mapcarta.com/es/N1175607074",
+    "https://whc.unesco.org/en/statesparties/cl/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -70.60372,
+      -33.41309
+    ],
+    "heading": 1.354,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W40519640",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the individually named office building W40519640. The similarly named W536754264 is surrounding site land use. The line between the two mapped rooftop features provides the draft body yaw. The La Portada de Vitacura transit stop confirms the street-facing side. Native review should check the oval footprint, glass orientation and ground contact."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/66/66j/titanium_la_portada/models/titanium-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.81,
+            "metallic": 0.02
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.36,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.2
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the glass tower and its immediate ground-floor arrival. It excludes neighborhood blocks and underground parking.",
+    "The typical floor and roof deck use published dimensions. The curvature, edge fins, panel joints and lobby are visual estimates. Counts differ between the architect’s overall storeys and the construction case study’s office floors."
+  ],
+  "qaCameras": [
+    {
+      "name": "sanhattan-overall",
+      "position": [
+        153,
+        126,
+        198
+      ],
+      "lookAt": [
+        0,
+        94,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "bowed-narrow-end",
+      "position": [
+        125,
+        76,
+        -45
+      ],
+      "lookAt": [
+        0,
+        96,
+        0
+      ],
+      "fov": 78
+    },
+    {
+      "name": "street-atrium",
+      "position": [
+        -31,
+        5,
+        34
+      ],
+      "lookAt": [
+        -5,
+        12,
+        3
+      ],
+      "fov": 63
+    },
+    {
+      "name": "raised-roof-deck",
+      "position": [
+        -46,
+        234,
+        52
+      ],
+      "lookAt": [
+        0.72,
+        186,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    65.4000015258789,
+    191.9149932861328,
+    41
+  ],
+  "actualBounds": {
+    "min": [
+      -32.70000076293945,
+      0,
+      -18.799999237060547
+    ],
+    "max": [
+      32.70000076293945,
+      191.9149932861328,
+      22.200000762939453
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 13350,
+    "vertices": 26300,
+    "materials": 4,
+    "bytes": 1109796,
+    "sha256": "sha256:4bf8b85638e18bb170301e1bcae6ebed53cffcb3903f1686d4e064572b75254e"
+  }
+}

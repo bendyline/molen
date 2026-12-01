@@ -1,0 +1,245 @@
+{
+  "id": "bangalore_international_centre",
+  "assetId": "molen.worldgen.structure.bangalore_international_centre",
+  "title": "Bangalore International Centre",
+  "category": "cultural-centre",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 77.6352903,
+    "latitude": 12.9666826
+  },
+  "visualBrief": "Three-storey exposed concrete portal, deeply set glass, open public terraces and a perforated brick café screen, topped by the cultural centre's solar canopy.",
+  "size": [
+    32.79999923706055,
+    20.08000037074089,
+    41.25
+  ],
+  "actualBounds": {
+    "min": [
+      -16.399999618530273,
+      -0.47999998927116394,
+      -23.450000762939453
+    ],
+    "max": [
+      16.399999618530273,
+      19.600000381469727,
+      17.799999237060547
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "architect": "Hundredhands",
+    "publishedProjectAreaSquareMeters": 4420,
+    "threeStoreyPortals": true
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.hundredhands.com/bic-1.html",
+    "https://bangaloreinternationalcentre.org/facilities/",
+    "https://www.archdaily.com/932463/bangalore-international-centre-hundredhands",
+    "https://www.fashionrevolution.org/?ecwd_venue=bangalore-international-centre",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      77.6352903,
+      12.9666826
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://bangaloreinternationalcentre.org/about/contact/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The venue point is supported by the published address. Absolute orientation, exact footprint correspondence, terrain contact and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The measured dimensions are unavailable. Exterior dimensions and terrace details follow the plan and published photo proportions.",
+    "Auditorium interior, the public park and adjacent lands are outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "domlur-oblique",
+      "position": [
+        44,
+        28,
+        61
+      ],
+      "lookAt": [
+        0,
+        8,
+        3
+      ],
+      "fov": 44
+    },
+    {
+      "name": "public-portal",
+      "position": [
+        3,
+        6.5,
+        49
+      ],
+      "lookAt": [
+        0,
+        8.5,
+        11
+      ],
+      "fov": 49
+    },
+    {
+      "name": "solar-terrace",
+      "position": [
+        47,
+        42,
+        -48
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/td/tdr/bangalore_international_centre/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.78
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "brick",
+        "roughness": 0.83
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.54,
+        "metallic": 0.25
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque blue-gray architectural glazing",
+        "roughness": 0.39
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.78
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.54,
+            "metallic": 0.25
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque blue-gray architectural glazing",
+            "roughness": 0.39
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.78
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.54,
+            "metallic": 0.25
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque blue-gray architectural glazing",
+            "roughness": 0.39
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3216,
+    "vertices": 6432,
+    "materials": 5,
+    "bytes": 273404,
+    "sha256": "sha256:2bd157b5ce85e09a53a3128de568cf0a3867e9ec3af856e30d8993778605220b"
+  }
+}

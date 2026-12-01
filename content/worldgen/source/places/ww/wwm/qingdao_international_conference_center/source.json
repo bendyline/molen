@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.qingdao_international_conference_center",
+  "kind": "static-structure",
+  "title": "Qingdao International Conference Center",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.qingdao_international_conference_center",
+        "output": "assets/places/ww/wwm/qingdao_international_conference_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:71374366987576322e40139bf11e9b13d78bd7d49680dd8cbb898eb010c79a76"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

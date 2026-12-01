@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bandra_worli_sea_link",
+  "kind": "static-structure",
+  "title": "Bandra–Worli Sea Link",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bandra_worli_sea_link",
+        "output": "assets/places/te/te7/bandra_worli_sea_link/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f231490d3c6e9fea6cde4a9e7d981ee3a42b596db6f05eb46e358e8e0ba76251"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bundle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/bridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "the_linq_las_vegas",
+  "assetId": "molen.worldgen.structure.the_linq_las_vegas",
+  "title": "The LINQ Hotel + Experience",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1706,
+    "latitude": 36.11835
+  },
+  "visualBrief": "Staggered cream guest wings with blue roof trim · Round glazed entry drum · Compact red-brick promenade storefront",
+  "size": [
+    73.80000305175781,
+    68,
+    151.0500030517578
+  ],
+  "actualBounds": {
+    "min": [
+      -36.900001525878906,
+      0,
+      -71.55000305175781
+    ],
+    "max": [
+      36.900001525878906,
+      68,
+      79.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://mapcarta.com/W115773426",
+    "https://www.wyndhamhotels.com/content/dam/property-assets/en-us/tq/usnv/las-vegas/51492/meetings/51492_linq_sales_kit.pdf",
+    "https://www.caesars.com/las-vegas/hotels/deals"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1706,
+      36.11835
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/the_linq_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        11.07000045776367,
+        3,
+        111.5
+      ],
+      "lookAt": [
+        0,
+        22,
+        3.9749984741210938
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 928,
+    "vertices": 1816,
+    "materials": 6,
+    "bytes": 80128,
+    "sha256": "sha256:17287ed5af985cd81cb5c72005c80b26df93105afc98d9a29383240aabd769c1"
+  }
+}

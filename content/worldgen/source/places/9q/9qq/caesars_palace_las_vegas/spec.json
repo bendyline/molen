@@ -1,0 +1,127 @@
+{
+  "id": "caesars_palace_las_vegas",
+  "assetId": "molen.worldgen.structure.caesars_palace_las_vegas",
+  "title": "Caesars Palace Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.175,
+    "latitude": 36.117778
+  },
+  "visualBrief": "Cream hotel tower ensemble with layered classical cornices · Broad, low oval Colosseum with stone belts and arched openings · Columned Roman entrance courts, fountain basin and rounded Forum Shops frontage",
+  "size": [
+    482.3999938964844,
+    132.60000610351562,
+    394.51849365234375
+  ],
+  "actualBounds": {
+    "min": [
+      -320.5,
+      0,
+      -236.11849975585938
+    ],
+    "max": [
+      161.89999389648438,
+      132.60000610351562,
+      158.39999389648438
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.skyscrapercenter.com/complex/581",
+    "https://www.openstreetmap.org/way/1176928048",
+    "https://www.openstreetmap.org/way/126267789",
+    "https://giecdn.blob.core.windows.net/fileuploads/upload/2025/07/07/caesars%20property%20map%20082924.pdf",
+    "https://en.wikipedia.org/wiki/Caesars_Palace",
+    "https://reisecenter-neuenstadt.de/hoteltipps/51/caesars-palace-las-vegas-usa/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.175,
+      36.117778
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/caesars_palace_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 1.5,
+        "prune": true
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        -152,
+        24,
+        180
+      ],
+      "lookAt": [
+        -129,
+        25,
+        39
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8405,
+    "vertices": 16643,
+    "materials": 6,
+    "bytes": 703700,
+    "sha256": "sha256:2e6615d1e6bde36e175072283959942a60ec029e342026de8a4703f92decee9c"
+  }
+}

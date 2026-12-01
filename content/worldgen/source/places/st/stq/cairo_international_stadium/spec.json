@@ -1,0 +1,191 @@
+{
+  "id": "cairo_international_stadium",
+  "assetId": "molen.worldgen.structure.cairo_international_stadium",
+  "title": "Cairo International Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.31219,
+    "latitude": 30.06906
+  },
+  "visualBrief": "Broad open oval of long tiered stands around a grass pitch and running track, with concrete rim and localized cover at the main stand.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "The model uses +Z along the long field axis. Its surveyed bearing and which end is +Z remain open."
+  },
+  "sourceFacts": {
+    "capacity": 75000,
+    "completed": 1960
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://cairo.gov.eg/en/culture/cairo-history/modern-landmarks/cairo-international-stadium/",
+    "https://arab-architecture.org/db/building/cairo-international-stadium",
+    "https://www.arabcont.com/magala/pdf/isuue-164.pdf#page=27",
+    "https://dailytrackpic.wordpress.com/2014/06/29/cairo-international-stadium-cairo-egypt/",
+    "https://mapcarta.com/W763170942",
+    "https://mapcarta.com/28168648/Map",
+    "https://whc.unesco.org/en/list/89/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      31.31219,
+      30.06906
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/24959847",
+    "sourceDocument": "site-reference.json",
+    "note": "The named stadium way is the draft anchor. An adjoining stadium way label [31.31212,30.06906] falls about 7 m west. Footprint and signed field axis need native confirmation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/st/stq/cairo_international_stadium/models/open-oval.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "slab": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "pale": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "cover": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.19,
+            "roughness": 0.67
+          },
+          "field": {
+            "localRef": "palette:#ffffff",
+            "name": "pitch and apron",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "seats": {
+            "localRef": "palette:#ffffff",
+            "name": "stadium terrace colors",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "track": {
+            "localRef": "palette:#ffffff",
+            "name": "blue running track",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.9
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "open-oval",
+      "position": [
+        168,
+        122,
+        217
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "track-and-main-stand",
+      "position": [
+        27,
+        37,
+        103
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 67
+    },
+    {
+      "name": "stadium-rim",
+      "position": [
+        160,
+        21,
+        -162
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    216.8000030517578,
+    45.45000076293945,
+    301.6000061035156
+  ],
+  "actualBounds": {
+    "min": [
+      -111,
+      0,
+      -150.8000030517578
+    ],
+    "max": [
+      105.80000305175781,
+      45.45000076293945,
+      150.8000030517578
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8452,
+    "vertices": 16718,
+    "materials": 6,
+    "bytes": 706764,
+    "sha256": "sha256:493e01f262d0f6f2587c9c1b132ce215aab3a8e17c897499d956b2b6efd14788"
+  }
+}

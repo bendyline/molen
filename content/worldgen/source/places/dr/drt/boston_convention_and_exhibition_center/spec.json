@@ -1,0 +1,318 @@
+{
+  "id": "boston_convention_and_exhibition_center",
+  "assetId": "molen.worldgen.structure.boston_convention_and_exhibition_center",
+  "title": "Thomas M. Menino Convention & Exhibition Center",
+  "wikidataId": "Q4947862",
+  "category": "landmark",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.04616,
+    "latitude": 42.34574
+  },
+  "visualBrief": [
+    "Lengthwise silver double-curved roof over wide exhibition halls",
+    "Low parallel reception and meeting-room wings",
+    "Raised front canopy over ribbed angled supports and a recessed glass entrance"
+  ],
+  "sourceFacts": {
+    "heightMeters": 37.5,
+    "heightEstimated": true,
+    "publishedLengthMeters": 610,
+    "typicalHallWidthMeters": 145.39,
+    "interiorRoofRangeMeters": [
+      23,
+      30
+    ],
+    "footprintWidthEstimatedMeters": 216.4
+  },
+  "actualBounds": {
+    "min": [
+      -108.75,
+      0,
+      -305
+    ],
+    "max": [
+      108.75,
+      37.5,
+      305
+    ]
+  },
+  "size": [
+    217.5,
+    37.5,
+    610
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://vinoly.com/works/boston-convention-exhibition-center/",
+    "https://s3.amazonaws.com/signatureboston/documents/MCEC_Floorplans_HORIZONTAL.pdf#page=1",
+    "https://s3.amazonaws.com/signatureboston/documents/BCEC_Spec-Sheet_2019.pdf#page=1",
+    "https://www.massconvention.com/about-us/contact-us/boston-convention-exhibition-center",
+    "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-26-1208-MCCA1-MCCA1-130298&external=true&parentUrl=bid",
+    "https://mapcarta.com/W94482797",
+    "https://www.findlatitudeandlongitude.com/l/Boston%2BConvention%2B%26%2BExhibition%2BCenter%2C%2B415%2C%2BSummer%2BStreet%2C%2BSouth%2BBoston%2BWaterfront%2C%2BBoston%2C%2BSuffolk%2BCounty%2C%2BMassachusetts%2C%2B02210/8833694/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -71.04616,
+      42.34574
+    ],
+    "heading": 2.473649496,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/94482797",
+    "note": "Architect and operator identify the north lobby and Summer Street approach. The named venue footprint center and separate north-side address point give a provisional northeast heading."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/drt/boston_convention_and_exhibition_center/models/convention.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.31,
+        "roughness": 0.57
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.16,
+        "roughness": 0.35
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_stainless",
+        "metallic": 0.33,
+        "roughness": 0.52
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.87
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.57
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.35
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.33,
+            "roughness": 0.52
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.57
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.35
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.33,
+            "roughness": 0.52
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.57
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.35
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.33,
+            "roughness": 0.52
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The architect's length is used. The top, overhang, upper entry deck clearances and peripheral wing width use exterior estimates.",
+    "Model covers the exhibition center only. Adjacent hotel, lower loading roads, Lawn on D and exterior streets are native setting.",
+    "Native footprint and plaza grade require in-world verification."
+  ],
+  "qaCameras": [
+    {
+      "name": "north-overview",
+      "position": [
+        444,
+        200,
+        521
+      ],
+      "lookAt": [
+        0,
+        18,
+        13
+      ],
+      "fov": 49
+    },
+    {
+      "name": "aerial-roof",
+      "position": [
+        -414,
+        583,
+        -408
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "summer-street-lobby",
+      "position": [
+        84,
+        15.3,
+        375
+      ],
+      "lookAt": [
+        0,
+        18,
+        284
+      ],
+      "fov": 58
+    },
+    {
+      "name": "roof-ribs",
+      "position": [
+        121,
+        71,
+        254
+      ],
+      "lookAt": [
+        44,
+        26,
+        183
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8072,
+    "vertices": 18952,
+    "materials": 5,
+    "bytes": 782364,
+    "sha256": "sha256:f89d75ef2a89d0e24c627ec803127f93a6d2169ef9cd1dc7067e622a747af258"
+  }
+}

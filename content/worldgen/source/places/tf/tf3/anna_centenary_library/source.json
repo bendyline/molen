@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anna_centenary_library",
+  "kind": "static-structure",
+  "title": "Anna Centenary Library",
+  "files": {
+    "definitions": [
+      "scene.json",
+      "spec.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anna_centenary_library",
+        "output": "assets/places/tf/tf3/anna_centenary_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce4aaf3d6d2088d49465b52341d187f8af4ef73ba36c9a1c2d70a705c1809a79"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/glass-library.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "site-reference.json",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json"
+    ]
+  }
+}

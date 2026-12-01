@@ -1,0 +1,112 @@
+{
+  "id": "excalibur_hotel_casino",
+  "assetId": "molen.worldgen.structure.excalibur_hotel_casino",
+  "title": "Excalibur Hotel & Casino",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.17556,
+    "latitude": 36.09889
+  },
+  "visualBrief": "White crenellated castle front · Alternating red and blue conical turrets · Pair of pale hotel wings behind",
+  "size": [
+    189.46500396728516,
+    76,
+    169.5
+  ],
+  "actualBounds": {
+    "min": [
+      -95.06500244140625,
+      0,
+      -95.4000015258789
+    ],
+    "max": [
+      94.4000015258789,
+      76,
+      74.0999984741211
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/Excalibur_Hotel_and_Casino",
+    "https://static.mgmresorts.com/content/dam/MGM/excalibur/hotel/excalibur-property-map.pdf",
+    "https://excalibur.mgmresorts.com/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.17556,
+      36.09889
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/excalibur_hotel_casino/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        82,
+        33,
+        180
+      ],
+      "lookAt": [
+        0,
+        25,
+        46
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3252,
+    "vertices": 6344,
+    "materials": 5,
+    "bytes": 270608,
+    "sha256": "sha256:2f6279885e62f16a88ae57184436a68437a05076533cf39e160dafe6109178f3"
+  }
+}

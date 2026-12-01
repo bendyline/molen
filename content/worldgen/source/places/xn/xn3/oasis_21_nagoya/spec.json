@@ -1,0 +1,231 @@
+{
+  "id": "oasis_21_nagoya",
+  "assetId": "molen.worldgen.structure.oasis_21_nagoya",
+  "title": "Oasis 21 – Spaceship-Aqua",
+  "category": "roofed public structure",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 136.90972,
+    "latitude": 35.17103
+  },
+  "visualBrief": "An elevated oval pool with a walkable glass rim and four thin angled columns shelters an open sunken plaza.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is the southern end of the 106 m long roof. Local +X points east toward the Aichi Arts Center.",
+    "origin": "Local Y 0 is the Galaxy Plaza floor and Y 8 is the adjacent park grade."
+  },
+  "sourceFacts": {
+    "roofPlanMeters": [
+      36,
+      106
+    ],
+    "heightAboveGradeMeters": 14,
+    "heightAbovePlazaMeters": 22,
+    "mainColumns": 4,
+    "roofGlazingPanels": 1089,
+    "waterDepthMetersRange": [
+      0.06,
+      0.1
+    ],
+    "completion": "2002-09"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/010/322/2024allmidorinonenpou.pdf#page=83",
+    "https://www.city.nagoya.jp/houdou/_res/projects/project_houdou/_page_/003/006/140/oasis21.pdf#page=1",
+    "https://www.sakaepark.co.jp/wbabyp/wp-content/themes/oasis/images/holding/regulation_20250917.pdf#page=3",
+    "https://www.obayashi.co.jp/works/detail/work_212.html",
+    "https://www.dellnerglass.co.uk/references/oasis-21/",
+    "https://mapcarta.com/W230302740",
+    "https://whc.unesco.org/en/statesparties/jp/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      136.90972,
+      35.17103
+    ],
+    "heading": 0,
+    "groundModelY": 8,
+    "terrainReference": {
+      "anchor": [
+        136.90972,
+        35.17103
+      ],
+      "modelHeight": 8,
+      "basis": "Nagoya gives the roof as about 22 m above Galaxy Plaza and 14 m above street grade. The draft uses the grade above the plaza around the mapped site."
+    },
+    "source": "https://mapcarta.com/W230302740",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap W230302740 identifies the Oasis 21 park and bus complex. Its center provides the provisional roof anchor. The municipal plan shows the elongated roof running north-south. The official section places Hisaya Odori and Central Park to the west and Aichi Arts Center to the east. The park-level terrain contact is local Y 8 above the plaza. Check the exact canopy center and terrain visibility of the sunken plaza in native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn3/oasis_21_nagoya/models/spaceship-aqua.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.48,
+            "metallic": 0.15
+          },
+          "floor": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.08,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.57
+            ],
+            "doubleSided": true
+          },
+          "water": {
+            "localRef": "palette:#ffffff",
+            "slot": "roof",
+            "roughness": 0.16,
+            "metallic": 0.02,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.67
+            ],
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the permanent canopy and immediate Galaxy Plaza. The surrounding bus terminal, underground shops and entire park are separate site context.",
+    "The 106 by 36 m canopy, four columns and level difference follow published sources. The plaza walls, planting and water ripples are stylized. The city began temporary renovation restrictions on the roof on November 4, 2026."
+  ],
+  "qaCameras": [
+    {
+      "name": "oval-and-water",
+      "position": [
+        55,
+        43,
+        73
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "north-south-plan",
+      "position": [
+        6,
+        112,
+        6
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "galaxy-plaza",
+      "position": [
+        7,
+        2.5,
+        28
+      ],
+      "lookAt": [
+        -1,
+        17,
+        -12
+      ],
+      "fov": 69
+    },
+    {
+      "name": "ground-and-supports",
+      "position": [
+        48,
+        12,
+        -28
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 65
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    65,
+    22,
+    126
+  ],
+  "actualBounds": {
+    "min": [
+      -32.5,
+      0,
+      -63
+    ],
+    "max": [
+      32.5,
+      22,
+      63
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4028,
+    "vertices": 9320,
+    "materials": 5,
+    "bytes": 386948,
+    "sha256": "sha256:69b680f01ffa08f8f9cbe1181ceb3b34df523484ff1fb2031c60db1fc09fbf5f"
+  }
+}

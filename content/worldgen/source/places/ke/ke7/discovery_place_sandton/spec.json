@@ -1,0 +1,197 @@
+{
+  "id": "discovery_place_sandton",
+  "assetId": "molen.worldgen.structure.discovery_place_sandton",
+  "title": "1 Discovery Place",
+  "category": "office",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.0531444,
+    "latitude": -26.1124722
+  },
+  "visualBrief": "Three broad curved office wings with silver vertical fins, two glazed atria and horizontal office-floor edges.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the Katherine Street approach roughly north."
+  },
+  "sourceFacts": {
+    "officeLevels": 9,
+    "wingCount": 3,
+    "atria": 2,
+    "completed": 2018
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.paragongroup.design/projects/1-discovery-place",
+    "https://www.saint-gobain-glass.com/discovery-south-africa",
+    "https://api.gbcsa.org.za/storage/uploads/5ed5e9efe0a51.pdf#page=1",
+    "https://pcma.org.za/wp-content/uploads/2018/01/Discovery_Health_Sandton-map.pdf#page=1",
+    "https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15515",
+    "https://whc.unesco.org/en/list/1676/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.0531444,
+      -26.1124722
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15515",
+    "sourceDocument": "site-reference.json",
+    "note": "The published Artefacts architectural inventory locates the headquarters. The property access drawing identifies the street boundaries and the north-facing Katherine Street frontage. Surveyed footprint and exact street alignment remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ke/ke7/discovery_place_sandton/models/discovery-atria.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "fins": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.26,
+            "roughness": 0.6
+          },
+          "floorline": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.16,
+            "roughness": 0.64
+          },
+          "podium": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "solar-control curtain wall",
+            "slot": "window",
+            "metallic": 0.17,
+            "roughness": 0.23
+          },
+          "garden": {
+            "localRef": "palette:#ffffff",
+            "name": "setback roof band planting",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.97
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "curved-office-frontage",
+      "position": [
+        138,
+        40,
+        175
+      ],
+      "lookAt": [
+        0,
+        17,
+        6
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-fins",
+      "position": [
+        34,
+        6,
+        90
+      ],
+      "lookAt": [
+        0,
+        17,
+        18
+      ],
+      "fov": 59
+    },
+    {
+      "name": "paired-atria",
+      "position": [
+        -107,
+        132,
+        -128
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    224.51575469970703,
+    40.52000045776367,
+    84.5191764831543
+  ],
+  "actualBounds": {
+    "min": [
+      -108.91829681396484,
+      0,
+      -45.41834259033203
+    ],
+    "max": [
+      115.59745788574219,
+      40.52000045776367,
+      39.100833892822266
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8508,
+    "vertices": 17196,
+    "materials": 6,
+    "bytes": 724768,
+    "sha256": "sha256:61a605dca4ead8d4cdff312ecbfa7e69f86583a9618bea33efbafbd5184d02b6"
+  }
+}

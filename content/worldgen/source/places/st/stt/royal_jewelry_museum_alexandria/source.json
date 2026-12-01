@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_jewelry_museum_alexandria",
+  "kind": "static-structure",
+  "title": "Royal Jewelry Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_jewelry_museum_alexandria",
+        "output": "assets/places/st/stt/royal_jewelry_museum_alexandria/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01836698e209be867ee98dfe090d93750de7e6477d27b341d29aee6c8fbbc987"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/royal-jewelry-museum.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

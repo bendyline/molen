@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.irina_viner_gymnastics_palace",
+  "kind": "static-structure",
+  "title": "Irina Viner-Usmanova Gymnastics Palace",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.irina_viner_gymnastics_palace",
+        "output": "assets/places/uc/ucf/irina_viner_gymnastics_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7c223fa8d065ffac98dae0c19676580063920f088b234c8e564c6a879891e41"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

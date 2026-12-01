@@ -1,0 +1,195 @@
+{
+  "id": "lyallpur_museum",
+  "assetId": "molen.worldgen.structure.lyallpur_museum",
+  "title": "Lyallpur Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.0837,
+    "latitude": 31.42186
+  },
+  "visualBrief": "Low symmetrical brick museum front, deep central arched doorway, recessed flanking bays and small pale roof cupolas.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces approximately north toward the District Council across University Road."
+  },
+  "sourceFacts": {
+    "documentedEntranceCount": 1
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://doam.gov.pk/public/heritage-sites/790",
+    "https://stdc.gos.pk/wp-content/uploads/2025/03/ICAHN_005.pdf#page=17",
+    "https://urbanunit.gov.pk/Download/publications/Files/17/2023/Faisalabad%20Regional%20Development%20Plan%20-%20Archaeology%20%26%20Cultural%20Heritage%20Sector_compressed.pdf#page=22",
+    "https://www.thenews.com.pk/print/1223882-two-day-international-lyallpur-history-conference-kicks-off-today",
+    "https://mapcarta.com/N5254067419",
+    "https://mapcarta.com/N5254067628",
+    "https://whc.unesco.org/en/statesparties/pk/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      73.0837,
+      31.42186
+    ],
+    "heading": -3.042,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/5254067628",
+    "sourceDocument": "site-reference.json",
+    "note": "The separately named museum and district council points identify the opposite facades described by national heritage documentation. The council point lies roughly 115 m north and 11 m west of the museum and gives a draft approach direction. The nearby Allama Iqbal Library is a separate building."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tte/lyallpur_museum/models/brick-wings-and-arched-entry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.32,
+            "roughness": 0.58
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "set-back gallery windows and transoms",
+            "slot": "window",
+            "metallic": 0.082,
+            "roughness": 0.47
+          },
+          "door": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed dark timber entrance",
+            "slot": "door",
+            "metallic": 0,
+            "roughness": 0.76
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "symmetrical-lyallpur-front",
+      "position": [
+        39,
+        17,
+        57
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "central-arch-and-cupolas",
+      "position": [
+        6,
+        4,
+        32
+      ],
+      "lookAt": [
+        0,
+        9,
+        10
+      ],
+      "fov": 51
+    },
+    {
+      "name": "low-museum-wings",
+      "position": [
+        -50,
+        45,
+        -58
+      ],
+      "lookAt": [
+        0,
+        7,
+        3
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    51.599998474121094,
+    13.649999618530273,
+    34.85999870300293
+  ],
+  "actualBounds": {
+    "min": [
+      -25.799999237060547,
+      0,
+      -16.899999618530273
+    ],
+    "max": [
+      25.799999237060547,
+      13.649999618530273,
+      17.959999084472656
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3440,
+    "vertices": 7028,
+    "materials": 6,
+    "bytes": 297920,
+    "sha256": "sha256:3ba87aef9174e7f047f8cf14d15c009d9705c5e4fe1914f7bb20c8c4cb1371ef"
+  }
+}

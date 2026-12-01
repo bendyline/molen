@@ -1,0 +1,202 @@
+{
+  "id": "xian_olympic_sports_center_stadium",
+  "assetId": "molen.worldgen.structure.xian_olympic_sports_center_stadium",
+  "title": "Xi’an Olympic Sports Center Main Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 109.02095,
+    "latitude": 34.37783
+  },
+  "visualBrief": "Outdoor oval bowl with 28 rising white pomegranate petals, an open track and a broad raised perimeter terrace.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is one end of the track oval. The signed access and track direction remain open."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 58.3,
+    "reportedOuterDiameterMeters": 334,
+    "roofPanels": 28,
+    "roofPanelTypes": 7,
+    "announcedSeats": 60000,
+    "completed": 2020
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://en.xa.gov.cn/MediaCenter/News/1691691394114637826.html",
+    "https://2bmep.cscec.com/xwzx_new_41667/gsyw/202007/3131665.html",
+    "https://www.cscec.com/xwzx_new/nbmt_new/zgjzxw/202109/P020210915837895778685.pdf#page=1",
+    "https://mapcarta.com/W753549036",
+    "https://mapcarta.com/W979831217",
+    "https://whc.unesco.org/en/list/1442/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      109.02095,
+      34.37783
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/979831217",
+    "sourceDocument": "site-reference.json",
+    "note": "The named stadium way matches the main outdoor National Games stadium. The separately mapped sports hall about 270 m west (way/753549036) and neighboring aquatics building are distinct. Site and model are separate from the Fengdong football center across Xi’an."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wq/wqj/xian_olympic_sports_center_stadium/models/pomegranate-petals.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.34,
+            "roughness": 0.58
+          },
+          "lip": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.27,
+            "roughness": 0.62
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "field": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.96
+          },
+          "seat": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.04,
+            "roughness": 0.8
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Olympic stadium entry glazing",
+            "slot": "window",
+            "metallic": 0.18,
+            "roughness": 0.3
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "pomegranate-profile",
+      "position": [
+        224,
+        159,
+        256
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "petal-and-terrace",
+      "position": [
+        71,
+        10,
+        214
+      ],
+      "lookAt": [
+        0,
+        27,
+        77
+      ],
+      "fov": 59
+    },
+    {
+      "name": "open-oval",
+      "position": [
+        -194,
+        209,
+        -174
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    313.86228942871094,
+    58.29999923706055,
+    332.37567138671875
+  ],
+  "actualBounds": {
+    "min": [
+      -156.86228942871094,
+      0,
+      -166.18783569335938
+    ],
+    "max": [
+      157,
+      58.29999923706055,
+      166.18783569335938
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 15530,
+    "vertices": 31060,
+    "materials": 6,
+    "bytes": 1308268,
+    "sha256": "sha256:d7320034389849165445224b42d1ced23109c29683135fc707b2c880539584a5"
+  }
+}

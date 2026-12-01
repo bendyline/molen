@@ -1,0 +1,281 @@
+{
+  "id": "taipei_dome",
+  "assetId": "molen.worldgen.structure.taipei_dome",
+  "title": "Taipei Dome",
+  "wikidataId": "Q858333",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.55958,
+    "latitude": 25.04239
+  },
+  "visualBrief": "A low, elongated titanium shell curves down to a glazed stadium concourse, with a continuous silver roof and recessed public doors under the rim.",
+  "sourceFacts": {
+    "heightMeters": 64,
+    "publishedArenaSeats": 40000,
+    "publishedDomeSurfaceSquareMeters": 55000,
+    "builtFootprintChordMeters": 225,
+    "openingYear": 2023
+  },
+  "actualBounds": {
+    "min": [
+      -108.04057312011719,
+      0,
+      -79.23123931884766
+    ],
+    "max": [
+      114.92083740234375,
+      64,
+      84.28593444824219
+    ]
+  },
+  "size": [
+    222.96141052246094,
+    64,
+    163.51717376708984
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Zhongxiao East Road side of the dome",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://populous.com/article/taipei-dome-opens-as-asias-new-landmark-baseball-arena",
+    "https://www.archasia.asia/en/projects/taipeidome",
+    "https://www-ws.gov.taipei/001/Upload/public/Attachment/5416162291.pdf#page=3",
+    "https://opentaipei.org/house/2025TaipeiDome",
+    "https://www.farglorydome.com.tw/park-detail/map/",
+    "https://www.openstreetmap.org/way/442195153",
+    "https://whc.unesco.org/en/list/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.55958,
+      25.04239
+    ],
+    "heading": 0.10025690141397349,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/442195153",
+    "note": "OpenStreetMap way 442195153 establishes the stadium outline. The west/east endpoint chord from node 12078626837 to 12078626874 fixes local +X. Local +Z points toward Zhongxiao East Road at 174.26 degrees compass, independently signed by the underground public passage attached to mapped node 11372677901 on the southeast frontage."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsq/taipei_dome/models/taipei-dome.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "shell": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.68,
+        "metallic": 0.28
+      },
+      "edge": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7,
+        "metallic": 0.17
+      },
+      "plaza": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.24,
+        "metallic": 0.19
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.68,
+            "metallic": 0.28
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.17
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.19
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.68,
+            "metallic": 0.28
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.17
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.19
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.68,
+            "metallic": 0.28
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.17
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.19
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The city records a 64 m building above grade. The model uses the roughly 225 m mapped stadium outline chord for its length and original freeform roof panels. Exact roof offsets and edge conditions are estimates.",
+    "The model represents the visible standalone stadium, including the entrance apron. The surrounding independently mapped retail, hotel and office buildings and playing field are outside the recipe.",
+    "Horizontal fit follows the public stadium outline. Entrance grade, podium overlaps and underground connections need native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "zhongxiao-arrival",
+      "position": [
+        171,
+        89,
+        235
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "titanium-shell",
+      "position": [
+        -81,
+        183,
+        149
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "opposite-concourse",
+      "position": [
+        -130,
+        78,
+        -215
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "lower-entrance-rim",
+      "position": [
+        34,
+        6.3,
+        111
+      ],
+      "lookAt": [
+        2,
+        12,
+        75
+      ],
+      "fov": 66
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 16336,
+    "vertices": 37572,
+    "materials": 4,
+    "bytes": 1551440,
+    "sha256": "sha256:d189bca3c2b4da69e75bfee31fa98a5dd714bb7d9b89cbbf44711c695c5c7016"
+  }
+}

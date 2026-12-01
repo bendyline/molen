@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.al_nilin_mosque",
+  "kind": "static-structure",
+  "title": "Al-Nilin Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.al_nilin_mosque",
+        "output": "assets/places/sd/sdz/al_nilin_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3398d43693f982cdc9e520465f32824bfb8993a1ce42703c85fbeb9b0ad20ded"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/two-niles-dome.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

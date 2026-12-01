@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.river_niger_bridge_onitsha",
+  "kind": "static-structure",
+  "title": "River Niger Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.river_niger_bridge_onitsha",
+        "output": "assets/places/s1/s1h/river_niger_bridge_onitsha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:663f6b43f73db9104f9d54aa591a9dd0c04bdb23f193bb6015ded42f9511226b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/river-niger-bridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "id": "estadio_11_de_novembro_luanda",
+  "assetId": "molen.worldgen.structure.estadio_11_de_novembro_luanda",
+  "title": "Estádio 11 de Novembro",
+  "wikidataId": "Q1370665",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.28353,
+    "latitude": -8.96991
+  },
+  "visualBrief": "Wide oval concrete bowl and open football pitch with red athletics track, independent curved silver canopy sectors and alternating red and yellow façade panels.",
+  "sourceFacts": {
+    "heightMeters": 31.8,
+    "heightBasis": "Reconstructed roof envelope",
+    "pitchMeters": [
+      105,
+      68
+    ],
+    "publishedCapacityRange": [
+      48500,
+      50000
+    ],
+    "inaugurated": 2009
+  },
+  "actualBounds": {
+    "min": [
+      -129.8619384765625,
+      0,
+      -94.59453582763672
+    ],
+    "max": [
+      129.8619384765625,
+      31.797866821289062,
+      102.41999816894531
+    ]
+  },
+  "size": [
+    259.723876953125,
+    31.797866821289062,
+    197.01453399658203
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://estadiosdb.com/estadios/ang/estadio_11_de_novembro",
+    "https://petroatletico.co.ao/noticia/1930",
+    "https://commons.wikimedia.org/wiki/File:Estadio-11Nov-Luanda_02_de-Leste-Entrada_LWS-2011-08-NC_0990.jpg",
+    "https://mitrelli.com/pt/project/rehabilitation-of-11-de-novembro-national-stadium/",
+    "https://bancadadesporto.com/estadios/estadio-11-de-novembro/",
+    "https://www.openstreetmap.org/way/150587643"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      13.28353,
+      -8.96991
+    ],
+    "heading": 1.593447605935293,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/150587643",
+    "note": "The named main venue way supplies the center. The eastern photographer point and westward camera bearing support the signed easterly +Z. Captions on the present Commons page conflict with the camera coordinates and file history."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kq/kq3/estadio_11_de_novembro_luanda/models/novembro.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.27,
+        "roughness": 0.61
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "metal_stainless",
+        "metallic": 0.31,
+        "roughness": 0.61
+      },
+      "surface": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.84
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.61
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.31,
+            "roughness": 0.61
+          },
+          "surface": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.61
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.31,
+            "roughness": 0.61
+          },
+          "surface": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.61
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.31,
+            "roughness": 0.61
+          },
+          "surface": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 105 m by 68 m pitch governs scale. Bowl outline, canopy sizes, stand tiers, facade patterns and roof height are reconstructed from published photographs.",
+    "The model represents the main stadium and immediate entrance. The nearby Luanda Multisports Pavilion, buildings, access roads and sponsor names are outside scope.",
+    "The main stadium and photographed east approach establish a draft. Native roof bearings, ground elevation and footprint remain unverified."
+  ],
+  "qaCameras": [
+    {
+      "name": "segmented-roofs",
+      "position": [
+        186,
+        164,
+        262
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "open-pitch",
+      "position": [
+        -141,
+        216,
+        -163
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "colored-panels",
+      "position": [
+        128,
+        13,
+        172
+      ],
+      "lookAt": [
+        40,
+        15,
+        70
+      ],
+      "fov": 52
+    },
+    {
+      "name": "canopy-structure",
+      "position": [
+        -110,
+        49,
+        130
+      ],
+      "lookAt": [
+        -55,
+        18,
+        24
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8792,
+    "vertices": 17488,
+    "materials": 5,
+    "bytes": 738344,
+    "sha256": "sha256:610f14e4a8941fa02489dbcde49c01bceb98350bdc2e3c9c365f79a9928aebdf"
+  }
+}

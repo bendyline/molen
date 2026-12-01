@@ -1,0 +1,240 @@
+{
+  "id": "yangon_secretariat",
+  "assetId": "molen.worldgen.structure.yangon_secretariat",
+  "title": "The Secretariat Yangon",
+  "category": "civic-complex",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 96.16584225,
+    "latitude": 16.77546195
+  },
+  "visualBrief": "U-shaped warm red brick complex around a courtyard with sandstone bands, arcaded galleries and steep roofed end towers.",
+  "size": [
+    148.86573791503906,
+    32.858240604400635,
+    175.67959594726562
+  ],
+  "actualBounds": {
+    "min": [
+      -74.88033294677734,
+      -5.658239841461182,
+      -84.88959503173828
+    ],
+    "max": [
+      73.98540496826172,
+      27.200000762939453,
+      90.79000091552734
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z along the original connected south-facing historic Maha Bandula elevation axis",
+    "origin": "Mapped U-plan center at absolute elevation 16.45 m, with a sampled grade transition below the roofline"
+  },
+  "sourceFacts": [
+    "Operator identifies the large Henry Hoyne-Fox Victorian complex and documents restored ground-floor courtyard porticoes. Cornell historic survey identifies connected three red-brick wings and corner towers.",
+    "The main historic south center has lost its historic dome. No pre-earthquake dome or lost turrets are reconstructed."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://thesecretariatyangon.com/secretariat-yangon/",
+    "https://thesecretariatyangon.com/leasing/",
+    "https://thesecretariatyangon.com/visitors-info/",
+    "https://ecommons.cornell.edu/bitstream/handle/1813/103481/WORTH_cornell_0058O_11086.pdf?sequence=1#page=73",
+    "https://mapcarta.com/W264732913",
+    "https://whc.unesco.org/en/statesparties/mm/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      96.16584225,
+      16.77546195
+    ],
+    "heading": -0.041976,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W264732913",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The signed September 2026 Ministers’ Building outline and retained PMTiles geometry establish the connected U-footprint. The courtyard remains open and the historic south face retains its signed heading. A sampled grade skirt ties the original composite elevation to the native site."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Current phased restoration and roof ornament, widths and internal wing subdivisions are visual approximations.",
+    "Only the connected three-wing block is modeled. Detached northern premises and gardens are excluded. The court remains open."
+  ],
+  "qaCameras": [
+    {
+      "name": "three-redbrick-wings",
+      "position": [
+        161,
+        103,
+        -166
+      ],
+      "lookAt": [
+        0,
+        7,
+        -4
+      ],
+      "fov": 47
+    },
+    {
+      "name": "historic-south-portico",
+      "position": [
+        18,
+        8,
+        105
+      ],
+      "lookAt": [
+        0,
+        12,
+        43
+      ],
+      "fov": 47
+    },
+    {
+      "name": "east-courtyard-gallery",
+      "position": [
+        -70,
+        37,
+        -70
+      ],
+      "lookAt": [
+        40,
+        7,
+        4
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w4/w4u/yangon_secretariat/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.89
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.67
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.81
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#62685f",
+        "name": "Recoated historic sash and gallery recess",
+        "roughness": 0.78
+      },
+      "skylight": {
+        "slot": "window",
+        "localRef": "palette:#929f96",
+        "name": "Shallow modern rooflight",
+        "roughness": 0.43
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.67
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.81
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#62685f",
+            "name": "Recoated historic sash and gallery recess",
+            "roughness": 0.78
+          },
+          "skylight": {
+            "slot": "window",
+            "localRef": "palette:#929f96",
+            "name": "Shallow modern rooflight",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.67
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.81
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#62685f",
+            "name": "Recoated historic sash and gallery recess",
+            "roughness": 0.78
+          },
+          "skylight": {
+            "slot": "window",
+            "localRef": "palette:#929f96",
+            "name": "Shallow modern rooflight",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 16096,
+    "vertices": 28656,
+    "materials": 5,
+    "bytes": 1227956,
+    "sha256": "sha256:021f2430fcbd677e2a50a8c426a8044a8f962da77299c9c3ac35c2dd1e072128"
+  }
+}

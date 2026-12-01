@@ -1,0 +1,191 @@
+{
+  "id": "surat_science_centre",
+  "assetId": "molen.worldgen.structure.surat_science_centre",
+  "title": "Surat Science Centre",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 72.79565,
+    "latitude": 21.16976
+  },
+  "visualBrief": "Low flat-roofed museum complex with pale structural frames, a wide blue-green glazed frontage, orange stair and plaza, and a planetarium within the complex.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces nearly north, slightly west, toward the district's published directions point on City Light Road."
+  },
+  "sourceFacts": {
+    "projectionDomeDiameterMeters": 16.3,
+    "planetariumSeats": 140
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://hcp.co.in/architecture/61",
+    "https://surat.nic.in/tourist-place/science-centre/",
+    "https://www.google.com/maps/dir/21.1702,72.7956",
+    "https://gil.gujarat.gov.in/tendercms/TenderDocs/202534154057848.pdf#page=10",
+    "https://www.suratmunicipal.gov.in/Services/PlanetariumHome",
+    "https://fddb.org/venues/science-centre",
+    "https://www.safarcabby.com/surat/taxi-services-near-science-centre-surat-surat-gujarat",
+    "https://in.geoview.info/surat_science_center%2C20563382159w",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      72.79565,
+      21.16976
+    ],
+    "heading": -3.035,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/563382159",
+    "sourceDocument": "site-reference.json",
+    "note": "Named OSM way center agrees within about 9 m with the Gujarat department coordinate for the City Light science center. The district visitor directions are about 49 m north and 5 m west of the mapped center, giving draft approach direction. Building edges, plaza limits and native grade remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/te/teg/surat_science_centre/models/city-light-glass-court.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "footing": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.79
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.44,
+            "roughness": 0.56
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "reflective green-blue courtyard glazing",
+            "slot": "window",
+            "metallic": 0.38,
+            "roughness": 0.28
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "city-light-glazed-front",
+      "position": [
+        92,
+        38,
+        108
+      ],
+      "lookAt": [
+        0,
+        10,
+        7
+      ],
+      "fov": 48
+    },
+    {
+      "name": "forecourt-and-orange-stair",
+      "position": [
+        8,
+        6,
+        62
+      ],
+      "lookAt": [
+        0,
+        11,
+        16
+      ],
+      "fov": 57
+    },
+    {
+      "name": "low-museum-wings",
+      "position": [
+        -106,
+        84,
+        -103
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    125.20000076293945,
+    22.540000915527344,
+    83
+  ],
+  "actualBounds": {
+    "min": [
+      -63.5,
+      0,
+      -42
+    ],
+    "max": [
+      61.70000076293945,
+      22.540000915527344,
+      41
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2742,
+    "vertices": 5484,
+    "materials": 5,
+    "bytes": 233552,
+    "sha256": "sha256:5f668485098cc23c896ed3a5b3e391fd0f6c1111348e92a8b23f2761807300dc"
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "id": "vietnam_national_convention_center",
+  "assetId": "molen.worldgen.structure.vietnam_national_convention_center",
+  "title": "Vietnam National Convention Center",
+  "category": "convention center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.78704,
+    "latitude": 21.00647
+  },
+  "visualBrief": "A long, silver wave rises above glazed conference halls and a formal entrance plaza flanked by reflecting pools.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the southeastern water plaza and main approach from Thăng Long Avenue.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architects": "Meinhard von Gerkan and Nikolaus Goetze, gmp with INROS LACKNER and VNCC",
+    "completed": 2006,
+    "publishedLengthMeters": 220,
+    "publishedWidthMeters": 150,
+    "publishedHeightMeters": 55,
+    "publishedHallCapacity": 3500,
+    "areaSquareMetersApprox": 60000
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.gmp.de/en/projects/490/national-conference-center-ncc",
+    "https://inros-lackner.com/en/projects/complex-buildings/event-buildings-and-museums/national-convention-center-hanoi",
+    "https://ncc.gov.vn/introduce",
+    "https://vncc.vn/wp-content/uploads/2025/03/01.-VNCC-Presentation-VNCC-VN-2025.pdf#page=16",
+    "https://cityguide.vn/en/hanoi/places/trung-tam-hoi-nghi-quoc-gia",
+    "https://mapcarta.com/W208251764",
+    "https://whc.unesco.org/en/list/1328/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      105.78704,
+      21.00647
+    ],
+    "heading": 0.67,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W208251764",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap W208251764 identifies the exact convention building rather than the much larger convention precinct. The working 0.670 radian heading follows the line from the named building center to the published Gate 1 location. Confirm the roof, arrival axis, pool geometry and grade independently against the live scene."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w7/w7e/vietnam_national_convention_center/models/wave-convention-center.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.55,
+            "metallic": 0.19
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.59,
+            "metallic": 0.16
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.14
+          },
+          "pool": {
+            "localRef": "palette:#dcfbf6",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the main hall, wave canopy, entry stairs and illustrative reflecting pools. The full convention-campus park, independent expo halls and approach infrastructure are separate.",
+    "The engineer’s 220 by 150 m overall dimensions govern the roof. Transition curves, roof seams and each planting or basin control are visual estimates pending native fit."
+  ],
+  "qaCameras": [
+    {
+      "name": "water-plaza-arrival",
+      "position": [
+        115,
+        63,
+        260
+      ],
+      "lookAt": [
+        0,
+        18,
+        27
+      ],
+      "fov": 51
+    },
+    {
+      "name": "wave-and-glazed-front",
+      "position": [
+        -170,
+        33,
+        111
+      ],
+      "lookAt": [
+        1,
+        22,
+        5
+      ],
+      "fov": 56
+    },
+    {
+      "name": "high-roof-crest",
+      "position": [
+        69,
+        167,
+        -113
+      ],
+      "lookAt": [
+        0,
+        26,
+        -8
+      ],
+      "fov": 54
+    },
+    {
+      "name": "deep-overhang-and-colonnade",
+      "position": [
+        19,
+        6.7,
+        102
+      ],
+      "lookAt": [
+        -6,
+        16,
+        58
+      ],
+      "fov": 68
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    220,
+    54.976463317871094,
+    221.41583251953125
+  ],
+  "actualBounds": {
+    "min": [
+      -110,
+      0,
+      -75
+    ],
+    "max": [
+      110,
+      54.976463317871094,
+      146.41583251953125
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6822,
+    "vertices": 13508,
+    "materials": 6,
+    "bytes": 571748,
+    "sha256": "sha256:5999e36a7da16bb7e6e8c1f69038c10f296955941d2562c349a16666d120a929"
+  }
+}

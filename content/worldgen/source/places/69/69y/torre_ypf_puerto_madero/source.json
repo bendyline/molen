@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.torre_ypf_puerto_madero",
+  "kind": "static-structure",
+  "title": "Torre YPF",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "models/fit-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.torre_ypf_puerto_madero",
+        "output": "assets/places/69/69y/torre_ypf_puerto_madero/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8c828b2eed0f2a5bb38de03dabcb78059ef7f2afd6217a70229f61c444ceadf9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/ypf-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

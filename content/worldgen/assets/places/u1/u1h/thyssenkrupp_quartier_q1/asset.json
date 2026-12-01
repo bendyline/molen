@@ -1,0 +1,179 @@
+{
+  "format": "molen/asset@1",
+  "id": "molen.worldgen.structure.thyssenkrupp_quartier_q1",
+  "kind": "model",
+  "files": {
+    "main": "model.glb",
+    "variants": {
+      "district": "model.district.glb",
+      "street": "model.street.glb",
+      "closeup": "model.closeup.glb",
+      "skyline": "model.skyline.glb"
+    }
+  },
+  "hash": "sha256:11777501920c6ccd371ed124dbc460d2650cc2def224b723b9fbcee74aef32cb",
+  "sourceHash": "sha256:2970cba324b262c163265af2904d8e0eacd659d3cedc6d23f3eef4f7c707dc28",
+  "bounds": {
+    "aabb": {
+      "min": [
+        -26,
+        0,
+        -26
+      ],
+      "max": [
+        26,
+        50,
+        27
+      ]
+    },
+    "sphere": {
+      "center": [
+        0,
+        25,
+        0.5
+      ],
+      "radius": 44.7577
+    }
+  },
+  "stats": {
+    "triangles": 12676,
+    "vertices": 25352,
+    "meshes": 1,
+    "primitives": 4,
+    "materials": 4,
+    "textures": 0,
+    "animations": 0,
+    "sizeBytes": 1067144
+  },
+  "nodes": [
+    {
+      "name": "worldgen",
+      "triangles": 12676
+    }
+  ],
+  "nodesTruncated": false,
+  "animations": [],
+  "materials": [
+    {
+      "name": "metal_painted",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "membrane",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "concrete_plain",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "local-architectural-surface",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "BLEND"
+    }
+  ],
+  "collision": {
+    "hulls": [
+      {
+        "node": "worldgen",
+        "points": [
+          -26,
+          0,
+          -26,
+          -26,
+          0,
+          27,
+          -26,
+          50,
+          -26,
+          -26,
+          50,
+          27,
+          26,
+          0,
+          -26,
+          26,
+          0,
+          27,
+          26,
+          50,
+          -26,
+          26,
+          50,
+          27
+        ]
+      }
+    ]
+  },
+  "extensionsUsed": [],
+  "runtimeLods": {
+    "recipe": 1,
+    "recipeHash": "sha256:7ffb173b8be75376d613774d56f29b27318d57aec5b33b408ba8f109e7122352",
+    "masterHash": "sha256:11777501920c6ccd371ed124dbc460d2650cc2def224b723b9fbcee74aef32cb",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:4faafe45fd3512c2cc2d0ad118066e4caf2eb14b01e35bdcd791d85f73d56156",
+        "bytes": 62180,
+        "gzipBytes": 9083,
+        "triangles": 780,
+        "cpuBytes": 60840,
+        "gpuBytes": 60840,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:bd3b2dadccdf38d318da820879f7e236c5358d59f8ef356e5e336cd6b93a3d63",
+        "bytes": 281700,
+        "gzipBytes": 47856,
+        "triangles": 3552,
+        "cpuBytes": 276840,
+        "gpuBytes": 276840,
+        "errorMeters": 3,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:cc646f00a8b9146a64f673ef6d036c25a6e27772ea773a2f24e8f164408862f4",
+        "bytes": 1067388,
+        "gzipBytes": 192923,
+        "triangles": 12676,
+        "cpuBytes": 1064784,
+        "gpuBytes": 1064784,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:cc646f00a8b9146a64f673ef6d036c25a6e27772ea773a2f24e8f164408862f4",
+        "bytes": 1067388,
+        "gzipBytes": 192923,
+        "triangles": 12676,
+        "cpuBytes": 1064784,
+        "gpuBytes": 1064784,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_leonardo_sandton",
+  "kind": "static-structure",
+  "title": "The Leonardo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_leonardo_sandton",
+        "output": "assets/places/ke/ke7/the_leonardo_sandton/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:83d4546e61ca4deb0fb05a32f1300229de1f1d6cde034d9e9a6b34f189093f70"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/stepped-leonardo.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "id": "nakanoshima_museum_of_art",
+  "assetId": "molen.worldgen.structure.nakanoshima_museum_of_art",
+  "title": "Nakanoshima Museum of Art",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.49127,
+    "latitude": 34.69244
+  },
+  "visualBrief": "Matte-black gallery box over recessed glass and a pedestrian passage, with an L-shaped façade opening and broad entry steps.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z points toward the south passage and the museum district."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 26.4,
+    "squareWidthMeters": 63,
+    "opened": 2022
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://nakka-art.jp/en/about-en/architecture/",
+    "https://nakka-art.jp/en/visit-en/facility/",
+    "https://nakka-art.jp/wp10/wp-content/uploads/2022/04/unique_venues.pdf#page=1",
+    "https://data.shinkenchiku.online/en/projects/articles/SK_2022_01_112-0",
+    "https://jia-award.jia.or.jp/kenchikusen/2022/grand-prize/845/",
+    "https://mapcarta.com/W231449189",
+    "https://mapcarta.com/W343837388",
+    "https://whc.unesco.org/en/statesparties/jp/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      135.49127,
+      34.69244
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/343837388",
+    "sourceDocument": "site-reference.json",
+    "note": "The named Endo museum site way at 4-3-1 Nakanoshima supplies the draft point. The venue plan documents the north-south passage. Its draft south face looks toward the separate National Museum of Art and Science Museum sites. Exact building polygon, facade angles and shared paths remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn0/nakanoshima_museum_of_art/models/black-passage.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "cladding": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.16,
+            "roughness": 0.85
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.27,
+            "roughness": 0.6
+          },
+          "floor": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "deep passage glass",
+            "slot": "window",
+            "metallic": 0.17,
+            "roughness": 0.23
+          },
+          "garden": {
+            "localRef": "palette:#ffffff",
+            "name": "museum lawn",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.99
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "black-box-and-approach",
+      "position": [
+        72,
+        32,
+        89
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "through-the-passage",
+      "position": [
+        6,
+        3.5,
+        53
+      ],
+      "lookAt": [
+        1,
+        9,
+        9
+      ],
+      "fov": 60
+    },
+    {
+      "name": "north-window-and-roof",
+      "position": [
+        -70,
+        62,
+        -74
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    65.20000076293945,
+    26.399999618530273,
+    78.47243118286133
+  ],
+  "actualBounds": {
+    "min": [
+      -33.70000076293945,
+      0,
+      -34.68000030517578
+    ],
+    "max": [
+      31.5,
+      26.399999618530273,
+      43.79243087768555
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4162,
+    "vertices": 8324,
+    "materials": 6,
+    "bytes": 353180,
+    "sha256": "sha256:eef7e16f190a2e8f57c66377390590e7f90b8c3609025d60546d5ca14707dc66"
+  }
+}

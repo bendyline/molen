@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_century_global_center_chengdu",
+  "kind": "static-structure",
+  "title": "New Century Global Center",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_century_global_center_chengdu",
+        "output": "assets/places/wm/wm3/new_century_global_center_chengdu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb2b1d54cf066cd35817d9b5d2636c48bca47e420d1634c853b0244ce1dd6213"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

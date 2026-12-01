@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guangzhou_circle",
+  "kind": "static-structure",
+  "title": "Guangzhou Circle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guangzhou_circle",
+        "output": "assets/places/ws/ws0/guangzhou_circle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:772e3784dc1cb08197fbb4259ffbe8d58d767c1da6de7667f0da077321462485"
+      }
+    ],
+    "generators": [
+      {
+        "id": "guangzhou-circle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/guangzhou-circle.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json",
+      "draft-placement-evidence.json"
+    ]
+  }
+}

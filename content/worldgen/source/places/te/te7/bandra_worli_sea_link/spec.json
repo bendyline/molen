@@ -1,0 +1,239 @@
+{
+  "id": "bandra_worli_sea_link",
+  "assetId": "molen.worldgen.structure.bandra_worli_sea_link",
+  "title": "Bandra–Worli Sea Link",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "wikidataId": "Q314572",
+  "referenceCoordinate": {
+    "longitude": 72.81554,
+    "latitude": 19.03084
+  },
+  "visualBrief": "Twin concrete viaducts across Mahim Bay with a tall paired inverted-Y crossing in the north and a shorter paired cable crossing in the south.",
+  "size": [
+    4731.820068359375,
+    140,
+    1516.0899658203125
+  ],
+  "actualBounds": {
+    "min": [
+      -2279.2099609375,
+      -14,
+      -1340.0899658203125
+    ],
+    "max": [
+      2452.610107421875,
+      126,
+      176
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X south toward Worli, +Z west toward the Arabian Sea",
+    "origin": "Published GeoNames bridge point in Mahim Bay, referenced to approximate sea level"
+  },
+  "sourceFacts": {
+    "nominalLengthMeters": 5600,
+    "totalDeckWidthMeters": 40,
+    "bandraSectionLengthMeters": 600,
+    "bandraMainSpansMeters": [
+      250,
+      250
+    ],
+    "worliSectionAssemblyLengthMeters": 350,
+    "bandraTowerAbovePileCapMeters": 128,
+    "worliTowerAbovePileCapMeters": 55
+  },
+  "referencePages": [
+    "https://www.mageba-group.com/ch/data/docs/en_DE/2533/Refsheet-Bandra-Worli-Sea-Link-ch-en.pdf?v=1.0#page=1",
+    "https://vssd-iitd.vlabs.ac.in/exp/sea-link-brigde/theory.html",
+    "https://proceeding.conferenceworld.in/IIMT_April_2019/9Ncm7uDbSJN210.pdf#page=2",
+    "https://mapcarta.com/35900548",
+    "https://en.wikipedia.org/wiki/Bandra%E2%80%93Worli_Sea_Link",
+    "https://github.com/ForceGT/india-toll-plazas/blob/main/docs/states/maharashtra/README.md"
+  ],
+  "materialMethod": "Metric shared concrete and metal surfaces with vertex tints. The observation glazing is local color.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      72.81554,
+      19.03084
+    ],
+    "heading": -1.5707963267948966,
+    "elevationMeters": 0,
+    "source": "https://mapcarta.com/35900548",
+    "note": "Named bridge point and northern crossing control inform the drafted route curve. The full approach centerline, Worli tower station and deck clearances are visual approximations pending a retained standard map and native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The toll approach, endpoints and Worli channel position are approximate. The nominal 5.6 km describes the entire infrastructure crossing.",
+    "Stay spacing and pier shapes are simplified. The draft uses a flat sea-level datum while exact bathymetry and native junction fit are pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "bandra-three-quarter",
+      "position": [
+        -1050,
+        165,
+        315
+      ],
+      "lookAt": [
+        -612,
+        61,
+        -150
+      ],
+      "fov": 52
+    },
+    {
+      "name": "mahim-bay-crossing",
+      "position": [
+        -150,
+        1420,
+        3080
+      ],
+      "lookAt": [
+        0,
+        30,
+        -270
+      ],
+      "fov": 58
+    },
+    {
+      "name": "bandra-channel-towers",
+      "position": [
+        -825,
+        152,
+        420
+      ],
+      "lookAt": [
+        -620,
+        51,
+        -162
+      ],
+      "fov": 53
+    },
+    {
+      "name": "worli-channel-towers",
+      "position": [
+        1030,
+        88,
+        437
+      ],
+      "lookAt": [
+        1200,
+        25,
+        139
+      ],
+      "fov": 59
+    },
+    {
+      "name": "along-the-deck",
+      "position": [
+        -1170,
+        64,
+        -290
+      ],
+      "lookAt": [
+        -618,
+        59,
+        -176
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/te/te7/bandra_worli_sea_link/models/bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 118,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "tower": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.2
+          },
+          "stays": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.65,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.08
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 42
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8096,
+    "vertices": 16192,
+    "materials": 5,
+    "bytes": 683416,
+    "sha256": "sha256:f231490d3c6e9fea6cde4a9e7d981ee3a42b596db6f05eb46e358e8e0ba76251"
+  }
+}

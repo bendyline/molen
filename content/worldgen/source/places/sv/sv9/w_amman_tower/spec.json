@@ -1,0 +1,190 @@
+{
+  "id": "w_amman_tower",
+  "assetId": "molen.worldgen.structure.w_amman_tower",
+  "title": "W Amman",
+  "category": "hotel",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.90257,
+    "latitude": 31.96406
+  },
+  "visualBrief": "Dark glass high-rise with a leaning corner cantilever, bright red vertical seam and blocky limestone and glass podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces approximately east-northeast toward the Rafiq Al Hariri Avenue address pin."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 153,
+    "cantileverMeters": 12,
+    "engineeringStoryCount": 37
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.econstruct.co/projects/sarayas-w-amman-hotel-and-tower",
+    "https://www.skyscrapercenter.com/building/w-amman/41251",
+    "https://www.forbestravelguide.com/hotels/amman-jordan/w-amman",
+    "https://www.marriott.com/en-us/destinations/jordan/amman.mi",
+    "https://www.address-mideast.com/JO/rafiq-al-hariri-ave-13-amman-11190-jordan",
+    "https://mapcarta.com/W909380543",
+    "https://whc.unesco.org/en/statesparties/jo/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      35.90257,
+      31.96406
+    ],
+    "heading": 2.03,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/909380543",
+    "sourceDocument": "site-reference.json",
+    "note": "The named hotel way identifies the W and separates it from Rotana Tower, 110 m north. The street-address pin is roughly 35 m east-northeast of the mapped W center. It provides a signed approach direction while the exact facade alignment and entrance curb require polygon and site verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/sv9/w_amman_tower/models/cantilevered-abdali-glass-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.78
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.51,
+            "roughness": 0.5
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.31,
+            "roughness": 0.65
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "cool blue-grey curtain wall",
+            "slot": "window",
+            "metallic": 0.42,
+            "roughness": 0.21
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "abdali-cantilever",
+      "position": [
+        118,
+        92,
+        179
+      ],
+      "lookAt": [
+        0,
+        73,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "podium-and-red-seam",
+      "position": [
+        47,
+        12,
+        68
+      ],
+      "lookAt": [
+        0,
+        49,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "stepped-glass-crown",
+      "position": [
+        -87,
+        159,
+        -146
+      ],
+      "lookAt": [
+        0,
+        82,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    57,
+    153,
+    43.22999954223633
+  ],
+  "actualBounds": {
+    "min": [
+      -28,
+      0,
+      -22
+    ],
+    "max": [
+      29,
+      153,
+      21.229999542236328
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 13583,
+    "vertices": 27169,
+    "materials": 5,
+    "bytes": 1144272,
+    "sha256": "sha256:dd4e471de38daf65829ff74fddb8eac8bc5f7727995705a9a099ea6dde2bd013"
+  }
+}

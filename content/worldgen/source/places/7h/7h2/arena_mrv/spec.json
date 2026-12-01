@@ -1,0 +1,256 @@
+{
+  "id": "arena_mrv",
+  "assetId": "molen.worldgen.structure.arena_mrv",
+  "title": "Arena MRV",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -44.0139,
+    "latitude": -19.93
+  },
+  "visualBrief": "An open football bowl with a pale continuous canopy rim, steep gray stands and a dark striped outer face.",
+  "size": [
+    175.90725708007812,
+    39.75,
+    221.17941284179688
+  ],
+  "actualBounds": {
+    "min": [
+      -87.95362854003906,
+      -0.25,
+      -110.58970642089844
+    ],
+    "max": [
+      87.95362854003906,
+      39.5,
+      110.58970642089844
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the southwest end of the pitch axis",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "FKVG identifies the operating Arena MRV in Belo Horizonte and designed a football bowl with a roof over seating and an unobstructed pitch.",
+    "Public 2025 aerials give the built round-cornered plan and dark vertical striped perimeter. The engineer reports mixed steel and precast concrete, including a dedicated steel roof structure."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://sportsaspects.com/en/venues/arena-mrv/",
+    "https://fkvg.com.br/arena-mrv/",
+    "https://www.arenamrv.com.br/acesso/",
+    "https://commons.wikimedia.org/wiki/File:Atl%C3%A9tico_Mineiro_v_Botafogo,_Arena_MRV,_Horizonte,_2023.jpg",
+    "https://whc.unesco.org/en/list/1493/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -44.0139,
+      -19.93
+    ],
+    "heading": -0.410152,
+    "groundModelY": 0,
+    "source": "https://sportsaspects.com/en/venues/arena-mrv/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The mapped pitch-centered stadium position is the geographic draft anchor. The signed southwest axis follows the mapped field’s NNE–SSW long axis. The built bowl and immediately joined rim are included."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Outer dimensions, seating steps and the 39.5 m roof estimate are visual approximations. Stadium approach grades and surrounding engineered platforms are outside the mesh."
+  ],
+  "qaCameras": [
+    {
+      "name": "open-roof-and-striped-rim",
+      "position": [
+        156,
+        100,
+        183
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "south-fins-and-open-concourse",
+      "position": [
+        22,
+        7.4,
+        145
+      ],
+      "lookAt": [
+        0,
+        16,
+        91
+      ],
+      "fov": 47
+    },
+    {
+      "name": "aerial-bowl-and-pitch",
+      "position": [
+        -133,
+        155,
+        -164
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7h/7h2/arena_mrv/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.72
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68
+      },
+      "field": {
+        "slot": "wall",
+        "localRef": "palette:#728959",
+        "name": "Pitch grass",
+        "roughness": 0.95
+      },
+      "seats": {
+        "slot": "wall",
+        "localRef": "palette:#626665",
+        "name": "Grey seating bowl",
+        "roughness": 0.84
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#465355",
+        "name": "Dark recessed concourse",
+        "roughness": 0.47
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "field": {
+            "slot": "wall",
+            "localRef": "palette:#728959",
+            "name": "Pitch grass",
+            "roughness": 0.95
+          },
+          "seats": {
+            "slot": "wall",
+            "localRef": "palette:#626665",
+            "name": "Grey seating bowl",
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#465355",
+            "name": "Dark recessed concourse",
+            "roughness": 0.47
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "field": {
+            "slot": "wall",
+            "localRef": "palette:#728959",
+            "name": "Pitch grass",
+            "roughness": 0.95
+          },
+          "seats": {
+            "slot": "wall",
+            "localRef": "palette:#626665",
+            "name": "Grey seating bowl",
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#465355",
+            "name": "Dark recessed concourse",
+            "roughness": 0.47
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 11304,
+    "vertices": 22608,
+    "materials": 6,
+    "bytes": 953016,
+    "sha256": "sha256:834b43dc55353c167bf43bfcb4063abc2d21641d95725c155b44382b5f0e39e3"
+  }
+}

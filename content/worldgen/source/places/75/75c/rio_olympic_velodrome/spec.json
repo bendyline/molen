@@ -1,0 +1,237 @@
+{
+  "id": "rio_olympic_velodrome",
+  "assetId": "molen.worldgen.structure.rio_olympic_velodrome",
+  "title": "Rio Olympic Velodrome",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -43.3925144,
+    "latitude": -22.9752301
+  },
+  "visualBrief": "A long, low silver roof rounds off over graphite wall cladding. An extended glass entrance fronts the Barra Olympic Park concourse.",
+  "size": [
+    178.39999389648438,
+    25.420000076293945,
+    120.10000228881836
+  ],
+  "actualBounds": {
+    "min": [
+      -89.19999694824219,
+      0,
+      -57.400001525878906
+    ],
+    "max": [
+      89.19999694824219,
+      25.420000076293945,
+      62.70000076293945
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the arena length roughly north",
+    "front": "+Z roughly east-southeast toward the modeled Olympic Park public approach",
+    "origin": "Ground at the venue reference point"
+  },
+  "sourceFacts": {
+    "openedYear": 2016,
+    "publishedBuiltAreaSquareMeters": 24837.39,
+    "publishedOlympicSeatCountApprox": 5000,
+    "publishedTrackLengthMeters": 250
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.rio.rj.gov.br/web/guest/exibeconteudo?id=6231897",
+    "https://www.olympedia.org/venues/906",
+    "https://www.camara.leg.br/internet/comissao/index/mista/orca/orcamento/OR2017/Fiscobras2016/anexo/SINTETICOS/Sint%C3%A9tico_2016_98.pdf#page=9",
+    "https://wsdg.com/wp-content/uploads/2016-WSDG-Company-Profile-Entertainment-LR.pdf#page=36",
+    "https://www.behance.net/gallery/27617717/Rio-2016-Olympic-Velodrome",
+    "https://pure.plymouth.ac.uk/ws/portalfiles/portal/39784128/For%20Pearl%20FINAL%20Urban%20Design%20Olympic%20Parks.pdf#page=41",
+    "https://whc.unesco.org/en/list/1100/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -43.3925144,
+      -22.9752301
+    ],
+    "heading": 1.36,
+    "groundModelY": 0,
+    "source": "https://www.olympedia.org/venues/906",
+    "note": "Olympic venue point. The competition park plan and the built aerial support a roughly northward long axis and east-side arrival. Exact glazing line and the footprint need a native fit."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The roof geometry, metal seams, roof lights and glass entrance are exterior approximations based on plans and imagery. The published area is total built space.",
+    "Original architectural shell only. The cycling track, Olympic imagery, signs and later museum entrance exhibits are outside this model.",
+    "The standard-viewer terrain tile 15/12434/18533 is absent from the local cache. Native ground and exact orientation are pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "entry-transition",
+      "position": [
+        30,
+        5.4,
+        98
+      ],
+      "lookAt": [
+        -3,
+        9,
+        6
+      ],
+      "fov": 55
+    },
+    {
+      "name": "oval-roof",
+      "position": [
+        111,
+        169,
+        -133
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "cladding-profile",
+      "position": [
+        144,
+        19,
+        -26
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/75/75c/rio_olympic_velodrome/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.54,
+        "metallic": 0.25
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.48,
+        "metallic": 0.18
+      },
+      "glaze": {
+        "slot": "window",
+        "localRef": "palette:#7c9e9e",
+        "name": "glazed concourse transition",
+        "roughness": 0.28,
+        "metallic": 0.15
+      },
+      "vent": {
+        "slot": "roof",
+        "localRef": "palette:#a5b6b6",
+        "name": "pale roof lights",
+        "roughness": 0.43,
+        "metallic": 0.09
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.54,
+            "metallic": 0.25
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.48,
+            "metallic": 0.18
+          },
+          "glaze": {
+            "slot": "window",
+            "localRef": "palette:#7c9e9e",
+            "name": "glazed concourse transition",
+            "roughness": 0.28,
+            "metallic": 0.15
+          },
+          "vent": {
+            "slot": "roof",
+            "localRef": "palette:#a5b6b6",
+            "name": "pale roof lights",
+            "roughness": 0.43,
+            "metallic": 0.09
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4716,
+    "vertices": 8908,
+    "materials": 6,
+    "bytes": 380936,
+    "sha256": "sha256:21bd3f4006df690f936560cd558abe00f513ec6ee19783a5987925a26b30f75d"
+  }
+}

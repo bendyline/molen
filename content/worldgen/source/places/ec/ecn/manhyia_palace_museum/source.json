@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.manhyia_palace_museum",
+  "kind": "static-structure",
+  "title": "Manhyia Palace Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.manhyia_palace_museum",
+        "output": "assets/places/ec/ecn/manhyia_palace_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9cde43ee5b5290c824833fc75d58e72dceaba6221a36d6aa87623169757acf5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/historic-palace.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

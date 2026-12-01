@@ -1,0 +1,237 @@
+{
+  "id": "airside_kai_tak",
+  "assetId": "molen.worldgen.structure.airside_kai_tak",
+  "title": "AIRSIDE",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.19803,
+    "latitude": 22.33086
+  },
+  "visualBrief": "A 213 m folded blue-glass tower and lower joined volume that step through planted terraces into a broad multi-level station podium.",
+  "size": [
+    154.1954345703125,
+    213.1675567626953,
+    80
+  ],
+  "actualBounds": {
+    "min": [
+      -87.1954345703125,
+      0,
+      -39
+    ],
+    "max": [
+      67,
+      213.1675567626953,
+      41
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X approximately north across the station and plaza front",
+    "front": "+Z approximately east toward Kai Tak MTR public arrival",
+    "origin": "Grade beneath the mapped AIRSIDE commercial building center"
+  },
+  "sourceFacts": {
+    "tallestTowerMeters": 213,
+    "completedYear": 2023,
+    "designArchitect": "Snøhetta",
+    "developer": "Nan Fung Group",
+    "interconnectedVolumes": 5
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.snohetta.com/projects/airside",
+    "https://www.hk-atlas.com/buildings/airside",
+    "https://www.airside.com.hk/en/campaigns/sustainability",
+    "https://mapcarta.com/W1212412229",
+    "https://mapcarta.com/W530819162",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.19803,
+      22.33086
+    ],
+    "heading": 1.62,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1212412229",
+    "note": "Commercial building way 1212412229 supplies the development center, close to the overlapping retail plot point. The station lies approximately east, used for the +Z arrival-side draft orientation. Tower offsets, terraces and footprint remain approximate; terrain tile 15/26778/14297 is absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The published tallest tower height is modeled at 213 m. Auxiliary volume height, clearances, roof setbacks and exact folded façade geometry are inferred from export-scale elevations and photographs.",
+    "The immediate retail station podium and garden are modeled. MTR train infrastructure, nearby river edges and other buildings are outside the asset.",
+    "Native fit and entrance or station plaza thresholds remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "planted-podium-and-arrival",
+      "position": [
+        99,
+        28,
+        103
+      ],
+      "lookAt": [
+        -11,
+        24,
+        15
+      ],
+      "fov": 52
+    },
+    {
+      "name": "folded-tower",
+      "position": [
+        -120,
+        139,
+        152
+      ],
+      "lookAt": [
+        4,
+        110,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "stepped-crowns-and-terraces",
+      "position": [
+        -128,
+        233,
+        -112
+      ],
+      "lookAt": [
+        0,
+        117,
+        2
+      ],
+      "fov": 55
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/we/wec/airside_kai_tak/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.55,
+        "metallic": 0.21
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "terrace": {
+        "slot": "roof",
+        "localRef": "palette:#6e8054",
+        "name": "planted roof terraces",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#557683",
+        "name": "folded glazing",
+        "roughness": 0.27,
+        "metallic": 0.18
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.55,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "terrace": {
+            "slot": "roof",
+            "localRef": "palette:#6e8054",
+            "name": "planted roof terraces",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#557683",
+            "name": "folded glazing",
+            "roughness": 0.27,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14232,
+    "vertices": 28332,
+    "materials": 6,
+    "bytes": 1194296,
+    "sha256": "sha256:5187f7f8ec035ba96eba31b1109762776d8fb17bbaa7c263e0cf1ab15787632f"
+  }
+}

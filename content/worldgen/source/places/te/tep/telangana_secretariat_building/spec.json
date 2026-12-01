@@ -1,0 +1,207 @@
+{
+  "id": "telangana_secretariat_building",
+  "assetId": "molen.worldgen.structure.telangana_secretariat_building",
+  "title": "Telangana Secretariat building",
+  "category": "government building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 78.47389,
+    "latitude": 17.42222
+  },
+  "visualBrief": "Two large pale domes along the courtyard axis, flanking domed pavilions, warm sandstone cornices and a high east portico.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Published building datum at proposed local grade",
+    "note": "+Z follows the design axis toward the east portico."
+  },
+  "sourceFacts": {
+    "architect": "Oscar and Ponni Architects",
+    "architecturalHeightMeters": 80.772,
+    "publishedMainBlockWidthMeters": 182.88,
+    "publishedMainBlockDepthMeters": 91.44,
+    "publishedDomeCount": 34
+  },
+  "referencePages": [
+    "https://www.architectandinteriorsindia.com/insights/break-down-hyderabad-secretariats-iconic-design-with-ponni-concessao",
+    "https://societyinteriorsdesign.com/wp-content/uploads/2023/07/Society-Interiors-Design-July-2023-1.pdf#page=12",
+    "https://commons.wikimedia.org/wiki/File:Dr._B.R._Ambedkar_Telangana_State_Secretariat_complex_in_Hyderabad.jpg",
+    "https://tgct.gov.in/tgportal/staffcollege/Download/GST%20Digest-Issue%20No.10.pdf#page=2"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      78.47389,
+      17.42222
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://commons.wikimedia.org/wiki/File:Dr._B.R._Ambedkar_Telangana_State_Secretariat_complex_in_Hyderabad.jpg",
+    "note": "The published building reference point anchors the courtyard composition. The architect locates the main architectural portico on the east–west axis, so local +Z faces east provisionally. Exact facade axis, mapped footprint, grade and nearby overlap remain open."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof ornament is grouped into the major dome hierarchy and repeated roof lanterns at medium fidelity. Adjacent separate structures, landscape and interiors are outside this asset.",
+    "The published 600 by 300 ft dimensions guide the main block. Projection of portico, internal court dimensions and dome profiles are inferred from public views."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-approach",
+      "position": [
+        -115,
+        57,
+        192
+      ],
+      "lookAt": [
+        0,
+        28,
+        3
+      ],
+      "fov": 47
+    },
+    {
+      "name": "portico",
+      "position": [
+        -26,
+        12,
+        105
+      ],
+      "lookAt": [
+        0,
+        23,
+        43
+      ],
+      "fov": 67
+    },
+    {
+      "name": "courtyard",
+      "position": [
+        97,
+        135,
+        -127
+      ],
+      "lookAt": [
+        0,
+        22,
+        1
+      ],
+      "fov": 58
+    },
+    {
+      "name": "west-and-flanks",
+      "position": [
+        137,
+        41,
+        -166
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/te/tep/telangana_secretariat_building/models/domed-secretariat.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "sandstone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28,
+            "metallic": 0.09
+          },
+          "finial": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.23
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    182.8800048828125,
+    80.77200317382812,
+    106.0999984741211
+  ],
+  "actualBounds": {
+    "min": [
+      -91.44000244140625,
+      0,
+      -47.04999923706055
+    ],
+    "max": [
+      91.44000244140625,
+      80.77200317382812,
+      59.04999923706055
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 12425,
+    "vertices": 24759,
+    "materials": 6,
+    "bytes": 1044176,
+    "sha256": "sha256:250f23ed5bc380253826ffc0ee6a314a890fdb2efb609d098ecb8df601b7c766"
+  }
+}

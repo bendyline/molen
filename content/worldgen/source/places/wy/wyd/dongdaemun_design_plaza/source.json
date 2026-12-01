@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dongdaemun_design_plaza",
+  "kind": "static-structure",
+  "title": "Dongdaemun Design Plaza",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dongdaemun_design_plaza",
+        "output": "assets/places/wy/wyd/dongdaemun_design_plaza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:250ec7d0bc3de0fb65c0a3c3c2c047ccc9b578fc17f1659b82d1f4a0762e3d64"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/folded-halls.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "id": "esplanade_theatres_on_the_bay",
+  "assetId": "molen.worldgen.structure.esplanade_theatres_on_the_bay",
+  "title": "Esplanade – Theatres on the Bay",
+  "category": "theatre complex",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 103.85568,
+    "latitude": 1.28966
+  },
+  "visualBrief": [
+    "Two round bulbous glass envelopes",
+    "Dense champagne metal triangular sunshades",
+    "Low stone public podium on the Marina Bay approach"
+  ],
+  "sourceFacts": {
+    "heightMeters": 39.49,
+    "heightEstimated": true,
+    "theatreMaximumSeats": 1950,
+    "concertSeats": 1600,
+    "publishedSunshades": 7000,
+    "roughDomeCenterSeparationMeters": 101.65
+  },
+  "actualBounds": {
+    "min": [
+      -109.75,
+      0,
+      -76.5999984741211
+    ],
+    "max": [
+      101.75,
+      39.58555221557617,
+      60.2599983215332
+    ]
+  },
+  "size": [
+    211.5,
+    39.58555221557617,
+    136.8599967956543
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.dpa.com.sg/projects/esplanade-theatres-on-the-bay/",
+    "https://www.tylin.com/work/projects/esplanade-theatres-bay",
+    "https://www.esplanade.com/visit/venues-and-spaces/venues/theatre",
+    "https://sleb.sg/Building/BuildingDetail?BuildID=1064",
+    "https://assets.egazette.gov.sg/2025/Legislative%20Supplements/Subsidiary%20Legislation%20Supplement/108.pdf#page=6",
+    "https://mapcarta.com/26248630",
+    "https://mapcarta.com/W256163011",
+    "https://mapcarta.com/W256163012",
+    "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/25837/16266.png"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      103.85568,
+      1.28966
+    ],
+    "heading": 1.166,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/26248630",
+    "note": "Separate named Concert Hall and Theatre roof ways give a measured southwest-to-northeast pair axis. +X follows it toward the Theatre and +Z signs the bay-side frontage."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w2/w21/esplanade_theatres_on_the_bay/models/esplanade.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "podium": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "shade": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.29,
+        "roughness": 0.63
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.24,
+        "roughness": 0.38
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.88
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "podium": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "shade": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.63
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.38
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "podium": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "shade": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.63
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.38
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "podium": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "shade": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.63
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.38
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Podium geometry, exact dome profiles and shade count are simplified.",
+    "Main building complex only. Nearby outdoor venues, the adjacent Singtel Waterfront Theatre and all shoreline paving outside the local platform are separate.",
+    "Native shape integration and datum review remain open. Retained native DEM samples differ across the building seats."
+  ],
+  "qaCameras": [
+    {
+      "name": "bay-facing-domes",
+      "position": [
+        112,
+        114,
+        210
+      ],
+      "lookAt": [
+        -3,
+        15,
+        -22
+      ],
+      "fov": 54
+    },
+    {
+      "name": "roof-pair-and-podium",
+      "position": [
+        -133,
+        173,
+        -145
+      ],
+      "lookAt": [
+        -2,
+        10,
+        -24
+      ],
+      "fov": 51
+    },
+    {
+      "name": "triangular-sunshades",
+      "position": [
+        69,
+        53,
+        15
+      ],
+      "lookAt": [
+        43,
+        24,
+        -16
+      ],
+      "fov": 57
+    },
+    {
+      "name": "waterfront-podium",
+      "position": [
+        -52,
+        7,
+        88
+      ],
+      "lookAt": [
+        -18,
+        12,
+        13
+      ],
+      "fov": 62
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 19704,
+    "vertices": 58128,
+    "materials": 5,
+    "bytes": 2332300,
+    "sha256": "sha256:0e17477a37655f0cd6c3bbcdaf540ef6ea33c2ffb9829a9312bc33e7a7bf1088"
+  }
+}

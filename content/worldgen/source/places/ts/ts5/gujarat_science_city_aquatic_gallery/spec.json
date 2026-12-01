@@ -1,0 +1,229 @@
+{
+  "id": "gujarat_science_city_aquatic_gallery",
+  "assetId": "molen.worldgen.structure.gujarat_science_city_aquatic_gallery",
+  "title": "Aquatic Gallery at Gujarat Science City",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 72.493208,
+    "latitude": 23.079082
+  },
+  "visualBrief": "A rising segmented nautilus shell with white concrete walls, blue layered glazing where the spiral opens, and dark gill-like slits.",
+  "size": [
+    99.33710861206055,
+    21.473849713802338,
+    87.13266372680664
+  ],
+  "actualBounds": {
+    "min": [
+      -47.147377014160156,
+      -0.4399999976158142,
+      -39.582664489746094
+    ],
+    "max": [
+      52.18973159790039,
+      21.033849716186523,
+      47.54999923706055
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the provisional north-northwestern inter-gallery promenade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "INI documents the nautilus shell and approximately 150,000 ft². The state operator reports approximately 15,000 m² program extent. HIFAB reports four directional façade slopes.",
+    "Site reference is the gallery itself, distinct from the Science City campus and neighboring robotics building."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://inidesignstudio.com/portfolio/aquatic-gallery-at-science-city/",
+    "https://www.hifab.in/projects/aquatic-gallery/",
+    "https://sciencecity.gujarat.gov.in/navigation-guide-map-for-galleries",
+    "https://maps.app.goo.gl/RKNE5PM81BdgQnPt7",
+    "https://maps.app.goo.gl/PFDVy8BF9WvRAUqD9",
+    "https://mapcarta.com/W530525406",
+    "https://whc.unesco.org/en/list/1551/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      72.493208,
+      23.079082
+    ],
+    "heading": -2.944208,
+    "groundModelY": 0,
+    "source": "https://sciencecity.gujarat.gov.in/navigation-guide-map-for-galleries",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The state operator’s Aquatic Gallery map link identifies this attraction. The neighboring Robotics Gallery gives a campus-route proxy. Exact glazed portal direction, spiral footprint and approach grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "21 m roof crest, segment boundaries, public notch and roof projection are visual estimates.",
+    "Aquarium tanks and interior exhibits, outdoor sculptures and adjacent science attractions remain outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "nautilus-and-layering",
+      "position": [
+        84,
+        65,
+        101
+      ],
+      "lookAt": [
+        5,
+        8,
+        3
+      ],
+      "fov": 47
+    },
+    {
+      "name": "glazed-public-arrival",
+      "position": [
+        28,
+        8,
+        89
+      ],
+      "lookAt": [
+        16,
+        10,
+        26
+      ],
+      "fov": 47
+    },
+    {
+      "name": "gill-slit-side",
+      "position": [
+        -111,
+        71,
+        -93
+      ],
+      "lookAt": [
+        0,
+        9,
+        -1
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/ts5/gujarat_science_city_aquatic_gallery/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.81
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.47,
+        "metallic": 0.26
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Deep-blue gallery glass",
+        "roughness": 0.39,
+        "metallic": 0.25
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.47,
+            "metallic": 0.26
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Deep-blue gallery glass",
+            "roughness": 0.39,
+            "metallic": 0.25
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.47,
+            "metallic": 0.26
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Deep-blue gallery glass",
+            "roughness": 0.39,
+            "metallic": 0.25
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2780,
+    "vertices": 7212,
+    "materials": 4,
+    "bytes": 295804,
+    "sha256": "sha256:e51ee03cd18caff9b9e2545711276f79c3413f0261948e7cc445b830208b3cec"
+  }
+}

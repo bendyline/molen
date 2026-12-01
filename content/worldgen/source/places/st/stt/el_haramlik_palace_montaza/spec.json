@@ -1,0 +1,364 @@
+{
+  "id": "el_haramlik_palace_montaza",
+  "assetId": "molen.worldgen.structure.el_haramlik_palace_montaza",
+  "title": "El-Haramlik Palace, Montaza",
+  "wikidataId": "Q12232986",
+  "category": "palace",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.0159,
+    "latitude": 31.2886
+  },
+  "visualBrief": "An intricate red-and-cream palace ensemble with terracotta roofs, a dominant square campanile, two levels of loggias and stone lions flanking the stair.",
+  "sourceFacts": {
+    "heightMeters": 49.3,
+    "tallCampanile": true,
+    "constructionStartYear": 1925
+  },
+  "actualBounds": {
+    "min": [
+      -40.5,
+      0,
+      -32.79999923706055
+    ],
+    "max": [
+      39.400001525878906,
+      49.29999923706055,
+      39.4053840637207
+    ]
+  },
+  "size": [
+    79.9000015258789,
+    49.29999923706055,
+    72.20538330078125
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the entrance with lion stair and two-tier arcades",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://sis.gov.eg/en/egypt/tourism/landmarks/el-haramlik-palace/",
+    "https://www.bibalex.org/Attachments/Publications/Files/201603081031151154_MontazhBook.pdf#page=85",
+    "https://www.uil.unesco.org/en/learning-cities/alexandria",
+    "https://www.wikidata.org/wiki/Q12232986",
+    "https://aroundus.com/p/11273829-montaza-palace",
+    "https://www.islamicarchitecturalheritage.com/listings/montaza-palace",
+    "https://whc.unesco.org/en/statesparties/eg/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      30.0159,
+      31.2886
+    ],
+    "heading": null,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q12232986",
+    "note": "The palace reference [30.01590,31.28860] and IRCICA’s architectural point about 15 m away distinguish the main Haramlek from the Salamlek estate building. Q12232986 identifies the Haramlek but marks the site farther south. The State Information Service and the Bibliotheca archive establish the sea-facing entrance but no validated raw footprint or entrance bearing was retained."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/st/stt/el_haramlik_palace_montaza/models/el-haramlik-palace.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_stack",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "marble": {
+        "slot": "foundation",
+        "graph": "stone_marble",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.73,
+        "metallic": 0.12
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.37,
+        "metallic": 0.1
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.12
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.37,
+            "metallic": 0.1
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.12
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.37,
+            "metallic": 0.1
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.12
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.37,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The tower height, roofs, facade bay count and relative wing locations are working estimates based on the archival photographs and building plans. The marble lions are small original silhouettes. The separate Salamlek palace and coastal gardens are outside the museum envelope."
+  ],
+  "qaCameras": [
+    {
+      "name": "sea-facing-arcades-and-campanile",
+      "position": [
+        -101,
+        63,
+        121
+      ],
+      "lookAt": [
+        0,
+        23,
+        4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "coastal-roofs-and-garden-arcades",
+      "position": [
+        82,
+        101,
+        -107
+      ],
+      "lookAt": [
+        -1,
+        19,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "marble-lions-and-entry-stair",
+      "position": [
+        12,
+        5.15,
+        59
+      ],
+      "lookAt": [
+        0,
+        9.15,
+        30
+      ],
+      "fov": 68
+    },
+    {
+      "name": "brickwork-and-open-upper-loggia",
+      "position": [
+        -63,
+        52,
+        63
+      ],
+      "lookAt": [
+        -24,
+        29,
+        12
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 26438,
+    "vertices": 51298,
+    "materials": 7,
+    "bytes": 2168172,
+    "sha256": "sha256:487a9c8c086c1a171150770b9dbe943cd769e3982141d2c3ad373d1199631dd8"
+  }
+}

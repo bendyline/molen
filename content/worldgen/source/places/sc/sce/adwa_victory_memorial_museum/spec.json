@@ -1,0 +1,207 @@
+{
+  "id": "adwa_victory_memorial_museum",
+  "assetId": "molen.worldgen.structure.adwa_victory_memorial_museum",
+  "title": "Adwa Victory Memorial Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 38.75330556,
+    "latitude": 9.03319444
+  },
+  "visualBrief": "A red-columned portico and deep glazed entrance face a paved memorial forecourt beside a rounded patterned wing.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is the main plaza-facing red portico. The draft points that frontage generally northwest toward the civic side of the site.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "inauguration": "2024-02-11",
+    "publicOpening": "2024-03-16",
+    "designer": "Eskinder Architects",
+    "mayorsOfficeSiteHectares": 3.3,
+    "reportedMainMuseumHectares": 1.5
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.eskinderarch.com/project/adwa-museum-zero-km-project/",
+    "https://www.ena.et/web/eng/w/eng_4306417",
+    "https://addismayor.gov.et/cityprojects/adwa-museum-project",
+    "https://adwavictorymemorial.gov.et/contact",
+    "https://oncodaily.com/blog/ethiopian-society-of-hematology-288358",
+    "https://hulunem.com/place/ethiopia/addis-ababa/addis-ababa/adwa-victory-memorial/",
+    "https://www.wikidata.org/wiki/Q127326754",
+    "https://mapcarta.com/W40162501",
+    "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/19911/15558.png",
+    "https://whc.unesco.org/en/statesparties/et/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      38.75330556,
+      9.03319444
+    ],
+    "heading": -2.235,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q127326754",
+    "sourceDocument": "site-reference.json",
+    "note": "The published Adwa 00KM museum point is from Wikidata Q127326754. The municipal and architect accounts place the project on Churchill Avenue across from City Hall and near Menelik II Square. The draft heading uses the approximate bearing to the mapped municipal building. The exact footprint and photographed red portico angle are unresolved. Cross-check the point against the civic forecourt and nearby street context before activation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sc/sce/adwa_victory_memorial_museum/models/adwa-memorial.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "grade": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.53,
+            "metallic": 0.13
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.32,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model represents the visible portico, rounded wing and immediate forecourt. The whole Zero KM civic project includes additional halls, a public plaza network and the bridge to City Hall.",
+    "The museum footprint, column rhythm, patterned panels and height are based on street and aerial imagery. Sculptures and interiors are separate work."
+  ],
+  "qaCameras": [
+    {
+      "name": "memorial-forecourt",
+      "position": [
+        89,
+        52,
+        118
+      ],
+      "lookAt": [
+        2,
+        10,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "rounded-wing",
+      "position": [
+        117,
+        41,
+        -62
+      ],
+      "lookAt": [
+        7,
+        10,
+        -1
+      ],
+      "fov": 56
+    },
+    {
+      "name": "red-portico",
+      "position": [
+        -44,
+        8,
+        58
+      ],
+      "lookAt": [
+        -15,
+        14,
+        18
+      ],
+      "fov": 67
+    },
+    {
+      "name": "angled-roof-and-plaza",
+      "position": [
+        -51,
+        117,
+        41
+      ],
+      "lookAt": [
+        3,
+        10,
+        0
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    139,
+    25.827999114990234,
+    96
+  ],
+  "actualBounds": {
+    "min": [
+      -67,
+      0,
+      -47
+    ],
+    "max": [
+      72,
+      25.827999114990234,
+      49
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3368,
+    "vertices": 6660,
+    "materials": 5,
+    "bytes": 283360,
+    "sha256": "sha256:502572d1cfad1b8cbaffa988eda03baf708112478c9f9fac2980fbfd04356355"
+  }
+}

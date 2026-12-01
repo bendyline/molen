@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.angola_national_assembly_building",
+  "kind": "static-structure",
+  "title": "National Assembly building of Angola",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.angola_national_assembly_building",
+        "output": "assets/places/kq/kq3/angola_national_assembly_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:de0d170d29302f16c4f484f599320667dbfcc58493e0ac3372651783794d3286"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/angola-assembly.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

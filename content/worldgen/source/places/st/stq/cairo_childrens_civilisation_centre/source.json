@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cairo_childrens_civilisation_centre",
+  "kind": "static-structure",
+  "title": "Children’s Civilization and Creativity Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cairo_childrens_civilisation_centre",
+        "output": "assets/places/st/stq/cairo_childrens_civilisation_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3c51a3b09a0b0dcec135af2f36afad98a8379d9fbacafe7b4b187dec7ac655b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/garden-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

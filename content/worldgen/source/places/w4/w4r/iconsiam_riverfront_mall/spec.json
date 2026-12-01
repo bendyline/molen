@@ -1,0 +1,452 @@
+{
+  "id": "iconsiam_riverfront_mall",
+  "assetId": "molen.worldgen.structure.iconsiam_riverfront_mall",
+  "title": "ICONSIAM Riverfront Mall",
+  "wikidataId": "Q20585880",
+  "category": "retail complex",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 100.51033,
+    "latitude": 13.72683
+  },
+  "visualBrief": "Three large stepped and pleated blue-glass groups face the river beneath folded pale-gold crowns, an elevated pavilion and a broad stair-and-terrace podium.",
+  "sourceFacts": {
+    "heightMeters": 58.5,
+    "glassRunMetersPublished": 300,
+    "maxStructuralGlassHeightMetersPublished": 24,
+    "glassPanelsPublished": 333,
+    "balustradeProjectionMetersPublished": 4,
+    "openingYear": 2018
+  },
+  "actualBounds": {
+    "min": [
+      -99.04499816894531,
+      0,
+      -132.1792449951172
+    ],
+    "max": [
+      91,
+      58.58479309082031,
+      126
+    ]
+  },
+  "size": [
+    190.0449981689453,
+    58.58479309082031,
+    258.1792449951172
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the glazing contractor’s dimensions, OSM and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for pleated glazing, bronze fins and stepped podiums.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://trosifol.kuraray.com/en/projects/iconsiam-bangkok-thailand/",
+    "https://seele.com/project/glass-front-iconsiam-bangkok",
+    "https://www.iconsiam.com/th/stories",
+    "https://www.eocengineers.com/projects/apple-iconsiam-388/",
+    "https://escholarship.org/content/qt7h78d90t/qt7h78d90t_noSplash_cc2ad68af39e71c64a9599d7c155977b.pdf#page=125",
+    "https://archive.site.filmgroupexpo.com/wp-content/uploads/2024/10/CineAsia-2024-Exhibitor-Manual.pdf#page=35",
+    "https://commons.wikimedia.org/wiki/File:Icon-siam-mall-bangkok-thailand.jpg",
+    "https://www.openstreetmap.org/way/680735864",
+    "https://whc.unesco.org/en/statesparties/TH/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      100.51033,
+      13.72683
+    ],
+    "heading": 1.3724332172987894,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/680735864",
+    "note": "The riverfront building boundary between OSM nodes 6374291005 and 6785892079 provides a north-northeast x-axis. Local +Z faces east-southeast toward the Chao Phraya at approximately 101.4 degrees compass. The labelled river-facing floor plan and geotagged photo from the river confirm the signed side."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w4/w4r/iconsiam_riverfront_mall/models/iconsiam.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "ground": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.6,
+        "metallic": 0.21
+      },
+      "gold": {
+        "slot": "roof",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.64,
+        "metallic": 0.19
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.18
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.23,
+        "metallic": 0.17
+      },
+      "rail": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.26,
+        "metallic": 0.1,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.58
+        ],
+        "doubleSided": true
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "lawn": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.6,
+            "metallic": 0.21
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.64,
+            "metallic": 0.19
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.17
+          },
+          "rail": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.58
+            ],
+            "doubleSided": true
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.6,
+            "metallic": 0.21
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.64,
+            "metallic": 0.19
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.17
+          },
+          "rail": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.58
+            ],
+            "doubleSided": true
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.6,
+            "metallic": 0.21
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.64,
+            "metallic": 0.19
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.17
+          },
+          "rail": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.58
+            ],
+            "doubleSided": true
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The glazing contractor's 300 m is an installed continuous curved run. The model's straight projected width and folded returns follow the mapped main mall footprint.",
+    "The 58.5 m model crown, roof sections, panel count by tier, terrace and rear service wings are visual estimates.",
+    "The exterior includes the immediate river terrace and attached rooftop pavilion. The adjacent residential towers, separate mall across the road and river infrastructure are beyond this recipe.",
+    "Native terrain clearance, physical river-edge fit and overlay overlap remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "river-approach",
+      "position": [
+        -170,
+        114,
+        312
+      ],
+      "lookAt": [
+        0,
+        23,
+        12
+      ],
+      "fov": 49
+    },
+    {
+      "name": "folded-roofs",
+      "position": [
+        190,
+        248,
+        175
+      ],
+      "lookAt": [
+        0,
+        23,
+        -3
+      ],
+      "fov": 52
+    },
+    {
+      "name": "land-side-and-rooftop",
+      "position": [
+        174,
+        143,
+        -251
+      ],
+      "lookAt": [
+        0,
+        23,
+        -7
+      ],
+      "fov": 53
+    },
+    {
+      "name": "terrace-and-pleats",
+      "position": [
+        39,
+        10,
+        163
+      ],
+      "lookAt": [
+        6,
+        22,
+        93
+      ],
+      "fov": 71
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7448,
+    "vertices": 17900,
+    "materials": 8,
+    "bytes": 738308,
+    "sha256": "sha256:775255da3fdd3d2577df2c06ccaec0f4fc99387c8df628ea4fd7a585b9ec8273"
+  }
+}

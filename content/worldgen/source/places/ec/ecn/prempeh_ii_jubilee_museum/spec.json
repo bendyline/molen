@@ -1,0 +1,214 @@
+{
+  "id": "prempeh_ii_jubilee_museum",
+  "assetId": "molen.worldgen.structure.prempeh_ii_jubilee_museum",
+  "title": "Prempeh II Jubilee Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.63008,
+    "latitude": 6.70161
+  },
+  "visualBrief": "Low red and gold-rendered museum wings stand behind a courtyard. Steep red roofs shelter a projecting entry and relief panels frame the small openings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the forecourt and right-hand covered doorway. Geographic bearing is unresolved.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "establishedAccordingToKNUSTThesis": 1956,
+    "style": "Asante chief’s residence interpretation",
+    "entrance": "Shaded entry on the right of the documented front view",
+    "setting": "Centre for National Culture, Kumasi"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.cujucr.com/downloads/JUCR%20vol28%202024-F.pdf#page=183",
+    "https://ir.knust.edu.gh/server/api/core/bitstreams/d09113ff-0792-46c5-ba47-5bab64339819/content#page=84",
+    "https://www.lonelyplanet.com/points-of-interest/prempeh-ii-jubilee-museum/438210",
+    "https://mapcarta.com/N2621634133",
+    "https://mapcarta.com/W75403323",
+    "https://www.myghanajourney.com/attractions/prempeh-jubilee-museum",
+    "https://whc.unesco.org/en/list/35/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.63008,
+      6.70161
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N2621634133",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the building-specific museum node N2621634133 inside Centre for National Culture W75403323. A separate visitor map agrees near the museum. Hold placement approval until the actual outline, door-facing direction and site grade are matched. Heading zero is a display placeholder only."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ec/ecn/prempeh_ii_jubilee_museum/models/asante-courtyard-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "earth_rammed",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "coat": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "ground": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.69,
+            "metallic": 0.08
+          },
+          "trim": {
+            "graph": "wood_painted_lap",
+            "slot": "trim",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "dark": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.76,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior covers the carved-panel rhythm, red and ochre walls, steep roof and courtyard. Reliefs are simplified patterns. Royal regalia, living traditions, inscriptions and the entrance statue are represented in the reference record.",
+    "The public photographs confirm the forecourt and façade finishes. Roof dimensions and wall extents are based on photographs. The anchor identifies the museum but lacks a confirmed orientation."
+  ],
+  "qaCameras": [
+    {
+      "name": "red-and-ochre-courtyard",
+      "position": [
+        20,
+        10,
+        37
+      ],
+      "lookAt": [
+        0,
+        4,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "entry-relief-panels",
+      "position": [
+        7,
+        2.2,
+        17
+      ],
+      "lookAt": [
+        1,
+        3.2,
+        7
+      ],
+      "fov": 61
+    },
+    {
+      "name": "pitched-roofs-and-forecourt",
+      "position": [
+        -23,
+        32,
+        22
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "side-courtyard-wings",
+      "position": [
+        -26,
+        14,
+        -22
+      ],
+      "lookAt": [
+        0,
+        3,
+        1
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    27.269999504089355,
+    7.239090919494629,
+    25.5
+  ],
+  "actualBounds": {
+    "min": [
+      -13.119999885559082,
+      0,
+      -10.800000190734863
+    ],
+    "max": [
+      14.149999618530273,
+      7.239090919494629,
+      14.699999809265137
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2152,
+    "vertices": 4304,
+    "materials": 6,
+    "bytes": 184484,
+    "sha256": "sha256:b2e0dd823bc597280ec50bfa9501510e23432c224c72d47cd11add3ba7a3ddde"
+  }
+}

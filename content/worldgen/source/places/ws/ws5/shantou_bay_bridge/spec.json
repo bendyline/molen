@@ -1,0 +1,211 @@
+{
+  "id": "shantou_bay_bridge",
+  "assetId": "molen.worldgen.structure.shantou_bay_bridge",
+  "title": "Shantou Bay Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.7451666667,
+    "latitude": 23.3323333333
+  },
+  "visualBrief": "Pale portal towers and twin sagging suspension cables over the 452 m central span, with equal side spans and four short supported approach bays at each end.",
+  "size": [
+    34.41999816894531,
+    95.90999847650528,
+    963.4199829101562
+  ],
+  "actualBounds": {
+    "min": [
+      -17.209999084472656,
+      -0.8100000023841858,
+      -481.7099914550781
+    ],
+    "max": [
+      17.209999084472656,
+      95.0999984741211,
+      481.7099914550781
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the provisional southeast crossing direction.",
+    "origin": "Main span center at provisional sea level"
+  },
+  "sourceFacts": {
+    "openedYear": 1995,
+    "publishedCrossingLengthMeters": 2400,
+    "modeledLengthMeters": 960,
+    "mainSpanMeters": 452,
+    "sideSpanMeters": 154,
+    "towerHeightMeters": 95.1,
+    "mainCableSpacingMeters": 25.2,
+    "deckSurfaceWidthMeters": 24.2
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.crecg.com/zgztywz/core_business/infrastructure_construction/bridges/2025021110100777829/index.html",
+    "https://www.e-periodica.ch/cntmng?pid=bse-re-003%3A1995%3A73%2F1%3A73%2F2%3A%3A617#page=3",
+    "https://www.chaoshang.net/show.asp?id=201",
+    "https://www.msa.gov.cn/public/documents/document/mdg1/odqy/~edisp/20230320085842590.pdf#page=49",
+    "https://www.upc.pbs.bridgemeister.com/bridge.php?bid=492",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      116.7451666667,
+      23.3323333333
+    ],
+    "heading": 1.040612,
+    "groundModelY": 0,
+    "source": "https://www.msa.gov.cn/public/documents/document/mdg1/odqy/~edisp/20230320085842590.pdf#page=49",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named navigation light and public bridge point establish a provisional corridor orientation. Anchor offset from the actual pylon midpoint, precise pylon bearing, real approach curves, native water and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Scope is the 154 + 452 + 154 m suspension unit and four documented 25 m near-approach bays at each end. The remaining expressway, curved ramps and islands are separate.",
+    "Engineering dimensions are attributed. Sea-level origin and deck elevations are provisional. Reference points constrain only a corridor bearing."
+  ],
+  "qaCameras": [
+    {
+      "name": "harbor-suspension",
+      "position": [
+        760,
+        219,
+        272
+      ],
+      "lookAt": [
+        0,
+        43,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "cable-and-portals",
+      "position": [
+        171,
+        64,
+        116
+      ],
+      "lookAt": [
+        0,
+        46,
+        -91
+      ],
+      "fov": 57
+    },
+    {
+      "name": "anchorage-and-piers",
+      "position": [
+        150,
+        78,
+        -520
+      ],
+      "lookAt": [
+        0,
+        28,
+        -342
+      ],
+      "fov": 54
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/ws5/shantou_bay_bridge/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.56,
+        "metallic": 0.36
+      },
+      "road": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "name": "Dark motorway pavement",
+        "roughness": 0.95
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.36
+          },
+          "road": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Dark motorway pavement",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.36
+          },
+          "road": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Dark motorway pavement",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6656,
+    "vertices": 16176,
+    "materials": 3,
+    "bytes": 664552,
+    "sha256": "sha256:d0837a66481310ed613e3a0db079e9b7bdf6a8643612a7f95dcc4290555cb215"
+  }
+}

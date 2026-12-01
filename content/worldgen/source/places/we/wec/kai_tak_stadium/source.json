@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kai_tak_stadium",
+  "kind": "static-structure",
+  "title": "Kai Tak Stadium",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kai_tak_stadium",
+        "output": "assets/places/we/wec/kai_tak_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f904555c0390998bb2c7887b10d1dd925e252d85b1dd5cbfbf4c267eeb2395ba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

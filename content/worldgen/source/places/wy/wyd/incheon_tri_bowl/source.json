@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.incheon_tri_bowl",
+  "kind": "static-structure",
+  "title": "Tri-Bowl",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.incheon_tri_bowl",
+        "output": "assets/places/wy/wyd/incheon_tri_bowl/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:212303ce51fcca265aa6954b84d8759bb69e93f9993a347946acf67ff593a086"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tri-bowl",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/tri-bowl.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json",
+      "draft-placement-evidence.json",
+      "geometry-review.md"
+    ]
+  }
+}

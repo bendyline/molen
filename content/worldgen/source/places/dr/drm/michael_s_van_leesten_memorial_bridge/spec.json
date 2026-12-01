@@ -1,0 +1,313 @@
+{
+  "id": "michael_s_van_leesten_memorial_bridge",
+  "assetId": "molen.worldgen.structure.michael_s_van_leesten_memorial_bridge",
+  "title": "Michael S. Van Leesten Memorial Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.40518,
+    "latitude": 41.82028
+  },
+  "visualBrief": [
+    "Sinuous timber-clad pedestrian deck",
+    "Stepped lower river terrace and central planter",
+    "Five original granite piers and low handrails"
+  ],
+  "sourceFacts": {
+    "heightMeters": 6.985,
+    "heightEstimated": true,
+    "cityBridgeLengthMeters": 137.16,
+    "alternateReportedStructuralLengthMeters": 120,
+    "reusedPiers": 5,
+    "publishedAreaSquareFeet": 15170
+  },
+  "actualBounds": {
+    "min": [
+      -18.68169403076172,
+      0,
+      -68.83999633789062
+    ],
+    "max": [
+      8.107260704040527,
+      6.9852986335754395,
+      68.83999633789062
+    ]
+  },
+  "size": [
+    26.788954734802246,
+    6.9852986335754395,
+    137.67999267578125
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.providenceri.gov/parks/michael-s-van-leesten-bridge/",
+    "https://www.in-formstudio.com/project/van-leesten-memorial-bridge-2/",
+    "https://metropolismag.com/projects/bridge-providence-inform-burohappold/",
+    "https://www.195district.com/_files/public/Documents/Agendas/2022/8.17.22/220817_IDP%20Commission%20Meeting_Final2.pdf#page=24",
+    "https://www.goprovidence.com/events/category/pedestrian-bridge-195-district-park/",
+    "https://mapcarta.com/W726016292"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -71.40518,
+      41.82028
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/726016292",
+    "note": "The named bridge way and municipal site sources give the east–west connection. Local +Z points toward Fox Point and +X north. The terraces extend on the south side. Exact two landing ties and pier geometry remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/drm/michael_s_van_leesten_memorial_bridge/models/van-leesten.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "metallic": 0,
+        "roughness": 0.78
+      },
+      "masonry": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "steps": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.27,
+        "roughness": 0.53
+      },
+      "plants": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.92
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.78
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "steps": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.53
+          },
+          "plants": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.92
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.78
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "steps": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.53
+          },
+          "plants": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.92
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.78
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "steps": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.53
+          },
+          "plants": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.92
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The overall length follows the City. The smaller alternate figure is retained as a source conflict. Shore, substructure elevations, pier locations and width profile remain approximate.",
+    "Only bridge elements are modeled. Water, shoreline parks and walk connections are native context.",
+    "Draft height and centerline require verification against the built approaches."
+  ],
+  "qaCameras": [
+    {
+      "name": "downstream-overview",
+      "position": [
+        -129,
+        65,
+        68
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "aerial-curve",
+      "position": [
+        -41,
+        150,
+        -94
+      ],
+      "lookAt": [
+        -2,
+        4,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "historic-piers",
+      "position": [
+        36,
+        6,
+        -49
+      ],
+      "lookAt": [
+        -2,
+        3,
+        -19
+      ],
+      "fov": 51
+    },
+    {
+      "name": "gardens-and-steps",
+      "position": [
+        -39,
+        13,
+        31
+      ],
+      "lookAt": [
+        -10,
+        4,
+        2
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3608,
+    "vertices": 7956,
+    "materials": 5,
+    "bytes": 332968,
+    "sha256": "sha256:fb445e954a1af401d9f158423b7bd89167f1f5e88e36d6c6efc7e8f03f2343a7"
+  }
+}

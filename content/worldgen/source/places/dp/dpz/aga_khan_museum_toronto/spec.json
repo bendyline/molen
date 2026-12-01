@@ -1,0 +1,311 @@
+{
+  "id": "aga_khan_museum_toronto",
+  "assetId": "molen.worldgen.structure.aga_khan_museum_toronto",
+  "title": "Aga Khan Museum",
+  "wikidataId": "Q4690937",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.332,
+    "latitude": 43.72529
+  },
+  "visualBrief": "Maki's pale granite gallery building with deep angular openings, a folded auditorium cap and a fully open, glazed central court.",
+  "sourceFacts": {
+    "heightMeters": 17.9,
+    "footprintMeters": [
+      81,
+      54
+    ],
+    "courtyardAreaSquareMeters": 251,
+    "openedYear": 2014
+  },
+  "actualBounds": {
+    "min": [
+      -40.900001525878906,
+      0,
+      -27.399999618530273
+    ],
+    "max": [
+      40.900001525878906,
+      17.899999618530273,
+      36
+    ]
+  },
+  "size": [
+    81.80000305175781,
+    17.899999618530273,
+    63.39999961853027
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the southwestern Aga Khan Park entrance and the Ismaili Centre beyond",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://agakhanmuseum.org/aga-khan-museum-site/",
+    "https://divisare.com/projects/446049-maki-and-associates-ruta-krau-aga-khan-museum",
+    "https://aga-khan-museum-assets.s3.amazonaws.com/uploads/2024/05/FloorPlan.pdf",
+    "https://www.constructioncanada.net/aga-khan-museum-building-with-stone/",
+    "https://mapcarta.com/W229680078",
+    "https://mapcarta.com/Ismaili_Centre%2C_Toronto",
+    "https://whc.unesco.org/en/statesparties/ca/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -79.332,
+      43.72529
+    ],
+    "heading": -0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W229680078",
+    "note": "Named OSM way 229680078 supplies the building center. Architectural sources identify a 45-degree orientation from north and the double-height entry aligned with the Ismaili Centre across the park. The mapped Ismaili Centre lies southwest, signing the modeled entrance direction approximately 225 degrees."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dpz/aga_khan_museum_toronto/models/aga-khan-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.79,
+        "metallic": 0.1
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.1
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.33,
+        "metallic": 0.12
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33,
+            "metallic": 0.12
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33,
+            "metallic": 0.12
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The footprint dimensions, courtyard area and solar orientation are published. Wall heights, sill dimensions and small roof trim are estimated from built views and venue plans.",
+    "The attached entrance landing is included. The Ismaili Centre, formal reflecting pools and the rest of the park are independently placed geography."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-facing-stone-entrance",
+      "position": [
+        81,
+        47,
+        101
+      ],
+      "lookAt": [
+        0,
+        7.7,
+        5
+      ],
+      "fov": 46
+    },
+    {
+      "name": "open-court-and-folded-roof",
+      "position": [
+        -51,
+        116,
+        42
+      ],
+      "lookAt": [
+        0,
+        6,
+        1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "eastern-clerestory-cuts",
+      "position": [
+        98,
+        37,
+        -109
+      ],
+      "lookAt": [
+        0,
+        7.8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "shaded-portal-and-stone",
+      "position": [
+        18,
+        4.2,
+        57
+      ],
+      "lookAt": [
+        1,
+        7,
+        24
+      ],
+      "fov": 64
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2330,
+    "vertices": 4670,
+    "materials": 5,
+    "bytes": 199316,
+    "sha256": "sha256:e3aa9f4980175ace9be61f3c63e4576b124dd2d08e2eeaad94a4275a315299f5"
+  }
+}

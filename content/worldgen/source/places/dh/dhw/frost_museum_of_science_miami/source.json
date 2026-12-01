@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.frost_museum_of_science_miami",
+  "kind": "static-structure",
+  "title": "Phillip and Patricia Frost Museum of Science",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.frost_museum_of_science_miami",
+        "output": "assets/places/dh/dhw/frost_museum_of_science_miami/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1def003a5da7c8dd62a3e5cea1a5e2435839602ef11eea17ba35b9f2e479e89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/frost-science.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

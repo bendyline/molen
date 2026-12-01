@@ -1,0 +1,257 @@
+{
+  "id": "jiangsu_grand_theatre_nanjing",
+  "assetId": "molen.worldgen.structure.jiangsu_grand_theatre_nanjing",
+  "title": "Jiangsu Grand Theatre",
+  "category": "performing arts center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.7084,
+    "latitude": 32.0146
+  },
+  "visualBrief": "Four separate silver, water-droplet theatre shells in their mapped positions on a raised lotus-leaf terrace.",
+  "size": [
+    288.5,
+    51,
+    381
+  ],
+  "actualBounds": {
+    "min": [
+      -139,
+      0,
+      -182
+    ],
+    "max": [
+      149.5,
+      51,
+      199
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X east",
+    "front": "+Z south",
+    "origin": "Ground below the approximate complex reference point, near the passage between halls"
+  },
+  "sourceFacts": {
+    "cityAddress": "181 Mengdu Avenue, Jianye, Nanjing",
+    "principalHalls": [
+      "Opera House",
+      "Concert Hall",
+      "Drama Hall",
+      "Variety Hall"
+    ],
+    "form": "four distinct silver shells on a landscaped podium"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://english.nanjing.gov.cn/IWantto/Travel/PlacestoGo/Theaters/202405/t20240511_4663661.html",
+    "https://www.xinhuanet.com/english/2017-07/21/c_136462378.htm",
+    "https://www.ourjiangsu.com/a/20170426/1493207827349.shtml",
+    "https://zh.wikipedia.org/wiki/%E6%B1%9F%E8%98%87%E5%A4%A7%E5%8A%87%E9%99%A2",
+    "https://mapcarta.com/W1490674335",
+    "https://mapcarta.com/W1490674336",
+    "https://mapcarta.com/W780201169",
+    "https://mapcarta.com/W780201168",
+    "https://whc.unesco.org/en/list/1004/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.7084,
+      32.0146
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://zh.wikipedia.org/wiki/%E6%B1%9F%E8%98%87%E5%A4%A7%E5%8A%87%E9%99%A2",
+    "note": "The campus reference and cardinal axes place all four halls from separately named OpenStreetMap building points. Approximate local centers are Opera [−57.6,132.5], Concert [37.8,99.1], Drama [71.7,−32.3], Variety [−45.3,−116.9] m east and south. Shell envelopes and terrace outline are interpreted. The standard terrain tile 15/27189/13305 is absent from the local cache."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Campus draft anchors four halls separately. Shell slopes, plaza contours, roofs and exterior finishes are medium-fi interpretations of reported form and site photographs.",
+    "Two smaller halls are part of the programme. This model represents the four principal exterior shells and shared approach terrace.",
+    "Native elevations and the campus perimeter require map and terrain review."
+  ],
+  "qaCameras": [
+    {
+      "name": "four-hall-plan",
+      "position": [
+        -30,
+        495,
+        45
+      ],
+      "lookAt": [
+        0,
+        10,
+        7
+      ],
+      "fov": 50
+    },
+    {
+      "name": "concert-and-opera",
+      "position": [
+        33,
+        19,
+        257
+      ],
+      "lookAt": [
+        -19,
+        21,
+        108
+      ],
+      "fov": 60
+    },
+    {
+      "name": "drop-panel-seams",
+      "position": [
+        148,
+        57,
+        -83
+      ],
+      "lookAt": [
+        26,
+        19,
+        -55
+      ],
+      "fov": 60
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wts/jiangsu_grand_theatre_nanjing/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "terrace": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "shell": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.52,
+        "metallic": 0.27
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.13
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#4b6b75",
+        "name": "recessed blue-grey glazing",
+        "roughness": 0.25,
+        "metallic": 0.16
+      },
+      "garden": {
+        "slot": "foundation",
+        "localRef": "palette:#768458",
+        "name": "lotus terrace planting",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "foundation",
+        "localRef": "palette:#648a8d",
+        "name": "entry reflecting basin",
+        "roughness": 0.36,
+        "metallic": 0.08
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "terrace": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.52,
+            "metallic": 0.27
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.13
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4b6b75",
+            "name": "recessed blue-grey glazing",
+            "roughness": 0.25,
+            "metallic": 0.16
+          },
+          "garden": {
+            "slot": "foundation",
+            "localRef": "palette:#768458",
+            "name": "lotus terrace planting",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#648a8d",
+            "name": "entry reflecting basin",
+            "roughness": 0.36,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5472,
+    "vertices": 9536,
+    "materials": 7,
+    "bytes": 412896,
+    "sha256": "sha256:ea29186b808ba9070e962e15a17662c5f1a85e8887c44f044b923b6c9084cade"
+  }
+}

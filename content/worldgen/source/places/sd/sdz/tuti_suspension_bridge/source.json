@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tuti_suspension_bridge",
+  "kind": "static-structure",
+  "title": "Tuti Suspension Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tuti_suspension_bridge",
+        "output": "assets/places/sd/sdz/tuti_suspension_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:57374175b0823a216d0983e392c385ac2977f9fc626d0d0dc32c21f930fd333d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/blue-nile-suspension.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

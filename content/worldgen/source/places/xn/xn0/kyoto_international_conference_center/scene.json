@@ -1,0 +1,77 @@
+{
+  "format": "molen/scene@3",
+  "name": "Kyoto International Conference Center exterior review",
+  "seed": "kyoto_international_conference_center",
+  "tickRate": 30,
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.kyoto_international_conference_center",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#d3e4e9",
+            "ground": "#9b9586",
+            "intensity": 1.8
+          },
+          "sun": {
+            "direction": [
+              -6,
+              10,
+              7
+            ],
+            "color": "#fff1d4",
+            "intensity": 2.8,
+            "castShadow": true
+          },
+          "background": "#bfdae4",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      31,
+      90,
+      224
+    ],
+    "lookAt": [
+      -33,
+      10,
+      17
+    ],
+    "fov": 54
+  },
+  "physics": {
+    "engine": "none"
+  }
+}

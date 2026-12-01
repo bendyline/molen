@@ -1,0 +1,239 @@
+{
+  "id": "vdara_hotel_spa",
+  "assetId": "molen.worldgen.structure.vdara_hotel_spa",
+  "title": "Vdara Hotel & Spa",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.17804,
+    "latitude": 36.10948
+  },
+  "visualBrief": "Three nested curved bands · Roofline stepping from the 174-meter central crescent · Low glazed drop-off in front of the southern bend",
+  "size": [
+    135.42816162109375,
+    176,
+    75.83620834350586
+  ],
+  "actualBounds": {
+    "min": [
+      -63,
+      -2,
+      -30
+    ],
+    "max": [
+      72.42816162109375,
+      174,
+      45.83620834350586
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.rvapc.com/works/vdara-hotel-spa-at-citycenter/",
+    "https://build.protomaps.com/20261031.pmtiles",
+    "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.17804,
+      36.10948
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "mappedFootprint": {
+      "outline": [
+        [
+          -62,
+          -14
+        ],
+        [
+          -63,
+          -15
+        ],
+        [
+          -63,
+          -30
+        ],
+        [
+          47,
+          -30
+        ],
+        [
+          47,
+          -23
+        ],
+        [
+          49,
+          -16
+        ],
+        [
+          51,
+          -8
+        ],
+        [
+          57,
+          3
+        ],
+        [
+          61,
+          10
+        ],
+        [
+          67,
+          17
+        ],
+        [
+          72,
+          22
+        ],
+        [
+          72,
+          37
+        ],
+        [
+          64,
+          31
+        ],
+        [
+          65,
+          42
+        ],
+        [
+          48,
+          32
+        ],
+        [
+          43,
+          30
+        ],
+        [
+          46,
+          25
+        ],
+        [
+          41,
+          21
+        ],
+        [
+          30,
+          15
+        ],
+        [
+          22,
+          12
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          -11,
+          6
+        ],
+        [
+          -16,
+          6
+        ],
+        [
+          -17,
+          -3
+        ],
+        [
+          -27,
+          -3
+        ],
+        [
+          -38,
+          0
+        ],
+        [
+          -49,
+          5
+        ],
+        [
+          -54,
+          -6
+        ],
+        [
+          -57,
+          -4
+        ]
+      ],
+      "source": "https://build.protomaps.com/20261031.pmtiles",
+      "basis": "Projected, rounded outer ring of Protomaps feature 52776578347826 from the checked-in Bellagio extract. The outline follows the occupied hotel and mapped crescent edges, including small internal building-part seams."
+    },
+    "terrainElevation": 648.61,
+    "terrainBasis": "Bilinear reading of the unmodified standard viewer z14 Terrarium field retained in the Bellagio terrain-grid.json; endpoint grades and urban surface returns are approximate.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/vdara_hotel_spa/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        25.028305053710938,
+        3,
+        77.83620834350586
+      ],
+      "lookAt": [
+        4.714080810546875,
+        22,
+        7.91810417175293
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1980,
+    "vertices": 3960,
+    "materials": 4,
+    "bytes": 169040,
+    "sha256": "sha256:5afd63432d8ace962ae53cb4c2ab523458f561ae5964c6347579fcf70b5c5bee"
+  }
+}

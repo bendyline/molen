@@ -1,0 +1,191 @@
+{
+  "id": "netaji_indoor_stadium",
+  "assetId": "molen.worldgen.structure.netaji_indoor_stadium",
+  "title": "Netaji Indoor Stadium",
+  "category": "arena",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 88.34165,
+    "latitude": 22.5661
+  },
+  "visualBrief": "Broad closed roof over a low blue oval. Repeated concrete concourse bays wrap around the hall with a projecting roadside canopy.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the approximate westward Strand Road approach, with the stadium toward the neighboring Eden Gardens side behind.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "firstOpened": 1975,
+    "reportedCapacity": 12000,
+    "stadiumWay": 102784451
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Building_of_Netaji_Indoor_Stadium_07.jpg",
+    "https://commons.wikimedia.org/wiki/File:Building_of_Netaji_Indoor_Stadium_15.jpg",
+    "https://www.tripopola.com/location/kolkata/netaji-indoor-stadium/14351",
+    "https://electionkolkatanorth.com/demp/2026/DEMP_FINAL_PRINTING_Rev_1.pdf#page=102",
+    "https://mapcarta.com/W102784451",
+    "https://www.dainikstatesmannews.com/sports/netaji-indoor-stadium-at-50/117187",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      88.34165,
+      22.5661
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W102784451",
+    "sourceDocument": "site-reference.json",
+    "note": "The named stadium building way and Wikidata identity supply the draft anchor. The Strand Road approach and PWD plan support the west-facing entry proposal. The building perimeter, road approach and grade await a standard map fit."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tun/netaji_indoor_stadium/models/netaji-arena.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.61,
+            "metallic": 0.1
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.38,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The oval shell comes from the plan and venue photographs. Roof curvature, facade bay spacing, eave height and canopy dimensions are approximate.",
+    "The model represents the closed indoor arena alone. Nearby sports halls, cricket stands, signs, sculpture and temporary banners are outside its scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "strand-road-overview",
+      "position": [
+        83,
+        46,
+        116
+      ],
+      "lookAt": [
+        0,
+        8,
+        4
+      ],
+      "fov": 47
+    },
+    {
+      "name": "roof-oval",
+      "position": [
+        53,
+        164,
+        52
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "entry-concourse",
+      "position": [
+        -35,
+        7,
+        82
+      ],
+      "lookAt": [
+        0,
+        6,
+        42
+      ],
+      "fov": 65
+    },
+    {
+      "name": "eden-gardens-side",
+      "position": [
+        -112,
+        30,
+        -59
+      ],
+      "lookAt": [
+        0,
+        7,
+        -5
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    109.0199966430664,
+    17.479999542236328,
+    108.81999969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -54.5099983215332,
+      0,
+      -49.709999084472656
+    ],
+    "max": [
+      54.5099983215332,
+      17.479999542236328,
+      59.11000061035156
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2980,
+    "vertices": 5864,
+    "materials": 4,
+    "bytes": 249636,
+    "sha256": "sha256:6577ef6d3662d2fa32255cf8e79afe01e8efa9063efc7d115041413cf4a418c9"
+  }
+}

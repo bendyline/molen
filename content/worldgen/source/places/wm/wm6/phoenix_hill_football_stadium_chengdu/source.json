@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.phoenix_hill_football_stadium_chengdu",
+  "kind": "static-structure",
+  "title": "Phoenix Hill Sports Park Football Stadium",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.phoenix_hill_football_stadium_chengdu",
+        "output": "assets/places/wm/wm6/phoenix_hill_football_stadium_chengdu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea76b517bea095d527defca2fe19f4b77436de17cdcb37eb9a7762e938bc4d76"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

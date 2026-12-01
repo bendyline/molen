@@ -1,0 +1,206 @@
+{
+  "id": "fosun_foundation_shanghai",
+  "assetId": "molen.worldgen.structure.fosun_foundation_shanghai",
+  "title": "Fosun Foundation Shanghai",
+  "category": "art-center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.49357,
+    "latitude": 31.22887
+  },
+  "visualBrief": "Three staggered bronze screens with draped hems, on a stepped granite gallery above a recessed glazed entrance.",
+  "size": [
+    41,
+    22.850000381469727,
+    29.5
+  ],
+  "actualBounds": {
+    "min": [
+      -20.5,
+      0,
+      -14.75
+    ],
+    "max": [
+      20.5,
+      22.850000381469727,
+      14.75
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the plaza in the preview frame",
+    "origin": "Ground level beneath the cultural centre"
+  },
+  "sourceFacts": {
+    "aboveGroundStories": 4,
+    "curtainLayers": 3,
+    "sleeves": 675,
+    "sleeveDiameterMeters": 0.3,
+    "sleeveLengthRangeMeters": [
+      2,
+      16
+    ],
+    "completed": 2017
+  },
+  "geometrySource": "Original deterministic reconstruction from published venue dimensions, architectural elevations and exterior photographs.",
+  "materialMethod": "Shared bronze, painted metal, granite, concrete and roof membrane with metric UVs. Locally tinted blue-grey glazing.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.fosunfoundation.com/en/fosun-foundation-shanghai",
+    "https://heatherwick.com/project/bund-finance-centre/",
+    "https://www.architetturaecosostenibile.it/architettura/progetti/fosun-foundation-foster-heatherwick-103",
+    "https://www.asau.ru/files/pdf/2376052.pdf#page=202",
+    "https://www.metalocus.es/en/news/fosun-foundation-a-theatre-curtain-facade-completed-heatherwick-studio-foster-partners",
+    "https://www.openstreetmap.org/way/520214798",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.49357,
+      31.22887
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/520214798",
+    "note": "Anchor from the mapped Shanghai arts centre. Native heading and fit are draft."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wtw/fosun_foundation_shanghai/models/curtain-center.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.7,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.1,
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.37,
+            "metallic": 0.37
+          },
+          "underside": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.67,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28,
+            "metallic": 0.23
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The venue and construction references inform scale. Roof height, plan dimensions, floor setbacks and sleeve positions are approximate exterior reconstruction.",
+    "The three curtains are held in an illustrative phase. The source geometry has 675 sleeves and does not simulate the live mechanisms.",
+    "Scope is the four-storey arts venue and its immediate plinth. Its neighbor buildings, roof installations, interiors and logos are outside scope.",
+    "The reference coordinate follows the mapped building. Heading, footprint and ground contact await Earth placement review."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza-height",
+      "position": [
+        17,
+        3.2,
+        49
+      ],
+      "lookAt": [
+        0,
+        9.8,
+        2
+      ],
+      "fov": 44
+    },
+    {
+      "name": "street-and-curtain",
+      "position": [
+        -53,
+        18,
+        -40
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "roof-terrace",
+      "position": [
+        41,
+        58,
+        -49
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 39
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14868,
+    "vertices": 26724,
+    "materials": 6,
+    "bytes": 1144160,
+    "sha256": "sha256:6c6d731945b581cb6c4f6a7af6a7819f30309843c7d48a241913abc5e446585d"
+  }
+}

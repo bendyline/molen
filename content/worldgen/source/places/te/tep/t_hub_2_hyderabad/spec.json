@@ -1,0 +1,317 @@
+{
+  "id": "t_hub_2_hyderabad",
+  "assetId": "molen.worldgen.structure.t_hub_2_hyderabad",
+  "title": "T-Hub 2.0",
+  "category": "office building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 78.379025,
+    "latitude": 17.434008
+  },
+  "visualBrief": [
+    "Two outward concrete-and-steel office cantilevers with open areas beneath",
+    "Light silver checker-panel ribbons over dark recessed glazing",
+    "Four structural towers around the glazed incubator entrance"
+  ],
+  "sourceFacts": {
+    "heightMeters": 45.6,
+    "heightEstimated": true,
+    "floorCount": 10,
+    "cantileverMeters": {
+      "north": 34,
+      "south": 26,
+      "east": 9,
+      "west": 9
+    },
+    "mainCores": 4
+  },
+  "actualBounds": {
+    "min": [
+      -30.399999618530273,
+      0,
+      -50.834999084472656
+    ],
+    "max": [
+      30.399999618530273,
+      45.599998474121094,
+      44.1349983215332
+    ]
+  },
+  "size": [
+    60.79999923706055,
+    45.599998474121094,
+    94.96999740600586
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://gyanodaya.iimk.ac.in/site/assets/docs/T-HubCaseStudy-Gyanodaya.pdf#page=9",
+    "https://www.hcisingapore.gov.in/pdf/pink_book_13oct2021.pdf#page=47",
+    "https://asure.in/projects/t-hub",
+    "https://www.thenewsminute.com/telangana/t-hub-20-hyderabad-be-inaugurated-june-28-four-things-know-165327",
+    "https://startup.telangana.gov.in/locations/t-hub-phase-2/",
+    "https://mapcarta.com/W1410023093"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      78.379025,
+      17.434008
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.findlatitudeandlongitude.com/l/T-Hub%2BPhase%2B2%2C%2BSilpa%2BGram%2BCraft%2BVillage%2C%2BSerilingampally%2C%2BWest%2BZone%2C%2BHyderabad%2C%2BHyderabad%2C%2BTelangana%2C%2B500032%2C%2BIndia/10292263/",
+    "note": "Actual layout spans roughly north–south by IIM Kozhikode's case study. The model assigns the longer extension to geographic north and assumes a public south approach. Native facade and road alignment need review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/te/tep/t_hub_2_hyderabad/models/thub.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.23,
+        "roughness": 0.59
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.16,
+        "roughness": 0.36
+      },
+      "pavement": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.84
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.59
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.36
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.59
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.36
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.59
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.36
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The modeled height and floor-by-floor panel arrangements are estimated from credited exterior views.",
+    "The building is modeled separately from T-Works, HITEC City offices and the older T-Hub 1.0 on the IIIT campus.",
+    "Public entrance heading and native building footprint remain unverified."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach",
+      "position": [
+        111,
+        69,
+        125
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-cantilever",
+      "position": [
+        -135,
+        88,
+        -110
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "base-and-soffit",
+      "position": [
+        53,
+        10,
+        76
+      ],
+      "lookAt": [
+        0,
+        16,
+        15
+      ],
+      "fov": 54
+    },
+    {
+      "name": "panel-detail",
+      "position": [
+        54,
+        39,
+        -49
+      ],
+      "lookAt": [
+        12,
+        32,
+        -26
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3548,
+    "vertices": 7096,
+    "materials": 5,
+    "bytes": 301260,
+    "sha256": "sha256:7a956379bbe204e1c3d126636f1e5f1564e71b670a3126743ea0e53f73ec9894"
+  }
+}

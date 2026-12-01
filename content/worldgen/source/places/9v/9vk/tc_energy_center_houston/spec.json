@@ -1,0 +1,286 @@
+{
+  "id": "tc_energy_center_houston",
+  "assetId": "molen.worldgen.structure.tc_energy_center_houston",
+  "title": "TC Energy Center",
+  "wikidataId": "Q806669",
+  "category": "landmark",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -95.36646,
+    "latitude": 29.76065
+  },
+  "visualBrief": [
+    "Three stepped red granite tower segments",
+    "Steep gabled roofs and repeated copper finials",
+    "Narrow dark glazing and low arched Louisiana Street banking hall"
+  ],
+  "sourceFacts": {
+    "heightMeters": 237.8,
+    "heightEstimated": false,
+    "floorCount": 56,
+    "bankingHallHeightFeet": 125,
+    "louisianaPortalHeightFeet": 75,
+    "openedYear": 1983
+  },
+  "actualBounds": {
+    "min": [
+      -40.9979248046875,
+      0,
+      -32.735633850097656
+    ],
+    "max": [
+      39.64622497558594,
+      237.8000030517578,
+      34.09827423095703
+    ]
+  },
+  "size": [
+    80.64414978027344,
+    237.8000030517578,
+    66.83390808105469
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.hines.com/properties/tc-energy-center-houston",
+    "https://www.skyscrapercenter.com/building/amtrust-financial-building/1026",
+    "https://www.cbre.com/properties/properties-for-lease/office/details/US-SMPL-27841/tc-energy-center-700-louisiana-street-houston-tx-77002",
+    "https://images3.loopnet.com/d2/xlOU4EFfpf0EcUYGXGxowQ69CJhDTCMCS9_X-LMj0oo/document.pdf#page=4",
+    "https://www.markethooks.com/tc-energy-center",
+    "https://mapcarta.com/W54169596",
+    "https://mapcarta.com/W580965929",
+    "https://www.flickr.com/photos/warrenlemay/53690679612/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -95.36646,
+      29.76065
+    ],
+    "heading": 0.94,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W54169596",
+    "note": "The leasing description locates the large public arch and lower banking hall on Louisiana Street and the tower strip toward Smith Street. The approximate signed southeast cross-block axis uses the mapped TC Energy Center and Pennzoil Place across Louisiana Street."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9v/9vk/tc_energy_center_houston/models/tc-energy.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.8
+      },
+      "cap": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.32,
+        "roughness": 0.65
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.2,
+        "roughness": 0.42
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.8
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.32,
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.42
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.8
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.32,
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.42
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.8
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.32,
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.42
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Massing subdivisions, roof heights below the tallest finials, and precise gable outlines are estimated from photographs and public elevations.",
+    "Exterior only. Native wall fit, individual grade and the shift of the true tower center within the block require review."
+  ],
+  "qaCameras": [
+    {
+      "name": "louisiana-and-gables",
+      "position": [
+        -96,
+        134,
+        300
+      ],
+      "lookAt": [
+        3,
+        121,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "smith-side-roofs",
+      "position": [
+        101,
+        230,
+        -247
+      ],
+      "lookAt": [
+        0,
+        120,
+        -12
+      ],
+      "fov": 54
+    },
+    {
+      "name": "banking-hall-arch",
+      "position": [
+        -15,
+        8,
+        83
+      ],
+      "lookAt": [
+        1,
+        15,
+        28
+      ],
+      "fov": 58
+    },
+    {
+      "name": "top-copper-finials",
+      "position": [
+        86,
+        232,
+        90
+      ],
+      "lookAt": [
+        13,
+        208,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3784,
+    "vertices": 7500,
+    "materials": 4,
+    "bytes": 318184,
+    "sha256": "sha256:76edeed91410b64357d3e00d28d189df163e93b4b72fa37173a544400e96a911"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "encore_las_vegas",
+  "assetId": "molen.worldgen.structure.encore_las_vegas",
+  "title": "Encore Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1647,
+    "latitude": 36.129556
+  },
+  "visualBrief": "Narrower, deeper-bowed bronze slab with a higher crown · Cream horizontal lines and the sloping high end · Lower cream resort wing with an arcade on the Strip side",
+  "size": [
+    163.8000030517578,
+    192,
+    151.4000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -81.9000015258789,
+      0,
+      -77.4000015258789
+    ],
+    "max": [
+      81.9000015258789,
+      192,
+      74
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.dfinsolutions.com/sites/default/files/documents/2020-07/882700%20Wynn%20Resorts%20Limited.PDF#page=2",
+    "https://www.sec.gov/Archives/edgar/data/1174922/000119312524072696/d812056dars.pdf#page=1"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1647,
+      36.129556
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/encore_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        24.570000457763673,
+        3,
+        106
+      ],
+      "lookAt": [
+        0,
+        22,
+        -1.7000007629394531
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3392,
+    "vertices": 6736,
+    "materials": 6,
+    "bytes": 286844,
+    "sha256": "sha256:9112687c10d3ecd0f7e9e234239427180158684c168708eccb58189819c0ba63"
+  }
+}

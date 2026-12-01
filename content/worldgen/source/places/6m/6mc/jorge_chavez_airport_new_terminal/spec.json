@@ -1,0 +1,210 @@
+{
+  "id": "jorge_chavez_airport_new_terminal",
+  "assetId": "molen.worldgen.structure.jorge_chavez_airport_new_terminal",
+  "title": "Jorge Chávez Airport new passenger terminal",
+  "category": "airport terminal",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.1163278,
+    "latitude": -12.0297944
+  },
+  "visualBrief": "A broad glazed passenger hall and pale overhanging roof lead to three connected passenger piers with boarding bridges.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the south-southeast landside approach. The northern pier extends opposite it. The local origin is at the center of the main hall.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "inaugurated": "2025-05-30",
+    "relocationCompleted": "2025-06-01",
+    "openingPhaseAreaSquareMeters": 209277,
+    "phase1BRegulatorReportDate": "2026-06-05",
+    "phase1BReportedAreaSquareMeters": 272000,
+    "phase1BAddedOperationalAreaSquareMeters": 63000,
+    "documentedDesignSiteOccupationSquareMeters": 91100,
+    "processorLevels": 5,
+    "piers": 3
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.ineco.com/ineco/en/communication/news/ineco-celebrates-inauguration-new-terminal-jorge-chavez-airport-lima",
+    "https://www.ositran.gob.pe/anterior/wp-content/uploads/2025/03/anexo-4-planos-del-area-de-nuevo-terminal-de-pasajeros.pdf#page=4",
+    "https://www.gob.pe/institucion/ositran/noticias/1402119-ositran-superviso-la-culminacion-de-las-obras-de-la-fase-1b-del-nuevo-terminal-de-pasajeros-del-aeropuerto-jorge-chavez",
+    "https://cdn.www.gob.pe/uploads/document/file/3541010/Informe_00826_2022_SENACE_PE_DEIN.pdf.pdf#page=96",
+    "https://www.senace.gob.pe/wp-content/uploads/filebase/comunicaciones/eia-meia/lima_airport_partners/LAP_PPC.pdf#page=62",
+    "https://www.congreso.gob.pe/Docs/comisiones2024/Transportes/files/presentaciones/se-08-exposici%C3%B3n-40-lap-07-02-2025.pdf#page=6",
+    "https://cdn.www.gob.pe/uploads/document/file/7632905/6471782-rd-0024-2025-mtc_12-del-08-01-2025-modif-autoriz-func-aijc.pdf#page=3",
+    "https://commons.wikimedia.org/wiki/Category:New_terminal_at_Jorge_Ch%C3%A1vez_International_Airport",
+    "https://whc.unesco.org/en/list/0500/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -77.1163278,
+      -12.0297944
+    ],
+    "heading": 0.449,
+    "groundModelY": 0,
+    "source": "https://commons.wikimedia.org/wiki/Category:New_terminal_at_Jorge_Ch%C3%A1vez_International_Airport",
+    "sourceDocument": "site-reference.json",
+    "note": "The Wikimedia Commons category for the 2025 new terminal supplies the building-specific point. The MTC runway thresholds in WGS84 give a southward axis of about 154.2 degrees true azimuth. The Senace site description and the March 2025 plan support using this approximate axis for the passenger-hall frontage. The two airport runways, the southern landside access and the three pier directions are site controls. Exact registration of the footprint and curb grade await native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6m/6mc/jorge_chavez_airport_new_terminal/models/new-terminal.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "pale": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.72,
+            "metallic": 0.08
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.78,
+            "metallic": 0.12
+          },
+          "grid": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.49,
+            "metallic": 0.14
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.31,
+            "metallic": 0.17
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the new passenger terminal and its immediate frontage. The separate former terminal, runways, tower, roads and apron remain external context.",
+    "The exterior follows the 2025 silhouette and represents the documented 2026 completion with approximate meter-scale massing. The roof footprint, boarding-bridge arrangement and envelope height require on-map fitting. The published operational areas describe several floors."
+  ],
+  "qaCameras": [
+    {
+      "name": "frontage-aerial",
+      "position": [
+        534,
+        280,
+        570
+      ],
+      "lookAt": [
+        0,
+        5,
+        -105
+      ],
+      "fov": 49
+    },
+    {
+      "name": "three-pier-plan",
+      "position": [
+        0,
+        860,
+        12
+      ],
+      "lookAt": [
+        0,
+        3,
+        -126
+      ],
+      "fov": 50
+    },
+    {
+      "name": "passenger-curb",
+      "position": [
+        145,
+        13,
+        160
+      ],
+      "lookAt": [
+        8,
+        15,
+        32
+      ],
+      "fov": 68
+    },
+    {
+      "name": "north-airside",
+      "position": [
+        435,
+        160,
+        -559
+      ],
+      "lookAt": [
+        0,
+        9,
+        -125
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    712.197509765625,
+    25.75,
+    471
+  ],
+  "actualBounds": {
+    "min": [
+      -357.5987548828125,
+      0,
+      -363
+    ],
+    "max": [
+      354.5987548828125,
+      25.75,
+      108
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6104,
+    "vertices": 12208,
+    "materials": 5,
+    "bytes": 515976,
+    "sha256": "sha256:e278b287e6b1f50355766ca0d09a551711f0f428c1840add6be468f83792f727"
+  }
+}

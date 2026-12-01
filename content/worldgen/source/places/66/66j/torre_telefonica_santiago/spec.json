@@ -1,0 +1,197 @@
+{
+  "id": "torre_telefonica_santiago",
+  "assetId": "molen.worldgen.structure.torre_telefonica_santiago",
+  "title": "Torre Telefónica",
+  "category": "office tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -70.63225,
+    "latitude": -33.43703
+  },
+  "visualBrief": "Thirty-meter glazed office span between concrete flanks and an asymmetric handset-like service crown.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Mapped tower center at provisional local grade",
+    "note": "+Z points toward Plaza Italia."
+  },
+  "sourceFacts": {
+    "architect": "Iglesis Prat with Mario Paredes & Arquitectos Asociados",
+    "architecturalHeightMeters": 143,
+    "publishedRoofHeightMeters": 134,
+    "publishedStructuralSpanMeters": 30,
+    "occupiedFloors": 34
+  },
+  "referencePages": [
+    "https://iglesisarquitectos.cl/proyecto/edificio-corporativo-ctc-telefonica/",
+    "https://www.skyscrapercenter.com/building/torre-telefonica-chile/4237",
+    "https://www.openstreetmap.org/way/39928382",
+    "https://www.ferrovial.com/es-es/projects-ballester/edificio-telefonica-de-santiago-de-chile-por-jose-manuel-ballester/",
+    "https://es.wikipedia.org/wiki/Torre_Telef%C3%B3nica_(Chile)"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -70.63225,
+      -33.43703
+    ],
+    "heading": -2.18,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/39928382",
+    "note": "Named commercial building way 39928382 and Q3533196 identify the original CTC tower. The architect describes the turned front as addressing Plaza Italia. Local +Z faces provisionally northwest toward that plaza. Exact tower and podium polygons and native grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The roof, screened crown, concrete cores and the glazing angle are exterior interpretations. Low auxiliary podium volumes are approximate. Native map fit and local datum remain open."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza-and-crown",
+      "position": [
+        130,
+        101,
+        176
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "glazing-and-portico",
+      "position": [
+        -55,
+        18,
+        95
+      ],
+      "lookAt": [
+        0,
+        35,
+        12
+      ],
+      "fov": 62
+    },
+    {
+      "name": "service-cores",
+      "position": [
+        133,
+        106,
+        -148
+      ],
+      "lookAt": [
+        0,
+        71,
+        0
+      ],
+      "fov": 59
+    },
+    {
+      "name": "handset-profile",
+      "position": [
+        -103,
+        156,
+        143
+      ],
+      "lookAt": [
+        0,
+        99,
+        0
+      ],
+      "fov": 58
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/66/66j/torre_telefonica_santiago/models/handset-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 4.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.2,
+        "surfaces": {
+          "core": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.42
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    61.30000114440918,
+    143,
+    60
+  ],
+  "actualBounds": {
+    "min": [
+      -29.350000381469727,
+      0,
+      -28.299999237060547
+    ],
+    "max": [
+      31.950000762939453,
+      143,
+      31.700000762939453
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3156,
+    "vertices": 6288,
+    "materials": 5,
+    "bytes": 267464,
+    "sha256": "sha256:e982d20ba8d0ebeb6e7270be4b337f49e6c538f2a55e513a13bceadd9c977909"
+  }
+}

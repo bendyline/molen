@@ -1,0 +1,112 @@
+{
+  "id": "sahara_las_vegas",
+  "assetId": "molen.worldgen.structure.sahara_las_vegas",
+  "title": "Sahara Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.15654,
+    "latitude": 36.14234
+  },
+  "visualBrief": "Three staggered hotel slabs · Pale walls with inset dark window bands · Wide low porte-cochère over the entrance",
+  "size": [
+    169.3000030517578,
+    84,
+    192.4000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -90.4000015258789,
+      0,
+      -112.9000015258789
+    ],
+    "max": [
+      78.9000015258789,
+      84,
+      79.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://mapcarta.com/25303466",
+    "https://cdn.saharalasvegas.com/wp-content/uploads/2026/05/20260513-SAHARA-Property-Map.pdf",
+    "https://www.saharalasvegas.com/hotel/rooms/wi-fi-internet-access-2022"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.15654,
+      36.14234
+    ],
+    "heading": -1.3507963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/sahara_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        19.645000457763672,
+        3,
+        111.5
+      ],
+      "lookAt": [
+        -5.75,
+        22,
+        -16.700000762939453
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 900,
+    "vertices": 1736,
+    "materials": 5,
+    "bytes": 76468,
+    "sha256": "sha256:942179ada5f5f42c79b6cec7bc6ab1629e14bd8a4ebd952eb8e734f4d36e5877"
+  }
+}

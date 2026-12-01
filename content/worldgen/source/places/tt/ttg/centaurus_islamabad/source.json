@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.centaurus_islamabad",
+  "kind": "static-structure",
+  "title": "The Centaurus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.centaurus_islamabad",
+        "output": "assets/places/tt/ttg/centaurus_islamabad/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc4868604b6d704bfd79baace6726eb15759ea0a6ad0e9d9316136d87d3ff884"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/curved-blue-towers-and-retail-podium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

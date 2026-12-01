@@ -1,0 +1,314 @@
+{
+  "id": "david_rubenstein_forum_chicago",
+  "assetId": "molen.worldgen.structure.david_rubenstein_forum_chicago",
+  "title": "David Rubenstein Forum",
+  "category": "university building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -87.5958,
+    "latitude": 41.7857
+  },
+  "visualBrief": [
+    "Five offset zinc and glass meeting volumes about a pinched central stack",
+    "Long angled cantilever over the campus approach",
+    "Two-story glazed podium and adjacent broad event room"
+  ],
+  "sourceFacts": {
+    "heightMeters": 52.1,
+    "floorCount": 10,
+    "stackedNeighborhoods": 5,
+    "northEntranceCantileverApproxMeters": 10.668,
+    "podiumStories": 2
+  },
+  "actualBounds": {
+    "min": [
+      -35,
+      0,
+      -18.25
+    ],
+    "max": [
+      25.72909927368164,
+      52.099998474121094,
+      21.899999618530273
+    ]
+  },
+  "size": [
+    60.72909927368164,
+    52.099998474121094,
+    40.14999961853027
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://architecture.uchicago.edu/locations/david_rubenstein_forum/",
+    "https://dsrny.com/project/rubenstein-chicago",
+    "https://global.ctbuh.org/resources/papers/4631-Gallagher_DavidRubensteinForum.pdf#page=2",
+    "https://www.skyscrapercenter.com/building/id/34812",
+    "https://gisapps.chicago.gov/gisimages/zoning_pds/pd43.pdf#page=169",
+    "https://maps.cookcountyil.gov/cookviewer/?search=6009+S+WOODLAWN+AVE",
+    "https://event67.com/venues/rubenstein-forum/",
+    "https://www.vmzinc.com/en-gb/case-study-rubenstein-forum-chicago"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -87.5958,
+      41.7857
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://event67.com/venues/rubenstein-forum/",
+    "note": "The university and Chicago zoning plan place the public entry along East 60th Street, north of the building, on the southeast corner with Woodlawn. Local +Z north and +X west toward Woodlawn."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dp3/david_rubenstein_forum_chicago/models/forum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "zinc": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "metallic": 0.29,
+        "roughness": 0.61
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.15,
+        "roughness": 0.36
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.22,
+        "roughness": 0.55
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.84
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "zinc": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.61
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.36
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.55
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "zinc": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.61
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.36
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.55
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "zinc": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.61
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.36
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.55
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Skew angles, glazing distribution and detailed panel layout derive from visual references and remain approximate.",
+    "The site plan was used for orientation. The published venue coordinates are rounded and need native footprint alignment.",
+    "The surrounding campus, Keller Center and Midway Plaisance are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "university-approach",
+      "position": [
+        103,
+        58,
+        102
+      ],
+      "lookAt": [
+        -4,
+        22,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "woodlawn-rear",
+      "position": [
+        -105,
+        65,
+        -113
+      ],
+      "lookAt": [
+        -4,
+        22,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "cantilever-and-entry",
+      "position": [
+        43,
+        9,
+        54
+      ],
+      "lookAt": [
+        10,
+        16,
+        4
+      ],
+      "fov": 56
+    },
+    {
+      "name": "zinc-and-view-rooms",
+      "position": [
+        53,
+        71,
+        -32
+      ],
+      "lookAt": [
+        8,
+        35,
+        1
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2660,
+    "vertices": 5320,
+    "materials": 5,
+    "bytes": 226656,
+    "sha256": "sha256:4f8c0fa3d3192b52fd8662f7aff45e0d282e221f6599cc37408f3f8878970369"
+  }
+}

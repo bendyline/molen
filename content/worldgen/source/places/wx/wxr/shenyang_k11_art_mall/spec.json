@@ -1,0 +1,314 @@
+{
+  "id": "shenyang_k11_art_mall",
+  "assetId": "molen.worldgen.structure.shenyang_k11_art_mall",
+  "title": "Shenyang K11 Art Mall",
+  "category": "landmark",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 123.43161352,
+    "latitude": 41.74868118
+  },
+  "visualBrief": [
+    "Broad asymmetric waterfront retail mass",
+    "Pale-gold and silver wavy bands around recessed glass",
+    "Tall central opening and raised planted roof terraces"
+  ],
+  "sourceFacts": {
+    "heightMeters": 43.8,
+    "heightEstimated": true,
+    "retailSpaceSquareMeters": 260000,
+    "retailLevels": 7,
+    "rearTerracesSchematic": true
+  },
+  "actualBounds": {
+    "min": [
+      -132.5,
+      0,
+      -69.98890686035156
+    ],
+    "max": [
+      132.5,
+      43.79999923706055,
+      87.30000305175781
+    ]
+  },
+  "size": [
+    265,
+    43.79999923706055,
+    157.28890991210938
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.nwcl.com.cn/en/property/developments/shenyang-new-world-centre",
+    "https://www.eternit.com.cn/Case/detail/id/394.html",
+    "https://award.kinpan.com/webvotedetails/index/2018091715050231178897f49c512c0",
+    "https://www.archina.com/index.php?a=works&g=ela&id=8976&m=index",
+    "https://www.amap.com/place/B0FFG0H7DP",
+    "https://lbs.amap.com/faq/advisory/others/39838",
+    "https://github.com/googollee/eviltransform",
+    "https://www.amap.com/place/B0FFH6UPQC"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      123.43161352,
+      41.74868118
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.amap.com/place/B0FFG0H7DP",
+    "note": "Amap named K11 entrance was approximately transformed from GCJ-02 to WGS84. The design dossier shows the principal shopping-center opening on the south plaza. Whole-wing center and axis remain unverified."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wx/wxr/shenyang_k11_art_mall/models/mall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "panel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "metallic": 0.25,
+        "roughness": 0.57
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.18,
+        "roughness": 0.35
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.82
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.35,
+        "roughness": 0.49
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.57
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.35
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.35,
+            "roughness": 0.49
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.57
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.35
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.35,
+            "roughness": 0.49
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.57
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.35
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.35,
+            "roughness": 0.49
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Outline, roof heights, decorative accent placement and terraces are photo-based interpretations.",
+    "Only the adjoining mall retail envelope is represented. The separately described New World Expo wing and high-rise towers are outside the authored geometry.",
+    "The mall point is a location control rather than a surveyed footprint centroid."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-plaza",
+      "position": [
+        152,
+        118,
+        268
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "upper-terraces",
+      "position": [
+        -156,
+        197,
+        -197
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "recessed-centre",
+      "position": [
+        55,
+        12,
+        133
+      ],
+      "lookAt": [
+        7,
+        20,
+        61
+      ],
+      "fov": 52
+    },
+    {
+      "name": "swept-wing",
+      "position": [
+        154,
+        28,
+        104
+      ],
+      "lookAt": [
+        96,
+        22,
+        51
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2840,
+    "vertices": 5680,
+    "materials": 5,
+    "bytes": 241776,
+    "sha256": "sha256:e533a064be94104927cd132fc90604b749a8a99dd5e5aa4dae315b1a8a0871a1"
+  }
+}

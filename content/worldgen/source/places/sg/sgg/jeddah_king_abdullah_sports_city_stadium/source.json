@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jeddah_king_abdullah_sports_city_stadium",
+  "kind": "static-structure",
+  "title": "King Abdullah Sports City main stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jeddah_king_abdullah_sports_city_stadium",
+        "output": "assets/places/sg/sgg/jeddah_king_abdullah_sports_city_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f6a5dda6413441faf9019c13a437b504fac45be95e01fc62e66f80ad466b52dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/golden-jewel-mashrabiya.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.african_union_conference_and_office_complex",
+  "kind": "static-structure",
+  "title": "African Union Conference and Office Complex",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.african_union_conference_and_office_complex",
+        "output": "assets/places/sc/sce/african_union_conference_and_office_complex/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e1a3f1b609a4d9bddefffe5974262a86fc0631369ff592850ad8e2cd534cd0f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/au-conference-complex.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

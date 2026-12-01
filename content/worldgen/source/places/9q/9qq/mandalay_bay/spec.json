@@ -1,0 +1,112 @@
+{
+  "id": "mandalay_bay",
+  "assetId": "molen.worldgen.structure.mandalay_bay",
+  "title": "Mandalay Bay",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1747833,
+    "latitude": 36.0918
+  },
+  "visualBrief": "Three gold-glass wings · Pale vertical end piers · Broad low casino and entrance pavilion",
+  "size": [
+    184.33331298828125,
+    146,
+    188.9000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -102.4000015258789,
+      0,
+      -98.4000015258789
+    ],
+    "max": [
+      81.93331146240234,
+      146,
+      90.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.skyscrapercenter.com/building/wd/4148",
+    "https://www.skylinescenes.com/products/skyline-of-las-vegas-strip-v43584"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1747833,
+      36.0918
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/mandalay_bay/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        17.416651916503906,
+        3,
+        123.67999633789063
+      ],
+      "lookAt": [
+        -10.233345031738281,
+        22,
+        -3.950000762939453
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2204,
+    "vertices": 4320,
+    "materials": 5,
+    "bytes": 185144,
+    "sha256": "sha256:fb8acb2305a4ff5d2cb05c81cfb81e6c6a18b4f24d2f0337c53af05a67ff6e7a"
+  }
+}

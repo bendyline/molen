@@ -1,0 +1,308 @@
+{
+  "id": "opera_residence_thu_thiem",
+  "assetId": "molen.worldgen.structure.opera_residence_thu_thiem",
+  "title": "The Opera Residence",
+  "category": "residential",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.71082,
+    "latitude": 10.77718
+  },
+  "visualBrief": "Two offset apartment towers with white angled and undulating loggia edges above a wide landscaped podium.",
+  "sourceFacts": {
+    "heightMeters": 94,
+    "heightBasis": "Model estimate from 24 levels and published exterior proportions",
+    "aboveGroundFloors": 24,
+    "towerCount": 2,
+    "siteSquareMeters": 11370
+  },
+  "actualBounds": {
+    "min": [
+      -55.5,
+      0,
+      -37.45000076293945
+    ],
+    "max": [
+      55.5,
+      94,
+      35.04999923706055
+    ]
+  },
+  "size": [
+    111,
+    94,
+    72.5
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.dpa.com.sg/projects/the-opera-residence/",
+    "https://sonkimland.vn/residential/the-opera-residence",
+    "https://www.savills.com.vn/residential/ho-chi-minh-city-projects/metropole-thu-thiem-the-opera-residences.aspx",
+    "https://photos.dotproperty.com.vn/VN/1696274/properties/5398321/plans/3011118425f34e9ae03096.pdf#page=3",
+    "https://www.vietnamskyview.com/toa-do-bay-co-san/",
+    "https://kienviet.net/2025/5/6/the-opera-residence-can-ho-hien-dai-huong-den-tuong-lai-cua-khu-do-thi-moi-thu-thiem"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.71082,
+      10.77718
+    ],
+    "heading": -1.83,
+    "groundModelY": 0,
+    "source": "https://photos.dotproperty.com.vn/VN/1696274/properties/5398321/plans/3011118425f34e9ae03096.pdf#page=3",
+    "note": "Plot 1-17 is identified near the Ba Son Bridge and east of the Riverside Park. Draft origin approximates the block using those mapped public controls; the river-facing façade supplies the provisional west-northwest +Z."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w3/w3g/opera_residence_thu_thiem/models/opera.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.24,
+        "roughness": 0.29
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.83
+      },
+      "edge": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.22,
+        "roughness": 0.5
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.86
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.29
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.5
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.86
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.29
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.5
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.86
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.29
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.5
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.86
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 24-floor Scala and Massimo twin towers are documented. The 94 m exterior height, deck widths, separation, balcony offsets and podium landscaping are reconstructed.",
+    "The model excludes nearby developments, the bridge, projected opera house, interior furnishings and landscaped riverside park.",
+    "The origin is an approximate block hypothesis. Exact tower centers, building alignment and grade require native map evidence."
+  ],
+  "qaCameras": [
+    {
+      "name": "river-terraces",
+      "position": [
+        88,
+        64,
+        189
+      ],
+      "lookAt": [
+        0,
+        44,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "twin-tower-offset",
+      "position": [
+        -87,
+        70,
+        -171
+      ],
+      "lookAt": [
+        0,
+        43,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "balcony-courses",
+      "position": [
+        64,
+        68,
+        89
+      ],
+      "lookAt": [
+        -11,
+        54,
+        4
+      ],
+      "fov": 43
+    },
+    {
+      "name": "shared-podium",
+      "position": [
+        91,
+        17,
+        100
+      ],
+      "lookAt": [
+        0,
+        17,
+        5
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4440,
+    "vertices": 8136,
+    "materials": 5,
+    "bytes": 349372,
+    "sha256": "sha256:75b1fd6c7c56d7c3510c54df0908f0508b0dc30efdfad5af1d521d0abe73a2ca"
+  }
+}

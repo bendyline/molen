@@ -1,0 +1,298 @@
+{
+  "id": "allianz_parque",
+  "assetId": "molen.worldgen.structure.allianz_parque",
+  "wikidataId": "Q4788902",
+  "title": "Allianz Parque",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -46.6784,
+    "latitude": -23.5276
+  },
+  "visualBrief": "A low elongated bowl wrapped in stainless steel strips and perforated mesh, with overlapping roof bands around the open green pitch and tiered seating.",
+  "size": [
+    222.28436279296875,
+    42.099998474121094,
+    163.70848083496094
+  ],
+  "actualBounds": {
+    "min": [
+      -111.14218139648438,
+      0,
+      -81.85424041748047
+    ],
+    "max": [
+      111.14218139648438,
+      42.099998474121094,
+      81.85424041748047
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X toward Gol Norte",
+    "front": "+Z toward Central Leste and the avenue side",
+    "origin": "Ground beneath the center of the playing surface"
+  },
+  "sourceFacts": {
+    "openedYear": 2014,
+    "fieldLengthMeters": 105,
+    "fieldWidthMeters": 68,
+    "homeClub": "Sociedade Esportiva Palmeiras",
+    "facade": "woven and perforated stainless-steel enclosure"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_perforated_round_open",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://worldstainless.org/wp-content/uploads/2025/02/Allianz_Parque.pdf#page=1",
+    "https://www.palmeiras.com.br/wp-content/uploads/2026/06/Relatorio-Palmeiras-2025-v8.pdf#page=74",
+    "https://www.maubertec.com.br/wp-content/uploads/2025/11/Revista-Estrutura-Edicao-5-2018-Concepcao-e-execucao-de-um-projeto-ousado.pdf#page=14",
+    "https://conteudo.fpf.org.br/laudosestadios/Laudo%20Seguran%C3%A7a-%20Est.%20Arena%20Allianz%20Parque-24-10-24.pdf#page=8",
+    "https://allianzparque.com.br/wp-content/uploads/2024/07/2023-SUSTAINABILITY-REPORT.pdf#page=12",
+    "https://www.wikidata.org/wiki/Q4788902",
+    "https://whc.unesco.org/en/statesparties/br/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -46.6784,
+      -23.5276
+    ],
+    "heading": 1.34,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q4788902",
+    "note": "Published stadium point approximates the pitch center. Signed axis follows the north and south goal sectors and the eastern stand on competition venue maps. Pitch bearing, exact roof footprint and exterior ground contact still require native confirmation."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The marked football pitch uses its published 105 by 68 m dimensions. Roof form, overall dimensions, panel density, viewing terraces and concourse are visual approximations from project references.",
+    "The original exterior includes roof ring, open pitch and the seating visible through it. Branding, other event configurations and stadium interiors are outside the scope.",
+    "Standard-viewer terrain tile 15/12135/18588 is absent from the local cache."
+  ],
+  "qaCameras": [
+    {
+      "name": "mesh-side",
+      "position": [
+        46,
+        8,
+        151
+      ],
+      "lookAt": [
+        0,
+        22,
+        2
+      ],
+      "fov": 57
+    },
+    {
+      "name": "pitch-and-canopy",
+      "position": [
+        49,
+        217,
+        103
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "low-concourse",
+      "position": [
+        156,
+        7,
+        55
+      ],
+      "lookAt": [
+        20,
+        22,
+        -6
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gy/allianz_parque/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "structure": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "mesh": {
+        "slot": "wall",
+        "graph": "metal_perforated_round_open",
+        "roughness": 0.52,
+        "metallic": 0.33
+      },
+      "woven": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.43,
+        "metallic": 0.28
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.54,
+        "metallic": 0.25
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#718483",
+        "name": "shaded concourse glazing",
+        "roughness": 0.32,
+        "metallic": 0.15
+      },
+      "liner": {
+        "slot": "roof",
+        "localRef": "palette:#c4cfb5",
+        "name": "light green roof inner band",
+        "roughness": 0.45,
+        "metallic": 0.09
+      },
+      "seats": {
+        "slot": "wall",
+        "localRef": "palette:#648b63",
+        "name": "green spectator rows",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "turf": {
+        "slot": "foundation",
+        "localRef": "palette:#719851",
+        "name": "mown grass",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#efefe3",
+        "name": "white pitch markings",
+        "roughness": 0.94,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "structure": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "mesh": {
+            "slot": "wall",
+            "graph": "metal_perforated_round_open",
+            "roughness": 0.52,
+            "metallic": 0.33
+          },
+          "woven": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.43,
+            "metallic": 0.28
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.54,
+            "metallic": 0.25
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#718483",
+            "name": "shaded concourse glazing",
+            "roughness": 0.32,
+            "metallic": 0.15
+          },
+          "liner": {
+            "slot": "roof",
+            "localRef": "palette:#c4cfb5",
+            "name": "light green roof inner band",
+            "roughness": 0.45,
+            "metallic": 0.09
+          },
+          "seats": {
+            "slot": "wall",
+            "localRef": "palette:#648b63",
+            "name": "green spectator rows",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#719851",
+            "name": "mown grass",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#efefe3",
+            "name": "white pitch markings",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 12248,
+    "vertices": 24496,
+    "materials": 10,
+    "bytes": 1034060,
+    "sha256": "sha256:c86a26e464252168171af4c3b1e32ea3f18d44ed2a49b1ec7e6f6da69cc17d2b"
+  }
+}

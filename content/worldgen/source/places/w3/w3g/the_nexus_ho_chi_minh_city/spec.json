@@ -1,0 +1,312 @@
+{
+  "id": "the_nexus_ho_chi_minh_city",
+  "assetId": "molen.worldgen.structure.the_nexus_ho_chi_minh_city",
+  "title": "The Nexus",
+  "category": "office",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.70685506529487,
+    "latitude": 10.779423551227088
+  },
+  "visualBrief": "The two unequal rectilinear glass office towers of phase one, with silver mullions, screened rooftop plant and individual terrace podiums around a shared hardscape.",
+  "sourceFacts": {
+    "heightMeters": 160,
+    "towerHeightMeters": [
+      141,
+      160
+    ],
+    "towerAboveGroundFloors": [
+      26,
+      35
+    ],
+    "phaseOneSiteSquareMeters": 6202.7,
+    "finished": 2023
+  },
+  "actualBounds": {
+    "min": [
+      -27.649999618530273,
+      0,
+      -53.29999923706055
+    ],
+    "max": [
+      30.100000381469727,
+      160,
+      47.849998474121094
+    ]
+  },
+  "size": [
+    57.75,
+    160,
+    101.14999771118164
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://static1.cafeland.vn/cafelandnew/hinh-anh/2023/08/16/186/GPMT--The-Nexus.pdf#page=25",
+    "https://twog-architecture.com/projects/all-projects/typologies/commercial/the-nexus-3",
+    "https://thenexus.com.vn/wp-content/uploads/2023/05/TheNexus_Brochure_EN_8.69MB.pdf#page=5",
+    "https://epsg.io/9210"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.70685506529487,
+      10.779423551227088
+    ],
+    "heading": 1.299586643838237,
+    "groundModelY": 0,
+    "source": "https://static1.cafeland.vn/cafelandnew/hinh-anh/2023/08/16/186/GPMT--The-Nexus.pdf#page=25",
+    "note": "The converted VN-2000 site centroid sets the origin for both towers. The Tôn Đức Thắng frontage boundary sets the signed southeast-facing +Z direction."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w3/w3g/the_nexus_ho_chi_minh_city/models/nexus.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.3,
+        "roughness": 0.26
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.25,
+        "roughness": 0.53
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.82
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.85
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.3,
+            "roughness": 0.26
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.53
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.3,
+            "roughness": 0.26
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.53
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.3,
+            "roughness": 0.26
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.53
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The environmental filing distinguishes 141 m and 160 m roof heights and two separate above-grade towers. Building offsets, exterior proportions and landscaping are reconstructed.",
+    "The model covers phase one at 3A–3B and both of its related office blocks. Adjacent 3C, Lotte Hotel, offices across the street, and the wider waterfront are outside scope.",
+    "The licensed property survey establishes the phase-one parcel. Individual tower footprint match and terrain fit need native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "river-quarter",
+      "position": [
+        178,
+        104,
+        237
+      ],
+      "lookAt": [
+        0,
+        75,
+        1
+      ],
+      "fov": 39
+    },
+    {
+      "name": "reverse-quarter",
+      "position": [
+        -203,
+        104,
+        -225
+      ],
+      "lookAt": [
+        0,
+        74,
+        0
+      ],
+      "fov": 39
+    },
+    {
+      "name": "street-plaza",
+      "position": [
+        78,
+        12,
+        100
+      ],
+      "lookAt": [
+        0,
+        25,
+        6
+      ],
+      "fov": 48
+    },
+    {
+      "name": "terraces",
+      "position": [
+        101,
+        175,
+        -117
+      ],
+      "lookAt": [
+        0,
+        128,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3656,
+    "vertices": 6720,
+    "materials": 5,
+    "bytes": 289008,
+    "sha256": "sha256:97f1934479d98b87bdc090ff8ee106ad6785b465f08a6347eaa29c29258c5f78"
+  }
+}

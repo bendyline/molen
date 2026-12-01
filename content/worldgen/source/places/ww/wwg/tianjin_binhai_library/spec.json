@@ -1,0 +1,204 @@
+{
+  "id": "tianjin_binhai_library",
+  "assetId": "molen.worldgen.structure.tianjin_binhai_library",
+  "title": "Tianjin Binhai Library",
+  "category": "library",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.68118,
+    "latitude": 39.01598
+  },
+  "visualBrief": "The louvered library facade opens around a transparent eye-shaped window. A 21-meter spherical auditorium sits inside the white terraced atrium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the approximate southern outer frontage, with the opposite glazing facing the cultural concourse.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architectPublishedGrossSquareMeters": 33700,
+    "levels": 5,
+    "auditoriumSphereDiameterMeters": 21,
+    "opened": 2017
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://mvrdv.com/projects/246/tianjinbinhai-library",
+    "https://www.archdaily.com/882819/tianjin-binhai-library-mvrdv-plus-tianjin-urban-planning-and-design-institute",
+    "https://www.gooood.cn/tianjin-binhai-public-library-by-mvrdv-and-tianjin-urban-planning-design-institute.htm",
+    "https://mapcarta.com/N5310836690",
+    "https://mapcarta.com/W549797468",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      117.68118,
+      39.01598
+    ],
+    "heading": 0.07,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N5310836690",
+    "sourceDocument": "site-reference.json",
+    "note": "The named Binhai library amenity node fixes the draft anchor and identifies the library within the larger arts complex. The relative library and cultural center locations inform the provisional southern frontage. The individual outline, exact bearing and grade remain pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwg/tianjin_binhai_library/models/binhai-eye.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "louver": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.61,
+            "metallic": 0.12
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "shelf": {
+            "localRef": "palette:#fffaff",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.045,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.31
+            ]
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior follows the dark louvered envelope and two eye-shaped facades. The simplified shelves and auditorium describe the view through the eye. Other rooms, surrounding canopy and buildings are outside the model.",
+    "The mesh uses transparent glazing. Offline opacity approximates the view through the eye and does not represent the browser glass material or auditorium lighting."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-eye",
+      "position": [
+        39,
+        28,
+        112
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "spherical-auditorium",
+      "position": [
+        0,
+        12,
+        67
+      ],
+      "lookAt": [
+        0,
+        14,
+        3
+      ],
+      "fov": 58
+    },
+    {
+      "name": "atrium-shelves",
+      "position": [
+        0,
+        9,
+        29.2
+      ],
+      "lookAt": [
+        0,
+        13,
+        -2
+      ],
+      "fov": 69
+    },
+    {
+      "name": "concourse-approach",
+      "position": [
+        -85,
+        40,
+        -112
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    93.80000305175781,
+    31.010000228881836,
+    71.12000274658203
+  ],
+  "actualBounds": {
+    "min": [
+      -46.900001525878906,
+      0,
+      -35.560001373291016
+    ],
+    "max": [
+      46.900001525878906,
+      31.010000228881836,
+      35.560001373291016
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7296,
+    "vertices": 14512,
+    "materials": 5,
+    "bytes": 613144,
+    "sha256": "sha256:7483cafbcc73494650cac8b331583b1401d583287d32125e1cf634dc84263859"
+  }
+}

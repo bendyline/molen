@@ -1,0 +1,311 @@
+{
+  "id": "wisma_46",
+  "assetId": "molen.worldgen.structure.wisma_46",
+  "title": "Wisma 46",
+  "category": "office-tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.82,
+    "latitude": -6.20361
+  },
+  "visualBrief": "A tall pale office slab with punched windows and bow-front blue glazing, topped by a tapering glazed shoulder and silver fountain-pen spire.",
+  "size": [
+    74,
+    261.8999938964844,
+    60.20000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -37,
+      0,
+      -27.5
+    ],
+    "max": [
+      37,
+      261.8999938964844,
+      32.70000076293945
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the modeled public approach",
+    "origin": "Ground level below the center of the main tower"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 261.9,
+    "aboveGroundStories": 46,
+    "typicalOfficeFloorAreaSquareMeters": [
+      1700,
+      1750
+    ],
+    "completed": 1996
+  },
+  "geometrySource": "Original procedural exterior from architectural height, published typical floor area and exterior photographs.",
+  "materialMethod": "Shared plain concrete, stainless steel, painted metal and granite with metric UVs. Locally tinted blue-gray glazing.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.wisma46.com/about",
+    "https://www.skyscrapercenter.com/building/building/880",
+    "https://www.fujitec.com/project/457",
+    "https://indonesiadesign.com/story/jktarchitecture-wisma-46-bni/",
+    "https://www.leads-property.com/wisma-46",
+    "https://en.wikipedia.org/wiki/Wisma_46",
+    "https://www.openstreetmap.org/way/334982528",
+    "https://commons.wikimedia.org/wiki/File:Wisma_46_(Januari_2025).jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.82,
+      -6.20361
+    ],
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Wisma_46",
+    "note": "Published tower-center approximation. Named OSM way 334982528 appears to describe the broader site. Ground fit and footprint orientation need native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qq/qqg/wisma_46/models/wisma-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.1,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.81,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_stainless",
+        "roughness": 0.38,
+        "metallic": 0.34
+      },
+      "aluminum": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.51,
+        "metallic": 0.22
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "sky": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25,
+        "metallic": 0.22
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 4,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.38,
+            "metallic": 0.34
+          },
+          "aluminum": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.51,
+            "metallic": 0.22
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "sky": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.22
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.66,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.38,
+            "metallic": 0.34
+          },
+          "aluminum": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.51,
+            "metallic": 0.22
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "sky": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.22
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.38,
+            "metallic": 0.34
+          },
+          "aluminum": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.51,
+            "metallic": 0.22
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "sky": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The architectural tip is 261.9 m. Podium and shaft section, window spacing, crown breadth and spire offsets are reconstructed from photographs and published typical office floor area.",
+    "The model represents the tower and its immediate podium. Logos, interiors, adjacent offices and garden details are outside scope.",
+    "The registered feature identity, draft tower coordinate and photographed approach inform the placement proposal. Geographic review remains open."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach",
+      "position": [
+        103,
+        119,
+        461
+      ],
+      "lookAt": [
+        0,
+        130,
+        0
+      ],
+      "fov": 36
+    },
+    {
+      "name": "reverse-quarter",
+      "position": [
+        -210,
+        173,
+        -420
+      ],
+      "lookAt": [
+        0,
+        130,
+        0
+      ],
+      "fov": 36
+    },
+    {
+      "name": "podium",
+      "position": [
+        42,
+        7,
+        111
+      ],
+      "lookAt": [
+        1,
+        25,
+        12
+      ],
+      "fov": 47
+    },
+    {
+      "name": "crown",
+      "position": [
+        61,
+        222,
+        142
+      ],
+      "lookAt": [
+        2,
+        222,
+        0
+      ],
+      "fov": 34
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3644,
+    "vertices": 7240,
+    "materials": 5,
+    "bytes": 307568,
+    "sha256": "sha256:f5a6d05cd0b9b6061b9040ee08d40a072274a7c325fd4d433e808ebe1546332a"
+  }
+}

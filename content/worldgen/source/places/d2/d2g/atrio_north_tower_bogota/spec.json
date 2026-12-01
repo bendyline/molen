@@ -1,0 +1,237 @@
+{
+  "id": "atrio_north_tower_bogota",
+  "assetId": "molen.worldgen.structure.atrio_north_tower_bogota",
+  "title": "ATRIO North Tower",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.0725926,
+    "latitude": 4.6156208
+  },
+  "visualBrief": "A tall blue-glass office tower above a permeable public plaza, with bright orange diagonal steel expressed across its tall elevations.",
+  "size": [
+    82.39999771118164,
+    201,
+    78
+  ],
+  "actualBounds": {
+    "min": [
+      -40.79999923706055,
+      0,
+      -38.099998474121094
+    ],
+    "max": [
+      41.599998474121094,
+      201,
+      39.900001525878906
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the principal glazed face",
+    "front": "+Z approximately southwest toward Calle 26 and the public plaza side",
+    "origin": "Ground below the provisional North Tower shaft center"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 201,
+    "architectPublishedFloorCount": 44,
+    "completedYear": 2020,
+    "architecture": "RSHP and El Equipo Mazzanti",
+    "structure": "bright orange diagonal composite braced frame"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://rshp.com/projects/office/atrio/",
+    "https://www.istructe.org/structural-awards/projects/2021/atrio-north-tower/",
+    "https://www.cccs.org.co/wp-content/uploads/2023/02/Estudio-de-caso-ATRIO.pdf#page=1",
+    "https://www.arpro.com.co/proyectos/en-venta/atrio-torre-norte",
+    "https://virtualglobetrotting.com/map/atrio-torre-norte/",
+    "https://whc.unesco.org/en/statesparties/co/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -74.0725926,
+      4.6156208
+    ],
+    "heading": -0.66,
+    "groundModelY": 0,
+    "source": "https://virtualglobetrotting.com/map/atrio-torre-norte/",
+    "note": "Specific North Tower site point, cross-checked against the architect's Calle 26/Avenida Caracas project reference. Heading approximates the plaza side. Published points within the development differ, so tower footprint and grade are pending native alignment."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "North Tower height and plaza concept follow the architect. Diagonal junctions, upper envelope, curtain proportions and ground clearances are exterior approximations.",
+    "The model includes the completed North Tower and its immediate open entry. The separately planned South Tower and surrounding development are outside the model.",
+    "The standard-viewer terrain tile 15/9641/15963 is absent from the local cache. Exact plaza grade and facing remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "lifted-plaza",
+      "position": [
+        31,
+        6,
+        64
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "steel-diagonals",
+      "position": [
+        80,
+        120,
+        99
+      ],
+      "lookAt": [
+        0,
+        117,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "crown-and-bracing",
+      "position": [
+        -62,
+        226,
+        -101
+      ],
+      "lookAt": [
+        0,
+        167,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d2/d2g/atrio_north_tower_bogota/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.48,
+        "metallic": 0.21
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "brace": {
+        "slot": "trim",
+        "localRef": "palette:#c28052",
+        "name": "orange expressed steel frame",
+        "roughness": 0.53,
+        "metallic": 0.13
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#66899d",
+        "name": "blue glazed office curtain",
+        "roughness": 0.26,
+        "metallic": 0.19
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.48,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "brace": {
+            "slot": "trim",
+            "localRef": "palette:#c28052",
+            "name": "orange expressed steel frame",
+            "roughness": 0.53,
+            "metallic": 0.13
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#66899d",
+            "name": "blue glazed office curtain",
+            "roughness": 0.26,
+            "metallic": 0.19
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5240,
+    "vertices": 10480,
+    "materials": 6,
+    "bytes": 443780,
+    "sha256": "sha256:6d407476d6d89fb3591ebf5bd2990d2c6da6724fdcc939b8a088457c88680ce0"
+  }
+}

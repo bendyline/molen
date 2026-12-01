@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.first_congress_tower_luanda",
+  "kind": "static-structure",
+  "title": "1st Congress Tower (Banco Económico headquarters)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.first_congress_tower_luanda",
+        "output": "assets/places/kq/kq3/first_congress_tower_luanda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a39c9c608f630325c78b8e78d9111bd22d8484ec0cfb04f528c8aa971a02c6a8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/congress-tower.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

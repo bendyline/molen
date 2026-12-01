@@ -1,0 +1,211 @@
+{
+  "id": "knust_great_hall",
+  "assetId": "molen.worldgen.structure.knust_great_hall",
+  "title": "KNUST Great Hall",
+  "category": "assembly hall",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.573234375,
+    "latitude": 6.6745625
+  },
+  "visualBrief": "Broad concrete floor plates and fins shade a two-storey ceremonial hall, with a deep canopy over tall glazed foyer doors and stairs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the Queens Road campus approach and the tall recessed glazed foyer.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architects": "Max Gerlach and Gillies-Reyburn",
+    "construction": "1964–1967",
+    "auditoriumDesignCapacity": 1600,
+    "aboveGradeStoreys": 2,
+    "hasBasement": true,
+    "designFeatures": [
+      "pilotis",
+      "flat roof",
+      "horizontal ribbon windows",
+      "deep concrete shading"
+    ]
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.knust.edu.gh/index.php/node/5023",
+    "https://www.usmodernist.org/DOCOMOMO/DOCOMOMO-2023-69.pdf#page=68",
+    "https://www.knust.edu.gh/about/knust/maps",
+    "https://commons.wikimedia.org/wiki/File:Great_Hall_KNUST.jpg",
+    "https://commons.wikimedia.org/wiki/File:An_architectural_study_of_the_Great_Hall_at_Kwame_Nkrumah_University_of_Science_and_Technology_(KNUST),_Kumasi,_showcasing_its_iconic_brutalist_design_through_a_series_of_ground-level_and_aerial_perspectives._(26033).jpg",
+    "https://www.google.com/maps?f=q&geocode=&hl=en&q=KNUST+Great+Hall+Kumasi+Ghana",
+    "https://mapcarta.com/N6939024562",
+    "https://whc.unesco.org/en/list/35/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.573234375,
+      6.6745625
+    ],
+    "heading": 2.978,
+    "groundModelY": 0,
+    "source": "https://www.google.com/maps?f=q&geocode=&hl=en&q=KNUST+Great+Hall+Kumasi+Ghana",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the center of the Great Hall’s published Queens Road plus code 6CRWMCFG+RPC. The university campus map and two geotagged record photographs independently locate the hall on the KNUST campus. The provisional +Z bearing faces the reported northeast approach photo from Raizkgh. The actual facade and ceremonial stairs need matching to the building outline and terrain."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ec/ecn/knust_great_hall/models/ceremonial-concrete-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "ground": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.54,
+            "metallic": 0.12
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.23,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The assembly hall and primary shaded wing are modeled as an exterior. The chapel and obelisk are separate structures. Ceremonial art, interior fixtures and graphics are outside the exterior model.",
+    "The primary halls and fins follow the documented two-storey project and photographs. Exact roof geometry, grade and layout of the surrounding campus require native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "queens-road-arrival",
+      "position": [
+        -54,
+        24,
+        113
+      ],
+      "lookAt": [
+        1,
+        10,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "recessed-ceremonial-foyer",
+      "position": [
+        -8,
+        3.1,
+        51
+      ],
+      "lookAt": [
+        -3,
+        9,
+        16
+      ],
+      "fov": 60
+    },
+    {
+      "name": "east-sunshade-fins",
+      "position": [
+        74,
+        28,
+        -24
+      ],
+      "lookAt": [
+        0,
+        10,
+        -2
+      ],
+      "fov": 53
+    },
+    {
+      "name": "roof-plates-and-wing",
+      "position": [
+        -54,
+        78,
+        -54
+      ],
+      "lookAt": [
+        1,
+        10,
+        0
+      ],
+      "fov": 58
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    80.5999984741211,
+    18.440000534057617,
+    63.5
+  ],
+  "actualBounds": {
+    "min": [
+      -40.29999923706055,
+      0,
+      -32
+    ],
+    "max": [
+      40.29999923706055,
+      18.440000534057617,
+      31.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1680,
+    "vertices": 3360,
+    "materials": 5,
+    "bytes": 144336,
+    "sha256": "sha256:069c3954645bb0741fd7280ede0df4fd45c9764d8c4cd60f7cbd6a24c8147cef"
+  }
+}

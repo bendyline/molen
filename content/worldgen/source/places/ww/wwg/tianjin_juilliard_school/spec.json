@@ -1,0 +1,204 @@
+{
+  "id": "tianjin_juilliard_school",
+  "assetId": "molen.worldgen.structure.tianjin_juilliard_school",
+  "title": "Tianjin Juilliard School",
+  "category": "education",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.67327,
+    "latitude": 39.00217
+  },
+  "visualBrief": "Four faceted concrete pavilions frame an open ground-level foyer. Five glazed, steel-truss bridges span the gaps above.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the westward Haihe riverside park. The railway station side is opposite.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "pavilions": 4,
+    "glazedBridges": 5,
+    "levelsPerBridge": 2,
+    "publishedGrossSquareFeet": 350000,
+    "campusOpened": 2020
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.tianjinjuilliard.edu.cn/school/campus",
+    "https://www.tianjinjuilliard.edu.cn/school/campus/classrooms-and-practice-rooms",
+    "https://fda-online.com/wp-content/uploads/2021/04/210317_TJS-Architecture-Fact-Sheet.pdf#page=1",
+    "https://www.architecturalrecord.com/articles/15072-tianjin-juilliard-by-diller-scofidio-renfro",
+    "https://www.metalocus.es/en/news/thinking-about-prices-fun-palace-tianjin-juilliard-school-diller-scofidio-renfro",
+    "https://mapcarta.com/W1215905848",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      117.67327,
+      39.00217
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1215905848",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OpenStreetMap university way supplies the draft site center. The school documents the riverside park to the west and train station to the east, informing the signed heading. Exact orientation, individual pavilion footprints and grade still need standard-map verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwg/tianjin_juilliard_school/models/juilliard-pavilions.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "panel": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.58,
+            "metallic": 0.13
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.31,
+            "metallic": 0.14
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Pavilion boundaries, height and bridge angles follow published aerial photographs and plan information. Ground circulation and faceted profiles are simplified exterior geometry.",
+    "Concert and teaching interiors, campus planting, river embankment and utilities are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "riverside-pavilions",
+      "position": [
+        81,
+        51,
+        141
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "five-bridge-plan",
+      "position": [
+        20,
+        178,
+        71
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "under-glazed-bridge",
+      "position": [
+        -5,
+        5,
+        55
+      ],
+      "lookAt": [
+        0,
+        11,
+        7
+      ],
+      "fov": 61
+    },
+    {
+      "name": "station-side",
+      "position": [
+        -107,
+        54,
+        -123
+      ],
+      "lookAt": [
+        0,
+        11,
+        -2
+      ],
+      "fov": 56
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    136.5,
+    34.1879997253418,
+    102.67584991455078
+  ],
+  "actualBounds": {
+    "min": [
+      -71.69999694824219,
+      0,
+      -49.97584915161133
+    ],
+    "max": [
+      64.80000305175781,
+      34.1879997253418,
+      52.70000076293945
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3518,
+    "vertices": 7068,
+    "materials": 5,
+    "bytes": 299908,
+    "sha256": "sha256:84cb5242c89240bc5be078e4cc1c961803b2d7b5ffff3fc74a34bdafa36c4a9c"
+  }
+}

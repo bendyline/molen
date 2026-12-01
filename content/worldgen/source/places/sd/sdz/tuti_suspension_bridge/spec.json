@@ -1,0 +1,184 @@
+{
+  "id": "tuti_suspension_bridge",
+  "assetId": "molen.worldgen.structure.tuti_suspension_bridge",
+  "title": "Tuti Suspension Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.512823,
+    "latitude": 15.608504
+  },
+  "visualBrief": "Two light rectangular portal pylons linked by a suspended narrow deck, low side spans and fine vertical hangers.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +X runs north-northeast from Khartoum toward Tuti Island."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 31,
+    "bridgeLengthMeters": 310,
+    "suspendedSpanMeters": 210,
+    "deckWidthMeters": 20,
+    "mainCableDiameterMeters": 0.35
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://xcx.bridgemeister.com/bridge.php?bid=2430",
+    "https://repository.sustech.edu/bitstream/handle/123456789/18813/%D8%A7%D9%84%D8%A8%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB.pdf?isAllowed=y&sequence=4#page=31",
+    "https://commons.wikimedia.org/wiki/File:Tuti_suspension_bridge.jpg",
+    "https://mapcarta.com/N4617489792",
+    "https://whc.unesco.org/en/statesparties/sd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.512823,
+      15.608504
+    ],
+    "heading": 1.397,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/4617489792",
+    "sourceDocument": "site-reference.json",
+    "note": "The independent bridge inventory puts the anchor near midspan. The OSM attraction node marks the southern bridge approach approximately 114 m away and gives a signed geometry baseline. It is not a bridge footprint. Exact tower footings, grade and abutments remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sd/sdz/tuti_suspension_bridge/models/blue-nile-suspension.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "tower": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "grade": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.29,
+            "roughness": 0.61
+          },
+          "cable": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.33,
+            "roughness": 0.59
+          },
+          "road": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.9
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "blue-nile-crossing",
+      "position": [
+        32,
+        79,
+        245
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "portal-and-hangers",
+      "position": [
+        -78,
+        6,
+        49
+      ],
+      "lookAt": [
+        -76,
+        13,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "two-portals",
+      "position": [
+        -118,
+        71,
+        -145
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    310.7200012207031,
+    31,
+    21.31999969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -155.36000061035156,
+      0,
+      -10.65999984741211
+    ],
+    "max": [
+      155.36000061035156,
+      31,
+      10.65999984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5136,
+    "vertices": 12076,
+    "materials": 3,
+    "bytes": 498792,
+    "sha256": "sha256:57374175b0823a216d0983e392c385ac2977f9fc626d0d0dc32c21f930fd333d"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saigon_centre_tower_2",
+  "kind": "static-structure",
+  "title": "Saigon Centre Tower 2",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saigon_centre_tower_2",
+        "output": "assets/places/w3/w3g/saigon_centre_tower_2/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:22b3518309fb175abd49629947418cb52eb2251b2adf0ad39a945cd916a4b904"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/saigon-centre.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

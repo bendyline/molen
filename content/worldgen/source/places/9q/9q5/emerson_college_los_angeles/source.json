@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.emerson_college_los_angeles",
+  "kind": "static-structure",
+  "title": "Emerson College Los Angeles Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.emerson_college_los_angeles",
+        "output": "assets/places/9q/9q5/emerson_college_los_angeles/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea7cb530be7d762cd1a3ace700dad9f7a8d8af88fe136476fcc97e8898872890"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

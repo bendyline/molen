@@ -1,0 +1,240 @@
+{
+  "id": "mashhad_naderi_garden_museum",
+  "assetId": "molen.worldgen.structure.mashhad_naderi_garden_museum",
+  "wikidataId": "Q5957084",
+  "title": "Naderi Garden Museum and Mausoleum",
+  "category": "memorial_and_museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 59.6104,
+    "latitude": 36.29494
+  },
+  "visualBrief": "Angular low gray granite halls and a tapered high pedestal carry a dark bronze equestrian group within an open garden court.",
+  "size": [
+    57,
+    17.280000686645508,
+    46
+  ],
+  "actualBounds": {
+    "min": [
+      -28.5,
+      0,
+      -23
+    ],
+    "max": [
+      28.5,
+      17.280000686645508,
+      23
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X northwest across the approach",
+    "front": "+Z southwest toward the public viewing side",
+    "origin": "Grade below the mapped mausoleum building center"
+  },
+  "sourceFacts": {
+    "address": "Shirazi Street, Mashhad",
+    "designer": "Houshang Seyhoun",
+    "completionYear": 1963,
+    "sculptor": "Abolhassan Sadighi",
+    "publishedEquestrianGroupHeightMeters": 6.5,
+    "knownMaterial": "local solid granite"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://visitiran.ir/en/attraction/naderi-garden-museum",
+    "https://www.caoi.ir/en/projects/item/81-tomb-of-nader-shah-mashhad-houshang-seyhoun.html",
+    "https://tripyar.com/iran/razavi-khorasan/mashhad/attractions/ancient-and-historical/museums/garden-complex-of-naderi-museum.html",
+    "https://commons.wikimedia.org/wiki/File%3ATombs_of_Nader_Shah_%2815%29.jpg",
+    "https://mapcarta.com/W217783287",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/21809/12834.png",
+    "https://whc.unesco.org/en/statesparties/ir/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      59.6104,
+      36.29494
+    ],
+    "heading": -0.87,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W217783287",
+    "note": "The mapped mausoleum way 217783287 anchors the larger garden display. Geotagged images show western and southern approaches. +Z uses a provisional southwest viewing direction. Retained z15 Terrarium pixels cover the tomb site; exact axes and wall points await confirmation."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The sculpture is a small newly modeled equestrian silhouette inspired by the historical memorial group. Individual facial features, gestures, and equipment are simplified.",
+    "Architecture represents immediate terraces, granite galleries and the pedestal. Paths, levels and outer garden buildings remain approximate.",
+    "Native contact and orientation of the precinct await review."
+  ],
+  "qaCameras": [
+    {
+      "name": "granite-and-equestrian-profile",
+      "position": [
+        -10.1,
+        13.9,
+        23.7
+      ],
+      "lookAt": [
+        -9.4,
+        13.9,
+        8.3
+      ],
+      "fov": 42
+    },
+    {
+      "name": "low-halls-and-pedestal",
+      "position": [
+        22,
+        8,
+        29
+      ],
+      "lookAt": [
+        4,
+        9,
+        1
+      ],
+      "fov": 66
+    },
+    {
+      "name": "terraces-and-court",
+      "position": [
+        21,
+        58,
+        -39
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 57
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tq/tq6/mashhad_naderi_garden_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "stone_granite",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.61,
+        "metallic": 0.3
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#4c5851",
+        "name": "Recessed museum glass",
+        "roughness": 0.51,
+        "metallic": 0.12
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#4b4339",
+        "name": "Dark gallery entrances",
+        "roughness": 0.67,
+        "metallic": 0.1
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.61,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4c5851",
+            "name": "Recessed museum glass",
+            "roughness": 0.51,
+            "metallic": 0.12
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#4b4339",
+            "name": "Dark gallery entrances",
+            "roughness": 0.67,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2988,
+    "vertices": 6052,
+    "materials": 6,
+    "bytes": 257292,
+    "sha256": "sha256:4fb1bf67395aefa69f8bd8772bd514c4f9f4b6509c90e91f9a8b7c89f47fa853"
+  }
+}

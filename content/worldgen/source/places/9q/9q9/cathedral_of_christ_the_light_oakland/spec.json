@@ -1,0 +1,268 @@
+{
+  "id": "cathedral_of_christ_the_light_oakland",
+  "assetId": "molen.worldgen.structure.cathedral_of_christ_the_light_oakland",
+  "title": "Cathedral of Christ the Light",
+  "category": "cathedral",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.26313399110697,
+    "latitude": 37.810557155680435
+  },
+  "visualBrief": "A tall frosted green glass vesica with curving Douglas-fir ribs, oval oculus and a low stone-and-concrete podium.",
+  "size": [
+    135.02820205688477,
+    44.10800075531006,
+    142.80475234985352
+  ],
+  "actualBounds": {
+    "min": [
+      -86.21440124511719,
+      -2.6579999923706055,
+      -34.45933151245117
+    ],
+    "max": [
+      48.81380081176758,
+      41.45000076293945,
+      108.34542083740234
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+Z follows the measured nave direction",
+    "front": "+Z south-southeast to the entry vestibule",
+    "origin": "Native terrain beneath the fitted center of the mapped glass vessel"
+  },
+  "sourceFacts": {
+    "address": "2121 Harrison Street, Oakland",
+    "architect": "Skidmore, Owings & Merrill",
+    "openingYear": 2008,
+    "vesselHeightMeters": 41.45,
+    "glulamRibs": 26
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.som.com/projects/cathedral-of-christ-the-light/",
+    "https://apawood-europe.org/wp-content/uploads/2012/09/Cathedral-of-Christ-the-Light.pdf#page=2",
+    "https://www.architecturalrecord.com/articles/8137-cathedral-of-christ-the-light",
+    "https://ctlcathedral.org/getting-here",
+    "https://mapcarta.com/W26720620",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5255/12661.png",
+    "https://whc.unesco.org/en/statesparties/us/",
+    "https://www.openstreetmap.org/way/782773168",
+    "https://www.openstreetmap.org/way/782774070",
+    "https://themonthly.com/architexture-02-08/",
+    "https://jane-e-lee.squarespace.com/catehdral-1"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -122.26313399110697,
+      37.810557155680435
+    ],
+    "heading": 0.44,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W26720620",
+    "note": "The retained OSM vessel outline supports a 25.2-degree east-of-south nave bearing. The new plinth and sloping Pilgrim Path follow their separate mapped outlines. The native terrain samples set the contour footing and street end. Two taller western parts are reserved outside the replacement mask.",
+    "foundationMinimumModelY": -2.658
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Frosted glazing, warm rib profiles and an abstract backlit end pane represent the exterior architecture. The artwork, offices and underground spaces are outside scope.",
+    "The exterior retains the 136-foot published vessel profile. The plinth and Pilgrim Path interpret mapped floor extents and coarse terrain contact.",
+    "Coarse native terrain resolves the plinth perimeter and ramp end. Actual paving, steps, and parapet heights remain approximate."
+  ],
+  "qaCameras": [
+    {
+      "name": "southern-entry-and-podium",
+      "position": [
+        4,
+        8,
+        47
+      ],
+      "lookAt": [
+        0,
+        18,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "northern-glass-and-ribs",
+      "position": [
+        -41,
+        19,
+        -36
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "oculus-and-vesica-plan",
+      "position": [
+        13,
+        75,
+        38
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9q9/cathedral_of_christ_the_light_oakland/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.78,
+        "metallic": 0.04
+      },
+      "timber": {
+        "slot": "trim",
+        "localRef": "palette:#966d43",
+        "name": "Douglas-fir ribs",
+        "roughness": 0.7,
+        "metallic": 0
+      },
+      "frit": {
+        "slot": "window",
+        "localRef": "palette:#93ac9a",
+        "name": "Fritted glazing",
+        "roughness": 0.35,
+        "metallic": 0.14,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.86
+        ]
+      },
+      "crown": {
+        "slot": "roof",
+        "localRef": "palette:#668589",
+        "name": "Glazed oculus",
+        "roughness": 0.27,
+        "metallic": 0.09
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63,
+        "metallic": 0.18
+      },
+      "entry": {
+        "slot": "door",
+        "localRef": "palette:#565047",
+        "name": "Recessed entrance",
+        "roughness": 0.62,
+        "metallic": 0.17
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.78,
+            "metallic": 0.04
+          },
+          "timber": {
+            "slot": "trim",
+            "localRef": "palette:#966d43",
+            "name": "Douglas-fir ribs",
+            "roughness": 0.7,
+            "metallic": 0
+          },
+          "frit": {
+            "slot": "window",
+            "localRef": "palette:#93ac9a",
+            "name": "Fritted glazing",
+            "roughness": 0.35,
+            "metallic": 0.14,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.86
+            ]
+          },
+          "crown": {
+            "slot": "roof",
+            "localRef": "palette:#668589",
+            "name": "Glazed oculus",
+            "roughness": 0.27,
+            "metallic": 0.09
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.18
+          },
+          "entry": {
+            "slot": "door",
+            "localRef": "palette:#565047",
+            "name": "Recessed entrance",
+            "roughness": 0.62,
+            "metallic": 0.17
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 11762,
+    "vertices": 33710,
+    "materials": 7,
+    "bytes": 1358588,
+    "sha256": "sha256:64a5cb3d019413e0ac06547c26be05d08b99b6a9fcad46b3962ca58c7c8aa740"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "polo_towers",
+  "assetId": "molen.worldgen.structure.polo_towers",
+  "title": "Polo Towers",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1708289,
+    "latitude": 36.1065322
+  },
+  "visualBrief": "Three connected tan hotel volumes · Rounded stacked balcony bays · Shallow flat terrace roofs and covered entry",
+  "size": [
+    89.80000305175781,
+    68.5,
+    83.4000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -44.900001525878906,
+      0,
+      -44.400001525878906
+    ],
+    "max": [
+      44.900001525878906,
+      68.5,
+      39
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.hiltongrandvacations.com/en/resorts-and-destinations/las-vegas",
+    "https://skyscraperpage.com/b1536/las-vegas/polo-towers",
+    "https://www.coordinatesfinder.com/coordinates/4759-polo-towers-by-diamond-resorts"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1708289,
+      36.1065322
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/polo_towers/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        13.470000457763671,
+        3,
+        71
+      ],
+      "lookAt": [
+        0,
+        22,
+        -2.700000762939453
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2028,
+    "vertices": 3984,
+    "materials": 5,
+    "bytes": 170940,
+    "sha256": "sha256:fe0a76892d6a65f4d8761620a50fb37849ba16feada555ac34c6a5a12721bc32"
+  }
+}

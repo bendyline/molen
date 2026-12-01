@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.netaji_indoor_stadium",
+  "kind": "static-structure",
+  "title": "Netaji Indoor Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.netaji_indoor_stadium",
+        "output": "assets/places/tu/tun/netaji_indoor_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6577ef6d3662d2fa32255cf8e79afe01e8efa9063efc7d115041413cf4a418c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/netaji-arena.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

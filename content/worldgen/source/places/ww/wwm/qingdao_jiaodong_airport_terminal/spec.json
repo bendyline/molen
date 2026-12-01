@@ -1,0 +1,251 @@
+{
+  "id": "qingdao_jiaodong_airport_terminal",
+  "assetId": "molen.worldgen.structure.qingdao_jiaodong_airport_terminal",
+  "title": "Qingdao Jiaodong Airport main terminal",
+  "category": "airport_terminal",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.08794,
+    "latitude": 36.36245
+  },
+  "visualBrief": "The low starfish terminal has five glazed airside arms under curved silver roofs, centered on a broad glazed landside headhouse.",
+  "size": [
+    794.218994140625,
+    42.29133224487305,
+    754
+  ],
+  "actualBounds": {
+    "min": [
+      -397.1094970703125,
+      0,
+      -520
+    ],
+    "max": [
+      397.1094970703125,
+      42.29133224487305,
+      234
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+Z south along the principal arrival axis",
+    "front": "+Z south toward the ground transportation center",
+    "origin": "Grade beneath the mapped T1 terminal center"
+  },
+  "sourceFacts": {
+    "locality": "Jiaodong, Jiaozhou, Qingdao",
+    "openingYear": 2021,
+    "designer": "CSCEC Southwest Architectural Design and Research Institute",
+    "terminalLayout": "Five symmetric airside concourses opening from a central hall",
+    "publishedAirportTerminalAreaSquareMeters": 478000
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://en.cscec.com/Auxiliary_column/The40th/jpgc/jczf/202206/3533946.html",
+    "https://xnjz.cscec.com/xwzx/xwkx/201709/3009704.html",
+    "https://www.sohu.com/a/481862202_791225",
+    "https://commons.wikimedia.org/wiki/File%3ATerminals_and_GTC_of_Qingdao_Jiaodong_Airport.svg",
+    "https://mapcarta.com/W472034975",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.08794,
+      36.36245
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W472034975",
+    "note": "OpenStreetMap way 472034975 maps T1. The site plan and mapped station put the landside transportation arrival south of the terminal, so model +Z uses a provisional southward axis. The generated five arms are schematic, and the exact terminal footprint and z15 terrain tile 27314/12826 are unavailable locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The original model represents exterior concourses, jet bridges, central hall and its immediate front apron. The separate station, road network, runways and airport navigation systems are outside scope.",
+    "Plan directions and building extents are approximate architectural interpretations of the published terminal diagram.",
+    "Native T1 contact with access road and apron levels awaits review."
+  ],
+  "qaCameras": [
+    {
+      "name": "starfish-terminal-plan",
+      "position": [
+        170,
+        1120,
+        424
+      ],
+      "lookAt": [
+        0,
+        10,
+        -125
+      ],
+      "fov": 57
+    },
+    {
+      "name": "landside-glass-and-curved-roof",
+      "position": [
+        68,
+        18,
+        307
+      ],
+      "lookAt": [
+        0,
+        20,
+        132
+      ],
+      "fov": 69
+    },
+    {
+      "name": "airside-piers-and-bridges",
+      "position": [
+        -367,
+        72,
+        -237
+      ],
+      "lookAt": [
+        -97,
+        15,
+        -69
+      ],
+      "fov": 67
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwm/qingdao_jiaodong_airport_terminal/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.58,
+        "metallic": 0.18
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63,
+        "metallic": 0.16
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#607985",
+        "name": "Gate and terminal glazing",
+        "roughness": 0.31,
+        "metallic": 0.16
+      },
+      "skylight": {
+        "slot": "roof",
+        "localRef": "palette:#71838b",
+        "name": "Terminal daylight strip",
+        "roughness": 0.36,
+        "metallic": 0.14
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#485c63",
+        "name": "Terminal entry doors",
+        "roughness": 0.59,
+        "metallic": 0.12
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.58,
+            "metallic": 0.18
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.16
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#607985",
+            "name": "Gate and terminal glazing",
+            "roughness": 0.31,
+            "metallic": 0.16
+          },
+          "skylight": {
+            "slot": "roof",
+            "localRef": "palette:#71838b",
+            "name": "Terminal daylight strip",
+            "roughness": 0.36,
+            "metallic": 0.14
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#485c63",
+            "name": "Terminal entry doors",
+            "roughness": 0.59,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10640,
+    "vertices": 21272,
+    "materials": 7,
+    "bytes": 897476,
+    "sha256": "sha256:d2925d58af473758720a71c46306ff70e1cddda37b5d3162d46126f5885a73ca"
+  }
+}

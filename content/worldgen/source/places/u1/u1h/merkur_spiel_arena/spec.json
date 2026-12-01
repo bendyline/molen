@@ -1,0 +1,220 @@
+{
+  "id": "merkur_spiel_arena",
+  "assetId": "molen.worldgen.structure.merkur_spiel_arena",
+  "title": "Merkur Spiel-Arena",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.73315,
+    "latitude": 51.26163
+  },
+  "visualBrief": "A square-cornered aluminium stadium screen surrounds the rounded football bowl, with twin white trusses and the central retractable opening above.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the south arrival and tram side. Local +X is east, toward the attached hotel approach.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architects": "JSK Architekten, including sop architekten",
+    "designCompleted": 2004,
+    "opened": 2005,
+    "roofSizeMeters": [
+      235,
+      201
+    ],
+    "roofOpeningMeters": [
+      110,
+      70
+    ],
+    "longCarrierLengthMeters": 190,
+    "publishedInteriorHeightMeters": 40,
+    "publishedFootballCapacity": 52000
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://sop-architekten.de/en/projects/esprit-arena-merkur-spielarena",
+    "https://www.f95.de/merkur-spiel-arena",
+    "https://www.merkur-spiel-arena.de/en/about/impressions",
+    "https://www.merkur-spiel-arena.de/raum/innenraum-2",
+    "https://editorial.uefa.com/resources/028d-1af1f0e979dd-321b617ff269-1000/e24_venue_map_evcm_dus.pdf",
+    "https://mapcarta.com/W24547706",
+    "https://mapcarta.com/N6284519699",
+    "https://whc.unesco.org/en/list/975/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      6.73315,
+      51.26163
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W24547706",
+    "sourceDocument": "site-reference.json",
+    "note": "The stadium outline W24547706 supplies the anchor. UEFA’s north-arrow map identifies the north/south venue arrangement, with the mapped hotel node on the southeast part of the envelope. The south-facing draft uses a nominal 0 radian heading. A native outline should resolve the precise roof bearing and southeast hotel setback."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u1h/merkur_spiel_arena/models/merkur-arena.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "screen": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.48,
+            "metallic": 0.24
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.72,
+            "metallic": 0.08
+          },
+          "structure": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.43,
+            "metallic": 0.16
+          },
+          "turf": {
+            "localRef": "palette:#ffffff",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#fefefe",
+            "slot": "window",
+            "roughness": 0.31,
+            "metallic": 0.09
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model shows the roof open and includes the exposed bowl, the surrounding screen, south entry steps and a simplified attached hotel.",
+    "The rectangular roof and central opening use published span dimensions. The roof mechanism, seat pattern, hotel extrusion and precise screen members are visual interpretations."
+  ],
+  "qaCameras": [
+    {
+      "name": "messe-approach",
+      "position": [
+        211,
+        131,
+        287
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "aluminium-screen",
+      "position": [
+        17,
+        4.2,
+        190
+      ],
+      "lookAt": [
+        -22,
+        15,
+        105
+      ],
+      "fov": 55
+    },
+    {
+      "name": "retractable-roof",
+      "position": [
+        89,
+        243,
+        139
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "twin-roof-carriers",
+      "position": [
+        -225,
+        87,
+        80
+      ],
+      "lookAt": [
+        0,
+        25,
+        -9
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    204.1999969482422,
+    46.58000183105469,
+    243.5
+  ],
+  "actualBounds": {
+    "min": [
+      -102.0999984741211,
+      0,
+      -118.5
+    ],
+    "max": [
+      102.0999984741211,
+      46.58000183105469,
+      125
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4880,
+    "vertices": 9760,
+    "materials": 6,
+    "bytes": 413504,
+    "sha256": "sha256:7cbd26f523561dade2fcb30f33e776bca5cbad83c1900ea1c67eab67da1adee1"
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "id": "ataturk_cultural_centre_taksim",
+  "assetId": "molen.worldgen.structure.ataturk_cultural_centre_taksim",
+  "title": "Atatürk Cultural Centre",
+  "category": "theater",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.98825,
+    "latitude": 41.03657
+  },
+  "visualBrief": "Red ceramic opera globe visible through the dark gridded Taksim frontage, contained beneath a broad rectangular roof with a lower Culture Street wing.",
+  "size": [
+    110.21999740600586,
+    25.509999990463257,
+    73.15999984741211
+  ],
+  "actualBounds": {
+    "min": [
+      -44.70000076293945,
+      -0.5099999904632568,
+      -35.849998474121094
+    ],
+    "max": [
+      65.5199966430664,
+      25,
+      37.310001373291016
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "architect": "Tabanlıoğlu Architects",
+    "openedYear": 2021,
+    "operatorReportedCeramicPieces": 15000,
+    "mappedApproximateHeightMeters": 25
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://akmistanbul.gov.tr/halls",
+    "https://www.archdaily.com/996635/ataturk-cultural-center-tabanlioglu-architects",
+    "https://commons.wikimedia.org/wiki/File:TaksimAKM.jpg",
+    "https://mapcarta.com/29605070",
+    "https://whc.unesco.org/en/list/0356/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.98825,
+      41.03657
+    ],
+    "heading": -1.664574,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1033333873",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named building and square-facing exterior support draft geo placement. Native footprint correspondence, plaza elevations and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Main opera frontage and immediate adjoining Culture Street wing are modeled. Other venues and interior detail are outside the asset.",
+    "Clear frontage sections are represented by an open geometric frame in the portable preview."
+  ],
+  "qaCameras": [
+    {
+      "name": "taksim-oblique",
+      "position": [
+        75,
+        47,
+        130
+      ],
+      "lookAt": [
+        8,
+        11,
+        3
+      ],
+      "fov": 45
+    },
+    {
+      "name": "opera-globe",
+      "position": [
+        1,
+        6,
+        100
+      ],
+      "lookAt": [
+        0,
+        12,
+        20
+      ],
+      "fov": 55
+    },
+    {
+      "name": "cultural-wing",
+      "position": [
+        92,
+        75,
+        -76
+      ],
+      "lookAt": [
+        8,
+        9,
+        -2
+      ],
+      "fov": 54
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sx/sxk/ataturk_cultural_centre_taksim/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "ceramic": {
+        "slot": "trim",
+        "graph": "tile_glazed",
+        "roughness": 0.58
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.37,
+        "roughness": 0.61
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Blue-gray facade reflections",
+        "roughness": 0.42
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "ceramic": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.58
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.37,
+            "roughness": 0.61
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-gray facade reflections",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "ceramic": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.58
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.37,
+            "roughness": 0.61
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-gray facade reflections",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3108,
+    "vertices": 6292,
+    "materials": 5,
+    "bytes": 267040,
+    "sha256": "sha256:e3b95ad733ef34687685a5a5eb47fbbb26d69930def9d2d7d1a8f698d44a67ea"
+  }
+}

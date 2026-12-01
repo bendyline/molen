@@ -1,0 +1,339 @@
+{
+  "id": "luanda_multisports_pavilion",
+  "assetId": "molen.worldgen.structure.luanda_multisports_pavilion",
+  "title": "Luanda Multisports Pavilion",
+  "wikidataId": "Q16896526",
+  "category": "arena",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.2834,
+    "latitude": -8.97856
+  },
+  "visualBrief": "A compact oval roof projects over faceted rows of pale tensioned fabric panels and a recessed glazed entrance tier.",
+  "sourceFacts": {
+    "heightMeters": 27,
+    "heightBasis": "Approximate model roof height",
+    "publishedGrossFloorAreaSquareMeters": 29306,
+    "publishedDeckRoofAreaSquareMeters": 10337,
+    "publishedFabricAreaSquareMeters": 7800,
+    "skylights": 32,
+    "completed": 2013
+  },
+  "actualBounds": {
+    "min": [
+      -67.56208801269531,
+      0,
+      -52.5386962890625
+    ],
+    "max": [
+      67.56208801269531,
+      27,
+      55.099998474121094
+    ]
+  },
+  "size": [
+    135.12417602539062,
+    27,
+    107.6386947631836
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.archdaily.com/562981/luanda-multisports-pavilion-berger-arquitectos",
+    "https://begroup.co.ao/pavilhao-multidesportivo-de-luanda/",
+    "https://www.martifer.com/multimedia/martifer/en/9-u40Ohy-mnews06_.pdf#page=13",
+    "https://awards.mediaarchitecture.org/mab/project/110",
+    "https://www.openstreetmap.org/way/502884435"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      13.2834,
+      -8.97856
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/502884435",
+    "note": "Named Kilamba arena way sets the approximate center. +Z is provisionally pointed north toward the shared sports campus. Precise visitor-door orientation remains unverified."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kq/kq3/luanda_multisports_pavilion/models/pavilion.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "skin": {
+        "slot": "wall",
+        "graph": "fabric_canvas",
+        "metallic": 0,
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.15,
+        "roughness": 0.35
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.83
+      },
+      "membrane": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.83
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.28,
+        "roughness": 0.54
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "skin": {
+            "slot": "wall",
+            "graph": "fabric_canvas",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.35
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.54
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "skin": {
+            "slot": "wall",
+            "graph": "fabric_canvas",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.35
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.54
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "skin": {
+            "slot": "wall",
+            "graph": "fabric_canvas",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.35
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.54
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof and fabric areas ground the scale. Ellipse dimensions, height, shade panel count and offsets are reconstructed from photographs.",
+    "This model represents the Kilamba indoor arena. Estádio 11 de Novembro, the nearby sport grounds, signs and interiors belong to separate context.",
+    "The named map way is a draft center. Exact visitor approach, footprint bearing and grade require standard local evidence."
+  ],
+  "qaCameras": [
+    {
+      "name": "canvas-envelope",
+      "position": [
+        91,
+        56,
+        193
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "roof-and-glazed-base",
+      "position": [
+        -115,
+        93,
+        -164
+      ],
+      "lookAt": [
+        0,
+        13,
+        1
+      ],
+      "fov": 46
+    },
+    {
+      "name": "fabric-facets",
+      "position": [
+        81,
+        10,
+        86
+      ],
+      "lookAt": [
+        30,
+        13,
+        23
+      ],
+      "fov": 47
+    },
+    {
+      "name": "perimeter-entry",
+      "position": [
+        19,
+        4,
+        101
+      ],
+      "lookAt": [
+        3,
+        11,
+        40
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5100,
+    "vertices": 10152,
+    "materials": 6,
+    "bytes": 430372,
+    "sha256": "sha256:49664640839f632e73ba9713e46ad2db0992a470834d6a911816092adf4acf2a"
+  }
+}

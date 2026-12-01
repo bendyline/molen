@@ -1,0 +1,341 @@
+{
+  "id": "bangkok_art_and_culture_centre",
+  "assetId": "molen.worldgen.structure.bangkok_art_and_culture_centre",
+  "title": "Bangkok Art and Culture Centre",
+  "wikidataId": "Q1130188",
+  "category": "art center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 100.53027,
+    "latitude": 13.74675
+  },
+  "visualBrief": "A broad curved white gallery mass with glass balcony bands and a shallow gold rim, narrow slit windows on the angular wings, and a recessed glass entry beside the skywalk.",
+  "sourceFacts": {
+    "heightMeters": 42.8,
+    "approximateGalleryWidthMeters": 66,
+    "publishedStoreys": 9,
+    "publishedGrossFloorAreaSquareMeters": 25000,
+    "openedToPublic": 2008
+  },
+  "actualBounds": {
+    "min": [
+      -32.01498794555664,
+      0,
+      -34.01496505737305
+    ],
+    "max": [
+      33.01482391357422,
+      42.79999923706055,
+      37.5
+    ]
+  },
+  "size": [
+    65.02981185913086,
+    42.79999923706055,
+    71.51496505737305
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the operator plan, published storey count and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for the curved gallery, bronze fascia and glazing.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.bacc.or.th/en/about",
+    "https://www.bacc.or.th/wp-content/uploads/2026/04/BACC-Annual-report-2025_s-1.pdf#page=3",
+    "https://www.bacc.or.th/en/publication/62278",
+    "https://visit.bangkok.go.th/place/2327",
+    "https://www.bacc.or.th/en/plan-your-visit/",
+    "https://commons.wikimedia.org/wiki/File:Bangkok_Art_and_Culture_Centre.jpg",
+    "https://commons.wikimedia.org/wiki/File:BKK_Art_and_Culture_Centre_(II).jpg",
+    "https://mapcarta.com/W48966995",
+    "https://whc.unesco.org/en/statesparties/TH/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      100.53027,
+      13.74675
+    ],
+    "heading": 0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W48966995",
+    "note": "The arts centre occupies the northwest quadrant at the meeting of Rama I and Phaya Thai roads. Two geolocated facade photographs look back at its public rounded mass from southeast of the mapped building. Local +Z is drafted toward the southeast corner."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w4/w4r/bangkok_art_and_culture_centre/models/bacc.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68,
+        "metallic": 0.12
+      },
+      "gold": {
+        "slot": "roof",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.63,
+        "metallic": 0.23
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.22,
+        "metallic": 0.16
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.63,
+            "metallic": 0.23
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.16
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.63,
+            "metallic": 0.23
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.16
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.63,
+            "metallic": 0.23
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The envelope and roof trims are estimated from the operator's diagrams, photos and nine-storey programme.",
+    "The model covers the building exterior, the immediate public terraces and its attached landing. The adjacent skytrain station and public skywalk network are beyond the recipe.",
+    "The building centroid and corner are sourced. Exact bearing, overlapping plaza footprints and height above street grade require native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "pathum-wan-corner",
+      "position": [
+        49,
+        29,
+        93
+      ],
+      "lookAt": [
+        0,
+        19,
+        1
+      ],
+      "fov": 47
+    },
+    {
+      "name": "skylight-and-roof",
+      "position": [
+        -50,
+        67,
+        85
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "side-and-rear",
+      "position": [
+        -53,
+        44,
+        -78
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "skywalk-landing",
+      "position": [
+        23,
+        11,
+        50
+      ],
+      "lookAt": [
+        1,
+        18,
+        15
+      ],
+      "fov": 62
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3556,
+    "vertices": 7208,
+    "materials": 6,
+    "bytes": 305884,
+    "sha256": "sha256:1efdaa2efe684c08ff387a76191c931570a8d681fa7d67fb665204f107755242"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cairo_tower",
+  "kind": "static-structure",
+  "title": "Cairo Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cairo_tower",
+        "output": "assets/places/st/stq/cairo_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c2f9b658ffa7744271deb9757805e4ab9d716f9fb0c870716d3e51ba29531bd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/lotus-lattice.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

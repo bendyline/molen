@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.333_west_wacker_chicago",
+  "kind": "static-structure",
+  "title": "333 West Wacker",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.333_west_wacker_chicago",
+        "output": "assets/places/dp/dp3/333_west_wacker_chicago/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a7ae7e795f0dcd576b896e9f91f459b3484476d7c02cd5061a69476c30ca88d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/wacker.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "id": "abrehot_library",
+  "assetId": "molen.worldgen.structure.abrehot_library",
+  "title": "Abrehot Library",
+  "category": "library",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 38.7624583,
+    "latitude": 9.0303254
+  },
+  "visualBrief": "A sharp concrete canopy projects over seven pale columns, broad stairs, a dark glass entry and an ochre wall.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the Arada parliament side almost due east. The local x-axis runs along the long façade.",
+    "origin": "Local Y 0 contacts the lower west building perimeter. The front stair approach rises 4.74 m above it."
+  },
+  "sourceFacts": {
+    "floors": 4,
+    "designConcreteColonnadeHeightMeters": 12,
+    "mainColumns": 7,
+    "areaSquareMeters": 19000,
+    "opening": "2022-01"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.addismayor.gov.et/cityprojects/public-library-project",
+    "https://www.ilcantieresrl.it/en/project/intraco-pannelli-abrehot-library/",
+    "https://abagofstories.com/before-the-books-the-alphabet/",
+    "https://www.whatsoutaddis.com/wp-content/uploads/pdfs/pdf_Feb_2022.pdf#page=4",
+    "https://api.openstreetmap.org/api/0.6/map.json?bbox=38.7622,9.0264,38.7704,9.0350",
+    "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/19912/15558.png",
+    "https://whc.unesco.org/en/statesparties/et/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      38.7624583,
+      9.0303254
+    ],
+    "heading": 1.5689,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        38.762164629,
+        9.0303254
+      ],
+      "modelHeight": 0,
+      "basis": "Lower west building perimeter at 2422.4062 m sampled from the retained Terrarium tile. Model Y4.74 carries the east approach near 2427.1406 m."
+    },
+    "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=38.7622,9.0264,38.7704,9.0350",
+    "sourceDocument": "site-reference.json",
+    "note": "Retained OSM geometry gives the center of way 1049534695 at the draft point. Its north edge runs east at heading +1.5689 and the library entrance is on the parliament-facing east side. Terrarium samples place the east stair approach roughly 4.74 m higher than the west wall. The three-part building frontage is modeled above that relative rise. Verify edge transitions and contact in native context."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sc/sce/abrehot_library/models/abrehot-library.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.54,
+            "metallic": 0.12
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.34,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the library, the entrance steps and the immediate below-grade plinth. The courtyard artwork and parliament district remain separate context.",
+    "The four above-ground levels, 12 m colonnade and span come from sources. Roof height, corner cuts and column panel marks are interpreted. The small marks suggest the panel texture and lettering scale."
+  ],
+  "qaCameras": [
+    {
+      "name": "parliament-approach",
+      "position": [
+        61,
+        40,
+        93
+      ],
+      "lookAt": [
+        0,
+        11,
+        2
+      ],
+      "fov": 52
+    },
+    {
+      "name": "colonnade-and-canopy",
+      "position": [
+        -47,
+        10,
+        68
+      ],
+      "lookAt": [
+        2,
+        13,
+        20
+      ],
+      "fov": 63
+    },
+    {
+      "name": "mapped-outline",
+      "position": [
+        -13,
+        100,
+        -22
+      ],
+      "lookAt": [
+        0,
+        5,
+        1
+      ],
+      "fov": 52
+    },
+    {
+      "name": "west-grade",
+      "position": [
+        51,
+        18,
+        -70
+      ],
+      "lookAt": [
+        0,
+        10,
+        -5
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    66.47999954223633,
+    25.58999937772751,
+    79.88000106811523
+  ],
+  "actualBounds": {
+    "min": [
+      -33.25,
+      -0.44999998807907104,
+      -32.22999954223633
+    ],
+    "max": [
+      33.22999954223633,
+      25.139999389648438,
+      47.650001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3878,
+    "vertices": 7896,
+    "materials": 6,
+    "bytes": 334496,
+    "sha256": "sha256:b8db307b229586f0bec7c4dcaec15e4e609651b1c5ff1ca38f55d5c0ba585f52"
+  }
+}

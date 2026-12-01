@@ -1,0 +1,212 @@
+{
+  "id": "museum_of_art_pudong",
+  "assetId": "molen.worldgen.structure.museum_of_art_pudong",
+  "title": "Museum of Art Pudong",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.49203,
+    "latitude": 31.24024
+  },
+  "visualBrief": "Two recessed river-facing mirror galleries, a pale stone mass, angular plaza-side returns and rooftop terraces.",
+  "size": [
+    104.0930061340332,
+    30,
+    104.38123321533203
+  ],
+  "actualBounds": {
+    "min": [
+      -52.14149475097656,
+      0,
+      -48.511234283447266
+    ],
+    "max": [
+      51.95151138305664,
+      30,
+      55.869998931884766
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the west and the Huangpu River",
+    "origin": "Approximate ground beneath the mapped museum center"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 30,
+    "mirrorHallsMeters": [
+      6,
+      11
+    ],
+    "opened": 2021
+  },
+  "geometrySource": "Original deterministic reconstruction from the attributed map outline, published venue dimensions and exterior photographs.",
+  "materialMethod": "Shared white granite, painted metal, concrete and roof membrane with metric UVs. Local blue-grey glass and reflective mirror-gallery panes.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.jeannouvel.com/en/projects/shanghai-pudong-art-museum/",
+    "https://www.gooood.cn/museum-of-art-pudong-map-by-ateliers-jean-nouvel.htm",
+    "https://www.meet-in-shanghai.net/en/pudong-new-area/museum-of-art-pudong-339658/",
+    "https://www.meet-in-shanghai.net/en/news/new-museum-of-art-pudong-opens-on-july-8-955580/",
+    "https://mapcarta.com/W803292747",
+    "https://build.protomaps.com/20261008.pmtiles",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.49203,
+      31.24024
+    ],
+    "heading": -1.5661037993586104,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/803292747",
+    "sourceDocument": "site-outline.json",
+    "note": "Archived PMTiles polygon and west frontage guide this draft. Terrain and absolute grade remain unverified."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wtw/museum_of_art_pudong/models/museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.4
+          },
+          "mirror": {
+            "slot": "window",
+            "localRef": "palette:#fdffff",
+            "name": "mirror-gallery glazing",
+            "roughness": 0.19,
+            "metallic": 0.61
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "lobby and roof glazing",
+            "roughness": 0.3,
+            "metallic": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The published 30 m roof height and mapped plan set scale. The rooftop geometry, entrance threshold, wall joints and window arrangement are approximate exterior reconstruction.",
+    "Main museum building only. The separate signal tower, pedestrian bridge, artworks, interior galleries, signage and night installations are excluded.",
+    "Draft footprint and bearing are derived from the archived standard basemap. Site fit and ground elevations await Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "mirror-galleries",
+      "position": [
+        38,
+        6,
+        125
+      ],
+      "lookAt": [
+        0,
+        13,
+        24
+      ],
+      "fov": 47
+    },
+    {
+      "name": "plaza-returns",
+      "position": [
+        -116,
+        35,
+        -115
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "roof-terraces",
+      "position": [
+        107,
+        156,
+        -85
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 40
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 972,
+    "vertices": 1972,
+    "materials": 7,
+    "bytes": 86684,
+    "sha256": "sha256:076b3c119d6d0cc1f1545289fec8d78d9336b531997aa5c2048b99064a38f9c7"
+  }
+}

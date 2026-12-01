@@ -1,0 +1,196 @@
+{
+  "id": "kobe_port_museum",
+  "assetId": "molen.worldgen.structure.kobe_port_museum",
+  "title": "Kobe Port Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.19361,
+    "latitude": 34.68324
+  },
+  "visualBrief": "Concrete landform with irregular oval folds, visible strata, deeply inset ground openings and planted upper terraces toward the harbor.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z points toward the harbor face south-southeast of the waterfront building."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 22.9,
+    "footprintSquareMeters": 2665.11,
+    "completed": 2021
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://kobe-port-museum.jp/english/",
+    "https://www.taisei-design.jp/de/works/2021/kobeportmuseum.html",
+    "https://jia-award.jia.or.jp/kenchikusen/2023/best-architecture/1993/",
+    "https://www.aba-osakafu.or.jp/info/2501/pdf/12.pdf#page=1",
+    "https://mapcarta.com/N9250177140",
+    "https://whc.unesco.org/en/statesparties/jp/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      135.19361,
+      34.68324
+    ],
+    "heading": 0.25,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/9250177140",
+    "sourceDocument": "site-reference.json",
+    "note": "The aquarium map feature identifies the building at Shinkō-chō 7-2. The venue and architect site descriptions identify the seaward terrace. Draft local +Z points approximately south toward the harbor, subject to mapped openings and shoreline fit."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn0/kobe_port_museum/models/harbor-strata.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "strata": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "sill": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "recess": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "glazing inside erosion slots",
+            "slot": "window",
+            "metallic": 0.13,
+            "roughness": 0.26
+          },
+          "plant": {
+            "localRef": "palette:#ffffff",
+            "name": "planted roof terraces",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.98
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "harbor-cliffs",
+      "position": [
+        65,
+        32,
+        84
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "eroded-openings",
+      "position": [
+        13,
+        4,
+        59
+      ],
+      "lookAt": [
+        0,
+        10,
+        10
+      ],
+      "fov": 61
+    },
+    {
+      "name": "folded-roof-and-terraces",
+      "position": [
+        -42,
+        64,
+        -59
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    74.83158874511719,
+    22.899999618530273,
+    56.035789489746094
+  ],
+  "actualBounds": {
+    "min": [
+      -39.828609466552734,
+      0,
+      -29.935789108276367
+    ],
+    "max": [
+      35.00297927856445,
+      22.899999618530273,
+      26.100000381469727
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4478,
+    "vertices": 9038,
+    "materials": 6,
+    "bytes": 382704,
+    "sha256": "sha256:b86357fb33fa85b263b29f2e8ed1b0e4ad6f40cbf0fcaaa890ace7ced44f6ad4"
+  }
+}

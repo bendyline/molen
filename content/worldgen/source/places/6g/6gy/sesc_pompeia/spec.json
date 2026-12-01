@@ -1,0 +1,243 @@
+{
+  "id": "sesc_pompeia",
+  "assetId": "molen.worldgen.structure.sesc_pompeia",
+  "wikidataId": "Q645190",
+  "title": "SESC Pompeia",
+  "category": "cultural and sports center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -46.68321,
+    "latitude": -23.52604
+  },
+  "visualBrief": "Two raw concrete sports towers separated by eight diagonal bridges, with irregular red-lined window punches, low brick factory sheds and a seventy-metre water tower.",
+  "size": [
+    77,
+    70,
+    98
+  ],
+  "actualBounds": {
+    "min": [
+      -39,
+      0,
+      -26
+    ],
+    "max": [
+      38,
+      70,
+      72
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X toward the larger sports block across the bridges",
+    "front": "+Z toward the retained sheds and Rua Clélia approach",
+    "origin": "Ground near the sporting circulation gap"
+  },
+  "sourceFacts": {
+    "openedYear": 1982,
+    "siteAreaSquareMeters": 16573,
+    "bridgeCount": 8,
+    "publishedLongestBridgeMetersApprox": 25,
+    "publishedWaterTowerMetersApprox": 70,
+    "designer": "Lina Bo Bardi with André Vainer and Marcelo Ferraz"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://portal.sescsp.org.br/pt/sobre-o-sesc/unidades/11_POMPEIA",
+    "https://hicarquitectura.com/2024/09/lina-bo-bardi-sesc-pompeia/",
+    "https://arquivo.arq.br/projetos/sesc-pompeia",
+    "https://revistas.usp.br/revistaara/article/download/247157/225179#page=14",
+    "https://mapcarta.com/W128025157",
+    "https://whc.unesco.org/en/statesparties/br/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -46.68321,
+      -23.52604
+    ],
+    "heading": -1.15,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W128025157",
+    "featureId": "way/128025157",
+    "note": "Mapped SESC complex point used as the provisional anchor. Orientation approximates the relation of the sport volumes to the retained sheds and Clélia approach on the published site plan. Exact tower centers, separate warehouse footprints and yard grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The eight varied bridges, taller water tower and reused low sheds follow documented identities. Bridge parapets, shed extent, shaft heights, individual punched windows and ground levels are visual approximations.",
+    "Reconstruction includes the sports group and representative adjacent sheds. Interior courts, other venue buildings and plantings are outside the model.",
+    "Standard-viewer terrain tile 15/12134/18588 is absent from the local cache."
+  ],
+  "qaCameras": [
+    {
+      "name": "shed-lane",
+      "position": [
+        3,
+        5.5,
+        76
+      ],
+      "lookAt": [
+        1,
+        29,
+        -1
+      ],
+      "fov": 49
+    },
+    {
+      "name": "bridge-gap",
+      "position": [
+        2,
+        36,
+        -67
+      ],
+      "lookAt": [
+        -1,
+        22,
+        1
+      ],
+      "fov": 57
+    },
+    {
+      "name": "sports-facade",
+      "position": [
+        80,
+        31,
+        -45
+      ],
+      "lookAt": [
+        22,
+        22,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gy/sesc_pompeia/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_boardformed",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.56,
+        "metallic": 0.12
+      },
+      "window": {
+        "slot": "window",
+        "localRef": "palette:#45423c",
+        "name": "deep irregular window shade",
+        "roughness": 0.61,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.12
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#45423c",
+            "name": "deep irregular window shade",
+            "roughness": 0.61,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5596,
+    "vertices": 11608,
+    "materials": 6,
+    "bytes": 488664,
+    "sha256": "sha256:b371b31e86311c6f54118e925503dde38346a3f8064f6ce4b0d2e52666b8dc2b"
+  }
+}

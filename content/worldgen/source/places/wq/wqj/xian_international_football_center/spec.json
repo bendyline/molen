@@ -1,0 +1,201 @@
+{
+  "id": "xian_international_football_center",
+  "assetId": "molen.worldgen.structure.xian_international_football_center",
+  "title": "Xi’an International Football Center",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 108.76882,
+    "latitude": 34.28338
+  },
+  "visualBrief": "Wide rounded-square annular roof and thin open colonnade, with a recessed saddle seating bowl above a soccer-only pitch.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the south terraces. Midfield seating is along the longer sidelines."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 63.9,
+    "announcedSeats": 60000,
+    "opened": 2025,
+    "grossProjectAreaSquareMeters": 251196
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.istructe.org/structural-awards/projects/2026/xi-an-international-football-center/",
+    "https://www.archdaily.com/1036201/xian-international-football-centre-zaha-hadid-architects-plus-idea-plus-aisa",
+    "https://www.ccmsa.net.cn/upload/jianzhu/file/20241011/1728609034806068.pdf#page=1",
+    "https://assets.the-afc.com/migration/h/o/hotel-procurement-for-the-afc-asian-cup-china-2023#page=13",
+    "https://en.wikipedia.org/wiki/Xi%27an_International_Football_Center",
+    "https://whc.unesco.org/en/list/1442/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      108.76882,
+      34.28338
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Xi%27an_International_Football_Center",
+    "sourceDocument": "site-reference.json",
+    "note": "AFC’s site listing and the named venue page agree within approximately 11 m on the Fengdong stadium site. The architects describe open south terraces and the urban grid. The nearby named metro station is separate. The draft excludes the distinct Olympic stadium east of the city."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wq/wqj/xian_international_football_center/models/fengdong-saddle.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.32,
+            "roughness": 0.62
+          },
+          "membrane": {
+            "localRef": "palette:#ffffff",
+            "name": "cable-net translucent membrane",
+            "slot": "roof",
+            "metallic": 0.08,
+            "roughness": 0.62
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.28,
+            "roughness": 0.62
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "field": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.95
+          },
+          "seats": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.03,
+            "roughness": 0.81
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "floating-saddle-roof",
+      "position": [
+        211,
+        159,
+        237
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "south-open-colonnade",
+      "position": [
+        59,
+        8,
+        176
+      ],
+      "lookAt": [
+        0,
+        28,
+        73
+      ],
+      "fov": 62
+    },
+    {
+      "name": "orthogonal-opening",
+      "position": [
+        -172,
+        213,
+        -195
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    315,
+    63.900001525878906,
+    289.8935852050781
+  ],
+  "actualBounds": {
+    "min": [
+      -157.5,
+      0,
+      -144.94679260253906
+    ],
+    "max": [
+      157.5,
+      63.900001525878906,
+      144.94679260253906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10004,
+    "vertices": 20008,
+    "materials": 6,
+    "bytes": 844068,
+    "sha256": "sha256:78642599dd416ad1cf3cd8dfc9111ba62b66e816576e3c983a0d1e0a399b6394"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "id": "lima_convention_center",
+  "assetId": "molen.worldgen.structure.lima_convention_center",
+  "title": "Lima Convention Center",
+  "category": "convention center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.00069,
+    "latitude": -12.08632
+  },
+  "visualBrief": "Pale concrete halls frame a shaded public plaza and step upward to a glazed meeting hall with an exposed steel truss.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the Arqueología entrance end of the rectangular building.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 47,
+    "structuralPlanMeters": [
+      100,
+      60
+    ],
+    "openingYear": 2015,
+    "designFirm": "IDOM",
+    "multipurposeHalls": 18,
+    "areaSquareMetersArchitecture": 86000
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.idom.com/en/project/lima-convention-centre/",
+    "https://static.elsevier.es/congresoACHE2017/pon168_2.pdf",
+    "https://www.archdaily.com/802618/lcc-idom",
+    "https://www.imfconnect.org/content/dam/imf/Spring-Annual%20Meetings/AM15/LimaHome/CAMPUS%20GUIDE.pdf#page=7",
+    "https://mapcarta.com/W151308528",
+    "https://mapcarta.com/es/W391699962",
+    "https://whc.unesco.org/en/list/0500/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -77.00069,
+      -12.08632
+    ],
+    "heading": 1.9,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W151308528",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap way 151308528 and Wikidata Q18643986 identify the convention hall. IDOM places the entrance on its north end. The IMF venue plan shows Arqueología along that face and the Museo de la Nación opposite it. The draft entrance heading uses the approximate building-to-building axis away from the museum, about 71 degrees east of true north. Exact wall alignment and grade await native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6m/6mc/lima_convention_center/models/lima-convention.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "rail": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.48,
+            "metallic": 0.14
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.36,
+            "metallic": 0.15
+          },
+          "clear": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.32,
+            "metallic": 0,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.69
+            ]
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model represents the stand-alone convention center in San Borja. The Museo de la Nación, bank tower and streets are separate site context.",
+    "The 100 × 60 m plan and 47 m grade-to-roof height follow the structural team. The terrace profiles, stone tone and room divisions are visual estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "entry-and-glazed-hall",
+      "position": [
+        106,
+        73,
+        134
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "lima-lounge-terraces",
+      "position": [
+        -75,
+        80,
+        100
+      ],
+      "lookAt": [
+        -3,
+        24,
+        6
+      ],
+      "fov": 47
+    },
+    {
+      "name": "covered-plaza",
+      "position": [
+        -29,
+        7,
+        57
+      ],
+      "lookAt": [
+        1,
+        10,
+        12
+      ],
+      "fov": 72
+    },
+    {
+      "name": "south-stack",
+      "position": [
+        84,
+        46,
+        -112
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    100,
+    47,
+    60.02799987792969
+  ],
+  "actualBounds": {
+    "min": [
+      -50,
+      0,
+      -30.013999938964844
+    ],
+    "max": [
+      50,
+      47,
+      30.013999938964844
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4484,
+    "vertices": 8968,
+    "materials": 5,
+    "bytes": 379860,
+    "sha256": "sha256:f3c2e96b2677b6ba906348747229182363a8a1fd76704ced4402ba438e0b3951"
+  }
+}

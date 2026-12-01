@@ -1,0 +1,192 @@
+{
+  "id": "pandit_dindayal_upadhyay_indoor_stadium",
+  "assetId": "molen.worldgen.structure.pandit_dindayal_upadhyay_indoor_stadium",
+  "title": "Pandit Dindayal Upadhyay Indoor Stadium",
+  "category": "arena",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 72.8011,
+    "latitude": 21.17662
+  },
+  "visualBrief": "Freestanding circular arena with shallow radially seamed bronze roof, angular bronze cladding, dark entrance bays and several broad exterior stairs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces approximately south toward the Ghod Dod Road approach. The sequence of named entrance gates remains open."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 25.3,
+    "outerDiameterMeters": 104,
+    "innerDiameterMeters": 63,
+    "opened": 1998,
+    "municipalCapacity": 6832
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.suratmunicipal.gov.in/Services/IndoorStadiumVenueInformation",
+    "https://www.suratmunicipal.gov.in/Services/IndoorStadiumHome",
+    "https://www.suratmunicipal.gov.in/Content/Documents/Services/AuditoriaAndStadium/IndoorStadiumLayouts.pdf#page=2",
+    "https://alucobond.in/public/pandit-dindayal-upadyay-indoor-stadium/pid%3D65",
+    "https://mindtrip.ai/attraction/surat-gujarat/indoor-stadium/at-6vRnL8V3",
+    "https://mapcarta.com/W35377030",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      72.8011,
+      21.17662
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/35377030",
+    "sourceDocument": "site-reference.json",
+    "note": "The named stadium way fixes the Athwalines arena. Municipal architectural plans and renovation photographs distinguish this building from other sports grounds. Nearby south-side road references inform approximate signed orientation. A precise radial gate match awaits native polygon and imagery checks."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/te/teg/pandit_dindayal_upadhyay_indoor_stadium/models/athwalines-bronze-arena.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "footing": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "walls": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.52,
+            "roughness": 0.55
+          },
+          "seams": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.56,
+            "roughness": 0.54
+          },
+          "recess": {
+            "localRef": "palette:#ffffff",
+            "name": "arena shaded entrance glazing",
+            "slot": "window",
+            "metallic": 0.14,
+            "roughness": 0.36
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "radial-bronze-roof",
+      "position": [
+        94,
+        72,
+        116
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "stair-and-entrance-bays",
+      "position": [
+        6,
+        8,
+        80
+      ],
+      "lookAt": [
+        0,
+        10,
+        13
+      ],
+      "fov": 57
+    },
+    {
+      "name": "radial-cladding-from-above",
+      "position": [
+        -80,
+        106,
+        -79
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    114.80000305175781,
+    25.299999237060547,
+    114.80000305175781
+  ],
+  "actualBounds": {
+    "min": [
+      -57.400001525878906,
+      0,
+      -57.400001525878906
+    ],
+    "max": [
+      57.400001525878906,
+      25.299999237060547,
+      57.400001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6348,
+    "vertices": 13076,
+    "materials": 5,
+    "bytes": 550204,
+    "sha256": "sha256:2f34307e72864efdaf311dbb1ac1850b92267e377d220a4de0c6dd307f176d9b"
+  }
+}

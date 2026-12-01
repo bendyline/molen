@@ -1,0 +1,112 @@
+{
+  "id": "las_vegas_convention_center_west_hall",
+  "assetId": "molen.worldgen.structure.las_vegas_convention_center_west_hall",
+  "title": "Las Vegas Convention Center West Hall",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.15727,
+    "latitude": 36.13383
+  },
+  "visualBrief": "Sweeping white cantilevered roof · Long glazed south atrium · Large flat-roofed exhibition wings",
+  "size": [
+    283,
+    43,
+    338.5
+  ],
+  "actualBounds": {
+    "min": [
+      -141,
+      0,
+      -176.5
+    ],
+    "max": [
+      142,
+      43,
+      162
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.openstreetmap.org/relation/19515850",
+    "https://www.mka.com/projects/las-vegas-convention-center-expansion-phase-2/",
+    "https://pathways.nccer.org/wp-content/uploads/2022/11/122946_01_LVCVA_21_LVCC_FloorPlanMap_Updates_2021_VMBcom_12d38285-05ee-4c04-9ec8-169441741e90.pdf#page=2"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.15727,
+      36.13383
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/las_vegas_convention_center_west_hall/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        -178,
+        8,
+        279
+      ],
+      "lookAt": [
+        -10,
+        21,
+        87
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 752,
+    "vertices": 1472,
+    "materials": 5,
+    "bytes": 65168,
+    "sha256": "sha256:33cfa3584a61f12412ec46d37717c55550162b6b7fd11882966c6b64626ed497"
+  }
+}

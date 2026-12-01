@@ -1,0 +1,285 @@
+{
+  "id": "williams_tower_houston",
+  "assetId": "molen.worldgen.structure.williams_tower_houston",
+  "title": "Williams Tower",
+  "wikidataId": "Q1357650",
+  "category": "landmark",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -95.46143,
+    "latitude": 29.73727
+  },
+  "visualBrief": [
+    "Tall pale blue-gray rectilinear shaft with narrow projecting bays",
+    "Shift to the second stacked office tower above floor 40",
+    "Stepped crown, peaked roof and beacon"
+  ],
+  "sourceFacts": {
+    "heightMeters": 274.6,
+    "heightEstimated": false,
+    "floorCount": 64,
+    "lowerSectionTopFloor": 40,
+    "graniteArchedEntryFeet": 88
+  },
+  "actualBounds": {
+    "min": [
+      -27.899999618530273,
+      0,
+      -27.100000381469727
+    ],
+    "max": [
+      27.899999618530273,
+      274.6000061035156,
+      27.100000381469727
+    ]
+  },
+  "size": [
+    55.79999923706055,
+    274.6000061035156,
+    54.20000076293945
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.hines.com/properties/williams-tower-houston",
+    "https://www.skyscrapercenter.com/houston/williams-tower/661",
+    "https://www.williamstower.com/pdf/Suite2800.pdf#page=1",
+    "https://www.zieglercooper.com/ideas/williams-tower",
+    "https://www.tclf.org/sites/default/files/atoms/files/WOT-booklets_Houston_download.pdf#page=29",
+    "https://www.cbre.com/properties/properties-for-lease/office/details/US-SMPL-27840/williams-tower-2800-post-oak-boulevard-houston-tx-77056",
+    "https://mapcarta.com/W48486714"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -95.46143,
+      29.73727
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W48486714",
+    "note": "The Cultural Landscape Foundation documents the Waterwall directly opposite the tower's south elevation. The published level 28 plan signs Post Oak Boulevard to local +X on the east."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9v/9vk/williams_tower_houston/models/williams.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.83
+      },
+      "mullion": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.31,
+        "roughness": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.26,
+        "roughness": 0.32
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.32,
+        "roughness": 0.65
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.26,
+            "roughness": 0.32
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.32,
+            "roughness": 0.65
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.26,
+            "roughness": 0.32
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.32,
+            "roughness": 0.65
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.26,
+            "roughness": 0.32
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.32,
+            "roughness": 0.65
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior tower only. Waterwall Park and the separate Galleria are outside scope.",
+    "Shaft widths, tier separations and bay geometry use public plan and photo proportions. Exact individual wall dimensions remain approximate.",
+    "Native footprint fit, street rotation and entrance grade remain unverified."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-elevation",
+      "position": [
+        145,
+        127,
+        318
+      ],
+      "lookAt": [
+        0,
+        136,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "crown-beacon",
+      "position": [
+        -86,
+        274,
+        96
+      ],
+      "lookAt": [
+        0,
+        248,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "post-oak-entry",
+      "position": [
+        68,
+        13,
+        34
+      ],
+      "lookAt": [
+        22,
+        15,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "stacked-shaft",
+      "position": [
+        -76,
+        203,
+        -88
+      ],
+      "lookAt": [
+        0,
+        173,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3872,
+    "vertices": 7680,
+    "materials": 4,
+    "bytes": 325724,
+    "sha256": "sha256:481f2cf741b5a3645881c463ca2ab8c83f9e29531d091543f3cc902afd14d2e1"
+  }
+}

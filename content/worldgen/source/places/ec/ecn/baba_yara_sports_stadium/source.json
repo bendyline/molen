@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baba_yara_sports_stadium",
+  "kind": "static-structure",
+  "title": "Baba Yara Sports Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baba_yara_sports_stadium",
+        "output": "assets/places/ec/ecn/baba_yara_sports_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:877ba03e47190b0be23b38a428c863e97f7a9b51910292752c052f1626d0c054"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/kumasi-athletics-bowl.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

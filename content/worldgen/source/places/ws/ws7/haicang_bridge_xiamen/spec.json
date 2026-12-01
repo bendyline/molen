@@ -1,0 +1,228 @@
+{
+  "id": "haicang_bridge_xiamen",
+  "assetId": "molen.worldgen.structure.haicang_bridge_xiamen",
+  "title": "Haicang Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.06666666666666,
+    "latitude": 24.496944444444445
+  },
+  "visualBrief": "Two pale tapered portal towers, a straight box-girder roadway, paired main cables and regular steel hangers across a 648 m central span.",
+  "size": [
+    52.2400016784668,
+    138.11999988555908,
+    1138.0999755859375
+  ],
+  "actualBounds": {
+    "min": [
+      -26.1200008392334,
+      -3.119999885559082,
+      -569.0499877929688
+    ],
+    "max": [
+      26.1200008392334,
+      135,
+      569.0499877929688
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z east along the main shipping-channel crossing toward Dongdu",
+    "origin": "Center of the three-span suspension corridor at provisional nominal ocean level"
+  },
+  "sourceFacts": [
+    "Tongji engineering records identify the east-channel three-span bridge as 230 + 648 + 230 m and six-lane deck width 32 m. A later anchorage figure records cable saddle design elevations around 132 to 134 m.",
+    "Fujian maritime guide locates the east-west bridge axis. Published 2026 transportation coverage documents the maintained crossing."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://img-oss.54seaman.com/Editor/Picture/20230225/324202ef986a51ba16711097fce98889.pdf#page=14",
+    "https://ptmc.tongji.edu.cn/yyljs/article/pdf/200403001",
+    "https://ptmc.tongji.edu.cn/yyljs/article/pdf/199901003",
+    "https://ptmc.tongji.edu.cn/yyljsen/article/pdf/HVM200204004#page=2",
+    "https://www.bridgemeister.com/bridge.php?bid=963",
+    "https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202604/t20260420_7129362.htm",
+    "https://whc.unesco.org/en/list/1541/maps/",
+    "https://whc.unesco.org/en/list/1113/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.06666666666666,
+      24.496944444444445
+    ],
+    "heading": 1.570796,
+    "groundModelY": 0,
+    "source": "https://img-oss.54seaman.com/Editor/Picture/20230225/324202ef986a51ba16711097fce98889.pdf#page=14",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Centers the modeled east-channel 230 + 648 + 230 m suspension crossing on the Fujian Maritime Safety Administration corridor midpoint. Individual tower seats and host road/water linkage still require native verification."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Approximate deck heights and twin concrete portals follow photographs. Model Y=0 is a provisional viewer ocean level. This is an exterior scale model without navigational or engineering operational claims.",
+    "Only the east-channel suspension superstructure and immediate base forms are modeled. Excludes separate western continuous bridge, extended roads, port and shipping traffic."
+  ],
+  "qaCameras": [
+    {
+      "name": "paired-portals-and-suspended-span",
+      "position": [
+        688,
+        309,
+        814
+      ],
+      "lookAt": [
+        0,
+        49,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "pylon-and-cable-assembly",
+      "position": [
+        88,
+        65,
+        -202
+      ],
+      "lookAt": [
+        0,
+        76,
+        -324
+      ],
+      "fov": 47
+    },
+    {
+      "name": "deck-and-side-spans",
+      "position": [
+        -580,
+        269,
+        -617
+      ],
+      "lookAt": [
+        0,
+        54,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/ws7/haicang_bridge_xiamen/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.84
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.64,
+        "metallic": 0.25
+      },
+      "cable": {
+        "slot": "trim",
+        "localRef": "palette:#6e7874",
+        "name": "Main suspension cables and hangers",
+        "roughness": 0.57,
+        "metallic": 0.29
+      },
+      "road": {
+        "slot": "roof",
+        "localRef": "palette:#6a6e64",
+        "name": "Asphalt and lane markings",
+        "roughness": 0.96
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.25
+          },
+          "cable": {
+            "slot": "trim",
+            "localRef": "palette:#6e7874",
+            "name": "Main suspension cables and hangers",
+            "roughness": 0.57,
+            "metallic": 0.29
+          },
+          "road": {
+            "slot": "roof",
+            "localRef": "palette:#6a6e64",
+            "name": "Asphalt and lane markings",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.25
+          },
+          "cable": {
+            "slot": "trim",
+            "localRef": "palette:#6e7874",
+            "name": "Main suspension cables and hangers",
+            "roughness": 0.57,
+            "metallic": 0.29
+          },
+          "road": {
+            "slot": "roof",
+            "localRef": "palette:#6a6e64",
+            "name": "Asphalt and lane markings",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9280,
+    "vertices": 20928,
+    "materials": 4,
+    "bytes": 867468,
+    "sha256": "sha256:1932f446fbebe3e453eebab22dc441f1ac4c82a7ca7a39dc85f8ab2cee2c8318"
+  }
+}

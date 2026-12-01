@@ -1,0 +1,315 @@
+{
+  "id": "houston_astrodome",
+  "assetId": "molen.worldgen.structure.houston_astrodome",
+  "title": "Astrodome",
+  "wikidataId": "Q1025406",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -95.40774,
+    "latitude": 29.68487
+  },
+  "visualBrief": [
+    "Shallow silver dome over a circular stadium",
+    "Radial perimeter ribs, decorative concrete screens and dark horizontal concourse bands",
+    "Broad recessed west approach"
+  ],
+  "sourceFacts": {
+    "heightMeters": 55.78,
+    "heightEstimated": true,
+    "diameterMeters": 216.408,
+    "roofSpanMeters": 195.6816,
+    "publishedRoofHeightAboveFieldFeet": 208,
+    "publishedFieldDepthFeet": 25,
+    "mainSteelColumns": 72
+  },
+  "actualBounds": {
+    "min": [
+      -108.2040023803711,
+      0,
+      -108.26509857177734
+    ],
+    "max": [
+      108.2040023803711,
+      55.96721267700195,
+      108.26509857177734
+    ]
+  },
+  "size": [
+    216.4080047607422,
+    55.96721267700195,
+    216.5301971435547
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://astrodomeconservancy.org/learn/",
+    "https://atlas.thc.texas.gov/NR/pdfs/13001099/13001099.pdf#page=7",
+    "https://astrodomeconservancy.org/whats-next/",
+    "https://commons.wikimedia.org/wiki/File:The_Astrodome,_the_world%27s_first_domed_stadium,_Houston,_Texas_LCCN2011633917.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Astrodome,_aerial_view.jpg",
+    "https://mapcarta.com/21688720"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -95.40774,
+      29.68487
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/21688720",
+    "note": "The named mapped way anchors the circular structure and the Library of Congress photograph with West signage signs the local front toward Kirby Drive."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9v/9vk/houston_astrodome/models/dome.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.89
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.28,
+        "roughness": 0.66
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.19,
+        "roughness": 0.8
+      },
+      "screen": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.12,
+        "roughness": 0.75
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.66
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.19,
+            "roughness": 0.8
+          },
+          "screen": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.12,
+            "roughness": 0.75
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.66
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.19,
+            "roughness": 0.8
+          },
+          "screen": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.12,
+            "roughness": 0.75
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.66
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.19,
+            "roughness": 0.8
+          },
+          "screen": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.12,
+            "roughness": 0.75
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior represents the stadium after the removal of the four added cylindrical ramp towers.",
+    "Above-grade crest is inferred from the field-to-roof dimension and historic floor depression. Wall profiles and screen courses are simplified.",
+    "Native surrounding footprint alignments, west entrance bearing and grade need scene review."
+  ],
+  "qaCameras": [
+    {
+      "name": "dome-and-west-entry",
+      "position": [
+        242,
+        190,
+        272
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-courses",
+      "position": [
+        -135,
+        273,
+        -147
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "west-approach",
+      "position": [
+        12,
+        7,
+        156
+      ],
+      "lookAt": [
+        0,
+        10,
+        101
+      ],
+      "fov": 57
+    },
+    {
+      "name": "concourse-screen",
+      "position": [
+        40,
+        23,
+        146
+      ],
+      "lookAt": [
+        33,
+        19,
+        97
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 21304,
+    "vertices": 42384,
+    "materials": 5,
+    "bytes": 1784740,
+    "sha256": "sha256:96f31d25534ea3b224f39ad95b2485416792b145c556c5ee8080d288a1fd87eb"
+  }
+}

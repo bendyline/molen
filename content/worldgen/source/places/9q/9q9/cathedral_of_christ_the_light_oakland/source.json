@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_christ_the_light_oakland",
+  "kind": "static-structure",
+  "title": "Cathedral of Christ the Light",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_christ_the_light_oakland",
+        "output": "assets/places/9q/9q9/cathedral_of_christ_the_light_oakland/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:64a5cb3d019413e0ac06547c26be05d08b99b6a9fcad46b3962ca58c7c8aa740"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "terrain-samples.json",
+      "fit-controls.json",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

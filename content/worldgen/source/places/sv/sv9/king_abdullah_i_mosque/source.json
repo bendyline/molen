@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.king_abdullah_i_mosque",
+  "kind": "static-structure",
+  "title": "King Abdullah I Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.king_abdullah_i_mosque",
+        "output": "assets/places/sv/sv9/king_abdullah_i_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:90d060a60b0e9944f3f2182affb4de872c250680765dd180921ff42c6500ed91"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/blue-dome-abdali-mosque.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

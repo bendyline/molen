@@ -1,0 +1,238 @@
+{
+  "id": "krylatskoye_ice_palace",
+  "assetId": "molen.worldgen.structure.krylatskoye_ice_palace",
+  "title": "Krylatskoye Ice Palace",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.43515,
+    "latitude": 55.766597
+  },
+  "visualBrief": "A shallow oval skating hall with strip glazing beneath a silver roof and the rising cable pylon that supports its radial spans.",
+  "size": [
+    180.8000030517578,
+    70,
+    139.5999984741211
+  ],
+  "actualBounds": {
+    "min": [
+      -90.4000015258789,
+      0,
+      -70
+    ],
+    "max": [
+      90.4000015258789,
+      70,
+      69.5999984741211
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the long glazed hall",
+    "front": "+Z toward the convex glazed apron",
+    "origin": "Ground below the provisional venue center"
+  },
+  "sourceFacts": {
+    "completedYear": 2004,
+    "publishedFloorAreaSquareMeters": 37000,
+    "publishedReceptionCapacity": 7200,
+    "publishedRadialRoofSpanMeters": 117,
+    "publishedSupportPylonMeters": 70
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://archi.ru/projects/russia/512/krytyi-konkobezhnyi-centr-v-krylatskom",
+    "https://life.ru/p/1486368",
+    "https://gogototour.com/ru/place/ice-palace-krylatskoye/",
+    "https://whc.unesco.org/en/statesparties/RU/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      37.43515,
+      55.766597
+    ],
+    "heading": -0.32,
+    "groundModelY": 0,
+    "source": "https://archi.ru/projects/russia/512/krytyi-konkobezhnyi-centr-v-krylatskom",
+    "note": "Design archive point used as the venue reference. Broad glazed apron and mast orientation approximate the setting shown in the aerial; another directory point differs by about 90 m. The slab, support anchors and apron need a matched footprint and checked grade."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof, pylon legs, stay arrangement and radial width are reconstructed from architectural descriptions and aerials. The modeled 70 m maximum follows the signed pylon dimension in the project description.",
+    "The exterior includes the pylon, overhang and skating hall but no rink interior, signage or neighboring sports buildings.",
+    "Standard-viewer terrain tile 15/19791/10241 is absent from the local cache."
+  ],
+  "qaCameras": [
+    {
+      "name": "glazed-entrance",
+      "position": [
+        54,
+        8,
+        135
+      ],
+      "lookAt": [
+        1,
+        22,
+        1
+      ],
+      "fov": 57
+    },
+    {
+      "name": "cable-profile",
+      "position": [
+        147,
+        37,
+        -75
+      ],
+      "lookAt": [
+        -1,
+        30,
+        -13
+      ],
+      "fov": 49
+    },
+    {
+      "name": "roof-aerial",
+      "position": [
+        26,
+        185,
+        89
+      ],
+      "lookAt": [
+        0,
+        10,
+        -3
+      ],
+      "fov": 55
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/uc/ucf/krylatskoye_ice_palace/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "apron": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.55,
+        "metallic": 0.28
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.43,
+        "metallic": 0.27
+      },
+      "stay": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.54,
+        "metallic": 0.16
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#769598",
+        "name": "continuous gray-green strip glazing",
+        "roughness": 0.25,
+        "metallic": 0.17
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "apron": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.55,
+            "metallic": 0.28
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.43,
+            "metallic": 0.27
+          },
+          "stay": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.54,
+            "metallic": 0.16
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#769598",
+            "name": "continuous gray-green strip glazing",
+            "roughness": 0.25,
+            "metallic": 0.17
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4356,
+    "vertices": 8624,
+    "materials": 6,
+    "bytes": 366476,
+    "sha256": "sha256:80c9f988d937fb38768f1f44f44212258d0bfc915acfa645a2011ba5db30a3dc"
+  }
+}

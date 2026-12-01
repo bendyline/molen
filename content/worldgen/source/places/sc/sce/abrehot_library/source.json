@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abrehot_library",
+  "kind": "static-structure",
+  "title": "Abrehot Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abrehot_library",
+        "output": "assets/places/sc/sce/abrehot_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8db307b229586f0bec7c4dcaec15e4e609651b1c5ff1ca38f55d5c0ba585f52"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/abrehot-library.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

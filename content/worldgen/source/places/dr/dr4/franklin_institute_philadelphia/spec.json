@@ -1,0 +1,313 @@
+{
+  "id": "franklin_institute_philadelphia",
+  "assetId": "molen.worldgen.structure.franklin_institute_philadelphia",
+  "title": "The Franklin Institute",
+  "wikidataId": "Q339484",
+  "category": "science museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.17312,
+    "latitude": 39.95824
+  },
+  "visualBrief": [
+    "Classical six-column Corinthian portico with triangular pediment",
+    "Broad granite public steps and pale limestone flanking wings",
+    "Raised central roof mass over the Memorial Hall"
+  ],
+  "sourceFacts": {
+    "heightMeters": 31.65,
+    "heightEstimated": true,
+    "originalFrontColumnCount": 6,
+    "memorialRotundaInteriorHeightMeters": 24.9936,
+    "publicOpeningYear": 1934
+  },
+  "actualBounds": {
+    "min": [
+      -54.79999923706055,
+      0,
+      -32.904998779296875
+    ],
+    "max": [
+      54.79999923706055,
+      31.649999618530273,
+      45.63999938964844
+    ]
+  },
+  "size": [
+    109.5999984741211,
+    31.649999618530273,
+    78.54499816894531
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://fi.edu/en/plan-your-visit/getting-here",
+    "https://fi.edu/en/backgrounds",
+    "https://www.nps.gov/inde/learn/historyculture/places-benjaminfranklinnationalmemorial.htm",
+    "https://dokumen.pub/wpa-guide-to-philadelphia-a-guide-to-the-nations-birthplace-9781512819458.html",
+    "https://www.philadelphiabuildings.org/pab/app/pj_display_alldates.cfm/88741",
+    "https://mapcarta.com/21461790"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -75.17312,
+      39.95824
+    ],
+    "heading": 1.411736247365,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/21461790",
+    "note": "The institution locates the main stairs on 20th Street. Historic architectural descriptions place the main elevation toward Logan Square. Approximating the Center City street grid sets local +Z to east-southeast."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/dr4/franklin_institute_philadelphia/models/franklin.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.17,
+        "roughness": 0.46
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.3,
+        "roughness": 0.62
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.46
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.62
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.46
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.62
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.46
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.62
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Facade width, exterior roof and step dimensions are visual estimates. The documented 82-foot measurement describes the interior of Memorial Hall.",
+    "This authored scope is the original public building and approach, with later side and rear portions simplified.",
+    "The standard local map outline, actual entrance road clearance and Fels annex tie-in require native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "logan-square-front",
+      "position": [
+        75,
+        43,
+        119
+      ],
+      "lookAt": [
+        0,
+        12,
+        9
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roof-and-wings",
+      "position": [
+        -93,
+        72,
+        -97
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "portico-stairs",
+      "position": [
+        -9,
+        5,
+        70
+      ],
+      "lookAt": [
+        0,
+        13,
+        37
+      ],
+      "fov": 62
+    },
+    {
+      "name": "side-approach",
+      "position": [
+        65,
+        20,
+        50
+      ],
+      "lookAt": [
+        35,
+        12,
+        9
+      ],
+      "fov": 58
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6462,
+    "vertices": 12686,
+    "materials": 5,
+    "bytes": 537496,
+    "sha256": "sha256:9a0274383c5e684769f5a6ba3c206c64628d65f6c5d23d93e104bbad24d5e20d"
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "id": "shinde_chhatri",
+  "assetId": "molen.worldgen.structure.shinde_chhatri",
+  "title": "Shinde Chhatri",
+  "wikidataId": "Q7497295",
+  "category": "monument",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.89727,
+    "latitude": 18.49163
+  },
+  "visualBrief": [
+    "Pale yellow sandstone hall with two levels of cusped openings",
+    "Dark basalt plinth and broad eastern stairs",
+    "Miniature crown chhatris and one adjacent tall temple shikhara"
+  ],
+  "sourceFacts": {
+    "heightMeters": 20.8,
+    "heightEstimated": true,
+    "mainPavilionFloors": 2,
+    "architecture": "Anglo-Rajasthani hall beside the Shiva temple"
+  },
+  "actualBounds": {
+    "min": [
+      -13.550000190734863,
+      0,
+      -7.75
+    ],
+    "max": [
+      13.75,
+      20.799999237060547,
+      10.319999694824219
+    ]
+  },
+  "size": [
+    27.300000190734863,
+    20.799999237060547,
+    18.06999969482422
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://indianexpress.com/article/cities/pune/know-your-city-shinde-chhatri-resting-place-of-great-maratha-mahadji-shinde-pune-suburb-8101439/",
+    "https://www.telegraphindia.com/amp/my-kolkata/places/punes-shinde-chhatri-a-memorial-dedicated-to-maratha-statesman-and-ruler-of-ujjain-mahadaji-shinde-ancestor-of-madhav-rao/cid/1893196",
+    "https://www.researchgate.net/publication/361305805_CONSERVATION_OF_SHINDE_CHHATRI_PUNE",
+    "https://commons.wikimedia.org/wiki/File:Front_of_Shinde_Chhatri.jpg",
+    "https://mapcarta.com/W53350109"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      73.89727,
+      18.49163
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/53350109",
+    "note": "The heritage account identifies the hall stairs on the east side and shows the Shiva temple beside them. Draft +Z east toward the public stairs and +X approximately north toward the temple."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/te/tek/shinde_chhatri/models/chhatri.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "yellow": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "dark": {
+        "slot": "foundation",
+        "graph": "stone_basalt",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.09,
+        "roughness": 0.5
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "metallic": 0,
+        "roughness": 0.89
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "yellow": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "dark": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.09,
+            "roughness": 0.5
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "yellow": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "dark": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.09,
+            "roughness": 0.5
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "yellow": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "dark": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.09,
+            "roughness": 0.5
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Photo-based approximate survey dimensions and decorative profiles. Carved human figures, interior and separate boundary gatehouse are outside the scope.",
+    "Includes the primary memorial hall and beside it the originally separate temple. Retained adjoining temple buildings and courtyard remain native context.",
+    "Native building polygon and forecourt grade remain open."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-stairs",
+      "position": [
+        19,
+        13,
+        43
+      ],
+      "lookAt": [
+        0,
+        9.5,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-shikhara",
+      "position": [
+        -30,
+        24,
+        -36
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "cusped-arches",
+      "position": [
+        -13.4,
+        5.8,
+        21.6
+      ],
+      "lookAt": [
+        -4.7,
+        8.25,
+        6.15
+      ],
+      "fov": 51
+    },
+    {
+      "name": "temple-and-crest",
+      "position": [
+        18,
+        17,
+        12.5
+      ],
+      "lookAt": [
+        4.1,
+        14.5,
+        0.7
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6828,
+    "vertices": 13488,
+    "materials": 6,
+    "bytes": 571192,
+    "sha256": "sha256:9f6a450f4befde84abdf32a6bc5272d9dd00b7535c99a7dc376da2f7160c4d86"
+  }
+}

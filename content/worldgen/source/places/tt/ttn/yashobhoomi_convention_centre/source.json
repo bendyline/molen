@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yashobhoomi_convention_centre",
+  "kind": "static-structure",
+  "title": "Yashobhoomi Convention Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yashobhoomi_convention_centre",
+        "output": "assets/places/tt/ttn/yashobhoomi_convention_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:204c9322faa7226a7fde2f5da53c6ade87b2288983cac8dc7486fd5a2d94bc81"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/yashobhoomi.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

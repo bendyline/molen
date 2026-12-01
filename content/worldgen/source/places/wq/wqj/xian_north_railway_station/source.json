@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xian_north_railway_station",
+  "kind": "static-structure",
+  "title": "Xi’an North Railway Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xian_north_railway_station",
+        "output": "assets/places/wq/wqj/xian_north_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c4a345e1a2a32033fda822530c98bec4de89df0ab9aaaa48a15367fe5aacd992"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/xianbei-plaza-hall.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chongqing_grand_theatre",
+  "kind": "static-structure",
+  "title": "Chongqing Grand Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chongqing_grand_theatre",
+        "output": "assets/places/wm/wm7/chongqing_grand_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1733e052c12e5fe6958b099bb39c9a5e45c976eddeea97031a20d818e8e8a2f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/grand-theatre.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

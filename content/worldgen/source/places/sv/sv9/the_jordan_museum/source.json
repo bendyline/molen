@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_jordan_museum",
+  "kind": "static-structure",
+  "title": "The Jordan Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_jordan_museum",
+        "output": "assets/places/sv/sv9/the_jordan_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f920c7aba019afebb7eb54bbd3891b6548ec795c6604b66442912da79129d887"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/ras-al-ain-limestone-courtyard.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

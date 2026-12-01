@@ -1,0 +1,240 @@
+{
+  "id": "bd_bacata_bogota",
+  "assetId": "molen.worldgen.structure.bd_bacata_bogota",
+  "wikidataId": "Q5715648",
+  "title": "BD Bacatá",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.07034,
+    "latitude": 4.60506
+  },
+  "visualBrief": "Two unequal blue-grey stepped towers with exposed pale frame and recessed glass slots over a connected corner retail podium.",
+  "size": [
+    87.69999694824219,
+    216,
+    51.80000114440918
+  ],
+  "actualBounds": {
+    "min": [
+      -43.599998474121094,
+      0,
+      -25.100000381469727
+    ],
+    "max": [
+      44.099998474121094,
+      216,
+      26.700000762939453
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X roughly south from shorter north tower to taller south tower",
+    "front": "+Z roughly west toward Carrera 5",
+    "origin": "Ground within central podium at the approximate mapped complex point"
+  },
+  "sourceFacts": {
+    "southTowerArchitecturalHeightMeters": 216,
+    "northTowerArchitecturalHeightMeters": 167,
+    "use": "mixed use",
+    "architecture": "Alonso & Balaguer",
+    "structure": "two concrete towers rising on a shared substructure"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.skyscrapercenter.com/complex/637",
+    "https://www.idt.gov.co/sites/default/files/publicacion_inventario_alojamiento.pdf#page=31",
+    "https://pyd.com.co/portfolio/edificio-bacata/",
+    "https://colombia.argos.co/proyectos/torres-bd-bacata/",
+    "https://www.semana.com/economia/empresas/articulo/el-viacrucis-del-edificio-bacata-en-bogota-esta-es-la-cruda-realidad-de-puertas-para-adentro-que-hallara-la-nueva-liquidadora-muchos-perdieron-una-millonada/202322/",
+    "https://mapcarta.com/W1175167432",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9641/15964.png",
+    "https://whc.unesco.org/en/statesparties/co/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -74.07034,
+      4.60506
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1175167432",
+    "note": "OSM-derived mapped complex point with approximate west-facing Carrera 5 approach. Contemporary photos and tower names distinguish the north and south shafts. Shaft offsets, site bearing and podium footprint remain approximate. Local coarse terrain sample anchors at 2617.329 m with 2615.924–2623.143 m at eleven points. Native building and adjacent roadway elevations are unverified."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Above-ground architectural heights follow the Skyscraper Center and the Bogotá district tourism publication. The structural engineer and supplier use other heights, including foundation-to-roof dimensions.",
+    "Exterior model interprets the massing and facade bays from construction and recent exterior images. Cladding completion, exact floor count in the stepped volumes, retail frontage and setbacks are approximated.",
+    "Modeled podium uses a common level for model review. Cached Terrarium tile 15/9641/15964 shows varying terrain across the estimated footprint. Surveyed entrance and foundation levels remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "corner-podium",
+      "position": [
+        67,
+        8,
+        80
+      ],
+      "lookAt": [
+        3,
+        22,
+        5
+      ],
+      "fov": 57
+    },
+    {
+      "name": "unequal-towers",
+      "position": [
+        -72,
+        142,
+        265
+      ],
+      "lookAt": [
+        0,
+        109,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "stepped-crowns",
+      "position": [
+        138,
+        234,
+        -129
+      ],
+      "lookAt": [
+        8,
+        159,
+        1
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d2/d2g/bd_bacata_bogota/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "podium": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.81,
+        "metallic": 0
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.58,
+        "metallic": 0.17
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6a8694",
+        "name": "blue-grey glazed tower bays",
+        "roughness": 0.26,
+        "metallic": 0.15
+      },
+      "entry": {
+        "slot": "door",
+        "localRef": "palette:#34464e",
+        "name": "shadowed podium frontage",
+        "roughness": 0.5,
+        "metallic": 0.08
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "podium": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.58,
+            "metallic": 0.17
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6a8694",
+            "name": "blue-grey glazed tower bays",
+            "roughness": 0.26,
+            "metallic": 0.15
+          },
+          "entry": {
+            "slot": "door",
+            "localRef": "palette:#34464e",
+            "name": "shadowed podium frontage",
+            "roughness": 0.5,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8736,
+    "vertices": 17472,
+    "materials": 6,
+    "bytes": 737440,
+    "sha256": "sha256:636f1f7502e2e226bcd1b24fc831d80c78fdc864b4cb10d9eb1b8327cec0c97e"
+  }
+}

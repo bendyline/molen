@@ -1,0 +1,337 @@
+{
+  "id": "institute_contemporary_art_boston",
+  "assetId": "molen.worldgen.structure.institute_contemporary_art_boston",
+  "title": "Institute of Contemporary Art, Boston",
+  "wikidataId": "Q3152226",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.042857,
+    "latitude": 42.352843
+  },
+  "visualBrief": [
+    "Long upper translucent gallery box with deep harbor cantilever",
+    "Wooden seats and folded timber underside",
+    "Recessed transparent podium and hung media room beneath projection"
+  ],
+  "sourceFacts": {
+    "heightMeters": 21.3106,
+    "floorCount": 4,
+    "approxCantileverLengthMeters": 24.384,
+    "grossAreaSquareFeet": 65000,
+    "openingYear": 2006
+  },
+  "actualBounds": {
+    "min": [
+      -17.25,
+      0,
+      -28.809999465942383
+    ],
+    "max": [
+      17.25,
+      21.31060028076172,
+      30
+    ]
+  },
+  "size": [
+    34.5,
+    21.31060028076172,
+    58.80999946594238
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.icaboston.org/about/our-building/",
+    "https://www.engr.psu.edu/ae/thesis/portfolios/2005/dme149/dme149BldgStats.htm",
+    "https://usmodernist.org/AJ/A-2007-03.pdf#page=72",
+    "https://sah-archipedia.org/buildings/MA-01-SB6",
+    "https://www.wikidata.org/wiki/Q3152226",
+    "https://commons.wikimedia.org/wiki/File:Institute_of_Contemporary_Art,_Boston_(54960644036).jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -71.042857,
+      42.352843
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q3152226",
+    "note": "The ICA public documentation and building enclosure account put the folded gallery and grandstand on the north harbor edge. Draft local +Z north, +X west along the promenade."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/drt/institute_contemporary_art_boston/models/ica.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.2,
+        "roughness": 0.36
+      },
+      "curtain": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.1,
+        "roughness": 0.58
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.26,
+        "roughness": 0.58
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "metallic": 0,
+        "roughness": 0.79
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.85
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.36
+          },
+          "curtain": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.58
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.26,
+            "roughness": 0.58
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.79
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.36
+          },
+          "curtain": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.58
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.26,
+            "roughness": 0.58
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.79
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.36
+          },
+          "curtain": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.58
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.26,
+            "roughness": 0.58
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.79
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Lateral plan, steel glazing subdivisions and deck details use exterior estimates.",
+    "Opaque and translucent appearance are represented with exterior color proxies. Unfinished browser evaluation is required to review actual material graph response.",
+    "Harbor seawall, approach paths and water remain native context."
+  ],
+  "qaCameras": [
+    {
+      "name": "harbor-overhang",
+      "position": [
+        78,
+        37,
+        87
+      ],
+      "lookAt": [
+        0,
+        9,
+        3
+      ],
+      "fov": 47
+    },
+    {
+      "name": "landward-and-roof",
+      "position": [
+        -81,
+        74,
+        -79
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "timber-steps",
+      "position": [
+        25,
+        5.6,
+        47
+      ],
+      "lookAt": [
+        0,
+        9.5,
+        11
+      ],
+      "fov": 58
+    },
+    {
+      "name": "media-room",
+      "position": [
+        -25,
+        11,
+        34
+      ],
+      "lookAt": [
+        2,
+        11,
+        18
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3656,
+    "vertices": 7312,
+    "materials": 6,
+    "bytes": 310680,
+    "sha256": "sha256:b3eb88c15b7f3f578ea732fc855a7ccb9ba4926edde3c666430a1482fa4cfe39"
+  }
+}

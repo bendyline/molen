@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yangsigang_yangtze_river_bridge",
+  "kind": "static-structure",
+  "title": "Yangsigang Yangtze River Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yangsigang_yangtze_river_bridge",
+        "output": "assets/places/wt/wt3/yangsigang_yangtze_river_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:73ceab380c9c5bee3e6762b7b1f18eff807663723145ef0f26ce14e5d1f7d149"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/golden-double-deck.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

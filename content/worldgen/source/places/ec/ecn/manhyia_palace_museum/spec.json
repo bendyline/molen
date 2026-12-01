@@ -1,0 +1,203 @@
+{
+  "id": "manhyia_palace_museum",
+  "assetId": "molen.worldgen.structure.manhyia_palace_museum",
+  "title": "Manhyia Palace Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.61594,
+    "latitude": 6.70416
+  },
+  "visualBrief": "Warm pale walls, oxblood shutters and an arched upper veranda distinguish the former royal residence. A broad corrugated hipped roof shelters the two storeys.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the main entrance porch and the east-southeast forecourt.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "residenceBuilt": 1925,
+    "museumOpened": 1995,
+    "aboveGradeStoreys": 2,
+    "originalUse": "Private residence of Asantehene Nana Agyeman Prempeh I",
+    "exteriorFeatures": "Hipped main roof, upper arches and balustrades, columned porch"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://manhyiapalacemuseum.org/history-of-manhyia-palace-museum/",
+    "https://ir.uew.edu.gh/bitstream/handle/123456789/3314/Collections%20management%20at%20Manhyia%20palace%20museum.pdf?isAllowed=y&sequence=1#page=26",
+    "https://commons.wikimedia.org/wiki/File:Manhyia_Palace_Museum_(Kumasi,_Ghana_2017).jpg",
+    "https://afrocitytours.org/",
+    "https://mapcarta.com/N3577283361",
+    "https://whc.unesco.org/en/list/35/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.61594,
+      6.70416
+    ],
+    "heading": 1.355,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N3577283361",
+    "sourceDocument": "site-reference.json",
+    "note": "Named museum node N3577283361 and the museum’s history identify the 1925 residence within the Manhyia district. The draft +Z direction follows the line to Dan Sloan’s geotagged 2017 museum photograph east-southeast of the mapped node. The photograph is an oblique control. Fit the actual porch angle and house footprint in native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ec/ecn/manhyia_palace_museum/models/historic-palace.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "ground": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.74,
+            "metallic": 0.08
+          },
+          "trim": {
+            "graph": "wood_painted_lap",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "window": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The historic museum residence is modeled as a two-storey exterior, with a simplified forecourt and screening. Fixtures, sculptures, royal objects and other palace buildings are separate.",
+    "Room proportions and roof ridge are derived from completed photographs. Restoration photos show different exterior colors. This version follows the warm walls and dark red trim photographed on the later visitor façade."
+  ],
+  "qaCameras": [
+    {
+      "name": "arched-palace-porch",
+      "position": [
+        26,
+        13,
+        42
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "near-forecourt",
+      "position": [
+        2,
+        2.7,
+        22
+      ],
+      "lookAt": [
+        0,
+        5.3,
+        9
+      ],
+      "fov": 62
+    },
+    {
+      "name": "hipped-roof-and-veranda",
+      "position": [
+        -28,
+        38,
+        24
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "historic-residence-reverse",
+      "position": [
+        -30,
+        14,
+        -28
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    34.5,
+    12.380393028259277,
+    25.100000381469727
+  ],
+  "actualBounds": {
+    "min": [
+      -17.25,
+      0,
+      -11.800000190734863
+    ],
+    "max": [
+      17.25,
+      12.380393028259277,
+      13.300000190734863
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9456,
+    "vertices": 18840,
+    "materials": 5,
+    "bytes": 794960,
+    "sha256": "sha256:f9cde43ee5b5290c824833fc75d58e72dceaba6221a36d6aa87623169757acf5"
+  }
+}

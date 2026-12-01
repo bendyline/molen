@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jorge_chavez_airport_new_terminal",
+  "kind": "static-structure",
+  "title": "Jorge Chávez Airport new passenger terminal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jorge_chavez_airport_new_terminal",
+        "output": "assets/places/6m/6mc/jorge_chavez_airport_new_terminal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e278b287e6b1f50355766ca0d09a551711f0f428c1840add6be468f83792f727"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/new-terminal.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

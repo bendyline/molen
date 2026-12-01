@@ -1,0 +1,41 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wisma_46",
+  "kind": "static-structure",
+  "title": "Wisma 46",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wisma_46",
+        "output": "assets/places/qq/qqg/wisma_46/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5a6d05cd0b9b6061b9040ee08d40a072274a7c325fd4d433e808ebe1546332a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wisma-46",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/wisma-tower.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

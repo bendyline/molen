@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chongqing_guotai_arts_center",
+  "kind": "static-structure",
+  "title": "Chongqing Guotai Arts Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chongqing_guotai_arts_center",
+        "output": "assets/places/wm/wm7/chongqing_guotai_arts_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4998fd9e802ff163525a79bb2ee46ec0bcfea38a1c5a672495cc099719496ce2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/guotai-arts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

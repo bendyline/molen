@@ -1,0 +1,206 @@
+{
+  "id": "incheon_tri_bowl",
+  "assetId": "molen.worldgen.structure.incheon_tri_bowl",
+  "title": "Tri-Bowl",
+  "category": "arts center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 126.63486,
+    "latitude": 37.39425
+  },
+  "visualBrief": "Three linked upward-flaring silver and concrete shells under a flat roof, above their reflecting basin and diagonal entry bridge.",
+  "size": [
+    100,
+    20,
+    85.10219192504883
+  ],
+  "actualBounds": {
+    "min": [
+      -53,
+      0,
+      -38
+    ],
+    "max": [
+      47,
+      20,
+      47.10219192504883
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the approach side in the preview",
+    "origin": "Preview basin base"
+  },
+  "sourceFacts": {
+    "openingYear": 2010,
+    "aboveGroundFloors": 3,
+    "publishedBuildingAreaMetersSquared": 3159.31,
+    "approximateMappedHeightMeters": 20
+  },
+  "referencePages": [
+    "https://www.archdaily.com/190720/incheon-tri-bowl-iarc-architects",
+    "https://www.yeonhan.com/tribowl",
+    "https://www.ifez.go.kr/promote/pst/view.do?pst_id=rep_photo&pst_sn=234330&search=",
+    "https://www.openstreetmap.org/way/313555557",
+    "https://whc.unesco.org/en/statesparties/kr/",
+    "https://whc.unesco.org/en/list/1591/maps/"
+  ],
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      126.63486,
+      37.39425
+    ],
+    "groundModelY": 0,
+    "note": "Mapped center of OSM way 313555557. Heading, basin edges and native footprint and terrain checks are pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wy/wyd/incheon_tri_bowl/models/tri-bowl.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.8,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "silver": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.36
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "entrance glass",
+            "roughness": 0.25,
+            "metallic": 0.18
+          },
+          "water": {
+            "slot": "wall",
+            "localRef": "palette:#fefeff",
+            "name": "reflection basin",
+            "roughness": 0.26,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Bowl proportions, upper seams, reflecting-basin edges and footbridge follow public views and floor plans. Individual shell dimensions, cladding and terrain are approximate.",
+    "The water uses a portable color and gloss. Live reflections, media lighting, landscape and interiors are outside this exterior study."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-overview",
+      "position": [
+        100,
+        72,
+        115
+      ],
+      "lookAt": [
+        -3,
+        5,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "connected-roofs",
+      "position": [
+        85,
+        105,
+        -100
+      ],
+      "lookAt": [
+        -4,
+        6,
+        -2
+      ],
+      "fov": 38
+    },
+    {
+      "name": "approach",
+      "position": [
+        48,
+        4.9,
+        56
+      ],
+      "lookAt": [
+        -9,
+        10,
+        4
+      ],
+      "fov": 51
+    },
+    {
+      "name": "west-shell",
+      "position": [
+        -67,
+        6.3,
+        -44
+      ],
+      "lookAt": [
+        -7,
+        9,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4072,
+    "vertices": 8382,
+    "materials": 6,
+    "bytes": 354128,
+    "sha256": "sha256:212303ce51fcca265aa6954b84d8759bb69e93f9993a347946acf67ff593a086"
+  }
+}

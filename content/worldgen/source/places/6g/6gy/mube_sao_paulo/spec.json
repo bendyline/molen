@@ -1,0 +1,252 @@
+{
+  "id": "mube_sao_paulo",
+  "assetId": "molen.worldgen.structure.mube_sao_paulo",
+  "title": "Brazilian Museum of Sculpture and Ecology (MuBE)",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -46.6766937,
+    "latitude": -23.5733142
+  },
+  "visualBrief": "Paulo Mendes da Rocha's long exposed concrete portico hovers above open terraced sculpture courts and a low gallery entrance. Broad paved steps and a shallow basin follow the split levels.",
+  "size": [
+    80,
+    8.699999809265137,
+    52
+  ],
+  "actualBounds": {
+    "min": [
+      -41,
+      0,
+      -22
+    ],
+    "max": [
+      39,
+      8.699999809265137,
+      30
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X approximately southeast along the concrete beam",
+    "front": "+Z toward the west-southwest open court",
+    "origin": "Draft point beneath the center of the portico"
+  },
+  "sourceFacts": {
+    "openedYear": 1995,
+    "beamSpanMetersApprox": 60,
+    "beamWidthMeters": 12,
+    "beamThicknessMeters": 2,
+    "siteAreaSquareMeters": 6935.91,
+    "design": "Paulo Mendes da Rocha with Burle Marx landscape"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.mube.space/_files/ugd/3c84e7_a4dad61fab8b4b0786e1cd7cf4005384.pdf#page=14",
+    "https://architecture-history.org/books/A%20U%20615%20Paulo%20Mendes%20da%20Rocha.pdf#page=18",
+    "https://www.leonardofinotti.com/projects/mube",
+    "https://commons.wikimedia.org/wiki/File:Museu_Brasileiro_da_Escultura,_MuBE.jpg",
+    "https://cadastro.museus.gov.br/museus/museu-brasileiro-da-escultura-e-da-ecologia-mube/",
+    "https://whc.unesco.org/en/statesparties/br/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -46.6766937,
+      -23.5733142
+    ],
+    "heading": -1.3,
+    "groundModelY": 0,
+    "source": "https://cadastro.museus.gov.br/museus/museu-brasileiro-da-escultura-e-da-ecologia-mube/",
+    "note": "Brazil museum registry point used as the provisional portico center. The published site plan and west-to-east photo indicate an approximately north-northwest to south-southeast canopy axis. Entrance, canopy center and surrounding grades require native fit."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The documented 60 by 12 by 2 m beam sets scale. Pier offsets, terraces, paving, planted zones and the low gallery entry are exterior interpretation.",
+    "The cultural landscape is represented without the changing sculptures, signs or the underground galleries themselves. Model Y=0 is the lowest visible base; in-engine adjacent terrain still needs native fitting.",
+    "Standard-viewer terrain tile 15/12135/18592 is absent from the local cache."
+  ],
+  "qaCameras": [
+    {
+      "name": "under-portico",
+      "position": [
+        21,
+        3.4,
+        42
+      ],
+      "lookAt": [
+        -4,
+        4,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "gallery-terraces",
+      "position": [
+        -47,
+        31,
+        49
+      ],
+      "lookAt": [
+        0,
+        2,
+        -2
+      ],
+      "fov": 61
+    },
+    {
+      "name": "beam-section",
+      "position": [
+        72,
+        13,
+        -19
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gy/mube_sao_paulo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "footing": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "boardform": {
+        "slot": "wall",
+        "graph": "concrete_boardformed",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "planting": {
+        "slot": "foundation",
+        "localRef": "palette:#66704c",
+        "name": "low planting courts",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "foundation",
+        "localRef": "palette:#557478",
+        "name": "still basin surface",
+        "roughness": 0.19,
+        "metallic": 0.15
+      },
+      "shadow": {
+        "slot": "window",
+        "localRef": "palette:#3a4c4b",
+        "name": "shaded gallery glazing and doors",
+        "roughness": 0.32,
+        "metallic": 0.17
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.54,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "boardform": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "planting": {
+            "slot": "foundation",
+            "localRef": "palette:#66704c",
+            "name": "low planting courts",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#557478",
+            "name": "still basin surface",
+            "roughness": 0.19,
+            "metallic": 0.15
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#3a4c4b",
+            "name": "shaded gallery glazing and doors",
+            "roughness": 0.32,
+            "metallic": 0.17
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.54,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 492,
+    "vertices": 984,
+    "materials": 7,
+    "bytes": 45260,
+    "sha256": "sha256:8a87e1b8a6b2caf0da7c4c48abfba8a6c8a8362240ddf6dce752ebc225d22a94"
+  }
+}

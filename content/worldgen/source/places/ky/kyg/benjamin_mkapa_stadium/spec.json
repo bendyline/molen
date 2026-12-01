@@ -1,0 +1,206 @@
+{
+  "id": "benjamin_mkapa_stadium",
+  "assetId": "molen.worldgen.structure.benjamin_mkapa_stadium",
+  "title": "Benjamin Mkapa National Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 39.27329,
+    "latitude": -6.85368
+  },
+  "visualBrief": "Open athletics and football oval with a continuous segmented canopy of white peaks, blue and yellow seating, and pale concrete concourses.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z follows the long axis of the oval pitch. The signed goal and main access orientation remain open."
+  },
+  "sourceFacts": {
+    "pitchLengthMeters": 105,
+    "pitchWidthMeters": 68,
+    "announcedSeats": 60000,
+    "opened": 2007
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.cafonline.com/caf-african-nations-championship/stadiums/",
+    "https://www.temekemc.go.tz/storage/app/media/uploaded-files/PROFILE%20YA%20UWEKEZAJI.pdf#page=24",
+    "https://www.michezo.go.tz/uploads/text-editor/files/MICAS%20SP_1795704664.pdf#page=27",
+    "https://en.reformsports.com/portfolio/benjamin-mkapa-stadium/",
+    "https://mapcarta.com/W665368011",
+    "https://whc.unesco.org/en/statesparties/tz/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      39.27329,
+      -6.85368
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/665368011",
+    "sourceDocument": "site-reference.json",
+    "note": "The named leisure stadium way is distinct from Uhuru Stadium roughly 260 m south and is corroborated by the host municipality. The draft uses the stadium center and leaves signed pitch and entrance orientation open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ky/kyg/benjamin_mkapa_stadium/models/white-peaked-oval.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.25,
+            "roughness": 0.62
+          },
+          "edge": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.29,
+            "roughness": 0.65
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "pitch": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.95
+          },
+          "track": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "seat": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.03,
+            "roughness": 0.82
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "stadium entrance glass",
+            "slot": "window",
+            "metallic": 0.18,
+            "roughness": 0.3
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "peaked-canopy-and-track",
+      "position": [
+        153,
+        154,
+        173
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entry-concourses",
+      "position": [
+        42,
+        9,
+        167
+      ],
+      "lookAt": [
+        0,
+        16,
+        35
+      ],
+      "fov": 56
+    },
+    {
+      "name": "blue-and-yellow-bowl",
+      "position": [
+        -107,
+        183,
+        -125
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    196.935791015625,
+    38.615447998046875,
+    241.8000030517578
+  ],
+  "actualBounds": {
+    "min": [
+      -98.435791015625,
+      0,
+      -120.9000015258789
+    ],
+    "max": [
+      98.5,
+      38.615447998046875,
+      120.9000015258789
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 13326,
+    "vertices": 26652,
+    "materials": 6,
+    "bytes": 1123112,
+    "sha256": "sha256:5515f0d63059c672b2c7761ffbf20de90235266aabfe66bca47710610a8f94bc"
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "id": "abdul_rahman_mosque_kabul",
+  "assetId": "molen.worldgen.structure.abdul_rahman_mosque_kabul",
+  "wikidataId": "Q3409617",
+  "title": "Abdul Rahman Mosque",
+  "category": "mosque",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 69.1743,
+    "latitude": 34.52069
+  },
+  "visualBrief": "A pale golden main dome over tiered ochre stone elevations, two very slender minarets and a tall pointed western portal.",
+  "size": [
+    75,
+    52.75,
+    70
+  ],
+  "actualBounds": {
+    "min": [
+      -37.5,
+      0,
+      -32
+    ],
+    "max": [
+      37.5,
+      52.75,
+      38
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X approximately south along the western elevation",
+    "front": "+Z west toward the documented street view",
+    "origin": "Grade beneath the mapped mosque building center"
+  },
+  "sourceFacts": {
+    "locality": "Deh Afghanan, Kabul",
+    "architect": "Mir Hafizullah Hashimi",
+    "minarets": 2,
+    "centralDome": "Large light ochre dome over an arcaded drum",
+    "layout": "Main prayer hall with surrounding roof cupolas"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_tadelakt",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File%3AAbdul_Rahman_mosque%2C_Kabul.jpg",
+    "https://www.waqfliaison.com/wp-content/uploads/2022/05/history-mosques-around-the-world_compressed.pdf#page=8",
+    "https://af.geoview.info/msjd_jam_hajy_bdalrhman%2C20251882493w",
+    "https://mapcarta.com/W251882493",
+    "https://en.wikipedia.org/wiki/Abdul_Rahman_Mosque",
+    "https://whc.unesco.org/en/statesparties/af/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      69.1743,
+      34.52069
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W251882493",
+    "note": "OpenStreetMap way 251882493 maps the building center. The 2018 western photograph faces about 88 degrees from the photographer looking into the western elevation. +Z faces out toward that west approach. Exact native footprint and z15 terrain tile 22680/13032 are absent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original geometry represents the exterior tiers, domes, minarets and immediate podium. Building elevations are estimated from indexed photographs and coarse mapped footprint scale.",
+    "Gardens, school, service structures and interiors are outside scope.",
+    "Native footprint edges, finished grade and entrance tie-in need a placement review."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-portal-and-two-minarets",
+      "position": [
+        3,
+        10,
+        82
+      ],
+      "lookAt": [
+        0,
+        25,
+        18
+      ],
+      "fov": 64
+    },
+    {
+      "name": "dome-and-stone-arcade",
+      "position": [
+        49,
+        23,
+        60
+      ],
+      "lookAt": [
+        0,
+        22,
+        10
+      ],
+      "fov": 56
+    },
+    {
+      "name": "dome-and-cupola-plan",
+      "position": [
+        -62,
+        109,
+        -50
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tw/tw1/abdul_rahman_mosque_kabul/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "plaster_tadelakt",
+        "roughness": 0.75,
+        "metallic": 0.04
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#71746a",
+        "name": "Inset prayer hall panes",
+        "roughness": 0.39,
+        "metallic": 0.15
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#504234",
+        "name": "Mosque entrance",
+        "roughness": 0.68,
+        "metallic": 0
+      },
+      "finial": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.62,
+        "metallic": 0.25
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_tadelakt",
+            "roughness": 0.75,
+            "metallic": 0.04
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#71746a",
+            "name": "Inset prayer hall panes",
+            "roughness": 0.39,
+            "metallic": 0.15
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#504234",
+            "name": "Mosque entrance",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "finial": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.62,
+            "metallic": 0.25
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 13772,
+    "vertices": 30860,
+    "materials": 7,
+    "bytes": 1280252,
+    "sha256": "sha256:7f21a0d765dcaded61b2d942ba88ce821b46e6526de7fa33dc807f08128e7240"
+  }
+}

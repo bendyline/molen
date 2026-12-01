@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xian_international_football_center",
+  "kind": "static-structure",
+  "title": "Xi’an International Football Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xian_international_football_center",
+        "output": "assets/places/wq/wqj/xian_international_football_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:78642599dd416ad1cf3cd8dfc9111ba62b66e816576e3c983a0d1e0a399b6394"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/fengdong-saddle.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.al_akbar_national_mosque",
+  "kind": "static-structure",
+  "title": "Al-Akbar National Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.al_akbar_national_mosque",
+        "output": "assets/places/qw/qw8/al_akbar_national_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:855857c018ef9b593c6571f4fcd1cab398c7556b33e281b2508227b3c2164283"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/five-turquoise-domes.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

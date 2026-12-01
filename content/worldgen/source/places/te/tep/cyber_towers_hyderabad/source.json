@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cyber_towers_hyderabad",
+  "kind": "static-structure",
+  "title": "Cyber Towers",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cyber_towers_hyderabad",
+        "output": "assets/places/te/tep/cyber_towers_hyderabad/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:da2712bb1a3fe84deab8129aa1eb8cef7fbdd802779e2dfe3cd57fb0fe771b6f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/cyber.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

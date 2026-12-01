@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teda_football_stadium",
+  "kind": "static-structure",
+  "title": "TEDA Football Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teda_football_stadium",
+        "output": "assets/places/ww/wwg/teda_football_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:87a6bdcbdf92c14d5e6f265ddb458ffea35aec08a20009ca390a49559def285b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/teda-stadium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

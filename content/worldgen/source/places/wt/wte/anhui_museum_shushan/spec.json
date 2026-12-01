@@ -1,0 +1,195 @@
+{
+  "id": "anhui_museum_shushan",
+  "assetId": "molen.worldgen.structure.anhui_museum_shushan",
+  "title": "Anhui Museum, Shushan Branch",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.215105,
+    "latitude": 31.804086
+  },
+  "visualBrief": "Five linked, stepped dark masonry forms arranged around a glazed atrium and an east entry bridge between reflecting pools.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is east toward the documented main public entrance."
+  },
+  "sourceFacts": {
+    "linkedVolumes": 5,
+    "opened": 2011
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.archcollege.com/37338.html",
+    "https://www.cnto.com.sg/%E5%8D%9A%E7%89%A9%E9%A6%86%E8%AF%B4-%E5%AE%89%E5%BE%BD%E5%8D%9A%E7%89%A9%E9%99%A2%EF%BC%9A%E4%B8%80%E9%99%A2%E4%B8%A4%E9%A6%86%EF%BC%8C%E4%BC%A0%E6%89%BF%E5%8E%86%E5%8F%B2%E6%96%87%E6%98%8E/",
+    "https://www.britishcouncil.cn/sites/default/files/hefei.pdf#page=2",
+    "https://mapcarta.com/W318703617",
+    "https://ditu.amap.com/place/B022716AQJ",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      117.215105,
+      31.804086
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://ditu.amap.com/place/B022716AQJ",
+    "sourceDocument": "site-reference.json",
+    "note": "Amap lists the Shushan museum at 87 Huaining Road and publishes [117.220595,31.802102] in GCJ-02. Applying the inverse regional offset gives the approximate draft anchor [117.215105,31.804086] in WGS84. The architect confirms the east entry. The old museum and the nearby geological and city art museums are distinct."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wte/anhui_museum_shushan/models/five-linked-huizhou-masses.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.39,
+            "roughness": 0.59
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed museum glazing",
+            "slot": "window",
+            "metallic": 0.34,
+            "roughness": 0.24
+          },
+          "pools": {
+            "localRef": "palette:#ffffff",
+            "name": "shallow still reflecting basins",
+            "slot": "foundation",
+            "metallic": 0.14,
+            "roughness": 0.26
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-atrium-and-stepped-masses",
+      "position": [
+        114,
+        72,
+        133
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "bridge-and-patterned-walls",
+      "position": [
+        -40,
+        9,
+        74
+      ],
+      "lookAt": [
+        0,
+        15,
+        16
+      ],
+      "fov": 57
+    },
+    {
+      "name": "five-linked-forms-from-above",
+      "position": [
+        -101,
+        106,
+        -127
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    132.43000030517578,
+    36.900001525878906,
+    107.7699966430664
+  ],
+  "actualBounds": {
+    "min": [
+      -66.02999877929688,
+      0,
+      -48.599998474121094
+    ],
+    "max": [
+      66.4000015258789,
+      36.900001525878906,
+      59.16999816894531
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4682,
+    "vertices": 9364,
+    "materials": 6,
+    "bytes": 396920,
+    "sha256": "sha256:ee695c368b1f8b11c1640966dbcc6eaf317164083690730fc867966b3cacd446"
+  }
+}

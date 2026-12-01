@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.krung_thep_aphiwat_central_terminal",
+  "kind": "static-structure",
+  "title": "Krung Thep Aphiwat Central Terminal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.krung_thep_aphiwat_central_terminal",
+        "output": "assets/places/w4/w4r/krung_thep_aphiwat_central_terminal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c06061c5d4e6e88dddfd3268406e9ab495dc8607f0f2ee19d535f5682312055f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/aphiwat.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

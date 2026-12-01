@@ -1,0 +1,178 @@
+{
+  "id": "xian_silk_road_international_conference_center",
+  "assetId": "molen.worldgen.structure.xian_silk_road_international_conference_center",
+  "title": "Xi’an Silk Road International Conference Center",
+  "category": "convention_center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 109.05414,
+    "latitude": 34.32818
+  },
+  "visualBrief": "A square floating congress hall with pale continuous colonnades, concave glass and a sweeping roof above stepped terraces.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces approximately east toward the water and steps. The street approach lies on the opposite side."
+  },
+  "sourceFacts": {
+    "approximateBuildingSideMeters": 200,
+    "perimeterColumnCount": 180,
+    "perimeterColumnDiameterMeters": 0.6,
+    "completed": 2020
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.gmp.de/en/projects/9488/xi-an-international-conference-center",
+    "https://www.gmp.de/en/news/41/press/8323/silk-road-international-conference-center-xi-an-china-conference-center-completed",
+    "https://mapcarta.com/W982013427",
+    "https://mapcarta.com/W837448656",
+    "https://whc.unesco.org/en/list/1442/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      109.05414,
+      34.32818
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/837448656",
+    "sourceDocument": "site-reference.json",
+    "note": "The named way on 2626 Shibo Avenue identifies the conference center beside the Expo park and west of Guangyun Bridge. The architect describes this pavilion at the eastern side of the site. The draft is distinct from the separate Xi’an International Exhibition Center. Native footprint, waterside alignment and grade remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wq/wqj/xian_silk_road_international_conference_center/models/crescent-colonnades.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.33,
+            "roughness": 0.58
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.26,
+            "roughness": 0.64
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Silk Road concave curtain wall",
+            "slot": "window",
+            "metallic": 0.23,
+            "roughness": 0.27
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "four-colonnades",
+      "position": [
+        171,
+        79,
+        183
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "waterside-crescent",
+      "position": [
+        12,
+        9,
+        136
+      ],
+      "lookAt": [
+        0,
+        16,
+        66
+      ],
+      "fov": 62
+    },
+    {
+      "name": "roof-and-glazed-layers",
+      "position": [
+        -142,
+        119,
+        -183
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    202,
+    45.380001068115234,
+    214
+  ],
+  "actualBounds": {
+    "min": [
+      -101,
+      0,
+      -103
+    ],
+    "max": [
+      101,
+      45.380001068115234,
+      111
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 11880,
+    "vertices": 22680,
+    "materials": 4,
+    "bytes": 961824,
+    "sha256": "sha256:53465ea3c3e0f2e98a726a61ee1235f5484aaaac15a1dd3d98285ec9c7f5395f"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "the_venetian_las_vegas",
+  "assetId": "molen.worldgen.structure.the_venetian_las_vegas",
+  "title": "The Venetian Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.168889,
+    "latitude": 36.121389
+  },
+  "visualBrief": "Three-wing cream hotel tower and lower Venezia tower · Tall brick Campanile with a pale belfry and green pyramidal roof · Pink Doge’s Palace, open ground-level arcades and the turquoise canal with a stepped Rialto Bridge",
+  "size": [
+    228.81647491455078,
+    144.8000030517578,
+    209.88050079345703
+  ],
+  "actualBounds": {
+    "min": [
+      -102.4000015258789,
+      0,
+      -95.88050079345703
+    ],
+    "max": [
+      126.41647338867188,
+      144.8000030517578,
+      114
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.skyscrapercenter.com/complex/511",
+    "https://www.sec.gov/Archives/edgar/data/1300514/000119312519201385/d781309d424b5.htm",
+    "https://skyscraperpage.com/b7106/las-vegas/the-venetian-resort-las-vegas-venetian-tower",
+    "https://commons.wikimedia.org/wiki/File:Las_Vegas_(Nevada,_USA),_The_Venetian_--_2012_--_6339.jpg",
+    "https://vegasretold.com/casinos/the-venetian-resort-las-vegas?tour=experience%3Avenetian"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.168889,
+      36.121389
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/the_venetian_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 1.5,
+        "prune": true
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        72,
+        22,
+        179
+      ],
+      "lookAt": [
+        -17,
+        39,
+        65
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4154,
+    "vertices": 8260,
+    "materials": 6,
+    "bytes": 350856,
+    "sha256": "sha256:dabf48d43e8053073efacf31a231dc5a151ec6ab69d956081a23c929cfe49124"
+  }
+}

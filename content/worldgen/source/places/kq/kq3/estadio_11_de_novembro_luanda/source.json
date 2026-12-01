@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.estadio_11_de_novembro_luanda",
+  "kind": "static-structure",
+  "title": "Estádio 11 de Novembro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.estadio_11_de_novembro_luanda",
+        "output": "assets/places/kq/kq3/estadio_11_de_novembro_luanda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:610f14e4a8941fa02489dbcde49c01bceb98350bdc2e3c9c365f79a9928aebdf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/novembro.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

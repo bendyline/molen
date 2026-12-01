@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sixth_street_viaduct_2022",
+  "kind": "static-structure",
+  "title": "Sixth Street Viaduct (2022)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sixth_street_viaduct_2022",
+        "output": "assets/places/9q/9q5/sixth_street_viaduct_2022/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:26b784c8e5aa0d12511292fa4199daf160563f91c63c3633a5b96ca1eca42c2b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bundle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/bridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gaddafi_stadium_lahore",
+  "kind": "static-structure",
+  "title": "Gaddafi Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gaddafi_stadium_lahore",
+        "output": "assets/places/tt/tts/gaddafi_stadium_lahore/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d1a8be2c395167de1732d3ca8ba93ca06dd662b0965de6c26fc8e1937de69cc5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/gaddafi-cricket-bowl.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

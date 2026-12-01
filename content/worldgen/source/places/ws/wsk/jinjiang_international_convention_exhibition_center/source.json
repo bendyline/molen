@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jinjiang_international_convention_exhibition_center",
+  "kind": "static-structure",
+  "title": "Jinjiang International Convention and Exhibition Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jinjiang_international_convention_exhibition_center",
+        "output": "assets/places/ws/wsk/jinjiang_international_convention_exhibition_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b03f86803b6481d793c4770d62001f4c0dfd1977e4a33321a11cbaffd6a9a2b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/jinjiang-expo.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

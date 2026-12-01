@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boston_convention_and_exhibition_center",
+  "kind": "static-structure",
+  "title": "Thomas M. Menino Convention & Exhibition Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boston_convention_and_exhibition_center",
+        "output": "assets/places/dr/drt/boston_convention_and_exhibition_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f89d75ef2a89d0e24c627ec803127f93a6d2169ef9cd1dc7067e622a747af258"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/convention.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

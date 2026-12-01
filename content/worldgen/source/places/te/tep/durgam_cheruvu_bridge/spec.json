@@ -1,0 +1,312 @@
+{
+  "id": "durgam_cheruvu_bridge",
+  "assetId": "molen.worldgen.structure.durgam_cheruvu_bridge",
+  "title": "Durgam Cheruvu Cable Bridge",
+  "wikidataId": "Q97738380",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 78.38988,
+    "latitude": 17.43169
+  },
+  "visualBrief": [
+    "Two low sculptural median pylons",
+    "Four shallow cable fans on a single center plane",
+    "Thin dark road deck with a pale variable-depth girder and sidewalks"
+  ],
+  "sourceFacts": {
+    "heightMeters": 47,
+    "deckWidthMeters": 25.96,
+    "spanMeters": [
+      97.66,
+      233.85,
+      96
+    ],
+    "stayCableCount": 52,
+    "trafficLanes": 6,
+    "upperPylonMeters": 28,
+    "caseStudyLowerPylonsMeters": [
+      15.78,
+      19
+    ]
+  },
+  "actualBounds": {
+    "min": [
+      -12.979999542236328,
+      0,
+      -214.78500366210938
+    ],
+    "max": [
+      12.979999542236328,
+      47,
+      213.125
+    ]
+  },
+  "size": [
+    25.959999084472656,
+    47,
+    427.9100036621094
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://dor.gov.np/qrdc/publication/qrdc-others/force/irc-sp-137-2-23-guidelines-for-design-construction-and-maintenance-of-extradosed-bridges#page=79",
+    "https://ateliervama.com/portfolio/durgam-cheravu-lake-bridge/",
+    "https://pwdroads.assam.gov.in/sites/default/files/swf_utility_folder/departments/pwd_lipl_in_oid_3/menu/document/binder_final_24-04-2025_compressed_compressed_0.pdf#page=62",
+    "https://www.mageba-group.com/ch/data/docs/en_SG/53790/Refsheet-Durgam-Cheruvu-Bridge-EN.pdf?v=1.2#page=1",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Durgam_cheruvu_cable_bridge.jpg",
+    "https://mapcarta.com/W761604461"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      78.38988,
+      17.43169
+    ],
+    "heading": 1.24958,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/761604461",
+    "note": "Provisional southeast axis toward the Jubilee Hills approach. Named bridge way and aerial camera location establish vicinity and sign. Centerline, span midpoint and shore elevations need native survey."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/te/tep/durgam_cheruvu_bridge/models/bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.82
+      },
+      "rails": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.22,
+        "roughness": 0.58
+      },
+      "cable": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.28,
+        "roughness": 0.52
+      },
+      "road": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.89
+      },
+      "lines": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.84
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "rails": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.58
+          },
+          "cable": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.52
+          },
+          "road": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "lines": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "rails": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.58
+          },
+          "cable": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.52
+          },
+          "road": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "lines": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "rails": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.58
+          },
+          "cable": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.52
+          },
+          "road": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "lines": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Covers only the continuous three-span cable structure. Separate approach viaducts, water and terrain are outside the geometry.",
+    "Tower sweep, road markings, local pylon base datum and unmodeled engineering pipework use a medium-fi interpretation.",
+    "Native shoreline approach elevations and centerline matching remain open."
+  ],
+  "qaCameras": [
+    {
+      "name": "lake-oblique",
+      "position": [
+        380,
+        166,
+        112
+      ],
+      "lookAt": [
+        0,
+        17,
+        16
+      ],
+      "fov": 55
+    },
+    {
+      "name": "span-aerial",
+      "position": [
+        296,
+        342,
+        115
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "shore-pylon",
+      "position": [
+        71,
+        44,
+        152
+      ],
+      "lookAt": [
+        0,
+        26,
+        107
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roadway-and-stays",
+      "position": [
+        18,
+        29,
+        177
+      ],
+      "lookAt": [
+        -2,
+        26,
+        115
+      ],
+      "fov": 60
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 11044,
+    "vertices": 21892,
+    "materials": 4,
+    "bytes": 923320,
+    "sha256": "sha256:28825b865d38bdc4383d56ea1944b036160c9e54060fd9e1a9682628f0653406"
+  }
+}

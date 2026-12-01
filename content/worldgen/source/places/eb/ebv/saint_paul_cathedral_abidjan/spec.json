@@ -1,0 +1,206 @@
+{
+  "id": "saint_paul_cathedral_abidjan",
+  "assetId": "molen.worldgen.structure.saint_paul_cathedral_abidjan",
+  "title": "St. Paul’s Cathedral",
+  "category": "cathedral",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.02008,
+    "latitude": 5.33294
+  },
+  "visualBrief": "A monumental inclined concrete cross and two sweeping supports stand behind a cathedral with a fan-shaped nave, blue-gray sail roof and seven steel stays.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the curved glazed forecourt elevation toward the northern viewing approach. The white cross rises from the narrow end of the model.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Aldo Spirito",
+    "dedicated": 1985,
+    "publishedPylonHeightApproxMeters": 70,
+    "publishedPlanAreaSquareMeters": 4200,
+    "steelStays": 7,
+    "planFamily": "Triangular"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.tourisme.ci/destinations-touristiques/la-cathedrale-saint-paul-au-plateau/",
+    "https://next.archnet.org/sites/5634",
+    "https://www.gouv.ci/uploads/publications/1705065321AKWABA12012024.pdf#page=10",
+    "https://aroundus.com/p/6428517-st.-paul-s-cathedral",
+    "https://commons.wikimedia.org/wiki/File:La_cath%C3%A9drale_Saint-Paul_Abidjan_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Saint-Paul_5.jpg",
+    "https://mapcarta.com/W331571796",
+    "https://whc.unesco.org/en/list/1322/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -4.02008,
+      5.33294
+    ],
+    "heading": -3.022,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W331571796",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap W331571796 identifies the individual church. The initial heading faces the documented northern exterior viewpoint, which records the camera looking approximately due south. Check the actual main entrance plane, pylon position and sloping plaza against the mapped outline and terrain."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/eb/ebv/saint_paul_cathedral_abidjan/models/saint-paul.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.61,
+            "metallic": 0.1
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.51,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the modern nave, cross, stair edge and complete fan of stays. The long hill garden, sculptures and monumental lagoon steps are separate site context.",
+    "Published 70 m refers to nominal pylon height. Curved wall profile, concrete support geometry and exact roof anchorage are medium-detail estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "plateau-forecourt",
+      "position": [
+        79,
+        41,
+        97
+      ],
+      "lookAt": [
+        0,
+        21,
+        -6
+      ],
+      "fov": 50
+    },
+    {
+      "name": "cross-and-stays",
+      "position": [
+        -94,
+        39,
+        -82
+      ],
+      "lookAt": [
+        0,
+        24,
+        -11
+      ],
+      "fov": 53
+    },
+    {
+      "name": "glazed-entry",
+      "position": [
+        -14,
+        3.1,
+        48
+      ],
+      "lookAt": [
+        2,
+        9,
+        21
+      ],
+      "fov": 65
+    },
+    {
+      "name": "fan-roof-plan",
+      "position": [
+        57,
+        95,
+        41
+      ],
+      "lookAt": [
+        0,
+        21,
+        -9
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    84,
+    70,
+    86.36000061035156
+  ],
+  "actualBounds": {
+    "min": [
+      -42,
+      0,
+      -51.47999954223633
+    ],
+    "max": [
+      42,
+      70,
+      34.880001068115234
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 904,
+    "vertices": 1812,
+    "materials": 5,
+    "bytes": 79280,
+    "sha256": "sha256:a6cf5ceccdda7e22d7366e099de70b9938d56ea1e3f9db910d6f0b1b550dc60d"
+  }
+}

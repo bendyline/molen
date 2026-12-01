@@ -1,0 +1,304 @@
+{
+  "id": "chongqing_guotai_arts_center",
+  "assetId": "molen.worldgen.structure.chongqing_guotai_arts_center",
+  "title": "Chongqing Guotai Arts Center",
+  "category": "performing arts center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.57349,
+    "latitude": 29.56285
+  },
+  "visualBrief": "Deep red and dark rectangular steel members cross in stacked tiers over a recessed glazed entrance. Long cantilevers and visible gaps carry the bracket-like form over the plaza.",
+  "sourceFacts": {
+    "heightMeters": 51,
+    "publishedPlotSquareMeters": 9600,
+    "publishedGrossAreaSquareMeters": 36170,
+    "openingYear": 2013
+  },
+  "actualBounds": {
+    "min": [
+      -55,
+      0,
+      -41
+    ],
+    "max": [
+      55.939998626708984,
+      51,
+      46.939998626708984
+    ]
+  },
+  "size": [
+    110.93999862670898,
+    51,
+    87.93999862670898
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public footbridge and Hongyadong approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://cadg.com.cn/cn/works/572/",
+    "https://cuikaistudio.cadg.com.cn/pro/177/",
+    "https://www.kunkel-consulting.com/en/projects/2012/08_guotai-art-center-chongqing",
+    "https://www.zinga.ie/wp-content/uploads/2022/02/CHINA-Chongqing-Guotai-Arts-Centre-Structural-Steel.pdf",
+    "https://www.openstreetmap.org/way/412612156",
+    "https://meetchongqing.com/chongqing-guotai-arts-center-and-chongqing-art-museum/",
+    "https://whc.unesco.org/en/list/912/maps/",
+    "https://whc.unesco.org/en/list/1248/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.57349,
+      29.56285
+    ],
+    "heading": 2.728858573688219,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/412612156",
+    "note": "OpenStreetMap way 412612156 maps the center as Cathay Arts Centre. The long eastern edge from node 4139951950 to node 4139951951 establishes an approximately 23.65-degree-compass axis. The documented Hongyadong footbridge approach fixes its north-northeast sign."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wm/wm7/chongqing_guotai_arts_center/models/guotai-arts.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "scarlet": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.18
+      },
+      "charcoal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68,
+        "metallic": 0.19
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.27,
+        "metallic": 0.17
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "scarlet": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.18
+          },
+          "charcoal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.19
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.17
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "scarlet": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.18
+          },
+          "charcoal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.19
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.17
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "scarlet": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.18
+          },
+          "charcoal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.19
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.17
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The architect's documented 51 m height constrains the geometry. Individual beam lengths, openings and the roof dimensions are approximated from the built views.",
+    "The model includes the entrance platform and exterior staging only. The art museum and theatre interiors and adjoining streets remain outside the recipe.",
+    "The mapped edge and Hongyadong approach identify a signed north-northeast façade. Exact surveyed yaw and landings need native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "hongyadong-approach",
+      "position": [
+        91,
+        42,
+        137
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "canopy-interlace",
+      "position": [
+        -60,
+        107,
+        108
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "opposite-plaza",
+      "position": [
+        -85,
+        45,
+        -126
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "recessed-lobby",
+      "position": [
+        15,
+        5.4,
+        78
+      ],
+      "lookAt": [
+        0,
+        11,
+        25
+      ],
+      "fov": 67
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 15480,
+    "vertices": 30960,
+    "materials": 4,
+    "bytes": 1303088,
+    "sha256": "sha256:4998fd9e802ff163525a79bb2ee46ec0bcfea38a1c5a672495cc099719496ce2"
+  }
+}

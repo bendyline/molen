@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hefei_south_railway_station",
+  "kind": "static-structure",
+  "title": "Hefei South Railway Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hefei_south_railway_station",
+        "output": "assets/places/wt/wte/hefei_south_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d7322e0107f6f0066abea28f3191d60bfdec536534762a4747f6b3616fac7d31"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/long-steel-roof-and-platform-wings.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

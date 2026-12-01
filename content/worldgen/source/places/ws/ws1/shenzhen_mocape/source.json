@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shenzhen_mocape",
+  "kind": "static-structure",
+  "title": "Shenzhen Museum of Contemporary Art & Planning Exhibition",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shenzhen_mocape",
+        "output": "assets/places/ws/ws1/shenzhen_mocape/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7f66892cee395ca1bc4f58f31b6e700761cfcbfdc13fcd3f9f8e38fb808695a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/mocape.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

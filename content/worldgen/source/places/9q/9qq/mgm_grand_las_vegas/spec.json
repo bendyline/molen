@@ -1,0 +1,112 @@
+{
+  "id": "mgm_grand_las_vegas",
+  "assetId": "molen.worldgen.structure.mgm_grand_las_vegas",
+  "title": "MGM Grand Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.16985,
+    "latitude": 36.10271
+  },
+  "visualBrief": "Emerald-glass hotel wings · Recessed and raised wing-end bars · Low resort base with rounded corner entry",
+  "size": [
+    205.8000030517578,
+    93,
+    212.5
+  ],
+  "actualBounds": {
+    "min": [
+      -102.9000015258789,
+      0,
+      -82.5
+    ],
+    "max": [
+      102.9000015258789,
+      93,
+      130
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://mapcarta.com/W116770006",
+    "https://mgmgrand.mgmresorts.com/en/contact-us.html",
+    "https://assets.contentstack.io/v3/assets/bltc6ce635bc4868eb2/blt67c0bdb5f16b8094/mgm-grand-property-map.pdf"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.16985,
+      36.10271
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/mgm_grand_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        30.87000045776367,
+        3,
+        167.04400054931642
+      ],
+      "lookAt": [
+        0,
+        22,
+        23.75
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1676,
+    "vertices": 3232,
+    "materials": 5,
+    "bytes": 139628,
+    "sha256": "sha256:0a0f2cc1d9c8e8bf3a7850f1b232f14bd029202e1f6f7a87b09e75ab0884130f"
+  }
+}

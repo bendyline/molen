@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_anthem_washington_dc",
+  "kind": "static-structure",
+  "title": "The Anthem",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_anthem_washington_dc",
+        "output": "assets/places/dq/dqc/the_anthem_washington_dc/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b6cee5b0cff5dd1543053a4aa2cb91069f25c6471a59ffbb41345f0c13b3862"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "terrain-samples.json",
+      "import-report.json"
+    ]
+  }
+}

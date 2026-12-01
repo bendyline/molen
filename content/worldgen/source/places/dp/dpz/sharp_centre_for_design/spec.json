@@ -1,0 +1,307 @@
+{
+  "id": "sharp_centre_for_design",
+  "assetId": "molen.worldgen.structure.sharp_centre_for_design",
+  "title": "Rosalie Sharp Centre for Design",
+  "wikidataId": "Q111798791",
+  "category": "university building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.39118,
+    "latitude": 43.65296
+  },
+  "visualBrief": "A black-and-white rectangular studio tabletop held above the red-brick campus by twelve brightly colored, angled steel legs.",
+  "sourceFacts": {
+    "heightMeters": 35,
+    "soffitHeightMeters": 26,
+    "tableLengthMeters": 84,
+    "tableDepthMeters": 31,
+    "tableHeightMeters": 9,
+    "legs": 12
+  },
+  "actualBounds": {
+    "min": [
+      -45.29999923706055,
+      0,
+      -18.799999237060547
+    ],
+    "max": [
+      44.20000076293945,
+      35,
+      18.899999618530273
+    ]
+  },
+  "size": [
+    89.5,
+    35,
+    37.69999885559082
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z addresses McCaul Street and +X follows the long tabletop toward Dundas Street",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://torontosocietyofarchitects.ca/buildings/sharp-centre-for-design-ocad/",
+    "https://www.designingbuildings.co.uk/wiki/Sharp_Centre_for_Design",
+    "https://www.architecturalrecord.com/ext/resources/archives/backissues/2004-08.pdf?1091332800=#page=133",
+    "https://mapcarta.com/W27616814",
+    "https://whc.unesco.org/en/statesparties/ca/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -79.39118,
+      43.65296
+    ],
+    "heading": 1.8500490071139892,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W27616814",
+    "note": "Named university feature 27616814 anchors the raised block. Architect and contemporary coverage establish McCaul Street as the east-facing long elevation and Grange Park as the rear. The signed +Z assignment uses an approximate 74 degree east-northeast downtown grid bearing. Exact building vertices remain to be measured."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dpz/sharp_centre_for_design/models/sharp-centre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "metal": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.81,
+        "metallic": 0.18
+      },
+      "column": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68,
+        "metallic": 0.16
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_stack",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.36,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.81,
+            "metallic": 0.18
+          },
+          "column": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.13
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.81,
+            "metallic": 0.18
+          },
+          "column": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.13
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.81,
+            "metallic": 0.18
+          },
+          "column": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Table dimensions and steel support count are published. The cladding pattern, column geometry and attachment to the existing campus block are original simplified exterior interpretations. Ground datum, exact leg positions and campus overlap remain draft."
+  ],
+  "qaCameras": [
+    {
+      "name": "mccaul-pixels-and-legs",
+      "position": [
+        79,
+        45,
+        130
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "grange-park-overlook",
+      "position": [
+        -71,
+        57,
+        -108
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "slender-columns-and-underside",
+      "position": [
+        18,
+        4,
+        70
+      ],
+      "lookAt": [
+        0,
+        21,
+        3
+      ],
+      "fov": 61
+    },
+    {
+      "name": "roof-and-stacked-campus",
+      "position": [
+        -81,
+        103,
+        37
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4020,
+    "vertices": 8040,
+    "materials": 5,
+    "bytes": 340924,
+    "sha256": "sha256:33f69408e5490a441a09abcf77d405384d70bb2c98e17241acebe8f71a8be62d"
+  }
+}

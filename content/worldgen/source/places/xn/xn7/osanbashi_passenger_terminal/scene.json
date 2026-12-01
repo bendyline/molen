@@ -1,0 +1,139 @@
+{
+  "format": "molen/scene@3",
+  "name": "Osanbashi Yokohama International Passenger Terminal exterior preview",
+  "seed": "osanbashi_passenger_terminal",
+  "tickRate": 30,
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.osanbashi_passenger_terminal",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "harbor-preview",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.87,
+            10
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            660,
+            0.16,
+            680
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#628b9a",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "city-approach-preview",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.39,
+            -246
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            63,
+            0.77,
+            62
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#898f8a",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#c4dcec",
+            "ground": "#728281",
+            "intensity": 1.4
+          },
+          "sun": {
+            "direction": [
+              -8,
+              14,
+              9
+            ],
+            "color": "#fff6e7",
+            "intensity": 3,
+            "castShadow": true
+          },
+          "background": "#c4dcec",
+          "toneMapping": "neutral",
+          "exposure": 1.03,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      292,
+      143,
+      278
+    ],
+    "lookAt": [
+      0,
+      5,
+      0
+    ],
+    "fov": 48
+  },
+  "physics": {
+    "engine": "none"
+  }
+}

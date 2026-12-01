@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.miami_marine_stadium",
+  "kind": "static-structure",
+  "title": "Miami Marine Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.miami_marine_stadium",
+        "output": "assets/places/dh/dhw/miami_marine_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c3065ece23f8eba393e847c1f9c86324b06ae1e0275aade6b970f3caad604609"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/marine-grandstand.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

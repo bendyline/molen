@@ -1,0 +1,178 @@
+{
+  "id": "22_bishopsgate_london",
+  "assetId": "molen.worldgen.structure.22_bishopsgate_london",
+  "title": "22 Bishopsgate",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.08299,
+    "latitude": 51.51445
+  },
+  "visualBrief": "Broad, near-vertical glazed tower, 23-sided folded perimeter, clipped corners and subtly stepped flat crown.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the Bishopsgate entry frontage toward the northwest."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 278.2,
+    "architecturalStoreys": 62,
+    "facadeSides": 23
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.plparchitecture.com/projects/22-bishopsgate",
+    "https://www.skyscrapercenter.com/building/building/18648",
+    "https://democracy.cityoflondon.gov.uk/documents/s192238/22%20Bishopsgate%20-%20issues%20report.pdf#page=8",
+    "https://22bishopsgate.com/about/",
+    "https://mapcarta.com/W717332347",
+    "https://whc.unesco.org/en/list/488/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "anchor": [
+      -0.08299,
+      51.51445
+    ],
+    "heading": -2.286,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/717332347",
+    "sourceDocument": "site-reference.json",
+    "note": "Named OSM way matches the Cannon Street standard basemap extract and its 278 m building. The Bishopsgate alignment and City of London public-realm plan give the side of the main entrance. The lower outline uses the cached geographic geometry; skyline changes interpret the upper crown from architect references. Active Earth preview. Native footprint, footing and skyline evidence is in native-placement-review.json."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/gc/gcp/22_bishopsgate_london/models/bishopsgate-facets.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "Bishopsgate blue-grey insulated curtain wall",
+            "slot": "window",
+            "metallic": 0.21,
+            "roughness": 0.25
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.31,
+            "roughness": 0.53
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.29,
+            "roughness": 0.71
+          },
+          "grade": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "city-tower",
+      "position": [
+        186,
+        137,
+        262
+      ],
+      "lookAt": [
+        4,
+        139,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "bishopsgate-entry",
+      "position": [
+        37,
+        7,
+        75
+      ],
+      "lookAt": [
+        4,
+        26,
+        8
+      ],
+      "fov": 62
+    },
+    {
+      "name": "faceted-flat-crown",
+      "position": [
+        -91,
+        270,
+        -146
+      ],
+      "lookAt": [
+        0,
+        235,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    104.30847930908203,
+    281.40001225471497,
+    51.53452491760254
+  ],
+  "actualBounds": {
+    "min": [
+      -46.19450759887695,
+      -3.200000047683716,
+      -26.984525680541992
+    ],
+    "max": [
+      58.11397171020508,
+      278.20001220703125,
+      24.549999237060547
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 12392,
+    "vertices": 24826,
+    "materials": 4,
+    "bytes": 1045272,
+    "sha256": "sha256:d053536f1edd2b8abcbfad75defd2f1958fd134eddf4f3c0b82a40aea1e050f6"
+  }
+}

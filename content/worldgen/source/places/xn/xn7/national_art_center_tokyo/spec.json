@@ -1,0 +1,288 @@
+{
+  "id": "national_art_center_tokyo",
+  "assetId": "molen.worldgen.structure.national_art_center_tokyo",
+  "title": "The National Art Center, Tokyo",
+  "category": "art-museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.7265,
+    "latitude": 35.66502
+  },
+  "visualBrief": "A narrow green-gray glass wall snakes along a taller rectilinear gallery block. The entrance lantern and two inverted concrete lobby cones stay visible through the glazing.",
+  "size": [
+    130.60000610351562,
+    31.600000381469727,
+    90.86976623535156
+  ],
+  "actualBounds": {
+    "min": [
+      -65.30000305175781,
+      0,
+      -52.720001220703125
+    ],
+    "max": [
+      65.30000305175781,
+      31.600000381469727,
+      38.14976501464844
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the facade toward Roppongi",
+    "front": "+Z toward the southern grounds",
+    "origin": "Ground near the building plan center."
+  },
+  "sourceFacts": {
+    "publishedLobbyCeilingMeters": 21.6,
+    "publishedGlassWallHeightMetersApprox": 22,
+    "publishedCurtainPathMetersApprox": 160,
+    "publishedGalleryBlockLengthMeters": 130,
+    "publishedGalleryBlockDepthMeters": 60,
+    "openedYear": 2007
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.nact.jp/english/introduce/architecture.html",
+    "https://www.nact.jp/english/information/floormap/",
+    "https://www.nact.jp/english/tips/2023/02/post_20230214_3.html",
+    "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202211/202211_04_en.html",
+    "https://www.jisf.or.jp/business/tech/sctt/docs/no17.pdf",
+    "https://www.shimz.co.jp/works/jp_edu_200605_tnactokyo.html",
+    "https://mapcarta.com/W103425086",
+    "https://www.nact.jp/english/pr/media/PRESSRELEASEPV_En.pdf",
+    "https://whc.unesco.org/en/list/1321/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      139.7265,
+      35.66502
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W103425086",
+    "featureId": "way/103425086",
+    "note": "The published OSM-derived museum position and the venue’s documented south-facing curtain establish a route draft. The precise azimuth, polygon and terrain contact remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Gallery wing area and lobby wall height follow source facts. The wave curvature, pane sizes, lantern profile, interior cone sizes and stepped service volumes are exterior approximations.",
+    "Exhibition interiors, gallery inventory, artwork, logos and neighboring grounds are outside this reconstruction.",
+    "The exact standard-viewer terrain tile for this building is absent from the local cache. The museum position and southern facade direction support a draft only."
+  ],
+  "qaCameras": [
+    {
+      "name": "cone-approach",
+      "position": [
+        75,
+        5.8,
+        78
+      ],
+      "lookAt": [
+        37,
+        10.4,
+        21
+      ],
+      "fov": 53
+    },
+    {
+      "name": "west-wave",
+      "position": [
+        -78,
+        12.5,
+        91
+      ],
+      "lookAt": [
+        -12,
+        12.5,
+        16
+      ],
+      "fov": 50
+    },
+    {
+      "name": "gallery-aerial",
+      "position": [
+        -78,
+        108,
+        -170
+      ],
+      "lookAt": [
+        0,
+        14,
+        -7
+      ],
+      "fov": 41
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn7/national_art_center_tokyo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "support": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.51,
+        "metallic": 0.16
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "waveGlass": {
+        "slot": "window",
+        "localRef": "palette:#b8d7c8",
+        "name": "green-gray lobby curtain",
+        "roughness": 0.22,
+        "metallic": 0.1,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.38
+        ],
+        "doubleSided": true
+      },
+      "coneGlass": {
+        "slot": "window",
+        "localRef": "palette:#cae1da",
+        "name": "entrance lantern glazing",
+        "roughness": 0.23,
+        "metallic": 0.08,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.26
+        ],
+        "doubleSided": true
+      },
+      "clerestory": {
+        "slot": "window",
+        "localRef": "palette:#b6d5da",
+        "name": "recessed gallery windows",
+        "roughness": 0.31,
+        "metallic": 0.18
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "support": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.51,
+            "metallic": 0.16
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "waveGlass": {
+            "slot": "window",
+            "localRef": "palette:#b8d7c8",
+            "name": "green-gray lobby curtain",
+            "roughness": 0.22,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.38
+            ],
+            "doubleSided": true
+          },
+          "coneGlass": {
+            "slot": "window",
+            "localRef": "palette:#cae1da",
+            "name": "entrance lantern glazing",
+            "roughness": 0.23,
+            "metallic": 0.08,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.26
+            ],
+            "doubleSided": true
+          },
+          "clerestory": {
+            "slot": "window",
+            "localRef": "palette:#b6d5da",
+            "name": "recessed gallery windows",
+            "roughness": 0.31,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5248,
+    "vertices": 12640,
+    "materials": 7,
+    "bytes": 522000,
+    "sha256": "sha256:1b72483ed9172414ff7879f1c413d943d25a5293895ac0989aba7fd033086ff0"
+  }
+}

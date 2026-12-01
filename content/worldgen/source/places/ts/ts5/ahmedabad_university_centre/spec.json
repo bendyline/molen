@@ -1,0 +1,264 @@
+{
+  "id": "ahmedabad_university_centre",
+  "assetId": "molen.worldgen.structure.ahmedabad_university_centre",
+  "title": "Ahmedabad University Centre",
+  "category": "university-centre",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 72.55223,
+    "latitude": 23.03843
+  },
+  "visualBrief": "Long exposed-concrete grid and brick-infill student centre with open shaded galleries, stepped planted terraces, central void, and rooftop running and futsal surfaces.",
+  "size": [
+    96.86999893188477,
+    28.400000005960464,
+    37.69999885559082
+  ],
+  "actualBounds": {
+    "min": [
+      -48.45000076293945,
+      -0.4000000059604645,
+      -18.299999237060547
+    ],
+    "max": [
+      48.41999816894531,
+      28,
+      19.399999618530273
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the southeast city-side public frontage",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Stephane Paumier Architects provides a 96×36 m plan, east veranda toward the park and open ground-level food street. RIBA notes 18,700 m² and rooftop activities."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.archdaily.com/1001655/ahmedabad-university-centre-stephane-paumier-architects",
+    "https://www.riba.org/explore/awards/international-awards/international-awards-for-excellence/2024/ahmedabad-university-centre/",
+    "https://commons.wikimedia.org/wiki/File:University_Centre_East_South_Faces_Ahmedabad_India_Jul22_R16_06156.jpg",
+    "https://mapcarta.com/W1242718842",
+    "https://whc.unesco.org/en/list/1551/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      72.55223,
+      23.03843
+    ],
+    "heading": 0.715079,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1242718842",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Mapped University Centre way and a southeast tagged exterior view establish the draft frontage direction. The exact 96 m long-axis orientation and street-to-core grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "28 m crest, local bay spacing and vegetation groups are visual approximations.",
+    "Asset depicts exterior and open circulation only. Campus parks, neighboring university buildings and interior room plans are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "concrete-grid-and-terraces",
+      "position": [
+        100,
+        69,
+        108
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "city-side-entry",
+      "position": [
+        8,
+        6,
+        66
+      ],
+      "lookAt": [
+        0,
+        10,
+        13
+      ],
+      "fov": 47
+    },
+    {
+      "name": "void-and-rooftop",
+      "position": [
+        -88,
+        73,
+        -70
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/ts5/ahmedabad_university_centre/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.89
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.58,
+        "metallic": 0.21
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Blue-gray shaded university glazing",
+        "roughness": 0.35,
+        "metallic": 0.21
+      },
+      "plant": {
+        "slot": "trim",
+        "localRef": "palette:#82985e",
+        "name": "Terrace and courtyard planting",
+        "roughness": 0.96
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.21
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-gray shaded university glazing",
+            "roughness": 0.35,
+            "metallic": 0.21
+          },
+          "plant": {
+            "slot": "trim",
+            "localRef": "palette:#82985e",
+            "name": "Terrace and courtyard planting",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.21
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-gray shaded university glazing",
+            "roughness": 0.35,
+            "metallic": 0.21
+          },
+          "plant": {
+            "slot": "trim",
+            "localRef": "palette:#82985e",
+            "name": "Terrace and courtyard planting",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3260,
+    "vertices": 6636,
+    "materials": 6,
+    "bytes": 281636,
+    "sha256": "sha256:601b82c32daea59ef7848a25afef30474c3fc396654f79bd77fa7bb0bb56eb7a"
+  }
+}

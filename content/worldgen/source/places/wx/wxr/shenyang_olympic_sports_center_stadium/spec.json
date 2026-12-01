@@ -1,0 +1,317 @@
+{
+  "id": "shenyang_olympic_sports_center_stadium",
+  "assetId": "molen.worldgen.structure.shenyang_olympic_sports_center_stadium",
+  "title": "Shenyang Olympic Sports Center Stadium",
+  "wikidataId": "Q854018",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 123.45744,
+    "latitude": 41.739
+  },
+  "visualBrief": [
+    "Large open oval football and athletics bowl",
+    "Silver twin leaf canopies with three parts per side",
+    "Broad stairs and stepped approach at the south forecourt"
+  ],
+  "sourceFacts": {
+    "heightMeters": 49.8,
+    "estimatedHeight": true,
+    "capacity": 60000,
+    "completionYear": 2007,
+    "publishedGrossAreaSquareMeters": 103992,
+    "levelsAboveGround": 6,
+    "shellSections": 6,
+    "approximateLongDimensionMeters": 319
+  },
+  "actualBounds": {
+    "min": [
+      -133.739013671875,
+      0,
+      -159.4392852783203
+    ],
+    "max": [
+      133.739013671875,
+      49.79999923706055,
+      175.8000030517578
+    ]
+  },
+  "size": [
+    267.47802734375,
+    49.79999923706055,
+    335.2392883300781
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.axscom.jp/english/project/no03011/",
+    "https://www.olympedia.org/venues/829",
+    "https://www.changguan.cn/news_view_11518.html",
+    "https://sports.cctv.cn/20080327/104556.shtml",
+    "https://commons.wikimedia.org/wiki/File:Shenyang_Olympic_Sports_Center_Stadium_drone_view_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shenyang_Olympic_Sports_Center_Stadium_drone_view_2.jpg",
+    "https://mapcarta.com/W543779646"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      123.45744,
+      41.739
+    ],
+    "heading": -0.03489995,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/543779646",
+    "note": "The named stadium outline supplies the center. Two independent geotagged viewpoints bracket the southern public forecourt, and architectural reporting identifies three shell sections each to the east and west. Local +Z faces the south forecourt approximately."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wx/wxr/shenyang_olympic_sports_center_stadium/models/stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "shelter": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.29,
+        "roughness": 0.54
+      },
+      "detail": {
+        "slot": "trim",
+        "graph": "metal_stainless",
+        "metallic": 0.33,
+        "roughness": 0.54
+      },
+      "paint": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.85
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "shelter": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.54
+          },
+          "detail": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.33,
+            "roughness": 0.54
+          },
+          "paint": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "shelter": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.54
+          },
+          "detail": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.33,
+            "roughness": 0.54
+          },
+          "paint": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "shelter": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.54
+          },
+          "detail": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.33,
+            "roughness": 0.54
+          },
+          "paint": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The modeled outer radii, roof rise, track and pitch markings and support intervals use exterior estimates and conventional field sizes.",
+    "Includes the main stadium, both roof shells and south stairs. Separate gymnasium, tennis courts and natatorium are outside this asset.",
+    "Native vector alignment, street grade and roof datum remain open."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-overview",
+      "position": [
+        243,
+        189,
+        295
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "aerial-bowl",
+      "position": [
+        -184,
+        330,
+        -196
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "south-forecourt",
+      "position": [
+        106,
+        23,
+        226
+      ],
+      "lookAt": [
+        0,
+        19,
+        138
+      ],
+      "fov": 58
+    },
+    {
+      "name": "inside-canopy",
+      "position": [
+        49,
+        55,
+        28
+      ],
+      "lookAt": [
+        120,
+        35,
+        30
+      ],
+      "fov": 56
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9892,
+    "vertices": 19664,
+    "materials": 5,
+    "bytes": 829892,
+    "sha256": "sha256:642bf4c8549bc8ffb73c1713330c6e08322e319e71aec7a3bcc6fe06648293cd"
+  }
+}

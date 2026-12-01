@@ -1,0 +1,217 @@
+{
+  "id": "shanghai_astronomy_museum",
+  "assetId": "molen.worldgen.structure.shanghai_astronomy_museum",
+  "title": "Shanghai Astronomy Museum",
+  "category": "science museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.92239,
+    "latitude": 30.91517
+  },
+  "visualBrief": "Two low overlapping orbital sweeps, a cantilevered bronze-soffit oculus, a concave glazed dish and a partially embedded metal planetarium sphere.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Local ground beneath the named map footprint center",
+    "note": "Local +Z points outward toward the oculus plaza and +X runs across the entrance. The west-facing geographic hypothesis is approximate."
+  },
+  "sourceFacts": {
+    "planetariumOuterDiameterMeters": 30,
+    "invertedDomeDiameterMeters": 40,
+    "cantileverSpanMeters": 36,
+    "cantileverMaxWidthMeters": 61,
+    "opened": 2021
+  },
+  "geometrySource": "Original meter-scale geometry built from published architectural evidence.",
+  "referencePages": [
+    "https://ennead.com/work/shanghai-astronomy-museum/",
+    "https://fegw.sh.gov.cn/type3/20210805/4c11254ccf094ad99460390190bcca62.html",
+    "https://tech.cosm.com/our-work/shanghai-astronomy-museum",
+    "https://newatlas.com/architecture/ennead-astronomy-museum/",
+    "https://www.shkjdw.gov.cn/c/2021-07-06/527982.shtml",
+    "https://mapcarta.com/W610744664",
+    "https://whc.unesco.org/en/statesparties/cn/",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.92239,
+      30.91517
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/610744664",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OSM way fixes the center. The west-facing draft uses the plan relationship between the entry cantilever, reflection plaza and street drop-off. Surveyed bearing and native footprint and terrain fit are pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wtq/shanghai_astronomy_museum/models/orbital-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "shell": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.61,
+            "metallic": 0.17
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "footing": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "soffit": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.63,
+            "metallic": 0.36
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.19
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.22,
+            "metallic": 0.14
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Main museum exterior only. The observatory, solar tower and landscape are contextual rather than part of this asset. The sphere-support system, roof and canopy sections and facade glazing census are approximations.",
+    "The named feature center anchors the placement draft. Standard PMTiles footprint points and standard Earth terrain samples were unavailable at this site in this session."
+  ],
+  "qaCameras": [
+    {
+      "name": "orbital-overview",
+      "position": [
+        151,
+        103,
+        210
+      ],
+      "lookAt": [
+        6,
+        9,
+        6
+      ],
+      "fov": 36
+    },
+    {
+      "name": "orbital-roof",
+      "position": [
+        53,
+        225,
+        -45
+      ],
+      "lookAt": [
+        0,
+        8,
+        12
+      ],
+      "fov": 52
+    },
+    {
+      "name": "oculus-plaza",
+      "position": [
+        -44,
+        4,
+        91
+      ],
+      "lookAt": [
+        -11,
+        11,
+        30
+      ],
+      "fov": 60
+    },
+    {
+      "name": "sphere-rear",
+      "position": [
+        133,
+        45,
+        -140
+      ],
+      "lookAt": [
+        13,
+        12,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    166.61643981933594,
+    30.25,
+    146.35558319091797
+  ],
+  "actualBounds": {
+    "min": [
+      -76.80085754394531,
+      0,
+      -64.01787567138672
+    ],
+    "max": [
+      89.81558227539062,
+      30.25,
+      82.33770751953125
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7630,
+    "vertices": 15304,
+    "materials": 6,
+    "bytes": 646220,
+    "sha256": "sha256:daf75e816faf42c01db743152a27e113d4a077d86f181c714851512fe356bfb5"
+  }
+}

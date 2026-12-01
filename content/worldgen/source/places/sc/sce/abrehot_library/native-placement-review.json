@@ -1,0 +1,523 @@
+{
+  "reviewedOn": "2026-12-01",
+  "app": "World Explorer native WebGL Human mode",
+  "status": "approved-preview",
+  "sourceHash": "sha256:b8db307b229586f0bec7c4dcaec15e4e609651b1c5ff1ca38f55d5c0ba585f52",
+  "runtimeHash": "sha256:51b0536357e4ebbbd8ef55e8e028b1225dd15456b0b90013cface6d306de4141",
+  "siteAnchor": [
+    38.7624583,
+    9.0303254
+  ],
+  "heading": 1.5689,
+  "footprintFeature": "way/1049534695",
+  "placementHash": "sha256:23d458d3668f1351e1b7497efd2d79c1bb508fccca044f11ecba6ccf6fba1343",
+  "terrain": {
+    "mapSource": "https://api.openstreetmap.org/api/0.6/map.json?bbox=38.7622,9.0264,38.7704,9.035",
+    "mapLicense": "ODbL-1.0",
+    "retainedPackage": ".artifacts/top-100-landmarks/native-review-terrain/addis-abrehot",
+    "reencodedMapSourceHash": "sha256:e67c96cb9f6b66c374501bb38ae93c47730fd8be21a4f33b3e0e3adb8095e67a",
+    "archives": [
+      {
+        "path": "world.pmtiles",
+        "sha256": "sha256:e91a3fc65197107ded18fdfe49c845501ad147d87333fe0c7db5b452d42f3392"
+      },
+      {
+        "path": "elevation.pmtiles",
+        "sha256": "sha256:733e2b41eeffddb95ec7bd83b455633be9bc680b2e0f9d6c28ab3f5277c4d32d"
+      }
+    ],
+    "elevationTiles": [
+      {
+        "z": 15,
+        "x": 19912,
+        "y": 15558,
+        "hash": "sha256:028566d406e84c7eef7641d2fb513b062ba436538e629b0472e8e64e2c2c4b25"
+      }
+    ],
+    "elevationProvider": "Original Mapzen/USGS Terrarium composite converted to local viewer PNG16.",
+    "coverage": "The retained extract covers the library, pedestrian forecourt, approach paths and adjacent buildings. The native fixture duplicates the last known elevation sample at missing tile edges, outside the landmark controls."
+  },
+  "siteControls": {
+    "mappedPlazaOsmWay": 1049534701,
+    "apronShareInsideMappedPlaza": 1,
+    "nearbyIndependentBuildingsChecked": 8,
+    "adjacentBuildingOverlapSquareMeters": 0,
+    "modeledBaseMinYMeters": -0.45,
+    "stairSupportMinYMeters": 3.38,
+    "nativeStairAndApronMeasurements": {
+      "sampleCount": 17821,
+      "minimumClearanceMeters": 0.015774325286656676,
+      "minimumPointLocalXZ": [
+        -16.2288,
+        47.65
+      ],
+      "maximumClearanceMeters": 1.061979301096926,
+      "farEdgeClearanceRangeMeters": [
+        0.015774325286656676,
+        0.05757867406418882
+      ],
+      "source": "Source mesh triangulated apron compared to the original retained Terrarium bilinear samples."
+    },
+    "groundOpeningLocalXZ": [
+      [
+        -22.02,
+        39.02
+      ],
+      [
+        22.02,
+        39.02
+      ],
+      [
+        22.02,
+        47.62
+      ],
+      [
+        -22.02,
+        47.62
+      ]
+    ]
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "hash": "sha256:5c1f5a1b26f21887a949adbedfb1def30cfa98bb4ca7347c574e54d404ae4f00",
+      "triangles": 624
+    },
+    {
+      "name": "district",
+      "hash": "sha256:22186165d1acbf0b07fe16dced7f517663f0f3652ebf565f0a94d808088ccedb",
+      "triangles": 2572
+    },
+    {
+      "name": "street",
+      "hash": "sha256:6592c9cffe39b0d18c0e5e713fcdc6ff38270dfa0fdb308075817ea36d309723",
+      "triangles": 3878
+    },
+    {
+      "name": "closeup",
+      "hash": "sha256:6592c9cffe39b0d18c0e5e713fcdc6ff38270dfa0fdb308075817ea36d309723",
+      "triangles": 3878
+    }
+  ],
+  "runtimeLodRecipeHash": "sha256:512544782597cc657fd1794035e03fbe46bf116cb841ec4b94d23f8d53021ed0",
+  "views": [
+    {
+      "name": "mask-east-approach",
+      "render": ".artifacts/top-100-landmarks/native-explorer/abrehot_library-trial/mask-east-approach.png",
+      "receipt": ".artifacts/top-100-landmarks/native-explorer/abrehot_library-trial/mask-east-approach.json",
+      "hash": "sha256:7830c9b3a4511db54f7e8420fa3a889787d426227c595bb4ef2744b3af02e34d",
+      "level": "street",
+      "drawn": true,
+      "modelOriginElevation": 2422.6660342325486,
+      "sampledNativeHeights": [
+        {
+          "model": [
+            -22.05,
+            3.38,
+            38.96
+          ],
+          "sample": [
+            4261568.719912172,
+            2426.0460342325487,
+            -996904.3455787462
+          ],
+          "ground": 2426.3332062316686,
+          "clearance": -0.28717199911989155
+        },
+        {
+          "model": [
+            -14.7,
+            3.38,
+            38.96
+          ],
+          "sample": [
+            4261568.733850166,
+            2426.0460342325487,
+            -996911.6955655307
+          ],
+          "ground": 2426.564453073365,
+          "clearance": -0.518418840816139
+        },
+        {
+          "model": [
+            0,
+            3.38,
+            38.96
+          ],
+          "sample": [
+            4261568.761726153,
+            2426.0460342325487,
+            -996926.3955390997
+          ],
+          "ground": 2427.044936912146,
+          "clearance": -0.9989026795974496
+        },
+        {
+          "model": [
+            14.7,
+            3.38,
+            38.96
+          ],
+          "sample": [
+            4261568.78960214,
+            2426.0460342325487,
+            -996941.0955126687
+          ],
+          "ground": 2427.4448066792743,
+          "clearance": -1.3987724467256157
+        },
+        {
+          "model": [
+            22.05,
+            3.38,
+            38.96
+          ],
+          "sample": [
+            4261568.803540134,
+            2426.0460342325487,
+            -996948.4454994532
+          ],
+          "ground": 2427.4813620634127,
+          "clearance": -1.4353278308640256
+        },
+        {
+          "model": [
+            -22.05,
+            4.18,
+            47.65
+          ],
+          "sample": [
+            4261577.409896548,
+            2426.8460342325484,
+            -996904.3290996762
+          ],
+          "ground": 2426.8148694724096,
+          "clearance": 0.031164760138835845
+        },
+        {
+          "model": [
+            -14.7,
+            4.358,
+            47.65
+          ],
+          "sample": [
+            4261577.423834542,
+            2427.0240342325487,
+            -996911.6790864607
+          ],
+          "ground": 2426.98746520665,
+          "clearance": 0.036569025898643304
+        },
+        {
+          "model": [
+            0,
+            4.399,
+            47.65
+          ],
+          "sample": [
+            4261577.451710529,
+            2427.0650342325484,
+            -996926.3790600298
+          ],
+          "ground": 2427.0304686843765,
+          "clearance": 0.03456554817194046
+        },
+        {
+          "model": [
+            14.7,
+            5.104,
+            47.65
+          ],
+          "sample": [
+            4261577.479586516,
+            2427.7700342325484,
+            -996941.0790335988
+          ],
+          "ground": 2427.737249682109,
+          "clearance": 0.03278455043937356
+        },
+        {
+          "model": [
+            22.05,
+            5.342,
+            47.65
+          ],
+          "sample": [
+            4261577.4935245095,
+            2428.0080342325487,
+            -996948.4290203833
+          ],
+          "ground": 2427.9824115009237,
+          "clearance": 0.025622731624935113
+        }
+      ],
+      "coverage": "tiles 1 resident · 0 loading terrain · 0 loading layers · 0 failed"
+    },
+    {
+      "name": "mask-south-stair-toe",
+      "render": ".artifacts/top-100-landmarks/native-explorer/abrehot_library-trial/mask-south-stair-toe.png",
+      "receipt": ".artifacts/top-100-landmarks/native-explorer/abrehot_library-trial/mask-south-stair-toe.json",
+      "hash": "sha256:63a1839de899cef386770a5a1774522290ed7eb5e66d274ae17baa21425d2779",
+      "level": "street",
+      "drawn": true,
+      "modelOriginElevation": 2422.6660342325486,
+      "sampledNativeHeights": [
+        {
+          "model": [
+            -22.05,
+            3.38,
+            38.96
+          ],
+          "sample": [
+            4261568.719912172,
+            2426.0460342325487,
+            -996904.3455787462
+          ],
+          "ground": 2426.3332062316686,
+          "clearance": -0.28717199911989155
+        },
+        {
+          "model": [
+            -22.05,
+            4.742,
+            39
+          ],
+          "sample": [
+            4261568.759912101,
+            2427.4080342325487,
+            -996904.3455028932
+          ],
+          "ground": 2426.3356968652943,
+          "clearance": 1.0723373672544767
+        },
+        {
+          "model": [
+            -22.05,
+            4.449,
+            43.5
+          ],
+          "sample": [
+            4261573.259904009,
+            2427.1150342325486,
+            -996904.3369694276
+          ],
+          "ground": 2426.6477953495514,
+          "clearance": 0.46723888299720784
+        },
+        {
+          "model": [
+            -22.05,
+            4.18,
+            47.65
+          ],
+          "sample": [
+            4261577.409896548,
+            2426.8460342325484,
+            -996904.3290996762
+          ],
+          "ground": 2426.8148694724096,
+          "clearance": 0.031164760138835845
+        },
+        {
+          "model": [
+            -14.7,
+            4.476,
+            45
+          ],
+          "sample": [
+            4261574.773839306,
+            2427.1420342325487,
+            -996911.6841117237
+          ],
+          "ground": 2426.8862894907006,
+          "clearance": 0.25574474184804785
+        }
+      ],
+      "coverage": "tiles 1 resident · 0 loading terrain · 0 loading layers · 0 failed"
+    },
+    {
+      "name": "mask-rear-footing",
+      "render": ".artifacts/top-100-landmarks/native-explorer/abrehot_library-trial/mask-rear-footing.png",
+      "receipt": ".artifacts/top-100-landmarks/native-explorer/abrehot_library-trial/mask-rear-footing.json",
+      "hash": "sha256:392b563bdc02a3b77daaa9e112880e884c3859983d21a629ba8b926fad306d39",
+      "level": "street",
+      "drawn": true,
+      "modelOriginElevation": 2422.6660342325486,
+      "sampledNativeHeights": [
+        {
+          "model": [
+            -33,
+            -0.45,
+            -32
+          ],
+          "sample": [
+            4261497.7392749945,
+            2422.2160342325487,
+            -996893.5301617034
+          ],
+          "ground": 2422.428870389281,
+          "clearance": -0.2128361567324646
+        },
+        {
+          "model": [
+            0,
+            -0.45,
+            -32
+          ],
+          "sample": [
+            4261497.8018537415,
+            2422.2160342325487,
+            -996926.5301023684
+          ],
+          "ground": 2422.6818635144873,
+          "clearance": -0.4658292819385679
+        },
+        {
+          "model": [
+            33,
+            -0.45,
+            -32
+          ],
+          "sample": [
+            4261497.864432489,
+            2422.2160342325487,
+            -996959.5300430335
+          ],
+          "ground": 2422.584442942784,
+          "clearance": -0.3684087102351441
+        },
+        {
+          "model": [
+            -33,
+            -0.45,
+            -24
+          ],
+          "sample": [
+            4261505.73926061,
+            2422.2160342325487,
+            -996893.5149910981
+          ],
+          "ground": 2423.0609823945274,
+          "clearance": -0.8449481619786638
+        },
+        {
+          "model": [
+            33,
+            -0.45,
+            -24
+          ],
+          "sample": [
+            4261505.864418104,
+            2422.2160342325487,
+            -996959.5148724283
+          ],
+          "ground": 2423.011510511282,
+          "clearance": -0.7954762787330765
+        },
+        {
+          "model": [
+            -33,
+            -0.45,
+            11
+          ],
+          "sample": [
+            4261540.739197679,
+            2422.2160342325487,
+            -996893.4486197
+          ],
+          "ground": 2425.110790293267,
+          "clearance": -2.894756060718464
+        },
+        {
+          "model": [
+            33,
+            -0.45,
+            11
+          ],
+          "sample": [
+            4261540.864355173,
+            2422.2160342325487,
+            -996959.4485010302
+          ],
+          "ground": 2425.9148911493226,
+          "clearance": -3.6988569167738206
+        }
+      ],
+      "coverage": "tiles 1 resident · 0 loading terrain · 0 loading layers · 0 failed"
+    },
+    {
+      "name": "mask-plaza-aerial",
+      "render": ".artifacts/top-100-landmarks/native-explorer/abrehot_library-trial/mask-plaza-aerial.png",
+      "receipt": ".artifacts/top-100-landmarks/native-explorer/abrehot_library-trial/mask-plaza-aerial.json",
+      "hash": "sha256:f7938bda436ed3e80117c8957c86bf92d1b2afb528c6b31ac7475490ba5017ed",
+      "level": "street",
+      "drawn": true,
+      "modelOriginElevation": 2422.6660342325486,
+      "sampledNativeHeights": [
+        {
+          "model": [
+            0,
+            4.399,
+            47.65
+          ],
+          "sample": [
+            4261577.451710529,
+            2427.0650342325484,
+            -996926.3790600298
+          ],
+          "ground": 2427.0304686843765,
+          "clearance": 0.03456554817194046
+        },
+        {
+          "model": [
+            4.24,
+            0,
+            52.31
+          ],
+          "sample": [
+            4261582.11974257,
+            2422.6660342325486,
+            -996930.6102155286
+          ],
+          "ground": 2427.1794367284197,
+          "clearance": -4.513402495871105
+        },
+        {
+          "model": [
+            35.09,
+            0,
+            32.37
+          ],
+          "sample": [
+            4261562.23828007,
+            2422.6660342325486,
+            -996961.497972793
+          ],
+          "ground": 2427.0679694398505,
+          "clearance": -4.401935207301904
+        },
+        {
+          "model": [
+            -40.98,
+            0,
+            35.01
+          ],
+          "sample": [
+            4261564.734021829,
+            2422.6660342325486,
+            -996885.4231032692
+          ],
+          "ground": 2426.0937690734863,
+          "clearance": -3.4277348409377737
+        }
+      ],
+      "coverage": "tiles 1 resident · 0 loading terrain · 0 loading layers · 0 failed"
+    }
+  ],
+  "findings": [
+    "The building aligns to the retained named outline. The authored east stair fronts the mapped forecourt toward Parliament. The nearby independent buildings, paths and road approaches remain visible.",
+    "The rear footing penetrates the retained terrain at the sampled corners. Both sides of the stair toe connect to the authored contour apron and its far edge approaches the retained ground beside the visible plaza path.",
+    "The native ground opening is confined beneath the authored apron. The original Terrarium terrain and known OSM routes remain retained around the opening. The visual elevations use the sampled coarse public DEM.",
+    "A short section of the far apron edge shows a pale raster seam from low angles. A few procedurally scattered plant sprigs remain visible on the forecourt in the fixture."
+  ]
+}

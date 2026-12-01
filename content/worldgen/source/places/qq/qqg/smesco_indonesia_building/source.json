@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.smesco_indonesia_building",
+  "kind": "static-structure",
+  "title": "SMESCO Indonesia Exhibition Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.smesco_indonesia_building",
+        "output": "assets/places/qq/qqg/smesco_indonesia_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:35591bba911c50ff3fe5733ab64e8bd23c9bcf684dfe5923af1e79be55713322"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/smesco.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

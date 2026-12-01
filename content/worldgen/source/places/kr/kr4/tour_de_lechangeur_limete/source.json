@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tour_de_lechangeur_limete",
+  "kind": "static-structure",
+  "title": "Tour de l’Échangeur de Limete",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tour_de_lechangeur_limete",
+        "output": "assets/places/kr/kr4/tour_de_lechangeur_limete/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:86da91b72fadf39eac0b3a13813a61ac2c05eb1c7419d5548f4f7df01d465d65"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/limete-tower.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

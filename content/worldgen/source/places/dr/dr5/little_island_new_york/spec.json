@@ -1,0 +1,209 @@
+{
+  "id": "little_island_new_york",
+  "assetId": "molen.worldgen.structure.little_island_new_york",
+  "title": "Little Island at Pier 55",
+  "category": "park",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.01028,
+    "latitude": 40.74194
+  },
+  "visualBrief": "Flared concrete pots carrying a planted terrain with two boardwalks to shore and a tiered amphitheater above the Hudson.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Published park center at nominal Hudson River datum",
+    "note": "+Z approximately east-southeast toward Manhattan; +X north-northeast"
+  },
+  "sourceFacts": {
+    "areaAcres": 2.4,
+    "potCount": 132,
+    "planRoughMeters": [
+      97.8,
+      97.5
+    ],
+    "openingYear": 2021,
+    "shoreConnections": 2
+  },
+  "referencePages": [
+    "https://www.arup.com/en-us/projects/little-island/",
+    "https://cbmanhattan.cityofnewyork.us/cb2/wp-content/uploads/sites/9/2025/03/Questionnaire-Pier55-Inc-and-USE-LI-FB-Management-LLC-dba-Little-Island-Pier-55-in-Hudson-River-Park_Redacted.pdf#page=9",
+    "https://artsandculture.google.com/entity/little-island-at-pier-55/g11pxwbxpq8?hl=en",
+    "https://en.wikipedia.org/wiki/Little_Island_at_Pier_55"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -74.01028,
+      40.74194
+    ],
+    "heading": 1.0821,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Little_Island_at_Pier_55",
+    "note": "The published park center anchors an approximate shoreward frame. The two modeled footbridges turn toward West 13th and 14th Streets; junctions and deck datum require the standard map and native test."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The individual supports and landscaped heights are a reconstructed arrangement, with all 132 pots in the master. Pile count, elevations, bridges, seating and vegetation are simplified.",
+    "Both Hudson shore junctions, tides, the old pier piles and overlaps need the native map and terrain. The portable model uses a nominal Hudson level."
+  ],
+  "qaCameras": [
+    {
+      "name": "riverside-pots",
+      "position": [
+        -97,
+        30,
+        -122
+      ],
+      "lookAt": [
+        0,
+        8,
+        8
+      ],
+      "fov": 49
+    },
+    {
+      "name": "park-overview",
+      "position": [
+        106,
+        121,
+        140
+      ],
+      "lookAt": [
+        0,
+        8,
+        4
+      ],
+      "fov": 49
+    },
+    {
+      "name": "shore-bridges",
+      "position": [
+        34,
+        19,
+        139
+      ],
+      "lookAt": [
+        0,
+        8,
+        10
+      ],
+      "fov": 49
+    },
+    {
+      "name": "amphitheatre-and-gardens",
+      "position": [
+        -36,
+        35,
+        -52
+      ],
+      "lookAt": [
+        -4,
+        10,
+        -10
+      ],
+      "fov": 67
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/dr5/little_island_new_york/models/pier-park.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 7,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.4,
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "piles": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.13
+          },
+          "lawn": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    102.71273422241211,
+    30.12875461578369,
+    139.2091064453125
+  ],
+  "actualBounds": {
+    "min": [
+      -51.39500045776367,
+      -5.800000190734863,
+      -49.61000061035156
+    ],
+    "max": [
+      51.31773376464844,
+      24.328754425048828,
+      89.59910583496094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8898,
+    "vertices": 19176,
+    "materials": 5,
+    "bytes": 800388,
+    "sha256": "sha256:84764bb8d5bb7ff4a0139e78f33c1c9601fcbb8ebcf02de4281f66189bad8e65"
+  }
+}

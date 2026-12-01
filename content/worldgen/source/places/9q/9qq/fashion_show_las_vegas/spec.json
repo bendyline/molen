@@ -1,0 +1,112 @@
+{
+  "id": "fashion_show_las_vegas",
+  "assetId": "molen.worldgen.structure.fashion_show_las_vegas",
+  "title": "Fashion Show Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1716,
+    "latitude": 36.12724
+  },
+  "visualBrief": "Tilting silver ellipsoid canopy · Two slender supports over an open Strip plaza · Low stepped retail blocks",
+  "size": [
+    244.8000030517578,
+    42.50025177001953,
+    321.29998779296875
+  ],
+  "actualBounds": {
+    "min": [
+      -122.4000015258789,
+      0,
+      -171.89999389648438
+    ],
+    "max": [
+      122.4000015258789,
+      42.50025177001953,
+      149.39999389648438
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://mapcarta.com/23353578",
+    "https://www.bharathgowda.in/pdf/IASS%20Cloud%20paper.pdf",
+    "https://www.ggp.com/en/our-properties/fashion-show-las-vegas-277/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1716,
+      36.12724
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/fashion_show_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        113,
+        6,
+        241
+      ],
+      "lookAt": [
+        0,
+        22,
+        92
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 776,
+    "vertices": 1416,
+    "materials": 5,
+    "bytes": 63496,
+    "sha256": "sha256:09742417f01e0924e51b6a8e6498624df673b39a90ba5cfe86f7ac14e001c0b7"
+  }
+}

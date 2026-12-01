@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shenyang_olympic_sports_center_stadium",
+  "kind": "static-structure",
+  "title": "Shenyang Olympic Sports Center Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shenyang_olympic_sports_center_stadium",
+        "output": "assets/places/wx/wxr/shenyang_olympic_sports_center_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:642bf4c8549bc8ffb73c1713330c6e08322e319e71aec7a3bcc6fe06648293cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/stadium.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

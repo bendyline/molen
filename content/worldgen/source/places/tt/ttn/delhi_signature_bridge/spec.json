@@ -1,0 +1,208 @@
+{
+  "id": "delhi_signature_bridge",
+  "assetId": "molen.worldgen.structure.delhi_signature_bridge",
+  "title": "Delhi Signature Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 77.235900299,
+    "latitude": 28.704720554
+  },
+  "visualBrief": "Low dual carriageways on concrete piers, a bent two-leg steel pylon, a westward harp of stays, backstays and a blue observation crown.",
+  "size": [
+    587.5,
+    164,
+    45.400001525878906
+  ],
+  "actualBounds": {
+    "min": [
+      -509.25,
+      -10,
+      -22.700000762939453
+    ],
+    "max": [
+      78.25,
+      154,
+      22.700000762939453
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X along the deck toward Khajuri Khas, +Z toward the southern side of the deck",
+    "origin": "Approximate pylon footing from the two extracted carriageways and the published two eastern approach spans"
+  },
+  "sourceFacts": {
+    "nominalLengthMeters": 575,
+    "mainSpanMeters": 251,
+    "easternApproaches": 2,
+    "westernApproaches": 7,
+    "approachSpanMeters": 36,
+    "nominalDeckWidthMeters": 35.2,
+    "referencedPylonHeightMeters": 154,
+    "mainStayPairs": 15,
+    "backStayPairs": 4
+  },
+  "referencePages": [
+    "https://delhitourism.gov.in/dttdc/pdf/Invitation%20for%20Creative%20Agencies-Signature%20Bridge.pdf#page=3",
+    "https://irc.nic.in/admnis/admin/showimg.aspx?ID=594#page=22",
+    "https://www.sbp.de/en/project/yamuna-bridge-at-wazirabad/",
+    "https://mapcarta.com/W1162564498"
+  ],
+  "materialMethod": "Metric shared concrete and metal surfaces with vertex tints. The observation glazing is local color.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      77.235900299,
+      28.704720554
+    ],
+    "heading": -0.333473089,
+    "elevationMeters": 205,
+    "source": "https://mapcarta.com/W1162564498",
+    "note": "The signed centerline uses the retained New Delhi Protomaps carriageways. The pylon location and 205 m base are provisional. Review native road junctions, river datum and pier contact before activation."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the 575 m landmark crossing. The separate west extension and interchange ramps are represented by the surrounding map.",
+    "The information sources use different pylon datums and extents. The reconstruction follows the 154 m tourism fact file and the technical paper’s 575 m span schedule.",
+    "Exact bridge deck levels, reinforcement, bolt plates and railing dimensions are estimated. The tilt, fork and crown are based on the documented silhouette."
+  ],
+  "qaCameras": [
+    {
+      "name": "yamuna-overview",
+      "position": [
+        -350,
+        180,
+        440
+      ],
+      "lookAt": [
+        -195,
+        42,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "asymmetric-pylon",
+      "position": [
+        -112,
+        87,
+        -158
+      ],
+      "lookAt": [
+        -2,
+        75,
+        0
+      ],
+      "fov": 59
+    },
+    {
+      "name": "deck-axis",
+      "position": [
+        -355,
+        35,
+        24
+      ],
+      "lookAt": [
+        -7,
+        65,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/ttn/delhi_signature_bridge/models/bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 11,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "tower": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.2
+          },
+          "stays": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.65,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.08
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 2.6
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1692,
+    "vertices": 3384,
+    "materials": 6,
+    "bytes": 145824,
+    "sha256": "sha256:aa777c5204310c726f4711bba7cf3fb78fa15f3902d165fbe16105b270506d02"
+  }
+}

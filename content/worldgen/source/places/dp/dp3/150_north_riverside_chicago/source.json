@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.150_north_riverside_chicago",
+  "kind": "static-structure",
+  "title": "150 North Riverside",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.150_north_riverside_chicago",
+        "output": "assets/places/dp/dp3/150_north_riverside_chicago/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8bc87a2f75393357783c057bebd1bc1e68d7d89bd15930ac54184b5b6bacdbd7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/riverside.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

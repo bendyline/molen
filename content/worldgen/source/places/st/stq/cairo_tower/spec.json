@@ -1,0 +1,187 @@
+{
+  "id": "cairo_tower",
+  "assetId": "molen.worldgen.structure.cairo_tower",
+  "title": "Cairo Tower",
+  "category": "observation tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.22431,
+    "latitude": 30.04603
+  },
+  "visualBrief": "Slender warm concrete observation tower with an open diamond lattice, flared lotus crown and tapered antenna.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "The tower body is radial. The model does not encode a surveyed entrance direction."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 187,
+    "completed": 1961
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.cairo.gov.eg/en/culture/cairo-history/modern-landmarks/cairo-tower/",
+    "https://www.skyscrapercenter.com/building/wd/10271/",
+    "https://www.heidelbergmaterials.com/en/reference-projects/cairo-tower-egypt",
+    "https://mapmasr.com/en/place/%D8%A8%D8%B1%D8%AC-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9",
+    "https://mapcarta.com/28191976",
+    "https://whc.unesco.org/en/list/89/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      31.22431,
+      30.04603
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/767933342",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OSM building way supplies the draft point. An independent location at [31.224290, 30.045915] lies about 13 m south. The actual shaft center, paving and terrain still require map validation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/st/stq/cairo_tower/models/lotus-lattice.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "shaft": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "lattice": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.77
+          },
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "cap": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.23,
+            "roughness": 0.55
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "observation window bands",
+            "slot": "window",
+            "metallic": 0.14,
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "full-tower",
+      "position": [
+        162,
+        100,
+        259
+      ],
+      "lookAt": [
+        0,
+        92,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "lotus-observatory",
+      "position": [
+        28,
+        156,
+        49
+      ],
+      "lookAt": [
+        0,
+        149,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "shaft-from-below",
+      "position": [
+        20,
+        13,
+        43
+      ],
+      "lookAt": [
+        0,
+        83,
+        0
+      ],
+      "fov": 65
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    31.200000762939453,
+    187,
+    31.200000762939453
+  ],
+  "actualBounds": {
+    "min": [
+      -15.600000381469727,
+      0,
+      -15.600000381469727
+    ],
+    "max": [
+      15.600000381469727,
+      187,
+      15.600000381469727
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 15462,
+    "vertices": 30998,
+    "materials": 5,
+    "bytes": 1304720,
+    "sha256": "sha256:5c2f9b658ffa7744271deb9757805e4ab9d716f9fb0c870716d3e51ba29531bd"
+  }
+}

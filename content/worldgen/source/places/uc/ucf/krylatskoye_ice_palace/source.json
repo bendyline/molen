@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.krylatskoye_ice_palace",
+  "kind": "static-structure",
+  "title": "Krylatskoye Ice Palace",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.krylatskoye_ice_palace",
+        "output": "assets/places/uc/ucf/krylatskoye_ice_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80c9f988d937fb38768f1f44f44212258d0bfc915acfa645a2011ba5db30a3dc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

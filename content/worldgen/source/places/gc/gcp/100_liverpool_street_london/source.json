@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.100_liverpool_street_london",
+  "kind": "static-structure",
+  "title": "100 Liverpool Street",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "draft-site-survey.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.100_liverpool_street_london",
+        "output": "assets/places/gc/gcp/100_liverpool_street_london/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c5c85df14a6e4c2e9336963f6fb5fdf84df326623c9dc08b85e60bdc8681d6f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/broadgate-terraces.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

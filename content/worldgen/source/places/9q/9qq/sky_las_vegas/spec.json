@@ -1,0 +1,106 @@
+{
+  "id": "sky_las_vegas",
+  "assetId": "molen.worldgen.structure.sky_las_vegas",
+  "title": "Sky Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.16139,
+    "latitude": 36.13861
+  },
+  "visualBrief": "Narrow blue glass slab · Silver vertical corner blades · Projected residential balcony stacks",
+  "size": [
+    62.79999923706055,
+    152.39999389648438,
+    74.80000305175781
+  ],
+  "actualBounds": {
+    "min": [
+      -31.399999618530273,
+      0,
+      -37.400001525878906
+    ],
+    "max": [
+      31.399999618530273,
+      152.39999389648438,
+      37.400001525878906
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/Sky_Las_Vegas",
+    "https://www.skyscrapercenter.com/las-vegas/sky-las-vegas/3825"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.16139,
+      36.13861
+    ],
+    "heading": -1.3307963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/sky_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        9.419999885559081,
+        3,
+        69.4000015258789
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1160,
+    "vertices": 2272,
+    "materials": 4,
+    "bytes": 98452,
+    "sha256": "sha256:a072faac6356f7f032783832879eff5c58750c9fb59ac900cf28eb22317724e3"
+  }
+}

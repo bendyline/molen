@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aami_park_melbourne",
+  "kind": "static-structure",
+  "title": "AAMI Park, Melbourne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aami_park_melbourne",
+        "output": "assets/places/r1/r1r/aami_park_melbourne/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4fa2e60c6f882e54854b60e5cc1ec631642af62fe939082fabcd246fdcd2d431"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/aami-bioframe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

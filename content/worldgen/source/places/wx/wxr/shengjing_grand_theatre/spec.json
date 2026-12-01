@@ -1,0 +1,253 @@
+{
+  "id": "shengjing_grand_theatre",
+  "assetId": "molen.worldgen.structure.shengjing_grand_theatre",
+  "title": "Shengjing Grand Theatre",
+  "category": "theatre",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 123.43832,
+    "latitude": 41.75169
+  },
+  "visualBrief": [
+    "Broad low diamond-shaped envelope",
+    "Alternating triangular faces in blue silver glazing",
+    "Recessed glass plinth and east terrace steps"
+  ],
+  "sourceFacts": {
+    "heightMeters": 42.2,
+    "heightEstimated": true,
+    "grossAreaApproxSquareMeters": 85000,
+    "sourcePrincipalGlassFaces": 64,
+    "sourceTriangularPanels": 25600
+  },
+  "actualBounds": {
+    "min": [
+      -82,
+      0,
+      -62.400001525878906
+    ],
+    "max": [
+      90,
+      42.230857849121094,
+      62.400001525878906
+    ]
+  },
+  "size": [
+    172,
+    42.230857849121094,
+    124.80000305175781
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.ln.gov.cn/web/sqgk/whly/cg/qswhg/2025101315295075879/index.shtml",
+    "https://epaper.lnd.com.cn/lswbepaper/pad/con/202107/09/content_119604.html",
+    "https://wap.lnd.com.cn/licc/system/2023/08/01/030426981.shtml",
+    "https://hk.trip.com/moments/detail/shenyang-155-123459554",
+    "https://mapcarta.com/W555942327"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      123.43832,
+      41.75169
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/555942327",
+    "note": "The photographed open river terrace is south of the theatre. Local +Z south toward the Hun River and +X east toward the terraced external steps. Native outline and surveyed angle remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wx/wxr/shengjing_grand_theatre/models/theatre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.24,
+        "roughness": 0.34
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.23,
+        "roughness": 0.56
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.87
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.34
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.56
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.34
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.56
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.34
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.56
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The height, main widths and geometric panel simplification are photo-based estimates.",
+    "The plinth and east steps are represented. Landscaping, road and riverside plaza are outside the authored surfaces.",
+    "Native footprint, ground contact and exact angle remain open."
+  ],
+  "qaCameras": [
+    {
+      "name": "river-overview",
+      "position": [
+        138,
+        113,
+        164
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "aerial-facets",
+      "position": [
+        -154,
+        178,
+        -132
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "east-stairs",
+      "position": [
+        121,
+        11,
+        51
+      ],
+      "lookAt": [
+        66,
+        10,
+        1
+      ],
+      "fov": 54
+    },
+    {
+      "name": "glazing-grid",
+      "position": [
+        46,
+        47,
+        115
+      ],
+      "lookAt": [
+        28,
+        22,
+        47
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9168,
+    "vertices": 26736,
+    "materials": 3,
+    "bytes": 1074828,
+    "sha256": "sha256:23e6a35d1ccf91218c2e24d88860555d1237e29d48e4aef179bbebbce20e0d93"
+  }
+}

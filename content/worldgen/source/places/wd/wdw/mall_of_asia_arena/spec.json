@@ -1,0 +1,230 @@
+{
+  "id": "mall_of_asia_arena",
+  "assetId": "molen.worldgen.structure.mall_of_asia_arena",
+  "title": "SM Mall of Asia Arena",
+  "category": "arena",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.98361,
+    "latitude": 14.53194
+  },
+  "visualBrief": "A white structural eye wraps broad blue faceted glass above a wide entrance canopy, with a low slanted podium and massive silver sports shell behind.",
+  "size": [
+    136,
+    38.72999846935272,
+    136.10000228881836
+  ],
+  "actualBounds": {
+    "min": [
+      -68,
+      -0.6299999952316284,
+      -60.79999923706055
+    ],
+    "max": [
+      68,
+      38.099998474121094,
+      75.30000305175781
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "architect": "Arquitectonica",
+    "completionYear": 2012,
+    "siteAreaSquareMeters": 18214,
+    "grossFloorAreaSquareMeters": 64085
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://arquitectonica.com/architecture/project/manila-arena-smx-convention-center/",
+    "https://www.sm-arena.com/MOA/big-eye-designed-arena-wows-visitors/",
+    "https://www.arquitectonica.com/brochures/134202153-Arquitectonica-General-Brochure.pdf#page=53",
+    "https://commons.wikimedia.org/wiki/File:Mall_of_Asia_Arena_2023_FIBA_World_Cup.jpg",
+    "https://en.wikipedia.org/wiki/SM_Mall_of_Asia_Arena",
+    "https://whc.unesco.org/en/list/677/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.98361,
+      14.53194
+    ],
+    "heading": -0.40618,
+    "groundModelY": 0,
+    "source": "https://arquitectonica.com/architecture/project/manila-arena-smx-convention-center/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The published arena center and Coral Way side exterior support an approximate southerly pose. Native footprint correspondence, terrain contact and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior dimensions are photographic approximations checked against the published site area. Interior seating, commercial signs and surrounding mall buildings are outside the scope.",
+    "Glass patterns and metal panel spacing use original deterministic geometry."
+  ],
+  "qaCameras": [
+    {
+      "name": "arena-oblique",
+      "position": [
+        108,
+        62,
+        158
+      ],
+      "lookAt": [
+        0,
+        17,
+        10
+      ],
+      "fov": 47
+    },
+    {
+      "name": "eye-arrival",
+      "position": [
+        2,
+        10,
+        128
+      ],
+      "lookAt": [
+        0,
+        19,
+        46
+      ],
+      "fov": 60
+    },
+    {
+      "name": "vault-and-rear",
+      "position": [
+        98,
+        78,
+        -103
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wd/wdw/mall_of_asia_arena/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.81
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.61,
+        "metallic": 0.35
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque blue-gray arena glazing",
+        "roughness": 0.37,
+        "metallic": 0.27
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.35
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque blue-gray arena glazing",
+            "roughness": 0.37,
+            "metallic": 0.27
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.35
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque blue-gray arena glazing",
+            "roughness": 0.37,
+            "metallic": 0.27
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5006,
+    "vertices": 11498,
+    "materials": 4,
+    "bytes": 476772,
+    "sha256": "sha256:fc37037aa7012a67190f31ea4a446fc669c49f213d901bc14f3f3ab8b967dbf3"
+  }
+}

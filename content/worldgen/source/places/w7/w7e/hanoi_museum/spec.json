@@ -1,0 +1,212 @@
+{
+  "id": "hanoi_museum",
+  "assetId": "molen.worldgen.structure.hanoi_museum",
+  "title": "Hanoi Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.78631,
+    "latitude": 21.01001
+  },
+  "visualBrief": "Four square gallery levels widen above a shaded base, capped by a pinwheel of roof lights with shallow water gardens at the plaza.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is the southern garden approach. The architect describes entrances from all four sides.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architects": "Meinhard von Gerkan and Nikolaus Goetze with Klaus Lenz, gmp",
+    "buildingOpened": 2010,
+    "levelsAboveGrade": 4,
+    "levelsBelowGrade": 2,
+    "sourceHeightMeters": 30.7,
+    "siteSquareMetersApprox": 54000,
+    "publishedBuiltUpSquareMeters": 11952,
+    "publishedGrossFloorAreaSquareMeters": 30000
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.gmp.de/en/projects/526/hanoi-museum",
+    "https://www.archdaily.com/251694/hanoi-museum-gmp-architekten",
+    "https://dt.gov.vn/data/bao-tang-ha-noi",
+    "https://cityguide.vn/en/hanoi/places/bao-tang-ha-noi",
+    "https://mapcarta.com/W208255133",
+    "https://whc.unesco.org/en/list/1328/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      105.78631,
+      21.01001
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W208255133",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the building outline W208255133 in Mễ Trì. Wider museum references disagree by about a block, so the named mapped building supplies the model origin. The square is provisionally south-facing, with native bearing and individual basin locations pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w7/w7e/hanoi_museum/models/inverted-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "ground": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0.02
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.17
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.23,
+            "metallic": 0.13
+          },
+          "water": {
+            "localRef": "palette:#cef8f2",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior includes the broad overhangs, glazing, raised skylights, south stairs and schematic water gardens. The larger historic exhibition park and interior spiral ramp are separate.",
+    "The square roof and facade rhythm are interpreted from the design and completed views. Native footprint and terrain are required to set exact edges, steps and basin grade."
+  ],
+  "qaCameras": [
+    {
+      "name": "inverted-gallery-tiers",
+      "position": [
+        87,
+        38,
+        120
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "deep-shaded-entrance",
+      "position": [
+        14,
+        3.6,
+        48
+      ],
+      "lookAt": [
+        -4,
+        11,
+        0
+      ],
+      "fov": 65
+    },
+    {
+      "name": "pinwheel-roof-skylights",
+      "position": [
+        -53,
+        109,
+        57
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "stepped-cantilevers",
+      "position": [
+        -86,
+        18,
+        -76
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    120.5999984741211,
+    30.700000762939453,
+    126.9000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -60.29999923706055,
+      0,
+      -57.5
+    ],
+    "max": [
+      60.29999923706055,
+      30.700000762939453,
+      69.4000015258789
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3592,
+    "vertices": 7184,
+    "materials": 6,
+    "bytes": 305308,
+    "sha256": "sha256:ce53445b9268a3092ca5a3bf0965cda9044531cb0547c0c4bf2b2c2f7543c9b4"
+  }
+}

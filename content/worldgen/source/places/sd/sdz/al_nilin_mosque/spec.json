@@ -1,0 +1,188 @@
+{
+  "id": "al_nilin_mosque",
+  "assetId": "molen.worldgen.structure.al_nilin_mosque",
+  "title": "Al-Nilin Mosque",
+  "category": "mosque",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.4883,
+    "latitude": 15.6205
+  },
+  "visualBrief": "Circular prayer hall and silver geometric hemispherical dome with a single slender bell-profile minaret on its side.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z marks the depicted exterior entry. Signed placement of the minaret relative to Al Morada Street remains open."
+  },
+  "sourceFacts": {
+    "documentedDomes": 1,
+    "documentedMinarets": 1,
+    "opened": 1984,
+    "portrayedForm": "complete architectural silhouette"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.islamicarchitecturalheritage.com/listings/al-nilin-mosque",
+    "https://www.aa.com.tr/tr/dunya/sudan-da-iki-nilin-birlestigi-noktadaki-nileyn-camisi-farkli-mimarisiyle-dikkati-cekiyor/2294497",
+    "https://sudanews.sd/en/story/22651",
+    "https://mapcarta.com/N49326464",
+    "https://whc.unesco.org/en/statesparties/sd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.4883,
+      15.6205
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/49326464",
+    "sourceDocument": "site-reference.json",
+    "note": "The mapped named prayer site lies near the municipal university and library opposite the Nile confluence. IRCICA independently identifies the location about 39 m away. The much farther alternative pin south of both was excluded. Exact round footprint, minaret side and grade remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sd/sdz/al_nilin_mosque/models/two-niles-dome.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "aluminium": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.42,
+            "roughness": 0.57
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.36,
+            "roughness": 0.62
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "screened hall windows",
+            "slot": "window",
+            "metallic": 0.14,
+            "roughness": 0.29
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "dome-and-minaret",
+      "position": [
+        57,
+        29,
+        82
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "geometric-dome",
+      "position": [
+        19,
+        5,
+        49
+      ],
+      "lookAt": [
+        0,
+        17,
+        6
+      ],
+      "fov": 55
+    },
+    {
+      "name": "round-prayer-hall",
+      "position": [
+        -63,
+        48,
+        -59
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    62.89999961853027,
+    43.29999923706055,
+    53.80000114440918
+  ],
+  "actualBounds": {
+    "min": [
+      -37.29999923706055,
+      0,
+      -25.600000381469727
+    ],
+    "max": [
+      25.600000381469727,
+      43.29999923706055,
+      28.200000762939453
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5532,
+    "vertices": 14002,
+    "materials": 5,
+    "bytes": 573712,
+    "sha256": "sha256:3398d43693f982cdc9e520465f32824bfb8993a1ce42703c85fbeb9b0ad20ded"
+  }
+}

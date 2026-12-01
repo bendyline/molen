@@ -1,0 +1,238 @@
+{
+  "id": "nanjing_zendai_himalayas_center_tower_c",
+  "assetId": "molen.worldgen.structure.nanjing_zendai_himalayas_center_tower_c",
+  "title": "Nanjing Zendai Himalayas Center – Tower C",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.7993845,
+    "latitude": 31.966144
+  },
+  "visualBrief": "A 120 m asymmetrical blue-glass mountain form with white curved vertical fins and planted cuts through the lower elevations.",
+  "size": [
+    70,
+    120.06757354736328,
+    51.835357666015625
+  ],
+  "actualBounds": {
+    "min": [
+      -35,
+      0,
+      -25.7353572845459
+    ],
+    "max": [
+      35,
+      120.06757354736328,
+      26.100000381469727
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the principal, broad curved elevation",
+    "front": "+Z toward the provisional Minzhi Road approach",
+    "origin": "Ground at the nominal midpoint of two geocoded Tower C tenant addresses"
+  },
+  "sourceFacts": {
+    "heightMeters": 120,
+    "floors": 28,
+    "architect": "MAD Architects",
+    "towerIdentity": "Tower C, 12 Minzhi Road, Nanjing",
+    "use": "office"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/nanjing-zendai-himalayas-center-tower-c/16905",
+    "https://www.i-mad.com/articles/nanjing-zendai-himalayas-center-construction-progress",
+    "https://www.archdaily.com/908039/mad-architects-nanjing-zendai-himalayas-center-nears-completion-in-china",
+    "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202208/021218_20220823_2S0Z.pdf#page=9",
+    "https://www.poi86.com/poi/amap2/117979760.html",
+    "https://www.poi86.com/poi/amap2/118371095.html",
+    "https://whc.unesco.org/en/list/1004/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.7993845,
+      31.966144
+    ],
+    "heading": 0.25,
+    "groundModelY": 0,
+    "source": "https://www.poi86.com/poi/amap2/117979760.html",
+    "note": "Two Tower C tenant records publish geodetic points [118.799440,31.966023] and [118.799329,31.966265] about 29 m apart. Their midpoint is a tower-specific draft locator. The nominal south-southeast facing is a site interpretation. The standard terrain tile 15/27197/13310 is absent from local cache."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Published height and use are Tower C specific. The tower-only silhouette, louver layout and green cuts interpret the architect's complex photography and formal language. An isolated surveyed elevation is still needed.",
+    "Placement uses building-specific tenant records. Their address confirms Tower C within the larger complex, while exact shaft footprint, entry bearing and ground grade await native review.",
+    "The immediate support base is modeled. Other Zendai Himalayas towers, adjacent podiums and apartment buildings are outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "minzhi-street-rise",
+      "position": [
+        -33,
+        7,
+        58
+      ],
+      "lookAt": [
+        0,
+        24,
+        6
+      ],
+      "fov": 58
+    },
+    {
+      "name": "curved-louvers",
+      "position": [
+        72,
+        74,
+        77
+      ],
+      "lookAt": [
+        0,
+        65,
+        2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "tapered-green-terrace",
+      "position": [
+        57,
+        113,
+        100
+      ],
+      "lookAt": [
+        4,
+        55,
+        2
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wts/nanjing_zendai_himalayas_center_tower_c/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "fin": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.51,
+        "metallic": 0.21
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#526b78",
+        "name": "slate blue facade glass",
+        "roughness": 0.26,
+        "metallic": 0.15
+      },
+      "planting": {
+        "slot": "foundation",
+        "localRef": "palette:#73835b",
+        "name": "planted office terrace",
+        "roughness": 0.93,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "fin": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.51,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#526b78",
+            "name": "slate blue facade glass",
+            "roughness": 0.26,
+            "metallic": 0.15
+          },
+          "planting": {
+            "slot": "foundation",
+            "localRef": "palette:#73835b",
+            "name": "planted office terrace",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7780,
+    "vertices": 15386,
+    "materials": 6,
+    "bytes": 650880,
+    "sha256": "sha256:d00978417eb84c0609bde6001b6e382e8820ecf584eb58eed74a6822e485b013"
+  }
+}

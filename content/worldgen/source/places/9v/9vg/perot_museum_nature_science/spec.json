@@ -1,0 +1,185 @@
+{
+  "id": "perot_museum_nature_science",
+  "assetId": "molen.worldgen.structure.perot_museum_nature_science",
+  "title": "Perot Museum of Nature and Science",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -96.80637,
+    "latitude": 32.78692
+  },
+  "visualBrief": "A striated near-cube above a low planted podium with a projecting diagonal escalator enclosure.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the southeast-facing escalator elevation. The angle follows the reciprocal heading of a geotagged exterior photograph."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 51.816,
+    "reportedEscalatorFeet": 54,
+    "grossSquareFeet": 180000,
+    "opened": 2012
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.morphosis-architects.com/projects/perot-museum-of-nature-and-science",
+    "https://perot-museum.imgix.net/07-about/newsroom/Perot_Museum_General_Fact_Sheet.pdf#page=2",
+    "https://www.architecturalrecord.com/articles/7916-perot-museum-of-nature-and-science",
+    "https://commons.wikimedia.org/wiki/File:Perot_Museum_of_Nature_and_Science_exterior_of_Escalator.jpg",
+    "https://mapcarta.com/W618964796",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -96.80637,
+      32.78692
+    ],
+    "heading": 0.576,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/618964796",
+    "sourceDocument": "site-reference.json",
+    "note": "The building polygon identifies the Victory Park museum, separate from the former Fair Park venue. The published address and geotagged escalator photo agree on the southeast approach. Native roof/podium outline and grade remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9v/9vg/perot_museum_nature_science/models/victory-park-cube.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.24,
+            "roughness": 0.62
+          },
+          "garden": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.97
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Perot escalator glazing",
+            "slot": "window",
+            "metallic": 0.24,
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "concrete-cube-and-escalator",
+      "position": [
+        65,
+        44,
+        92
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "projecting-glass-escalator",
+      "position": [
+        22,
+        7,
+        54
+      ],
+      "lookAt": [
+        0,
+        20,
+        10
+      ],
+      "fov": 59
+    },
+    {
+      "name": "striated-cube-and-garden",
+      "position": [
+        -61,
+        56,
+        -70
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    62.64999961853027,
+    51.816001892089844,
+    61.209999084472656
+  ],
+  "actualBounds": {
+    "min": [
+      -31.149999618530273,
+      0,
+      -28
+    ],
+    "max": [
+      31.5,
+      51.816001892089844,
+      33.209999084472656
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14906,
+    "vertices": 29812,
+    "materials": 4,
+    "bytes": 1254896,
+    "sha256": "sha256:4340f0ba382971a99a294d00f4df19e71fc99e035bea5878cdce7b3162880813"
+  }
+}

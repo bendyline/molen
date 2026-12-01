@@ -1,0 +1,243 @@
+{
+  "id": "balme_library",
+  "assetId": "molen.worldgen.structure.balme_library",
+  "title": "Balme Library",
+  "category": "university-library",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.187061,
+    "latitude": 5.651883
+  },
+  "visualBrief": "Pale symmetrical university frontage, arched entrance and square clock tower under red hipped roofs, with restrained wing loggias.",
+  "size": [
+    100.30000305175781,
+    26.139999240636826,
+    39.05999946594238
+  ],
+  "actualBounds": {
+    "min": [
+      -50.150001525878906,
+      -0.3400000035762787,
+      -20.84000015258789
+    ],
+    "max": [
+      50.150001525878906,
+      25.799999237060547,
+      18.219999313354492
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the south fountain and University Square",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "University photos document white painted wings with red hipped roofs, emphasized central clock-tower entrance and axial fountain. Architectural researchers record projecting roofs for passive cooling.",
+    "The original library, separate extension and fountain use independently named public map records."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.ug.edu.gh/pad/sites/pad/files/2023-06/UG%20Strategic%20Plan.pdf#page=15",
+    "https://www.ug.edu.gh/pad/sites/pad/files/2026-02/COE%202026%20MATRICULATION-compressed.pdf#page=11",
+    "https://transnationalarchitecture.group/category/climate/",
+    "https://commons.wikimedia.org/wiki/Category:Balme_Library",
+    "https://mapcarta.com/W320067568",
+    "https://mapcarta.com/W715027982",
+    "https://whc.unesco.org/en/list/034/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -0.187061,
+      5.651883
+    ],
+    "heading": 0.039378,
+    "groundModelY": 0,
+    "source": "https://commons.wikimedia.org/wiki/Category:Balme_Library",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The original library object point and mapped fountain sign the main facade axis. The separately mapped northwest library extension remains outside the modeled envelope. Exact original walls and grade need native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The clock tower height, roof plan and rear bays are visual estimates. Interior spaces and individual clock dial inscriptions are omitted.",
+    "Includes the original front building and immediate connected wings only. Excludes the separate extension and the independent reflecting pool."
+  ],
+  "qaCameras": [
+    {
+      "name": "clock-tower-and-red-hip-roofs",
+      "position": [
+        74,
+        56,
+        102
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "arched-entry-and-clock",
+      "position": [
+        7,
+        5.1,
+        46
+      ],
+      "lookAt": [
+        0,
+        12,
+        12
+      ],
+      "fov": 47
+    },
+    {
+      "name": "halls-and-shaded-rear",
+      "position": [
+        -75,
+        55,
+        -86
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ec/ecp/balme_library/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.87
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.75
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.82
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#717872",
+        "name": "Set-back shaded openings",
+        "roughness": 0.65
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.66
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#717872",
+            "name": "Set-back shaded openings",
+            "roughness": 0.65
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#717872",
+            "name": "Set-back shaded openings",
+            "roughness": 0.65
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3050,
+    "vertices": 5818,
+    "materials": 5,
+    "bytes": 249284,
+    "sha256": "sha256:4a31ba88a588486529c6f2ded6aaf0cb7cd31e230aa938e9df3a1b6bfa8e2b1a"
+  }
+}

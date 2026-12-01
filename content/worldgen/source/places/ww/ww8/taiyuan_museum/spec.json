@@ -1,0 +1,310 @@
+{
+  "id": "taiyuan_museum",
+  "assetId": "molen.worldgen.structure.taiyuan_museum",
+  "title": "Taiyuan Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.5274,
+    "latitude": 37.80474
+  },
+  "visualBrief": [
+    "Five connected elliptical inverted cones of differing proportions",
+    "China-red and bronze ribbed wall panels",
+    "Broad low platform and entry link between halls two and three"
+  ],
+  "sourceFacts": {
+    "heightMeters": 27.5,
+    "heightEstimated": true,
+    "pavilionCount": 5,
+    "floorAreaSquareMeters": 64400,
+    "buildingAreaSquareMeters": 52740
+  },
+  "actualBounds": {
+    "min": [
+      -117,
+      0,
+      -37.79999923706055
+    ],
+    "max": [
+      117,
+      27.5,
+      49.72999954223633
+    ]
+  },
+  "size": [
+    234,
+    27.5,
+    87.52999877929688
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://paper.people.com.cn/hwbwap/html/2024-11/19/content_26091482.htm",
+    "https://collection.sina.cn/yejie/2017-01-16/detail-ifxzqnim4493541.d.html?vt=4",
+    "https://beijing.gradgroup.com/m/solution-2.html",
+    "https://www.theworldofchinese.com/2022/07/the-ugly-truth-chinas-weird-buildings-have-their-roots-in-education/",
+    "https://mapcarta.com/W422861196"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      112.5274,
+      37.80474
+    ],
+    "heading": 1.684,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W422861196",
+    "note": "The north-to-south pavilion order is reported from built conditions. The river-facing plaza lies east of the museum. The closely aligned Changfeng buildings give an approximate local +Z east-northeast, pending the native vectors and approach centerline."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/ww8/taiyuan_museum/models/museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "red": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "metallic": 0.23,
+        "roughness": 0.68
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_copper",
+        "metallic": 0.34,
+        "roughness": 0.69
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.89
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.18,
+        "roughness": 0.45
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "red": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.68
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "metallic": 0.34,
+            "roughness": 0.69
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.45
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "red": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.68
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "metallic": 0.34,
+            "roughness": 0.69
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.45
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "red": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.68
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "metallic": 0.34,
+            "roughness": 0.69
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.45
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Visible dimensions and roof detail are inferred from credited built views. The published floor area is not a facade-height measurement.",
+    "Courtyard paths, exact approach orientation, podium step and canal clearance await native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza-and-five-volumes",
+      "position": [
+        145,
+        63,
+        184
+      ],
+      "lookAt": [
+        -4,
+        10,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "roof-and-pavilion-order",
+      "position": [
+        -126,
+        123,
+        -166
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "entry-between-two-halls",
+      "position": [
+        22,
+        9,
+        56
+      ],
+      "lookAt": [
+        20,
+        11,
+        10
+      ],
+      "fov": 67
+    },
+    {
+      "name": "taper-and-bronze-ribs",
+      "position": [
+        118,
+        21,
+        51
+      ],
+      "lookAt": [
+        70,
+        11,
+        -3
+      ],
+      "fov": 59
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9452,
+    "vertices": 18296,
+    "materials": 5,
+    "bytes": 775284,
+    "sha256": "sha256:190af61b1e59dd79af6324aea6d644ba4f35a97b8f8769b1fba8a14f7e5f1385"
+  }
+}

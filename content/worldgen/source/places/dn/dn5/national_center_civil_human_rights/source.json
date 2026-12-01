@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_center_civil_human_rights",
+  "kind": "static-structure",
+  "title": "National Center for Civil and Human Rights",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_center_civil_human_rights",
+        "output": "assets/places/dn/dn5/national_center_civil_human_rights/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:022d651e86077452eb105549ca0b1f335613c259e4313985b802ca818e9e04f8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/civil-human-rights-center.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

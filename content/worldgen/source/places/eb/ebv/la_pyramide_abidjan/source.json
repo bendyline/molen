@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_pyramide_abidjan",
+  "kind": "static-structure",
+  "title": "La Pyramide",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_pyramide_abidjan",
+        "output": "assets/places/eb/ebv/la_pyramide_abidjan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bc84461301d08c2d865a3078bd37b3ac4ab46a4b7d74af14d49086975307a66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/la-pyramide.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

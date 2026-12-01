@@ -1,0 +1,312 @@
+{
+  "id": "chongqing_science_technology_museum",
+  "assetId": "molen.worldgen.structure.chongqing_science_technology_museum",
+  "title": "Chongqing Science and Technology Museum",
+  "wikidataId": "Q17038935",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.573933,
+    "latitude": 29.573466
+  },
+  "visualBrief": "A crystalline blue-glass and pale stone science museum. Two distinct sloping fan wings meet behind a recessed stepped forecourt, with layered pale stone facing outward.",
+  "sourceFacts": {
+    "heightMeters": 57,
+    "publishedLowPointMeters": 24,
+    "publishedGrossAreaSquareMeters": 48300,
+    "publishedSiteSquareMeters": 24700,
+    "openingYear": 2009
+  },
+  "actualBounds": {
+    "min": [
+      -104,
+      0,
+      -75
+    ],
+    "max": [
+      104,
+      57.06978988647461,
+      70
+    ]
+  },
+  "size": [
+    208,
+    57.06978988647461,
+    145
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach from Grand Theater station",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://english.cq.gov.cn/aboutchongqing/culture/ScienceandTechnologyMuseums/202606/t20260613_15751595.html",
+    "https://www.cqkjg.cn/web/column/col5000337.html",
+    "https://www.cqjb.gov.cn/zwxx_190/zjjb/yjjb/zjjb_jbwl/202311/t20231121_12586382.html",
+    "https://www.gmbarchitects.com/projects/chongqing-science-and-technology-museum/",
+    "https://zh.wikipedia.org/wiki/%E9%87%8D%E5%BA%86%E7%A7%91%E6%8A%80%E9%A6%86",
+    "https://mapcarta.com/fr/N11250893805",
+    "https://www.haoliday.com/en/explore/chongqing/p/chongqing-science-museum",
+    "https://whc.unesco.org/en/list/912/maps/",
+    "https://whc.unesco.org/en/list/1248/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.573933,
+      29.573466
+    ],
+    "heading": -0.187446147207051,
+    "groundModelY": 0,
+    "source": "https://zh.wikipedia.org/wiki/%E9%87%8D%E5%BA%86%E7%A7%91%E6%8A%80%E9%A6%86",
+    "note": "The Chinese encyclopedia locates the museum at 106.573933 east and 29.573466 north, close to a second WGS84 listing. OSM relation 9817953 and Q17038935 establish its identity. The station step plaza and museum entrance 6 establish the southward sign, approximately 191 degrees compass from the museum to the Grand Theater station approach."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wm/wm7/chongqing_science_technology_museum/models/science-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.16
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.64,
+        "metallic": 0.19
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.27,
+        "metallic": 0.22
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.16
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.19
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.22
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.16
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.19
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.22
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.16
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.19
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The visible envelope follows the municipal dimensions and built photography. Roof planes, zone outlines and the size of each terrace are exterior estimates.",
+    "Interiors and the broader public parks and streets beyond the forecourt are outside the recipe.",
+    "The sign follows the public station approach. Native footprint, actual door azimuth and near-building grade remain unverified."
+  ],
+  "qaCameras": [
+    {
+      "name": "station-entry",
+      "position": [
+        137,
+        87,
+        207
+      ],
+      "lookAt": [
+        0,
+        23,
+        -9
+      ],
+      "fov": 53
+    },
+    {
+      "name": "open-fan-roofs",
+      "position": [
+        -71,
+        201,
+        152
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "river-facing-stone",
+      "position": [
+        -170,
+        90,
+        -181
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "stepped-forecourt",
+      "position": [
+        17,
+        6.5,
+        76
+      ],
+      "lookAt": [
+        0,
+        12,
+        -11
+      ],
+      "fov": 67
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 18452,
+    "vertices": 46116,
+    "materials": 5,
+    "bytes": 1884836,
+    "sha256": "sha256:dee209f1443fca0ac5873192e815e24fb8aa476aafe9e516f0a0a69c2f6f9399"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "hangzhou_international_expo_center",
+  "assetId": "molen.worldgen.structure.hangzhou_international_expo_center",
+  "title": "Hangzhou International Expo Center (2016 complex)",
+  "category": "convention_center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.23442,
+    "latitude": 30.23179
+  },
+  "visualBrief": "2016 exhibition complex with a sweeping silver roof, two oval skylights, raised garden terraces and a prolonged glazed frontage.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z points toward the convention approach roughly southwest."
+  },
+  "sourceFacts": {
+    "opened": 2016,
+    "compoundGrossSquareMeters": 850000
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.ehangzhou.gov.cn/2020-04/08/c_242897.htm",
+    "https://mapcarta.com/W582242842",
+    "https://hxss.com.cn/en/caseshow/2565.html",
+    "https://www.iros25.org/templates/iros2025/doc/HIEC-IntroBrochure.pdf#page=1",
+    "https://articles.unesco.org/sites/default/files/medias/fichiers/2025/04/The%205th%20WCBR%20Practical%20Information.pdf#page=2",
+    "https://mapcarta.com/W582090764",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.23442,
+      30.23179
+    ],
+    "heading": -0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/582090764",
+    "sourceDocument": "site-reference.json",
+    "note": "Two named building ways about 96 m apart identify the original complex together with the operator’s 353 Benjing Avenue address. The anchor is their average. A mapped bus stop supports the approximate southwest approach. The native outline must distinguish the original complex from the separately built neighboring Expo Phase 2 and more distant Grand Convention Center."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wtm/hangzhou_international_expo_center/models/expo-garden-roof.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.36,
+            "roughness": 0.55
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.26,
+            "roughness": 0.56
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "grove": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.96
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "expo blue-gray low-e glazing",
+            "slot": "window",
+            "metallic": 0.18,
+            "roughness": 0.28
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "long-expo-frontage",
+      "position": [
+        215,
+        86,
+        244
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "front-bays",
+      "position": [
+        59,
+        7,
+        131
+      ],
+      "lookAt": [
+        0,
+        22,
+        20
+      ],
+      "fov": 61
+    },
+    {
+      "name": "roof-garden-and-skylights",
+      "position": [
+        -121,
+        188,
+        -149
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    364,
+    42.935546875,
+    209
+  ],
+  "actualBounds": {
+    "min": [
+      -181,
+      0,
+      -104
+    ],
+    "max": [
+      183,
+      42.935546875,
+      105
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7458,
+    "vertices": 15012,
+    "materials": 5,
+    "bytes": 633160,
+    "sha256": "sha256:0f24429dc5cb36439764891ca4bca4fd48d3528d6a02b39a37117bf0a30875a3"
+  }
+}

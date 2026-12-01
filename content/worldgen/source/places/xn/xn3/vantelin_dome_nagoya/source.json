@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vantelin_dome_nagoya",
+  "kind": "static-structure",
+  "title": "Vantelin Dome Nagoya",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vantelin_dome_nagoya",
+        "output": "assets/places/xn/xn3/vantelin_dome_nagoya/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a49b23c378cbc813207627aef1d2269187d395b98869a819f1f86324c2f5f0a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/vantelin-dome.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

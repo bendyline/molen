@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tianjin_binhai_art_museum",
+  "kind": "static-structure",
+  "title": "Tianjin Binhai Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tianjin_binhai_art_museum",
+        "output": "assets/places/ww/wwg/tianjin_binhai_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fea03bdb02c72c02838a5d722baeb162626a7d8f102b1231b8d71c77a00e098b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/binhai-art-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

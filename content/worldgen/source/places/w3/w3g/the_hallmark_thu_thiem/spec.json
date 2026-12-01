@@ -1,0 +1,310 @@
+{
+  "id": "the_hallmark_thu_thiem",
+  "assetId": "molen.worldgen.structure.the_hallmark_thu_thiem",
+  "title": "The Hallmark",
+  "category": "office",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.71143,
+    "latitude": 10.77789
+  },
+  "visualBrief": "A pale blue-green glass slab with dense vertical stainless framing, a multi-storey glazed base, deep arrival canopy and slight podium terrace.",
+  "sourceFacts": {
+    "heightMeters": 120,
+    "aboveGroundFloors": 30,
+    "typicalFloorAreaSquareMeters": [
+      1600,
+      2300
+    ]
+  },
+  "actualBounds": {
+    "min": [
+      -28.200000762939453,
+      0,
+      -26.700000762939453
+    ],
+    "max": [
+      28.200000762939453,
+      120,
+      31.399999618530273
+    ]
+  },
+  "size": [
+    56.400001525878906,
+    120,
+    58.10000038146973
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://thehallmark.vn/lien-he/",
+    "https://thehallmark.vn/the-hallmark-creates-a-high-end-office-highlight-in-thu-thiem-en/",
+    "https://saigonoffice.com.vn/en/an-khanh-ward/the-hallmark-building.html",
+    "https://www.savills.com.vn/services/leasing/office/ho-chi-minh/the-hallmark.aspx",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Ho_Chi_Minh_City",
+    "https://the-mett.com/cat-service/location/",
+    "https://vietcetera.com/en/the-hallmark-office-building-to-open-in-thu-thiem-new-urban-area"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.71143,
+      10.77789
+    ],
+    "heading": -0.47,
+    "groundModelY": 0,
+    "source": "https://thehallmark.vn/lien-he/",
+    "note": "The two independent Hallmark-specific map views and the 15 Trần Bạch Đằng address support an approximate Tower A position. The lobby axis toward the street is a provisional south-southwest visualization."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w3/w3g/the_hallmark_thu_thiem/models/hallmark.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.3,
+        "roughness": 0.25
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless",
+        "metallic": 0.39,
+        "roughness": 0.43
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.82
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.3,
+            "roughness": 0.25
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.39,
+            "roughness": 0.43
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.82
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.3,
+            "roughness": 0.25
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.39,
+            "roughness": 0.43
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.82
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.3,
+            "roughness": 0.25
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.39,
+            "roughness": 0.43
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.82
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 120 m roof elevation is approximate. Published floor counts and area control the reconstructed envelope.",
+    "This asset models The Hallmark, Tower A of the office group. The METT, The Crest and nearby residential towers belong to separate buildings.",
+    "Named map embeds provide only approximate locations and the signed entry direction is provisional. Exact native footprint, pose and grade are pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "street-quarter",
+      "position": [
+        105,
+        81,
+        204
+      ],
+      "lookAt": [
+        0,
+        58,
+        1
+      ],
+      "fov": 38
+    },
+    {
+      "name": "back-quarter",
+      "position": [
+        -122,
+        82,
+        -191
+      ],
+      "lookAt": [
+        0,
+        57,
+        0
+      ],
+      "fov": 39
+    },
+    {
+      "name": "glazed-entry",
+      "position": [
+        27,
+        6,
+        67
+      ],
+      "lookAt": [
+        0,
+        11,
+        14
+      ],
+      "fov": 49
+    },
+    {
+      "name": "vertical-grid",
+      "position": [
+        76,
+        94,
+        101
+      ],
+      "lookAt": [
+        0,
+        76,
+        0
+      ],
+      "fov": 40
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2788,
+    "vertices": 5328,
+    "materials": 5,
+    "bytes": 228484,
+    "sha256": "sha256:42661442abe31d74a4fb2d47c36034b1d9110ddc05d0aca03b9fb6c8b1772d75"
+  }
+}

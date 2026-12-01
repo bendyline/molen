@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chengdu_tianfu_art_museum",
+  "kind": "static-structure",
+  "title": "Chengdu Tianfu Art Museum",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chengdu_tianfu_art_museum",
+        "output": "assets/places/wm/wm3/chengdu_tianfu_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:570f5924a93a48c5bbaf7128f50b000c44b61c2694fa751129b5f8aa016cb086"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

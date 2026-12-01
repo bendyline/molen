@@ -1,0 +1,214 @@
+{
+  "id": "frost_museum_of_science_miami",
+  "assetId": "molen.worldgen.structure.frost_museum_of_science_miami",
+  "title": "Phillip and Patricia Frost Museum of Science",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -80.18774,
+    "latitude": 25.7853
+  },
+  "visualBrief": "A white planetarium sphere and raised droplet-shaped aquarium sit in an outdoor courtyard between the faceted north and west wings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces south toward the park. Local -Z faces the bridged north wing, with the aquarium to the east of the planetarium.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Grimshaw",
+    "completed": 2017,
+    "approximateFloorAreaSquareFeet": 250000,
+    "planetariumDiameterFeet": 67,
+    "concreteShellSections": 32,
+    "aquariumTankPublishedWidthFeet": 100,
+    "aquariumCapacityGallons": 500000,
+    "aquariumOculusDiameterFeet": 31,
+    "upperFloorRelativeFootingHeightMeters": 3.7084
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://grimshaw.global/projects/culture-and-exhibition/phillip-and-patricia-frost-museum-of-science/",
+    "https://www.frostscience.org/about-the-building/engineering/",
+    "https://www.frostscience.org/wp-content/uploads/2024/10/Museum-Map-Web-QR.pdf#page=1",
+    "https://www.frostscience.org/frost-sciencehome-explore-the-museum/",
+    "https://www.miami.gov/files/assets/public/document-resources/pdf-docs/capital-improvements/pedestrian-baywalk-and-bikeway-under-i-395-presentation-6.16.22.pdf#page=6",
+    "https://mapcarta.com/W319426548",
+    "https://whc.unesco.org/en/list/76/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -80.18774,
+      25.7853
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W319426548",
+    "sourceDocument": "site-reference.json",
+    "note": "The downtown museum uses OSM W319426548. The current museum’s independent engineering record and city site plan locate it west and south of PAMM, with west and north wings bordering the open plaza. The placement uses a nominal south heading. Native geometry should resolve the individual wings and approach levels."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dh/dhw/frost_museum_of_science_miami/models/frost-science.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "white": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0.02
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.51,
+            "metallic": 0.16
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.12
+          },
+          "water": {
+            "localRef": "palette:#d7f7ff",
+            "slot": "window",
+            "roughness": 0.29,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the museum’s four buildings, their immediate plaza and circulation. Surrounding museums, artworks and highway context are separate.",
+    "The 67-foot sphere and relative first-floor height follow published controls. The individual roof, exterior aquarium shape, shade sail, glazing and paths are visual approximations."
+  ],
+  "qaCameras": [
+    {
+      "name": "museum-park",
+      "position": [
+        49,
+        38,
+        88
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "planetarium-and-courtyard",
+      "position": [
+        -27,
+        5.4,
+        52
+      ],
+      "lookAt": [
+        -4,
+        13,
+        0
+      ],
+      "fov": 64
+    },
+    {
+      "name": "aquarium-and-open-circulation",
+      "position": [
+        78,
+        15,
+        41
+      ],
+      "lookAt": [
+        17,
+        16,
+        -1
+      ],
+      "fov": 55
+    },
+    {
+      "name": "four-building-plan",
+      "position": [
+        35,
+        93,
+        49
+      ],
+      "lookAt": [
+        0,
+        11,
+        -2
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    110.57000350952148,
+    29.780000686645508,
+    72.33846282958984
+  ],
+  "actualBounds": {
+    "min": [
+      -51.7400016784668,
+      0,
+      -36.810001373291016
+    ],
+    "max": [
+      58.83000183105469,
+      29.780000686645508,
+      35.52846145629883
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6176,
+    "vertices": 14758,
+    "materials": 6,
+    "bytes": 609040,
+    "sha256": "sha256:c1def003a5da7c8dd62a3e5cea1a5e2435839602ef11eea17ba35b9f2e479e89"
+  }
+}

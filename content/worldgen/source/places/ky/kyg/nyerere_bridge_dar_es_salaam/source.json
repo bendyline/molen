@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nyerere_bridge_dar_es_salaam",
+  "kind": "static-structure",
+  "title": "Mwalimu Nyerere Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nyerere_bridge_dar_es_salaam",
+        "output": "assets/places/ky/kyg/nyerere_bridge_dar_es_salaam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5831c454fe1a854d6070730d9c454d85cff12449976746e1ea0624b57d583374"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/kurasini-twin-stays.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

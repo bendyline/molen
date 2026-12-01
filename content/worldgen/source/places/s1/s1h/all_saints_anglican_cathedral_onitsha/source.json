@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.all_saints_anglican_cathedral_onitsha",
+  "kind": "static-structure",
+  "title": "All Saints Anglican Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.all_saints_anglican_cathedral_onitsha",
+        "output": "assets/places/s1/s1h/all_saints_anglican_cathedral_onitsha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b31cce31fc93377810944a9b0ccb5e0b9a232ce6fb601a7dcfe31563d8a7e144"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/all-saints-cathedral.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

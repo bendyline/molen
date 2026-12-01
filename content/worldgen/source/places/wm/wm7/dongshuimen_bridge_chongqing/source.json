@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dongshuimen_bridge_chongqing",
+  "kind": "static-structure",
+  "title": "Dongshuimen Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dongshuimen_bridge_chongqing",
+        "output": "assets/places/wm/wm7/dongshuimen_bridge_chongqing/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:444c654e0c58ced829156b967f0ebbf8a7ef27b9613fe1f90ab3c66ba51607be"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/dongshuimen.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

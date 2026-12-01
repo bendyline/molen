@@ -1,0 +1,313 @@
+{
+  "id": "smesco_indonesia_building",
+  "assetId": "molen.worldgen.structure.smesco_indonesia_building",
+  "title": "SMESCO Indonesia Exhibition Hall",
+  "wikidataId": "Q66003871",
+  "category": "exhibition hall",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.835578,
+    "latitude": -6.24182
+  },
+  "visualBrief": "A shallow pale geodesic shell over a broad arched blue curtain wall, round podium and road-facing columned entrance.",
+  "sourceFacts": {
+    "heightMeters": 31,
+    "roofWidthMeters": 57,
+    "roofDepthMeters": 46,
+    "conventionHallSquareMetersPublished": 1797,
+    "conventionCeilingMetersPublished": 15,
+    "lowerExhibitionHallSquareMetersPublished": 1408
+  },
+  "actualBounds": {
+    "min": [
+      -30.899999618530273,
+      0,
+      -29.100000381469727
+    ],
+    "max": [
+      30.899999618530273,
+      31,
+      36
+    ]
+  },
+  "size": [
+    61.79999923706055,
+    31,
+    65.10000038146973
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on venue floor plans, dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for curved roof panels and glazing bays.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://mddb.apec.org/Documents/2019/SMEWG/WKSP1/19_smewg_wksp_007.pdf#page=8",
+    "https://kop.go.id/uploads/laporan/1727019332_Buku_7_Reformasi_BLU_LPDB-KUMKM_dan_SMESCO_Modal_Lancar__Jualan_Gencar.pdf#page=125",
+    "https://commons.wikimedia.org/wiki/File:SMESCO_Gatot_Subroto_(Juni_2024).png",
+    "https://alexandra.bridestory.com/raw/upload/assets/smesco-event-fact-sheet_0k-X_dAR0-d2.pdf#page=4",
+    "https://alexandra.bridestory.com/raw/upload/assets/smesco-event-fact-sheet_0k-X_dAR0-d2.pdf#page=21",
+    "https://www.wikidata.org/wiki/Q66003871",
+    "https://id.near-place.com/brp-smesco-nareswara-ballroom-gedung-smeco-convention-hall-jl-gatot-subroto-kav-94-rt11rw3-pancoran-rt11rw3-pancoran",
+    "https://www.waze.com/live-map/directions/id/daerah-khusus-ibukota-jakarta/exhibition-hall-smesco-indonesia?to=place.ChIJu99X_MPzaS4R7CcIH_qnEe4",
+    "https://whc.unesco.org/en/statesparties/id/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.835578,
+      -6.24182
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://id.near-place.com/brp-smesco-nareswara-ballroom-gedung-smeco-convention-hall-jl-gatot-subroto-kav-94-rt11rw3-pancoran-rt11rw3-pancoran",
+    "note": "The APEC and Indonesian ministry photos put the dome west of the office tower along the public Gatot Subroto frontage. The dated 2024 photograph records its camera position northeast of the hall. Local +Z faces the road approximately north, so the draft heading is pi radians."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qq/qqg/smesco_indonesia_building/models/smesco.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.73,
+        "metallic": 0.16
+      },
+      "lattice": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.2
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "ground": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.21,
+        "metallic": 0.21
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.16
+          },
+          "lattice": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.2
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.21,
+            "metallic": 0.21
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.16
+          },
+          "lattice": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.2
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.21,
+            "metallic": 0.21
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.16
+          },
+          "lattice": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.2
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.21,
+            "metallic": 0.21
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior spans and apex height are estimated from the dome geometry, the venue's area and inside clear heights, and the built photographs.",
+    "The model covers the domed hall and its immediate podium entry. The independently identifiable office tower and campus circulation remain outside the recipe.",
+    "The convention venue point is provisional. The exact shell centre, rotated alignment and foundation clearances require native map data."
+  ],
+  "qaCameras": [
+    {
+      "name": "gatot-subroto-approach",
+      "position": [
+        -42,
+        24,
+        68
+      ],
+      "lookAt": [
+        0,
+        12,
+        2
+      ],
+      "fov": 45
+    },
+    {
+      "name": "roof-shell",
+      "position": [
+        45,
+        75,
+        -49
+      ],
+      "lookAt": [
+        0,
+        13,
+        -2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "blue-glazed-arch",
+      "position": [
+        3,
+        11,
+        77
+      ],
+      "lookAt": [
+        0,
+        13,
+        3
+      ],
+      "fov": 46
+    },
+    {
+      "name": "front-colonnade",
+      "position": [
+        17,
+        5,
+        43
+      ],
+      "lookAt": [
+        1,
+        8,
+        22
+      ],
+      "fov": 62
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14724,
+    "vertices": 31560,
+    "materials": 5,
+    "bytes": 1316104,
+    "sha256": "sha256:35591bba911c50ff3fe5733ab64e8bd23c9bcf684dfe5923af1e79be55713322"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kinshasa_financial_center",
+  "kind": "static-structure",
+  "title": "Kinshasa Financial Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kinshasa_financial_center",
+        "output": "assets/places/kr/kr4/kinshasa_financial_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6b3be305403c38392f24a58107ce3216cf9faf4a7e52eb2dfbc7f273480c1573"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/financial-center.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

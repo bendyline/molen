@@ -1,0 +1,312 @@
+{
+  "id": "jatiya_sangsad_bhaban",
+  "assetId": "molen.worldgen.structure.jatiya_sangsad_bhaban",
+  "title": "Jatiya Sangsad Bhaban (National Assembly Building)",
+  "wikidataId": "Q497536",
+  "category": "legislature",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 90.378439,
+    "latitude": 23.762474
+  },
+  "visualBrief": "Nine monumental concrete blocks surround a tall octagonal chamber. Circular, triangular and rectangular openings are set deeply into the peripheral façades, which are traced by thin horizontal marble bands.",
+  "sourceFacts": {
+    "heightMeters": 47.244,
+    "centralBlockFeet": 155,
+    "peripheralBlockFeet": 112,
+    "peripheralBlockCount": 8,
+    "formalOpening": 1982,
+    "awardRecordCompletion": 1983
+  },
+  "actualBounds": {
+    "min": [
+      -57.29999923706055,
+      0,
+      -70.5
+    ],
+    "max": [
+      56.900001525878906,
+      47.27399826049805,
+      84.80000305175781
+    ]
+  },
+  "size": [
+    114.20000076293945,
+    47.27399826049805,
+    155.3000030517578
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.parliament.gov.bd/uploads/publication/202109071104Parliament_Brochure_10.pdf#page=2",
+    "https://the.akdn/da/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/national-assembly-building",
+    "https://www.archdaily.com/83071/ad-classics-national-assembly-building-of-bangladesh-louis-kahn",
+    "https://brown.lunaimaging.com/luna/servlet/detail/LUNAIMAGINGIIIFSALADTUA~1~1~224574~224574%3ADistant-context-view-of-approach--t",
+    "https://imp-art.org/articles/national-assembly-dhaka/",
+    "https://www.re-thinkingthefuture.com/case-studies/a2433-national-parliament-house-dhaka-bangladesh-by-louis-kahn-one-of-the-largest-legislative-complexes/",
+    "https://www.beautifulbangladesh.gov.bd/frontend/assets/pdf/IABs_List_of_Modern_Heritage_Sites_123837360278634060.pdf#page=4",
+    "https://www.openstreetmap.org/way/24448328"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      90.378439,
+      23.762474
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/24448328",
+    "note": "The Institute of Architects Bangladesh publishes the main assembly coordinate. The documented South Plaza fixes the approximately south-facing ceremonial +Z axis. +X points east."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wh/wh0/jatiya_sangsad_bhaban/models/assembly.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "marble": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "metallic": 0,
+        "roughness": 0.56
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.79
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.1,
+        "roughness": 0.63
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "metallic": 0,
+            "roughness": 0.56
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.79
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.63
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "metallic": 0,
+            "roughness": 0.56
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.79
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.63
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "metallic": 0,
+            "roughness": 0.56
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.79
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.63
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Assembly and peripheral block heights follow the parliamentary brochure. Plan offsets, void sizes, roof margins and steps are reconstructed from credited views.",
+    "Geometry covers the main assembly and immediate steps. The artificial lake, broader site, separate offices, flags, interiors and landscaping belong to context.",
+    "The Institute coordinate and signed South Plaza direction guide the draft. Local terrain and polygon fit are pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-ceremonial",
+      "position": [
+        71,
+        61,
+        177
+      ],
+      "lookAt": [
+        0,
+        18,
+        4
+      ],
+      "fov": 43
+    },
+    {
+      "name": "octagonal-plan",
+      "position": [
+        128,
+        126,
+        -133
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "west-openings",
+      "position": [
+        -101,
+        17,
+        46
+      ],
+      "lookAt": [
+        -22,
+        18,
+        5
+      ],
+      "fov": 48
+    },
+    {
+      "name": "north-approach",
+      "position": [
+        -84,
+        48,
+        -146
+      ],
+      "lookAt": [
+        0,
+        19,
+        -2
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3964,
+    "vertices": 7772,
+    "materials": 5,
+    "bytes": 330612,
+    "sha256": "sha256:5f2c075cdfeb642585bac2499dbc9dd4ecb95c5df3b71ee488df1e7ffb7b7362"
+  }
+}

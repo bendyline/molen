@@ -1,0 +1,178 @@
+{
+  "id": "guangzhou_circle",
+  "assetId": "molen.worldgen.structure.guangzhou_circle",
+  "title": "Guangzhou Circle",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.25361,
+    "latitude": 23.0525
+  },
+  "visualBrief": "Paired bronze-gold circular facades, a 48 m through-opening, stepped orthogonal floor blocks and a glazed low podium.",
+  "size": [
+    137,
+    138.0810089111328,
+    63.63999938964844
+  ],
+  "actualBounds": {
+    "min": [
+      -68.5,
+      0,
+      -30
+    ],
+    "max": [
+      68.5,
+      138.0810089111328,
+      33.63999938964844
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the river in the preview frame",
+    "origin": "Ground level at the center of the tower"
+  },
+  "sourceFacts": {
+    "heightMeters": 138,
+    "openingDiameterMeters": 48,
+    "floors": 33,
+    "completionYear": 2013
+  },
+  "referencePages": [
+    "https://architectures.jidipi.com/j00062164/en/guangzhou-circle",
+    "https://www.metalocus.es/en/news/doughnut-guanghzou",
+    "https://commons.wikimedia.org/wiki/File:Guangzhou_Circle_3.jpg",
+    "https://en.wikipedia.org/wiki/Guangzhou_Circle",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      113.25361,
+      23.0525
+    ],
+    "groundModelY": 0,
+    "note": "Approximate reference coordinate. Native heading, footprint and terrain fit await review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/ws0/guangzhou_circle/models/guangzhou-circle.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.39,
+            "metallic": 0.32
+          },
+          "bronze": {
+            "slot": "window",
+            "localRef": "palette:#fffefd",
+            "roughness": 0.26,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29,
+            "metallic": 0.2
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Overall height and aperture diameter follow the architect. Depth, panel layout, entrance canopy and tier profiles are simplified from the published sections and views.",
+    "Exterior only. Interior floors, surrounding roads and grounds, signs and corporate marks are omitted."
+  ],
+  "qaCameras": [
+    {
+      "name": "riverfront",
+      "position": [
+        112,
+        107,
+        257
+      ],
+      "lookAt": [
+        0,
+        69,
+        0
+      ],
+      "fov": 36
+    },
+    {
+      "name": "side-cantilevers",
+      "position": [
+        205,
+        103,
+        -118
+      ],
+      "lookAt": [
+        0,
+        68,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "entry",
+      "position": [
+        17,
+        2.4,
+        70
+      ],
+      "lookAt": [
+        0,
+        14,
+        25
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4592,
+    "vertices": 9184,
+    "materials": 5,
+    "bytes": 388828,
+    "sha256": "sha256:772e3784dc1cb08197fbb4259ffbe8d58d767c1da6de7667f0da077321462485"
+  }
+}

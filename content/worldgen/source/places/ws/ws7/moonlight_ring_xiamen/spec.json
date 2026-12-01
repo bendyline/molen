@@ -1,0 +1,193 @@
+{
+  "id": "moonlight_ring_xiamen",
+  "assetId": "molen.worldgen.structure.moonlight_ring_xiamen",
+  "title": "Moonlight Ring, Xiamen Garden Expo Park",
+  "category": "monument",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "visualBrief": "Upright thick aquamarine glass annulus with steel panel seams and an opening over the water.",
+  "size": [
+    36.014400482177734,
+    37.65000009536743,
+    4.199999809265137
+  ],
+  "actualBounds": {
+    "min": [
+      -18,
+      -5.650000095367432,
+      -2.0999999046325684
+    ],
+    "max": [
+      18.014400482177734,
+      32,
+      2.0999999046325684
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal south toward the lookout on Education Island",
+    "origin": "Center of the annulus at the model’s nominal waterplane"
+  },
+  "sourceFacts": [
+    "Jimei Daily gives 36 m outside diameter, about 32 m above water and a tempered laminated glass outer skin over steel. Local technical description gives 22 m inside diameter.",
+    "Dated reporting and photos document the outdoor light display and the ring’s location approximately 66 m north of the Education Island platform."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://xm.fjsen.com/2020-11/11/content_30537814.htm",
+    "https://xm.bendibao.com/tour/20221123/79456.shtm",
+    "https://news.xmnn.cn/xmxw/202407/t20240703_202403.html",
+    "https://www.fjdaily.com/app/content/2023-02/13/content_1772851.html",
+    "https://mapcarta.com/W1071037843",
+    "https://whc.unesco.org/en/list/1541/maps/",
+    "https://whc.unesco.org/en/list/1113/maps/"
+  ],
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Ring depth, panel pattern and submerged bracing are visualization estimates. Lighting design is represented as static daylight glass only.",
+    "No land, lookout, city backdrop, pavilion, causeway or park fixture is modeled. Native water, exact offshore center and model-facing angle have no survey control."
+  ],
+  "qaCameras": [
+    {
+      "name": "ring-across-xinglin-bay",
+      "position": [
+        31,
+        26,
+        73
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "glass-seams-and-inner-arch",
+      "position": [
+        24,
+        9,
+        49
+      ],
+      "lookAt": [
+        0,
+        15.7,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "depth-and-covered-base",
+      "position": [
+        -40,
+        25,
+        -50
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/ws7/moonlight_ring_xiamen/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#7da49d",
+        "name": "Laminated aquamarine display glass",
+        "roughness": 0.39,
+        "metallic": 0.12
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.25
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#7da49d",
+            "name": "Laminated aquamarine display glass",
+            "roughness": 0.39,
+            "metallic": 0.12
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#7da49d",
+            "name": "Laminated aquamarine display glass",
+            "roughness": 0.39,
+            "metallic": 0.12
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8652,
+    "vertices": 17304,
+    "materials": 3,
+    "bytes": 729124,
+    "sha256": "sha256:650fec4505ecd5d5ec701d50b6eef3e5be9067f06cd6f597d81970f16dd33b47"
+  }
+}

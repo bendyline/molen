@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fondazione_feltrinelli_milan",
+  "kind": "static-structure",
+  "title": "Fondazione Giangiacomo Feltrinelli",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fondazione_feltrinelli_milan",
+        "output": "assets/places/u0/u0n/fondazione_feltrinelli_milan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:383af136570c490eec431f129bfc586acf96f5da04bc482787502355e25f2ae7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

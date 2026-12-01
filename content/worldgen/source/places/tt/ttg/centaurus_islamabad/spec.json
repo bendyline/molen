@@ -1,0 +1,192 @@
+{
+  "id": "centaurus_islamabad",
+  "assetId": "molen.worldgen.structure.centaurus_islamabad",
+  "title": "The Centaurus",
+  "category": "mixed-use skyscrapers",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.04987,
+    "latitude": 33.70789
+  },
+  "visualBrief": "Three curving blue-glass towers with slender white edge fins above a broad undulating retail podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +X runs northeast from Tower 1 to Tower 3. Local +Z faces southeast toward the Jinnah Avenue side."
+  },
+  "sourceFacts": {
+    "builtTowerCount": 3,
+    "architecturalHeightMeters": 110
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.hka.studio/selected-projects/the-centaurus",
+    "https://www.privatisation.gov.pk/SiteImage/Misc/files/CENTAURUS.pdf#page=5",
+    "https://www.astralconstructors.com/movenpick-hotel-islamabad-cp",
+    "https://mapcarta.com/W472380420",
+    "https://mapcarta.com/W472383522",
+    "https://mapcarta.com/W472383521",
+    "https://mapcarta.com/W472383520",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Islamabad",
+    "https://mapcarta.com/W472380415",
+    "https://whc.unesco.org/en/list/139/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      73.04987,
+      33.70789
+    ],
+    "heading": 0.566,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/472380415",
+    "sourceDocument": "site-reference.json",
+    "note": "Two same-center mall records and separately named tower footprints establish the landmark. The local tower positions use the map centers of ways 472380420, 472383522 and 472383521. The straight line from Tower 1 to Tower 3 sets the signed x-axis. The unbuilt concept hotel tower is excluded. Native outline and grade remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/ttg/centaurus_islamabad/models/curved-blue-towers-and-retail-podium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.39,
+            "roughness": 0.57
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.52,
+            "roughness": 0.55
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Centaurus pale-blue curtain walls",
+            "slot": "window",
+            "metallic": 0.4,
+            "roughness": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "three-curved-glass-towers",
+      "position": [
+        137,
+        88,
+        143
+      ],
+      "lookAt": [
+        -12,
+        47,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "sweeping-jinnah-podium",
+      "position": [
+        30,
+        8,
+        86
+      ],
+      "lookAt": [
+        -8,
+        19,
+        10
+      ],
+      "fov": 57
+    },
+    {
+      "name": "tower-arrangement-from-above",
+      "position": [
+        -124,
+        155,
+        -147
+      ],
+      "lookAt": [
+        -10,
+        48,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    166.60000610351562,
+    110,
+    90.21000289916992
+  ],
+  "actualBounds": {
+    "min": [
+      -96.80000305175781,
+      0,
+      -40.400001525878906
+    ],
+    "max": [
+      69.80000305175781,
+      110,
+      49.810001373291016
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 15732,
+    "vertices": 31756,
+    "materials": 5,
+    "bytes": 1335256,
+    "sha256": "sha256:cc4868604b6d704bfd79baace6726eb15759ea0a6ad0e9d9316136d87d3ff884"
+  }
+}

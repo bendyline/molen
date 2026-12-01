@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lyallpur_museum",
+  "kind": "static-structure",
+  "title": "Lyallpur Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lyallpur_museum",
+        "output": "assets/places/tt/tte/lyallpur_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3ba87aef9174e7f047f8cf14d15c009d9705c5e4fe1914f7bb20c8c4cb1371ef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/brick-wings-and-arched-entry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

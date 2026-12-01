@@ -1,0 +1,215 @@
+{
+  "id": "cidade_das_artes_rio",
+  "assetId": "molen.worldgen.structure.cidade_das_artes_rio",
+  "title": "Cidade das Artes",
+  "category": "performing arts center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -43.3658,
+    "latitude": -22.99912
+  },
+  "visualBrief": "Curved performance halls, tilted concrete frames and a shaded open terrace between broad horizontal slabs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Named cultural building at proposed local plaza grade",
+    "note": "+Z approximately north toward the public approach."
+  },
+  "sourceFacts": {
+    "opened": 2013,
+    "terraceHeightMeters": 10,
+    "listedHeightMeters": 40,
+    "architect": "Christian de Portzamparc"
+  },
+  "referencePages": [
+    "https://www.andstudio.net/projects/cidade-das-artes",
+    "https://mapcarta.com/W165087587",
+    "https://siurblab.rio.rj.gov.br/armazenzinho/pages/Roteiros/data/Rotas-Cariocas-RIO-ARQUITETURA.pdf#page=10"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -43.3658,
+      -22.99912
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W165087587",
+    "note": "The OSM cultural center way fixes the draft location. The building is provisionally oriented toward the northern Avenida das Américas site approach. Precise roof footprint and entrance, water and terrain contact await the standard map and World Explorer."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior landmark envelope and selected reflection basins only. Exact hall shapes, balcony openings, interior seating, glazing details and plaza geometry are reconstructed or omitted.",
+    "Native connection from the avenue and site elevation require live review."
+  ],
+  "qaCameras": [
+    {
+      "name": "raised-public-terrace",
+      "position": [
+        88,
+        37,
+        145
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "main-steps-and-reflecting-pools",
+      "position": [
+        52,
+        8,
+        93
+      ],
+      "lookAt": [
+        -11,
+        12,
+        22
+      ],
+      "fov": 65
+    },
+    {
+      "name": "inclined-structure",
+      "position": [
+        -133,
+        23,
+        -104
+      ],
+      "lookAt": [
+        -27,
+        16,
+        -3
+      ],
+      "fov": 58
+    },
+    {
+      "name": "canopy-layout",
+      "position": [
+        92,
+        142,
+        145
+      ],
+      "lookAt": [
+        0,
+        10,
+        4
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/75/75c/cidade_das_artes_rio/models/raised-arts-terrace.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.6,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "grayRoof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.08
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.1
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.21
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    155,
+    41.895005226135254,
+    102.4310531616211
+  ],
+  "actualBounds": {
+    "min": [
+      -77,
+      -1.7150049209594727,
+      -38
+    ],
+    "max": [
+      78,
+      40.18000030517578,
+      64.4310531616211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1352,
+    "vertices": 2852,
+    "materials": 7,
+    "bytes": 122948,
+    "sha256": "sha256:b7eb0c4cab7d736bdc6cbf43f8e18b61f82efceac59f100ab0326067765145c6"
+  }
+}

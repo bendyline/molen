@@ -1,0 +1,144 @@
+{
+  "reviewedOn": "2026-12-01",
+  "app": "World Explorer native WebGL Human mode",
+  "status": "draft-review",
+  "asset": "molen.worldgen.structure.rogers_centre_toronto",
+  "sourceHash": "sha256:63c51618e3c751501bd9edd918c7afc6bb4c86cfa602cf04416bab7118ffd982",
+  "runtimeHash": "sha256:a97cad44e3cc620ffc23d7a98b85768b8cbba1856b1762d56ac19d10fd683983",
+  "frameHash": "sha256:50e0af6ae9835b64cb23c73c6257417410b1b3282461a3c1e6f2ea623de5a971",
+  "terrainMap": "toronto-rogers",
+  "terrainData": "Retained 77-node OSM way 7969701 and the original local Mapzen/USGS Terrarium tiles. The map extract is limited to a portion of downtown Toronto.",
+  "trialPlacement": {
+    "id": "toronto.rogers.centre",
+    "title": "Rogers Centre (SkyDome)",
+    "asset": "molen.worldgen.structure.rogers_centre_toronto",
+    "anchor": [
+      -79.38918181968084,
+      43.641610815660805
+    ],
+    "heading": -2.871188792578312,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "mapIdentity": {
+      "wikidata": "Q76318",
+      "names": [
+        "Rogers Centre",
+        "SkyDome"
+      ]
+    },
+    "replaceFootprint": true,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/7969701",
+    "elevation": 82.4,
+    "minLevel": 13
+  },
+  "nativeFrame": {
+    "modelOrigin": [
+      -6395365.559940113,
+      82.4,
+      -3915091.4491513623
+    ],
+    "lod": "district",
+    "drawn": true
+  },
+  "sampledContacts": [
+    {
+      "model": [
+        0,
+        0,
+        -100
+      ],
+      "sample": [
+        -6395338.847875671,
+        82.4,
+        -3914995.082841828
+      ],
+      "ground": 82.30348322684046,
+      "clearance": 0.09651677315954998
+    },
+    {
+      "model": [
+        0,
+        0,
+        94
+      ],
+      "sample": [
+        -6395390.669280687,
+        82.4,
+        -3915182.033482325
+      ],
+      "ground": 89.46475851532256,
+      "clearance": -7.064758515322552
+    },
+    {
+      "model": [
+        -95,
+        0,
+        0
+      ],
+      "sample": [
+        -6395274.011946055,
+        82.4,
+        -3915116.825612582
+      ],
+      "ground": 86.03674037443159,
+      "clearance": -3.6367403744315823
+    },
+    {
+      "model": [
+        95,
+        0,
+        0
+      ],
+      "sample": [
+        -6395457.10793417,
+        82.4,
+        -3915066.072690143
+      ],
+      "ground": 88.75741997549187,
+      "clearance": -6.357419975491865
+    },
+    {
+      "model": [
+        -50,
+        0,
+        -75
+      ],
+      "sample": [
+        -6395297.342737014,
+        82.4,
+        -3915032.5304514323
+      ],
+      "ground": 82.8503318765608,
+      "clearance": -0.45033187656079576
+    },
+    {
+      "model": [
+        68,
+        0,
+        -76
+      ],
+      "sample": [
+        -6395410.787861621,
+        82.4,
+        -3915000.046552296
+      ],
+      "ground": 83.52170430373451,
+      "clearance": -1.1217043037345036
+    }
+  ],
+  "findings": [
+    "A daylight native orbit draws the authored rounded bowl and moving roof after temporary footprint replacement.",
+    "The provisional 82.4 m origin seats the south control to within 0.10 m. The north and east controls sink several metres into local terrain, so the Front Street and rail-side concourses need separate grade review."
+  ],
+  "followUp": {
+    "reviewedOn": "2026-12-01",
+    "trialSourceHash": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4",
+    "trialRuntimeHash": "sha256:fba4083d0d51229f502ec27ab1d966853db13a79fbe1a51329701fdd9f4f8609",
+    "reportHash": "sha256:fb365b961bca1709bf5734209930d31acea8b1c6657cb731c08d52c28e71d661",
+    "findings": [
+      "The staged south footing is seated across nine controls. The north hotel sill is 0.165 m above the retained ground at its center.",
+      "A duplicate-looking strip remains visible at the south edge under the exact mask. Native coverage lacks complete approaches to the south frontage and elevated north gates. Confirm the strip source and gate approaches before placement activation."
+    ]
+  }
+}

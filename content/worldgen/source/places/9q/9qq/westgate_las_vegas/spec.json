@@ -1,0 +1,112 @@
+{
+  "id": "westgate_las_vegas",
+  "assetId": "molen.worldgen.structure.westgate_las_vegas",
+  "title": "Westgate Las Vegas Resort & Casino",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.15162,
+    "latitude": 36.13564
+  },
+  "visualBrief": "Three wings around one core · White slab edges and dense dark window grid · Sprawling low convention and casino base",
+  "size": [
+    242.3000030517578,
+    114,
+    207.4000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -127.9000015258789,
+      0,
+      -114.4000015258789
+    ],
+    "max": [
+      114.4000015258789,
+      114,
+      93
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://mapcarta.com/W134691921",
+    "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/faq/floor-count/",
+    "https://www.vegasmeansbusiness.com/listing/westgate-las-vegas-resort-%26-casino/30361/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.15162,
+      36.13564
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/westgate_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        29.595000457763668,
+        3,
+        136.61400054931642
+      ],
+      "lookAt": [
+        -6.75,
+        22,
+        -10.700000762939453
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1368,
+    "vertices": 2676,
+    "materials": 5,
+    "bytes": 115928,
+    "sha256": "sha256:d1d0e07b7d5a16de0cb6487ed913f2e61a5c36d82eab273e290fd8eb6b8c6105"
+  }
+}

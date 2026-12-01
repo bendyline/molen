@@ -1,0 +1,201 @@
+{
+  "id": "tokyo_big_sight_conference_tower",
+  "assetId": "molen.worldgen.structure.tokyo_big_sight_conference_tower",
+  "title": "Tokyo Big Sight Conference Tower",
+  "category": "conference-center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.793739,
+    "latitude": 35.630161
+  },
+  "visualBrief": "Four inverted titanium pyramids, wide gaps above paired glazed shafts, low entrance podium.",
+  "size": [
+    89,
+    58,
+    90.75
+  ],
+  "actualBounds": {
+    "min": [
+      -44.5,
+      0,
+      -41.25
+    ],
+    "max": [
+      44.5,
+      58,
+      49.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the entrance plaza",
+    "origin": "Ground under tower center"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 58,
+    "aboveGroundStories": 8,
+    "opened": 1996
+  },
+  "geometrySource": "Original deterministic construction from operator dimensions and exterior photographs.",
+  "materialMethod": "Shared stainless steel, painted metal, concrete and roof membrane with metric UVs. Local blue-grey glazing.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.bigsight.jp/english/organizer/facilities/conference/",
+    "https://www.bigsight.jp/english/visitor/company/business/management.html",
+    "https://www.axscom.jp/legacy/en/project/no01500/",
+    "https://www.gotokyo.org/en/spot/630/index.html",
+    "https://www.bigsight.jp/english/visitor/services/pdf/wheelchair_e_station.pdf",
+    "https://www.wikidata.org/wiki/Q1359125",
+    "https://whc.unesco.org/en/statesparties/jp/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      139.793739,
+      35.630161
+    ],
+    "heading": -2.75,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q1359125",
+    "note": "The venue point and the public approach diagram guide this draft. Map footprint fitting is pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn7/tokyo_big_sight_conference_tower/models/conference-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "shell": {
+            "slot": "wall",
+            "graph": "metal_stainless",
+            "roughness": 0.43,
+            "metallic": 0.52
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.52,
+            "metallic": 0.22
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "blue-grey curtain wall",
+            "roughness": 0.3,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The published 58 m roof height sets scale. The footprint, crown widths, courtyard details and stepped construction are approximate exterior reconstruction.",
+    "The tower and its immediate entrance podium are included. The exhibition halls, public art, logos and interiors are outside the model scope.",
+    "The place anchor and entrance heading are approximate. Placement needs review against standard Earth basemap footprints and live terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "entrance-plaza",
+      "position": [
+        25,
+        8,
+        130
+      ],
+      "lookAt": [
+        0,
+        27,
+        6
+      ],
+      "fov": 44
+    },
+    {
+      "name": "rear-approach",
+      "position": [
+        -102,
+        62,
+        -131
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "roof-separation",
+      "position": [
+        100,
+        158,
+        -119
+      ],
+      "lookAt": [
+        0,
+        24,
+        1
+      ],
+      "fov": 39
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7836,
+    "vertices": 15160,
+    "materials": 6,
+    "bytes": 643452,
+    "sha256": "sha256:cdfc5fa7ca8c28c2f88812019227b16d44504b200d1fa0da2b77a0609b8dac13"
+  }
+}

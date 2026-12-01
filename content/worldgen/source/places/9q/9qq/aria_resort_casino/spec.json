@@ -1,0 +1,118 @@
+{
+  "id": "aria_resort_casino",
+  "assetId": "molen.worldgen.structure.aria_resort_casino",
+  "title": "ARIA Resort & Casino",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1770583,
+    "latitude": 36.1078194
+  },
+  "visualBrief": "Two counterpoised curved wings · Unequal glass tower crests · Sweeping low lobby and porte-cochère",
+  "size": [
+    263.2764205932617,
+    183,
+    181.9000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -141.31561279296875,
+      0,
+      -100.4000015258789
+    ],
+    "max": [
+      121.96080780029297,
+      183,
+      81.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.archdaily.com/910977/aria-resort-and-casino-pelli-clarke-pelli-architects",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1770583,
+      36.1078194
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/aria_resort_casino/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 1.5,
+        "prune": true
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        47,
+        5,
+        138
+      ],
+      "lookAt": [
+        -12,
+        26,
+        28
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4076,
+    "vertices": 8112,
+    "materials": 5,
+    "bytes": 344132,
+    "sha256": "sha256:49772eb86f68d89cbf183f2961d080b520c79495c2512e7415b0fa642ab5c982"
+  }
+}

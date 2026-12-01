@@ -1,0 +1,195 @@
+{
+  "id": "national_speed_skating_oval_beijing",
+  "assetId": "molen.worldgen.structure.national_speed_skating_oval_beijing",
+  "title": "National Speed Skating Oval",
+  "category": "sports venue",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.37138,
+    "latitude": 40.01599
+  },
+  "visualBrief": "Low oval stadium with a curved blue glass envelope, 22 silver ribbons and a recessed cable-net saddle roof.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points south along the measured north–south roof axis, and the public west entrance is on the local −X side.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "publishedFacadeHeightMeters": 33.8,
+    "facadeRibbons": 22,
+    "northSouthEnvelopeMeters": 240,
+    "eastWestEnvelopeMeters": 174,
+    "roofCableSpansMeters": [
+      198,
+      124
+    ]
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://populous.com/showcases/national-speed-skating-oval",
+    "https://www.bsam.com.cn/newsInfo_294.html",
+    "https://www.csgpc.org/index.php/detail/24914.html",
+    "https://www.nsso.com.cn/en/travel_62.html",
+    "https://mapcarta.com/W899874039",
+    "https://whc.unesco.org/en/list/1714/maps"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      116.37138,
+      40.01599
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W899874039",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OpenStreetMap way provides the structure point. China’s surveying society documents a 240 m north–south by 174 m east–west facade envelope. Venue guidance identifies the western approach. The exact outline and approach elevations require a standard-map fit."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wx/wx4/national_speed_skating_oval_beijing/models/ice-ribbon.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.32,
+            "metallic": 0.14
+          },
+          "ribbon": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.47,
+            "metallic": 0.22
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The band paths, apron, glazing subdivisions and roof edge were interpreted from published stadium photographs. The master uses the documented 22 band count and the cable-net roof spans.",
+    "Interior track, public plaza furnishings and nighttime lighting are outside the scope of this exterior model."
+  ],
+  "qaCameras": [
+    {
+      "name": "southwest-overview",
+      "position": [
+        -179,
+        85,
+        185
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-ribbons",
+      "position": [
+        94,
+        263,
+        139
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west-entrance",
+      "position": [
+        -161,
+        9,
+        37
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 64
+    },
+    {
+      "name": "north-facade",
+      "position": [
+        -36,
+        32,
+        -201
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 66
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    174.33982849121094,
+    33.79999923706055,
+    240.7398681640625
+  ],
+  "actualBounds": {
+    "min": [
+      -87.16991424560547,
+      0,
+      -120.36993408203125
+    ],
+    "max": [
+      87.16991424560547,
+      33.79999923706055,
+      120.36993408203125
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7172,
+    "vertices": 14260,
+    "materials": 4,
+    "bytes": 602224,
+    "sha256": "sha256:1363e85b3975184dfe56ec8a3fb10d19dcdb6140db7535a596dc7786adc75cc5"
+  }
+}

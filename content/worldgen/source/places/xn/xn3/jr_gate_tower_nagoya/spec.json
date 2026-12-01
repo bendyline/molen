@@ -1,0 +1,198 @@
+{
+  "id": "jr_gate_tower_nagoya",
+  "assetId": "molen.worldgen.structure.jr_gate_tower_nagoya",
+  "title": "JR Gate Tower",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 136.88283,
+    "latitude": 35.17211
+  },
+  "visualBrief": "A tall western curtain-wall tower rises behind the eastern retail wing, with layered glass frontage and an elevated connector to the station complex.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces east toward Meieki-dori, approximately toward Dai-Nagoya Building. The station platforms and taller shaft are on local −Z.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 220,
+    "ctbuhArchitecturalHeightMeters": 211.1,
+    "eastWingHeightMeters": 90,
+    "eastWingFloors": 18,
+    "towerFloors": 46,
+    "skyStreetFloor": 15,
+    "areaSquareMeters": 260000,
+    "completion": "2017-02"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://global.jr-central.co.jp/en/company/data-book/_pdf/2025.pdf#page=15",
+    "https://www.city.nagoya.jp/kankyo/cmsfiles/contents/0000107/107564/53Mkeikakusyo.pdf#page=6",
+    "https://www.jstage.jst.go.jp/article/shasec/22/0/22_119/_pdf#page=1",
+    "https://www.skyscrapercenter.com/nagoya/jr-gate-tower/15221/",
+    "https://skyscrapers-and-urbandevelopment.com/page-258/page-1013/page-1015/page-3527/",
+    "https://www.lighting.co.jp/en/projects/jr-gate-tower/",
+    "https://mapcarta.com/W51080885",
+    "https://dainagoyabuilding.com/about/",
+    "https://whc.unesco.org/en/statesparties/jp/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      136.88283,
+      35.17211
+    ],
+    "heading": 1.48,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W51080885",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap W51080885 identifies the individual JR Gate Tower north of JR Central Towers. The published street views place the 90 m retail wing on Meieki-dori to the east and the tall shaft behind it to the west. The draft takes a nominal eastward orientation using the Dai-Nagoya Building frontage across Meieki-dori. Check the exact footprint angle, elevated south Link and ground grade."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn3/jr_gate_tower_nagoya/models/jr-gate-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.51,
+            "metallic": 0.2
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.33,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model includes the 2017 JR Gate Tower and its retail and station-side podium. JR Central Towers to the south and JP Tower to the north remain site context.",
+    "The roof reaches the design team’s maximum site height of 220 m. The primary crown ends at the CTBUH architectural height of 211.1 m. Floor lines, bridges, and plan dimensions are interpreted."
+  ],
+  "qaCameras": [
+    {
+      "name": "meieki-station-front",
+      "position": [
+        141,
+        126,
+        270
+      ],
+      "lookAt": [
+        0,
+        99,
+        -10
+      ],
+      "fov": 48
+    },
+    {
+      "name": "western-office-tower",
+      "position": [
+        -138,
+        105,
+        -248
+      ],
+      "lookAt": [
+        0,
+        98,
+        -8
+      ],
+      "fov": 48
+    },
+    {
+      "name": "podium-and-sky-street",
+      "position": [
+        -66,
+        15,
+        103
+      ],
+      "lookAt": [
+        0,
+        32,
+        7
+      ],
+      "fov": 61
+    },
+    {
+      "name": "roof-and-stacked-wings",
+      "position": [
+        134,
+        268,
+        166
+      ],
+      "lookAt": [
+        0,
+        100,
+        -8
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    101.29999923706055,
+    220,
+    107.70000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -52.20000076293945,
+      0,
+      -59.20000076293945
+    ],
+    "max": [
+      49.099998474121094,
+      220,
+      48.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10536,
+    "vertices": 21072,
+    "materials": 4,
+    "bytes": 887780,
+    "sha256": "sha256:18f1a3924b042a57542b2f0729649e9baf14a73399472cb2f668013ea07306e3"
+  }
+}

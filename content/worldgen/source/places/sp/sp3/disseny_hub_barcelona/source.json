@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.disseny_hub_barcelona",
+  "kind": "static-structure",
+  "title": "Disseny Hub Barcelona",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.disseny_hub_barcelona",
+        "output": "assets/places/sp/sp3/disseny_hub_barcelona/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a1e86194aeee0fc55eaaa209e82912d0d00e9496c1c84becd7eeea493433da3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/zinc-stapler.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

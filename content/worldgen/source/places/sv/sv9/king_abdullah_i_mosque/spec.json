@@ -1,0 +1,186 @@
+{
+  "id": "king_abdullah_i_mosque",
+  "assetId": "molen.worldgen.structure.king_abdullah_i_mosque",
+  "title": "King Abdullah I Mosque",
+  "category": "mosque",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.91284,
+    "latitude": 31.96112
+  },
+  "visualBrief": "Low octagonal limestone prayer hall with a patterned blue dome and two slender pale minarets.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces southeast toward the paved public approach across from the Coptic church."
+  },
+  "sourceFacts": {
+    "measuredDomeDiameterMeters": 35,
+    "mainMinaretCount": 2,
+    "completed": 1989
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.archnet.org/sites/18850?media_content_id=136356",
+    "https://international.visitjordan.com/Brochures/Amman%20map-English%20for%20Web.pdf#page=1",
+    "https://www.cbrl.ac.uk/wp-content/uploads/2021/03/Bulletin-2018-19.pdf#page=8",
+    "https://commons.wikimedia.org/wiki/File:King_Abdullah_I_Mosque_in_Amman.jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Abdullah_I_Mosque_(37).jpg",
+    "https://mapcarta.com/W333946090",
+    "https://whc.unesco.org/en/statesparties/jo/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      35.91284,
+      31.96112
+    ],
+    "heading": 1,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/333946090",
+    "sourceDocument": "site-reference.json",
+    "note": "The named building polygon is the mosque. Two geotagged public approach photographs place their cameras southeast of the mapped hall. Their rays inform the draft front. The neighboring Coptic Orthodox church and ancillary grounds have separate identities."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/sv9/king_abdullah_i_mosque/models/blue-dome-abdali-mosque.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "masonry": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.29,
+            "roughness": 0.54
+          },
+          "tiles": {
+            "localRef": "palette:#ffffff",
+            "name": "blue and cream architectural mosaic",
+            "slot": "roof",
+            "metallic": 0.1,
+            "roughness": 0.59
+          },
+          "openings": {
+            "localRef": "palette:#ffffff",
+            "name": "deep shaded entrances",
+            "slot": "window",
+            "metallic": 0.05,
+            "roughness": 0.6
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "blue-mosaic-dome",
+      "position": [
+        78,
+        47,
+        104
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "public-approach",
+      "position": [
+        -29,
+        10,
+        69
+      ],
+      "lookAt": [
+        0,
+        19,
+        6
+      ],
+      "fov": 53
+    },
+    {
+      "name": "octagonal-prayer-hall",
+      "position": [
+        -79,
+        68,
+        -89
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    72.4000015258789,
+    40.20000076293945,
+    64.5
+  ],
+  "actualBounds": {
+    "min": [
+      -36.20000076293945,
+      0,
+      -27.5
+    ],
+    "max": [
+      36.20000076293945,
+      40.20000076293945,
+      37
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6554,
+    "vertices": 13162,
+    "materials": 5,
+    "bytes": 555620,
+    "sha256": "sha256:90d060a60b0e9944f3f2182affb4de872c250680765dd180921ff42c6500ed91"
+  }
+}

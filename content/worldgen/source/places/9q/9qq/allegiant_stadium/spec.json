@@ -1,0 +1,102 @@
+{
+  "id": "allegiant_stadium",
+  "assetId": "molen.worldgen.structure.allegiant_stadium",
+  "title": "Allegiant Stadium",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.18389,
+    "latitude": 36.09056
+  },
+  "visualBrief": "Low graphite ovoid shell · Pale translucent roof crown · North lanai glazing and silver side ribbons",
+  "size": [
+    259.0455017089844,
+    69,
+    300.09495544433594
+  ],
+  "actualBounds": {
+    "min": [
+      -129.55850219726562,
+      0,
+      -149.59495544433594
+    ],
+    "max": [
+      129.48699951171875,
+      69,
+      150.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/Allegiant_Stadium",
+    "https://www.lvstadiumauthority.com/docs/2020/09/17/6d-Allegiant%20Stadium%20by%20the%20Numbers.pdf",
+    "https://www.rios.com/projects/allegiant-stadium/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.18389,
+      36.09056
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/allegiant_stadium/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        38.82107391357422,
+        3,
+        197.1281903076172
+      ],
+      "lookAt": [
+        -0.0357513427734375,
+        22,
+        0.45252227783203125
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1428,
+    "vertices": 3408,
+    "materials": 3,
+    "bytes": 142100,
+    "sha256": "sha256:cc90d48a2b5edf98ed9a00192ef57471a29ceb8dd68187aed09bdf38f271d0ac"
+  }
+}

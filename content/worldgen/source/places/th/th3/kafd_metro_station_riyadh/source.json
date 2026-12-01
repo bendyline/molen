@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kafd_metro_station_riyadh",
+  "kind": "static-structure",
+  "title": "King Abdullah Financial District Metro Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kafd_metro_station_riyadh",
+        "output": "assets/places/th/th3/kafd_metro_station_riyadh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c41534126a882be18a0aaec66c300e60b49f28b92664f3a57290e2615d5e28c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

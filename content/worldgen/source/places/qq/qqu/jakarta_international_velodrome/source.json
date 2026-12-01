@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jakarta_international_velodrome",
+  "kind": "static-structure",
+  "title": "Jakarta International Velodrome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jakarta_international_velodrome",
+        "output": "assets/places/qq/qqu/jakarta_international_velodrome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f42c06881b3598e5c7d2eae7f56dc4c5904a32ff0ae7affb4e9c8541e0da98d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/velodrome.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

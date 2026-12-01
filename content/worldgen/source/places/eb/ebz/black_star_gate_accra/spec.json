@@ -1,0 +1,207 @@
+{
+  "id": "black_star_gate_accra",
+  "assetId": "molen.worldgen.structure.black_star_gate_accra",
+  "title": "Black Star Gate",
+  "category": "monument",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.19286,
+    "latitude": 5.549
+  },
+  "visualBrief": "Pale warm three-opening rectangular portal with a large black star, shaped attic, shallow paved podium and framed supports.",
+  "size": [
+    24.299999237060547,
+    12.28999999165535,
+    8.889999866485596
+  ],
+  "actualBounds": {
+    "min": [
+      -12.149999618530273,
+      -0.28999999165534973,
+      -4.449999809265137
+    ],
+    "max": [
+      12.149999618530273,
+      12,
+      4.440000057220459
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the ceremonial plaza and the separate southern Independence Arch",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Archnet describes four piers defining three rectangular openings, the central opening wider than the side openings, a solid attic and a five-pointed black star.",
+    "Local 2026 history and site records give an approximate 12 m height. The familiar front façade is photographed from the plaza side."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.archnet.org/sites/5629",
+    "https://accraposts.com/black-star-gate-history/",
+    "https://commons.wikimedia.org/wiki/File:Black_Star_Gate_(21712600269).jpg",
+    "https://mapcarta.com/W169866126",
+    "https://mapcarta.com/W169866122",
+    "https://whc.unesco.org/en/list/034/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -0.19286,
+      5.549
+    ],
+    "heading": 0.175898,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W169866126",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The mapped Black Star Gate sits in the northern roundabout, on a draft south-southeast ceremonial axis toward the separate Independence Arch. Exact facade normal and grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Width, stair profile, metalwork and exact current colors are visual estimates.",
+    "Includes only the northern roundabout gate, its supports and the immediately attached low stairs. Excludes the taller southern Independence Arch, Liberation Day Monument and roads."
+  ],
+  "qaCameras": [
+    {
+      "name": "three-portals-and-star",
+      "position": [
+        21,
+        17,
+        30
+      ],
+      "lookAt": [
+        0,
+        4.9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "star-and-openings",
+      "position": [
+        3,
+        5.3,
+        24
+      ],
+      "lookAt": [
+        0,
+        6,
+        0.5
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-portal-and-plinth",
+      "position": [
+        -21,
+        12,
+        -25
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/eb/ebz/black_star_gate_accra/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.84
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.84
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63,
+        "metallic": 0.16
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.16
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.16
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2516,
+    "vertices": 5052,
+    "materials": 3,
+    "bytes": 214488,
+    "sha256": "sha256:0d07e255904aa88f643743006dff2904bc8f59a8d3f919403fd280ef607aeebe"
+  }
+}

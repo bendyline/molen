@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suramadu_bridge",
+  "kind": "static-structure",
+  "title": "Suramadu Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suramadu_bridge",
+        "output": "assets/places/qw/qw8/suramadu_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:89b6269b1b96aef6de4969135d1bf42908eee5ab1571707405e227fd58c5f752"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/madura-strait-crossing.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.michael_s_van_leesten_memorial_bridge",
+  "kind": "static-structure",
+  "title": "Michael S. Van Leesten Memorial Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.michael_s_van_leesten_memorial_bridge",
+        "output": "assets/places/dr/drm/michael_s_van_leesten_memorial_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb445e954a1af401d9f158423b7bd89167f1f5e88e36d6c6efc7e8f03f2343a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/van-leesten.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

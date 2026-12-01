@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maharashtra_cricket_association_stadium",
+  "kind": "static-structure",
+  "title": "Maharashtra Cricket Association Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maharashtra_cricket_association_stadium",
+        "output": "assets/places/te/tek/maharashtra_cricket_association_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0f13647a50e8efb37cf6d5563be1c830566fdb0e5bb3451dd075a6ca1cb3026f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/cricket.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

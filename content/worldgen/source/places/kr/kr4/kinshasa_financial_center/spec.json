@@ -1,0 +1,331 @@
+{
+  "id": "kinshasa_financial_center",
+  "assetId": "molen.worldgen.structure.kinshasa_financial_center",
+  "title": "Kinshasa Financial Center",
+  "category": "office",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.28021,
+    "latitude": -4.30933
+  },
+  "visualBrief": "Two closely spaced blue glass ministry towers with pale vertical framing flank a low connecting glazed atrium and broad plaza. Lower office wings sit beside the pair.",
+  "sourceFacts": {
+    "heightMeters": 82,
+    "heightBasis": "Model estimate from published tower storeys and photos",
+    "documentedOfficeTowerCount": 2,
+    "completed": 2023
+  },
+  "actualBounds": {
+    "min": [
+      -59,
+      0,
+      -39
+    ],
+    "max": [
+      59,
+      82,
+      39
+    ]
+  },
+  "size": [
+    118,
+    82,
+    78
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.tabanlioglu.com/project/kinshasa-congress-finance-center/",
+    "https://finances.gouv.cd/",
+    "https://www.radiookapi.net/2023/09/16/actualite/economie/le-centre-financier-de-kinshasa-sera-inaugure-le-2-decembre",
+    "https://www.trtafrika.com/english/article/16373163",
+    "https://www.openstreetmap.org/way/1225422631",
+    "https://www.presidence.cd/actualiteune-detail/actualite/le_president_felix_tshisekedi_satisfait_des_avancees_des_travaux_de_construction_du_centre_financier_de_kinshasa"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      15.28021,
+      -4.30933
+    ],
+    "heading": 0.5196237584401373,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1225422631",
+    "note": "The named Financial Center parcel provides the draft origin. The architect locates the twin office towers opposite the courthouse; the mapped courthouse defines approximate southeast-facing +Z."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kr/kr4/kinshasa_financial_center/models/financial-center.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.31,
+        "roughness": 0.27
+      },
+      "fin": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.28,
+        "roughness": 0.44
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.81
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.82
+      },
+      "water": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.11,
+        "roughness": 0.43
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.31,
+            "roughness": 0.27
+          },
+          "fin": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.44
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "water": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.11,
+            "roughness": 0.43
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.31,
+            "roughness": 0.27
+          },
+          "fin": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.44
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "water": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.11,
+            "roughness": 0.43
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.31,
+            "roughness": 0.27
+          },
+          "fin": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.44
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "water": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.11,
+            "roughness": 0.43
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The architect identifies two office buildings with more than 15 storeys and two low five-storey blocks. Absolute heights, roof changes, fenestration and plaza dimensions are reconstructed.",
+    "This bundle covers the Financial Center front structures. It excludes the separate Congress Center, distant hotel and auditoriums, and neighboring courthouse.",
+    "The draft uses the named land-use parcel and courthouse locator. True building centers, axes, terrain and in-world fit are unverified."
+  ],
+  "qaCameras": [
+    {
+      "name": "courthouse-approach",
+      "position": [
+        84,
+        65,
+        156
+      ],
+      "lookAt": [
+        0,
+        38,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "twin-finance-towers",
+      "position": [
+        -108,
+        87,
+        -154
+      ],
+      "lookAt": [
+        0,
+        35,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "pool-and-atrium",
+      "position": [
+        46,
+        12,
+        90
+      ],
+      "lookAt": [
+        0,
+        11,
+        16
+      ],
+      "fov": 51
+    },
+    {
+      "name": "screened-roofs",
+      "position": [
+        66,
+        103,
+        105
+      ],
+      "lookAt": [
+        0,
+        68,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3744,
+    "vertices": 6888,
+    "materials": 6,
+    "bytes": 296428,
+    "sha256": "sha256:6b3be305403c38392f24a58107ce3216cf9faf4a7e52eb2dfbc7f273480c1573"
+  }
+}

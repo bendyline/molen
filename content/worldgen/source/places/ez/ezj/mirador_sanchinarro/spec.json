@@ -1,0 +1,331 @@
+{
+  "id": "mirador_sanchinarro",
+  "assetId": "molen.worldgen.structure.mirador_sanchinarro",
+  "title": "Mirador Building",
+  "wikidataId": "Q4176912",
+  "category": "landmark",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.65487,
+    "latitude": 40.4876
+  },
+  "visualBrief": "An irregular group of dark, cream and light gray apartment clusters around a large open sky plaza and red exterior circulation.",
+  "sourceFacts": {
+    "heightMeters": 63.4,
+    "skyPlazaBaseMeters": 36.85,
+    "approximateSkyPlazaAreaSquareMeters": 580,
+    "architectPortalHeightMeters": 40
+  },
+  "actualBounds": {
+    "min": [
+      -24.600000381469727,
+      0,
+      -10.550000190734863
+    ],
+    "max": [
+      25.100000381469727,
+      63.400001525878906,
+      11.149999618530273
+    ]
+  },
+  "size": [
+    49.70000076293945,
+    63.400001525878906,
+    21.699999809265137
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the southeast circulation facade",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.mvrdv.com/projects/135/mirador",
+    "https://www.mvrdv.nl/media/uploads/book_-_mirador_elevation%281%29.jpg",
+    "https://blancalleo.com/es/edificio-mirador-4/",
+    "https://www.hortacoslada.com/projects/sanchinarro-mirador-building/",
+    "https://www.esmadrid.com/en/tourist-information/mirador-building",
+    "https://mapcarta.com/W890595914",
+    "https://whc.unesco.org/en/list/1618/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -3.65487,
+      40.4876
+    ],
+    "heading": 0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W890595914",
+    "note": "The anchor is the published position of mapped apartment way 890595914. The architect's labeled southeast elevation signs the broad red-circulation facade and its openings. The 135 degree bearing is a quadrant estimate pending way-vertex measurement."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ez/ezj/mirador_sanchinarro/models/mirador-building.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "ceramic": {
+        "slot": "wall",
+        "graph": "tile_ceramic",
+        "roughness": 0.79,
+        "metallic": 0
+      },
+      "red": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71,
+        "metallic": 0.13
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.12
+      },
+      "plant": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 1,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "ceramic": {
+            "slot": "wall",
+            "graph": "tile_ceramic",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.13
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.12
+          },
+          "plant": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "ceramic": {
+            "slot": "wall",
+            "graph": "tile_ceramic",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.13
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.12
+          },
+          "plant": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "ceramic": {
+            "slot": "wall",
+            "graph": "tile_ceramic",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.13
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.12
+          },
+          "plant": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The gallery opening is through the whole exterior. Apartment openings, roof terraces, exposed red circulation routing and local grade are photo-scaled."
+  ],
+  "qaCameras": [
+    {
+      "name": "southeast-sky-plaza",
+      "position": [
+        77,
+        61,
+        111
+      ],
+      "lookAt": [
+        0,
+        31,
+        1
+      ],
+      "fov": 43
+    },
+    {
+      "name": "opposite-apartment-patches",
+      "position": [
+        -74,
+        60,
+        -105
+      ],
+      "lookAt": [
+        0,
+        31,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "lift-path-and-sky-plaza",
+      "position": [
+        16,
+        11,
+        65
+      ],
+      "lookAt": [
+        -1,
+        37,
+        -2
+      ],
+      "fov": 59
+    },
+    {
+      "name": "narrow-end-and-roof",
+      "position": [
+        112,
+        98,
+        -32
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 21912,
+    "vertices": 43824,
+    "materials": 6,
+    "bytes": 1844236,
+    "sha256": "sha256:29b524ea4ba8b15f44be97f9bfca0544f90da372d6212fbf563efbdef62565bd"
+  }
+}

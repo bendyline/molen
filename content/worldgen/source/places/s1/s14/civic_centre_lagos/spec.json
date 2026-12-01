@@ -1,0 +1,240 @@
+{
+  "id": "civic_centre_lagos",
+  "assetId": "molen.worldgen.structure.civic_centre_lagos",
+  "title": "The Civic Centre",
+  "category": "convention_center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.43087,
+    "latitude": 6.44013
+  },
+  "visualBrief": "The low waterfront event hall rises through outward-projecting levels, long slanted side fins and an open three-chord roof truss.",
+  "size": [
+    71,
+    37.57509994506836,
+    52.10000038146973
+  ],
+  "actualBounds": {
+    "min": [
+      -35.5,
+      0,
+      -24.700000762939453
+    ],
+    "max": [
+      35.5,
+      37.57509994506836,
+      27.399999618530273
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the waterfront frontage",
+    "front": "+Z toward Cowrie Creek, approximately north-northeast",
+    "origin": "Ground below the convention center footprint midpoint"
+  },
+  "sourceFacts": {
+    "completedYear": 2006,
+    "architect": "James Cubitt Architects Nigeria",
+    "publishedDevelopmentAreaSquareMeters": 2190,
+    "form": "inverted ziggurat with sloping fins and flying triple-layer truss"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/0037476b-09c5-4028-bc42-740fd2c1bb44/content#page=69",
+    "https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/0037476b-09c5-4028-bc42-740fd2c1bb44/content#page=70",
+    "https://www.theciviccentre.com/contact-us",
+    "https://www.structurecity.com/project/civic-centre-lagos-1672656546",
+    "https://mapcarta.com/W591832836",
+    "https://whc.unesco.org/en/statesparties/ng/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      3.43087,
+      6.44013
+    ],
+    "heading": 2.86,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W591832836",
+    "featureId": "way/591832836",
+    "note": "Mapped convention hall point at Ozumba Mbadiwe Avenue, with the square waterfront facade oriented approximately toward Cowrie Creek. The adjacent Civic Towers office building is a distinct asset. Creek-facing azimuth, dock edge, cutout and grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Level extents, ramp positions, fin count and several structural proportions are original visual estimates from section and photographs.",
+    "The envelope represents the convention and events pavilion. Civic Towers, boats, logos and the lagoon itself are outside the model.",
+    "Standard-viewer terrain tile 15/16696/15796 is absent from the local cache. Exact dock contact remains pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "lagoon-front",
+      "position": [
+        4,
+        6,
+        81
+      ],
+      "lookAt": [
+        0,
+        14,
+        5
+      ],
+      "fov": 43
+    },
+    {
+      "name": "fin-profile",
+      "position": [
+        75,
+        10,
+        21
+      ],
+      "lookAt": [
+        3,
+        15,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "triple-arch",
+      "position": [
+        47,
+        56,
+        -59
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s14/civic_centre_lagos/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "fin": {
+        "slot": "wall",
+        "graph": "concrete_boardformed",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.14
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#759399",
+        "name": "lagoon-facing glazed strips",
+        "roughness": 0.3,
+        "metallic": 0.15
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "fin": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.14
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#759399",
+            "name": "lagoon-facing glazed strips",
+            "roughness": 0.3,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2200,
+    "vertices": 4904,
+    "materials": 6,
+    "bytes": 206624,
+    "sha256": "sha256:371ae796fc2af1b6908f249fa2872cd09e218166dd5bae8540984b42888ee3f6"
+  }
+}

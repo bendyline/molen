@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.virgilio_barco_library_bogota",
+  "kind": "static-structure",
+  "title": "Virgilio Barco Library",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.virgilio_barco_library_bogota",
+        "output": "assets/places/d2/d2g/virgilio_barco_library_bogota/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7134cc0799ac1e79b8bb87910c62926c031a05c38e8116f594d0a5d2b247df85"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

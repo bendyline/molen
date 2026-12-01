@@ -1,0 +1,276 @@
+{
+  "id": "high_museum_of_art_atlanta",
+  "assetId": "molen.worldgen.structure.high_museum_of_art_atlanta",
+  "title": "High Museum of Art, Stent Family Wing",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.38585,
+    "latitude": 33.78955
+  },
+  "visualBrief": "Richard Meier's original white panel-clad museum, curved atrium and diagonal pedestrian ramp toward Peachtree Street.",
+  "sourceFacts": {
+    "heightMeters": 24.6,
+    "publishedAtriumHeightFeet": 67,
+    "openedYear": 1983,
+    "originalBuildingSquareFeet": 135000
+  },
+  "actualBounds": {
+    "min": [
+      -30.5,
+      0,
+      -29.799999237060547
+    ],
+    "max": [
+      28.299999237060547,
+      24.600000381469727,
+      53.39316940307617
+    ]
+  },
+  "size": [
+    58.79999923706055,
+    24.600000381469727,
+    83.19316864013672
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Peachtree Street approach and ramp",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://meierarchitects.us/project/high-museum-of-art",
+    "https://high.org/about-us/",
+    "https://www.georgiaencyclopedia.org/articles/arts-culture/modern-and-postmodern-architecture-overview/",
+    "https://architecture-history.org/architects/architects/MEIER/OBJ/1980-1983%2CHigh%20Museum%20of%20Art%2C%20Atlanta%2C%20USA.html",
+    "https://mapcarta.com/W28961738",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -84.38585,
+      33.78955
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W28961738",
+    "note": "The published mapped High Museum way is the initial reference point. The architect describes the original ramp reaching toward Peachtree Street on the east. A due-east approximation signs +Z; exact Stent-only polygon and ramp endpoint remain to be confirmed."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dn/dn5/high_museum_of_art_atlanta/models/high-museum-stent.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "panel": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71,
+        "metallic": 0.16
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.33,
+        "metallic": 0.12
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33,
+            "metallic": 0.12
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33,
+            "metallic": 0.12
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The atrium height is published. Exact exterior block sizes, grading and approach geometry are photo estimates. The Stent Family Wing is represented without the rest of the Woodruff campus or Piano expansion."
+  ],
+  "qaCameras": [
+    {
+      "name": "peachtree-ramp-and-white-curve",
+      "position": [
+        57,
+        48,
+        108
+      ],
+      "lookAt": [
+        1,
+        11,
+        12
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-of-the-original-wing",
+      "position": [
+        -66,
+        101,
+        -51
+      ],
+      "lookAt": [
+        0,
+        9,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "ramp-and-curved-atrium-glazing",
+      "position": [
+        18,
+        5.5,
+        64
+      ],
+      "lookAt": [
+        2,
+        13,
+        21
+      ],
+      "fov": 66
+    },
+    {
+      "name": "west-gallery-grid",
+      "position": [
+        -74,
+        31,
+        13
+      ],
+      "lookAt": [
+        -1,
+        13,
+        3
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4448,
+    "vertices": 8844,
+    "materials": 4,
+    "bytes": 374564,
+    "sha256": "sha256:0b30256dfec0bc21080b888d5fc9357641621e6c5800abd17d987722c52be4f7"
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "reviewedOn": "2026-12-01",
+  "app": "World Explorer native WebGL Human mode",
+  "status": "approved-preview",
+  "sourceHash": "sha256:eef7e16f190a2e8f57c66377390590e7f90b8c3609025d60546d5ca14707dc66",
+  "runtimeHash": "sha256:38608ff5a0d6b748f19f90c4593df34ade30207ee65e29097213348a40ebb024",
+  "siteAnchor": [
+    135.49142427742484,
+    34.692301403180515
+  ],
+  "heading": 0.4918091759762444,
+  "footprintFeature": "way/1094761290",
+  "placementHash": "sha256:38099efcddb854ab600614382d70a0a6fa3289b360bd61cc759be42d3bb4e4de",
+  "terrain": {
+    "mapSource": "https://build.protomaps.com/20261118.pmtiles",
+    "mapLicense": "ODbL-1.0",
+    "retainedPackage": "examples/world-explorer/public/terrain/kyoto",
+    "archives": [
+      {
+        "path": "world.pmtiles",
+        "sha256": "sha256:b22f48d808321085ce9e111aae349041faa673fe3992369e93ae215c9fb2d4be"
+      },
+      {
+        "path": "elevation.pmtiles",
+        "sha256": "sha256:dee30ce7cd5c97cc710cd25dc80ccc87aadbd83b14503613f24ca2e9ba7974cc"
+      }
+    ],
+    "exactMapTile": {
+      "z": 15,
+      "x": 28716,
+      "y": 13013,
+      "hash": "sha256:225fa4aabeb390e5a90df483223b20b4397af74ac766cf43907791ab81f3cd25"
+    },
+    "elevationTiles": [
+      {
+        "z": 14,
+        "x": 14358,
+        "y": 6506,
+        "hash": "sha256:e1925f615068bcc8743f859cf53420877e539adea1da327ee9c05d6b7a89df60"
+      }
+    ],
+    "elevationProvider": "Retained Mapzen/USGS Terrarium converted to the Kyoto package elevation range",
+    "coverage": "The locally cached Kyoto native package draws the full museum block, public routes and surrounding streets. Values close to zero reflect the package datum and its published coastal height policy."
+  },
+  "siteControls": {
+    "boundedTerrainCapModelYMeters": 0.49,
+    "firstFloorModelYMeters": 0.52,
+    "secondFloorApproximateYMeters": 4.25,
+    "terrainSamples": "Runtime native probes report original streamed elevation. The cap is verified by visible clearance under the first-floor entrance and stairs in normal WebGL rendering.",
+    "mappedBridgeSegments": 35184894515130,
+    "unrelatedRoadRecordsPreserved": 39,
+    "minimumFarHintDistanceMeters": 131.70188829322075,
+    "adjacentBuildingOverlapSquareMeters": 0
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "hash": "sha256:139a281a358958232c4d19d73778c1e087e6947843584f36df3b721cb2d3f7c5",
+      "triangles": 568
+    },
+    {
+      "name": "district",
+      "hash": "sha256:1c0934af8cf4013a61a894946c01af8103f86416c3ab0ed3017723634c00ff5b",
+      "triangles": 2596
+    },
+    {
+      "name": "street",
+      "hash": "sha256:c5165e065a539d7dadf5635c2f3c67a05cb0e5fb7120e092656b83b2b4a1bbd7",
+      "triangles": 4162
+    },
+    {
+      "name": "closeup",
+      "hash": "sha256:c5165e065a539d7dadf5635c2f3c67a05cb0e5fb7120e092656b83b2b4a1bbd7",
+      "triangles": 4162
+    }
+  ],
+  "baseline": {
+    "frameHash": "sha256:4ade493fd2041110a5b1cd710653d29c87fc248aa43d995cda83869baa46d16c",
+    "southwestNativeTerrain": 3.7077092062581465
+  },
+  "views": [
+    {
+      "name": "local-join-south",
+      "hash": "sha256:30fd3f1908ba19589a62ab7317d43755a356b9d97739472781b7a50f60fb2b8a",
+      "level": "district",
+      "drawn": true,
+      "modelOriginElevation": 0,
+      "sampledNativeHeights": [
+        {
+          "model": [
+            -29,
+            0.52,
+            30
+          ],
+          "sample": [
+            12401406.237181982,
+            0.52,
+            -3389271.5599521617
+          ],
+          "ground": 3.7630338667957663,
+          "clearance": -3.2430338667957663
+        },
+        {
+          "model": [
+            -8,
+            0.52,
+            30
+          ],
+          "sample": [
+            12401424.748261353,
+            0.52,
+            -3389281.476601824
+          ],
+          "ground": 2.106888783404268,
+          "clearance": -1.5868887834042682
+        },
+        {
+          "model": [
+            -3.8,
+            0.52,
+            32.43
+          ],
+          "sample": [
+            12401429.597975258,
+            0.52,
+            -3389281.31793543
+          ],
+          "ground": 1.6755608209556783,
+          "clearance": -1.1555608209556782
+        },
+        {
+          "model": [
+            3.8,
+            0.52,
+            29
+          ],
+          "sample": [
+            12401434.677503588,
+            0.52,
+            -3389287.930294462
+          ],
+          "ground": 0.2628694760663302,
+          "clearance": 0.2571305239336698
+        },
+        {
+          "model": [
+            7.5,
+            0.52,
+            32.5
+          ],
+          "sample": [
+            12401439.59175442,
+            0.52,
+            -3389286.592333793
+          ],
+          "ground": 0.08909349385922581,
+          "clearance": 0.4309065061407742
+        },
+        {
+          "model": [
+            8,
+            0.52,
+            34
+          ],
+          "sample": [
+            12401440.740826523,
+            0.52,
+            -3389285.5062245447
+          ],
+          "ground": 0.1483050757486939,
+          "clearance": 0.3716949242513061
+        },
+        {
+          "model": [
+            -29,
+            4.25,
+            31.5
+          ],
+          "sample": [
+            12401406.945514102,
+            4.25,
+            -3389270.237732207
+          ],
+          "ground": 3.8437739830779107,
+          "clearance": 0.40622601692208926
+        },
+        {
+          "model": [
+            -3.09,
+            4.25,
+            38.38
+          ],
+          "sample": [
+            12401433.033543441,
+            4.25,
+            -3389276.4084068113
+          ],
+          "ground": 1.856892050544758,
+          "clearance": 2.393107949455242
+        },
+        {
+          "model": [
+            -2.77,
+            4.25,
+            43.64
+          ],
+          "sample": [
+            12401435.799501661,
+            4.25,
+            -3389271.92293302
+          ],
+          "ground": 2.091389361525581,
+          "clearance": 2.158610638474419
+        }
+      ],
+      "coverage": "tiles 15 resident · 0 loading terrain · 6 loading layers · 0 failed"
+    },
+    {
+      "name": "local-join-north",
+      "hash": "sha256:b14b01612ed0f47ec569c05a120b70aef0a64d9b6fe23696a35587b947c95df7",
+      "level": "street",
+      "drawn": true,
+      "modelOriginElevation": 0,
+      "sampledNativeHeights": [
+        {
+          "model": [
+            0,
+            0.52,
+            -30
+          ],
+          "sample": [
+            12401403.466816362,
+            0.52,
+            -3389338.1431713267
+          ],
+          "ground": 0,
+          "clearance": 0.52
+        },
+        {
+          "model": [
+            -20,
+            0.52,
+            -26
+          ],
+          "sample": [
+            12401387.726102613,
+            0.52,
+            -3389325.1728231963
+          ],
+          "ground": 0,
+          "clearance": 0.52
+        },
+        {
+          "model": [
+            20,
+            0.52,
+            -26
+          ],
+          "sample": [
+            12401422.985301413,
+            0.52,
+            -3389344.0616796967
+          ],
+          "ground": 0,
+          "clearance": 0.52
+        },
+        {
+          "model": [
+            -33.55,
+            4.25,
+            -34.2
+          ],
+          "sample": [
+            12401371.909833435,
+            4.25,
+            -3389326.0023588114
+          ],
+          "ground": 0,
+          "clearance": 4.25
+        },
+        {
+          "model": [
+            27.42,
+            4.25,
+            -34.68
+          ],
+          "sample": [
+            12401425.42700093,
+            4.25,
+            -3389355.216808717
+          ],
+          "ground": 0,
+          "clearance": 4.25
+        }
+      ],
+      "coverage": "tiles 15 resident · 0 loading terrain · 0 loading layers · 0 failed"
+    },
+    {
+      "name": "local-join-aerial",
+      "hash": "sha256:b21b9a2dfef264884da9c57f6c5af31e8e442b9335b94ce9ecd2326d081a1f7a",
+      "level": "street",
+      "drawn": true,
+      "modelOriginElevation": 0,
+      "sampledNativeHeights": [
+        {
+          "model": [
+            0,
+            0.52,
+            0
+          ],
+          "sample": [
+            12401417.633458737,
+            0.52,
+            -3389311.6987722255
+          ],
+          "ground": 0,
+          "clearance": 0.52
+        },
+        {
+          "model": [
+            -29,
+            4.25,
+            33
+          ],
+          "sample": [
+            12401407.65384622,
+            4.25,
+            -3389268.9155122517
+          ],
+          "ground": 3.9221985017864087,
+          "clearance": 0.3278014982135913
+        },
+        {
+          "model": [
+            -3.09,
+            4.25,
+            38.38
+          ],
+          "sample": [
+            12401433.033543441,
+            4.25,
+            -3389276.4084068113
+          ],
+          "ground": 1.856892050544758,
+          "clearance": 2.393107949455242
+        }
+      ],
+      "coverage": "tiles 15 resident · 0 loading terrain · 0 loading layers · 0 failed"
+    }
+  ],
+  "findings": [
+    "The 63 m gallery block aligns to the retained building frame while the footprint cutout clears the original generic solid. Nearby buildings, streets and the road-crossing pedestrian deck remain distinct.",
+    "The lower north–south passage and the raised perimeter deck appear at separate levels. The original source geometry is extended only at the modeled museum-side south landing and north terrace. The north endpoint keeps its inferred context heights.",
+    "The published 2F access layout supplies the split-level arrangement. The viewer datum, setback details, threshold and deck heights are coarse visual fits."
+  ]
+}

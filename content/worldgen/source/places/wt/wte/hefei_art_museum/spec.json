@@ -1,0 +1,192 @@
+{
+  "id": "hefei_art_museum",
+  "assetId": "molen.worldgen.structure.hefei_art_museum",
+  "title": "Hefei Art Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.21628,
+    "latitude": 31.8028
+  },
+  "visualBrief": "Low interlocking galleries with a rippled copper curtain wall to the east, pale perforated osmanthus screens, and recessed glass on the north side.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces east to Huaining Road and the copper screen. Main public doors face north at local +X."
+  },
+  "sourceFacts": {
+    "aboveGroundFloors": 4,
+    "totalFloorAreaSquareMeters": 36000,
+    "publishedCopperModuleCount": 9286,
+    "opened": 2025
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.archdaily.com/1037908/hefei-art-museum-tjad",
+    "https://www.gooood.cn/en/hefei-art-museum-by-tongji-architectural-design.htm",
+    "https://www.archiposition.com/items/ef8d4de24a",
+    "https://qxb-img-osscache.qixin.com/bid/91aa83857376f890bcfd54c51802a2e1.pdf#page=3",
+    "https://mapcarta.com/W318703617",
+    "https://ditu.amap.com/place/B022716AQJ",
+    "https://www.cscec.com/xwzx_new/zqydt_new/202408/3809682.html",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      117.21628,
+      31.8028
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.cscec.com/xwzx_new/zqydt_new/202408/3809682.html",
+    "sourceDocument": "site-reference.json",
+    "note": "The contractor puts the building northwest of Huaining and Wanfohu Roads and in the southeast part of the cultural park. The design team gives a symmetrical grouping with the provincial museum and the geological museum. The geo draft mirrors the geological museum's mapped center [117.21628,31.80537] across the provincial museum's converted latitude 31.804086. This is a parcel-scale estimate. The building-specific OSM ID and precise outline remain unknown."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wte/hefei_art_museum/models/osmanthus-and-copper-ripples.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.79
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "copper": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.6,
+            "roughness": 0.47
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed gallery and entrance glass",
+            "slot": "window",
+            "metallic": 0.26,
+            "roughness": 0.3
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "copper-ripples-and-pale-gallery",
+      "position": [
+        78,
+        48,
+        92
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "north-entry-and-osmanthus",
+      "position": [
+        79,
+        8,
+        -29
+      ],
+      "lookAt": [
+        0,
+        13,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "overlapping-gallery-roofs",
+      "position": [
+        -84,
+        100,
+        -94
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    120.69999694824219,
+    31.8700008392334,
+    92.80000305175781
+  ],
+  "actualBounds": {
+    "min": [
+      -55.5,
+      0,
+      -48.400001525878906
+    ],
+    "max": [
+      65.19999694824219,
+      31.8700008392334,
+      44.400001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 15168,
+    "vertices": 30556,
+    "materials": 5,
+    "bytes": 1285292,
+    "sha256": "sha256:2c261ece85227dc65b857f091d36f9d36473b58ffc86878480e2966cbccff9fe"
+  }
+}

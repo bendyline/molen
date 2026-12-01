@@ -1,0 +1,204 @@
+{
+  "id": "phoenix_international_media_center",
+  "assetId": "molen.worldgen.structure.phoenix_international_media_center",
+  "title": "Phoenix International Media Center",
+  "category": "broadcast center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.46762,
+    "latitude": 39.93333
+  },
+  "visualBrief": "Twisting glazed torus with diagonal white ribs above open end passages and two unequal internal volumes.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the southern frontage, and the taller office volume lies south of the studio core.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "builtHeightMeters": 54,
+    "siteHectares": 1.882183,
+    "grossFloorAreaSquareMeters": 72478
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.biad.com.cn/project/id/68/",
+    "https://www.architectmagazine.com/design/buildings/phoenix-international-media-center-designed-by-biad_o/",
+    "https://www.archdaily.com/165746/in-progress-phoenix-international-media-center-biad-ufo",
+    "https://english.visitbeijing.com.cn/article/47OOVRxUQYU",
+    "https://aroundus.com/p/6512842-phoenix-center-beijing",
+    "https://www.wikidata.org/wiki/Q27583574",
+    "https://whc.unesco.org/en/list/1714/maps"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      116.46762,
+      39.93333
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://aroundus.com/p/6512842-phoenix-center-beijing",
+    "sourceDocument": "site-reference.json",
+    "note": "The southwest Chaoyang Park venue location and the public South Road frontage inform the approximate anchor and bearing. The draft follows the building-side point listed by Aroundus, consistent with the Chinese encyclopedia locality. Published coordinates disagree. The center and exact footprint require a standard-map fit before activation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wx/wx4/phoenix_international_media_center/models/phoenix-shell.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.22,
+            "metallic": 0.11,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.68
+            ]
+          },
+          "lattice": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.51,
+            "metallic": 0.19
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "interiorGlass": {
+            "localRef": "palette:#fffffd",
+            "slot": "window",
+            "roughness": 0.37,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The built BIAD height is 54 m. Individual tube sections, openings, stations and office proportions were reconstructed from published photographs and design drawings.",
+    "The material list uses shared painted metal, concrete and roof surfaces with local glazings. Vertex-color renders do not show browser transmission."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-overview",
+      "position": [
+        116,
+        76,
+        133
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 39
+    },
+    {
+      "name": "roof-courtyard",
+      "position": [
+        42,
+        154,
+        55
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "west-entrance",
+      "position": [
+        -93,
+        7,
+        28
+      ],
+      "lookAt": [
+        -17,
+        20,
+        0
+      ],
+      "fov": 64
+    },
+    {
+      "name": "low-studio-side",
+      "position": [
+        -113,
+        43,
+        -114
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    125.60406494140625,
+    54.25999450683594,
+    99.91984939575195
+  ],
+  "actualBounds": {
+    "min": [
+      -60.909820556640625,
+      0,
+      -48.05992889404297
+    ],
+    "max": [
+      64.69424438476562,
+      54.25999450683594,
+      51.859920501708984
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7648,
+    "vertices": 15120,
+    "materials": 5,
+    "bytes": 639268,
+    "sha256": "sha256:18896a67c8fad36b2379406dd15c91834687ffbce44e1c97523ca1dc9895de42"
+  }
+}

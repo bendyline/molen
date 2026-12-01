@@ -1,0 +1,196 @@
+{
+  "id": "saudi_pak_tower",
+  "assetId": "molen.worldgen.structure.saudi_pak_tower",
+  "title": "Saudi Pak Tower",
+  "category": "office tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.06345,
+    "latitude": 33.71485
+  },
+  "visualBrief": "Slender pale office tower with recessed windows and deep blue-green patterned strips between broadly stepped shaft sections.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces approximately northwest toward the Nazim-ud-Din Road frontage."
+  },
+  "sourceFacts": {
+    "ownerReportedStories": 20,
+    "completed": 1991
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.nayyaralidada.net/project-details/corporate-offices/saudi-pak-tower",
+    "https://www.saudipak.com/wp-content/uploads/2020/06/SaudiPakannualReport2012.pdf#page=36",
+    "https://ittehad.com.pk/project/pak-saudi-tower/",
+    "https://skyscraperpage.com/b85544/islamabad/saudi-pak-tower",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Islamabad",
+    "https://mapcarta.com/W23520214",
+    "https://whc.unesco.org/en/list/139/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      73.06345,
+      33.71485
+    ],
+    "heading": -2.58,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/23520214",
+    "sourceDocument": "site-reference.json",
+    "note": "The named building way and architect's project distinguish the tower from adjacent Blue Area high-rises. The published Nazim-ud-Din Road address and parallel Blue Area street grid support an approximate northwest-facing exterior. Exact doorway axis and facade widths remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/ttg/saudi_pak_tower/models/blue-tile-banded-office-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.8
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.3,
+            "roughness": 0.58
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "deep narrow office glazing",
+            "slot": "window",
+            "metallic": 0.25,
+            "roughness": 0.37
+          },
+          "mosaic": {
+            "localRef": "palette:#ffffff",
+            "name": "blue and gold glazed geometric tiles",
+            "slot": "trim",
+            "metallic": 0.12,
+            "roughness": 0.47
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "beige-shaft-and-blue-mosaics",
+      "position": [
+        46,
+        42,
+        71
+      ],
+      "lookAt": [
+        0,
+        35,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "entrance-and-vertical-tile-band",
+      "position": [
+        -15,
+        8,
+        43
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "stepped-crown-and-rear-shaft",
+      "position": [
+        -48,
+        79,
+        -67
+      ],
+      "lookAt": [
+        0,
+        36,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    35.400001525878906,
+    72,
+    32.52000045776367
+  ],
+  "actualBounds": {
+    "min": [
+      -17.700000762939453,
+      0,
+      -15.319999694824219
+    ],
+    "max": [
+      17.700000762939453,
+      72,
+      17.200000762939453
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2128,
+    "vertices": 4256,
+    "materials": 6,
+    "bytes": 182360,
+    "sha256": "sha256:7cc650782e04c41d6c35d2333080c2cd349bb4601139415bc4b468e866c3c9ce"
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "id": "mercedes_benz_stadium_atlanta",
+  "assetId": "molen.worldgen.structure.mercedes_benz_stadium_atlanta",
+  "title": "Mercedes-Benz Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.40085,
+    "latitude": 33.75542
+  },
+  "visualBrief": "HOK's folded steel-and-ETFE stadium shell with a large east glazed end and eight angled roof petals around an open aperture.",
+  "sourceFacts": {
+    "heightMeters": 93,
+    "roofPanels": 8,
+    "publishedOpenApertureMaxMeters": 104.35,
+    "publishedRoofAreaHectares": 5.8,
+    "openedYear": 2017
+  },
+  "actualBounds": {
+    "min": [
+      -144.10000610351562,
+      0,
+      -128.38409423828125
+    ],
+    "max": [
+      143.01576232910156,
+      93,
+      148.46714782714844
+    ]
+  },
+  "size": [
+    287.1157684326172,
+    93,
+    276.8512420654297
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the eastern Window to the City, along the long axis of the playing field",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.hok.com/projects/view/mercedes-benz-stadium/",
+    "https://www.uni-engineer.com/portfolio/mercedes-benz-stadium-atlanta-georgia/",
+    "https://sportsfieldmanagementonline.com/2017/05/02/mercedes-benz-stadium/8703/",
+    "https://www.guinnessworldrecords.com/world-records/553692-largest-aperture-style-retractable-stadium-roof",
+    "https://www.mercedesbenzstadium.com/visit/stadium-maps",
+    "https://mapcarta.com/W536744534",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -84.40085,
+      33.75542
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W536744534",
+    "note": "Mapped stadium way 536744534 supplies the building center. The NFL and materials reporting identify the glazing on the downtown-facing east, corroborated by the mapped east access. The signed due-east working heading requires the actual perimeter and gate vertices for adjustment."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dn/dn5/mercedes_benz_stadium_atlanta/models/mercedes-benz-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "panel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.74,
+        "metallic": 0.17
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.77,
+        "metallic": 0.2
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.33,
+        "metallic": 0.14
+      },
+      "field": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.74,
+        "metallic": 0.18
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.17
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77,
+            "metallic": 0.2
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33,
+            "metallic": 0.14
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.18
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.17
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77,
+            "metallic": 0.2
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33,
+            "metallic": 0.14
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.18
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.17
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77,
+            "metallic": 0.2
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33,
+            "metallic": 0.14
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The signature eight-petal system is shown open, with a simplified visible bowl through the aperture. Roof and exterior plan envelope, rail depth, gates and stairs are exterior working estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "downtown-glazing-and-folded-shell",
+      "position": [
+        -250,
+        167,
+        306
+      ],
+      "lookAt": [
+        0,
+        40,
+        8
+      ],
+      "fov": 48
+    },
+    {
+      "name": "open-eight-petal-roof",
+      "position": [
+        59,
+        424,
+        115
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "window-to-the-city-and-plaza",
+      "position": [
+        -66,
+        13.7,
+        198
+      ],
+      "lookAt": [
+        -9,
+        38,
+        115
+      ],
+      "fov": 63
+    },
+    {
+      "name": "western-angled-metal-shell",
+      "position": [
+        255,
+        133,
+        -275
+      ],
+      "lookAt": [
+        0,
+        38,
+        -14
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 11112,
+    "vertices": 22144,
+    "materials": 6,
+    "bytes": 934160,
+    "sha256": "sha256:db29ac2c2e28e0f2d22a2e7e47d4f7eb1b745426cf140a85cef479c3fbe9179e"
+  }
+}

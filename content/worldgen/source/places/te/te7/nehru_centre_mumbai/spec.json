@@ -1,0 +1,240 @@
+{
+  "id": "nehru_centre_mumbai",
+  "assetId": "molen.worldgen.structure.nehru_centre_mumbai",
+  "title": "Nehru Centre Discovery of India Tower",
+  "category": "cultural center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 72.815497,
+    "latitude": 18.988368
+  },
+  "visualBrief": "A pale drum wrapped in projecting rose-patterned jaali fins rises from the stepped podium and its long sloping garden roof.",
+  "size": [
+    70.20000076293945,
+    58.75,
+    84.39999771118164
+  ],
+  "actualBounds": {
+    "min": [
+      -34,
+      0,
+      -26.299999237060547
+    ],
+    "max": [
+      36.20000076293945,
+      58.75,
+      58.099998474121094
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X north along the frontage",
+    "front": "+Z west toward Dr. Annie Besant Road",
+    "origin": "Ground beneath the cylindrical tower"
+  },
+  "sourceFacts": {
+    "completedYear": 1985,
+    "publishedCenterAreaSquareMeters": 29910,
+    "modelHeightMetersApprox": 58.75,
+    "modelDrumDiameterMetersApprox": 38.2,
+    "façade": "projecting rose-inspired jaali",
+    "podium": "sloping auditorium roof garden"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://archinect.com/IMKarchitects/project/nehru-centre-1985",
+    "https://www.architectmagazine.com/project-gallery/nehru-centre-1985/",
+    "https://indianexpress.com/article/express-sunday-eye/building-blocks-tall-order-5093246/",
+    "https://www.nehrucentremumbai.in/art-gallery-about-us/",
+    "https://vesit.ves.ac.in/storage/naac_files/2022-23/6.3.3_Dept_Reports_Proofs_2022-23_compressed.pdf#page=132",
+    "https://lowerparel.in/item/nehru-centre-library/",
+    "https://iocl.com/aboutus/AnnualReports/IOC%20Annual%20Report%202013-14.pdf#page=18",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      72.815497,
+      18.988368
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://vesit.ves.ac.in/storage/naac_files/2022-23/6.3.3_Dept_Reports_Proofs_2022-23_compressed.pdf#page=132",
+    "note": "The anchor is a geotagged position on floor 11 of the Discovery of India building, corroborated by the onsite library pin. The approach fronts west toward Dr. Annie Besant Road on the dated venue map. The exact tower centerline, podium limits and footing remain pending native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The published project area applies to the cultural center. Tower height, exterior diameter, individual jaali dimensions and auditorium wing plan are proportions reconstructed from photos.",
+    "The tower and sloped auditorium garden are in scope. The separately located planetarium, mature trees, interior and artwork are outside this exterior model.",
+    "Standard-viewer terrain tile 15/23011/14623 is absent from the local cache."
+  ],
+  "qaCameras": [
+    {
+      "name": "road-approach",
+      "position": [
+        31,
+        5,
+        105
+      ],
+      "lookAt": [
+        0,
+        25,
+        15
+      ],
+      "fov": 47
+    },
+    {
+      "name": "jaali-coffers",
+      "position": [
+        -32,
+        44,
+        -58
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "auditorium-garden",
+      "position": [
+        -61,
+        83,
+        78
+      ],
+      "lookAt": [
+        0,
+        15,
+        21
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/te/te7/nehru_centre_mumbai/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "footing": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "podium": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.57,
+        "metallic": 0.04
+      },
+      "fins": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.61,
+        "metallic": 0.03
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#91aaa9",
+        "name": "shadowed memorial windows",
+        "roughness": 0.29,
+        "metallic": 0.12
+      },
+      "garden": {
+        "slot": "roof",
+        "localRef": "palette:#838b59",
+        "name": "garden roof",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "podium": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.57,
+            "metallic": 0.04
+          },
+          "fins": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.61,
+            "metallic": 0.03
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#91aaa9",
+            "name": "shadowed memorial windows",
+            "roughness": 0.29,
+            "metallic": 0.12
+          },
+          "garden": {
+            "slot": "roof",
+            "localRef": "palette:#838b59",
+            "name": "garden roof",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6410,
+    "vertices": 12356,
+    "materials": 6,
+    "bytes": 525328,
+    "sha256": "sha256:348d8443fcc43c7ecdf9ca0fc2d4fa106a5382175f3eb7c1a7d834442dcc097f"
+  }
+}

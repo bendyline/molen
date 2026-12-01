@@ -1,0 +1,112 @@
+{
+  "id": "high_roller_las_vegas",
+  "assetId": "molen.worldgen.structure.high_roller_las_vegas",
+  "title": "High Roller",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.16816,
+    "latitude": 36.11756
+  },
+  "visualBrief": "Single circular tubular rim · Spherical glazed cabins around the rim · Open tension-spoke field and bifurcated supports",
+  "size": [
+    153.6999969482422,
+    167.02999877929688,
+    78.3499984741211
+  ],
+  "actualBounds": {
+    "min": [
+      -76.8499984741211,
+      0,
+      -52.349998474121094
+    ],
+    "max": [
+      76.8499984741211,
+      167.02999877929688,
+      26
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.trccompanies.com/projects/las-vegas-high-roller/",
+    "https://www.caesars.com/linq/things-to-do/high-roller",
+    "https://mapcarta.com/W402543930"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.16816,
+      36.11756
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/high_roller_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        64,
+        8,
+        160
+      ],
+      "lookAt": [
+        0,
+        74,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3600,
+    "vertices": 7780,
+    "materials": 5,
+    "bytes": 326480,
+    "sha256": "sha256:e9168d514cf1935e2e1809e8e6fbf490a840cdc2c6513b898c26c0773db2145a"
+  }
+}

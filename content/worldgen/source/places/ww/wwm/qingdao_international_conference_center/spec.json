@@ -1,0 +1,253 @@
+{
+  "id": "qingdao_international_conference_center",
+  "assetId": "molen.worldgen.structure.qingdao_international_conference_center",
+  "title": "Qingdao International Conference Center",
+  "category": "convention_center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.39006,
+    "latitude": 36.05459
+  },
+  "visualBrief": "A long low marina building with broad stacked white eaves, flared stone columns and blue terrace glazing.",
+  "size": [
+    225,
+    27.614999771118164,
+    103.04999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -112.5,
+      0,
+      -51.5
+    ],
+    "max": [
+      112.5,
+      27.614999771118164,
+      51.54999923706055
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X south-southwest along the marina frontage",
+    "front": "+Z west-northwest toward Fushan Bay",
+    "origin": "Grade beneath the mapped conference center"
+  },
+  "sourceFacts": {
+    "address": "1 Aofan Road, Qingdao Olympic Sailing Center",
+    "designer": "He Jingtang team, South China University of Technology",
+    "completionYear": 2018,
+    "floorAreaSquareMeters": 54302,
+    "siteAreaSquareMeters": 31136,
+    "waterside": "Fushan Bay marina"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.qdqicc.com/en_about.html",
+    "https://www.scut.edu.cn/en/2024/0929/c468a54581/page.htm",
+    "https://www.archina.com/index.php?a=show&g=works&id=6017&m=index",
+    "https://news.qingdaonews.com/qingdao/2022-08/25/content_23343366.htm",
+    "https://commons.wikimedia.org/wiki/File%3AQingdao_International_Conference_Center.jpg",
+    "https://mapcarta.com/W539970698",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.39006,
+      36.05459
+    ],
+    "heading": -1.93,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W539970698",
+    "note": "OpenStreetMap way 539970698 maps the Fushan Bay venue. Model +Z faces west-northwest toward the closest marina piers, corroborated by the operator's marine-facing gallery and two geotagged photos across the harbor. Exact local coastline, boardwalk contact and z15 tile 27342/12861 are unavailable for native fit review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior is scoped to the marina conference venue, immediate terrace and roof surfaces. Harbor water, adjacent venues, yachts and public art are outside scope.",
+    "Envelope, deep eaves and twin rooftop panel fields are representative geometry. Structural height and pier ties need native validation.",
+    "Native shoreline grade and eave orientation remain draft."
+  ],
+  "qaCameras": [
+    {
+      "name": "marina-facing-eaves-and-terrace",
+      "position": [
+        -44,
+        11,
+        93
+      ],
+      "lookAt": [
+        5,
+        13,
+        33
+      ],
+      "fov": 65
+    },
+    {
+      "name": "upper-terrace-and-glazed-wall",
+      "position": [
+        101,
+        18,
+        74
+      ],
+      "lookAt": [
+        28,
+        13,
+        30
+      ],
+      "fov": 60
+    },
+    {
+      "name": "twin-roof-panel-fields",
+      "position": [
+        -129,
+        147,
+        -104
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwm/qingdao_international_conference_center/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.58,
+        "metallic": 0.15
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63,
+        "metallic": 0.22
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#637b86",
+        "name": "Continuous harbor glazing",
+        "roughness": 0.32,
+        "metallic": 0.18
+      },
+      "solar": {
+        "slot": "roof",
+        "localRef": "palette:#5b6a77",
+        "name": "Rooftop panel arrays",
+        "roughness": 0.4,
+        "metallic": 0.22
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#445452",
+        "name": "Terrace entrances",
+        "roughness": 0.58,
+        "metallic": 0.15
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.58,
+            "metallic": 0.15
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#637b86",
+            "name": "Continuous harbor glazing",
+            "roughness": 0.32,
+            "metallic": 0.18
+          },
+          "solar": {
+            "slot": "roof",
+            "localRef": "palette:#5b6a77",
+            "name": "Rooftop panel arrays",
+            "roughness": 0.4,
+            "metallic": 0.22
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#445452",
+            "name": "Terrace entrances",
+            "roughness": 0.58,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7360,
+    "vertices": 14664,
+    "materials": 7,
+    "bytes": 620212,
+    "sha256": "sha256:71374366987576322e40139bf11e9b13d78bd7d49680dd8cbb898eb010c79a76"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.enid_haupt_conservatory",
+  "kind": "static-structure",
+  "title": "Enid A. Haupt Conservatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.enid_haupt_conservatory",
+        "output": "assets/places/dr/dr7/enid_haupt_conservatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f96eeb55074945e425174ee5e3f69bdf0626d8a0f209525549ec6a612bdf739c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/victorian-glasshouse.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

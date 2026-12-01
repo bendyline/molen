@@ -1,0 +1,303 @@
+{
+  "id": "aami_park_melbourne",
+  "assetId": "molen.worldgen.structure.aami_park_melbourne",
+  "title": "AAMI Park, Melbourne",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 144.98374,
+    "latitude": -37.8251
+  },
+  "visualBrief": "Cox and Arup's north–south rectangular seating bowl beneath twenty interdependent roof shells with triangulated pale skin and an open pitch.",
+  "sourceFacts": {
+    "heightMeters": 30,
+    "shellCount": 20,
+    "pitchTurfLengthMeters": 130,
+    "pitchTurfWidthMeters": 76,
+    "openingYear": 2010,
+    "designSeatCount": 30050
+  },
+  "actualBounds": {
+    "min": [
+      -73.5,
+      0,
+      -97.19999694824219
+    ],
+    "max": [
+      73.5,
+      30,
+      96.80000305175781
+    ]
+  },
+  "size": [
+    147,
+    30,
+    194
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Olympic Boulevard gate end",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.coxarchitecture.com.au/project/aami-park/",
+    "https://www.arup.com/en-us/projects/aami-park-stadium/",
+    "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2010-issue-2.pdf#page=6",
+    "https://whatson.melbourne.vic.gov.au/things-to-do/aami-park",
+    "https://aamipark.com.au/plan-your-visit/maps/",
+    "https://mapcarta.com/W60116158",
+    "https://whc.unesco.org/en/list/1131/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      144.98374,
+      -37.8251
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W60116158",
+    "note": "The architect places the principal stands on the east and west flanks. The official Melbourne Park gate plan and precinct map put Olympic Boulevard along the north end. The draft uses an approximate north-facing +Z axis until matched to stadium corners."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/r1/r1r/aami_park_melbourne/models/aami-bioframe.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "aluminum": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.73,
+        "metallic": 0.19
+      },
+      "glaze": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4,
+        "metallic": 0.1
+      },
+      "track": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.64,
+        "metallic": 0.13
+      },
+      "playing": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "aluminum": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.19
+          },
+          "glaze": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.1
+          },
+          "track": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.13
+          },
+          "playing": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "aluminum": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.19
+          },
+          "glaze": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.1
+          },
+          "track": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.13
+          },
+          "playing": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "aluminum": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.19
+          },
+          "glaze": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.1
+          },
+          "track": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.13
+          },
+          "playing": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 20-shell total is published, with a 26 m primary structural bay width. Shell distribution per elevation, facade access and roof panel grid are original visual approximations. Seating and gate access are simplified. Height uses the mapped 30 m building measurement."
+  ],
+  "qaCameras": [
+    {
+      "name": "north-gates-and-bioframe",
+      "position": [
+        -132,
+        88,
+        164
+      ],
+      "lookAt": [
+        0,
+        14,
+        2
+      ],
+      "fov": 50
+    },
+    {
+      "name": "shells-and-open-pitch",
+      "position": [
+        104,
+        181,
+        -106
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "olympic-boulevard-approach",
+      "position": [
+        14,
+        5.4,
+        130
+      ],
+      "lookAt": [
+        0,
+        18,
+        68
+      ],
+      "fov": 63
+    },
+    {
+      "name": "long-flank-and-triangular-panels",
+      "position": [
+        -133,
+        36,
+        -15
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 67
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 21356,
+    "vertices": 54232,
+    "materials": 5,
+    "bytes": 2211756,
+    "sha256": "sha256:4fa2e60c6f882e54854b60e5cc1ec631642af62fe939082fabcd246fdcd2d431"
+  }
+}

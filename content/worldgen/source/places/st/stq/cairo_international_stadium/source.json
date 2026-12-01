@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cairo_international_stadium",
+  "kind": "static-structure",
+  "title": "Cairo International Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cairo_international_stadium",
+        "output": "assets/places/st/stq/cairo_international_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:493e01f262d0f6f2587c9c1b132ce215aab3a8e17c897499d956b2b6efd14788"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/open-oval.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

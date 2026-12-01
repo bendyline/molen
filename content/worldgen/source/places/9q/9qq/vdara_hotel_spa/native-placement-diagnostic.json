@@ -1,0 +1,726 @@
+{
+  "status": "draft-review",
+  "reviewedOn": "2026-12-01",
+  "app": "World Explorer native WebGL Human mode",
+  "asset": "molen.worldgen.structure.vdara_hotel_spa",
+  "sourceHash": "sha256:5afd63432d8ace962ae53cb4c2ab523458f561ae5964c6347579fcf70b5c5bee",
+  "runtimeHash": "sha256:25f8726f8587f2f440a1a7406fe63f162eb411af380a49ba7a4403c0394d0356",
+  "recipeHash": "sha256:017bbbd94daee20489064d29b6423fb79a8523ba520e77be7db889fb89c78d68",
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:3daad48b9aecca505c2670d5f15744d3286f70a1219d5db4d1aad062c0e6a0d9",
+      "triangles": 524
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:98fa2265fe9f010c179a379d2304c3a95f27a82e898c00229e7fbd61e148855b",
+      "triangles": 1980
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:98fa2265fe9f010c179a379d2304c3a95f27a82e898c00229e7fbd61e148855b",
+      "triangles": 1980
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:98fa2265fe9f010c179a379d2304c3a95f27a82e898c00229e7fbd61e148855b",
+      "triangles": 1980
+    }
+  ],
+  "sharedSurfaceDependencies": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "sources": {
+    "map": {
+      "path": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/pmtiles-map.json",
+      "sha256": "sha256:21c8cce3ac69723331f0c404c9755d743fa8641a95a9afa65b46fc15facd325a",
+      "url": "https://build.protomaps.com/20261031.pmtiles",
+      "license": "ODbL-1.0, © OpenStreetMap contributors; Protomaps basemap"
+    },
+    "elevation": {
+      "originalTerrariumTiles": [
+        {
+          "tile": [
+            14,
+            2949,
+            6427
+          ],
+          "path": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain/terrain-14-2949-6427.png",
+          "sha256": "sha256:e18c6a580f8017e3b6429a8f2de6d7e77609082b0a6ab26c433afdaec85dac4c"
+        },
+        {
+          "tile": [
+            14,
+            2950,
+            6427
+          ],
+          "path": "content/worldgen/source/places/9q/9qq/bellagio_hotel_casino/terrain/terrain-14-2950-6427.png",
+          "sha256": "sha256:d3522ab3d7f51ef2b9a9a22e27e25e12e59b76a084942be51a5a6fbcf387dd35"
+        }
+      ],
+      "nativePackage": "las-vegas-citycenter",
+      "nativeArchiveHashes": [
+        {
+          "path": "elevation.pmtiles",
+          "bytes": 162967,
+          "sha256": "027b70986c569f972a118154571ca08c51876227dc73b69c108af03627db88a0"
+        },
+        {
+          "path": "world.pmtiles",
+          "bytes": 65106,
+          "sha256": "cd9d025fd535fbc5d74506948881e67555a28d902c5a79bb4033fde2349ed154"
+        }
+      ],
+      "sampling": "Retained z14 samples converted to runtime PNG16 with original elevation values."
+    },
+    "authority": [
+      {
+        "url": "https://www.rvapc.com/works/vdara-hotel-spa-at-citycenter/",
+        "facts": "Three curved hotel masses at CityCenter."
+      },
+      {
+        "url": "https://assets.contentstack.io/v3/assets/bltc6ce635bc4868eb2/blt63688ff3e9c84ef2/vdara-property-map.pdf#page=1",
+        "facts": "Walk connections and separate vehicle and guest approach routes."
+      }
+    ]
+  },
+  "trialPlacement": {
+    "id": "vdara.hotel.spa",
+    "title": "Vdara Hotel & Spa",
+    "asset": "molen.worldgen.structure.vdara_hotel_spa",
+    "anchor": [
+      -115.17804,
+      36.10948
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "draft",
+    "source": "https://www.rvapc.com/works/vdara-hotel-spa-at-citycenter/",
+    "note": "Approximate architectural anchor and heading. Pending native terrain and footprint review.",
+    "bounds": [
+      -115.17875163163778,
+      36.10905926318195,
+      -115.17722353432947,
+      36.109758477738076
+    ],
+    "elevation": 648.593904767821,
+    "replaceFootprint": false,
+    "minLevel": 14,
+    "buildingCutout": {
+      "outline": [
+        [
+          -61.589,
+          -14.472
+        ],
+        [
+          -63.037,
+          -14.713
+        ],
+        [
+          -63.037,
+          -29.669
+        ],
+        [
+          46.961,
+          -30.151
+        ],
+        [
+          47.443,
+          -23.156
+        ],
+        [
+          48.891,
+          -15.678
+        ],
+        [
+          51.303,
+          -7.718
+        ],
+        [
+          56.851,
+          3.137
+        ],
+        [
+          60.952,
+          9.65
+        ],
+        [
+          66.741,
+          17.128
+        ],
+        [
+          71.565,
+          22.194
+        ],
+        [
+          71.565,
+          36.909
+        ],
+        [
+          64.329,
+          31.36
+        ],
+        [
+          64.57,
+          42.215
+        ],
+        [
+          48.408,
+          32.084
+        ],
+        [
+          43.101,
+          30.396
+        ],
+        [
+          45.996,
+          25.33
+        ],
+        [
+          40.93,
+          21.229
+        ],
+        [
+          29.834,
+          14.957
+        ],
+        [
+          22.115,
+          11.58
+        ],
+        [
+          15.602,
+          9.409
+        ],
+        [
+          9.089,
+          7.721
+        ],
+        [
+          2.093,
+          6.514
+        ],
+        [
+          -10.933,
+          5.791
+        ],
+        [
+          -16.481,
+          6.273
+        ],
+        [
+          -16.722,
+          -3.376
+        ],
+        [
+          -27.094,
+          -2.652
+        ],
+        [
+          -37.949,
+          0.243
+        ],
+        [
+          -49.046,
+          4.826
+        ],
+        [
+          -54.111,
+          -5.547
+        ],
+        [
+          -57.247,
+          -4.099
+        ]
+      ],
+      "holes": [
+        [
+          [
+            39.965,
+            8.685
+          ],
+          [
+            52.268,
+            17.128
+          ],
+          [
+            45.272,
+            11.821
+          ]
+        ],
+        [
+          [
+            17.29,
+            -13.507
+          ],
+          [
+            33.452,
+            -8.924
+          ],
+          [
+            25.974,
+            -11.336
+          ]
+        ],
+        [
+          [
+            -41.809,
+            -10.13
+          ],
+          [
+            -48.563,
+            -7.476
+          ],
+          [
+            -36.261,
+            -11.818
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Exact retained named map shell and holes, projected into the signed local model frame."
+    }
+  },
+  "runtimeTrialHash": "sha256:e1da0a637f55331f7325abbd1a3ee92933f42c4f52baedb991401507958c71e5",
+  "mapChecks": {
+    "id": "vdara_hotel_spa",
+    "target": {
+      "feature": 52776578347826,
+      "properties": {
+        "sort_rank": 400,
+        "kind": "building",
+        "layer": 1
+      },
+      "area": 4704.280674694581,
+      "coverage": 0.999990192454174
+    },
+    "mapHash": "sha256:21c8cce3ac69723331f0c404c9755d743fa8641a95a9afa65b46fc15facd325a",
+    "maskArea": 4704.282060500003,
+    "capturedBuildingCount": 19,
+    "otherOverlaps": [
+      {
+        "feature": 35184424264409,
+        "properties": {
+          "kind_detail": "yes",
+          "sort_rank": 400,
+          "kind": "building_part",
+          "height": 174
+        },
+        "area": 1298.1198521451856,
+        "coverage": 0.9999031523507921
+      },
+      {
+        "feature": 35184424264411,
+        "properties": {
+          "sort_rank": 400,
+          "kind": "building",
+          "height": 29
+        },
+        "area": 19869.863043915393,
+        "coverage": 0.000060271679722095286
+      },
+      {
+        "feature": 35184507021780,
+        "properties": {
+          "kind_detail": "yes",
+          "sort_rank": 400,
+          "kind": "building_part",
+          "height": 140
+        },
+        "area": 665.0907665390721,
+        "coverage": 0.9999905937046712
+      },
+      {
+        "feature": 35184507021781,
+        "properties": {
+          "kind_detail": "yes",
+          "sort_rank": 400,
+          "kind": "building_part",
+          "height": 165
+        },
+        "area": 1007.5572325577571,
+        "coverage": 0.9996423843094823
+      },
+      {
+        "feature": 35185853256043,
+        "properties": {
+          "sort_rank": 400,
+          "kind": "building",
+          "layer": 2
+        },
+        "area": 1735.5203152455206,
+        "coverage": 0.9999840433667098
+      }
+    ],
+    "otherSuppressed": [
+      35184424264409,
+      35184507021780,
+      35184507021781,
+      35185853256043
+    ],
+    "roadOverlap": [
+      {
+        "feature": 35184669199760,
+        "properties": {
+          "kind_detail": "corridor",
+          "sort_rank": 400,
+          "kind": "path",
+          "min_zoom": 15
+        },
+        "metres": 29.0800387456317
+      },
+      {
+        "feature": 35185853256040,
+        "properties": {
+          "kind_detail": "corridor",
+          "is_bridge": true,
+          "sort_rank": 400,
+          "kind": "path",
+          "min_zoom": 15
+        },
+        "metres": 0.75018301092857
+      },
+      {
+        "feature": 35184394960690,
+        "properties": {
+          "kind_detail": "service",
+          "access": "private",
+          "sort_rank": 400,
+          "kind": "minor_road",
+          "min_zoom": 16
+        },
+        "metres": 1.0136765516737154
+      }
+    ],
+    "peerOutlineSeparationMeters": 26.725773342395282
+  },
+  "views": [
+    {
+      "view": "arrival-before",
+      "revision": "baseline",
+      "frameHash": "sha256:00b41493f3c596ff006a54fa6b58ae1afd5311e5cf4551a5407cda8c1a845ba1",
+      "sourceHash": "sha256:d2b74c568c386e09dba42ec577e469f4260f4378b7cac22fbc64eee722214e0e",
+      "runtimeHash": "sha256:ee496e454ac8521950b6ee840209e1c589f9950e591f91939c1286f53cadb4a3",
+      "lod": "district",
+      "nativeTileStatus": "tiles 3 resident · 0 loading terrain · 0 loading layers · 0 failed",
+      "controls": [
+        {
+          "model": [
+            40,
+            0,
+            39
+          ],
+          "ground": 647.9692554541681,
+          "clearance": 0.624649313652867
+        },
+        {
+          "model": [
+            52,
+            0,
+            39
+          ],
+          "ground": 647.8609552085895,
+          "clearance": 0.7329495592314288
+        },
+        {
+          "model": [
+            63,
+            0,
+            39
+          ],
+          "ground": 647.7889043216292,
+          "clearance": 0.8050004461917979
+        },
+        {
+          "model": [
+            -56,
+            -2,
+            -23
+          ],
+          "ground": 649.177788443538,
+          "clearance": -2.583883675717061
+        },
+        {
+          "model": [
+            35,
+            -2,
+            -25
+          ],
+          "ground": 648.3845936685515,
+          "clearance": -1.7906889007305153
+        },
+        {
+          "model": [
+            61,
+            -2,
+            26
+          ],
+          "ground": 647.9156046055432,
+          "clearance": -1.3216998377222353
+        },
+        {
+          "model": [
+            0,
+            -2,
+            -20
+          ],
+          "ground": 648.551524437846,
+          "clearance": -1.9576196700249966
+        }
+      ]
+    },
+    {
+      "view": "arrive-fixed",
+      "revision": "revised",
+      "frameHash": "sha256:d92606199b805810e315c8a85450d3038eccdc970fc0a56e3924b7cde6aec852",
+      "sourceHash": "sha256:5afd63432d8ace962ae53cb4c2ab523458f561ae5964c6347579fcf70b5c5bee",
+      "runtimeHash": "sha256:25f8726f8587f2f440a1a7406fe63f162eb411af380a49ba7a4403c0394d0356",
+      "lod": "district",
+      "nativeTileStatus": "tiles 3 resident · 0 loading terrain · 0 loading layers · 0 failed",
+      "controls": [
+        {
+          "model": [
+            40,
+            -1.05,
+            39
+          ],
+          "ground": 647.9692554541681,
+          "clearance": -0.4253506863470875
+        },
+        {
+          "model": [
+            52,
+            -1.05,
+            39
+          ],
+          "ground": 647.8609552085895,
+          "clearance": -0.31705044076852573
+        },
+        {
+          "model": [
+            63,
+            -1.05,
+            39
+          ],
+          "ground": 647.7889043216292,
+          "clearance": -0.24499955380815663
+        },
+        {
+          "model": [
+            -56,
+            -2,
+            -23
+          ],
+          "ground": 649.177788443538,
+          "clearance": -2.583883675717061
+        },
+        {
+          "model": [
+            35,
+            -2,
+            -25
+          ],
+          "ground": 648.3845936685515,
+          "clearance": -1.7906889007305153
+        },
+        {
+          "model": [
+            61,
+            -2,
+            26
+          ],
+          "ground": 647.9156046055432,
+          "clearance": -1.3216998377222353
+        },
+        {
+          "model": [
+            0,
+            -2,
+            -20
+          ],
+          "ground": 648.551524437846,
+          "clearance": -1.9576196700249966
+        }
+      ]
+    },
+    {
+      "view": "tram-fixed",
+      "revision": "revised",
+      "frameHash": "sha256:1d806ac865fb742ee311589649551dcc0af1bac45ac977813dbea92b1430eeca",
+      "sourceHash": "sha256:5afd63432d8ace962ae53cb4c2ab523458f561ae5964c6347579fcf70b5c5bee",
+      "runtimeHash": "sha256:25f8726f8587f2f440a1a7406fe63f162eb411af380a49ba7a4403c0394d0356",
+      "lod": "district",
+      "nativeTileStatus": "tiles 3 resident · 0 loading terrain · 0 loading layers · 0 failed",
+      "controls": [
+        {
+          "model": [
+            40,
+            -1.05,
+            39
+          ],
+          "ground": 647.9692554541681,
+          "clearance": -0.4253506863470875
+        },
+        {
+          "model": [
+            52,
+            -1.05,
+            39
+          ],
+          "ground": 647.8609552085895,
+          "clearance": -0.31705044076852573
+        },
+        {
+          "model": [
+            63,
+            -1.05,
+            39
+          ],
+          "ground": 647.7889043216292,
+          "clearance": -0.24499955380815663
+        },
+        {
+          "model": [
+            -56,
+            -2,
+            -23
+          ],
+          "ground": 649.177788443538,
+          "clearance": -2.583883675717061
+        },
+        {
+          "model": [
+            35,
+            -2,
+            -25
+          ],
+          "ground": 648.3845936685515,
+          "clearance": -1.7906889007305153
+        },
+        {
+          "model": [
+            61,
+            -2,
+            26
+          ],
+          "ground": 647.9156046055432,
+          "clearance": -1.3216998377222353
+        },
+        {
+          "model": [
+            0,
+            -2,
+            -20
+          ],
+          "ground": 648.551524437846,
+          "clearance": -1.9576196700249966
+        }
+      ]
+    },
+    {
+      "view": "co-placement",
+      "revision": "revised",
+      "frameHash": "sha256:fbce9bdef6e1a49ed2ffdddb7aa970b7a8f23358dff2fa68376325b73e6b113c",
+      "sourceHash": "sha256:5afd63432d8ace962ae53cb4c2ab523458f561ae5964c6347579fcf70b5c5bee",
+      "runtimeHash": "sha256:25f8726f8587f2f440a1a7406fe63f162eb411af380a49ba7a4403c0394d0356",
+      "lod": "district",
+      "nativeTileStatus": "tiles 3 resident · 0 loading terrain · 0 loading layers · 0 failed",
+      "controls": [
+        {
+          "model": [
+            40,
+            -1.05,
+            39
+          ],
+          "ground": 647.9692554541681,
+          "clearance": -0.4253506863470875
+        },
+        {
+          "model": [
+            52,
+            -1.05,
+            39
+          ],
+          "ground": 647.8609552085895,
+          "clearance": -0.31705044076852573
+        },
+        {
+          "model": [
+            63,
+            -1.05,
+            39
+          ],
+          "ground": 647.7889043216292,
+          "clearance": -0.24499955380815663
+        },
+        {
+          "model": [
+            -56,
+            -2,
+            -23
+          ],
+          "ground": 649.177788443538,
+          "clearance": -2.583883675717061
+        },
+        {
+          "model": [
+            35,
+            -2,
+            -25
+          ],
+          "ground": 648.3845936685515,
+          "clearance": -1.7906889007305153
+        },
+        {
+          "model": [
+            61,
+            -2,
+            26
+          ],
+          "ground": 647.9156046055432,
+          "clearance": -1.3216998377222353
+        },
+        {
+          "model": [
+            0,
+            -2,
+            -20
+          ],
+          "ground": 648.551524437846,
+          "clearance": -1.9576196700249966
+        }
+      ],
+      "peerPlacement": "cosmopolitan.of.las.vegas",
+      "modelsDrawn": 3
+    }
+  ],
+  "findings": [
+    "The signed outer ring and three retained tower parts agree with the orientation of the curved wings. Extending the three arrival posts downward by 1.05 m seats them while preserving the canopy, tower and floor levels.",
+    "The exact mask would also suppress a distinct upper-layer building polygon, feature 35185853256043, with an area of 1735.52 square meters. The retained map includes a separately mapped covered walking corridor.",
+    "The joint native capture shows Vdara, Cosmopolitan and Bellagio in the same settled scene. The two reviewed footprints remain separate and raised routes remain visible."
+  ],
+  "approvalOutstanding": [
+    "Verify the upper-layer way 1481167211 before suppressing it. Map present-day alignment and elevations for corridor 297110928 and bridge 1481167208.",
+    "Verify walking thresholds and join the hotel-side route joints before activating the preview."
+  ]
+}

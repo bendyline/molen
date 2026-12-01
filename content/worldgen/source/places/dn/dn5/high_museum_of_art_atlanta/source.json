@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.high_museum_of_art_atlanta",
+  "kind": "static-structure",
+  "title": "High Museum of Art, Stent Family Wing",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.high_museum_of_art_atlanta",
+        "output": "assets/places/dn/dn5/high_museum_of_art_atlanta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b30256dfec0bc21080b888d5fc9357641621e6c5800abd17d987722c52be4f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/high-museum-stent.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

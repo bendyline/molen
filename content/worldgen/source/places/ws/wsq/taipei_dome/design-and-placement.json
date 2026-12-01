@@ -1,0 +1,32 @@
+{
+  "title": "Taipei Dome",
+  "category": "stadium",
+  "wikidataId": "Q858333",
+  "module": "taipei-dome.mjs",
+  "placementId": "taipei.dome",
+  "mapIdentity": { "wikidata": "Q858333", "names": ["Taipei Dome", "Farglory Dome", "臺北大巨蛋"] },
+  "axis": "+Z faces the Zhongxiao East Road side of the dome",
+  "anchor": [121.55958, 25.04239],
+  "heading": 0.10025690141397349,
+  "headingBasis": "OpenStreetMap way 442195153 establishes the stadium outline. The west/east endpoint chord from node 12078626837 to 12078626874 fixes local +X. Local +Z points toward Zhongxiao East Road at 174.26 degrees compass, independently signed by the underground public passage attached to mapped node 11372677901 on the southeast frontage.",
+  "brief": "A low, elongated titanium shell curves down to a glazed stadium concourse, with a continuous silver roof and recessed public doors under the rim.",
+  "facts": { "heightMeters": 64, "publishedArenaSeats": 40000, "publishedDomeSurfaceSquareMeters": 55000, "builtFootprintChordMeters": 225, "openingYear": 2023 },
+  "limits": [
+    "The city records a 64 m building above grade. The model uses the roughly 225 m mapped stadium outline chord for its length and original freeform roof panels. Exact roof offsets and edge conditions are estimates.",
+    "The model represents the visible standalone stadium, including the entrance apron. The surrounding independently mapped retail, hotel and office buildings and playing field are outside the recipe.",
+    "Horizontal fit follows the public stadium outline. Entrance grade, podium overlaps and underground connections need native Earth review."
+  ],
+  "cameras": [
+    { "name": "zhongxiao-arrival", "position": [171, 89, 235], "lookAt": [0, 27, 0], "fov": 51 },
+    { "name": "titanium-shell", "position": [-81, 183, 149], "lookAt": [0, 20, 0], "fov": 56 },
+    { "name": "opposite-concourse", "position": [-130, 78, -215], "lookAt": [0, 25, 0], "fov": 54 },
+    { "name": "lower-entrance-rim", "position": [34, 6.3, 111], "lookAt": [2, 12, 75], "fov": 66 }
+  ],
+  "reviewGround": 360,
+  "terrain": {
+    "source": "Standard Terrarium z15/27448/14028",
+    "limit": "The local terrain tile was unavailable. Native terrain, public entrance grade and venue-adjacent commercial building joins remain draft."
+  },
+  "mapSource": "https://www.openstreetmap.org/way/442195153",
+  "state": "draft"
+}

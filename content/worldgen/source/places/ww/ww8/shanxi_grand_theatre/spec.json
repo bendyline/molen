@@ -1,0 +1,312 @@
+{
+  "id": "shanxi_grand_theatre",
+  "assetId": "molen.worldgen.structure.shanxi_grand_theatre",
+  "title": "Shanxi Grand Theatre",
+  "category": "performing arts",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.52708,
+    "latitude": 37.80698
+  },
+  "visualBrief": [
+    "Two asymmetrical faceted metal-clad theatre volumes",
+    "Large open portal with deep transparent side foyers",
+    "Continuous heavy slopes and large upper bridge over public steps"
+  ],
+  "sourceFacts": {
+    "heightMeters": 54,
+    "heightEstimated": false,
+    "buildingLengthMeters": 210,
+    "floorAreaSquareMeters": 73000,
+    "completionYear": 2012
+  },
+  "actualBounds": {
+    "min": [
+      -105,
+      0,
+      -54.099998474121094
+    ],
+    "max": [
+      105,
+      54,
+      73.5
+    ]
+  },
+  "size": [
+    210,
+    54,
+    127.5999984741211
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.arte-charpentier.com/en/projects/shanxi-opera-house/",
+    "https://www.v2com-newswire.com/en/newsroom/categories/institutional-architecture/press-kits/896-01/the-shanxi-grand-theater-in-taiyuan-china",
+    "https://scholars.cityu.edu.hk/ws/portalfiles/portal/78786600/1_s2.0_S209526351930024X_main.pdf#page=11",
+    "https://www.aceprosound.com/public/download/ACE%E5%9C%A8%E4%B8%AD%E5%9B%BD-%E5%89%A7%E9%99%A2%E7%89%88-%E5%B0%8F.pdf#page=19",
+    "https://mapcarta.com/W422861195",
+    "https://mapcarta.com/W422861213"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      112.52708,
+      37.80698
+    ],
+    "heading": -1.647,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W422861195",
+    "note": "The architectural study signs the large opening from the City Hall plaza in the west toward the Fen River in the east. The mapped theatre center to east Changfeng Plaza center gives the reverse-bearing estimate for west-facing +Z."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/ww8/shanxi_grand_theatre/models/theatre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "shell": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "metallic": 0.23,
+        "roughness": 0.68
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.21,
+        "roughness": 0.39
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0.05,
+        "roughness": 0.82
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.23,
+        "roughness": 0.63
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "shell": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.68
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.21,
+            "roughness": 0.39
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0.05,
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.63
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "shell": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.68
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.21,
+            "roughness": 0.39
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0.05,
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.63
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "shell": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.68
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.21,
+            "roughness": 0.39
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0.05,
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.63
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Plan breadth, individual roof breakpoints and lower glazing pattern are reconstructed from photographs. The dimensions along the structural axis are approximate.",
+    "Glazing reflects daylight color. Image lighting and interiors are simplified.",
+    "Actual stepped terrace grade and civic-axis plan alignment await native verification."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-plaza-and-portal",
+      "position": [
+        107,
+        65,
+        156
+      ],
+      "lookAt": [
+        0,
+        21,
+        3
+      ],
+      "fov": 57
+    },
+    {
+      "name": "river-and-sloping-silhouettes",
+      "position": [
+        -133,
+        94,
+        -138
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "public-stairs-and-soffit",
+      "position": [
+        -13,
+        7,
+        88
+      ],
+      "lookAt": [
+        0,
+        17,
+        36
+      ],
+      "fov": 66
+    },
+    {
+      "name": "north-hall-and-metal-skin",
+      "position": [
+        -143,
+        61,
+        66
+      ],
+      "lookAt": [
+        -56,
+        24,
+        14
+      ],
+      "fov": 56
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5236,
+    "vertices": 10472,
+    "materials": 5,
+    "bytes": 443020,
+    "sha256": "sha256:1e19cac8a485d6a2b3a56d4a64713046263973ff2af9374e8659c41d45272581"
+  }
+}

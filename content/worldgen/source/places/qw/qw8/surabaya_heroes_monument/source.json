@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.surabaya_heroes_monument",
+  "kind": "static-structure",
+  "title": "Heroes Monument (Tugu Pahlawan)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.surabaya_heroes_monument",
+        "output": "assets/places/qw/qw8/surabaya_heroes_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c77935eeb8ba9fb8e62ea1226aeedf8fbbd374919883b4189cbd1322468d258a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/ten-ribbed-obelisk.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

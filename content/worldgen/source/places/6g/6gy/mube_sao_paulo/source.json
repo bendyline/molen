@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mube_sao_paulo",
+  "kind": "static-structure",
+  "title": "Brazilian Museum of Sculpture and Ecology (MuBE)",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mube_sao_paulo",
+        "output": "assets/places/6g/6gy/mube_sao_paulo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a87e1b8a6b2caf0da7c4c48abfba8a6c8a8362240ddf6dce752ebc225d22a94"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "w_las_vegas",
+  "assetId": "molen.worldgen.structure.w_las_vegas",
+  "title": "W Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1773806,
+    "latitude": 36.0929278
+  },
+  "visualBrief": "Two shallow-V gold slabs · Stepped central crown · Recessed canopy and cream base",
+  "size": [
+    99.91947937011719,
+    148,
+    64.93329429626465
+  ],
+  "actualBounds": {
+    "min": [
+      -50.01947784423828,
+      0,
+      -23.033292770385742
+    ],
+    "max": [
+      49.900001525878906,
+      148,
+      41.900001525878906
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.skyscrapercenter.com/building/delano-las-vegas/4119"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1773806,
+      36.0929278
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/w_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        14.92818374633789,
+        3,
+        73.9000015258789
+      ],
+      "lookAt": [
+        -0.0597381591796875,
+        22,
+        9.433354377746582
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1452,
+    "vertices": 2832,
+    "materials": 4,
+    "bytes": 122100,
+    "sha256": "sha256:d99f83a0ce72d0729e1f37cef9e1a252754b88c8dc5f6047e930e489129e6e24"
+  }
+}

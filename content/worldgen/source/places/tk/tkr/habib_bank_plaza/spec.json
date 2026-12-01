@@ -1,0 +1,227 @@
+{
+  "id": "habib_bank_plaza",
+  "assetId": "molen.worldgen.structure.habib_bank_plaza",
+  "title": "Habib Bank Plaza",
+  "category": "office-tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 67.00556,
+    "latitude": 24.84972
+  },
+  "visualBrief": "A rounded pale modernist concrete shaft with rows of recessed trapezoidal bays, prominent vertical service spine, striped crown and low I. I. Chundrigar Road podium.",
+  "size": [
+    46,
+    101.60000002384186,
+    34.53000068664551
+  ],
+  "actualBounds": {
+    "min": [
+      -23,
+      -0.6000000238418579,
+      -17
+    ],
+    "max": [
+      23,
+      101,
+      17.530000686645508
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "designer": "Leo A. Daly Co.",
+    "publishedHeightMeters": 101,
+    "floors": 22,
+    "bankOpeningYear": 1971
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://dome.mit.edu/entities/picture/87d928e4-4acd-4365-8526-89ab14fba6b2",
+    "https://architect-atlas.com/buildings/habib-bank-plaza-karachi/",
+    "https://remittancesreview.com/menu-script/index.php/remittances/article/download/2627/2156/6229#page=15",
+    "https://commons.wikimedia.org/wiki/File:Habib_Bank_Plaza.jpg",
+    "https://en.wikipedia.org/wiki/Habib_Bank_Plaza",
+    "https://whc.unesco.org/en/statesparties/pk/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      67.00556,
+      24.84972
+    ],
+    "heading": 1.222813,
+    "groundModelY": 0,
+    "source": "https://architect-atlas.com/buildings/habib-bank-plaza-karachi/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The published center and a geotagged Chundrigar Road view support a draft southeast-facing pose. Native footprint correspondence, terrain contact and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior opening depth and footprint dimensions are reconstructed from photographs. The published 101 m value sets the architectural height.",
+    "Nearby towers, changing company signs and interiors are outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "chundrigar-oblique",
+      "position": [
+        63,
+        61,
+        130
+      ],
+      "lookAt": [
+        0,
+        48,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "plaza-grid",
+      "position": [
+        13,
+        13,
+        71
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "crown-and-spine",
+      "position": [
+        51,
+        114,
+        -57
+      ],
+      "lookAt": [
+        0,
+        71,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tk/tkr/habib_bank_plaza/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.26,
+        "roughness": 0.57
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque office window glazing",
+        "roughness": 0.43
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.26,
+            "roughness": 0.57
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque office window glazing",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.26,
+            "roughness": 0.57
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque office window glazing",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 13340,
+    "vertices": 33768,
+    "materials": 4,
+    "bytes": 1378472,
+    "sha256": "sha256:1f52714aaa329fc3c173d5aa161a9d7a61c50436944e946f839e9ece4e8e1b66"
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "id": "narendra_modi_stadium",
+  "assetId": "molen.worldgen.structure.narendra_modi_stadium",
+  "title": "Narendra Modi Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 72.59733,
+    "latitude": 23.09179
+  },
+  "visualBrief": "Open cricket bowl with radial white segmented canopy, two seating decks, color-banded seating and a prominent access ramp.",
+  "size": [
+    306.31982421875,
+    47.360000014305115,
+    358.159912109375
+  ],
+  "actualBounds": {
+    "min": [
+      -153.159912109375,
+      -0.36000001430511475,
+      -153.159912109375
+    ],
+    "max": [
+      153.159912109375,
+      47,
+      205
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the northern public arrival and ramp",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Populous documents a north-side 12 m arrival ramp and unobstructed 132,000-seat bowl. Walter P Moore documents a 30 m roof cantilever, circular perimeter ring and independent structure.",
+    "GCA field size and rooftop photographs inform the inner field and open roof geometry."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://populous.com/showcases/narendra-modi-stadium",
+    "https://www.walterpmoore.com/projects/narendra-modi-stadium-roof-design",
+    "https://gujaratcricketassociation.com/",
+    "https://mapcarta.com/W776718456",
+    "https://mapcarta.com/N12196641366",
+    "https://whc.unesco.org/en/list/1551/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      72.59733,
+      23.09179
+    ],
+    "heading": -3.023922,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W776718456",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Mapped stadium way and Populous’ signed northern approach establish a draft model frame. Nearby metro gives a north-northwestern cue. Exact gate, bowl scale and native podium-to-road grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 47 m crest, estimated outer diameter and individual seat rows are visual approximations.",
+    "Only the landmark bowl, pitch, roof, support rakers and immediate main ramp are authored. Adjacent sports venues and approach roads remain outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "radial-roof-and-bowl",
+      "position": [
+        215,
+        247,
+        270
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "north-podium-ramp",
+      "position": [
+        37,
+        20,
+        239
+      ],
+      "lookAt": [
+        0,
+        22,
+        120
+      ],
+      "fov": 47
+    },
+    {
+      "name": "two-tiers-and-cricket-field",
+      "position": [
+        -106,
+        63,
+        104
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/ts5/narendra_modi_stadium/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.77,
+        "doubleSided": true
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.47,
+        "metallic": 0.28
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Suite level glazing and scoreboard backing",
+        "roughness": 0.47,
+        "metallic": 0.19
+      },
+      "seats": {
+        "slot": "trim",
+        "localRef": "palette:#d3a563",
+        "name": "Color-banded spectator seating",
+        "roughness": 0.73
+      },
+      "turf": {
+        "slot": "roof",
+        "localRef": "palette:#83a269",
+        "name": "Field grass and pitch",
+        "roughness": 0.94
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.77,
+            "doubleSided": true
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.47,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Suite level glazing and scoreboard backing",
+            "roughness": 0.47,
+            "metallic": 0.19
+          },
+          "seats": {
+            "slot": "trim",
+            "localRef": "palette:#d3a563",
+            "name": "Color-banded spectator seating",
+            "roughness": 0.73
+          },
+          "turf": {
+            "slot": "roof",
+            "localRef": "palette:#83a269",
+            "name": "Field grass and pitch",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.77,
+            "doubleSided": true
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.47,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Suite level glazing and scoreboard backing",
+            "roughness": 0.47,
+            "metallic": 0.19
+          },
+          "seats": {
+            "slot": "trim",
+            "localRef": "palette:#d3a563",
+            "name": "Color-banded spectator seating",
+            "roughness": 0.73
+          },
+          "turf": {
+            "slot": "roof",
+            "localRef": "palette:#83a269",
+            "name": "Field grass and pitch",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10614,
+    "vertices": 29802,
+    "materials": 6,
+    "bytes": 1203752,
+    "sha256": "sha256:78231a6e619cb70bfd01801c4cec3982189b266881dd1412f412cf43308d445a"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.torre_banco_macro_buenos_aires",
+  "kind": "static-structure",
+  "title": "Torre Banco Macro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.torre_banco_macro_buenos_aires",
+        "output": "assets/places/69/69y/torre_banco_macro_buenos_aires/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9088075abdfe9870bbf442de316dab560a6427e76c0c161238e5715d09222546"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/banco-macro.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

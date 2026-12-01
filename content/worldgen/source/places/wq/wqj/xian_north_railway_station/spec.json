@@ -1,0 +1,191 @@
+{
+  "id": "xian_north_railway_station",
+  "assetId": "molen.worldgen.structure.xian_north_railway_station",
+  "title": "Xi’an North Railway Station",
+  "category": "railway_station",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 108.93403,
+    "latitude": 34.37767
+  },
+  "visualBrief": "Very broad station envelope with long glazed skylight wells, repeated entrance bays and south-facing horizontal public facade.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the established south plaza and forecourt entrance."
+  },
+  "sourceFacts": {
+    "publishedStationComplexLengthMeters": 550,
+    "publishedStationComplexWidthMeters": 440,
+    "stationComplexFloorAreaSquareMeters": 336600,
+    "opened": 2011
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://xetdz.xa.gov.cn/xwzx/jkdt/1843474711789547522.html",
+    "https://news.sina.com.cn/c/2011-01-09/015121784063.shtml",
+    "https://commons.wikimedia.org/wiki/File:Xi%27an_North_Railway_Station_%28South%29.jpg",
+    "https://www.palram.com/wp-content/uploads/2018/02/Palram_Architectural_Projects_Portfolio_61246_en.pdf#page=42",
+    "https://en.wikipedia.org/wiki/Xi%27an_North_railway_station",
+    "https://mapcarta.com/N4185074601",
+    "https://whc.unesco.org/en/list/1442/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      108.93403,
+      34.37767
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/4185074601",
+    "sourceDocument": "site-reference.json",
+    "note": "The named railway station node and a second published station coordinate agree within roughly 15 m. This is the intercity passenger terminal between paired plazas. The metro, satellite parking structures, viaduct approaches and separate rail platform roofs are outside the placement envelope."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wq/wqj/xian_north_railway_station/models/xianbei-plaza-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.32,
+            "roughness": 0.6
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.27,
+            "roughness": 0.65
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "station façade and skylight glazing",
+            "slot": "window",
+            "metallic": 0.21,
+            "roughness": 0.28
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "wide-dual-plaza-hall",
+      "position": [
+        416,
+        216,
+        501
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south-entrance-bays",
+      "position": [
+        82,
+        12,
+        302
+      ],
+      "lookAt": [
+        0,
+        18,
+        201
+      ],
+      "fov": 59
+    },
+    {
+      "name": "glazed-roof-wells",
+      "position": [
+        -264,
+        243,
+        -322
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    440,
+    35.994140625,
+    560.2000122070312
+  ],
+  "actualBounds": {
+    "min": [
+      -220,
+      0,
+      -280.1000061035156
+    ],
+    "max": [
+      220,
+      35.994140625,
+      280.1000061035156
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7256,
+    "vertices": 14512,
+    "materials": 5,
+    "bytes": 612752,
+    "sha256": "sha256:c4a345e1a2a32033fda822530c98bec4de89df0ab9aaaa48a15367fe5aacd992"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aga_khan_museum_toronto",
+  "kind": "static-structure",
+  "title": "Aga Khan Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aga_khan_museum_toronto",
+        "output": "assets/places/dp/dpz/aga_khan_museum_toronto/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e3aa9f4980175ace9be61f3c63e4576b124dd2d08e2eeaad94a4275a315299f5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/aga-khan-museum.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

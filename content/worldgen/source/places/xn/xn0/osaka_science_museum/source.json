@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.osaka_science_museum",
+  "kind": "static-structure",
+  "title": "Osaka Science Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.osaka_science_museum",
+        "output": "assets/places/xn/xn0/osaka_science_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ef7e17b7bbaae17a47531b9df060e3c930b63e469eabb73465a0275908b3620"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/orbital-balconies.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "draft-placement-evidence.json",
+      "native-placement-review.json"
+    ]
+  }
+}

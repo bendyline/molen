@@ -1,0 +1,117 @@
+{
+  "id": "treasure_island_las_vegas",
+  "assetId": "molen.worldgen.structure.treasure_island_las_vegas",
+  "title": "Treasure Island Hotel & Casino",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.171944,
+    "latitude": 36.125
+  },
+  "visualBrief": "Rose-terracotta hotel tower with an embracing curve and a plainer rear wing · Pale vertical window framing and taller central crown · Low waterfront frontage with the masted ship in Sirens’ Cove",
+  "size": [
+    192.8000030517578,
+    112.19999694824219,
+    168.52761840820312
+  ],
+  "actualBounds": {
+    "min": [
+      -96.4000015258789,
+      0,
+      -84.02761840820312
+    ],
+    "max": [
+      96.4000015258789,
+      112.19999694824219,
+      84.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.skyscrapercenter.com/building/treasure-island-hotel-casino/14139",
+    "https://commons.wikimedia.org/wiki/Category:Exterior_of_Treasure_Island_Hotel_and_Casino",
+    "https://www.cityfeet.com/cont/listing/3300-s-las-vegas-blvd-las-vegas-nv-89109/cs33842513"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.171944,
+      36.125
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/treasure_island_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        28.92000045776367,
+        3,
+        119.2040005493164
+      ],
+      "lookAt": [
+        0,
+        22,
+        0.2361907958984375
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2468,
+    "vertices": 4880,
+    "materials": 6,
+    "bytes": 208964,
+    "sha256": "sha256:727d2251aa5e795416fc7504e2030483625a6212ee182a5863f3ca2e0eff985d"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.surat_fort",
+  "kind": "static-structure",
+  "title": "Surat Fort (Surat Castle)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.surat_fort",
+        "output": "assets/places/te/teg/surat_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b34e71c3ba3c94e6b122ed33b7afa9dff14bfa3903c79d478011381f01a45267"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/tapi-restored-round-bastions.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

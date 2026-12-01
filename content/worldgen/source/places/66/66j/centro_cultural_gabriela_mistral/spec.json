@@ -1,0 +1,211 @@
+{
+  "id": "centro_cultural_gabriela_mistral",
+  "assetId": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
+  "title": "Centro Cultural Gabriela Mistral",
+  "category": "civic",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -70.63978,
+    "latitude": -33.4392
+  },
+  "visualBrief": "Two glass volumes behind perforated weathering-steel screens share a broad canopy over the open Plaza Central.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces Avenida Libertador Bernardo O’Higgins (Alameda), with the west building to the left.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architects": "Cristián Fernández Arquitectos and Lateral Arquitectura & Diseño",
+    "phaseOneCompleted": 2010,
+    "coveredPlazaPublishedDimensionsMeters": [
+      26,
+      32
+    ],
+    "plazaPublishedAreaSquareMeters": 832,
+    "culturalCenterPhaseOne": "Occupied buildings A and B",
+    "screen": "Perforated weathering steel"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://architecture-history.org/books/A%20u%20594%20-%20Architecture%20in%20Chile.pdf#page=144",
+    "https://architectural.hunterdouglas.cl/proyectos-arquitectonicos/centro-cultural-gabriela-mistral-gam/",
+    "https://gam.cl/es/somos/infraestructura/espacios-programaticos/plaza-central/",
+    "https://www.teatroamil.cl/static/platea2025/docs/anteriores/Guia-del-Programador-PLATEA-25-V2.0.pdf#page=4",
+    "https://gam.cl/documents/1527/Brochure_comercial_202603.pptx_1.pdf#page=2",
+    "https://camara.cl/verDoc.aspx?prmID=37063&prmTipo=DOCUMENTORESPUESTAOFICIOCOMISION#page=1",
+    "https://mapcarta.com/es/W37356526",
+    "https://www.openstreetmap.org/node/252527603",
+    "https://www.openstreetmap.org/node/1157168087",
+    "https://whc.unesco.org/en/statesparties/cl/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -70.63978,
+      -33.4392
+    ],
+    "heading": 0.438,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/es/W37356526",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W37356526 identifies the main GAM building from the site’s Phase I footprint. GAM’s venue plan places Alameda on the entry side, Villavicencio behind, Lastarria to the west and Namur to the east. The working bearing is perpendicular to the mapped Alameda corridor, using the Universidad Católica and Baquedano metro locations as controls. Native review should align the canopy edge and Plaza Central opening with the occupied A and B buildings."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/66/66j/centro_cultural_gabriela_mistral/models/gam-cultural-center.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "ground": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0.16
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0.07
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.58,
+            "metallic": 0.18
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the operating Phase I volumes and the open central passage. The unfinished Phase II theatre building is outside the model extent.",
+    "Panel perforations are represented by simplified apertures. Canopy thickness, model depth and column positions are visual estimates pending alignment to native source geometry."
+  ],
+  "qaCameras": [
+    {
+      "name": "alameda-approach",
+      "position": [
+        86,
+        36,
+        110
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "central-plaza",
+      "position": [
+        -8,
+        4.6,
+        44
+      ],
+      "lookAt": [
+        -8,
+        9,
+        -1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "perforated-steel",
+      "position": [
+        62,
+        11,
+        47
+      ],
+      "lookAt": [
+        35,
+        11,
+        22
+      ],
+      "fov": 57
+    },
+    {
+      "name": "canopy-and-street-block",
+      "position": [
+        -55,
+        108,
+        85
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    132,
+    18.239999771118164,
+    64.99999809265137
+  ],
+  "actualBounds": {
+    "min": [
+      -66,
+      0,
+      -31.899999618530273
+    ],
+    "max": [
+      66,
+      18.239999771118164,
+      33.099998474121094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3624,
+    "vertices": 7248,
+    "materials": 5,
+    "bytes": 307648,
+    "sha256": "sha256:cd8dbb85a132bc5a24cf81cac7cefec3f7b700ef3aed20a05077ff4d41a87182"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kohan_ceram_central_office",
+  "kind": "static-structure",
+  "title": "Kohan Ceram Central Office",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kohan_ceram_central_office",
+        "output": "assets/places/tn/tnk/kohan_ceram_central_office/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aed76e1fd5db19a0fd61d232600a3d095267cacb5b20972d150df9590248cd2c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/kohan-ceram.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

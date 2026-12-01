@@ -1,0 +1,332 @@
+{
+  "id": "bangladesh_military_museum",
+  "assetId": "molen.worldgen.structure.bangladesh_military_museum",
+  "title": "Bangladesh Military Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 90.3858,
+    "latitude": 23.76385
+  },
+  "visualBrief": "An angular granite arrival leads to a silver-framed blue geodesic dome. Broad fair-faced concrete galleries flank the entrance and rise into a circular grass-covered annex around an inner court.",
+  "sourceFacts": {
+    "heightMeters": 19.488,
+    "domeHeightMeters": 18.288,
+    "domeDiameterMeters": 36.576,
+    "siteAcres": 9.3,
+    "completed": 2022
+  },
+  "actualBounds": {
+    "min": [
+      -66.5,
+      0,
+      -82.95838165283203
+    ],
+    "max": [
+      66.5,
+      19.552753448486328,
+      58
+    ]
+  },
+  "size": [
+    133,
+    19.552753448486328,
+    140.95838165283203
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://nakshabid.com/projects/bangabandhu-military-museum/",
+    "https://sthapattya-o-nirman.com/en/projects/military-museum-project",
+    "https://marufraihan.works/work/bangabandhu-military-museum/",
+    "https://bangladeshmilitarymuseum.org/visit",
+    "https://en.wikipedia.org/wiki/Bangladesh_Military_Museum",
+    "https://www.openstreetmap.org/node/5289773621"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      90.3858,
+      23.76385
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/5289773621",
+    "note": "The published museum point lies south of Bijoy Sarani. The architect identifies the formal court approach from that road. Model +Z faces approximately north and +X faces west. Heading uncertainty is approximately 30 degrees."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wh/wh0/bangladesh_military_museum/models/museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.78
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.93
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.24,
+        "roughness": 0.48
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.2,
+        "roughness": 0.32
+      },
+      "water": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.11,
+        "roughness": 0.35
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.24,
+            "roughness": 0.48
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.32
+          },
+          "water": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.11,
+            "roughness": 0.35
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.24,
+            "roughness": 0.48
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.32
+          },
+          "water": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.11,
+            "roughness": 0.35
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.24,
+            "roughness": 0.48
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.32
+          },
+          "water": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.11,
+            "roughness": 0.35
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Published dome height and diameter control the geodesic mass. The 1.2 m model curb, gallery widths, steps, angles and sloping annular roof are reconstructed from exterior photographs.",
+    "The model includes the structure and immediate hardscaped courts. It excludes equipment displays, landscaping, inscriptions, surrounding roads, detached buildings and interiors.",
+    "The OSM node and rounded published point locate the museum site. Native coverage, footprint identity and actual grade remain unverified."
+  ],
+  "qaCameras": [
+    {
+      "name": "formal-arrival",
+      "position": [
+        -105,
+        77,
+        149
+      ],
+      "lookAt": [
+        -10,
+        5,
+        -4
+      ],
+      "fov": 41
+    },
+    {
+      "name": "annular-court",
+      "position": [
+        -105,
+        107,
+        -114
+      ],
+      "lookAt": [
+        -8,
+        5,
+        -12
+      ],
+      "fov": 53
+    },
+    {
+      "name": "geodesic-dome",
+      "position": [
+        40,
+        14,
+        82
+      ],
+      "lookAt": [
+        0,
+        10,
+        13
+      ],
+      "fov": 40
+    },
+    {
+      "name": "court-and-gallery",
+      "position": [
+        -99,
+        58,
+        55
+      ],
+      "lookAt": [
+        -15,
+        4,
+        -10
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 12218,
+    "vertices": 24658,
+    "materials": 6,
+    "bytes": 1037888,
+    "sha256": "sha256:54807c4f63f6f90dee8f2a1b63a64770023199d802f88be509e5cde5c96b3fb5"
+  }
+}

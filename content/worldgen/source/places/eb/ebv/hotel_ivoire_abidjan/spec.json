@@ -1,0 +1,214 @@
+{
+  "id": "hotel_ivoire_abidjan",
+  "assetId": "molen.worldgen.structure.hotel_ivoire_abidjan",
+  "title": "Hôtel Ivoire",
+  "category": "hotel",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.00528,
+    "latitude": 5.326625
+  },
+  "visualBrief": "A tall white concrete tower with fine vertical fins and a broader early hotel slab frame connected low buildings and pool-side pavilions.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X runs from the tall western tower to the original eastern slab. Local +Z faces the pool and lagoon grounds.",
+    "origin": "Approximate midpoint between the original hotel building and the western tower"
+  },
+  "sourceFacts": {
+    "originalArchitects": "Heinz Fenchel and Thomas Leitersdorf, with master planning contributions from William Pereira",
+    "renovationArchitect": "Pierre Fakhoury",
+    "originalHotelOpening": 1963,
+    "towerAdded": 1969,
+    "architecturalHeightMeters": 100,
+    "publishedTowerFloors": 24,
+    "publishedOriginalHotelFloors": 17,
+    "originalPublishedPoolComplexAreaSquareMeters": 7000
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://sofitel.accor.com/en/hotels/8844.html",
+    "https://pfoafrica.com/projets/hotel-ivoire-la-tour/",
+    "https://escholarship.org/content/qt36n9s8fs/qt36n9s8fs.pdf#page=30",
+    "https://acarta.app/destination/ci/place/hotel-ivoire",
+    "https://mapcarta.com/W429058299",
+    "https://mapcarta.com/N4281809700",
+    "https://mapcarta.com/W147068704",
+    "https://whc.unesco.org/en/list/1322/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -4.00528,
+      5.326625
+    ],
+    "heading": -0.332,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W429058299",
+    "sourceDocument": "site-reference.json",
+    "note": "The model origin is the midpoint of the individual named hotel building W429058299 and the rooftop restaurant N4281809700. The latter is independently documented at the top of the 100 m hotel tower. The bearing follows that two-building line. The separately mapped Hôtel Ivoire garden lies on the outward side and fixes the sign. Review individual building outlines and the pool terrace’s grade in the native scene."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/eb/ebv/hotel_ivoire_abidjan/models/hotel-ivoire.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "white": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.47,
+            "metallic": 0.12
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0.05
+          },
+          "windows": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.21,
+            "metallic": 0.18
+          },
+          "pool": {
+            "localRef": "palette:#cffaff",
+            "slot": "window",
+            "roughness": 0.31,
+            "metallic": 0.04
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the two hotel wings, their connecting lobby and representative immediate pool-side pavilions. City blocks, casino, congress venue and lagoon water remain external.",
+    "Heights and wing hierarchy follow the contractor and historic photographs. Pool contours, pavilions, roof furniture, exact site elevations and individual window counts are approximate."
+  ],
+  "qaCameras": [
+    {
+      "name": "lagoon-approach",
+      "position": [
+        32,
+        53,
+        216
+      ],
+      "lookAt": [
+        4,
+        33,
+        19
+      ],
+      "fov": 52
+    },
+    {
+      "name": "original-and-new-wings",
+      "position": [
+        -151,
+        68,
+        -99
+      ],
+      "lookAt": [
+        -5,
+        38,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "poolside-terrace",
+      "position": [
+        12,
+        4.2,
+        89
+      ],
+      "lookAt": [
+        -2,
+        21,
+        22
+      ],
+      "fov": 65
+    },
+    {
+      "name": "pavilions-and-hotel",
+      "position": [
+        112,
+        133,
+        136
+      ],
+      "lookAt": [
+        1,
+        34,
+        26
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    171.02000427246094,
+    100,
+    99.94693374633789
+  ],
+  "actualBounds": {
+    "min": [
+      -74.80000305175781,
+      0,
+      -16.700000762939453
+    ],
+    "max": [
+      96.22000122070312,
+      100,
+      83.24693298339844
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 11424,
+    "vertices": 22690,
+    "materials": 6,
+    "bytes": 957528,
+    "sha256": "sha256:1dd0d590542408626c9fd933750fcf9641d267b70964209194219efc3e3929c6"
+  }
+}

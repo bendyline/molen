@@ -1,0 +1,243 @@
+{
+  "id": "ankara_high_speed_railway_station",
+  "assetId": "molen.worldgen.structure.ankara_high_speed_railway_station",
+  "title": "Ankara High-Speed Train Station",
+  "category": "railway-station",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.84344,
+    "latitude": 39.9349
+  },
+  "visualBrief": "Long 2016 station with an angled rising roof on the road side, glazed concourse, repeated diagonal fins and a heavily recessed public entry.",
+  "size": [
+    397.79998779296875,
+    30.329999536275864,
+    93.45999908447266
+  ],
+  "actualBounds": {
+    "min": [
+      -198.89999389648438,
+      -0.3499999940395355,
+      -42
+    ],
+    "max": [
+      198.89999389648438,
+      29.979999542236328,
+      51.459999084472656
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the southwestern Celal Bayar Boulevard frontage",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The building engineer reports a roughly 400 m high-speed station length and roof rising from the historic station side toward Celal Bayar.",
+    "The ministry reports an approximately 33,500 m² building footprint, with three 400-m high-speed platforms. The contractor independently dates public opening to October 29, 2016."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://mapcarta.com/W1079040723",
+    "https://www.openstreetmap.org/node/9998442588",
+    "https://www.openstreetmap.org/node/9998442586",
+    "https://www.yurdakul.com/en/project/ankara-yuksek-hizli-tren-gari",
+    "https://www.uab.gov.tr/uploads/pages/demiryolu/demiryolu.pdf#page=39",
+    "https://www.usgbc.org/projects/ankara-yuksek-hizli-tren-gari",
+    "https://caa.cankaya.edu.tr/bitstreams/a4677e76-30a9-4477-95d3-e8e9fb0216fa/download#page=125",
+    "https://whc.unesco.org/en/documents/195248"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.84344,
+      39.9349
+    ],
+    "heading": -0.793697,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1079040723",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named high-speed terminal way W1079040723 gives the modern building’s center. The code front faces the Celal Bayar side, toward the southwest. Native curb slope, floor slabs and replacement checks remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Model footprint width and 30 m crown are representative, including overhangs. Street bay divisions and envelope cladding are approximated from the completed exterior. The historic railway station and independent tracks are outside the mesh."
+  ],
+  "qaCameras": [
+    {
+      "name": "road-front-and-ascending-roof",
+      "position": [
+        250,
+        95,
+        342
+      ],
+      "lookAt": [
+        0,
+        11,
+        1
+      ],
+      "fov": 47
+    },
+    {
+      "name": "recessed-concourse-entry",
+      "position": [
+        40,
+        8,
+        122
+      ],
+      "lookAt": [
+        0,
+        14,
+        44
+      ],
+      "fov": 47
+    },
+    {
+      "name": "lower-rail-side-and-roof",
+      "position": [
+        -258,
+        133,
+        -271
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sx/sxp/ankara_high_speed_railway_station/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.71
+      },
+      "fin": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#637c84",
+        "name": "Sky-lit concourse glass and curtain wall",
+        "roughness": 0.42
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.71
+          },
+          "fin": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#637c84",
+            "name": "Sky-lit concourse glass and curtain wall",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.71
+          },
+          "fin": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#637c84",
+            "name": "Sky-lit concourse glass and curtain wall",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5040,
+    "vertices": 10080,
+    "materials": 5,
+    "bytes": 426648,
+    "sha256": "sha256:a651f6aa7693a0e9aa646eb66d52a3a8e55c677f838a13633024a60d2c8b5233"
+  }
+}

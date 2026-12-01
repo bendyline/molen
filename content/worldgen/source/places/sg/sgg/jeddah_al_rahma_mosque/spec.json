@@ -1,0 +1,192 @@
+{
+  "id": "jeddah_al_rahma_mosque",
+  "assetId": "molen.worldgen.structure.jeddah_al_rahma_mosque",
+  "title": "Al-Rahma Floating Mosque",
+  "category": "mosque",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 39.10083,
+    "latitude": 21.64871
+  },
+  "visualBrief": "White mosque and arcaded terraces standing above the Red Sea on piles, with an emerald-turquoise main dome, smaller cupolas and a white minaret.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Nominal sea level below the platform",
+    "note": "Local +Z points east toward the approximate North Corniche approach. Native bank shape, walkway endpoint and tide remain open."
+  },
+  "sourceFacts": {
+    "reportedSiteSquareMeters": 2400,
+    "publishedOuterDomeCount": 52,
+    "opened": 1985
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://spa.gov.sa/en/N2276744",
+    "https://saudipedia.com/en/al-rahma-mosque",
+    "https://www.atlasobscura.com/places/the-floating-mosque-2",
+    "https://wordpress.org/photos/photo/5936ab367a/",
+    "https://thestock.sa/en/content/video/3345",
+    "https://mapcarta.com/N539501874",
+    "https://whc.unesco.org/en/list/1361/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      39.10083,
+      21.64871
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "datum": "sea-level",
+    "elevation": 0,
+    "source": "https://www.openstreetmap.org/node/539501874",
+    "sourceDocument": "site-reference.json",
+    "note": "The named place-of-worship point agrees with the published offshore mosque coordinate. Photos place the open arches and short footbridge between the hall and the eastern Corniche. Draft model origin uses sea level and explicitly represents pile bases at the visual waterline. Native bathymetry, actual tide, walkway landing and pile depths are unverified."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sg/sgg/jeddah_al_rahma_mosque/models/turquoise-dome-on-red-sea-piles.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "plaster": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.29,
+            "roughness": 0.56
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.34,
+            "roughness": 0.59
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "shaded mosque windows and arches",
+            "slot": "window",
+            "metallic": 0.1,
+            "roughness": 0.35
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "above-the-red-sea",
+      "position": [
+        66,
+        22,
+        -78
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "approach-and-white-arcades",
+      "position": [
+        21,
+        8,
+        48
+      ],
+      "lookAt": [
+        0,
+        8,
+        16
+      ],
+      "fov": 58
+    },
+    {
+      "name": "turquoise-dome-and-pile-platform",
+      "position": [
+        -71,
+        66,
+        68
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    49.18000030517578,
+    34.52000045776367,
+    68.03000068664551
+  ],
+  "actualBounds": {
+    "min": [
+      -24.59000015258789,
+      0,
+      -24.899999618530273
+    ],
+    "max": [
+      24.59000015258789,
+      34.52000045776367,
+      43.130001068115234
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9012,
+    "vertices": 17468,
+    "materials": 5,
+    "bytes": 740268,
+    "sha256": "sha256:4b9695037a983275e2fac48d333e6e7a3f6ca0df68554227500305eaf41747d2"
+  }
+}

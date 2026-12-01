@@ -1,0 +1,270 @@
+{
+  "id": "kai_tak_stadium",
+  "assetId": "molen.worldgen.structure.kai_tak_stadium",
+  "wikidataId": "Q134593792",
+  "title": "Kai Tak Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.19736,
+    "latitude": 22.32221
+  },
+  "visualBrief": "A rounded blue and violet bowl in triangular metallic facets, with a broad stepped plaza and two silver retractable roof leaves parked open.",
+  "size": [
+    254,
+    58.58000183105469,
+    278
+  ],
+  "actualBounds": {
+    "min": [
+      -127,
+      0,
+      -139
+    ],
+    "max": [
+      127,
+      58.58000183105469,
+      139
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X approximately east across the roof tracks",
+    "front": "+Z approximately south toward Victoria Harbour and the South Stand",
+    "origin": "Grade beneath the mapped main stadium center"
+  },
+  "sourceFacts": {
+    "address": "39 Shing Kai Road, Kowloon",
+    "architect": "Populous",
+    "capacity": 50000,
+    "roofOpeningMeters": [
+      87,
+      141
+    ],
+    "roofTrussSpanMeters": 180,
+    "cladding": "iridescent triangular panels"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.arup.com/en-us/projects/kai-tak-stadium/",
+    "https://www.sbp.de/en/project/kai-tak-sports-park/",
+    "https://www.kaitaksportspark.com.hk/newsroom/kai-tak-sports-park-receives-the-final-shipment-for-the-main-stadiums-retractable-roof-steel-structure",
+    "https://www.cstb.gov.hk/file_manager/en/documents/policies/mpsc_20190409_01_eng.pdf#page=2",
+    "https://mapcarta.com/W609099609",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.19736,
+      22.32221
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W609099609",
+    "note": "Main stadium way 609099609 gives the center. Nominal cardinal axes follow the engineering description of east–west roof travel and the government’s south harbour stand. Exact local deviations, thresholds and plaza grade remain provisional. Terrain tile 15/26778/14298 is absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 87 by 141 m opening follows the roof engineer. Choice of static retracted position, envelope height, facade facet spacing and seat bands are exterior interpretations.",
+    "The roof leaves depict an open arrangement, including their distinct side positions. Indoor Arena, connecting premises and sports park plazas outside the immediate stadium are separate.",
+    "Native geographic fit and site elevations await viewer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "open-roof-and-field",
+      "position": [
+        -54,
+        241,
+        73
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 59
+    },
+    {
+      "name": "iridescent-plaza-facets",
+      "position": [
+        75,
+        8,
+        174
+      ],
+      "lookAt": [
+        5,
+        24,
+        61
+      ],
+      "fov": 55
+    },
+    {
+      "name": "retracted-leaves-and-rims",
+      "position": [
+        -188,
+        109,
+        -156
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 58
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/we/wec/kai_tak_stadium/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.56,
+        "metallic": 0.21
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "panels": {
+        "slot": "wall",
+        "localRef": "palette:#70678c",
+        "name": "blue violet iridescent panels",
+        "roughness": 0.53,
+        "metallic": 0.17
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#526776",
+        "name": "south stand glazing",
+        "roughness": 0.29,
+        "metallic": 0.14
+      },
+      "seats": {
+        "slot": "wall",
+        "localRef": "palette:#526b76",
+        "name": "stadium seating bands",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "grass": {
+        "slot": "foundation",
+        "localRef": "palette:#608350",
+        "name": "field grass",
+        "roughness": 0.93,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.56,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "panels": {
+            "slot": "wall",
+            "localRef": "palette:#70678c",
+            "name": "blue violet iridescent panels",
+            "roughness": 0.53,
+            "metallic": 0.17
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#526776",
+            "name": "south stand glazing",
+            "roughness": 0.29,
+            "metallic": 0.14
+          },
+          "seats": {
+            "slot": "wall",
+            "localRef": "palette:#526b76",
+            "name": "stadium seating bands",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#608350",
+            "name": "field grass",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5264,
+    "vertices": 12108,
+    "materials": 8,
+    "bytes": 503332,
+    "sha256": "sha256:f904555c0390998bb2c7887b10d1dd925e252d85b1dd5cbfbf4c267eeb2395ba"
+  }
+}

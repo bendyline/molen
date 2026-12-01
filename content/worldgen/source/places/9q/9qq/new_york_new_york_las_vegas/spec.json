@@ -1,0 +1,125 @@
+{
+  "id": "new_york_new_york_las_vegas",
+  "assetId": "molen.worldgen.structure.new_york_new_york_las_vegas",
+  "title": "New York-New York Hotel & Casino",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1743139,
+    "latitude": 36.1022389
+  },
+  "visualBrief": "Stepped Empire State and ribbed Chrysler towers above a miniature skyline · Patinated Statue of Liberty and paired Brooklyn Bridge arches · Red roller coaster with its elevated Tropicana turn",
+  "size": [
+    216.1500015258789,
+    161,
+    169.9000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -129.5,
+      0,
+      -74.9000015258789
+    ],
+    "max": [
+      86.6500015258789,
+      161,
+      95
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.sec.gov/Archives/edgar/data/789570/000156459018003942/mgm-ex991_14.htm",
+    "https://robbinsbecher.com/projects/new-york-new-york-las-vegas-nevada/",
+    "https://fotospot.com/attractions/nevada/statue-of-liberty-las-vegas"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1743139,
+      36.1022389
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/new_york_new_york_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 1.5,
+        "prune": true
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        -146,
+        44,
+        216
+      ],
+      "lookAt": [
+        -32,
+        61,
+        28
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4195,
+    "vertices": 8751,
+    "materials": 6,
+    "bytes": 369000,
+    "sha256": "sha256:7bb9957c961dc7e21d705304588bd07545510271407dd8cc67f0611325a9d9ab"
+  }
+}

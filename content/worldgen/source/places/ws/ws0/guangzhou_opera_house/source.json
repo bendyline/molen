@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guangzhou_opera_house",
+  "kind": "static-structure",
+  "title": "Guangzhou Opera House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guangzhou_opera_house",
+        "output": "assets/places/ws/ws0/guangzhou_opera_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54b2dd3c70497ca977f0c72d0cf78270af9ff346e4f592448f96185ea0195463"
+      }
+    ],
+    "generators": [
+      {
+        "id": "guangzhou-opera-house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/opera-house.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "draft-placement-evidence.json"
+    ]
+  }
+}

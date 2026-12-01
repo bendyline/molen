@@ -1,0 +1,360 @@
+{
+  "id": "royal_jewelry_museum_alexandria",
+  "assetId": "molen.worldgen.structure.royal_jewelry_museum_alexandria",
+  "title": "Royal Jewelry Museum",
+  "wikidataId": "Q1323293",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 29.96314,
+    "latitude": 31.24078
+  },
+  "visualBrief": "A two-wing pale plaster palace with an enclosed link, classical entrance portico, arched balconies and formal garden path.",
+  "sourceFacts": {
+    "heightMeters": 16.15,
+    "modeledAboveGroundStoreys": 2,
+    "wings": 2,
+    "constructionStartYear": 1919,
+    "museumOpenedYear": 1986
+  },
+  "actualBounds": {
+    "min": [
+      -28.100000381469727,
+      0,
+      -15.819999694824219
+    ],
+    "max": [
+      31.5,
+      16.149999618530273,
+      36.599998474121094
+    ]
+  },
+  "size": [
+    59.60000038146973,
+    16.149999618530273,
+    52.41999816894531
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the palace forecourt, with the documented eastern wing on +X",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://egymonuments.gov.eg/museums/royal-jewelry-museum/",
+    "https://www.arabcont.com/english/project-445",
+    "https://commons.wikimedia.org/wiki/File:AlexRoyalJewelleryMusLeft.jpg",
+    "https://commons.wikimedia.org/wiki/File:AlexRoyalJewelleryMusCorridor.jpg",
+    "https://mapcarta.com/W1008645834",
+    "https://whc.unesco.org/en/statesparties/eg/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      29.96314,
+      31.24078
+    ],
+    "heading": null,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1008645834",
+    "note": "Named museum way 1008645834 has a corroborating Wikidata locator within a couple of metres. The Ministry of Tourism and Antiquities identifies the eastern and western wings and documents the east entry hall. The published photos establish the relative entrance and wing arrangement. A verified north-up ring or garden approach is still needed for signed orientation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/st/stt/royal_jewelry_museum_alexandria/models/royal-jewelry-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71,
+        "metallic": 0.15
+      },
+      "garden": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 1,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.11
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.15
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.15
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.15
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The dimensions, portico depths, stair lengths, window count and gardens are working estimates based on built exterior views. The project includes the immediate landscaped approach."
+  ],
+  "qaCameras": [
+    {
+      "name": "garden-front-and-two-wings",
+      "position": [
+        62,
+        34,
+        91
+      ],
+      "lookAt": [
+        1,
+        6.5,
+        6
+      ],
+      "fov": 47
+    },
+    {
+      "name": "enclosed-link-and-rear-wing",
+      "position": [
+        -63,
+        58,
+        -63
+      ],
+      "lookAt": [
+        0,
+        7,
+        -1
+      ],
+      "fov": 51
+    },
+    {
+      "name": "eastern-portico-and-stairs",
+      "position": [
+        39,
+        6,
+        51
+      ],
+      "lookAt": [
+        14,
+        8.1,
+        16
+      ],
+      "fov": 58
+    },
+    {
+      "name": "plaster-friezes-and-arched-wing",
+      "position": [
+        -58,
+        21,
+        39
+      ],
+      "lookAt": [
+        -12,
+        7.1,
+        12
+      ],
+      "fov": 56
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9272,
+    "vertices": 18094,
+    "materials": 7,
+    "bytes": 766720,
+    "sha256": "sha256:01836698e209be867ee98dfe090d93750de7e6477d27b341d29aee6c8fbbc987"
+  }
+}

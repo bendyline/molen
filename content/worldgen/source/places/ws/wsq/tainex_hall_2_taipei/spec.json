@@ -1,0 +1,330 @@
+{
+  "id": "tainex_hall_2_taipei",
+  "assetId": "molen.worldgen.structure.tainex_hall_2_taipei",
+  "title": "Taipei Nangang Exhibition Center, Hall 2",
+  "wikidataId": "Q28409336",
+  "category": "exhibition center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.61545,
+    "latitude": 25.05618
+  },
+  "visualBrief": "Stacked exhibition halls with translucent jade louvers, a tall east entrance foyer, a folded silver roof and planted roof terraces.",
+  "sourceFacts": {
+    "heightMeters": 46.05,
+    "publishedLongHallMeters": 153,
+    "publishedShortHallMeters": 126,
+    "publishedExhibitionHallSquareMeters": 19300,
+    "publishedTerraceHeightMeters": 30,
+    "publishedGrossAreaSquareMeters": 155000,
+    "openingYear": 2019
+  },
+  "actualBounds": {
+    "min": [
+      -62.20000076293945,
+      0,
+      -72.66500091552734
+    ],
+    "max": [
+      62.20000076293945,
+      46.04999923706055,
+      98
+    ]
+  },
+  "size": [
+    124.4000015258789,
+    46.04999923706055,
+    170.66500091552734
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the east entrance foyer toward Hall 1",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.gmp.de/en/projects/7623/taipei-nangang-exhibition-center-tainex-2",
+    "https://www.gmp.de/en/news/41/press/9273/nangang-exhibition-hall-gmp-completes-expansion-of-exhibition-center-in-taipei",
+    "https://www.twarchitect.org.tw/works/%E5%9C%8B%E5%AE%B6%E6%9C%83%E5%B1%95%E4%B8%AD%E5%BF%83%E5%8D%97%E6%B8%AF%E5%B1%95%E8%A6%BD%E9%A4%A8%E4%BA%8C%E9%A4%A8/",
+    "https://www.tainex.com.tw/about/about",
+    "https://www.openstreetmap.org/way/558011740",
+    "https://whc.unesco.org/en/list/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.61545,
+      25.05618
+    ],
+    "heading": 1.572820872427573,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/558011740",
+    "note": "OpenStreetMap way 558011740 identifies Hall 2. The east-facing foyer chord from node 12218574320 northward to node 12218574322 establishes local +X. The architect and operator both show the foyer facing Hall 1 across Jingmao 2nd Road, signing local +Z at 89.88 degrees compass."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsq/tainex_hall_2_taipei/models/tainex-hall-2.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.7,
+        "metallic": 0.23
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.74,
+        "metallic": 0.16
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "sideGlass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.32,
+        "metallic": 0.17
+      },
+      "entryGlass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.26,
+        "metallic": 0.2
+      },
+      "garden": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.94,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.7,
+            "metallic": 0.23
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "sideGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.17
+          },
+          "entryGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.2
+          },
+          "garden": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.7,
+            "metallic": 0.23
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "sideGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.17
+          },
+          "entryGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.2
+          },
+          "garden": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.7,
+            "metallic": 0.23
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "sideGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.17
+          },
+          "entryGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.2
+          },
+          "garden": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The roof height and hall widths follow published dimensions and the mapped building. Fold heights, glazing modules and terrace planting layout are approximated from photographs.",
+    "Only the second exhibition center is represented. Hall 1, city roads, exhibition installations and below-ground access are outside this model.",
+    "The east foyer is map-signed. Native foundation, delivery grade and street connections remain to be checked."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-foyer-and-jade-side",
+      "position": [
+        153,
+        72,
+        193
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "folded-roof-and-terraces",
+      "position": [
+        -99,
+        158,
+        160
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "west-and-green-louvers",
+      "position": [
+        -163,
+        69,
+        -186
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "covered-east-entrance",
+      "position": [
+        11,
+        4.7,
+        117
+      ],
+      "lookAt": [
+        1,
+        11,
+        72
+      ],
+      "fov": 72
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8016,
+    "vertices": 16088,
+    "materials": 5,
+    "bytes": 678556,
+    "sha256": "sha256:9b5e855e152c941a4f8e74d0a47c4dfe82e126b0093c915e5736c98b82068838"
+  }
+}

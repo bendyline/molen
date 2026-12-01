@@ -1,0 +1,218 @@
+{
+  "id": "henan_art_centre",
+  "assetId": "molen.worldgen.structure.henan_art_centre",
+  "title": "Henan Art Centre",
+  "category": "theatre",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.71778,
+    "latitude": 34.77194
+  },
+  "visualBrief": "Five gently inclined bronze ellipsoid halls grouped around a transparent foyer and two curling jade-green walls.",
+  "size": [
+    212,
+    53.650001525878906,
+    182
+  ],
+  "actualBounds": {
+    "min": [
+      -109,
+      0,
+      -99
+    ],
+    "max": [
+      103,
+      53.650001525878906,
+      83
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the lake presentation elevation",
+    "front": "+Z west-southwest toward the lakefront",
+    "origin": "Grade at the published Henan Art Centre complex point"
+  },
+  "sourceFacts": {
+    "location": "1 Business Inner Ring Road, Zhengdong, Zhengzhou",
+    "designArchitect": "Carlos Ott with Petroff",
+    "reportedCompletionYear": 2008,
+    "principalEllipsoids": 5,
+    "planRelationship": "major axes converge on a common center, on axis perpendicular to Central Lake shore"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://carlosott.com/?project=henan-art-centre",
+    "https://www.petroff.com/projects/henan",
+    "https://www.zhengzhou.gov.cn/view45/6669082.jhtml",
+    "https://www.600496.com/en/Business/detail/id/133",
+    "https://zh.wikipedia.org/wiki/%E6%B2%B3%E5%8D%97%E8%89%BA%E6%9C%AF%E4%B8%AD%E5%BF%83",
+    "https://commons.wikimedia.org/wiki/File:25612-Zhengzhou.jpg",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      113.71778,
+      34.77194
+    ],
+    "heading": -1.3,
+    "groundModelY": 0,
+    "source": "https://zh.wikipedia.org/wiki/%E6%B2%B3%E5%8D%97%E8%89%BA%E6%9C%AF%E4%B8%AD%E5%BF%83",
+    "note": "Published campus point and cross-site photograph at [113.715635,34.771453] define a provisional lake presentation axis. The five halls sit in one complex and their local centers and the exact shore normal remain interpretive. Standard terrain tile 15/26734/13004 is absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Five hall volumes and two curling green walls follow the architects and city records. Overall body dimensions, individual shell heights and glass seams are approximations from exterior evidence.",
+    "Early design sources describe green copper walls alongside the bronze-colored shells evident in built photography. The foyer, steps and campus terrace represent the immediate structure.",
+    "Actual shore fit, grade and entry bearings await native geographic review."
+  ],
+  "qaCameras": [
+    {
+      "name": "five-hall-plan",
+      "position": [
+        -12,
+        234,
+        53
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 59
+    },
+    {
+      "name": "jade-curtain-and-foyer",
+      "position": [
+        13,
+        5,
+        114
+      ],
+      "lookAt": [
+        0,
+        16,
+        34
+      ],
+      "fov": 59
+    },
+    {
+      "name": "rounded-halls-and-glazed-cuts",
+      "position": [
+        -128,
+        42,
+        -93
+      ],
+      "lookAt": [
+        0,
+        19,
+        -1
+      ],
+      "fov": 54
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/ww0/henan_art_centre/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plaza": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.6,
+        "metallic": 0.19
+      },
+      "shell": {
+        "slot": "roof",
+        "localRef": "palette:#b19255",
+        "name": "warm metal ellipsoid cladding",
+        "roughness": 0.57,
+        "metallic": 0.21
+      },
+      "copper": {
+        "slot": "wall",
+        "localRef": "palette:#71857a",
+        "name": "jade patinated art wall",
+        "roughness": 0.64,
+        "metallic": 0.16
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#5a7476",
+        "name": "blue-green foyer glass",
+        "roughness": 0.28,
+        "metallic": 0.16
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "plaza": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.6,
+            "metallic": 0.19
+          },
+          "shell": {
+            "slot": "roof",
+            "localRef": "palette:#b19255",
+            "name": "warm metal ellipsoid cladding",
+            "roughness": 0.57,
+            "metallic": 0.21
+          },
+          "copper": {
+            "slot": "wall",
+            "localRef": "palette:#71857a",
+            "name": "jade patinated art wall",
+            "roughness": 0.64,
+            "metallic": 0.16
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5a7476",
+            "name": "blue-green foyer glass",
+            "roughness": 0.28,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4892,
+    "vertices": 9528,
+    "materials": 5,
+    "bytes": 404732,
+    "sha256": "sha256:6d18fff508021583aaeda31b630318eb4c791c506d529842669c83414ad00c0e"
+  }
+}

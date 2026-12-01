@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.opera_residence_thu_thiem",
+  "kind": "static-structure",
+  "title": "The Opera Residence",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.opera_residence_thu_thiem",
+        "output": "assets/places/w3/w3g/opera_residence_thu_thiem/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:75b1fd6c7c56d7c3510c54df0908f0508b0dc30efdfad5af1d521d0abe73a2ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/opera.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

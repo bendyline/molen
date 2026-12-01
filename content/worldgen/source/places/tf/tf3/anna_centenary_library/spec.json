@@ -1,0 +1,208 @@
+{
+  "id": "anna_centenary_library",
+  "assetId": "molen.worldgen.structure.anna_centenary_library",
+  "title": "Anna Centenary Library",
+  "category": "library",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.2391,
+    "latitude": 13.0175
+  },
+  "visualBrief": "Tall blue-glass reading room faces framed by pale service wings, a broad projecting canopy and layered roof bands.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Published venue point at proposed local grade",
+    "note": "+Z approximately east-southeast toward the covered entrance."
+  },
+  "sourceFacts": {
+    "opened": 2010,
+    "atriumStoreys": 9,
+    "architect": "C.R. Narayana Rao"
+  },
+  "referencePages": [
+    "https://sist.sathyabama.ac.in/sist_naac/documents/1.3.4/2022-m.arch-sa-batchno-6.pdf#page=29",
+    "https://www.lcechennai.edu.in/news/2026/6/7.pdf#page=3",
+    "https://en.wikipedia.org/wiki/Anna_Centenary_Library"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.2391,
+      13.0175
+    ],
+    "heading": 1.371,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Anna_Centenary_Library",
+    "note": "The draft uses the published library coordinate. The geotag on a covered entrance photograph lies east-southeast of that point and signs the provisional facade. The 138 m separation, exact named library polygon and site grade require native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Height and main footprint are reconstructed from the case study and public exterior photos. Interior stacks, the hall and landscaping are omitted.",
+    "The listed site point and geotagged entry need exact standard map footprint and terrain fit verification."
+  ],
+  "qaCameras": [
+    {
+      "name": "glazed-entry",
+      "position": [
+        -59,
+        21,
+        112
+      ],
+      "lookAt": [
+        0,
+        18,
+        2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "projecting-portico",
+      "position": [
+        -34,
+        5,
+        76
+      ],
+      "lookAt": [
+        -11,
+        11,
+        19
+      ],
+      "fov": 56
+    },
+    {
+      "name": "back-of-library",
+      "position": [
+        85,
+        58,
+        -94
+      ],
+      "lookAt": [
+        0,
+        17,
+        -2
+      ],
+      "fov": 53
+    },
+    {
+      "name": "reading-room-sides",
+      "position": [
+        -86,
+        71,
+        77
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 57
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tf/tf3/anna_centenary_library/models/glass-library.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "frame": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "core": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86,
+            "metallic": 0.12
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    89,
+    40.91999816894531,
+    69.5049991607666
+  ],
+  "actualBounds": {
+    "min": [
+      -44.5,
+      0,
+      -31.0049991607666
+    ],
+    "max": [
+      44.5,
+      40.91999816894531,
+      38.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1844,
+    "vertices": 3688,
+    "materials": 6,
+    "bytes": 158576,
+    "sha256": "sha256:ce4aaf3d6d2088d49465b52341d187f8af4ef73ba36c9a1c2d70a705c1809a79"
+  }
+}

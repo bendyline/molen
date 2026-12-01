@@ -1,0 +1,208 @@
+{
+  "id": "infosys_electronics_city_pyramid",
+  "assetId": "molen.worldgen.structure.infosys_electronics_city_pyramid",
+  "title": "Infosys Pyramid",
+  "category": "office-pavilion",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 77.665524,
+    "latitude": 12.85063
+  },
+  "visualBrief": "Tall square glass pyramid with blue triangular panes, narrow horizontal façade divisions, a low dark entry and two inset reflecting basins.",
+  "size": [
+    37,
+    22.581499338150024,
+    49.22999954223633
+  ],
+  "actualBounds": {
+    "min": [
+      -18.5,
+      -0.49000000953674316,
+      -18.079999923706055
+    ],
+    "max": [
+      18.5,
+      22.09149932861328,
+      31.149999618530273
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "campus": "Infosys Electronics City, Bengaluru",
+    "facadeMaterial": "Blue-gray glass",
+    "photoVerifiedPyramid": true
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.infosys.com/newsroom/journalist-resources/infosyslogo.html",
+    "https://www.infosys.com/newsroom/events/2024/ai-summit-2024.html",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Glass_Pyramid_at_the_Infosys_Campus.jpg",
+    "https://www.findlatitudeandlongitude.com/r/Infosys%2BInternal%2BRd%2C%2BElectronics%2BCity%2BPhase%2B1%2C%2BElectronics%2BCity%2C%2BBengaluru%2C%2BKarnataka%2C%2BIndia/285496/",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      77.665524,
+      12.85063
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.infosys.com/newsroom/journalist-resources/infosyslogo.html",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The record uses a campus-level reference point. The actual pyramid center, absolute heading, native polygon match, terrain contact and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof height, base width and glazing module dimensions are photographed proportions. The clean geometry uses original opaque reflective material colors.",
+    "The model contains the pyramid, entry bridge and immediate basin edges. Other Infosys buildings and campus landscaping remain separate."
+  ],
+  "qaCameras": [
+    {
+      "name": "pyramid-oblique",
+      "position": [
+        42,
+        30,
+        58
+      ],
+      "lookAt": [
+        0,
+        8,
+        2
+      ],
+      "fov": 43
+    },
+    {
+      "name": "reflecting-pool",
+      "position": [
+        11,
+        7,
+        51
+      ],
+      "lookAt": [
+        0,
+        8,
+        5
+      ],
+      "fov": 48
+    },
+    {
+      "name": "faceted-roof",
+      "position": [
+        35,
+        47,
+        -34
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/td/tdr/infosys_electronics_city_pyramid/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.45,
+        "roughness": 0.53
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque blue-silver pyramid facets",
+        "roughness": 0.32,
+        "metallic": 0.45
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.45,
+            "roughness": 0.53
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque blue-silver pyramid facets",
+            "roughness": 0.32,
+            "metallic": 0.45
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.45,
+            "roughness": 0.53
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque blue-silver pyramid facets",
+            "roughness": 0.32,
+            "metallic": 0.45
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4240,
+    "vertices": 9924,
+    "materials": 3,
+    "bytes": 410472,
+    "sha256": "sha256:cb4201e264ba58b3c0cbea75cfd3f0f23b3be365c263dfa61dc6a172b329a17b"
+  }
+}

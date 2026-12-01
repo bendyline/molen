@@ -1,0 +1,246 @@
+{
+  "id": "kapsarc_research_center_riyadh",
+  "assetId": "molen.worldgen.structure.kapsarc_research_center_riyadh",
+  "title": "King Abdullah Petroleum Studies and Research Center",
+  "category": "research-building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 46.722068389,
+    "latitude": 24.879239889
+  },
+  "visualBrief": "White and sand-toned connected hexagonal cells, asymmetrical prismatic roofs, dark windcatcher slots and open planted courtyard voids.",
+  "size": [
+    327.0978088378906,
+    26.37999999523163,
+    215.6999969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -163.5489044189453,
+      -0.3799999952316284,
+      -107.8499984741211
+    ],
+    "max": [
+      163.5489044189453,
+      26,
+      107.8499984741211
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the northwestern public-courtyard opening",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Zaha Hadid Architects documents the 70,000 m² complex, five connected programs, multiple six-sided cells and shaded public courtyard.",
+    "Artist and architect photographs distinguish the crystalline office complex from the residential village to the west."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.zaha-hadid.com/architecture/king-abdullah-petroleum-studies-and-research-centre/",
+    "https://www.hgesch.de/project/kapsarc-riyadh/",
+    "https://architect-atlas.com/buildings/kapsarc-riyadh/",
+    "https://en.wikipedia.org/wiki/King_Abdullah_Petroleum_Studies_and_Research_Center",
+    "https://www.hok.com/projects/view/king-abdullah-petroleum-studies-and-research-center-residential-community/",
+    "https://whc.unesco.org/en/list/1329/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      46.722068389,
+      24.879239889
+    ],
+    "heading": -2.356194,
+    "groundModelY": 0,
+    "source": "https://architect-atlas.com/buildings/kapsarc-riyadh/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The eastern Research and Office Complex has its own draft location, distinct from the western residential campus. The architect establishes the northwestern openness. Exact connected cell footprint, court fronts and ground contact remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The main campus cell layout, 26 m roof crest and plan extent are visual estimates assembled from public views.",
+    "Only the eastern research and office compound and immediate courtyards are modeled. Residential buildings, infrastructure and open landscape are outside scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "honeycomb-aerial",
+      "position": [
+        190,
+        145,
+        218
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "shaded-northwest-court",
+      "position": [
+        28,
+        9,
+        115
+      ],
+      "lookAt": [
+        0,
+        10,
+        -7
+      ],
+      "fov": 47
+    },
+    {
+      "name": "windcatcher-courts",
+      "position": [
+        -151,
+        132,
+        -179
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/th3/kapsarc_research_center_riyadh/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.79
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.48,
+        "metallic": 0.27
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Recessed shaded research glazing",
+        "roughness": 0.42,
+        "metallic": 0.24
+      },
+      "plant": {
+        "slot": "trim",
+        "localRef": "palette:#859267",
+        "name": "Simplified courtyard vegetation",
+        "roughness": 0.89
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.79
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48,
+            "metallic": 0.27
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed shaded research glazing",
+            "roughness": 0.42,
+            "metallic": 0.24
+          },
+          "plant": {
+            "slot": "trim",
+            "localRef": "palette:#859267",
+            "name": "Simplified courtyard vegetation",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.79
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48,
+            "metallic": 0.27
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed shaded research glazing",
+            "roughness": 0.42,
+            "metallic": 0.24
+          },
+          "plant": {
+            "slot": "trim",
+            "localRef": "palette:#859267",
+            "name": "Simplified courtyard vegetation",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2432,
+    "vertices": 6636,
+    "materials": 5,
+    "bytes": 271256,
+    "sha256": "sha256:9f41891daa348f163251c3b19e18911be22a3dcc0591e9d602521d84be0c31dc"
+  }
+}

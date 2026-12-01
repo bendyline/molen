@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.seoul_city_hall_extension",
+  "kind": "static-structure",
+  "title": "Seoul City Hall (new building)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.seoul_city_hall_extension",
+        "output": "assets/places/wy/wyd/seoul_city_hall_extension/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07c8b246c1105690616c5f1f077e9a81041378cdbce9d0ed31dcfdf4dfc1bf73"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/glass-wave.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

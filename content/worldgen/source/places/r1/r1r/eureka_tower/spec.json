@@ -1,0 +1,273 @@
+{
+  "id": "eureka_tower",
+  "assetId": "molen.worldgen.structure.eureka_tower",
+  "title": "Eureka Tower",
+  "category": "tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 144.96444,
+    "latitude": -37.82167
+  },
+  "visualBrief": "Fender Katsalidis's slender blue 297.3 m Southbank tower with surveyor-like pale bands, staggered shoulders and the gold-and-red Eureka Stockade crown.",
+  "sourceFacts": {
+    "heightMeters": 297.3,
+    "floorsAboveGround": 91,
+    "openingYear": 2006,
+    "goldCrownFloors": 10,
+    "skydeckFloor": 88
+  },
+  "actualBounds": {
+    "min": [
+      -45,
+      0,
+      -26
+    ],
+    "max": [
+      28,
+      297.29998779296875,
+      27
+    ]
+  },
+  "size": [
+    73,
+    297.29998779296875,
+    53
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the north forecourt and Yarra River",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://fkaustralia.com/project/eureka-tower/",
+    "https://www.skyscrapercenter.com/building/id/544",
+    "https://architect-atlas.com/buildings/eureka-tower-melbourne/",
+    "https://www.gooood.cn/eureka-tower-by-fender-katsalidis.htm?lang=cn",
+    "https://en.wikipedia.org/wiki/Eureka_Tower",
+    "https://mapcarta.com/W13307317",
+    "https://whc.unesco.org/en/list/1131/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      144.96444,
+      -37.82167
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W13307317",
+    "note": "The architect explicitly calls out the north-facing forecourt and the east and west shoulder articulation. North is the initial signed axis. The tower center is published separately from the mapped 20 m podium outline to the east; match the tall building part before setting an exact bearing or cutout."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/r1/r1r/eureka_tower/models/eureka-stockade.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "blue": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.34,
+        "metallic": 0.17
+      },
+      "gold": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.42,
+        "metallic": 0.47
+      },
+      "alloy": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63,
+        "metallic": 0.18
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.88,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "blue": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.17
+          },
+          "gold": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42,
+            "metallic": 0.47
+          },
+          "alloy": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.18
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "blue": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.17
+          },
+          "gold": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42,
+            "metallic": 0.47
+          },
+          "alloy": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.18
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "blue": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.17
+          },
+          "gold": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42,
+            "metallic": 0.47
+          },
+          "alloy": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.18
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The architectural height and floor count come from CTBUH. Floor registration, podium perimeter, the crown rakes and distinct east-west shoulder setbacks are exterior approximations. Some references place a small mechanical extension above the architectural top."
+  ],
+  "qaCameras": [
+    {
+      "name": "north-river-tower",
+      "position": [
+        -211,
+        139,
+        325
+      ],
+      "lookAt": [
+        0,
+        147,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "gold-crown-and-west-shoulder",
+      "position": [
+        100,
+        330,
+        -153
+      ],
+      "lookAt": [
+        0,
+        258,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "approach-and-ribbon-facade",
+      "position": [
+        36,
+        8,
+        73
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 66
+    },
+    {
+      "name": "southbank-rear-profile",
+      "position": [
+        272,
+        207,
+        -283
+      ],
+      "lookAt": [
+        0,
+        136,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1075,
+    "vertices": 2147,
+    "materials": 4,
+    "bytes": 92812,
+    "sha256": "sha256:41fc1a31ef7e9148ad9861a609d33170a62e2a0f106a17f1fa5ce8f4d56e25a8"
+  }
+}

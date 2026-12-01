@@ -1,0 +1,117 @@
+{
+  "id": "the_palazzo_las_vegas",
+  "assetId": "molen.worldgen.structure.the_palazzo_las_vegas",
+  "title": "The Palazzo at The Venetian Resort",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.167875,
+    "latitude": 36.124081
+  },
+  "visualBrief": "Tall pale tan slab with a shallow bowed front · Heavy uninterrupted vertical ribs along the blue-gray glass · Broad stone base and a low glass-domed entrance pavilion",
+  "size": [
+    177.8000030517578,
+    196,
+    134.8000030517578
+  ],
+  "actualBounds": {
+    "min": [
+      -94.9000015258789,
+      0,
+      -60.900001525878906
+    ],
+    "max": [
+      82.9000015258789,
+      196,
+      73.9000015258789
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.hkexnews.hk/listedco/listconews/sehk/2010/0317/ltn20100317008_c.pdf#page=134",
+    "https://www.visitlasvegas.com/listing/the-palazzo-at-the-venetian-resort-las-vegas/35465/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.167875,
+      36.124081
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/the_palazzo_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        20.67000045776367,
+        3,
+        105.90400207519531
+      ],
+      "lookAt": [
+        -6,
+        22,
+        6.5
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2644,
+    "vertices": 5216,
+    "materials": 6,
+    "bytes": 223172,
+    "sha256": "sha256:4e83fd77865e4723db4fd620655138a85ad03ef33540255a29fd65b3b3cdd551"
+  }
+}

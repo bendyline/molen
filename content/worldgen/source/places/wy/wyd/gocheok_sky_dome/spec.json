@@ -1,0 +1,188 @@
+{
+  "id": "gocheok_sky_dome",
+  "assetId": "molen.worldgen.structure.gocheok_sky_dome",
+  "title": "Gocheok Sky Dome",
+  "category": "baseball stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 126.86707,
+    "latitude": 37.49817
+  },
+  "visualBrief": "Swept baseball dome with a broad arch, pale silver skirt, curved cladding seams and low glazed façade openings and apron.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z turns roughly north-northeast toward the Gyeongin-ro frontage and plaza approach."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 67.59,
+    "opened": 2015
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://sisul.or.kr/open_content/skydome/introduce/intro.jsp",
+    "https://culture.seoul.go.kr/night/sub/viewSpot/view.do?viewId=55",
+    "https://anytimekit.com/en/guides/gocheok-sky-dome-guide",
+    "https://clik.nanet.go.kr/clikr-collection/policyinfo/77/313/2023/CLIKC7640442298022511_attach_1.pdf#page=4",
+    "https://mapcarta.com/W258637347",
+    "https://whc.unesco.org/en/statesparties/kr/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      126.86707,
+      37.49817
+    ],
+    "heading": 2.792526803190927,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/258637347",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OSM stadium way fixes the label point. Gyeongin-ro passes north of the venue, and Seoul identifies the elevated plaza approach from the riverside path east of the venue toward Gocheok Bridge. The draft faces the north frontage with a small easterly turn. Stadium footprint, precise heading and mapped overlaps need native verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wy/wyd/gocheok_sky_dome/models/swept-dome.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "skirt": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.26,
+            "roughness": 0.58
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0.07,
+            "roughness": 0.75
+          },
+          "edge": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.34,
+            "roughness": 0.61
+          },
+          "slab": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "stadium glazing",
+            "metallic": 0.15,
+            "roughness": 0.25,
+            "slot": "window"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza-and-arch",
+      "position": [
+        -128,
+        55,
+        208
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "glazed-approach",
+      "position": [
+        22,
+        5,
+        151
+      ],
+      "lookAt": [
+        0,
+        38,
+        11
+      ],
+      "fov": 62
+    },
+    {
+      "name": "roof-and-rear",
+      "position": [
+        125,
+        160,
+        -160
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    222.5856170654297,
+    67.58999633789062,
+    210.69937133789062
+  ],
+  "actualBounds": {
+    "min": [
+      -111.29280853271484,
+      0,
+      -105.69937133789062
+    ],
+    "max": [
+      111.29280853271484,
+      67.58999633789062,
+      105
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7212,
+    "vertices": 14532,
+    "materials": 5,
+    "bytes": 612928,
+    "sha256": "sha256:5fb964e945b2b4fd2120ae33fa6a09cdd4365d55bc814f171798a1f03601ae27"
+  }
+}

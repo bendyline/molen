@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.durgam_cheruvu_bridge",
+  "kind": "static-structure",
+  "title": "Durgam Cheruvu Cable Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.durgam_cheruvu_bridge",
+        "output": "assets/places/te/tep/durgam_cheruvu_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:28825b865d38bdc4383d56ea1944b036160c9e54060fd9e1a9682628f0653406"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/bridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

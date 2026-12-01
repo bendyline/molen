@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_nexus_ho_chi_minh_city",
+  "kind": "static-structure",
+  "title": "The Nexus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_nexus_ho_chi_minh_city",
+        "output": "assets/places/w3/w3g/the_nexus_ho_chi_minh_city/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97f1934479d98b87bdc090ff8ee106ad6785b465f08a6347eaa29c29258c5f78"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/nexus.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

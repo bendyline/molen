@@ -1,0 +1,253 @@
+{
+  "id": "nanjing_south_railway_station",
+  "assetId": "molen.worldgen.structure.nanjing_south_railway_station",
+  "wikidataId": "Q5925968",
+  "title": "Nanjing South Railway Station",
+  "category": "railway station",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.79299,
+    "latitude": 31.97073
+  },
+  "visualBrief": "Broad, symmetrical railway terminal with a double-eaved central canopy, champagne roof edges, patterned glazing, and ribbed flanking halls.",
+  "size": [
+    450,
+    60.130001068115234,
+    417
+  ],
+  "actualBounds": {
+    "min": [
+      -225,
+      0,
+      -208.5
+    ],
+    "max": [
+      225,
+      60.130001068115234,
+      208.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the North Square elevation from its right-hand facing direction",
+    "front": "+Z toward the northwest-facing North Square",
+    "origin": "Grade below the OSM-mapped station-building center"
+  },
+  "sourceFacts": {
+    "planningStudyWidthMeters": 450,
+    "planningStudyDepthMeters": 417,
+    "planningStudyHeightMeters": 60,
+    "openedYear": 2011,
+    "architecture": "double eaves and metal dougong-inspired brackets based on Ming palaces"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://en.cscec.com/Auxiliary_column/aabtc/chinese_chic/202306/3680581.html",
+    "https://livrepository.liverpool.ac.uk/3148917/3/Chinese%20image%20building%20V9%20%281%29.pdf#page=6",
+    "https://www.xinhuanet.com/2022-10/04/c_1129050758.htm",
+    "https://commons.wikimedia.org/wiki/File:20211222_%E5%8D%97%E4%BA%AC%E5%8D%97%E7%AB%99%E7%AB%99%E6%88%BF_%E8%88%AA%E6%8B%8D.jpg",
+    "https://mapcarta.com/W121887178",
+    "https://www.travelchinaguide.com/china-trains/nanjing-south-station.htm",
+    "https://whc.unesco.org/en/list/1004/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.79299,
+      31.97073
+    ],
+    "heading": -2.59,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W121887178",
+    "note": "Anchor uses the OpenStreetMap train-station building, way 121887178. +Z is aimed northwest toward the separately mapped North Square. The proposed heading is approximate. The exact station terrain tile 15/27196/13310 is absent from local cache."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Published planning-study terminal dimensions are approximate. The station-building map reports a 50 m height and the planning study gives 60 m, used here for the main roof shape.",
+    "External terminal, immediate arrivals decks and platform sheds are represented. Rail approaches, interiors, outlying square and road layouts are outside model scope.",
+    "Main roof geometry, solar array density and the terminal platform and street elevations await native map and viewer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "north-arrivals",
+      "position": [
+        20,
+        16,
+        260
+      ],
+      "lookAt": [
+        0,
+        32,
+        96
+      ],
+      "fov": 63
+    },
+    {
+      "name": "double-eaves-and-glass",
+      "position": [
+        161,
+        41,
+        179
+      ],
+      "lookAt": [
+        10,
+        35,
+        113
+      ],
+      "fov": 64
+    },
+    {
+      "name": "roof-and-platform-sheds",
+      "position": [
+        -266,
+        266,
+        -317
+      ],
+      "lookAt": [
+        0,
+        21,
+        -12
+      ],
+      "fov": 58
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wts/nanjing_south_railway_station/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.61,
+        "metallic": 0.17
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.56,
+        "metallic": 0.22
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#587582",
+        "name": "blue-grey terminal curtain wall",
+        "roughness": 0.26,
+        "metallic": 0.19
+      },
+      "solar": {
+        "slot": "roof",
+        "localRef": "palette:#3a495a",
+        "name": "photovoltaic panel surfaces",
+        "roughness": 0.43,
+        "metallic": 0.14
+      },
+      "name": {
+        "slot": "trim",
+        "localRef": "palette:#a74539",
+        "name": "red railway station sign",
+        "roughness": 0.59,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.61,
+            "metallic": 0.17
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#587582",
+            "name": "blue-grey terminal curtain wall",
+            "roughness": 0.26,
+            "metallic": 0.19
+          },
+          "solar": {
+            "slot": "roof",
+            "localRef": "palette:#3a495a",
+            "name": "photovoltaic panel surfaces",
+            "roughness": 0.43,
+            "metallic": 0.14
+          },
+          "name": {
+            "slot": "trim",
+            "localRef": "palette:#a74539",
+            "name": "red railway station sign",
+            "roughness": 0.59,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4496,
+    "vertices": 8992,
+    "materials": 7,
+    "bytes": 381636,
+    "sha256": "sha256:d0729404ca87d1617341bf787575485ec700922d88bca1715d08382bc72a87f8"
+  }
+}

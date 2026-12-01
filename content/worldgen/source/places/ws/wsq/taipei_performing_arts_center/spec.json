@@ -1,0 +1,305 @@
+{
+  "id": "taipei_performing_arts_center",
+  "assetId": "molen.worldgen.structure.taipei_performing_arts_center",
+  "title": "Taipei Performing Arts Center",
+  "wikidataId": "Q10914395",
+  "category": "performing arts center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.52424695,
+    "latitude": 25.08515515
+  },
+  "visualBrief": "A raised corrugated-glass cube supports a pale silver globe, a steep folded Grand Theatre and a rectangular Blue Box above a public plaza.",
+  "sourceFacts": {
+    "heightMeters": 55,
+    "publishedGlobeCantileverFromCubeMeters": 26,
+    "publishedComplexAreaSquareMeters": 58000,
+    "publishedAuditoria": 3,
+    "openingYear": 2022
+  },
+  "actualBounds": {
+    "min": [
+      -57.20000076293945,
+      0,
+      -31.600000381469727
+    ],
+    "max": [
+      56,
+      55,
+      58
+    ]
+  },
+  "size": [
+    113.20000076293945,
+    55,
+    89.60000038146973
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z projects east-northeast from the cube through the Globe Playhouse",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.oma.com/projects/taipei-performing-arts-center",
+    "https://www.arup.com/en-us/projects/taipei-performing-arts-centre/",
+    "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2022-issue-2.pdf",
+    "https://www.baunetzwissen.de/fassade/objekte/kultur-bildung/taipei-performing-arts-center-8052127",
+    "https://tpac.org.taipei/traffic-bus",
+    "https://www.openstreetmap.org/way/449040993",
+    "https://whc.unesco.org/en/list/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.52424695,
+      25.08515515
+    ],
+    "heading": 1.7304009082918228,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/449040993",
+    "note": "OSM part 829910653 gives the lifted cube. Its east face from node 4930594447 to node 4930594442 defines local +X north-northwest. The outward normal is +Z at approximately 80.86 degrees compass, independently signed by the adjacent Globe Playhouse part 829910650 and Arup's documented east-face cantilever. The draft anchor averages four mapped corners of the cube."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsq/taipei_performing_arts_center/models/performing-arts.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.24,
+        "metallic": 0.22
+      },
+      "metal": {
+        "slot": "wall",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.72,
+        "metallic": 0.27
+      },
+      "edge": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.18
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "grass": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.95,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.22
+          },
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.72,
+            "metallic": 0.27
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.18
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "grass": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.22
+          },
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.72,
+            "metallic": 0.27
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.18
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "grass": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.22
+          },
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.72,
+            "metallic": 0.27
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.18
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "grass": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model's cube dimensions reconcile the mapped outer shell with published dimensions for the structural core. Window spacing, ellipsoid sections and roof parapets are exterior estimates.",
+    "The building and immediate plaza are represented. Equipment, actual stage and rehearsal interiors, the larger market and metro structures are outside the model.",
+    "The signed heading and anchor follow public OSM components. Native grade and joint footprint replacement await Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "globe-and-grand-theatre",
+      "position": [
+        -95,
+        55,
+        137
+      ],
+      "lookAt": [
+        0,
+        25,
+        8
+      ],
+      "fov": 49
+    },
+    {
+      "name": "offset-three-volume-plan",
+      "position": [
+        84,
+        119,
+        100
+      ],
+      "lookAt": [
+        1,
+        26,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "blue-box-and-terrace",
+      "position": [
+        101,
+        45,
+        -95
+      ],
+      "lookAt": [
+        0,
+        24,
+        3
+      ],
+      "fov": 51
+    },
+    {
+      "name": "flying-v-and-public-plaza",
+      "position": [
+        -19,
+        4,
+        86
+      ],
+      "lookAt": [
+        4,
+        20,
+        28
+      ],
+      "fov": 62
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 17818,
+    "vertices": 35772,
+    "materials": 5,
+    "bytes": 1504776,
+    "sha256": "sha256:25a524739a9f761eec8867370f793c208a83be5acb8c6083da6233f0df83dec6"
+  }
+}

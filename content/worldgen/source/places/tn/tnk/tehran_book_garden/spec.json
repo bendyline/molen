@@ -1,0 +1,338 @@
+{
+  "id": "tehran_book_garden",
+  "assetId": "molen.worldgen.structure.tehran_book_garden",
+  "title": "Tehran Book Garden",
+  "wikidataId": "Q5956532",
+  "category": "cultural",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 51.43197,
+    "latitude": 35.75223
+  },
+  "visualBrief": "Long, low stepped exhibit halls under angled lawns and pale overhangs. Blue-green glazing follows the public garden curve, with a cross-site path and broad stairs on the roof.",
+  "sourceFacts": {
+    "heightMeters": 21.8,
+    "publishedWestFacadeLengthMeters": 550,
+    "publishedWestFacadeHeightMeters": 13,
+    "publishedRoofGardenSquareMeters": 25000,
+    "publishedBuiltAreaSquareMeters": 65000,
+    "publishedExhibitBlocks": 13,
+    "openingYear": 2017
+  },
+  "actualBounds": {
+    "min": [
+      -275.0212707519531,
+      0,
+      -72.0221176147461
+    ],
+    "max": [
+      277.1000061035156,
+      21.799999237060547,
+      99.5
+    ]
+  },
+  "size": [
+    552.1212768554688,
+    21.799999237060547,
+    171.5221176147461
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect plans, published dimensions and completed views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for planted roofs, pale concrete and glazed halls.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.caoi.ir/en/projects/item/1156-tehran-book-garden.html",
+    "https://www.archdaily.com/884124/tehran-book-garden-design-core-4s-architects-and-urban-designers",
+    "https://wsdg.com/projects-items/tehran-book-garden/",
+    "https://www.outdoordesign.com.au/news-info/a-landscape-for-book-lovers/5475.htm",
+    "https://www.openstreetmap.org/way/1260570338",
+    "https://mapcarta.com/W1260570338",
+    "https://whc.unesco.org/en/list/1422/maps/",
+    "https://whc.unesco.org/en/list/1372/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      51.43197,
+      35.75223
+    ],
+    "heading": -1.2344573184933312,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1260570338",
+    "note": "The architect's plans identify the glazed west front toward the exhibition garden and lake. The chord from OSM site node 11716477442 to node 11716477420 signs the curving long axis. Local +Z faces approximately 250.7 degrees compass, west-southwest into the public garden."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tn/tnk/tehran_book_garden/models/book-garden.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "edge": {
+        "slot": "roof",
+        "graph": "concrete_panel",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.15
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.24,
+        "metallic": 0.19
+      },
+      "grass": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.19
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.19
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.19
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The published 550 m describes the curving west frontage. The model's projected length and ground outline approximate the mapped attraction boundary and the architect's plans.",
+    "The 21.8 m planted-roof crest, roof garden depths and terrain interfaces are visual estimates. The west facade uses the published 13 m height.",
+    "The model covers the building and immediate circulation. The artificial lake, neighbouring National Library and broader parks remain outside the asset.",
+    "The anchor and signed frontage await verified terrain height and a footprint alignment pass."
+  ],
+  "qaCameras": [
+    {
+      "name": "western-garden",
+      "position": [
+        -183,
+        153,
+        481
+      ],
+      "lookAt": [
+        0,
+        8,
+        28
+      ],
+      "fov": 52
+    },
+    {
+      "name": "roof-terraces",
+      "position": [
+        234,
+        282,
+        285
+      ],
+      "lookAt": [
+        0,
+        8,
+        10
+      ],
+      "fov": 54
+    },
+    {
+      "name": "culture-plaza-side",
+      "position": [
+        -209,
+        171,
+        -436
+      ],
+      "lookAt": [
+        0,
+        8,
+        -3
+      ],
+      "fov": 56
+    },
+    {
+      "name": "glazed-exhibition-halls",
+      "position": [
+        -34,
+        8,
+        153
+      ],
+      "lookAt": [
+        12,
+        9.5,
+        82
+      ],
+      "fov": 68
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5246,
+    "vertices": 12174,
+    "materials": 6,
+    "bytes": 504824,
+    "sha256": "sha256:ab0a561d7cf16c9597bc38f0b6acf71b11a31e4833536d0b2cc799ca5ed8f617"
+  }
+}

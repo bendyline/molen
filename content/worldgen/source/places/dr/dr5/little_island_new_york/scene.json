@@ -1,0 +1,108 @@
+{
+  "format": "molen/scene@3",
+  "name": "Little Island at Pier 55 exterior review",
+  "seed": "little_island_new_york",
+  "tickRate": 30,
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.little_island_new_york",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "base",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.12,
+            0
+          ],
+          "scale": [
+            480,
+            0.2,
+            480
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#516e77",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#d3e4e9",
+            "ground": "#9b9586",
+            "intensity": 1.8
+          },
+          "sun": {
+            "direction": [
+              -6,
+              10,
+              7
+            ],
+            "color": "#fff1d4",
+            "intensity": 2.8,
+            "castShadow": true
+          },
+          "background": "#bfdae4",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -97,
+      30,
+      -122
+    ],
+    "lookAt": [
+      0,
+      8,
+      8
+    ],
+    "fov": 49
+  },
+  "physics": {
+    "engine": "none"
+  }
+}

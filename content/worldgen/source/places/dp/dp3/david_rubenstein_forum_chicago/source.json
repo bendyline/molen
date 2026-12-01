@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.david_rubenstein_forum_chicago",
+  "kind": "static-structure",
+  "title": "David Rubenstein Forum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.david_rubenstein_forum_chicago",
+        "output": "assets/places/dp/dp3/david_rubenstein_forum_chicago/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f8c0fa3d3192b52fd8662f7aff45e0d282e221f6599cc37408f3f8878970369"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/forum.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "id": "the_leonardo_sandton",
+  "assetId": "molen.worldgen.structure.the_leonardo_sandton",
+  "title": "The Leonardo",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.05554,
+    "latitude": -26.1042
+  },
+  "visualBrief": "Tall rectangular glass-and-stone tower with a vertically framed lower shaft, pronounced upper setbacks and a glazed street podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the modeled Maude Street lobby. The exact building axis remains open."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 227.9,
+    "completed": 2019,
+    "architectStoreys": 55,
+    "supplierReportedHeightMeters": 234
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.co-arc.com/the-leonardo/",
+    "https://www.skyscrapercenter.com/building/the-leonardo/22606",
+    "https://www.saint-gobain-africa.com/en/case-study/saint-gobains-innovative-solutions-transform-leonardo-sandton",
+    "https://static1.squarespace.com/static/5d5565a412cb0d0001034fbe/t/68ca9218725f441f6891ecda/1758106136913/Leonardo_digital.pdf#page=1",
+    "https://wa-uploads.profitroom.com/theleonardo/17254377941164_Leonardo_artworks.pdf#page=1",
+    "https://mapcarta.com/W851854196",
+    "https://whc.unesco.org/en/list/1676/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.05554,
+      -26.1042
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/851854196",
+    "sourceDocument": "site-reference.json",
+    "note": "The named 75 Maude Street tower way anchors the draft. Architect and operator images identify the recessed lobby and vertical structure. Exact street-facing rotation and terrain grade await native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ke/ke7/the_leonardo_sandton/models/stepped-leonardo.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "frame": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "plinth": {
+            "graph": "stone_travertine",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "reveal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.28,
+            "roughness": 0.6
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "tower glazing",
+            "slot": "window",
+            "metallic": 0.16,
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "full-tower",
+      "position": [
+        165,
+        121,
+        251
+      ],
+      "lookAt": [
+        0,
+        114,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "setback-crown",
+      "position": [
+        41,
+        206,
+        76
+      ],
+      "lookAt": [
+        0,
+        195,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "maude-lobby",
+      "position": [
+        31,
+        8,
+        69
+      ],
+      "lookAt": [
+        0,
+        22,
+        12
+      ],
+      "fov": 58
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    50.29999923706055,
+    227.89999389648438,
+    43.39999961853027
+  ],
+  "actualBounds": {
+    "min": [
+      -25,
+      0,
+      -19.399999618530273
+    ],
+    "max": [
+      25.299999237060547,
+      227.89999389648438,
+      24
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9320,
+    "vertices": 18640,
+    "materials": 5,
+    "bytes": 786088,
+    "sha256": "sha256:83d4546e61ca4deb0fb05a32f1300229de1f1d6cde034d9e9a6b34f189093f70"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "id": "osanbashi_passenger_terminal",
+  "assetId": "molen.worldgen.structure.osanbashi_passenger_terminal",
+  "title": "Osanbashi Yokohama International Passenger Terminal",
+  "category": "port terminal",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.64778,
+    "latitude": 35.45171
+  },
+  "visualBrief": "Long horizontal passenger terminal on a fixed pier, with connected folded timber promenades, two asymmetrical grass terraces, low dark glazing and a seaward event deck.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Nominal quay grade near the mapped terminal center",
+    "note": "Local +Z points along the deck toward the seaward end, local +X toward the Shinko side and -Z to the city road. Local Y=0 is the nominal quay envelope base."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 15,
+    "terminalLengthMeters": 430,
+    "terminalWidthMeters": 70,
+    "pierSectionWidthMeters": 100,
+    "opened": 2002
+  },
+  "geometrySource": "Original meter-scale model reconstructed from city and architect evidence.",
+  "referencePages": [
+    "https://www.city.yokohama.lg.jp/lang/overseas/port/about_us/outline/osanbashi.html",
+    "https://www.city.yokohama.lg.jp/lang/overseas/port/cruise/terminal_info.files/0010_20220104.pdf",
+    "https://www.city.yokohama.lg.jp/lang/overseas/port/about_us/outline/osanbashi.files/0006_20180927.pdf",
+    "https://www.farshidmoussavi.com/fmaprojects/yokohama-international-port-terminal-yokohama-japan/",
+    "https://www.moma.org/collection/works/95093",
+    "https://mapcarta.com/W84830302",
+    "https://mapcarta.com/W504126759",
+    "https://commons.wikimedia.org/wiki/File:Osanbashi_Pier_-_inside_and_out_-_2022_Dec_20_various_02_16_59_394000.jpeg",
+    "https://whc.unesco.org/en/statesparties/jp/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      139.64778,
+      35.45171
+    ],
+    "heading": 2.600540585471551,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/84830302",
+    "sourceDocument": "site-reference.json",
+    "note": "The named terminal way provides its label point. The municipal map and rooftop photo control put the seaward end northeast at an approximate bearing of 31 degrees. The fixed pier and shoreline fit, neighboring map footprints and grade remain to be checked in the native viewer."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn7/osanbashi_passenger_terminal/models/folded-terminal.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "deck": {
+            "graph": "wood_plain",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "quay": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "shell": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.68,
+            "metallic": 0.2
+          },
+          "rails": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.56,
+            "metallic": 0.33
+          },
+          "turf": {
+            "localRef": "palette:#ffffff",
+            "name": "roof terrace planting",
+            "slot": "roof",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "terminal smoked glass",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior only. The fold profiles, footprint cutbacks, roof lawn outline and window modules are estimates within the published dimensions. The quay apron is included.",
+    "Ship berths appear as part of the fixed pier. Vessels, gangways, parked vehicles and the interior are excluded.",
+    "Native map outline and elevation coverage are incomplete. The geographic proposal is a draft."
+  ],
+  "qaCameras": [
+    {
+      "name": "harbor-overview",
+      "position": [
+        292,
+        143,
+        278
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-park",
+      "position": [
+        -42,
+        43,
+        -136
+      ],
+      "lookAt": [
+        0,
+        8,
+        30
+      ],
+      "fov": 56
+    },
+    {
+      "name": "city-approach",
+      "position": [
+        39,
+        17,
+        -274
+      ],
+      "lookAt": [
+        0,
+        5,
+        -158
+      ],
+      "fov": 51
+    },
+    {
+      "name": "seaward-look-back",
+      "position": [
+        -36,
+        26,
+        261
+      ],
+      "lookAt": [
+        0,
+        6,
+        80
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    100,
+    15,
+    430
+  ],
+  "actualBounds": {
+    "min": [
+      -50,
+      0,
+      -215
+    ],
+    "max": [
+      50,
+      15,
+      215
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2656,
+    "vertices": 7198,
+    "materials": 6,
+    "bytes": 294548,
+    "sha256": "sha256:f0de7208b075795859fa22d1a05a536339bdb3f7c5f0c32fb5df7619af666dc4"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.torre_interbank_lima",
+  "kind": "static-structure",
+  "title": "Torre Interbank",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.torre_interbank_lima",
+        "output": "assets/places/6m/6mc/torre_interbank_lima/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d40ed2c1352b4f51353aa674fa61043a73904475db77c2d5eb7d5bcca9bd1161"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/torre-interbank.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

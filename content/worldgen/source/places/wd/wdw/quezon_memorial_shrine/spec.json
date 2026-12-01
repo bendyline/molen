@@ -1,0 +1,213 @@
+{
+  "id": "quezon_memorial_shrine",
+  "assetId": "molen.worldgen.structure.quezon_memorial_shrine",
+  "title": "Quezon Memorial Shrine",
+  "category": "memorial",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.04821,
+    "latitude": 14.65077
+  },
+  "visualBrief": "Three pale Art Deco pylons with high mourning angels and wreaths, above a triangular memorial chamber, circular terraces and broad stone steps.",
+  "size": [
+    46,
+    66.69999998807907,
+    46
+  ],
+  "actualBounds": {
+    "min": [
+      -23,
+      -0.699999988079071,
+      -23
+    ],
+    "max": [
+      23,
+      66,
+      23
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "publishedHeightMeters": 66,
+    "designer": "Federico Ilustre",
+    "completionYear": 1978
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://quezoncity.gov.ph/place/quezon-memorial-shrine-museo-ni-manuel-quezon/",
+    "https://memory.nhcp.gov.ph/wp-content/uploads/2024/03/Kasaysayan-vol.-III-no.-1-4-1978.pdf#page=12",
+    "https://commons.wikimedia.org/wiki/File:Quezon_Memorial_Shrine,_Apr_2026.jpg",
+    "https://en.wikipedia.org/wiki/Quezon_Memorial_Shrine",
+    "https://whc.unesco.org/en/list/677/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.04821,
+      14.65077
+    ],
+    "heading": -3.093912,
+    "groundModelY": 0,
+    "source": "https://quezoncity.gov.ph/place/quezon-memorial-shrine-museo-ni-manuel-quezon/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The published monument-center coordinate and geotagged north-side view establish a draft pose. Native footprint correspondence, geographic terrain contact and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Winged figures and relief panels are simplified original geometry at medium-fi scale.",
+    "The memorial and immediate support terraces are modeled. The surrounding park and freestanding flags are outside the scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "memorial-oblique",
+      "position": [
+        25,
+        58,
+        106
+      ],
+      "lookAt": [
+        0,
+        30,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "plaza-approach",
+      "position": [
+        10,
+        8,
+        99
+      ],
+      "lookAt": [
+        0,
+        31,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "crown",
+      "position": [
+        8,
+        68,
+        47
+      ],
+      "lookAt": [
+        0,
+        58,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wd/wdw/quezon_memorial_shrine/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.76,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.3
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6322,
+    "vertices": 10620,
+    "materials": 3,
+    "bytes": 460564,
+    "sha256": "sha256:9afb5eaa1868ed58a9dbc4f9f3a9cece21d578525d27db8e7e580103596ef786"
+  }
+}

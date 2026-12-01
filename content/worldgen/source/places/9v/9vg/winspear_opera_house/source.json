@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.winspear_opera_house",
+  "kind": "static-structure",
+  "title": "Winspear Opera House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.winspear_opera_house",
+        "output": "assets/places/9v/9vg/winspear_opera_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7375af8a56aee924b554f102b2ca0fc9de100bfa30836c3f37fb7076a55b81b3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/ruby-drum-and-sky-canopy.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

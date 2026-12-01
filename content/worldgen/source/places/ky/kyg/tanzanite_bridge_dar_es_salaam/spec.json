@@ -1,0 +1,187 @@
+{
+  "id": "tanzanite_bridge_dar_es_salaam",
+  "assetId": "molen.worldgen.structure.tanzanite_bridge_dar_es_salaam",
+  "title": "Tanzanite Bridge (New Selander Bridge)",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 39.28545,
+    "latitude": -6.79272
+  },
+  "visualBrief": "Five tapered white sail pylons with diagonal cable fans, stout pier bases, coastal cantilevered deck and approach spans.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +X points north-northwest toward the Coco Beach side. Local +Z is the seaward side."
+  },
+  "sourceFacts": {
+    "mainStructuralLengthMeters": 670,
+    "bridgeLengthMeters": 1030,
+    "deckWidthMeters": 20.5,
+    "principalTowers": 5,
+    "mainBayMeters": 125,
+    "opened": 2022
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://iet.or.tz/31st-NATIONAL-CONFERENCE-PROCEEDINGS-2021.pdf#page=16",
+    "https://www.crecg.com/zgztywz/cs11/10210606/2025021110100511355/index.html",
+    "https://www.mow.go.tz/news/magari-kupita-daraja-jipya-la-selander-desemba",
+    "https://tz.geoview.info/tanzanite_bridge%2C20890224450w",
+    "https://commons.wikimedia.org/wiki/File:Tanzanite_Bridge,_From_Msasani_Ward_in_Kinondoni_District_to_Kivukoni_ward_in_Ilala_District.jpg",
+    "https://mapcarta.com/W890224450",
+    "https://whc.unesco.org/en/statesparties/tz/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      39.28545,
+      -6.79272
+    ],
+    "heading": 1.83,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/890224450",
+    "sourceDocument": "site-reference.json",
+    "note": "The new bridge is separately mapped from the original Selander Bridge. The two named publications give distinct in-span reference points on a south-southeast to north-northwest crossing. A geotagged road photograph from the north end supports the signed approach toward Coco Beach in the ministry description. Native tower controls and road transition remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ky/kyg/tanzanite_bridge_dar_es_salaam/models/coastal-sails.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "mast": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "rail": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.25,
+            "roughness": 0.63
+          },
+          "stay": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.28,
+            "roughness": 0.58
+          },
+          "road": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.92
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "five-coastal-sails",
+      "position": [
+        340,
+        132,
+        685
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "sail-and-stays",
+      "position": [
+        -156,
+        12,
+        92
+      ],
+      "lookAt": [
+        -101,
+        30,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "coastal-approaches",
+      "position": [
+        -398,
+        196,
+        -422
+      ],
+      "lookAt": [
+        0,
+        12,
+        5
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    1030,
+    50.900001525878906,
+    28.798535346984863
+  ],
+  "actualBounds": {
+    "min": [
+      -535,
+      0,
+      -18.549999237060547
+    ],
+    "max": [
+      495,
+      50.900001525878906,
+      10.248536109924316
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4264,
+    "vertices": 8208,
+    "materials": 3,
+    "bytes": 349076,
+    "sha256": "sha256:f67c4585328c3cbf0dde8635113bd25e6b76a69abff74b4e1e3785d6229fac8f"
+  }
+}

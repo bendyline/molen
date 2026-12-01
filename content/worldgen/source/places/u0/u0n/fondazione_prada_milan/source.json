@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fondazione_prada_milan",
+  "kind": "static-structure",
+  "title": "Fondazione Prada, Milan",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fondazione_prada_milan",
+        "output": "assets/places/u0/u0n/fondazione_prada_milan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17e2f09e0971feaffdd3c985ab00bb268acfe30a9b1c0ea50520dffdc2fdf352"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

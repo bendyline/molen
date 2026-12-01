@@ -1,0 +1,302 @@
+{
+  "id": "national_center_civil_human_rights",
+  "assetId": "molen.worldgen.structure.national_center_civil_human_rights",
+  "title": "National Center for Civil and Human Rights",
+  "wikidataId": "Q6971312",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.39305,
+    "latitude": 33.76405
+  },
+  "visualBrief": "Two warm mosaic-panel curves hold a central glazed lobby on split grades, with the later east and west wings and a south plaza.",
+  "sourceFacts": {
+    "heightMeters": 22.8,
+    "openingYear": 2014,
+    "expansionCompletedYear": 2025,
+    "approximateSiteGradeDifferenceFeet": 30,
+    "reportedCompletedExpansionSquareFeet": 28733
+  },
+  "actualBounds": {
+    "min": [
+      -44.68000030517578,
+      0,
+      -23.549999237060547
+    ],
+    "max": [
+      41.150001525878906,
+      22.799999237060547,
+      34.099998474121094
+    ]
+  },
+  "size": [
+    85.83000183105469,
+    22.799999237060547,
+    57.64999771118164
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the upper Pemberton Place plaza, with the lower Ivan Allen approach on the opposite side",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.hok.com/projects/view/national-center-for-civil-and-human-rights/",
+    "https://www.civilandhumanrights.org/center-expansion-2/",
+    "https://millerclapperton.com/project/ncchr-expansion/",
+    "https://mapcarta.com/W317976752",
+    "https://mapcarta.com/W345699614",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -84.39305,
+      33.76405
+    ],
+    "heading": -0.9329686437360216,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W317976752",
+    "note": "The mapped museum way 317976752 supplies its original center. Operator and construction descriptions place the upper public entry toward Pemberton Place. The center-to-park point of way 345699614 gives the signed southwest direction 233.46 degrees. The true facade normal may differ."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dn/dn5/national_center_civil_human_rights/models/civil-human-rights-center.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "panel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.76,
+        "metallic": 0.12
+      },
+      "slab": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71,
+        "metallic": 0.15
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.34,
+        "metallic": 0.12
+      },
+      "planting": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 1,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.12
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.12
+          },
+          "planting": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.12
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.12
+          },
+          "planting": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.12
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.12
+          },
+          "planting": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Model dimensions, rear and forward grades, curve station and cladding differences are approximate. The current exterior includes simplified volumes for both 2025 wings. Independent park features outside the ticket plaza are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "pemberton-curves-and-glass",
+      "position": [
+        -68,
+        44,
+        113
+      ],
+      "lookAt": [
+        0,
+        11,
+        5
+      ],
+      "fov": 46
+    },
+    {
+      "name": "post-expansion-wings-and-lobby",
+      "position": [
+        62,
+        98,
+        38
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "ivan-allen-lower-entry",
+      "position": [
+        52,
+        21,
+        -83
+      ],
+      "lookAt": [
+        0,
+        9.6,
+        -6
+      ],
+      "fov": 52
+    },
+    {
+      "name": "upper-arrival-and-warm-panel-field",
+      "position": [
+        11,
+        12.3,
+        50
+      ],
+      "lookAt": [
+        0,
+        15.5,
+        10
+      ],
+      "fov": 62
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10584,
+    "vertices": 21168,
+    "materials": 5,
+    "bytes": 892248,
+    "sha256": "sha256:022d651e86077452eb105549ca0b1f335613c259e4313985b802ca818e9e04f8"
+  }
+}

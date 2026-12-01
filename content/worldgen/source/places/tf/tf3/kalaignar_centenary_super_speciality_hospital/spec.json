@@ -1,0 +1,250 @@
+{
+  "id": "kalaignar_centenary_super_speciality_hospital",
+  "assetId": "molen.worldgen.structure.kalaignar_centenary_super_speciality_hospital",
+  "title": "Kalaignar Centenary Super Speciality Hospital",
+  "category": "hospital",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.215671875,
+    "latitude": 13.0155875
+  },
+  "visualBrief": "Broad pale wings flank a taller brick-red central volume. Thin rust-colored bands break up the repetitive clinical window bays above a deep glazed entry and forecourt.",
+  "size": [
+    158.89999389648438,
+    36.70000076293945,
+    96.5
+  ],
+  "actualBounds": {
+    "min": [
+      -80.19999694824219,
+      0,
+      -51.400001525878906
+    ],
+    "max": [
+      78.69999694824219,
+      36.70000076293945,
+      45.099998474121094
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the public frontage",
+    "front": "+Z toward the provisional campus approach",
+    "origin": "Ground at the center of the published short location code"
+  },
+  "sourceFacts": {
+    "completionYear": 2023,
+    "publishedFloorsIncludingGround": 7,
+    "site": "King Institute campus, Guindy"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.kalaignarseithigal.com/tamilnadu/2023/06/15/inauguration-of-kalignar-centenary-high-speciality-hospital-at-guindy",
+    "https://dipr.tn.gov.in/ords/r/dipr/info-prdept103/press-release1?cs=1TaPP0WOjbqeK97OXfq1x3E1yostbcp71aZBxdXRXO82NHaA72-z87rCDZA2Aai8zxUSDKhT94LO3pNaCFPI8Cg&p33_file_id=7974&request=APPLICATION_PROCESS%3DGET_FILE#page=1",
+    "https://www.newindianexpress.com/amp/story/states/tamil-nadu/2023/Apr/26/stalin-to-meet-president-murmu-invite-her-for-launch-of-multi-speciality-hospital-in-guindy-2569607.html",
+    "https://tamil.samayam.com/latest-news/chennai-news/tamil-nadu-government-allocated-rs-20-crore-to-guindy-multispeciality-hospital/articleshow/102419463.cms",
+    "https://www.kcssh.org/",
+    "https://www.practo.com/chennai/hospital/kalaignar-centenary-super-speciality-hospital-kcssh-guindy",
+    "https://whc.unesco.org/en/list/0249/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.215671875,
+      13.0155875
+    ],
+    "heading": 0.95,
+    "groundModelY": 0,
+    "source": "https://www.practo.com/chennai/hospital/kalaignar-centenary-super-speciality-hospital-kcssh-guindy",
+    "note": "Venue address short code 2688+67M was recovered against Guindy to 7M522688+67M and decoded to the center of its address cell. The southeast-facing public approach is provisional, oriented toward the established King Institute side of the campus. Existing building footprint, bearing and entrance chain remain unverified."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The red and pale cladding, seven visible floor levels and glazing rhythm follow reference imagery. Width, roof equipment, central bay depth and exact facade facing are approximate.",
+    "Original architectural exterior only. Hospital operations, interior detail, official signage and neighboring hospital structures are outside the reconstruction.",
+    "The standard-viewer tile 15/23685/15188 is absent from the local cache. Native ground contact and footprint remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "recessed-entry",
+      "position": [
+        12,
+        6,
+        79
+      ],
+      "lookAt": [
+        0,
+        14,
+        8
+      ],
+      "fov": 57
+    },
+    {
+      "name": "pale-wing-profile",
+      "position": [
+        112,
+        35,
+        -81
+      ],
+      "lookAt": [
+        17,
+        13,
+        -11
+      ],
+      "fov": 47
+    },
+    {
+      "name": "forecourt-and-canopy",
+      "position": [
+        -96,
+        53,
+        92
+      ],
+      "lookAt": [
+        0,
+        12,
+        12
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tf/tf3/kalaignar_centenary_super_speciality_hospital/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.12
+      },
+      "red": {
+        "slot": "wall",
+        "localRef": "palette:#a0594e",
+        "name": "warm brick-red fascia",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#719193",
+        "name": "recessed hospital glazing",
+        "roughness": 0.31,
+        "metallic": 0.14
+      },
+      "planting": {
+        "slot": "foundation",
+        "localRef": "palette:#738458",
+        "name": "forecourt plantings",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.12
+          },
+          "red": {
+            "slot": "wall",
+            "localRef": "palette:#a0594e",
+            "name": "warm brick-red fascia",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#719193",
+            "name": "recessed hospital glazing",
+            "roughness": 0.31,
+            "metallic": 0.14
+          },
+          "planting": {
+            "slot": "foundation",
+            "localRef": "palette:#738458",
+            "name": "forecourt plantings",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1740,
+    "vertices": 3480,
+    "materials": 7,
+    "bytes": 150128,
+    "sha256": "sha256:e172a3650903b2331e74a723abe029e26432486d18693759e4584482cd1f9fa4"
+  }
+}

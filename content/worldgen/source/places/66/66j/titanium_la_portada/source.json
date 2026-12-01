@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.titanium_la_portada",
+  "kind": "static-structure",
+  "title": "Titanium La Portada",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.titanium_la_portada",
+        "output": "assets/places/66/66j/titanium_la_portada/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bf8b85638e18bb170301e1bcae6ebed53cffcb3903f1686d4e064572b75254e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/titanium-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "reviewedOn": "2026-12-01",
+  "app": "World Explorer native WebGL Human mode",
+  "status": "draft-review",
+  "asset": "molen.worldgen.structure.national_war_memorial_delhi",
+  "sourceHash": "sha256:9a76470c6feef3e68fb5532ca2e4535033cfff63c5511e48eabfc8cee7334070",
+  "runtimeHash": "sha256:0d56a3d536dfb7101d71c86b3981abdac5112679c294eae0c359006200c73d3f",
+  "frameHash": "sha256:c23a4e4d840eff9c2c7db53ceea161d9781539590d8d663dd1c819d32a0df51e",
+  "terrainMap": "new-delhi",
+  "terrainData": "Retained New Delhi terrain package with local Protomaps and original Mapzen/USGS height coverage.",
+  "trialPlacement": {
+    "id": "national.war.memorial.delhi",
+    "title": "National War Memorial, New Delhi",
+    "asset": "molen.worldgen.structure.national_war_memorial_delhi",
+    "anchor": [
+      77.23304450511932,
+      28.612755386625352
+    ],
+    "heading": -1.618579879655974,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/839844477",
+    "minLevel": 13
+  },
+  "nativeFrame": {
+    "modelOrigin": [
+      7547580.137955636,
+      213.76697564835376,
+      -2920212.074046158
+    ],
+    "lod": "street",
+    "drawn": true
+  },
+  "sampledContacts": [
+    {
+      "model": [
+        0,
+        0,
+        0
+      ],
+      "sample": [
+        7547580.137955636,
+        213.76697564835376,
+        -2920212.074046158
+      ],
+      "ground": 213.76697564835376,
+      "clearance": 0
+    },
+    {
+      "model": [
+        -63,
+        0,
+        -18
+      ],
+      "sample": [
+        7547601.126628518,
+        213.76697564835376,
+        -2920274.1423602216
+      ],
+      "ground": 221.63217030015488,
+      "clearance": -7.865194651801119
+    },
+    {
+      "model": [
+        63,
+        0,
+        -18
+      ],
+      "sample": [
+        7547595.108191751,
+        213.76697564835376,
+        -2920148.286178733
+      ],
+      "ground": 216.64784178574786,
+      "clearance": -2.8808661373940936
+    },
+    {
+      "model": [
+        0,
+        0,
+        -65
+      ],
+      "sample": [
+        7547645.063763547,
+        213.76697564835376,
+        -2920208.969297033
+      ],
+      "ground": 215.81780023281522,
+      "clearance": -2.050824584461452
+    },
+    {
+      "model": [
+        0,
+        0,
+        60
+      ],
+      "sample": [
+        7547520.206440642,
+        213.76697564835376,
+        -2920214.939968428
+      ],
+      "ground": 207.37032624939235,
+      "clearance": 6.396649398961415
+    }
+  ],
+  "findings": [
+    "The selected street-detail asset reports a native frame. The orbit shows the memorial grounds without a clear authored obelisk and sunken ceremonial rings.",
+    "Nominal base controls span 7.87 m below to 6.40 m above retained grade. Capture an unobstructed loaded view and resolve the terrain for the sunken precinct before approval."
+  ],
+  "followUp": {
+    "frameHash": "sha256:40acfca633ec735fbc50a8de4f2a2641007aed9138e704f93b4ddba2af379e48",
+    "renderedStreetDetail": true,
+    "trialDatumMeters": 213.76697564835376,
+    "trialCutout": {
+      "radiusMeters": 105,
+      "capModelY": -3.29,
+      "preservedMappedPaving": true
+    },
+    "sampledCutoutClearancesMeters": [
+      {
+        "model": [
+          0,
+          -3.29,
+          0
+        ],
+        "ground": 213.76697564835376,
+        "clearance": -3.289999999999992
+      },
+      {
+        "model": [
+          -63,
+          -3.29,
+          -18
+        ],
+        "ground": 221.63217030015488,
+        "clearance": -11.15519465180111
+      },
+      {
+        "model": [
+          63,
+          -3.29,
+          -18
+        ],
+        "ground": 216.64784178574786,
+        "clearance": -6.170866137394086
+      },
+      {
+        "model": [
+          0,
+          -3.29,
+          -65
+        ],
+        "ground": 215.81780023281522,
+        "clearance": -5.340824584461444
+      },
+      {
+        "model": [
+          0,
+          -3.29,
+          60
+        ],
+        "ground": 207.37032624939235,
+        "clearance": 3.106649398961423
+      }
+    ],
+    "copernicusComparison": {
+      "source": "Copernicus DEM GLO-30, retained original N28E077 sample adjacent to the National Museum",
+      "rasterHash": "sha256:a8e69d432869bf85a63b7cfcaa61b5a770c7705125b3cfde9b892d65dfed98b4",
+      "nativeCrs": "EPSG:4326",
+      "nativeSpacingDegrees": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "nearestCellCenterMeters": 211.194,
+      "nearestCellsAt100mCornersMeters": [
+        209.968,
+        212.966,
+        211.724,
+        210.806
+      ],
+      "limitation": "Original DSM values before any vertical-datum conversion. Their ~30 m support spans several separate levels of the memorial."
+    },
+    "findings": [
+      "The bounded trial exposes the obelisk, gallery and sandstone rings. The retained background trees render in the interior paving and granite walls, where the site plan places the tree rings on the outside.",
+      "The named z15 map point and separate reference canopy constrain center and heading. The visible circular grass and walkway fragments do not define a full excavation outline or the heights of the two approaches.",
+      "At the west control, retained terrain lies 3.11 m below the trial cap. A cap is an upper bound on the terrain and cannot connect that low approach to the model.",
+      "The alternate DSM corroborates that the available elevation grids cannot resolve the profile of the sunken court. Verify its approach and excavation limits, then review the placements of trees, paving and grade together."
+    ]
+  }
+}

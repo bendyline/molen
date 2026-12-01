@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saudi_pak_tower",
+  "kind": "static-structure",
+  "title": "Saudi Pak Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saudi_pak_tower",
+        "output": "assets/places/tt/ttg/saudi_pak_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7cc650782e04c41d6c35d2333080c2cd349bb4601139415bc4b468e866c3c9ce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/blue-tile-banded-office-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

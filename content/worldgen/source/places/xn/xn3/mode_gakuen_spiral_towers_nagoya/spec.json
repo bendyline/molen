@@ -1,0 +1,197 @@
+{
+  "id": "mode_gakuen_spiral_towers_nagoya",
+  "assetId": "molen.worldgen.structure.mode_gakuen_spiral_towers_nagoya",
+  "title": "Mode Gakuen Spiral Towers",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 136.88572,
+    "latitude": 35.16813
+  },
+  "visualBrief": "Three twisting glazed school wings narrow around a common core, with silvery oblique framing tracing the spiral up the shaft.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the Sasashima intersection to the southwest.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 170,
+    "floors": 36,
+    "roofMachineLevels": 2,
+    "wings": 3,
+    "planCounterclockwiseDegreesPerFloor": 3,
+    "contractorPlanAreaReductionPercentPerFloor": 1,
+    "siteSquareMeters": 3540.06,
+    "buildingFootprintSquareMeters": 2365.75,
+    "completionYear": 2008
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.nikken.co.jp/en/projects/education/mode_gakuen_spiral_towers.html?cat=Education",
+    "https://www.obayashi.co.jp/chronicle/works/52800.html",
+    "https://www.pref.aichi.jp/uploaded/attachment/500697.pdf#page=3",
+    "https://jbc.bj.uj.edu.pl/Content/943734/NDIGCZAS103213_2019_018_002.pdf#page=70",
+    "https://www.cbr.mlit.go.jp/guidance/yosan/h19/pdf/02_02.pdf#page=13",
+    "https://mapcarta.com/W54177362",
+    "https://whc.unesco.org/en/statesparties/jp/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      136.88572,
+      35.16813
+    ],
+    "heading": -0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W54177362",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap W54177362 is the named school building. Japan’s MLIT places the building on the northeast corner of Sasashima intersection. The approach side faces southwest on the draft. The base street lines, exact lowest-wing orientation and local grade await native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn3/mode_gakuen_spiral_towers_nagoya/models/spiral-towers.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.18
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.32,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model depicts the school building and its immediate entry apron. Adjacent station towers and street furniture are separate context.",
+    "The 170 m overall height and upward counterclockwise rotation follow the design team and builder. Wing width and taper, facade joints, crown profile and entrance dimensions are interpreted from elevations and photographs."
+  ],
+  "qaCameras": [
+    {
+      "name": "sasashima-spiral",
+      "position": [
+        105,
+        103,
+        223
+      ],
+      "lookAt": [
+        0,
+        78,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "third-wing",
+      "position": [
+        -135,
+        86,
+        -187
+      ],
+      "lookAt": [
+        0,
+        75,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "entry-and-structure",
+      "position": [
+        19,
+        8,
+        70
+      ],
+      "lookAt": [
+        0,
+        29,
+        1
+      ],
+      "fov": 65
+    },
+    {
+      "name": "crown-and-twist",
+      "position": [
+        -101,
+        199,
+        116
+      ],
+      "lookAt": [
+        0,
+        111,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    61.626075744628906,
+    170,
+    56.28858184814453
+  ],
+  "actualBounds": {
+    "min": [
+      -32.42607498168945,
+      0,
+      -25.489526748657227
+    ],
+    "max": [
+      29.200000762939453,
+      170,
+      30.799055099487305
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6547,
+    "vertices": 19221,
+    "materials": 4,
+    "bytes": 773300,
+    "sha256": "sha256:c83e945a9a8d460c01e16d32f62195034c8fafca7e959c865a7e8f1ac6fc6ae7"
+  }
+}

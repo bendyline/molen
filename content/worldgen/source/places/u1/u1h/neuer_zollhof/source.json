@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.neuer_zollhof",
+  "kind": "static-structure",
+  "title": "Neuer Zollhof",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.neuer_zollhof",
+        "output": "assets/places/u1/u1h/neuer_zollhof/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:42d59f0623e197133e13a41566b37cf691dac572431e405dc05ceb0d65ba2f9d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/gehry-zollhof.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

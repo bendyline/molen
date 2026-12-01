@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alvear_tower_puerto_madero",
+  "kind": "static-structure",
+  "title": "Alvear Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alvear_tower_puerto_madero",
+        "output": "assets/places/69/69y/alvear_tower_puerto_madero/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8cde3f8c1e8f38c292698bd3155968d505040483659b3f38336f4bce38e15ede"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/alvear-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.parkroyal_collection_pickering",
+  "kind": "static-structure",
+  "title": "PARKROYAL COLLECTION Pickering",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.parkroyal_collection_pickering",
+        "output": "assets/places/w2/w21/parkroyal_collection_pickering/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f4615c8a0d3caca4eaebabefca9c4e2eeee357d3f9ae4ae53bac4035c461e4b0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/pickering.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

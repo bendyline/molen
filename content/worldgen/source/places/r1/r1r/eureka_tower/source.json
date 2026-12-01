@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eureka_tower",
+  "kind": "static-structure",
+  "title": "Eureka Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eureka_tower",
+        "output": "assets/places/r1/r1r/eureka_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:41fc1a31ef7e9148ad9861a609d33170a62e2a0f106a17f1fa5ce8f4d56e25a8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/eureka-stockade.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

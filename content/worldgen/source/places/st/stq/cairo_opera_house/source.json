@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cairo_opera_house",
+  "kind": "static-structure",
+  "title": "Cairo Opera House (Gezira)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cairo_opera_house",
+        "output": "assets/places/st/stq/cairo_opera_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd3de9b06d7d2c3b5c17fee8cff4ef24b4214362f462c27854f70614e31a6dae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/gezira-arcades.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

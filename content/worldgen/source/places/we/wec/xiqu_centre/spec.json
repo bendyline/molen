@@ -1,0 +1,239 @@
+{
+  "id": "xiqu_centre",
+  "assetId": "molen.worldgen.structure.xiqu_centre",
+  "title": "Xiqu Centre",
+  "category": "theatre",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.16721,
+    "latitude": 22.30211
+  },
+  "visualBrief": "A rounded silver stage curtain with vertical scalloped fins that draw apart over a moon-gate entrance and elevated theatre.",
+  "size": [
+    101.90052032470703,
+    52.19955825805664,
+    89.01615524291992
+  ],
+  "actualBounds": {
+    "min": [
+      -50.39887237548828,
+      0,
+      -41.01615524291992
+    ],
+    "max": [
+      51.50164794921875,
+      52.19955825805664,
+      48
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the principal lantern frontage",
+    "front": "+Z approximately toward the Canton Road and Austin Road West corner",
+    "origin": "Grade at the mapped venue building center"
+  },
+  "sourceFacts": {
+    "address": "88 Austin Road West, West Kowloon",
+    "architects": "Revery Architecture and Ronald Lu & Partners",
+    "completedYear": 2019,
+    "principalVenueSeats": 1075,
+    "principalTheatreElevationMeters": 27,
+    "facade": "untreated marine-grade aluminium fin curtain"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://rlp.asia/en/project/xiqu-centre/",
+    "https://reveryarchitecture.com/projects/xiqu-centre/",
+    "https://www.usmodernist.org/AJ/A-2019-05.pdf#page=68",
+    "https://www.tpb.gov.hk/en/uploads/TPB/general/9558_MainPaper.pdf#page=3",
+    "https://mapcarta.com/W857588228",
+    "https://mapcarta.com/W545997140",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.16721,
+      22.30211
+    ],
+    "heading": 2.32,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W857588228",
+    "note": "Theatre building way 857588228 identifies the venue. Its road-junction entrance guides estimated +Z facing towards the northeastern corner. A second overlapping OSM feature confirms the centre within several metres. Terrain tile 15/26775/14300 is absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 27 m theatre suspension follows the architects; approximate model dimensions, opening proportions and fin rhythm are based on exterior documentation.",
+    "Transit connections and actual corner stairs are simplified. Adjacent roads and the full metro passages are handled by native context.",
+    "Native site footprint, entry threshold and exact bearing await placement review."
+  ],
+  "qaCameras": [
+    {
+      "name": "moon-gate-and-open-atrium",
+      "position": [
+        -4,
+        4.6,
+        85
+      ],
+      "lookAt": [
+        0,
+        17,
+        10
+      ],
+      "fov": 58
+    },
+    {
+      "name": "curtain-fins-and-lifted-theatre",
+      "position": [
+        68,
+        18,
+        56
+      ],
+      "lookAt": [
+        4,
+        27,
+        15
+      ],
+      "fov": 57
+    },
+    {
+      "name": "roof-and-urban-corners",
+      "position": [
+        -75,
+        94,
+        -69
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/we/wec/xiqu_centre/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "curtain": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.56,
+        "metallic": 0.21
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#505c62",
+        "name": "recessed smoke glass",
+        "roughness": 0.31,
+        "metallic": 0.15
+      },
+      "lobby": {
+        "slot": "trim",
+        "localRef": "palette:#b09b76",
+        "name": "warm atrium soffit",
+        "roughness": 0.77,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "curtain": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.56,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#505c62",
+            "name": "recessed smoke glass",
+            "roughness": 0.31,
+            "metallic": 0.15
+          },
+          "lobby": {
+            "slot": "trim",
+            "localRef": "palette:#b09b76",
+            "name": "warm atrium soffit",
+            "roughness": 0.77,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5226,
+    "vertices": 10324,
+    "materials": 6,
+    "bytes": 437972,
+    "sha256": "sha256:37ba3e998b3a0e6de8575a9b4abc11cad81ea86f626a8e3ff3bbd0a7b5e2f30b"
+  }
+}

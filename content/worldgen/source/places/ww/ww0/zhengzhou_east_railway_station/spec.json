@@ -1,0 +1,241 @@
+{
+  "id": "zhengzhou_east_railway_station",
+  "assetId": "molen.worldgen.structure.zhengzhou_east_railway_station",
+  "title": "Zhengzhou East Railway Station",
+  "category": "railway_station",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.77306,
+    "latitude": 34.76001
+  },
+  "visualBrief": "A broad symmetrical city-gate station with a sweeping silver roof and projecting lip above the central glass concourse.",
+  "size": [
+    450,
+    52.29999923706055,
+    502
+  ],
+  "actualBounds": {
+    "min": [
+      -225,
+      0,
+      -251
+    ],
+    "max": [
+      225,
+      52.29999923706055,
+      251
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X south across the West Square front",
+    "front": "+Z west toward West Square arrival",
+    "origin": "Grade beneath the mapped train-station building center"
+  },
+  "sourceFacts": {
+    "address": "199 Xinyi Road, Zhengdong",
+    "architect": "Central-South Architectural Design Institute",
+    "openingYear": 2012,
+    "overallExtentsIncludingShedsMeters": [
+      502,
+      450,
+      52.3
+    ],
+    "roofConcept": "city gate derived from regional bronze forms"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.hncia.com.cn/web/info/920.html",
+    "https://english.henan.gov.cn/2025/03-21/3139672.html",
+    "https://www.kone.com/en/Images/9019_reference_book_2011_Final_lr_tcm17-72838.pdf#page=37",
+    "https://mapcarta.com/W353650869",
+    "https://commons.wikimedia.org/wiki/File:20211221_Zhengzhoudong_Railway_Station.jpg",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      113.77306,
+      34.76001
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W353650869",
+    "note": "OSM way 353650869 identifies the station building, distinct from rail-stop and nearby alternate entries. +Z points west to the documented West Square, with +X south along the frontage. Exact curvature, boundary and approach elevations remain draft. Terrain tile 15/26739/13005 is absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Reported overall dimensions include the platform canopies. The main roof, outer glazing and train-shed areas are simplified exterior interpretations.",
+    "Model represents the railway station, thresholds and immediate platform sheds. Longer rail approaches, road loops and interior floors are outside the scope.",
+    "Native plaza contact, station axes and vertical fit await review."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-square-and-city-gate",
+      "position": [
+        3,
+        14,
+        331
+      ],
+      "lookAt": [
+        0,
+        29,
+        202
+      ],
+      "fov": 62
+    },
+    {
+      "name": "wide-roof-and-sheds",
+      "position": [
+        -295,
+        253,
+        -286
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 63
+    },
+    {
+      "name": "central-glazed-opening",
+      "position": [
+        122,
+        24,
+        270
+      ],
+      "lookAt": [
+        2,
+        29,
+        181
+      ],
+      "fov": 62
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/ww0/zhengzhou_east_railway_station/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.62,
+        "metallic": 0.18
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.15
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#546973",
+        "name": "central concourse glazing",
+        "roughness": 0.26,
+        "metallic": 0.16
+      },
+      "concourse": {
+        "slot": "wall",
+        "localRef": "palette:#9a8f78",
+        "name": "champagne front spandrels",
+        "roughness": 0.75,
+        "metallic": 0.09
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.62,
+            "metallic": 0.18
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#546973",
+            "name": "central concourse glazing",
+            "roughness": 0.26,
+            "metallic": 0.16
+          },
+          "concourse": {
+            "slot": "wall",
+            "localRef": "palette:#9a8f78",
+            "name": "champagne front spandrels",
+            "roughness": 0.75,
+            "metallic": 0.09
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3296,
+    "vertices": 6592,
+    "materials": 6,
+    "bytes": 280460,
+    "sha256": "sha256:058177450960fbd50b87c4e9cfab3a102c9d7ca4ae5604fc6107ccb1d271f068"
+  }
+}

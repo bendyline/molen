@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.southern_cross_station",
+  "kind": "static-structure",
+  "title": "Southern Cross Station, Melbourne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.southern_cross_station",
+        "output": "assets/places/r1/r1r/southern_cross_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:849d629bc90894b17235b777fecf96200d89d4f32474d3f02840bc2e25659c17"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/southern-cross-wave.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

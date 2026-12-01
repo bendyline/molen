@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_speed_skating_oval_beijing",
+  "kind": "static-structure",
+  "title": "National Speed Skating Oval",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_speed_skating_oval_beijing",
+        "output": "assets/places/wx/wx4/national_speed_skating_oval_beijing/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1363e85b3975184dfe56ec8a3fb10d19dcdb6140db7535a596dc7786adc75cc5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/ice-ribbon.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

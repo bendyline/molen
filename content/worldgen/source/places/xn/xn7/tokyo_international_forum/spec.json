@@ -1,0 +1,255 @@
+{
+  "id": "tokyo_international_forum",
+  "assetId": "molen.worldgen.structure.tokyo_international_forum",
+  "title": "Tokyo International Forum Glass Hall",
+  "category": "convention-center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.76417,
+    "latitude": 35.67694
+  },
+  "visualBrief": "Long glass lens beside a curved granite rear wing. Translucent curtain, two columns and suspension ribs reveal the shape of a ship above the atrium.",
+  "size": [
+    207.3483123779297,
+    60,
+    32.50000286102295
+  ],
+  "actualBounds": {
+    "min": [
+      -103.67415618896484,
+      0,
+      -14.15000057220459
+    ],
+    "max": [
+      103.67415618896484,
+      60,
+      18.35000228881836
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X south-southwest toward Yurakucho Station",
+    "front": "+Z west-northwest toward the pedestrian plaza",
+    "origin": "Ground under the approximate center of the glass hall."
+  },
+  "sourceFacts": {
+    "publishedLengthMeters": 207,
+    "publishedMaximumWidthMeters": 32,
+    "publishedHeightMeters": 60,
+    "principalRoofColumns": 2,
+    "approximateGlassPanes": 3600
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.t-i-forum.co.jp/en/mt_images/downlode_file/forumguide_en.pdf",
+    "https://www.t-i-forum.co.jp/about/?tab=3",
+    "https://www.rvapc.com/works/tokyo-international-forum/",
+    "https://www.zenitaka.co.jp/works/achievements/02-62.html",
+    "https://www.jstage.jst.go.jp/article/coj1975/34/4/34_31/_article",
+    "https://en.wikipedia.org/wiki/Tokyo_International_Forum",
+    "https://whc.unesco.org/en/list/1321/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29105/12903.png"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      139.76417,
+      35.67694
+    ],
+    "heading": -2.0245819323134224,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Tokyo_International_Forum",
+    "note": "Complex reference point interpreted as the glass-hall midpoint. Signed heading approximates the official plaza and railway relationship from the venue plan and east aerial. An independently mapped glass building footprint and a live grade check are pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The rounded dimensions set the envelope. The panelling, asymmetric plan curvature, truss depth, conference-wing floor heights and entrance grades are exterior approximations.",
+    "Civic art, auditorium wings, landscaping, adjacent rail and bridges beyond the glazed envelope are outside this reconstruction.",
+    "The known OSM relation to the venue maps surveyed neighboring halls at other points. This draft requires a directly matched footprint, verified grade and live browser material review."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza-eaves",
+      "position": [
+        -87,
+        7,
+        106
+      ],
+      "lookAt": [
+        0,
+        31,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "east-rail",
+      "position": [
+        105,
+        72,
+        -200
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "upper-lens",
+      "position": [
+        21,
+        178,
+        132
+      ],
+      "lookAt": [
+        4,
+        38,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn7/tokyo_international_forum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "footing": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.53,
+        "metallic": 0.23
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.57,
+        "metallic": 0.28
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#c2e1e9",
+        "name": "translucent gray-blue glazing",
+        "roughness": 0.24,
+        "metallic": 0.06,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.29
+        ],
+        "doubleSided": true
+      },
+      "recessed": {
+        "slot": "window",
+        "localRef": "palette:#ecebe7",
+        "name": "recessed wing windows",
+        "roughness": 0.31,
+        "metallic": 0.15
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.53,
+            "metallic": 0.23
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.57,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#c2e1e9",
+            "name": "translucent gray-blue glazing",
+            "roughness": 0.24,
+            "metallic": 0.06,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.29
+            ],
+            "doubleSided": true
+          },
+          "recessed": {
+            "slot": "window",
+            "localRef": "palette:#ecebe7",
+            "name": "recessed wing windows",
+            "roughness": 0.31,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 15248,
+    "vertices": 41548,
+    "materials": 6,
+    "bytes": 1682364,
+    "sha256": "sha256:10ea28a9d04a52ca7d3d79509a0cc0c6b67595b8b6333a6fd8e6c49c538ad2b8"
+  }
+}

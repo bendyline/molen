@@ -1,0 +1,193 @@
+{
+  "id": "cairo_childrens_civilisation_centre",
+  "assetId": "molen.worldgen.structure.cairo_childrens_civilisation_centre",
+  "title": "Children’s Civilization and Creativity Center",
+  "category": "children’s museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.33698,
+    "latitude": 30.10225
+  },
+  "visualBrief": "A pale cylindrical museum mass, faceted garden-level wings, a blue segmented dome and a broad terraced stair toward the upper entrance.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the model garden approach. Its signed map bearing remains unverified."
+  },
+  "sourceFacts": {
+    "completed": 2012,
+    "galleries": 4
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.mallinsonae.com/cairo-childrens-museum",
+    "https://www.reynaers.bh/sites/default/files/public/2022-05/reynaers_reference_book_low_res.pdf#page=63",
+    "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=44868",
+    "https://mapcarta.com/W822643170",
+    "https://whc.unesco.org/en/list/89/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      31.33698,
+      30.10225
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/822643170",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OSM museum way anchors the exhibit building rather than the larger park. The precise gallery entrance direction and contact with the garden grade remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/st/stq/cairo_childrens_civilisation_centre/models/garden-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "paving": {
+            "graph": "stone_travertine",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "rim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.28,
+            "roughness": 0.59
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "blue geometric glass",
+            "slot": "window",
+            "metallic": 0.18,
+            "roughness": 0.25
+          },
+          "garden": {
+            "localRef": "palette:#ffffff",
+            "name": "garden planting plane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.99
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "garden-approach",
+      "position": [
+        40,
+        22,
+        111
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "entrance-glazing",
+      "position": [
+        -13,
+        6,
+        72
+      ],
+      "lookAt": [
+        0,
+        12,
+        25
+      ],
+      "fov": 54
+    },
+    {
+      "name": "pale-roof-planes",
+      "position": [
+        -82,
+        59,
+        -94
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    65,
+    26.489999771118164,
+    59
+  ],
+  "actualBounds": {
+    "min": [
+      -33,
+      0,
+      -23
+    ],
+    "max": [
+      32,
+      26.489999771118164,
+      36
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6154,
+    "vertices": 12360,
+    "materials": 6,
+    "bytes": 522376,
+    "sha256": "sha256:3c51a3b09a0b0dcec135af2f36afad98a8379d9fbacafe7b4b187dec7ac655b5"
+  }
+}

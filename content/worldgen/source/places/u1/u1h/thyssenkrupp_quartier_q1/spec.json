@@ -1,0 +1,205 @@
+{
+  "id": "thyssenkrupp_quartier_q1",
+  "assetId": "molen.worldgen.structure.thyssenkrupp_quartier_q1",
+  "title": "Thyssenkrupp Quarter Q1",
+  "category": "landmark",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.99301944,
+    "latitude": 51.46226944
+  },
+  "visualBrief": "Interlocking silver L-shaped office blocks border a large glazed atrium and open down a reflecting-pool axis.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces south toward the campus water basin. The model origin sits below the center of the named Q1 structure.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architects": "JSWD Architekten and Chaix & Morel et Associés",
+    "architecturalHeightMeters": 50,
+    "publishedEdgeMeters": 50,
+    "largeGlassWindowMeters": [
+      25.6,
+      28.1
+    ],
+    "framelessPanes": 96,
+    "campusBasinAxisMeters": 220
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://jswd.de/en/projects/thyssenkrupp-quartier",
+    "https://www.dbz.de/artikel/dbz_Die_offene_Mitte_Konzernzentrale_der_ThyssenKrupp_AG_Essen-1022242.html",
+    "https://implenia.com/en/references/detail/ref/thyssenkrupp-group-headquarters/",
+    "https://www.ruhrgebiet-industriekultur.de/westviertel-essen/",
+    "https://commons.wikimedia.org/wiki/File:ThyssenKrupp_Quartier_Essen_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:ThyssenKrupp_Quartier_Essen_07.jpg",
+    "https://ucpcdn.thyssenkrupp.com/_legacy/UCPthyssenkruppAG/assets.files/media/unternehmen/auf-einen-blick/quatier/tkag_tkq_anfahrt_27012020_rz.pdf#page=1",
+    "https://whc.unesco.org/en/list/975/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      6.99301944,
+      51.46226944
+    ],
+    "heading": -0.01,
+    "groundModelY": 0,
+    "source": "https://www.ruhrgebiet-industriekultur.de/westviertel-essen/#anfahrt",
+    "sourceDocument": "site-reference.json",
+    "note": "The Ruhr industrial heritage route publishes exact Q1 coordinates rather than the campus entrance. The owner’s site map and contractor identify south-facing landscape glass and the central water axis. A dated façade observation from a geotag almost due south corroborates a nominal heading of -0.01 radians. Check alignment against native outline and ground grade."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u1h/thyssenkrupp_quartier_q1/models/q1-headquarters.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.41,
+            "metallic": 0.31
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.21,
+            "metallic": 0.08,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.66
+            ]
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers only Q1. The surrounding campus, water basin and smaller office blocks are site context.",
+    "The lamellas are grouped into fixed geometric bands. Detailed mechanical systems and individual fittings are simplified."
+  ],
+  "qaCameras": [
+    {
+      "name": "reflecting-basin-axis",
+      "position": [
+        14,
+        24,
+        83
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "southern-oblique",
+      "position": [
+        -62,
+        40,
+        67
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "louver-and-atrium",
+      "position": [
+        9,
+        8,
+        44
+      ],
+      "lookAt": [
+        -3,
+        23,
+        7
+      ],
+      "fov": 64
+    },
+    {
+      "name": "north-and-roof",
+      "position": [
+        62,
+        76,
+        -67
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    52,
+    50,
+    53
+  ],
+  "actualBounds": {
+    "min": [
+      -26,
+      0,
+      -26
+    ],
+    "max": [
+      26,
+      50,
+      27
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 12676,
+    "vertices": 25352,
+    "materials": 4,
+    "bytes": 1067512,
+    "sha256": "sha256:2970cba324b262c163265af2904d8e0eacd659d3cedc6d23f3eef4f7c707dc28"
+  }
+}

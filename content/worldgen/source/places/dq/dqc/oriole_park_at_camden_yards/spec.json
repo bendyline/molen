@@ -1,0 +1,286 @@
+{
+  "id": "oriole_park_at_camden_yards",
+  "assetId": "molen.worldgen.structure.oriole_park_at_camden_yards",
+  "title": "Oriole Park at Camden Yards",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.62157,
+    "latitude": 39.2835
+  },
+  "visualBrief": "An irregular open baseball bowl with three green seating levels, red-brick concourse arches, and the long eight-story B&O Warehouse across Eutaw Street from right field.",
+  "size": [
+    231.9118423461914,
+    39.20000076293945,
+    313.6000061035156
+  ],
+  "actualBounds": {
+    "min": [
+      -116.1994400024414,
+      0,
+      -144.5
+    ],
+    "max": [
+      115.71240234375,
+      39.20000076293945,
+      169.10000610351562
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X geographic east, across Eutaw Street toward the Warehouse",
+    "front": "+Z geographic south, toward the home plate approach",
+    "origin": "Grade beneath the mapped ballpark center"
+  },
+  "sourceFacts": {
+    "openedYear": 1992,
+    "rightFieldFeet": 318,
+    "centerFieldFeet": 400,
+    "leftFieldLineFeet": 333,
+    "warehouseLengthFeet": 1016,
+    "warehouseWidthFeet": 51,
+    "warehouseStoreys": 8,
+    "warehouseMappedCenter": [
+      -76.62032,
+      39.28339
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.mlb.com/orioles/news/orioles-camden-yards-warehouse-history",
+    "https://www.mlb.com/orioles/ballpark/ground-rules",
+    "https://www.mlb.com/news/featured/camden-yards-guide-capacity-seating-chart-parking-and-more",
+    "https://stadiumseatingcharts.com/camden-yards/",
+    "https://mapcarta.com/W1171328455",
+    "https://mapcarta.com/W93170801",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -76.62157,
+      39.2835
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1171328455",
+    "note": "Ballpark way 1171328455 gives the main anchor. Separately mapped B&O Warehouse way 93170801 sets its center about 108 m east and 12 m south of that anchor. Cardinal model axes retain this offset. Home plate lies south-southwest of the field; actual field bearing, left-field wall layout and street or basement levels require native review. Terrain tile 15/9409/12489 is absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Official foul-line and center-field distances inform the fence and field geometry. Left-field changes and precise home-plate and scoreboard siting are approximate.",
+    "The standalone Warehouse outline follows the 1,016 by 51 foot published dimensions. Arches, windows, rooftop services and Eutaw Street grade are simplified.",
+    "Native span and ground grade remain unverified for both principal structures."
+  ],
+  "qaCameras": [
+    {
+      "name": "eutaw-warehouse",
+      "position": [
+        67,
+        10,
+        123
+      ],
+      "lookAt": [
+        109,
+        18,
+        -14
+      ],
+      "fov": 58
+    },
+    {
+      "name": "asymmetric-outfield",
+      "position": [
+        -86,
+        206,
+        74
+      ],
+      "lookAt": [
+        1,
+        4,
+        3
+      ],
+      "fov": 63
+    },
+    {
+      "name": "home-plate-and-arches",
+      "position": [
+        -112,
+        7,
+        149
+      ],
+      "lookAt": [
+        -13,
+        17,
+        61
+      ],
+      "fov": 58
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dq/dqc/oriole_park_at_camden_yards/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.12
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#4d6263",
+        "name": "warehouse and concourse glazing",
+        "roughness": 0.33,
+        "metallic": 0.13
+      },
+      "dirt": {
+        "slot": "foundation",
+        "localRef": "palette:#ad7a5b",
+        "name": "base path and warning track clay",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "grass": {
+        "slot": "foundation",
+        "localRef": "palette:#60834c",
+        "name": "baseball outfield grass",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "seats": {
+        "slot": "wall",
+        "localRef": "palette:#456455",
+        "name": "green seating decks",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "line": {
+        "slot": "trim",
+        "localRef": "palette:#e7ddbd",
+        "name": "foul lines and bases",
+        "roughness": 0.88,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.12
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4d6263",
+            "name": "warehouse and concourse glazing",
+            "roughness": 0.33,
+            "metallic": 0.13
+          },
+          "dirt": {
+            "slot": "foundation",
+            "localRef": "palette:#ad7a5b",
+            "name": "base path and warning track clay",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#60834c",
+            "name": "baseball outfield grass",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "seats": {
+            "slot": "wall",
+            "localRef": "palette:#456455",
+            "name": "green seating decks",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "line": {
+            "slot": "trim",
+            "localRef": "palette:#e7ddbd",
+            "name": "foul lines and bases",
+            "roughness": 0.88,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9362,
+    "vertices": 18718,
+    "materials": 9,
+    "bytes": 790860,
+    "sha256": "sha256:267e1dd654d4bbb1ab140dfe8200b5d66e026462279dbd9468490eae98b6b9a1"
+  }
+}

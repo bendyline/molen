@@ -1,0 +1,276 @@
+{
+  "id": "bharat_mandapam",
+  "assetId": "molen.worldgen.structure.bharat_mandapam",
+  "title": "Bharat Mandapam",
+  "category": "convention-center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 77.243358,
+    "latitude": 28.616813
+  },
+  "visualBrief": "Asymmetric conch roof with projecting tiers of red sandstone, two receding bands of curved glass and pale raked colonnades.",
+  "size": [
+    171.1999969482422,
+    38.92652368545532,
+    130.43701553344727
+  ],
+  "actualBounds": {
+    "min": [
+      -82.0999984741211,
+      -6.526522159576416,
+      -61.437015533447266
+    ],
+    "max": [
+      89.0999984741211,
+      32.400001525878906,
+      69
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z south toward the arrival facade",
+    "origin": "Approximate hall center at the reference grade"
+  },
+  "sourceFacts": {
+    "publishedDesignHeightMeters": 32.4,
+    "groundFloorToFloorMeters": 5.4,
+    "podiumFloorToFloorMeters": 9,
+    "completionYear": 2023
+  },
+  "materialMethod": "Shared sandstone, concrete, membrane and painted-metal graphs with tinted local architectural glazing.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.aedas.com/en/project/bharat-mandapam-integrated-exhibition-convention-centre-at-pragati-maidan/",
+    "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1489935&lang=2&reg=48",
+    "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1943050&lang=2&reg=48",
+    "https://indiatradefair.com/uploads/kms/IECC_Brochure.pdf#page=2",
+    "https://www.itpo.gov.in/assets/pdfs/exhibition/Pragati_Maidan_Simplified_Layout.pdf",
+    "https://commons.wikimedia.org/wiki/File:Bharat_Mandapam_Evening_View.jpg",
+    "https://trafficupdates.delhipolice.gov.in/images/bm_image.jpg",
+    "https://www.wikidata.org/wiki/Q2723163",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      77.243358,
+      28.616813
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.itpo.gov.in/assets/pdfs/exhibition/Pragati_Maidan_Simplified_Layout.pdf",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The standard map locates the venue, and the hall center and south arrival axis are approximate. Native shared-surface and geographic appearance review are pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The scope covers the convention hall and integral approach structures. The reflecting pools, statue, campus landscaping and neighboring exhibition halls lie outside the asset.",
+    "The early published design height sets the model roof scale. Approximate exterior proportions, plate offsets and panel spacing follow operator and architect pictures."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-exterior",
+      "position": [
+        109,
+        63,
+        171
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "arrival-canopy",
+      "position": [
+        26,
+        5.4,
+        105
+      ],
+      "lookAt": [
+        0,
+        10,
+        27
+      ],
+      "fov": 60
+    },
+    {
+      "name": "rear-return",
+      "position": [
+        -101,
+        45,
+        -150
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "conch-roof",
+      "position": [
+        88,
+        140,
+        123
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/ttn/bharat_mandapam/models/mandapam.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.76,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.42,
+        "metallic": 0.35
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "opaque blue-gray architectural glazing",
+        "roughness": 0.28,
+        "metallic": 0.24
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.35
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "opaque blue-gray architectural glazing",
+            "roughness": 0.28,
+            "metallic": 0.24
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.35
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "opaque blue-gray architectural glazing",
+            "roughness": 0.28,
+            "metallic": 0.24
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6540,
+    "vertices": 12968,
+    "materials": 5,
+    "bytes": 548592,
+    "sha256": "sha256:3f7e7ba6cc638ca1f074023f9f7dd73fc7545fac8039b1bcff1977ecbf6ac439"
+  }
+}

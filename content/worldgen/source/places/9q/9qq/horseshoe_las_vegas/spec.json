@@ -1,0 +1,112 @@
+{
+  "id": "horseshoe_las_vegas",
+  "assetId": "molen.worldgen.structure.horseshoe_las_vegas",
+  "title": "Horseshoe Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.16891,
+    "latitude": 36.11348
+  },
+  "visualBrief": "Broad slab tower with pale chassis · Dark paired guestroom facade grids · Long low porte-cochère over casino podium",
+  "size": [
+    131,
+    102,
+    125.9000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -68.5,
+      0,
+      -38.400001525878906
+    ],
+    "max": [
+      62.5,
+      102,
+      87.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.caesars.com/horseshoe-las-vegas",
+    "https://vegasretold.com/casinos/horseshoe-las-vegas",
+    "https://www.sfgate.com/travel/article/deadliest-fire-las-vegas-history-21169149.php"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.16891,
+      36.11348
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/horseshoe_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        16.65,
+        3,
+        119.5
+      ],
+      "lookAt": [
+        -3,
+        22,
+        24.549999237060547
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 460,
+    "vertices": 904,
+    "materials": 5,
+    "bytes": 41208,
+    "sha256": "sha256:1fc765179a9214492516e15bb6bbb99b1c544632ebbdfc5b05004937bb6efcaf"
+  }
+}

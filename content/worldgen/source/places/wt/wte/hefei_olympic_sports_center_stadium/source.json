@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hefei_olympic_sports_center_stadium",
+  "kind": "static-structure",
+  "title": "Hefei Olympic Sports Center Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hefei_olympic_sports_center_stadium",
+        "output": "assets/places/wt/wte/hefei_olympic_sports_center_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb41449f30129c1ec4f1b34e6d40b2e6df9058122d37f0c5d025ddf0232c8bab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/open-bowl-and-rising-crescent.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

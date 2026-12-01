@@ -1,0 +1,230 @@
+{
+  "id": "bangalore_international_exhibition_centre",
+  "assetId": "molen.worldgen.structure.bangalore_international_exhibition_centre",
+  "title": "Bangalore International Exhibition Centre",
+  "category": "exhibition-centre",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 77.4753972,
+    "latitude": 13.0559028
+  },
+  "visualBrief": "Five large green-roof halls, repeated shallow lattice-roof curves, glazed arrival bars, low pedestrian connectors and the white tensile entry plaza.",
+  "size": [
+    415.04998779296875,
+    16.60499906539917,
+    444.0199890136719
+  ],
+  "actualBounds": {
+    "min": [
+      -252.02499389648438,
+      -0.5199999809265137,
+      -286.0199890136719
+    ],
+    "max": [
+      163.02499389648438,
+      16.084999084472656,
+      158
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "operator": "Indian Machine Tool Manufacturers' Association",
+    "publishedCoveredExhibitAreaSquareMeters": 77200,
+    "publishedCeilingHeightsMeters": {
+      "center": 15,
+      "sides": 9
+    }
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.biec.in/images/PDF/BIEC%20Site%20Plan.pdf#page=1",
+    "https://www.biec.in/exhibition_complex",
+    "https://www.biec.in/entrance_plaza",
+    "https://roofindia.com/useful-info/travel-venue/",
+    "https://en.wikipedia.org/wiki/Bangalore_International_Exhibition_Centre",
+    "https://www.imtex.in/pdf/imtex2013_manual.pdf#page=2",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      77.4753972,
+      13.0559028
+    ],
+    "heading": -0.785398,
+    "groundModelY": 0,
+    "source": "https://www.biec.in/images/PDF/BIEC%20Site%20Plan.pdf#page=1",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The published campus point and venue layout support a draft whole-campus pose. The native alignment of the five halls and the site's relief remain pending, together with live appearance."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The five hall groups, conference entry and plaza are reconstructed from the published site plan, using estimated exterior positions and roof profiles.",
+    "Roads, landscape, terrain grading and later auxiliary event space are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "campus-oblique",
+      "position": [
+        300,
+        260,
+        440
+      ],
+      "lookAt": [
+        -47,
+        8,
+        -66
+      ],
+      "fov": 39
+    },
+    {
+      "name": "hall-arrival",
+      "position": [
+        103,
+        21,
+        230
+      ],
+      "lookAt": [
+        67,
+        9,
+        38
+      ],
+      "fov": 52
+    },
+    {
+      "name": "five-roof-profiles",
+      "position": [
+        -350,
+        410,
+        -485
+      ],
+      "lookAt": [
+        -33,
+        7,
+        -47
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/td/tdr/bangalore_international_exhibition_centre/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.34,
+        "roughness": 0.52
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque exhibit frontage glazing",
+        "roughness": 0.36
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.34,
+            "roughness": 0.52
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque exhibit frontage glazing",
+            "roughness": 0.36
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.34,
+            "roughness": 0.52
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque exhibit frontage glazing",
+            "roughness": 0.36
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3968,
+    "vertices": 8652,
+    "materials": 4,
+    "bytes": 361892,
+    "sha256": "sha256:461426bba1f4b64219e38c2d9c4159dbcfa786f13e64780949301a569f3d7c00"
+  }
+}
