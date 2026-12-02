@@ -17,3 +17,6 @@ catalog:
 overrides:
   # AJV's locked 3.1.2 has known URL canonicalization advisories; keep its 3.x line patched.
   fast-uri: 3.1.8
+  # cross-spawn before 7.1.0 lets arguments to a spawned batch file inject commands on Windows
+  # (GHSA-ghv9-86vm-4v8m, critical). The MCP SDK and execa accept 7.x, so keep them patched.
+  cross-spawn: 7.1.2
