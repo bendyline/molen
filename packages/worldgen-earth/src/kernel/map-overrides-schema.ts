@@ -155,7 +155,7 @@ const model = z.strictObject({
     .optional(),
 });
 
-const surface = z.enum(['ground', 'grass', 'paved', 'plaza', 'gravel', 'bare', 'sand']);
+const surface = z.enum(['ground', 'grass', 'paved', 'plaza', 'gravel', 'bare', 'sand', 'pitch']);
 
 const groundPatch = z.strictObject({
   id,
@@ -211,6 +211,13 @@ const scene = z
     groundFootprint: z
       .tuple([finite.gt(0), finite.gt(0)])
       .describe('Half-extents it stands on, meters; default half the rectangle.')
+      .optional(),
+    groundLift: finite
+      .min(0)
+      .max(10)
+      .describe(
+        'Meters its origin stands above the highest ground under groundFootprint; default 0.15.',
+      )
       .optional(),
     enterDistance: distance.describe('Meters within which it plays; default 350.').optional(),
     exitDistance: distance

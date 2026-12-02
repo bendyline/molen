@@ -95,6 +95,7 @@ export {
   type StructureModelLibraryOptions,
   type StructureModelRouteOptions,
   type StructureModelSource,
+  markModelWater,
 } from './client/structure-models';
 export {
   type StructureLodManifest,

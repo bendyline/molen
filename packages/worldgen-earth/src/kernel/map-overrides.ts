@@ -79,7 +79,14 @@ export type MapOverrideSurface =
   | 'plaza'
   | 'gravel'
   | 'bare'
-  | 'sand';
+  | 'sand'
+  /**
+   * A sports pitch: turf, court or blacktop with the line markings of the game its shape gives
+   * away, as molen draws a mapped pitch (a court 20 to 45 m long: tennis or basketball; a field
+   * from 45 m: football; a quarter-circle fan with two straight foul lines: a ball diamond).
+   * `features.pitches` says a view takes it.
+   */
+  | 'pitch';
 
 /** A building generated where the override stands, by the same generator as the mapped city. */
 export interface MapOverrideBuilding {
@@ -136,6 +143,13 @@ export interface MapOverrideModel {
    * not float or sink at one end: with `max`, author a buried plinth to close the low side.
    */
   ground?: 'origin' | MapOverrideModelGround;
+  /**
+   * Openings cut in the ground under it while it is drawn, in its own frame (meters along its x
+   * and z from its origin, turned and scaled with it): a pool or a sunken bowl the model draws
+   * below its origin, which the terrain would otherwise cover. 1 to 64 rings of 3 to 256 points,
+   * none self-crossing. A view that takes it says `features.modelGroundCutout`.
+   */
+  groundCutout?: MapOverridePoint[][];
 }
 
 /** The ground under a placed model's footprint: see {@link MapOverrideModel.ground}. */
@@ -315,6 +329,7 @@ const SURFACE_COVER: Readonly<Record<MapOverrideSurface, string>> = {
   gravel: 'gravel',
   bare: 'barren',
   sand: 'sand',
+  pitch: 'pitch',
 };
 
 const PROP_CLASS: Readonly<Record<string, string>> = {
@@ -397,6 +412,8 @@ export interface ResolvedMapOverrideModel {
   readonly minLevel?: number;
   /** The footprint it stands on, when it does not stand at its origin. */
   readonly ground?: Readonly<MapOverrideModelGround>;
+  /** Ground openings in the model's own frame, meters (see {@link MapOverrideModel.groundCutout}). */
+  readonly groundCutout?: readonly (readonly [number, number])[][];
 }
 
 /** A polygon of a resolved override, in Web Mercator meters. */
@@ -984,6 +1001,26 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
       const fitted = given as MapOverrideModelGround;
       ground = { footprint: [fitted.footprint[0], fitted.footprint[1]], fit: fitted.fit };
     }
+    let groundCutout: [number, number][][] | undefined;
+    if (model.groundCutout !== undefined) {
+      const rings = model.groundCutout as unknown;
+      if (
+        !Array.isArray(rings) ||
+        rings.length < 1 ||
+        rings.length > 64 ||
+        rings.some(
+          (ring) =>
+            !Array.isArray(ring) ||
+            ring.length < 3 ||
+            ring.length > MAP_OVERRIDE_LIMITS.outlinePoints ||
+            ring.some((p) => !isPair(p) || Math.abs(p[0]) > 2000 || Math.abs(p[1]) > 2000),
+        )
+      )
+        fail(`${what} groundCutout must be 1 to 64 rings of 3 to ${MAP_OVERRIDE_LIMITS.outlinePoints} [x, z] points`);
+      groundCutout = (rings as [number, number][][]).map((ring) => ring.map(([x, z]) => [x, z] as [number, number]));
+      if (!groundCutout.every((ring) => validGroundOutline(ring)))
+        fail(`${what} groundCutout rings must not cross themselves`);
+    }
     const [longitude, latitude] = unprojectMercator(point[0], point[1]);
     return {
       id: `override.${override.id}.${model.id}`,
@@ -995,6 +1032,7 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
       elevation: model.elevation ?? 0,
       ...(model.minLevel !== undefined ? { minLevel: model.minLevel } : {}),
       ...(ground !== undefined ? { ground } : {}),
+      ...(groundCutout !== undefined ? { groundCutout } : {}),
     };
   });
 

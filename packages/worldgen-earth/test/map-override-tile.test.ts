@@ -26,6 +26,7 @@ import {
   type ResolvedMapOverride,
   resolveMapOverride,
 } from '../src/kernel/map-overrides';
+import { prepareLandSites } from '../src/kernel/land-sites';
 import { overrideBoardRequests } from '../src/kernel/mapped-props';
 import { projectWgs84 } from '../src/kernel/projection';
 import type { TileGeometry } from '../src/kernel/semantic-adapter';
@@ -746,3 +747,32 @@ describe('map overrides applied to a tile', () => {
     expect(edit()).toEqual(first);
   });
 });
+
+describe('map override pitches', () => {
+  it('draws a pitch patch as molen draws a mapped pitch: ground and line markings', () => {
+    const court = override({
+      ground: [
+        {
+          id: 'court',
+          surface: 'pitch',
+          outline: [
+            [-18, -9],
+            [18, -9],
+            [18, 9],
+            [-18, 9],
+          ],
+        },
+      ],
+    });
+    const edited = applyMapOverrides(tile(), geometry(), [court]);
+    const patch = edited.landcover.find((feature) => feature.subclass === 'pitch');
+    expect(patch).toBeDefined();
+    const sites = prepareLandSites(edited, geometry());
+    const classes = sites.landcover.map((feature) => feature.class);
+    // A court 36 m by 18 m: tennis, its court ground and its lines.
+    expect(classes).toContain('sports_court');
+    const lines = sites.landcover.find((feature) => feature.class === 'sports_line');
+    expect(lines?.polygons.length).toBe(10);
+  });
+});
+

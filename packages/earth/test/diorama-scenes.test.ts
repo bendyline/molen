@@ -200,6 +200,11 @@ describe('overrides with scenes by ref', () => {
       boxProps: true,
       boards: true,
       boardGraphics: true,
+      groundWander: true,
+      modelGroundCutout: true,
+      modelWater: true,
+      pitches: true,
+      sceneGroundLift: true,
     });
     expect(Object.isFrozen(EARTH_OVERRIDE_FEATURES)).toBe(true);
   });
@@ -214,6 +219,7 @@ describe('overrides with scenes by ref', () => {
             position: [10, 0],
             yaw: 0.2,
             groundFootprint: [12, 6],
+            groundLift: 0,
             enterDistance: 300,
             exitDistance: 400,
             holdDistance: 1200,
@@ -233,6 +239,8 @@ describe('overrides with scenes by ref', () => {
       [/scene.config/, { ref: 'ride', config: { when: new Date() } as never }],
       [/scene.position/, { ref: 'ride', position: [1] as never }],
       [/scene.groundFootprint/, { ref: 'ride', groundFootprint: [0, 4] }],
+      [/scene.groundLift/, { ref: 'ride', groundLift: -0.1 }],
+      [/scene.groundLift/, { ref: 'ride', groundLift: Number.NaN }],
       [/exitDistance/, { ref: 'ride', enterDistance: 300, exitDistance: 200 }],
       [/holdDistance/, { ref: 'ride', exitDistance: 400, holdDistance: 300 }],
       [/scene.load/, { load: 'scene.json' as never }],

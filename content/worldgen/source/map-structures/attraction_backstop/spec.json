@@ -1,0 +1,176 @@
+{
+  "id": "attraction_backstop",
+  "assetId": "molen.worldgen.structure.attraction_backstop",
+  "title": "Community diamond backstop and stands",
+  "category": "ballpark",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "A curved galvanized diamond-mesh screen rises above three kick boards behind the catcher. Green-roofed dugouts face the field on both foul lines, with timber benches inside and three bright rows of bleachers behind each roof.",
+  "size": [
+    34.51,
+    5,
+    15
+  ],
+  "actualBounds": {
+    "min": [
+      -17.25340461730957,
+      -0.5,
+      -8.550000190734863
+    ],
+    "max": [
+      17.25340461730957,
+      4.5,
+      6.4488139152526855
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Home plate at Y=0. The field opens toward +Z and the backstop post footings reach Y=-0.5 m."
+  },
+  "scaleBasis": "The backstop spans 150 degrees on a 9 m radius centered 0.5 m toward center field, with posts at 2.93 m intervals and a 4.5 m crown. Each 8 by 2.2 m dugout begins 6 m up its baseline, with its front edge 5 m into foul territory. Each 6 m stand rises in three 0.35 m tiers.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "steel": "#2f4a35",
+      "wire": "#9aa3a8",
+      "timber": "#8a6a46",
+      "concrete": "#b7b2a8",
+      "aluminium": "#c8ccd0"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        0.25
+      ],
+      "projection": "long-edge"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_backstop",
+    "footprint": [
+      34.51,
+      15
+    ],
+    "footprintBounds": [
+      [
+        -17.25,
+        -8.55
+      ],
+      [
+        17.25,
+        6.45
+      ]
+    ],
+    "height": 4.5,
+    "buriedDepth": 0.5,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        34.41,
+        17
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.5,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      40,
+      24
+    ],
+    "surface": "grass",
+    "notes": "Anchor the origin at home plate. The host lays the diamond, base paths and dirt toward +Z. Keep the dugout entrances and the foot of each bleacher ramp clear."
+  },
+  "limitations": [
+    "Static field furniture. The host supplies the playing surface, bases and markings.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        0,
+        1.7,
+        30
+      ],
+      "lookAt": [
+        0,
+        1.6,
+        -4.3
+      ]
+    },
+    {
+      "name": "dugout",
+      "position": [
+        5.635641046056784,
+        1.65,
+        -2.8072139213105936
+      ],
+      "lookAt": [
+        11.384419177103418,
+        1.24,
+        2.7577164466275357
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        1.8,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 6644,
+    "vertices": 14712,
+    "materials": 5,
+    "bytes": 612536,
+    "sha256": "sha256:32c39ec24be4f1004d3b255fe7c7cbeb43048b389e50581131df0fa3154d9852"
+  }
+}

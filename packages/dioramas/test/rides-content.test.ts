@@ -131,3 +131,80 @@ describe('the dioramas pack', () => {
     }
   });
 });
+
+describe('park rides', () => {
+  it('runs the miniature train round its oval, each car facing its way, doors to the platform on the front straight', {
+    timeout: 60_000,
+  }, async () => {
+    const train = await play('miniature-train');
+    const mounts = train.mounts?.() ?? [];
+    expect(mounts).toHaveLength(3);
+    expect(mounts.every((mount) => mount.title === 'Miniature railway')).toBe(true);
+    // Over one lap (about 37.5 s), every car stays on the oval (straights at z = ±8.5 from x = -11
+    // to 11, ends of radius 8.5 about x = ±11), and on the front straight its door is out over the
+    // platform (z 9.05 to 11.55), at its top (0.35 m).
+    let onPlatform = 0;
+    for (let tick = 0; tick < 38 * 30; tick += 3) {
+      train.update(3 / 30);
+      for (const mount of mounts) {
+        const pose = train.pose?.(mount.entity);
+        if (!pose) continue;
+        const [x, , z] = pose.position;
+        const off =
+          Math.abs(x) <= 11 ? Math.abs(Math.abs(z) - 8.5) : Math.abs(Math.hypot(Math.abs(x) - 11, z) - 8.5);
+        expect(off).toBeLessThan(0.25);
+        const door = place(pose, mount.exits[0] as Vec3);
+        if (z > 8 && Math.abs(x) < 9) {
+          expect(door.z).toBeGreaterThan(9.05);
+          expect(door.z).toBeLessThan(11.55);
+          expect(door.y).toBeCloseTo(0.35, 1);
+          onPlatform++;
+        }
+      }
+    }
+    expect(onPlatform).toBeGreaterThan(30);
+  });
+
+  it('raises the balloon 150 m and brings it back down to the pad to board', { timeout: 60_000 }, async () => {
+    const balloon = await play('tethered-balloon');
+    const [gondola] = balloon.mounts?.() ?? [];
+    expect(gondola?.title).toBe('Tethered balloon');
+    expect(gondola?.seats.filter((seat) => !seat.occupied).length).toBeGreaterThanOrEqual(5);
+    let highest = 0;
+    let lowestLater = Infinity;
+    // A tenth of a second a step: the visual runs a few ticks a frame at most.
+    for (let tick = 0; tick < 265 * 30; tick += 3) {
+      balloon.update(3 / 30);
+      const y = balloon.pose?.(gondola!.entity)?.position[1] ?? 0;
+      highest = Math.max(highest, y);
+      if (tick > 200 * 30) lowestLater = Math.min(lowestLater, y);
+    }
+    expect(highest).toBeGreaterThan(140);
+    // Back on the pad (its top at 0.6 m) to board, its gate-side door over the pad.
+    expect(lowestLater).toBeLessThan(0.7);
+  });
+
+  it("seats the show's audience on the amphitheater's lawn terraces, facing the stage", () => {
+    const { scene, bounds } = load('stage-show');
+    const audience = scene.entities.filter((entity) => entity.id.startsWith('audience-'));
+    expect(audience.length).toBeGreaterThanOrEqual(16);
+    for (const person of audience) {
+      const components = person.components as Record<string, { pos?: Vec3; rot?: number[]; mode?: string }>;
+      const [x, y, z] = components.transform!.pos!;
+      // attraction_amphitheater: rings round (0, -4), row k from radius 5 + k, its seat 0.4 (k + 1) m up.
+      const r = Math.hypot(x, z + 4);
+      const row = Math.floor(r - 5);
+      expect(row, person.id).toBeGreaterThanOrEqual(0);
+      expect(row, person.id).toBeLessThanOrEqual(6);
+      expect(y, person.id).toBeCloseTo(0.4 * (row + 1) + 0.05, 5);
+      expect(components.figureIntent?.mode, person.id).toBe('sit');
+      for (let i = 0; i < 3; i++) {
+        expect([x, y, z][i]!).toBeGreaterThanOrEqual(bounds.min[i]!);
+        expect([x, y, z][i]!).toBeLessThanOrEqual(bounds.max[i]!);
+      }
+      // Facing the stage (behind the focus, toward -Z).
+      const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(new THREE.Quaternion(...(components.transform!.rot as [number, number, number, number])));
+      expect(forward.dot(new THREE.Vector3(-x, 0, -9 - z).normalize()), person.id).toBeGreaterThan(0.99);
+    }
+  });
+});

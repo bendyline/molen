@@ -1,0 +1,159 @@
+{
+  "id": "attraction_agility_course",
+  "assetId": "molen.worldgen.structure.attraction_agility_course",
+  "title": "Dog club agility course",
+  "category": "dog-agility",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "A royal-blue ribbed tunnel turns onto a slatted blue and yellow A-frame. A trestle dog walk, twelve weave poles, three winged bar jumps, a suspended striped tyre and a pause table complete the grass circuit.",
+  "size": [
+    18.77,
+    1.73,
+    12.52
+  ],
+  "actualBounds": {
+    "min": [
+      -9.504756927490234,
+      -0.03200000151991844,
+      -6.100481033325195
+    ],
+    "max": [
+      9.268112182617188,
+      1.7000000476837158,
+      6.42018985748291
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "The origin is at grass height near the center of the loop. The weave lane faces the +Z frontage and the ramp toes bed 0.032 m into the turf."
+  },
+  "scaleBasis": "Club equipment at full scale, with 2.7 m A-frame panels, three 3.6 m dog-walk planks, a 5 m tunnel, 0.6 m pole spacing and 0.5 m jump bars.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "blue": "#2f6db5",
+      "yellow": "#f2c230",
+      "white": "#f2f2ee",
+      "grey": "#c9cbc8",
+      "tunnel": "#2449a8",
+      "hoop": "#1b336f",
+      "red": "#d23b2f",
+      "sandbag": "#8b7a52"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "long-edge"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_agility_course",
+    "footprint": [
+      18.77,
+      12.52
+    ],
+    "footprintBounds": [
+      [
+        -9.5,
+        -6.1
+      ],
+      [
+        9.27,
+        6.42
+      ]
+    ],
+    "height": 1.7,
+    "buriedDepth": 0.03,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        18.91,
+        12.74
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.5,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      26,
+      20
+    ],
+    "surface": "grass",
+    "notes": "Place at scale 1 on level grass. The host lays the fence, benches and trees around the equipment, leaving both ends of each obstacle open."
+  },
+  "limitations": [
+    "Static equipment. Dogs, handlers and course logic belong to the host scene.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        18,
+        1.7,
+        24
+      ],
+      "lookAt": [
+        0,
+        0.68,
+        0
+      ]
+    },
+    {
+      "name": "a-frame",
+      "position": [
+        2.75,
+        1.68,
+        3.6
+      ],
+      "lookAt": [
+        -0.39,
+        0.59,
+        1.12
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        0.6,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 6956,
+    "vertices": 14200,
+    "materials": 4,
+    "bytes": 597284,
+    "sha256": "sha256:0fb4fe06f9cf2b94bb568b5aec7e66c680050a23b4867a1d3fed85088cb9fd56"
+  }
+}

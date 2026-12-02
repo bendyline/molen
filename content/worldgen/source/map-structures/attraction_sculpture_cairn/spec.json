@@ -1,0 +1,176 @@
+{
+  "id": "attraction_sculpture_cairn",
+  "assetId": "molen.worldgen.structure.attraction_sculpture_cairn",
+  "title": "Three Cairns",
+  "category": "sculpture",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Thirteen rough stones balance in three stacks on pale gravel. The tallest changes its lean halfway up, where a dark stone projects like a shelf beneath the sandstone and slate at its crown.",
+  "size": [
+    5,
+    3.4,
+    5
+  ],
+  "actualBounds": {
+    "min": [
+      -2.5,
+      -0.20000000298023224,
+      -2.5
+    ],
+    "max": [
+      2.5,
+      3.200000047683716,
+      2.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Y=0 is the lawn at the center of the circle. The footing reaches Y=-0.20 m and the shortest cairn faces the +Z approach."
+  },
+  "scaleBasis": "The gravel bed is 5 m across including its 10 mm steel edge. Gravel stands 5 cm above grade and the steel stands 6 cm above grade. The six-, four- and three-stone stacks reach 3.2, 2.2 and 1.3 m above grade on centers 1.6 m apart.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "basalt": "#5f6264",
+      "sandstone": "#b39572",
+      "slate": "#6f7a82",
+      "gravel": "#d8d2c4",
+      "steel": "#3b3f44"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.2,
+        1.2
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_sculpture_cairn",
+    "footprint": [
+      5,
+      5
+    ],
+    "footprintBounds": [
+      [
+        -2.5,
+        -2.5
+      ],
+      [
+        2.5,
+        2.5
+      ]
+    ],
+    "height": 3.2,
+    "buriedDepth": 0.2,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        4.9,
+        4.9
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.3,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      8,
+      8
+    ],
+    "surface": "grass",
+    "notes": "Place at meter scale on a level lawn with room to circle the work. Approach from +Z to see all three heights."
+  },
+  "limitations": [
+    "Static sculpture with fixed stone contacts.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        0,
+        1.7,
+        30
+      ],
+      "lookAt": [
+        0,
+        1.45,
+        0
+      ]
+    },
+    {
+      "name": "close",
+      "position": [
+        0.32,
+        1.7,
+        3.41
+      ],
+      "lookAt": [
+        -0.25,
+        1.54,
+        -0.43
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        1.3,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 1568,
+    "vertices": 4560,
+    "materials": 3,
+    "bytes": 185396,
+    "sha256": "sha256:f93a825ecddbb548e663beb971aa8dcb12c3b8c6d0b9af96f4c6d5a1cc708311"
+  }
+}

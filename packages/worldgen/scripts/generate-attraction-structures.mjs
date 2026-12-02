@@ -1,26 +1,27 @@
 /**
- * Reusable park attraction showpieces (bandstand, fountain, pavilion) through the same GLB source
- * contract as the other reusable map structures. Hosts place them by asset id, for example as a
- * map override's `models: [{ asset: 'molen.worldgen.structure.<key>' }]`; they are categories,
- * never named landmarks, and no map rule selects them.
+ * Reusable park attraction showpieces (bandstand, fountain, pavilion and the rest listed in
+ * attraction-models.mjs) through the same GLB source contract as the other reusable map
+ * structures. Hosts place them by asset id, for example as a map override's
+ * `models: [{ asset: 'molen.worldgen.structure.<key>' }]`; they are categories, never named
+ * landmarks, and no map rule selects them.
  *
  *   node packages/worldgen/scripts/generate-attraction-structures.mjs [--ids=a,b] [--check]
+ *
+ * The mesh and GLB come from attraction-structure-build.mjs, which preview-attraction-structure.mjs
+ * shares: a model previewed there builds byte for byte the same here. This driver writes the
+ * source bundle (GLB, spec, scene, source manifest, README) for each registered model.
  */
 import './install-deterministic-math.mjs';
-import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { encodeGlb, MeshBufferBuilder } from '../dist/kernel.mjs';
-import { bandstand } from './attraction-bandstand-model.mjs';
-import { fountain } from './attraction-fountain-model.mjs';
-import { pavilion } from './attraction-pavilion-model.mjs';
-import { cross, normalize, validateAuthoredMesh } from './authored-structure-mesh.mjs';
+import { buildAttractionModel, hashBytes } from './attraction-structure-build.mjs';
+import * as registry from './attraction-models.mjs';
 import { biomeJson } from './format-json.mjs';
 import { MATERIAL_REPEAT_METERS } from './standard-materials.mjs';
 import { structureAssetPathFromSource } from './structure-asset-paths.mjs';
 
-const models = [bandstand, fountain, pavilion];
+const models = Object.values(registry);
 const root = resolve(fileURLToPath(new URL('.', import.meta.url)), '../../..');
 const sourceFolder = 'content/worldgen/source/map-structures';
 const check = process.argv.includes('--check');
@@ -30,7 +31,6 @@ const selected = process.argv
   .split(',');
 for (const id of selected ?? [])
   if (!models.some((model) => model.id === id)) throw new Error(`Unknown attraction ${id}`);
-const hash = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
 // Reports other tools add to a bundle; regeneration keeps them listed.
 const reviewDocuments = [
   'import-report.json',
@@ -39,94 +39,6 @@ const reviewDocuments = [
   'medium-fi-report.json',
   'qa.json',
 ];
-
-/** Meters on each face divided by the shared repeat; round work takes arc length around Y. */
-function metricProjection(points, faceNormal, surface) {
-  const n = normalize(faceNormal);
-  const repeat = MATERIAL_REPEAT_METERS[surface.graph];
-  if (!repeat || repeat.some((value) => !Number.isFinite(value) || value <= 0))
-    throw new Error(`Missing shared repeat for ${surface.graph}`);
-  const horizontal = Math.abs(n[1]) >= 0.98;
-  if (surface.projection === 'cylindrical' && !horizontal) {
-    const center = points.reduce((sum, p) => [sum[0] + p[0], sum[1] + p[2]], [0, 0]);
-    const reference = Math.atan2(center[1], center[0]);
-    return (point) => {
-      let angle = Math.atan2(point[2], point[0]);
-      while (angle - reference > Math.PI) angle -= Math.PI * 2;
-      while (angle - reference < -Math.PI) angle += Math.PI * 2;
-      return [(angle * Math.hypot(point[0], point[2])) / repeat[0], point[1] / repeat[1]];
-    };
-  }
-  let u;
-  if (surface.projection === 'long-edge') {
-    const edges = points.map((point, i) =>
-      points[(i + 1) % points.length].map((v, axis) => v - point[axis]),
-    );
-    const lengthSquared = ([x, y, z]) => x * x + y * y + z * z;
-    u = normalize(
-      edges.reduce((best, edge) => (lengthSquared(edge) > lengthSquared(best) ? edge : best)),
-    );
-  } else u = horizontal ? [1, 0, 0] : normalize([n[2], 0, -n[0]]);
-  const v = normalize(cross(n, u));
-  const courses =
-    (surface.projection === 'courses' || surface.projection === 'cylindrical') && !horizontal;
-  return (point) => [
-    point.reduce((sum, value, axis) => sum + value * u[axis], 0) / repeat[0],
-    (courses ? point[1] : point.reduce((sum, value, axis) => sum + value * v[axis], 0)) / repeat[1],
-  ];
-}
-
-/** Semantic component names become legal mesh slots plus distinct shared references. */
-function surfaceBuilder(builder, definitions, used) {
-  const prepare = (component, points, normal) => {
-    const surface = definitions[component];
-    if (!surface) throw new Error(`Unassigned model surface: ${component}`);
-    const materialRef = surface.graph
-      ? `matgraph:molen.worldgen.material.${surface.graph}`
-      : 'palette:#ffffff';
-    const key = `${surface.slot}:${materialRef}`;
-    const previous = used.get(key);
-    if (
-      previous &&
-      (previous.roughness !== surface.roughness || previous.metallic !== surface.metallic)
-    )
-      throw new Error(`${component}: one material, two finishes (${key})`);
-    used.set(key, surface);
-    return {
-      surface,
-      materialRef,
-      uv: surface.graph ? metricProjection(points, normal, surface) : () => [0, 0],
-    };
-  };
-  return {
-    addQuad(component, _ref, points, normal, _uv, color) {
-      const item = prepare(component, points, normal);
-      builder.addQuad(
-        item.surface.slot,
-        item.materialRef,
-        points,
-        normal,
-        points.map(item.uv),
-        color,
-      );
-    },
-    addTriangle(component, _ref, points, normal, _uv, color) {
-      const item = prepare(component, points, normal);
-      builder.addTriangle(
-        item.surface.slot,
-        item.materialRef,
-        points,
-        normal,
-        points.map(item.uv),
-        color,
-      );
-    },
-    addConvexPolygon(component, _ref, points, normal, _uvOf, color) {
-      const item = prepare(component, points, normal);
-      builder.addConvexPolygon(item.surface.slot, item.materialRef, points, normal, item.uv, color);
-    },
-  };
-}
 
 async function readOptional(path) {
   try {
@@ -161,54 +73,11 @@ for (const model of models.filter((entry) => !selected || selected.includes(entr
   const manifest = previousManifest ? JSON.parse(previousManifest) : undefined;
   // Protect an artist's modified source master before regeneration.
   const current = await readOptional(modelPath);
-  if (manifest && current && hash(current) !== manifest.files.models[0].sha256)
+  if (manifest && current && hashBytes(current) !== manifest.files.models[0].sha256)
     throw new Error(
       `${model.id}: artist-edited master differs from generator baseline; preserve it before regenerating`,
     );
-  const out = new MeshBufferBuilder(),
-    used = new Map();
-  model.build(surfaceBuilder(out, model.surfaces, used));
-  const mesh = out.finalize();
-  validateAuthoredMesh(mesh, model.id);
-  const min = [Infinity, Infinity, Infinity],
-    max = [-Infinity, -Infinity, -Infinity];
-  for (let i = 0; i < mesh.positions.length; i++) {
-    const value = mesh.positions[i],
-      axis = i % 3;
-    if (!Number.isFinite(value)) throw new Error(`${model.id}: non-finite mesh coordinate`);
-    min[axis] = Math.min(min[axis], value);
-    max[axis] = Math.max(max[axis], value);
-  }
-  const glb = Buffer.from(
-    encodeGlb(
-      mesh,
-      mesh.groups.map((group) => {
-        const surface = used.get(`${group.slot}:${group.materialRef}`);
-        if (!surface) throw new Error(`Missing surface metadata for ${group.materialRef}`);
-        return {
-          name: `${surface.graph ?? surface.name}-${surface.slot}`,
-          roughness: surface.roughness,
-          metallic: surface.metallic,
-          ...(surface.graph
-            ? { sharedSurface: { ref: group.materialRef, slot: surface.slot, uv: 'repeats' } }
-            : {}),
-        };
-      }),
-      `Molen original ${model.id}`,
-    ),
-  );
-  // An old dist encoder would silently omit these opt-in references. Fail before
-  // writing the source master instead of issuing a misleading shared-texture asset.
-  const gltf = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString('utf8'));
-  for (const [index, group] of mesh.groups.entries())
-    if (
-      group.materialRef.startsWith('matgraph:') &&
-      gltf.materials[index]?.extras?.molenSurface?.ref !== group.materialRef
-    )
-      throw new Error(
-        `${model.id}: shared surface metadata missing; build @bendyline/molen-worldgen before generation`,
-      );
-  const sha256 = hash(glb);
+  const { mesh, glb, sha256, used, min, max } = buildAttractionModel(model);
   const centimeters = (value) => Math.round(value * 100) / 100;
   const size = max.map((value, axis) => centimeters(value - min[axis]));
   // An override samples ground over a rectangle centered on the origin: cover the far side.
@@ -240,6 +109,7 @@ for (const model of models.filter((entry) => !selected || selected.includes(entr
       palette: model.palette,
     },
     materialMethod:
+      model.materialMethod ??
       'Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.',
     sharedSurfaces: [...used.values()]
       .filter((surface) => surface.graph)

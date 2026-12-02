@@ -197,6 +197,12 @@ const pathFields = {
       'After the last point: none (remove the path, default), loop (return to the start and repeat), or pingpong (run back and forth).',
     )
     .optional(),
+  face: z
+    .literal('travel')
+    .describe(
+      "travel: turn about +Y so the entity's +Z front faces the way it moves (default: keep its rotation).",
+    )
+    .optional(),
   emitOnComplete: z
     .string()
     .min(1)
@@ -462,6 +468,8 @@ export interface PathData extends JsonObject {
   delay?: number;
   loop?: 'none' | 'loop' | 'pingpong';
   emitOnComplete?: string;
+  /** `travel`: turn about +Y so the entity's +Z front faces the way it moves (a train on a loop). */
+  face?: 'travel';
   /** Kernel-owned: where the path started. */
   origin?: PlayVec3;
   /** Kernel-owned: ticks since the current pass started. */

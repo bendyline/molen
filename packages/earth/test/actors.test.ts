@@ -163,6 +163,44 @@ describe('Earth view actors', () => {
     car.geometry.dispose();
   });
 
+  it("strolls the open ground with wander on 'ground', and stands without footways otherwise", async () => {
+    const { view } = await mountView();
+    await pump(10);
+    const home = START;
+    const dog = view.actors.add({
+      id: 'dog',
+      figure: { preset: 'dog' as const },
+      ...home,
+      behaviour: { kind: 'wander', around: home, radius: 8, on: 'ground' },
+    });
+    const footway = view.actors.add({
+      id: 'stroller',
+      figure: PERSON,
+      ...view.toGeo(...(([x, z]) => [x + 20, z] as [number, number])(at(view, home))),
+      behaviour: { kind: 'wander', around: home, radius: 8 },
+    });
+    await pump(3);
+    const startDog = view.actors.pose(dog);
+    const startStroller = view.actors.pose(footway);
+    let travelled = 0;
+    let last = startDog;
+    for (let second = 0; second < 20; second++) {
+      await pump(60);
+      const pose = view.actors.pose(dog);
+      travelled += apart(view, last, pose);
+      last = pose;
+      // Within its radius of home (with a little steering overshoot).
+      expect(apart(view, pose, home)).toBeLessThan(8 * 1.25 + 1);
+    }
+    expect(travelled).toBeGreaterThan(4);
+    // No ambient walk network in this view: a footway stroller has nowhere to go.
+    expect(apart(view, startStroller, view.actors.pose(footway))).toBeLessThan(0.05);
+    expect(() =>
+      view.actors.setBehaviour(dog, { kind: 'wander', around: home, on: 'sky' as 'ground' }),
+    ).toThrow("'footways' or 'ground'");
+    view.dispose();
+  });
+
   it('follows the walker at a distance and jogs to catch up', async () => {
     const { view, changes } = await mountView();
     const [x, z] = await startWalking(view);

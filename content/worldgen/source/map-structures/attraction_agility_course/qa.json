@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_agility_course",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:fc5e93790fe42a5b7be6d611f10ad042aea23f2dbbaa310318056b5246101665",
+  "sourceHash": "sha256:0fb4fe06f9cf2b94bb568b5aec7e66c680050a23b4867a1d3fed85088cb9fd56",
+  "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/a-frame.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/agility-course.md (Qualla) and accepted without corrections. Inspected the street, block and skyline frames at noon and late afternoon in Economy and High, the untextured silhouette, the four level transitions and the model cameras eye-30m and a-frame. At 30 m it reads as club agility equipment on a lawn: a blue A-frame with yellow contact zones and slats, a dog walk on trestles, a bent blue pipe tunnel with sandbags, weave poles, striped bar jumps, a tyre jump and a pause table. The a-frame camera shows slats, contact zones and the open tunnel mouth. At 300 m the pieces are a scatter of small coloured marks, the silhouette barely visible, as expected for low equipment.",
+    "captureReportHash": "sha256:340bc3401041a696bbdf8a40c7b29b92895f81709ff2c4a166008a928de1354c",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_grandstand,attraction_skate_park,attraction_garden_shed,attraction_agility_course"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 1000,
+      "drawCalls": 1,
+      "bytes": 37600,
+      "errorMeters": 0.15989362295480686
+    },
+    {
+      "name": "district",
+      "triangles": 3998,
+      "drawCalls": 4,
+      "bytes": 413492,
+      "errorMeters": 0.030512350228955636
+    },
+    {
+      "name": "street",
+      "triangles": 6956,
+      "drawCalls": 4,
+      "bytes": 597096,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 6956,
+      "drawCalls": 4,
+      "bytes": 597096,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_agility_course: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_agility_course --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Generic club equipment, not a replica; static (the see-saw is drawn at rest).",
+    "Low pieces vanish at skyline distance by design; the host draws the park around them.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "id": "attraction_garden_shed",
+  "assetId": "molen.worldgen.structure.attraction_garden_shed",
+  "title": "Community garden tool shed",
+  "category": "garden-shed",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Cream edging picks out the sage matchboards, blue ledged door and four-pane sash. A potting bench with seedlings runs down the left side, and the low rear eave feeds a ribbed green rain barrel.",
+  "size": [
+    4.1,
+    2.83,
+    3.79
+  ],
+  "actualBounds": {
+    "min": [
+      -2.2403504848480225,
+      -0.30000001192092896,
+      -1.954235553741455
+    ],
+    "max": [
+      1.8595460653305054,
+      2.5299999713897705,
+      1.840000033378601
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "The slab center is at ground level in XZ. Its footing reaches Y=-0.30 m and its top is at 0.15 m. The door faces +Z."
+  },
+  "scaleBasis": "A 3.0 by 2.2 m shed on a 3.4 by 2.6 m slab, with eaves falling from 2.45 to 2.05 m. The potting bench is 1.8 m long and 0.9 m high.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "sage": "#8aa58a",
+      "fadedSage": "#90a990",
+      "cream": "#efe8d4",
+      "blue": "#2f4f6f",
+      "blueRail": "#385976",
+      "iron": "#2b2b2b",
+      "pewter": "#58605e",
+      "glass": "#405963",
+      "felt": "#3e4245",
+      "concrete": "#b3afa7",
+      "bottle": "#2f5b3a",
+      "lid": "#354e3c",
+      "clay": "#b9653f",
+      "clayRim": "#c87950",
+      "clayInside": "#975338",
+      "soil": "#544438",
+      "timber": "#b48a5c",
+      "timberEdge": "#9e794f",
+      "leaf": "#719057"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.5,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        0.25
+      ],
+      "projection": "long-edge"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats",
+      "repeatMeters": [
+        4,
+        4
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_garden_shed",
+    "footprint": [
+      4.1,
+      3.79
+    ],
+    "footprintBounds": [
+      [
+        -2.24,
+        -1.95
+      ],
+      [
+        1.86,
+        1.84
+      ]
+    ],
+    "height": 2.53,
+    "buriedDepth": 0.3,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        4.38,
+        3.81
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.3,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      8,
+      6
+    ],
+    "surface": "grass",
+    "notes": "Place at the back of the 18 by 14 m garden, door toward the beds. Leave working space along the left of the bench and a path to the rear tap."
+  },
+  "limitations": [
+    "Static exterior with a closed door, opaque tinted panes and a sealed rain barrel.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        -6,
+        1.65,
+        29.4
+      ],
+      "lookAt": [
+        -0.1,
+        1.25,
+        0
+      ]
+    },
+    {
+      "name": "potting-bench",
+      "position": [
+        -4.95,
+        1.68,
+        1.36
+      ],
+      "lookAt": [
+        -1.83,
+        0.77,
+        0
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        1.1,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 3420,
+    "vertices": 7894,
+    "materials": 5,
+    "bytes": 328512,
+    "sha256": "sha256:1a3f656a59527320946b40c4c766d0be7e35a6f2c101861668423eccecd8ef42"
+  }
+}

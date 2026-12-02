@@ -55,10 +55,12 @@ export type EarthActorBehaviour =
   /** Stand still (turning toward its `lookAt` target when that is behind it). */
   | { kind: 'idle' }
   /**
-   * Stroll the mapped footways within `radius` (default 20) of a place, pausing between walks.
-   * Footways come from ambient life's walk network; without one nearby the actor stands.
+   * Stroll within `radius` (default 20) of a place, pausing between walks: along the mapped
+   * footways (ambient life's walk network; without one nearby the actor stands), or with
+   * `on: 'ground'` to spots anywhere on the open ground (a dog in a park, sheep in a field). A
+   * ground stroll that runs into something picks another spot.
    */
-  | { kind: 'wander'; around: EarthPlace; radius?: number }
+  | { kind: 'wander'; around: EarthPlace; radius?: number; on?: 'footways' | 'ground' }
   /**
    * Keep `distance` (default 2.5) behind the viewer (on foot) or another actor: walk, jog past
    * `jogBeyond` (default 8), and teleport behind the target past `teleportBeyond` (default 60;
@@ -273,6 +275,13 @@ function checkBehaviour(behaviour: EarthActorBehaviour): EarthActorBehaviour {
   const kinds = ['idle', 'wander', 'follow', 'goTo', 'board', 'ride', 'alight'];
   if (behaviour === null || typeof behaviour !== 'object' || !kinds.includes(behaviour.kind))
     throw new Error(`Unknown actor behaviour ${JSON.stringify(behaviour)}`);
+  if (
+    behaviour.kind === 'wander' &&
+    behaviour.on !== undefined &&
+    behaviour.on !== 'footways' &&
+    behaviour.on !== 'ground'
+  )
+    throw new Error(`A wander is on 'footways' or 'ground', not ${JSON.stringify(behaviour.on)}`);
   return behaviour;
 }
 
@@ -1117,7 +1126,11 @@ export class EarthActorDirector {
     const wander = actor.wander;
     if (wander.goal === undefined) {
       if (this.now < wander.until) return this.standing(actor);
-      wander.goal = this.wanderGoal(actor, behaviour.around, Math.max(1, behaviour.radius ?? 20));
+      const radius = Math.max(1, behaviour.radius ?? 20);
+      wander.goal =
+        behaviour.on === 'ground'
+          ? this.groundGoal(actor, behaviour.around, radius)
+          : this.wanderGoal(actor, behaviour.around, radius);
       if (wander.goal === undefined) {
         wander.until = this.now + 4_000;
         return this.standing(actor);
@@ -1134,6 +1147,14 @@ export class EarthActorDirector {
       speed: Math.min(1.1, Math.max(0.5, distance * 1.2)),
       run: false,
     };
+  }
+
+  /** A spot on the open ground within `radius` of a place (uniform over the disc). */
+  private groundGoal(actor: Actor, around: EarthPlace, radius: number): [number, number] {
+    const [cx, cz] = this.host.toWorld(around.latitude, around.longitude);
+    const angle = actor.random() * TAU;
+    const r = radius * Math.sqrt(actor.random());
+    return [cx + Math.cos(angle) * r, cz + Math.sin(angle) * r];
   }
 
   /** A point on a mapped footway within `radius` of a place, or undefined when none is near. */

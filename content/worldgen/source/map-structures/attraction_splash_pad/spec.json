@@ -1,0 +1,162 @@
+{
+  "id": "attraction_splash_pad",
+  "assetId": "molen.worldgen.structure.attraction_splash_pad",
+  "title": "Tipping pail splash pad",
+  "category": "splash-pad",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Twelve jets rise from a brightly banded rubber disc around a shallow puddle. Twin blue spray hoops, a spotted mushroom shower and a yellow tipping pail each cast a different shape of water.",
+  "size": [
+    15,
+    5.72,
+    15
+  ],
+  "actualBounds": {
+    "min": [
+      -7.5,
+      -0.30000001192092896,
+      -7.5
+    ],
+    "max": [
+      7.5,
+      5.421124458312988,
+      7.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Y=0 is the center of the disc at surrounding grade. The footing reaches -0.30 m and the ramp opens toward +Z."
+  },
+  "scaleBasis": "A 15 m pad surrounds a 4 m puddle. A 3.9 m ramp run rises 1.55 m to the deck of a 4.2 m frame. Each spray hoop spans 3 m and the mushroom cap spans 2 m.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "teal": "#3fb2a8",
+      "yellow": "#f2c64a",
+      "coral": "#ef7a5f",
+      "blue": "#2f6db5",
+      "red": "#d64933",
+      "cream": "#fff0cb",
+      "navy": "#254963",
+      "steel": "#b3cbd0",
+      "puddle": "#6fbfd9",
+      "spray": "#dff3fb"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_splash_pad",
+    "footprint": [
+      15,
+      15
+    ],
+    "footprintBounds": [
+      [
+        -7.5,
+        -7.5
+      ],
+      [
+        7.5,
+        7.5
+      ]
+    ],
+    "height": 5.42,
+    "buriedDepth": 0.3,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        14.9,
+        14.9
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.4,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      20,
+      20
+    ],
+    "surface": "grass",
+    "notes": "Center on level ground with 2.5 m of grass around the pad. Preserve the shallow depression beneath the central puddle."
+  },
+  "limitations": [
+    "Static water and pail. Benches, shade trees and visitors belong to the host.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        16,
+        1.7,
+        25.38
+      ],
+      "lookAt": [
+        0,
+        1.75,
+        0
+      ]
+    },
+    {
+      "name": "in-the-jets",
+      "position": [
+        5.44,
+        1.1,
+        0.56
+      ],
+      "lookAt": [
+        2.85,
+        2.35,
+        -2.53
+      ],
+      "fov": 77
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 6846,
+    "vertices": 17014,
+    "materials": 4,
+    "bytes": 697268,
+    "sha256": "sha256:2d5dc376279ae2e15f3309d20216e32997c0a4c536b772f30f41a8a53370cf5f"
+  }
+}

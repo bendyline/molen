@@ -52,6 +52,47 @@ describe('geographic diorama placement', () => {
     expect(load).toHaveBeenCalledOnce();
     director.dispose();
   });
+  it('stands a scene its groundLift above the highest ground, 0 exactly on it', async () => {
+    visuals.create.mockReset();
+    const setPosition = vi.fn();
+    visuals.create.mockImplementation(() => ({ update: vi.fn(), dispose: vi.fn(), setPosition }));
+    const load = vi.fn(async () => ({
+      scene: { format: 'molen/scene@3' as const, name: 'test', entities: [] },
+      bounds: {
+        min: [-1, -1, -1] as [number, number, number],
+        max: [1, 1, 1] as [number, number, number],
+      },
+    }));
+    const director = new EarthDioramaDirector(
+      {
+        placements: [
+          { id: 'track', latitude: 0, longitude: 0, groundFootprint: [10, 5], groundLift: 0, load },
+        ],
+      },
+      vi.fn(),
+    );
+    director.update({
+      root: new THREE.Group(),
+      camera: new THREE.PerspectiveCamera(),
+      position: [0, 30, 0] as [number, number, number],
+      dt: 0.1,
+      timeMs: 0,
+      toWorld: (): [number, number] => [0, 0],
+      groundHeight: (x: number): number => 20 + x,
+    });
+    await vi.waitFor(() => expect(director.status('track')).toBe('playing'));
+    expect(visuals.create.mock.lastCall).toBeDefined();
+    const placed = setPosition.mock.lastCall?.[0][1] ?? visuals.create.mock.lastCall?.[0]?.position?.[1];
+    expect(placed).toBeCloseTo(30);
+    expect(
+      () =>
+        new EarthDioramaDirector(
+          { placements: [{ id: 'bad', latitude: 0, longitude: 0, groundLift: -1, load }] },
+          vi.fn(),
+        ),
+    ).toThrow(/ground lift/);
+    director.dispose();
+  });
   it('waits for ground, anchors once, and rebuilds on a terrain re-anchor', async () => {
     visuals.create.mockReset();
     visuals.dispose.mockReset();

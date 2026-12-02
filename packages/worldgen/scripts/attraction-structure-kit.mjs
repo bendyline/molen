@@ -9,6 +9,10 @@ import earcut from 'earcut';
 import { normalFor, normalize } from './authored-structure-mesh.mjs';
 import { quad } from './structure-mesh.mjs';
 
+/** Closed axis-aligned cuboid `box(out, component, [x0, y0, z0], [x1, y1, z1], color)`, and a
+ * faceted round bar `tube(out, component, a, b, radius, color, sides = 6)` between two points. */
+export { box, tube } from './structure-mesh.mjs';
+
 const ref = 'palette:#ffffff';
 const uv3 = [
   [0, 0],
@@ -261,5 +265,107 @@ export function veils(out, component, rim, reach, drop, sheets, color) {
           tint,
         );
       }
+  }
+}
+
+/** Twice the signed area of a 2D ring: positive when it runs counterclockwise. */
+function signedArea2(ring) {
+  let sum = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++)
+    sum += ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
+  return sum;
+}
+
+/**
+ * Upright prism on any simple outline, concave ones included: `outline` lists [x, z] corners
+ * (either direction), extruded from y0 to y1 with both caps. Seen from above, +X is right and +Z
+ * is toward the viewer. Use it for kerbs, planters, stage decks, pool copings, a building's mass.
+ * An entry may add a component and a color, [x, z, component?, color?], to restyle the side wall
+ * that ends at it.
+ */
+export function prism(out, component, outline, y0, y1, color, options = {}) {
+  const { top = true, bottom = true } = options;
+  // Counterclockwise in the (x, z) chart: the outside of each edge a→b is (dz, -dx).
+  const ccw = signedArea2(outline) > 0;
+  const ring = ccw ? outline : [...outline].reverse();
+  const cut = earcut(ring.flatMap(([x, z]) => [x, z]));
+  for (let i = 0; i < cut.length; i += 3) {
+    const [a, b, c] = [cut[i], cut[i + 1], cut[i + 2]].map((k) => ring[k]);
+    if (top)
+      out.addTriangle(component, ref, [a, b, c].map(([x, z]) => [x, y1, z]), [0, 1, 0], uv3, color);
+    if (bottom)
+      out.addTriangle(component, ref, [a, b, c].map(([x, z]) => [x, y0, z]), [0, -1, 0], uv3, color);
+  }
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i],
+      b = ring[(i + 1) % ring.length];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (length < 1e-6) continue;
+    const normal = [(b[1] - a[1]) / length, 0, -(b[0] - a[0]) / length];
+    const styled = ccw ? b : a;
+    quad(
+      out,
+      styled[2] ?? component,
+      [
+        [a[0], y0, a[1]],
+        [b[0], y0, b[1]],
+        [b[0], y1, b[1]],
+        [a[0], y1, a[1]],
+      ],
+      normal,
+      styled[3] ?? color,
+    );
+  }
+}
+
+/**
+ * A cross-section swept straight along X: `profile` is a closed outline of [z, y] points (either
+ * direction) drawn in the YZ plane, extruded from x0 to x1 with flat end caps. Ramps, quarter
+ * pipes, banks, terraces, bleacher steps and wedge-shaped roofs are all one profile. An entry may
+ * add a component and a color, [z, y, component?, color?], to restyle the long face that ends at
+ * it (steel coping on a ramp's lip, a painted riser). Pass `caps: false` when the ends butt into
+ * something else.
+ */
+export function sweep(out, component, profile, x0, x1, color, options = {}) {
+  const { caps = true, capComponent = component, capColor = color } = options;
+  const ccw = signedArea2(profile) > 0;
+  const ring = ccw ? profile : [...profile].reverse();
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i],
+      b = ring[(i + 1) % ring.length];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (length < 1e-6) continue;
+    // In (z, y) counterclockwise, the outside is to the right of each edge: (dy, -dz).
+    const normal = [0, -(b[0] - a[0]) / length, (b[1] - a[1]) / length];
+    const styled = ccw ? b : a;
+    quad(
+      out,
+      styled[2] ?? component,
+      [
+        [x0, a[1], a[0]],
+        [x1, a[1], a[0]],
+        [x1, b[1], b[0]],
+        [x0, b[1], b[0]],
+      ],
+      normal,
+      styled[3] ?? color,
+    );
+  }
+  if (!caps) return;
+  const cut = earcut(ring.flatMap(([z, y]) => [z, y]));
+  for (let i = 0; i < cut.length; i += 3) {
+    const corners = [cut[i], cut[i + 1], cut[i + 2]].map((k) => ring[k]);
+    for (const [x, nx] of [
+      [x0, -1],
+      [x1, 1],
+    ])
+      out.addTriangle(
+        capComponent,
+        ref,
+        corners.map(([z, y]) => [x, y, z]),
+        [nx, 0, 0],
+        uv3,
+        capColor,
+      );
   }
 }

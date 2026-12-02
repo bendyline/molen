@@ -1,0 +1,177 @@
+{
+  "id": "attraction_water_park",
+  "assetId": "molen.worldgen.structure.attraction_water_park",
+  "title": "TourCo Palm Island Water Park",
+  "category": "water-park",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Three colored tube slides fan out from a gull-wing tower over a tiled catch pool. A coral changing pavilion opens onto a beach-entry lagoon, mushroom splash garden and palm-lined lazy river with two arched crossings.",
+  "size": [
+    96,
+    19.55,
+    72
+  ],
+  "actualBounds": {
+    "min": [
+      -48,
+      -1.850000023841858,
+      -36
+    ],
+    "max": [
+      48,
+      17.700000762939453,
+      36
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "The center of the paved site is at Y=0. The changing pavilion and entry face +Z. The deck is 0.30 m thick and the deepest basin soffit reaches Y=-1.85 m."
+  },
+  "scaleBasis": "96 by 72 m grounds, 34.6 m beach-entry lagoon, 3 m lazy river around a roughly 140 m circuit, 10 by 8 m catch pool, 8 m wading pool and 30 by 8 m changing house. Launch and intermediate floors stand at 14 and 7 m.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "water": "#3fa5d1",
+      "shallows": "#80ced9",
+      "tile": "#a7d8ea",
+      "mosaic": "#368fa3",
+      "deck": "#efe7d6",
+      "band": "#d9cfb8",
+      "white": "#f2f2ee",
+      "coral": "#ef7a5f",
+      "yellow": "#f2c230",
+      "red": "#d64933",
+      "blue": "#2f6db5",
+      "marine": "#286878",
+      "palm": "#3f7a3a",
+      "leaf": "#82a956",
+      "grass": "#a0b774",
+      "trunk": "#6f5a42"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        2.4,
+        2.4
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_water_park",
+    "footprint": [
+      96,
+      72
+    ],
+    "footprintBounds": [
+      [
+        -48,
+        -36
+      ],
+      [
+        48,
+        36
+      ]
+    ],
+    "height": 17.7,
+    "buriedDepth": 1.85,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        95.9,
+        71.9
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.6,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      96,
+      72
+    ],
+    "surface": "paved",
+    "notes": "Terrain cuts in local (X,Z) meters at scale 1. Leisure pool: (-11,-0.3) (-10.4,-3) (-9,-4.8) (-6.6,-5.7) (-3.6,-5.9) (0,-5) (3.4,-3.5) (6.4,-2.9) (9,-3.6) (12,-5) (15,-5.5) (17.5,-5.1) (19.4,-3.6) (21,-1.1) (22.6,1.7) (23.6,4.8) (23.6,9.8) (22.6,12.3) (21,14.4) (19.4,15.9) (17.5,16.7) (15,16) (12,14.2) (9,12.2) (6.4,11.8) (3.4,12.5) (0,13.4) (-3.6,13.3) (-6.6,12.4) (-9,10) (-10.4,7.2) (-11,4). Lazy river: remove the annulus inside (-15.5,15) (-16.734,18.494) (-18.724,21.75) (-21.308,24.546) (-24.347,26.691) (-27.71,28.04) (-31.231,28.5) (-34.698,28.04) (-37.847,26.691) (-40.399,24.546) (-42.106,21.75) (-42.814,18.494) (-42.5,15) (-40.874,7) (-40.2,-1) (-40.874,-9) (-42.5,-17) (-42.814,-20.494) (-42.106,-23.75) (-40.399,-26.546) (-37.847,-28.691) (-34.698,-30.04) (-31.231,-30.5) (-27.71,-30.04) (-24.347,-28.691) (-21.308,-26.546) (-18.724,-23.75) (-16.734,-20.494) (-15.5,-17) (-13.874,-9) (-13.2,-1) (-13.874,7) and outside (-18.5,15) (-19.464,17.718) (-21.04,20.25) (-23.107,22.425) (-25.541,24.093) (-28.212,25.142) (-30.973,25.5) (-33.648,25.142) (-36.041,24.093) (-37.957,22.425) (-39.227,20.25) (-39.749,17.718) (-39.5,15) (-37.874,7) (-37.2,-1) (-37.874,-9) (-39.5,-17) (-39.749,-19.718) (-39.227,-22.25) (-37.957,-24.425) (-36.041,-26.093) (-33.648,-27.142) (-30.973,-27.5) (-28.212,-27.142) (-25.541,-26.093) (-23.107,-24.425) (-21.04,-22.25) (-19.464,-19.718) (-18.5,-17) (-16.874,-9) (-16.2,-1) (-16.874,7). Retain island terrain. Splash pool: (25,-5) (35,-5) (35,3) (25,3). Kids pool: (40,16) (39.864,17.035) (39.464,18) (38.828,18.828) (38,19.464) (37.035,19.864) (36,20) (34.965,19.864) (34,19.464) (33.172,18.828) (32.536,18) (32.136,17.035) (32,16) (32.136,14.965) (32.536,14) (33.172,13.172) (34,12.536) (34.965,12.136) (36,12) (37.035,12.136) (38,12.536) (38.828,13.172) (39.464,14) (39.864,14.965). Clear terrain below the respective shells to Y=-1.86, -1.38, -1.78 and -0.78 m. Grade the host paving and island substrate just beneath the deck soffit at -0.30 m. Entrance centered at +Z."
+  },
+  "limitations": [
+    "Static architecture and water. TourCo supplies the terrain cuts, lift behavior, riders, swimmers and deck furniture.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        -72,
+        1.7,
+        68
+      ],
+      "lookAt": [
+        1,
+        4,
+        1
+      ]
+    },
+    {
+      "name": "slide-tower",
+      "position": [
+        23.3,
+        1.7,
+        0.8
+      ],
+      "lookAt": [
+        27,
+        8.8,
+        -24
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 15951,
+    "vertices": 42633,
+    "materials": 5,
+    "bytes": 1729240,
+    "sha256": "sha256:a1a52de7712fe8a378d9ef5611c2e46faba005581dfa15e4f3fe8c4ee4910e45"
+  }
+}

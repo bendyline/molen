@@ -20,6 +20,7 @@ import {
   setTerrainSurfacePassages,
   setTerrainWaterCutout,
   TERRAIN_COVERS_GROUND,
+  tagTerrainObject,
   type TerrainLandcoverGenerator,
   type TerrainPyramidTileLayerContext,
   type TerrainSemanticMeshOptions,
@@ -1740,6 +1741,9 @@ export function createWorldgenSemanticRenderers(
         object.traverse((part) => {
           part.castShadow = true;
           part.receiveShadow = true;
+          // A model's still water (a pool, a pond): the walker's water sampler finds it by this tag
+          // and swims or wades there, as in the terrain's own water.
+          if ((part as THREE.Mesh).isMesh && part.userData.modelWater === true) tagTerrainObject('water', part);
         });
         group.add(object);
         let refs = group.userData.structureModelRefs as string[] | undefined;

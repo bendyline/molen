@@ -146,6 +146,41 @@ describe('map overrides over the landmark catalog', () => {
     expect(kiosk?.groundFit).toBeUndefined();
   });
 
+  it('cuts the ground under a model that asks, in its own frame', () => {
+    const pool = [
+      [-12.5, -6],
+      [12.5, -6],
+      [12.5, 6],
+      [-12.5, 6],
+    ] as [number, number][];
+    const learner = [
+      [14, -3],
+      [20, -3],
+      [20, 3],
+      [14, 3],
+    ] as [number, number][];
+    const set = createMapOverrideSet([
+      lot({ models: [{ id: 'lido', asset: 'host.lido', position: [0, 0], heading: 0.3, groundCutout: [pool, learner] }] }),
+    ]);
+    const [lido] = withMapOverrideStructures(catalog([]), set).query(AROUND);
+    // Native model metres: the renderer turns them with the model.
+    expect(lido?.groundCutout).toEqual({ outline: pool, outlines: [pool, learner], basis: 'host map override' });
+    // A model without one cuts nothing.
+    const [plain] = withMapOverrideStructures(catalog([]), createMapOverrideSet([lot({ models: [{ id: 'k', asset: 'host.k', position: [0, 0] }] })])).query(AROUND);
+    expect(plain?.groundCutout).toBeUndefined();
+    // Rings must be 3 or more points and must not cross themselves.
+    const bow = [
+      [0, 0],
+      [4, 4],
+      [4, 0],
+      [0, 4],
+    ] as [number, number][];
+    for (const groundCutout of [[], [[[0, 0], [1, 1]]], [bow]] as [number, number][][][])
+      expect(() => createMapOverrideSet([lot({ models: [{ id: 'bad', asset: 'host.bad', position: [0, 0], groundCutout }] })])).toThrow(
+        /groundCutout/,
+      );
+  });
+
   it('is asynchronous only where the catalog is, and never disposes it', async () => {
     const base = catalog([placement({ id: 'needle' })]);
     const plain = withMapOverrideStructures(base, createMapOverrideSet([lot()]));

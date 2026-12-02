@@ -39,13 +39,14 @@ export interface EarthOverrideActor {
   /** Compass heading added to the area's, radians (default 0). */
   heading?: number;
   /**
-   * What it does (default `idle`): stand, stroll the footways within `radius` meters of where it
-   * stands, or walk to another point of the override. Change it later, to any behaviour, with
+   * What it does (default `idle`): stand, stroll the footways (or with `on: 'ground'`, the open
+   * ground; `features.groundWander`) within `radius` meters of where it stands, or walk to another
+   * point of the override. Change it later, to any behaviour, with
    * `view.actors.setBehaviour('<override id>/<id>', …)`.
    */
   behaviour?:
     | { kind: 'idle' }
-    | { kind: 'wander'; radius?: number }
+    | { kind: 'wander'; radius?: number; on?: 'footways' | 'ground' }
     | { kind: 'goTo'; to: MapOverridePoint; arriveWithin?: number };
   /** Offered to the interact key (R) within reach (default false). */
   interactable?: boolean;
@@ -88,6 +89,12 @@ export interface EarthOverrideScene {
   yaw?: number;
   /** Half-extents it stands on, meters (default half the override's rectangle). */
   groundFootprint?: [number, number];
+  /**
+   * Meters its origin stands above the highest ground under `groundFootprint` (default 0.15;
+   * `features.sceneGroundLift`). 0 with a model's footprint stands a scene drawn in that model's
+   * frame exactly on it, as the model stands with `ground: { footprint, fit: 'max' }`.
+   */
+  groundLift?: number;
   enterDistance?: number;
   exitDistance?: number;
   /** Loaded and drawn but paused within this distance, beyond where it plays (see `EarthDioramaSpec`). */
@@ -189,6 +196,19 @@ export interface EarthOverrideFeatures {
   readonly boards: boolean;
   /** A board face's `graphic`: a host picture (colored polygons) filling the panel. */
   readonly boardGraphics: boolean;
+  /** An actor's `wander` may be `on: 'ground'`: strolling the open ground, not only footways. */
+  readonly groundWander: boolean;
+  /** A model's `groundCutout`: openings in the ground under it (a pool, a sunken bowl). */
+  readonly modelGroundCutout: boolean;
+  /**
+   * A model's still water (its glTF materials' `molenWater` extras) is water to the walker: it
+   * wades in the shallows and swims where it is deep enough.
+   */
+  readonly modelWater: boolean;
+  /** A ground patch's surface may be `'pitch'`: a sports pitch with its line markings. */
+  readonly pitches: boolean;
+  /** A scene's `groundLift`: how far above its footprint's highest ground it stands. */
+  readonly sceneGroundLift: boolean;
 }
 
 /** The override features of this version: see {@link EarthOverrideFeatures}. */
@@ -201,6 +221,11 @@ export const EARTH_OVERRIDE_FEATURES: EarthOverrideFeatures = Object.freeze({
   boxProps: true,
   boards: true,
   boardGraphics: true,
+  groundWander: true,
+  modelGroundCutout: true,
+  modelWater: true,
+  pitches: true,
+  sceneGroundLift: true,
 });
 
 /** Host replacements of mapped places: see the "Overrides" section of the Earth view guide. */
@@ -298,6 +323,11 @@ function sceneProblem(scene: unknown): string | undefined {
     !(pair(given.groundFootprint) && given.groundFootprint.every((half) => half > 0))
   )
     return 'scene.groundFootprint must be positive [x, z] half-extents';
+  if (
+    given.groundLift !== undefined &&
+    !(finite(given.groundLift) && given.groundLift >= 0 && given.groundLift <= 10)
+  )
+    return 'scene.groundLift must be 0 to 10 meters';
   const enter = given.enterDistance ?? 350;
   if (!finite(enter) || enter < 0) return 'scene.enterDistance must be a distance in meters';
   if (
@@ -611,6 +641,7 @@ export function bindMapOverrideEntities<T extends EarthOverride>(
                       kind: 'wander',
                       around: here,
                       ...(behaviour.radius !== undefined ? { radius: behaviour.radius } : {}),
+                      ...(behaviour.on !== undefined ? { on: behaviour.on } : {}),
                     },
                   }
                 : {
@@ -689,6 +720,7 @@ export function bindMapOverrideEntities<T extends EarthOverride>(
             // A diorama's yaw turns the other way round from a compass heading.
             yaw: (scene.yaw ?? 0) - resolved.heading,
             groundFootprint: scene.groundFootprint ?? [resolved.half[0], resolved.half[1]],
+            ...(scene.groundLift !== undefined ? { groundLift: scene.groundLift } : {}),
             ...(scene.ref !== undefined ? { ref: scene.ref } : {}),
             ...(scene.load !== undefined ? { load: scene.load } : {}),
             ...(scene.config !== undefined ? { config: scene.config } : {}),

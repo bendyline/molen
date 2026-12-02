@@ -1,0 +1,194 @@
+{
+  "id": "attraction_farm_barn",
+  "assetId": "molen.worldgen.structure.attraction_farm_barn",
+  "title": "Petting farm barn",
+  "category": "farm",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Red gambrel barn with white-braced doors swung out to the yard. A hoist marks the hayloft, a rooster crowns the louvred cupola, and the two side roofs shelter straw-bedded stalls and a feed store.",
+  "size": [
+    16.93,
+    10.65,
+    11.39
+  ],
+  "actualBounds": {
+    "min": [
+      -8.680000305175781,
+      -0.46000000834465027,
+      -5.742499828338623
+    ],
+    "max": [
+      8.25,
+      10.1899995803833,
+      5.650000095367432
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Y=0 is yard level near the middle of the full footprint. The footing reaches Y=-0.46 m and the open doorway faces +Z."
+  },
+  "scaleBasis": "The main barn is 10 × 8 m with 4 m walls and a 7.5 m ridge. The 3 × 3.2 m entrance opens onto a 6 × 3 m apron, with a 3.5 m shelter to the west and a 3 × 3 m store to the east.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "red": "#9a3a2c",
+      "batten": "#a74636",
+      "door": "#883326",
+      "trim": "#f2efe8",
+      "roof": "#4a4f55",
+      "fold": "#596068",
+      "iron": "#2b2b2b",
+      "apron": "#bdb7aa",
+      "oak": "#a67d54",
+      "endgrain": "#78563c",
+      "straw": "#d8b65a",
+      "hay": "#cba452",
+      "twine": "#886e3e"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_board_batten",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.8,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        0.25
+      ],
+      "projection": "long-edge"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats",
+      "repeatMeters": [
+        2.5,
+        3
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_farm_barn",
+    "footprint": [
+      16.93,
+      11.39
+    ],
+    "footprintBounds": [
+      [
+        -8.68,
+        -5.74
+      ],
+      [
+        8.25,
+        5.65
+      ]
+    ],
+    "height": 10.19,
+    "buriedDepth": 0.46,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        17.26,
+        11.38
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.4,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      18,
+      14
+    ],
+    "surface": "grass",
+    "notes": "Place at the back of the farm with the apron facing the visitor yard and access along the open west stall fronts."
+  },
+  "limitations": [
+    "Static barn with a walk-in ground floor. The loft and feed store are closed. Animals, visitors and paddock fences belong to the host.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        -8,
+        1.7,
+        30
+      ],
+      "lookAt": [
+        -0.35,
+        3.25,
+        0
+      ]
+    },
+    {
+      "name": "barn-doors",
+      "position": [
+        -0.42,
+        1.7,
+        7.65
+      ],
+      "lookAt": [
+        0,
+        1.72,
+        -1.3499999999999999
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        3.5,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 5488,
+    "vertices": 12064,
+    "materials": 5,
+    "bytes": 503468,
+    "sha256": "sha256:02b42edff5d2ee482a850742ce9c39e53449bd18774fd2ba88f41364efeec052"
+  }
+}

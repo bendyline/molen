@@ -33755,10 +33755,33 @@
         "packages/worldgen/scripts/generate-attraction-structures.mjs"
       ],
       "implementation": [
+        "packages/worldgen/scripts/attraction-agility-course-model.mjs",
+        "packages/worldgen/scripts/attraction-amphitheater-model.mjs",
+        "packages/worldgen/scripts/attraction-backstop-model.mjs",
+        "packages/worldgen/scripts/attraction-balloon-base-model.mjs",
         "packages/worldgen/scripts/attraction-bandstand-model.mjs",
+        "packages/worldgen/scripts/attraction-conservatory-model.mjs",
+        "packages/worldgen/scripts/attraction-farm-barn-model.mjs",
         "packages/worldgen/scripts/attraction-fountain-model.mjs",
+        "packages/worldgen/scripts/attraction-garden-shed-model.mjs",
+        "packages/worldgen/scripts/attraction-grandstand-model.mjs",
+        "packages/worldgen/scripts/attraction-mini-golf-model.mjs",
+        "packages/worldgen/scripts/attraction-miniature-railway-model.mjs",
+        "packages/worldgen/scripts/attraction-models.mjs",
+        "packages/worldgen/scripts/attraction-museum-model.mjs",
         "packages/worldgen/scripts/attraction-pavilion-model.mjs",
+        "packages/worldgen/scripts/attraction-sculpture-arch-model.mjs",
+        "packages/worldgen/scripts/attraction-sculpture-cairn-model.mjs",
+        "packages/worldgen/scripts/attraction-sculpture-figure-model.mjs",
+        "packages/worldgen/scripts/attraction-sculpture-ribbon-model.mjs",
+        "packages/worldgen/scripts/attraction-sculpture-sails-model.mjs",
+        "packages/worldgen/scripts/attraction-sculpture-spheres-model.mjs",
+        "packages/worldgen/scripts/attraction-skate-park-model.mjs",
+        "packages/worldgen/scripts/attraction-splash-pad-model.mjs",
+        "packages/worldgen/scripts/attraction-structure-build.mjs",
         "packages/worldgen/scripts/attraction-structure-kit.mjs",
+        "packages/worldgen/scripts/attraction-swimming-pool-model.mjs",
+        "packages/worldgen/scripts/attraction-water-park-model.mjs",
         "packages/worldgen/scripts/authored-structure-mesh.mjs",
         "packages/worldgen/scripts/deterministic-math.mjs",
         "packages/worldgen/scripts/deterministic-pow.mjs",
@@ -87783,6 +87806,90 @@
       ]
     },
     {
+      "assetId": "molen.worldgen.structure.attraction_agility_course",
+      "candidateId": "attraction_agility_course",
+      "title": "Dog club agility course",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_agility_course/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_agility_course",
+          "output": "assets/reusable/map-structures/attraction_agility_course/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:0fb4fe06f9cf2b94bb568b5aec7e66c680050a23b4867a1d3fed85088cb9fd56"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-agility-course-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_amphitheater",
+      "candidateId": "attraction_amphitheater",
+      "title": "Open-air park amphitheater",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_amphitheater/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_amphitheater",
+          "output": "assets/reusable/map-structures/attraction_amphitheater/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:88c23fa166e0a12eec9837470d5a39bf8127e3603fdbf7a350e4685031a0a2d5"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-amphitheater-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_backstop",
+      "candidateId": "attraction_backstop",
+      "title": "Community diamond backstop and stands",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_backstop/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_backstop",
+          "output": "assets/reusable/map-structures/attraction_backstop/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:32c39ec24be4f1004d3b255fe7c7cbeb43048b389e50581131df0fa3154d9852"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-backstop-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_balloon_base",
+      "candidateId": "attraction_balloon_base",
+      "title": "Tethered balloon ground station",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_balloon_base/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_balloon_base",
+          "output": "assets/reusable/map-structures/attraction_balloon_base/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:c4349ea97a1eeef7a7450a7fca62aee0af461b9c08033ea3b67a9aab254acd18"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-balloon-base-model.mjs"
+      ]
+    },
+    {
       "assetId": "molen.worldgen.structure.attraction_bandstand",
       "candidateId": "attraction_bandstand",
       "title": "Victorian park bandstand",
@@ -87801,6 +87908,48 @@
       ],
       "recipes": [
         "packages/worldgen/scripts/attraction-bandstand-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_conservatory",
+      "candidateId": "attraction_conservatory",
+      "title": "Victorian palm house",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_conservatory/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_conservatory",
+          "output": "assets/reusable/map-structures/attraction_conservatory/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:b3ca50fdd74e6ed727355c4e43b63bded18a59321f5810596535e1e722c75a55"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-conservatory-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_farm_barn",
+      "candidateId": "attraction_farm_barn",
+      "title": "Petting farm barn",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_farm_barn/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_farm_barn",
+          "output": "assets/reusable/map-structures/attraction_farm_barn/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:02b42edff5d2ee482a850742ce9c39e53449bd18774fd2ba88f41364efeec052"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-farm-barn-model.mjs"
       ]
     },
     {
@@ -87825,6 +87974,111 @@
       ]
     },
     {
+      "assetId": "molen.worldgen.structure.attraction_garden_shed",
+      "candidateId": "attraction_garden_shed",
+      "title": "Community garden tool shed",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_garden_shed/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_garden_shed",
+          "output": "assets/reusable/map-structures/attraction_garden_shed/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:1a3f656a59527320946b40c4c766d0be7e35a6f2c101861668423eccecd8ef42"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-garden-shed-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_grandstand",
+      "candidateId": "attraction_grandstand",
+      "title": "Community sports grandstand",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_grandstand/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_grandstand",
+          "output": "assets/reusable/map-structures/attraction_grandstand/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:49c41211ecaf1e885497e6f9d97cd929c36e8ddf3013f6647c878a8e441342dc"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-grandstand-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_mini_golf",
+      "candidateId": "attraction_mini_golf",
+      "title": "Harbour Links mini golf",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_mini_golf/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_mini_golf",
+          "output": "assets/reusable/map-structures/attraction_mini_golf/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:e15070d034243ef0e3a7abfd7a659b5fb2e4471554357be6c4a9a55daec4df58"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-mini-golf-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_miniature_railway",
+      "candidateId": "attraction_miniature_railway",
+      "title": "Miniature park railway",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_miniature_railway/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_miniature_railway",
+          "output": "assets/reusable/map-structures/attraction_miniature_railway/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:aaa3311adea558c878aacdd522c836da27747230c2cc739897a24ba61dd41c44"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-miniature-railway-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_museum",
+      "candidateId": "attraction_museum",
+      "title": "Town Museum of Navigation and the Arts",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_museum/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_museum",
+          "output": "assets/reusable/map-structures/attraction_museum/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:155f6eac9c8686b76aa18de8a4ce1ea14072bfaf6644d9ee288c07b75b9e2f91"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-museum-model.mjs"
+      ]
+    },
+    {
       "assetId": "molen.worldgen.structure.attraction_pavilion",
       "candidateId": "attraction_pavilion",
       "title": "Square park pavilion",
@@ -87843,6 +88097,216 @@
       ],
       "recipes": [
         "packages/worldgen/scripts/attraction-pavilion-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_sculpture_arch",
+      "candidateId": "attraction_sculpture_arch",
+      "title": "Threshold",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_sculpture_arch/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_sculpture_arch",
+          "output": "assets/reusable/map-structures/attraction_sculpture_arch/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:0057389d0e83a406ea74e95e0b98fd4f2101d1094d99bd78ab1efccb9839379a"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-sculpture-arch-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_sculpture_cairn",
+      "candidateId": "attraction_sculpture_cairn",
+      "title": "Three Cairns",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_sculpture_cairn/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_sculpture_cairn",
+          "output": "assets/reusable/map-structures/attraction_sculpture_cairn/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:f93a825ecddbb548e663beb971aa8dcb12c3b8c6d0b9af96f4c6d5a1cc708311"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-sculpture-cairn-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
+      "candidateId": "attraction_sculpture_figure",
+      "title": "The Reader",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_sculpture_figure/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
+          "output": "assets/reusable/map-structures/attraction_sculpture_figure/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:aa1a344c31b51e1c0e38979adeadbb1b2d5200d495dc05af8fe279b99223bd1e"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-sculpture-figure-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_sculpture_ribbon",
+      "candidateId": "attraction_sculpture_ribbon",
+      "title": "Loop",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_sculpture_ribbon/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_sculpture_ribbon",
+          "output": "assets/reusable/map-structures/attraction_sculpture_ribbon/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:273b3a01bee25affea3618e0f5699461e9663813a1aa7ba0597e3a13091d29e9"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-sculpture-ribbon-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_sculpture_sails",
+      "candidateId": "attraction_sculpture_sails",
+      "title": "Wind Sails",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_sculpture_sails/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_sculpture_sails",
+          "output": "assets/reusable/map-structures/attraction_sculpture_sails/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:1172b155813cddecfbdaa0f339c5e22f4fd85e22af781eb9f0b568a3a6f7c645"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-sculpture-sails-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_sculpture_spheres",
+      "candidateId": "attraction_sculpture_spheres",
+      "title": "Balance",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_sculpture_spheres/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_sculpture_spheres",
+          "output": "assets/reusable/map-structures/attraction_sculpture_spheres/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:b55265661813d8dcd7bd33dfdb34b48e93428f9157f6ff46a13ff6856bccad80"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-sculpture-spheres-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_skate_park",
+      "candidateId": "attraction_skate_park",
+      "title": "Neighbourhood skate park",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_skate_park/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_skate_park",
+          "output": "assets/reusable/map-structures/attraction_skate_park/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:3aad69c8663c882fa73d12121ce8a7ddb8cbdc91411f61fd892aa424d7741a13"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-skate-park-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_splash_pad",
+      "candidateId": "attraction_splash_pad",
+      "title": "Tipping pail splash pad",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_splash_pad/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_splash_pad",
+          "output": "assets/reusable/map-structures/attraction_splash_pad/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:2d5dc376279ae2e15f3309d20216e32997c0a4c536b772f30f41a8a53370cf5f"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-splash-pad-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_swimming_pool",
+      "candidateId": "attraction_swimming_pool",
+      "title": "Municipal open-air lido",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_swimming_pool/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_swimming_pool",
+          "output": "assets/reusable/map-structures/attraction_swimming_pool/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:8046346e0628f63dc476e4cf26017ac9c137135cbfd508e4db7a08ccd43e456f"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-swimming-pool-model.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.attraction_water_park",
+      "candidateId": "attraction_water_park",
+      "title": "TourCo Palm Island Water Park",
+      "sourceBundle": "content/worldgen/source/map-structures/attraction_water_park/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.attraction_water_park",
+          "output": "assets/reusable/map-structures/attraction_water_park/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:a1a52de7712fe8a378d9ef5611c2e46faba005581dfa15e4f3fe8c4ee4910e45"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-attraction-structures"
+      ],
+      "recipes": [
+        "packages/worldgen/scripts/attraction-water-park-model.mjs"
       ]
     },
     {

@@ -1,0 +1,156 @@
+{
+  "id": "attraction_sculpture_arch",
+  "assetId": "molen.worldgen.structure.attraction_sculpture_arch",
+  "title": "Threshold",
+  "category": "sculpture",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Two deep-rust plates rise from low pale footings and curl over the lawn. Their lighter tips frame a narrow slit of sky above a walk-through opening.",
+  "size": [
+    2.48,
+    5.2,
+    4.8
+  ],
+  "actualBounds": {
+    "min": [
+      -1,
+      -0.4000000059604645,
+      -2.4000000953674316
+    ],
+    "max": [
+      1.4800000190734863,
+      4.800000190734863,
+      2.4000000953674316
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Y=0 is the lawn midway between the two footings, which reach Y=-0.4 m. The title plaque faces +Z."
+  },
+  "scaleBasis": "Each plate is 1.4 m wide and 0.05 m thick. Foot centers are 4.2 m apart, and the cut ends stop 0.35 m apart at a crown height of 4.8 m.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "rust": "#8a4a2a",
+      "upperRust": "#a35a32",
+      "concrete": "#bdb8ae",
+      "bronze": "#8c6a3e",
+      "rubbedBronze": "#c39c64"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_sculpture_arch",
+    "footprint": [
+      2.48,
+      4.8
+    ],
+    "footprintBounds": [
+      [
+        -1,
+        -2.4
+      ],
+      [
+        1.48,
+        2.4
+      ]
+    ],
+    "height": 4.8,
+    "buriedDepth": 0.4,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        2.86,
+        4.7
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.4,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      8,
+      8
+    ],
+    "surface": "grass",
+    "notes": "Align the garden walking path along X through the opening at Z=0. The two footings flank the path."
+  },
+  "limitations": [
+    "Static sculpture. The host supplies the lawn and path through the opening.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        30,
+        1.7,
+        0
+      ],
+      "lookAt": [
+        0,
+        2.3,
+        0
+      ]
+    },
+    {
+      "name": "walk-through",
+      "position": [
+        3.8,
+        1.7,
+        5
+      ],
+      "lookAt": [
+        0,
+        2.25,
+        0
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 1266,
+    "vertices": 2696,
+    "materials": 3,
+    "bytes": 114492,
+    "sha256": "sha256:0057389d0e83a406ea74e95e0b98fd4f2101d1094d99bd78ab1efccb9839379a"
+  }
+}

@@ -480,7 +480,7 @@ until `remove(id)`. A behaviour decides what it does:
 | Behaviour | What the actor does |
 |---|---|
 | `{ kind: 'idle' }` | Stands, turning toward its `lookAt` target when that is behind it. The default. |
-| `{ kind: 'wander', around, radius? }` | Strolls the mapped footways within `radius` (default 20 m) of a place, pausing between walks. It stands when ambient life is off or no footway is near. |
+| `{ kind: 'wander', around, radius?, on? }` | Strolls within `radius` (default 20 m) of a place, pausing between walks: along the mapped footways (it stands when ambient life is off or no footway is near), or with `on: 'ground'` to spots anywhere on the open ground, as a dog in a park or sheep in a field do; a ground stroll that runs into something picks another spot. An override's actors take `on` where `view.overrides.features.groundWander` is true. |
 | `{ kind: 'follow', target, distance?, jogBeyond?, teleportBeyond? }` | Keeps `distance` (2.5 m) behind the viewer on foot or another actor (`{ actor: id }`), jogs past `jogBeyond` (8 m), and teleports behind the target past `teleportBeyond` (60 m; `Infinity` never). |
 | `{ kind: 'goTo', to, arriveWithin? }` | Walks to a place, emits `arrived` within `arriveWithin` (1 m), then idles facing `to.heading`. |
 | `{ kind: 'board', vehicle, seat?, force? }` | Walks to the door nearest the seat and sits: `seat` names one, otherwise the first free `passenger` seat. `force` seats it at once, from anywhere and whatever the vehicle is doing. |
@@ -885,6 +885,12 @@ What stands there:
   times over that rectangle of the model's own x and z (its corners, edge centers and center,
   turned with the model) and stands it on the highest (`'max'`), the mean or the lowest
   (`'min'`). With `'max'`, author a buried plinth so its low side does not float.
+  A model that draws something below its origin (a pool, a sunken bowl) gives `groundCutout`:
+  1 to 64 rings in its own x and z (meters, turned and scaled with it) where the terrain is cut
+  away while it is drawn (`features.modelGroundCutout`). Still water in a model is a material with
+  the glTF extras `molenWater: true` (a flat surface): the walker passes through it, wades where
+  the floor is shallow and swims where it is 1.25 m or more below the surface, as in the terrain's
+  own water (`features.modelWater`).
 - **`props`** are small things drawn many at a time: a `kind` (`tree`, `street_lamp`, `bench`,
   `bike_rack`, `charger`) or a `model` ref with an optional `scale` and `color`. At most 1024.
   A plain box, `{ model: 'builtin:box', scale: [width, height, depth], color }`, stands on the
@@ -892,7 +898,10 @@ What stands there:
   generated building needs on each side (narrower footprints are not built). It has no collision.
   `features.boxProps` says a view takes it.
 - **`ground`** patches lay another surface inside the cleared rectangle: a sandpit, a lawn, a
-  plaza. Each has a `surface` (as `surface` above) and a `rect` or an `outline` ring; it is cut at
+  plaza, or a sports pitch (`surface: 'pitch'`, `features.pitches`), drawn as molen draws a mapped
+  pitch: its ground and the line markings of the game its shape gives away (a court 20 to 45 m
+  long is tennis or basketball, a field from 45 m football, a quarter-circle fan with straight foul
+  lines a ball diamond). Each has a `surface` (as `surface` above) and a `rect` or an `outline` ring; it is cut at
   the rectangle's edge, and a patch declared later lies over an earlier one. No plants are
   scattered on a patch. With `clear.vegetation: false` the mapped ground stays around the patches
   and gives way under them. At most 64.
@@ -938,7 +947,12 @@ the open content packs by `ref` (plain data: `ferris-wheel`, or `<pack id>/<name
 [Scenes by ref](dioramas.md#scenes-by-ref)), with an optional `config` handed to it, or loads one
 with the host's own `load`; give one of the two. `view.dioramas.scenes()` lists the refs the view
 can play. `enterDistance`, `exitDistance` and `holdDistance` (loaded and drawn but paused from
-afar, as a Ferris wheel seen across town) are the diorama's. A ref the view cannot play (unknown, or a scripted scene in a view mounted with
+afar, as a Ferris wheel seen across town) are the diorama's. It stands 0.15 m above the highest of
+nine ground samples over `groundFootprint` (half-extents, default half the rectangle); `groundLift`
+changes that height (`features.sceneGroundLift`). A scene drawn in the frame of one of the
+override's models (a train on a model's track, a show on its stage) gives the model's ground
+footprint halved and `groundLift: 0`, and then stands exactly where the model does with
+`ground: { footprint, fit: 'max' }`. A ref the view cannot play (unknown, or a scripted scene in a view mounted with
 `dioramas: { allowScripts: false }`) does not refuse the override: its scene fails as it would
 load, reported through `onError` (context `diorama <override id>/scene`), and the rest of the
 place stands. Setting an override
@@ -960,7 +974,8 @@ the [schema](../schemas/map-overrides.md)).
 A host that composes overrides as data and must also run against an older view reads
 `view.overrides.features` (before mounting, `EARTH_OVERRIDE_FEATURES` from
 `@bendyline/molen-earth/client`, and `content.dioramaScenes` for the refs):
-`{ sceneRefs, ground, paths, modelGround, maxProps, boxProps, boards, boardGraphics }`. A view
+`{ sceneRefs, ground, paths, modelGround, maxProps, boxProps, boards, boardGraphics, groundWander,
+modelGroundCutout, modelWater, pitches, sceneGroundLift }`. A view
 without the property takes none of those: no scene by ref, ground patches, paths or model ground
 fit, and at most 256 props. Leave out what a view does not take, rather than have it refuse the
 override.

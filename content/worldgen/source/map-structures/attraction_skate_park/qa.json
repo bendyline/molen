@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_skate_park",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:da587041d347696ce0962f9af675c0ba9fe46017ab5b7cd3bb026e862f9675d7",
+  "sourceHash": "sha256:3aad69c8663c882fa73d12121ce8a7ddb8cbdc91411f61fd892aa424d7741a13",
+  "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/half-pipe.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/skate-park.md (Qualla) with one correction round (contrast between riding surfaces and slab, raised yellow edge stripes, planter soil bands). Inspected the street, block and skyline frames at noon and late afternoon in Economy and High, the untextured silhouette, the four level transitions and the model cameras eye-30m and half-pipe. At 30 m it reads as a poured-concrete skate plaza: a 12 m mini ramp with steel coping along the back, a funbox with a ledge, a quarter pipe, a bank to ledge, a flat rail and planter kerbs. The half-pipe camera shows smooth faceted transitions and coping on the lip. From the block and skyline it is a pale slab with darker ramps; at 300 m it is a flat pale patch, as a real skate park is.",
+    "captureReportHash": "sha256:6270252f0d99872a2b700e12d2c6a4cdf94af9c65f2201864ce404141e68279e",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_grandstand,attraction_skate_park,attraction_garden_shed,attraction_agility_course"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 1000,
+      "drawCalls": 1,
+      "bytes": 31508,
+      "errorMeters": 0.15058223982889837
+    },
+    {
+      "name": "district",
+      "triangles": 3998,
+      "drawCalls": 4,
+      "bytes": 259932,
+      "errorMeters": 0.030770390843014882
+    },
+    {
+      "name": "street",
+      "triangles": 4508,
+      "drawCalls": 4,
+      "bytes": 385964,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 4508,
+      "drawCalls": 4,
+      "bytes": 385964,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_skate_park: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_skate_park --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Generic type study, not a replica; built up from a level slab (no sunken bowl).",
+    "Transitions are faceted (12 to 16 segments) and steeper than 50 degrees near their tops, where walkers meet them as walls; banks and deck ramps are walkable.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

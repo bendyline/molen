@@ -64,6 +64,15 @@ function placements(
               },
             }
           : {}),
+        ...(model.groundCutout !== undefined && model.groundCutout.length > 0
+          ? {
+              groundCutout: {
+                outline: (model.groundCutout[0] ?? []).map(([x, z]) => [x, z] as [number, number]),
+                outlines: model.groundCutout.map((ring) => ring.map(([x, z]) => [x, z] as [number, number])),
+                basis: 'host map override',
+              },
+            }
+          : {}),
         minLevel:
           model.minLevel ??
           (catalog

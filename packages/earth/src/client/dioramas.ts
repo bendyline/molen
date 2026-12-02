@@ -25,6 +25,13 @@ export interface EarthDioramaSpec {
   altitude?: number;
   /** Local X/Z half-extents. Anchor above nine terrain samples; author a buried foundation. */
   groundFootprint?: [number, number];
+  /**
+   * Meters the scene's origin stands above the highest of the `groundFootprint` samples (default
+   * 0.15, clear of the ground's own bumps). 0 stands it exactly where a host model given the same
+   * footprint with `fit: 'max'` stands, for a scene drawn in that model's frame (a train on its
+   * track).
+   */
+  groundLift?: number;
   /** Radians about Y. Local +Z rotates toward east. */
   yaw?: number;
   /** Loads the scene and its bounds; called only while the viewer is near. */
@@ -144,6 +151,11 @@ export class EarthDioramaDirector implements EarthDioramas {
         spec.groundFootprint.some((n) => !Number.isFinite(n) || n <= 0))
     )
       throw new Error('Diorama ground footprint needs positive X/Z half-extents');
+    if (
+      spec.groundLift !== undefined &&
+      !(Number.isFinite(spec.groundLift) && spec.groundLift >= 0 && spec.groundLift <= 10)
+    )
+      throw new Error('Diorama ground lift must be 0 to 10 meters');
     if ((spec.load === undefined) === (spec.ref === undefined))
       throw new Error(`Diorama ${spec.id} needs a load or a ref, not both`);
     if (spec.load !== undefined && typeof spec.load !== 'function')
@@ -299,7 +311,7 @@ export class EarthDioramaDirector implements EarthDioramas {
             const height = frame.groundHeight(x + cos * dx + sin * dz, z - sin * dx + cos * dz);
             if (height !== undefined && Number.isFinite(height)) heights.push(height);
           }
-        y = heights.length === 9 ? Math.max(...heights) + 0.15 : undefined;
+        y = heights.length === 9 ? Math.max(...heights) + (spec.groundLift ?? 0.15) : undefined;
       }
       if (y === undefined || !Number.isFinite(y)) continue;
       const previous = this.anchors.get(spec.id);

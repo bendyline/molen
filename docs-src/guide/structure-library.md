@@ -89,7 +89,7 @@ priors and do not identify the architecture of an individual mapped building.
 
 ## Park showpieces for your own places
 
-Beside the resizable styles, the default style pack carries a few whole authored models that are
+Beside the resizable styles, the default style pack carries whole authored models that are
 not generated from a footprint and that no map rule places. They are catalogued structures, so a
 host places one by asset id and it streams with the same detail levels as a landmark:
 
@@ -98,6 +98,34 @@ host places one by asset id and it streams with the same detail levels as a land
 | `molen.worldgen.structure.attraction_bandstand` | Octagonal Victorian bandstand: brick plinth and steps, cast-iron columns and balustrade, bell-cast slate roof, lantern and finial | 9.1 × 10.5 (9.9 across the eaves corners) | 8.05 |
 | `molen.worldgen.structure.attraction_fountain` | Round tiered fountain: stone basin of water, two bowls spilling white water, jet | 10.6 circle | 4.1 |
 | `molen.worldgen.structure.attraction_pavilion` | Square park pavilion: timber posts and braces, half walls with benches, green shingled hipped roof | 7.6 × 7.7 | 6.3 |
+| `molen.worldgen.structure.attraction_grandstand` | Covered community sports stand: six concrete terraces with timber benches, two ramped aisles, rail, board back wall, corrugated mono-pitch roof | 18.48 × 7.5 | 5.43 |
+| `molen.worldgen.structure.attraction_skate_park` | Poured-concrete skate plaza on a level slab: mini ramp with coping, funbox and ledge, quarter pipe, bank to ledge, flat rail, planter kerbs | 30 × 22 | 1.7 |
+| `molen.worldgen.structure.attraction_garden_shed` | Allotment tool shed: painted boards, pent felt roof, door and window, water butt, potting bench with pots | 4.1 × 3.79 | 2.53 |
+| `molen.worldgen.structure.attraction_agility_course` | Dog agility equipment on a lawn: A-frame, dog walk, pipe tunnel, weave poles, bar and tyre jumps, pause table | 18.77 × 12.52 | 1.7 |
+| `molen.worldgen.structure.attraction_sculpture_arch` | "Threshold": two curved weathering-steel plates leaning into a walk-through arch on concrete footings | 2.48 × 4.8 | 4.8 |
+| `molen.worldgen.structure.attraction_sculpture_spheres` | "Balance": three brushed-steel spheres stacked off-centre on a granite plinth | 2.2 × 2.2 | 3.59 |
+| `molen.worldgen.structure.attraction_sculpture_figure` | "The Reader": a larger-than-life bronze reader on a bronze bench, with room for a visitor beside it | 2.8 × 1.2 | 2.26 |
+| `molen.worldgen.structure.attraction_sculpture_ribbon` | "Loop": a red steel ribbon in a leaning closed loop with one half-twist | 3.28 × 2.14 | 4.17 |
+| `molen.worldgen.structure.attraction_sculpture_cairn` | "Three Cairns": balanced stacks of rough stones in a gravel circle | 5 × 5 | 3.2 |
+| `molen.worldgen.structure.attraction_sculpture_sails` | "Wind Sails": three leaning masts carrying cambered saffron, teal and coral sails | 5.91 × 3.74 | 7.31 |
+| `molen.worldgen.structure.attraction_backstop` | Ball-diamond backstop: curved chain-link screen on posts, sunken dugouts with benches, aluminium bleachers along both baselines | 34.5 × 17.11 | 4.5 |
+| `molen.worldgen.structure.attraction_mini_golf` | Nine-hole mini golf on a paved plaza: felt fairways, a stone windmill the ball rolls through, a lighthouse, a bridge over a pond, a kiosk | 30 × 22 | 5.4 |
+| `molen.worldgen.structure.attraction_splash_pad` | Children's splash pad: ringed rubber pad, spray arches, mushroom shower, tipping-bucket tower, a shallow puddle of model water | 15 × 15 | 5.42 |
+| `molen.worldgen.structure.attraction_amphitheater` | Park amphitheater: fluted white shell over a timber stage (deck 1.1 m up, centred 9.5 m behind the origin) and lighting truss, paved orchestra, seven lawn terraces, stone aisles | 39.4 × 31.4 | 9.4 |
+| `molen.worldgen.structure.attraction_conservatory` | Glass-domed palm house: a domed pavilion and two curved glass wings on a brick plinth, ramped entrance, palms and still water inside | 34.03 × 14.11 | 14.96 |
+| `molen.worldgen.structure.attraction_swimming_pool` | Open-air lido: fenced paved deck, a 25 m racing basin with lanes and a learner basin sunk below it (model water), springboard, guard chair, changing house | 50 × 34 | 3.67 (basins to -2.36) |
+| `molen.worldgen.structure.attraction_museum` | Neoclassical museum: podium and stepped ramp, eight-column portico with banners, arched-window wings, copper dome, a walk-in top-lit hall with exhibits | 56.2 × 34 | 24 |
+| `molen.worldgen.structure.attraction_miniature_railway` | Miniature railway: a 7¼-inch gauge oval (22 m straights at Z = ±8.5, 8.5 m ends), station and platform on the +Z straight, tunnel mound, level crossing, engine shed, water tower | 42.92 × 29.97 | 4.85 |
+| `molen.worldgen.structure.attraction_farm_barn` | City-farm barn: red gambrel barn with open doors and an enterable floor, hayloft hoist, lean-to stalls, feed store, rooster weathervane | 16.93 × 11.39 | 10.19 |
+| `molen.worldgen.structure.attraction_balloon_base` | Tethered-balloon ground station: a ringed landing pad (deck 0.6 m up) with a winch and tether, railings and a ramped gate, mooring bollards, ticket booth, low fence | 25.75 × 25.54 | 8.39 |
+| `molen.worldgen.structure.attraction_water_park` | Outdoor water park: a beach-entry leisure pool, a lazy river round a palm island with footbridges, a 14 m slide tower with three tube slides into a splash pool, a kids' pool, a changing house (basins sunk below the deck, model water) | 96 × 72 | 17.7 (basins to -1.85) |
+
+The swimming pool and the water park draw their basins below the origin: a host places them with
+a `groundCutout` of the basins (each module's `hostPlacement.notes` lists the outlines; a ring has
+no hole, so the water park's lazy river, an annulus, goes in as two halves). The amphitheater, the
+miniature railway and the balloon base are drawn for molen's `stage-show`, `miniature-train` and
+`tethered-balloon` dioramas, which stand in their frame (a scene at the model's position, its yaw
+the model's turn, `groundFootprint` half the model's ground footprint and `groundLift: 0`).
 
 Each is authored at true size: meters, +Y up, the origin on the ground at its center and the
 front (the bandstand's steps, the pavilion's open bay) toward +Z. A footing 0.7–0.8 m deep
@@ -129,6 +157,41 @@ static exteriors: the fountain's water does not move, and a walker meets each mo
 rather than its deck or benches. Their generator and source bundles are in the engine repository
 under
 [`source/map-structures/`](https://github.com/bendyline/molen/tree/main/content/worldgen/source/map-structures).
+
+### Authoring a showpiece
+
+A showpiece is one deterministic generator module,
+`packages/worldgen/scripts/attraction-<name>-model.mjs`, exporting one model object: its id
+(`attraction_<name>`), title, brief, palette, `surfaces`, placement notes, review cameras and a
+`build(out)` function that draws closed, outward-facing solids with the helpers in
+`attraction-structure-kit.mjs` (`box`, `prism` for any outline, `sweep` for a ramp, terrace or
+quarter-pipe cross-section, `lathe`, `plate`, `tube`, ...). The bandstand module is the worked
+example.
+
+Each key of `surfaces` names a component the builder draws with, and its material:
+
+- a shared graph, `{ graph: 'concrete_plain', slot: 'foundation', roughness, metallic }`, textured
+  with metric UVs (`projection: 'courses' | 'long-edge' | 'cylindrical'` where it matters);
+- or a local plain material with a unique `name`. Several may share a slot. Add
+  `alphaMode: 'BLEND'` with an alpha in `baseColorFactor` (and `doubleSided: true`) for glass, and
+  `extras: { molenNightLight: { kind: 'lamp', color: '#ffd9a0' } }` for a lamp that glows at night
+  ([night lighting](night-lighting.md)), and `extras: { molenWater: true }` for still water a
+  walker wades and swims in (a flat surface; give the host the openings to cut with the override
+  model's `groundCutout` when it lies below the origin).
+
+Preview a module before registering it:
+
+```sh
+node packages/worldgen/scripts/preview-attraction-structure.mjs --module=packages/worldgen/scripts/attraction-skate-park-model.mjs
+```
+
+It builds the GLB exactly as the generator would and writes `report.json` (errors, warnings,
+triangle and material counts, the floor and ramp area a walker meets, the steepest ramp) and a
+review sheet beside a red 1.7 m figure under `.artifacts/attraction-preview/<id>/`, touching no
+source bundle or index, so several authors can work at once. A model whose report has no errors is
+registered with one line in `attraction-models.mjs`, then generated, imported
+(`import-and-register-structures.mjs --ids=<id> --import-only`), given its detail levels and
+captured like any other structure.
 
 ## Architecture and material authoring
 

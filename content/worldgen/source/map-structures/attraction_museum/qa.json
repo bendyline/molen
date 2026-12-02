@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_museum",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:ed8724ab6501569ac2a4c0aaa846c5da6660acb403d9861950ae308d74d8f694",
+  "sourceHash": "sha256:155f6eac9c8686b76aa18de8a4ce1ea14072bfaf6644d9ee288c07b75b9e2f91",
+  "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/in-the-hall.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/museum.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and in-the-hall. An original neoclassical museum: a podium with a broad stepped ramp, an eight-column portico with a pediment and red-and-gold banners, arched-window wings, a patinated copper dome on a drum; inside a top-lit hall with pilasters, a compass rose and exhibits on plinths (a statue, an amphora, a cased ship). At 300 m the green dome and pale stone read as a civic landmark.",
+    "captureReportHash": "sha256:055ca069a5839454bccaad8c9da7058d3fa05e98fed5b59f5dc3c5763d8fbc8e",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 960,
+      "drawCalls": 1,
+      "bytes": 44708,
+      "errorMeters": 1.7772000450146292
+    },
+    {
+      "name": "district",
+      "triangles": 4456,
+      "drawCalls": 5,
+      "bytes": 459896,
+      "errorMeters": 0.2738700751781839
+    },
+    {
+      "name": "street",
+      "triangles": 14668,
+      "drawCalls": 5,
+      "bytes": 1353472,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 14668,
+      "drawCalls": 5,
+      "bytes": 1353472,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_museum: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_museum --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Original design, not a copy of any named museum.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

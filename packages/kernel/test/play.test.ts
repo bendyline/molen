@@ -232,6 +232,47 @@ describe('cues, paths and movers', () => {
     expect(w.get('game', Vars)?.n).toBe(3);
   });
 
+  it('turns a path follower to face the way it moves with face: travel, and leaves others be', () => {
+    const w = buildDataWorld(
+      scene({
+        tickRate: 10,
+        entities: [
+          {
+            id: 'train',
+            components: {
+              transform: at(0, 0),
+              path: {
+                points: [
+                  [4, 0, 0],
+                  [4, 0, 4],
+                  [0, 0, 4],
+                ],
+                speed: 2,
+                loop: 'loop',
+                face: 'travel',
+              },
+            },
+          },
+          { id: 'gondola', components: { transform: at(0, 0), path: { points: [[4, 0, 0]], speed: 2 } } },
+        ],
+      }),
+    );
+    const yaw = (id: string): number => {
+      const r = w.get(id, Transform)?.rot as number[];
+      return 2 * Math.atan2(r[1] as number, r[3] as number);
+    };
+    w.stepN(5);
+    // Heading +x: the front (+Z) turned a quarter to the right.
+    expect(yaw('train')).toBeCloseTo(Math.PI / 2, 6);
+    expect(w.get('gondola', Transform)?.rot).toEqual([0, 0, 0, 1]);
+    w.stepN(25);
+    // Heading +z on the second leg.
+    expect(yaw('train')).toBeCloseTo(0, 6);
+    w.stepN(20);
+    // Heading -x on the third.
+    expect(yaw('train')).toBeCloseTo(-Math.PI / 2, 6);
+  });
+
   it('walks a path at a speed, then removes it and emits path-complete', () => {
     const w = buildDataWorld(
       scene({

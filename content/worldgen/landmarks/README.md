@@ -19,6 +19,16 @@ The [catalog](catalog.json) maps stable model IDs to individual `molen/landmark@
   [bench](bench.landmark.json),
   [bike rack](bike_rack.landmark.json), [charger](charger.landmark.json),
   [fast charger](charger.fast.landmark.json).
+- Park, garden and market furniture, for hosts that build their own places (map override props,
+  `builtin:<id>`): [picnic table](picnic_table.landmark.json),
+  [market stall](market_stall.landmark.json), [produce crates](produce_crates.landmark.json),
+  [planter box](planter_box.landmark.json), [raised garden bed](raised_bed.landmark.json) and a
+  [food truck](food_truck.landmark.json) whose white body takes a prop's `color` tint.
+- Sport, pool and farm furniture, for the same hosts: a [football goal](football_goal.landmark.json)
+  (its mouth toward +Z), a [basketball hoop](basketball_hoop.landmark.json) (its board facing +Z),
+  a [tennis net](tennis_net.landmark.json) along X, a [sun lounger](sun_lounger.landmark.json), a
+  [parasol](parasol.landmark.json), [hay bales](hay_bales.landmark.json), a
+  [water trough](water_trough.landmark.json) and a [hay feeder](feed_rack.landmark.json).
 - Roof furniture, placed by regional building styles on flat roofs (`builtin:rooftop.tank`,
   `builtin:rooftop.solar`): a [water tank](rooftop.tank.landmark.json) on its stand, white so a
   style's palette can tint it, and a [solar water heater](rooftop.solar.landmark.json).

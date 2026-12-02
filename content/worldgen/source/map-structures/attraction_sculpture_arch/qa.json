@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_sculpture_arch",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:6a9e3403ff74495cad551c432511b53f693a8da504e150ca2823baa05baaaf75",
+  "sourceHash": "sha256:0057389d0e83a406ea74e95e0b98fd4f2101d1094d99bd78ab1efccb9839379a",
+  "runtimeHash": "sha256:f498079adc5f21e85414800299dc3ba71676118689d44968ce37a7a50805db7c",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/walk-through.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/sculpture-arch.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and walk-through. Two curved weathering-steel plates rise from concrete footings and lean together, almost meeting at 4.8 m, framing a doorway a walker passes through; the rust gradient and the bronze plaque read up close. At block distance it is a rust-orange arch; at 300 m a thin warm mark.",
+    "captureReportHash": "sha256:379853be854f54646527df82ef50d3a54a23be3f465543a81a7cf61d1c646525",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_sculpture_arch,attraction_sculpture_spheres,attraction_sculpture_figure,attraction_sculpture_ribbon,attraction_sculpture_cairn,attraction_sculpture_sails"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 1266,
+      "drawCalls": 1,
+      "bytes": 26444,
+      "errorMeters": 0.0104
+    },
+    {
+      "name": "district",
+      "triangles": 1266,
+      "drawCalls": 3,
+      "bytes": 114372,
+      "errorMeters": 0
+    },
+    {
+      "name": "street",
+      "triangles": 1266,
+      "drawCalls": 3,
+      "bytes": 114372,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 1266,
+      "drawCalls": 3,
+      "bytes": 114372,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_sculpture_arch: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_sculpture_arch --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Original abstract work, not a copy of any real sculpture.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

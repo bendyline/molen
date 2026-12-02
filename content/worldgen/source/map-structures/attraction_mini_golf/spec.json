@@ -1,0 +1,190 @@
+{
+  "id": "attraction_mini_golf",
+  "assetId": "molen.worldgen.structure.attraction_mini_golf",
+  "title": "Harbour Links mini golf",
+  "category": "mini-golf",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Nine yellow swallowtails mark timber-edged carpet lanes around a striped harbour light, a granite tunnel, a humpback pond bridge and a white mill with four open lattice sails. The ninth green returns to the scalloped awning of the club hut.",
+  "size": [
+    30,
+    5.38,
+    22
+  ],
+  "actualBounds": {
+    "min": [
+      -15,
+      -0.30000001192092896,
+      -11
+    ],
+    "max": [
+      15,
+      5.077703475952148,
+      11
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "The centre of the 30 × 22 m pad is at ground level. Its footing reaches Y=-0.30 m and its paving reaches Y=0.08 m. Visitors approach the club counter from +Z."
+  },
+  "scaleBasis": "Nine 5–9 m putting holes have 1.0–1.36 m clear carpet widths, 0.10 m kerbs and 0.9 m flagsticks. The mill stands about 5 m tall, the lighthouse 3.5 m, and the club hut occupies 3 × 2.5 m.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "paving": "#cfc6b4",
+      "carpet": "#3f9a4a",
+      "tee": "#2d6e35",
+      "cup": "#1d1d1d",
+      "kerb": "#9a7752",
+      "sail": "#8a6a46",
+      "white": "#f2efe8",
+      "cap": "#4a4f55",
+      "red": "#c8423a",
+      "flag": "#f2c230",
+      "rock": "#8d8a84",
+      "pond": "#4f8fae",
+      "navy": "#294e57",
+      "seafoam": "#83b5a5",
+      "brass": "#d9a550",
+      "stone": "#b8ab93",
+      "shadow": "#736f69",
+      "grass": "#80935d",
+      "grassTip": "#b6ae72"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "courses"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        0.25
+      ],
+      "projection": "long-edge"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_mini_golf",
+    "footprint": [
+      30,
+      22
+    ],
+    "footprintBounds": [
+      [
+        -15,
+        -11
+      ],
+      [
+        15,
+        11
+      ]
+    ],
+    "height": 5.08,
+    "buriedDepth": 0.3,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        29.9,
+        21.9
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.4,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      34,
+      26
+    ],
+    "surface": "paved",
+    "notes": "Place at metre scale with a 2 m apron on each side. Expose the recessed pond bed down to Y=-0.22 m on both sides of the bridge at X=6.3 m. The host supplies players."
+  },
+  "limitations": [
+    "Static course furniture. The cup discs mark ball targets and the raised sill carries the bridge between the two recessed pond lobes.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        33,
+        1.7,
+        35
+      ],
+      "lookAt": [
+        0,
+        1.05,
+        0
+      ]
+    },
+    {
+      "name": "windmill-hole",
+      "position": [
+        -1.18,
+        1.2,
+        3.7
+      ],
+      "lookAt": [
+        -1.4,
+        1.55,
+        -0.3
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 9786,
+    "vertices": 24572,
+    "materials": 5,
+    "bytes": 1005180,
+    "sha256": "sha256:e15070d034243ef0e3a7abfd7a659b5fb2e4471554357be6c4a9a55daec4df58"
+  }
+}

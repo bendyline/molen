@@ -250,7 +250,8 @@ Rectangles of the mapped world to clear, with the buildings, models and props a 
               "plaza",
               "gravel",
               "bare",
-              "sand"
+              "sand",
+              "pitch"
             ],
             "description": "Ground of the cleared rectangle; default ground."
           },
@@ -1467,7 +1468,8 @@ Rectangles of the mapped world to clear, with the buildings, models and props a 
                     "plaza",
                     "gravel",
                     "bare",
-                    "sand"
+                    "sand",
+                    "pitch"
                   ],
                   "description": "The patch ground."
                 },
@@ -1660,6 +1662,12 @@ Rectangles of the mapped world to clear, with the buildings, models and props a 
                 "minItems": 2,
                 "maxItems": 2,
                 "description": "Half-extents it stands on, meters; default half the rectangle."
+              },
+              "groundLift": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10,
+                "description": "Meters its origin stands above the highest ground under groundFootprint; default 0.15."
               },
               "enterDistance": {
                 "type": "number",

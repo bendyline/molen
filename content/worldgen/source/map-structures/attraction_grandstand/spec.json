@@ -1,0 +1,197 @@
+{
+  "id": "attraction_grandstand",
+  "assetId": "molen.worldgen.structure.attraction_grandstand",
+  "title": "Community sports grandstand",
+  "category": "grandstand",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Six rows of varnished timber benches rise above a pitch-side walk. Yellow-striped concrete aisles cut through the rows beneath a dark corrugated canopy with a club-green fascia and cream boarded ends.",
+  "size": [
+    18.48,
+    5.88,
+    7.5
+  ],
+  "actualBounds": {
+    "min": [
+      -9.239999771118164,
+      -0.44999998807907104,
+      -3.75
+    ],
+    "max": [
+      9.239999771118164,
+      5.434000015258789,
+      3.75
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Y=0 is grass level at the footprint centre. The seating faces +Z and the concrete footing reaches Y=-0.45 m."
+  },
+  "scaleBasis": "An 18 m terrace block with six 0.8 m treads and 0.4 m rises, 0.45 m seat height and two 1.2 m aisles. The canopy falls from 5.4 m at the rear to 4.4 m at the pitch edge.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "concrete": "#b4b0a8",
+      "steel": "#2f5d46",
+      "timber": "#a8784a",
+      "cream": "#e8e0c8",
+      "roof": "#4b5257",
+      "stripe": "#e8c23a"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        0.25
+      ],
+      "projection": "long-edge"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_board_batten",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.8,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.2,
+        2
+      ],
+      "projection": "long-edge"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_grandstand",
+    "footprint": [
+      18.48,
+      7.5
+    ],
+    "footprintBounds": [
+      [
+        -9.24,
+        -3.75
+      ],
+      [
+        9.24,
+        3.75
+      ]
+    ],
+    "height": 5.43,
+    "buriedDepth": 0.45,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        18.38,
+        7.4
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.4,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      24,
+      12
+    ],
+    "surface": "grass",
+    "notes": "Place the X axis parallel to the touchline with +Z facing play. Keep the bevel along the pitch-side walk clear for entry to either aisle."
+  },
+  "limitations": [
+    "Static bench seating. The host supplies the pitch, spectators and club signage.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        7,
+        1.7,
+        30
+      ],
+      "lookAt": [
+        0,
+        2.4,
+        0
+      ]
+    },
+    {
+      "name": "aisle",
+      "position": [
+        -4.5,
+        1.85,
+        3.32
+      ],
+      "lookAt": [
+        -4.5,
+        3.02,
+        -2.25
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        2.6,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 5972,
+    "vertices": 13108,
+    "materials": 5,
+    "bytes": 546956,
+    "sha256": "sha256:49c41211ecaf1e885497e6f9d97cd929c36e8ddf3013f6647c878a8e441342dc"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_amphitheater",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:29e05eb8c4a7559372df39808cec1acff86aecb87b162b8e44b012fb1386ef2c",
+  "sourceHash": "sha256:88c23fa166e0a12eec9837470d5a39bf8127e3603fdbf7a350e4685031a0a2d5",
+  "runtimeHash": "sha256:a3cf55f216e372a7710c98fc186eb4b9fbd21dfb135dd130ef2a0dfc5388bbc9",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/from-the-seats.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/amphitheater.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and from-the-seats. Seven fluted white shells arch over a timber stage and a lighting truss; a paved orchestra opens onto seven lawn terraces with stone risers, three stone aisles and a paved central way in over the planted bank. The stage deck (1.1 m) is where molen's stage-show diorama plays. At block distance the white shell and the green fan read clearly.",
+    "captureReportHash": "sha256:a227ad53d5d5fa82f8dfc1f133865ac968b86b45019ad4cdfb1a8717a8ca0e4b",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 999,
+      "drawCalls": 1,
+      "bytes": 35292,
+      "errorMeters": 0.4628117147870964
+    },
+    {
+      "name": "district",
+      "triangles": 4145,
+      "drawCalls": 5,
+      "bytes": 420776,
+      "errorMeters": 0.07779640490283832
+    },
+    {
+      "name": "street",
+      "triangles": 7322,
+      "drawCalls": 5,
+      "bytes": 841476,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 7322,
+      "drawCalls": 5,
+      "bytes": 841476,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_amphitheater: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_amphitheater --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Performers and audience are the host's (molen's stage-show scene stands in the model's frame).",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

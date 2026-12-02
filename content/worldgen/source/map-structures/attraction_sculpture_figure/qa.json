@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:13652be219b4139b47f1f55cab49e09e1da14fdae6aa765436a43af0caf95583",
+  "sourceHash": "sha256:aa1a344c31b51e1c0e38979adeadbb1b2d5200d495dc05af8fe279b99223bd1e",
+  "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/seated.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/sculpture-figure.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and seated. A larger-than-life bronze reader sits on the right half of a bronze bench with an open book, head bowed, on a pale granite base; the free left half of the seat is clear for a visitor. Smooth faceted volumes join without gaps. At block distance it reads as a figure on a bench.",
+    "captureReportHash": "sha256:c164ab04d31718c24015e318c715c79e1cbb15dc2f1b0b8f942c7f081dc863ac",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_sculpture_arch,attraction_sculpture_spheres,attraction_sculpture_figure,attraction_sculpture_ribbon,attraction_sculpture_cairn,attraction_sculpture_sails"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 1000,
+      "drawCalls": 1,
+      "bytes": 23748,
+      "errorMeters": 0.05021996073413898
+    },
+    {
+      "name": "district",
+      "triangles": 3732,
+      "drawCalls": 2,
+      "bytes": 444236,
+      "errorMeters": 0
+    },
+    {
+      "name": "street",
+      "triangles": 3732,
+      "drawCalls": 2,
+      "bytes": 444236,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 3732,
+      "drawCalls": 2,
+      "bytes": 444236,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_sculpture_figure: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_sculpture_figure --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Original figure, not a likeness of any real person or sculpture; simplified forms, no facial detail.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

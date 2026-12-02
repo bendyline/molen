@@ -10384,6 +10384,11 @@ Required: `cues`
                           ],
                           "description": "After the last point: none (remove the path, default), loop (return to the start and repeat), or pingpong (run back and forth)."
                         },
+                        "face": {
+                          "type": "string",
+                          "const": "travel",
+                          "description": "travel: turn about +Y so the entity's +Z front faces the way it moves (default: keep its rotation)."
+                        },
                         "emitOnComplete": {
                           "type": "string",
                           "minLength": 1,
@@ -11018,6 +11023,11 @@ Required: `points`
         "pingpong"
       ],
       "description": "After the last point: none (remove the path, default), loop (return to the start and repeat), or pingpong (run back and forth)."
+    },
+    "face": {
+      "type": "string",
+      "const": "travel",
+      "description": "travel: turn about +Y so the entity's +Z front faces the way it moves (default: keep its rotation)."
     },
     "emitOnComplete": {
       "type": "string",
@@ -11719,6 +11729,11 @@ Required: `rules`
                             "pingpong"
                           ],
                           "description": "After the last point: none (remove the path, default), loop (return to the start and repeat), or pingpong (run back and forth)."
+                        },
+                        "face": {
+                          "type": "string",
+                          "const": "travel",
+                          "description": "travel: turn about +Y so the entity's +Z front faces the way it moves (default: keep its rotation)."
                         },
                         "emitOnComplete": {
                           "type": "string",

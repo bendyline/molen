@@ -1,0 +1,166 @@
+{
+  "id": "attraction_conservatory",
+  "assetId": "molen.worldgen.structure.attraction_conservatory",
+  "title": "Victorian palm house",
+  "category": "conservatory",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "A white iron dome rises over two barrel-vaulted glass galleries on a red-brick plinth. A sunburst fanlight frames the entrance to a paved palm court with a round pool and warm bracket lanterns.",
+  "size": [
+    34.02,
+    15.51,
+    14.11
+  ],
+  "actualBounds": {
+    "min": [
+      -17.010000228881836,
+      -0.550000011920929,
+      -6.099999904632568
+    ],
+    "max": [
+      17.010000228881836,
+      14.960000038146973,
+      8.011493682861328
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Y=0 is lawn level under the dome axis. The footing reaches -0.55 m and the central entrance ramp faces +Z."
+  },
+  "scaleBasis": "34 m wide and 14 m deep including the ramp. The 12 m square pavilion carries a 13 m glass dome and a finial reaching 14.96 m. Each 11 by 10 m wing springs at 4.5 m and crowns at 7 m.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "iron": "#f2f0ea",
+      "shadow": "#8baba0",
+      "bronze": "#b89555",
+      "glass": "#cfe8d8",
+      "brick": "#9a4f3b",
+      "paving": "#d8d0c2",
+      "curb": "#c2b59e",
+      "inlay": "#818e80",
+      "palm": "#3f7a3a",
+      "leaf": "#5c9a4a",
+      "newLeaf": "#94b86a",
+      "trunk": "#6f5a42",
+      "soil": "#4a3828",
+      "water": "#73b4ac",
+      "lamp": "#ffe8b8"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.92,
+        0.9
+      ],
+      "projection": "courses"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_conservatory",
+    "footprint": [
+      34.02,
+      14.11
+    ],
+    "footprintBounds": [
+      [
+        -17.01,
+        -6.1
+      ],
+      [
+        17.01,
+        8.01
+      ]
+    ],
+    "height": 14.96,
+    "buriedDepth": 0.55,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        33.92,
+        15.92
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.5,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      40,
+      28
+    ],
+    "surface": "grass",
+    "notes": "Align the formal garden walk with the center of the +Z ramp. The host supplies exterior beds."
+  },
+  "limitations": [
+    "Static planting and still water. The open doorway provides continuous access to the paved galleries.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        0,
+        1.7,
+        30
+      ],
+      "lookAt": [
+        0,
+        5.6,
+        0
+      ]
+    },
+    {
+      "name": "inside",
+      "position": [
+        0.76,
+        2.3,
+        5.59
+      ],
+      "lookAt": [
+        -0.68,
+        3.45,
+        -2.35
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 11992,
+    "vertices": 27660,
+    "materials": 5,
+    "bytes": 1142708,
+    "sha256": "sha256:b3ca50fdd74e6ed727355c4e43b63bded18a59321f5810596535e1e722c75a55"
+  }
+}

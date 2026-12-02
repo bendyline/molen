@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
-import { routeStructureModels, StructureModelLibrary } from '../../src/client/structure-models';
+import {
+  markModelWater,
+  routeStructureModels,
+  StructureModelLibrary,
+} from '../../src/client/structure-models';
 
 function texturedModel() {
   const texture = new THREE.Texture();
@@ -258,5 +262,25 @@ describe('routing structure models between two sources', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe('markModelWater', () => {
+  it("marks a model's still water as water, not ground, and leaves the rest alone", () => {
+    const scene = new THREE.Group();
+    const water = new THREE.MeshStandardMaterial();
+    water.userData.molenWater = true;
+    const tile = new THREE.MeshStandardMaterial();
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), water);
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(6, 0.3, 6), tile);
+    scene.add(pool, deck);
+    expect(markModelWater(scene)).toBe(true);
+    expect(pool.userData.modelWater).toBe(true);
+    expect(water.userData.terrainWaterMaterial).toBe(true);
+    expect(deck.userData.modelWater).toBeUndefined();
+    expect(tile.userData.terrainWaterMaterial).toBeUndefined();
+    // A clone (a placed instance) keeps the mark.
+    expect(scene.clone(true).children[0]?.userData.modelWater).toBe(true);
+    expect(markModelWater(new THREE.Group().add(new THREE.Mesh(new THREE.BoxGeometry(), tile)))).toBe(false);
   });
 });

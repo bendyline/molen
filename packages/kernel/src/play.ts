@@ -412,6 +412,21 @@ function polylinePoint(points: readonly PlayVec3[], d: number): PlayVec3 {
   return points[points.length - 1] as PlayVec3;
 }
 
+/**
+ * The yaw that turns +Z toward the step from `from` to `to` in X/Z, as a quaternion, with no
+ * trigonometry (half-angle formulas over sqrt): undefined when the step is too short to tell.
+ */
+function facing(from: PlayVec3, to: PlayVec3): [number, number, number, number] | undefined {
+  const dx = to[0] - from[0];
+  const dz = to[2] - from[2];
+  const len = dmath.sqrt(dx * dx + dz * dz);
+  if (len < 1e-6) return undefined;
+  const cos = dz / len;
+  const half = dmath.sqrt(dmath.max(0, (1 + cos) / 2));
+  const sin = dmath.sqrt(dmath.max(0, (1 - cos) / 2));
+  return [0, dx < 0 ? -sin : sin, 0, half];
+}
+
 function installPath(world: World): void {
   world.addSystem(
     (w, ctx) => {
@@ -441,7 +456,8 @@ function installPath(world: World): void {
           done = d >= length;
         }
         const pos = polylinePoint(poly, dmath.min(d, length));
-        w.patch(id, Transform, { pos });
+        const rot = path.face === 'travel' ? facing(t.pos as PlayVec3, pos) : undefined;
+        w.patch(id, Transform, rot !== undefined ? { pos, rot } : { pos });
         if (!done) {
           w.patch(id, Path, { origin, elapsed });
           continue;

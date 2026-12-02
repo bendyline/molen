@@ -20,6 +20,9 @@
  * --out=shots/model-sheets (ignored by Git), --gpu (hardware GPU instead of SwiftShader).
  * --signals=gear:0.4,canopy:1 poses the model's actual runtime signal bindings.
  * --runtime loads each --ids bundle's imported asset instead of its source GLB.
+ * --cameras=<file.json> adds a view per camera, `[{ name, position, lookAt, fov? }]` in model
+ * space (meters), labelled `cam:<name>`; --ground=<y> sets the ground plane's height (default the
+ * model's lowest point or 0, whichever is lower).
  * Sheets are local review evidence; see content/ASSET-PACKS.md "Model review images".
  */
 import { createReadStream } from 'node:fs';
@@ -38,7 +41,23 @@ const threeRoot = resolve(dirname(require.resolve('three')), '..');
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 const list = (name) => arg(name)?.split(',').filter(Boolean);
 const [tileW, tileH] = (arg('tile') ?? '420x280').split('x').map(Number);
-const views = list('views') ?? ['q3f', 'q3r', 'side', 'front', 'rear', 'top', 'clay', 'far'];
+const customCameras = arg('cameras')
+  ? JSON.parse(await readFile(resolve(arg('cameras')), 'utf8'))
+  : [];
+for (const camera of customCameras)
+  if (
+    typeof camera?.name !== 'string' ||
+    ![camera.position, camera.lookAt].every(
+      (v) => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite),
+    )
+  )
+    throw new Error(`--cameras: each needs a name, a position and a lookAt [x, y, z]`);
+const views = [
+  ...(list('views') ?? ['q3f', 'q3r', 'side', 'front', 'rear', 'top', 'clay', 'far']),
+  ...customCameras.map((camera) => `cam:${camera.name}`),
+];
+const groundY = arg('ground') === undefined ? undefined : Number(arg('ground'));
+if (groundY !== undefined && !Number.isFinite(groundY)) throw new Error('--ground must be a number');
 const out = resolve(repo, arg('out') ?? 'shots/model-sheets');
 const compare = arg('compare') && resolve(arg('compare'));
 const signalValues = arg('signals')
@@ -281,6 +300,8 @@ try {
         articulation: row.articulation,
         signals: signalValues,
         water: row.category === 'watercraft',
+        cameras: customCameras,
+        groundY,
         file: relative(repo, row.glb).replaceAll(sep, '/'),
       };
     });
