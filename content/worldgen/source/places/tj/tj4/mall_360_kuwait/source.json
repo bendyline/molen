@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mall_360_kuwait",
+  "kind": "static-structure",
+  "title": "360 Mall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mall_360_kuwait",
+        "output": "assets/places/tj/tj4/mall_360_kuwait/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99f517516af1575d72fcd1c95e2f9e8775267f1c5081d2761693e615ea700976"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

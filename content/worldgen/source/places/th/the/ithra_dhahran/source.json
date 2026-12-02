@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ithra_dhahran",
+  "kind": "static-structure",
+  "title": "King Abdulaziz Center for World Culture",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ithra_dhahran",
+        "output": "assets/places/th/the/ithra_dhahran/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b93efeaee2e62722b2fa5249234c65d290493383ecda70dc695cd6833df97bdd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

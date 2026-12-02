@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baghdad_railway_station_aleppo",
+  "kind": "static-structure",
+  "title": "Baghdad Railway Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baghdad_railway_station_aleppo",
+        "output": "assets/places/sy/sy6/baghdad_railway_station_aleppo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7da07d8cd53a5a0410e39c088eacb6d8834fbe064b05e2798bc4eb21f6cfb81e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/baghdad-station.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

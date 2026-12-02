@@ -1,0 +1,201 @@
+{
+  "id": "garden_of_dreams_kathmandu",
+  "assetId": "molen.worldgen.structure.garden_of_dreams_kathmandu",
+  "title": "Garden of Dreams",
+  "category": "heritage garden precinct",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 85.31483,
+    "latitude": 27.71411
+  },
+  "visualBrief": "Restored neoclassical pavilions, pergolas, reflecting basins, formal paths and half-circle amphitheatre steps.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local Y is up. The pavilion and pond positions follow the garden plan approximately.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "gardenAreaSquareMeters": 6895,
+    "originalPavilions": 6,
+    "survivingPavilions": 3,
+    "designer": "Kishore Narshingh Rana"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://gardenofdreams.org.np/about-2/",
+    "https://kathmandu.gov.np/en/heritages/019e5d13-7031-77b1-bd4e-992352b214b8",
+    "https://worldofdecay.blogspot.com/2018/02/fantasy-in-kathmandu-gardens-of-dreams.html",
+    "https://www.openstreetmap.org/way/85650618",
+    "https://whc.unesco.org/en/list/121/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      85.31483,
+      27.71411
+    ],
+    "heading": -0.12,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/85650618",
+    "sourceDocument": "site-reference.json",
+    "note": "The nine-node garden boundary identifies the restored estate next to Kaiser Mahal. The restoration descriptions and published site map establish three remaining pavilions, central pond and amphitheatre. Interior footprint coordinates and grade remain approximate."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tuu/garden_of_dreams_kathmandu/models/garden-of-dreams.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          },
+          "shade": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.93
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The built pavilion and hardscape ensemble is the subject. The neighboring palace, detailed sculpture, grounds planting and other buildings remain separate.",
+    "The documented components are modeled in a provisional arrangement. Context streets, pond levels and exposed amphitheatre grade need native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "formal-garden-and-pavilions",
+      "position": [
+        40,
+        38,
+        62
+      ],
+      "lookAt": [
+        -4,
+        4,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "main-pavilion-and-pond",
+      "position": [
+        -23,
+        5.1,
+        16
+      ],
+      "lookAt": [
+        -23,
+        4,
+        -14
+      ],
+      "fov": 60
+    },
+    {
+      "name": "garden-layout",
+      "position": [
+        56,
+        82,
+        -28
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "amphitheatre-and-pergolas",
+      "position": [
+        -38,
+        21,
+        32
+      ],
+      "lookAt": [
+        3,
+        3,
+        14
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    87.79999923706055,
+    12.100000321865082,
+    59.36077308654785
+  ],
+  "actualBounds": {
+    "min": [
+      -44.130001068115234,
+      -0.9200000166893005,
+      -29.309999465942383
+    ],
+    "max": [
+      43.66999816894531,
+      11.180000305175781,
+      30.05077362060547
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2290,
+    "vertices": 4604,
+    "materials": 6,
+    "bytes": 196848,
+    "sha256": "sha256:01e752e0a6f61b5e97ca680ab18b908a47deb656efa4a8ed64260cbd100c0e91"
+  }
+}

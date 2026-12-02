@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casablanca_twin_center",
+  "kind": "static-structure",
+  "title": "Casablanca Twin Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casablanca_twin_center",
+        "output": "assets/places/ev/evf/casablanca_twin_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c559dd1d0dfdb7e95a9e17d940af61e81fb83b9f68344f2a5ae6f079d24fd80b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

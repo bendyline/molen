@@ -1,0 +1,216 @@
+{
+  "id": "london_sumatra_building_medan",
+  "assetId": "molen.worldgen.structure.london_sumatra_building_medan",
+  "title": "London Sumatra Building",
+  "category": "heritage commercial building",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 98.67809,
+    "latitude": 3.58853
+  },
+  "visualBrief": "Pale multi-storey masonry corner block with a curved street entrance, gridded tall windows, arched top and ground floors, strong continuous cornices and a gabled crown.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z shows the principal wrapped street frontage and the +X end is the rounded street corner. The building point uses the named commercial way; the exact street bearing and occupied ring remain provisional."
+  },
+  "sourceFacts": {
+    "completed": 1906
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://cagarbudaya.sumutprov.go.id/cagar-budaya/175/kantor-pt-london-sumatra-indonesia",
+    "https://cagarbudayamedan.com/sites/gedung-london-sumatera",
+    "https://www.atlantis-press.com/article/126018767.pdf#page=5",
+    "https://radjapublika.com/index.php/IJERLAS/article/download/2106/1739#page=2",
+    "https://mapcarta.com/W289694858"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      98.67809,
+      3.58853
+    ],
+    "heading": 0.44,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W289694858",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z shows the principal wrapped street frontage and the +X end is the rounded street corner. The building point uses the named commercial way; the exact street bearing and occupied ring remain provisional. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w0/w0w/london_sumatra_building_medan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "cornice": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "tile_flat",
+        "slot": "roof",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "windows": {
+        "localRef": "palette:#ffffff",
+        "name": "historic recessed windowpanes",
+        "slot": "window",
+        "roughness": 0.33,
+        "metallic": 0.15
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "cornice": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "windows": {
+            "localRef": "palette:#ffffff",
+            "name": "historic recessed windowpanes",
+            "slot": "window",
+            "roughness": 0.33,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        59,
+        33,
+        76
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -61,
+        43,
+        -68
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        31,
+        10,
+        41
+      ],
+      "lookAt": [
+        13,
+        11,
+        15
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    44.71999931335449,
+    29.1200008392334,
+    34.31999969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -21.84000015258789,
+      0,
+      -17.68000030517578
+    ],
+    "max": [
+      22.8799991607666,
+      29.1200008392334,
+      16.639999389648438
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3992,
+    "vertices": 8518,
+    "materials": 5,
+    "bytes": 357796,
+    "sha256": "sha256:43d442a234e1c124316af9a3556fe683643b6b3ecfe5e1d8058dd5580e28ca8c"
+  }
+}

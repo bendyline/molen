@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_theatre_casablanca",
+  "kind": "static-structure",
+  "title": "Grand Théâtre de Casablanca",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_theatre_casablanca",
+        "output": "assets/places/ev/evf/grand_theatre_casablanca/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2180c9202041483f7e47bf5b091a915457f79975a25cf75c4c0a77ae5f25948a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

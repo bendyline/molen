@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chattogram_old_railway_station",
+  "kind": "static-structure",
+  "title": "Old Chattogram Railway Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chattogram_old_railway_station",
+        "output": "assets/places/w5/w5c/chattogram_old_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef3d24970f5dacd41f54bd36cbbfe6d0eb338944b12d4dc683e30d46dbdeff47"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/battali-terminal.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

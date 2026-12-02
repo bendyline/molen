@@ -11,6 +11,6 @@ Reviewed December 1, 2026. I inspected the Saddar oblique, the clock-side approa
 
 The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
 
-The federal heritage point and south-front photograph support a draft pose. Native footprint correspondence, terrain contact and live rendering remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
+A retained original Terrarium tile covers the federal inventory anchor. The two-metre probe found 13.0–18.972 m under the currently modeled foundation and up to 0.834 m of clearance below its underside. The heritage trust map point is approximately 22 m from the draft. The mapped market amenity node is approximately 39 m away. The exact building outline, south entry grade and live surrounding-map review remain open. The map-frame record retains the raster hash and measurements. The south-front photograph supports the approximate heading. The draft disables footprint replacement.
 
 Master hash `sha256:8a04c970a3d3dd5fa44778f5c030ad7456bf54803d2eec5f363093ca9754f936`.

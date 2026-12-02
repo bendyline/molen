@@ -1,0 +1,273 @@
+{
+  "id": "japoma_stadium_douala",
+  "assetId": "molen.worldgen.structure.japoma_stadium_douala",
+  "title": "Stade de Japoma",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.82514,
+    "latitude": 4.00531
+  },
+  "visualBrief": "Open football and athletics bowl · Light translucent basket-weave roof and shell · Colored detached-looking concession pods",
+  "size": [
+    265.5091552734375,
+    47.80000019073486,
+    225.52227783203125
+  ],
+  "actualBounds": {
+    "min": [
+      -132.75457763671875,
+      -4.300000190734863,
+      -112.76113891601562
+    ],
+    "max": [
+      132.75457763671875,
+      43.5,
+      112.76113891601562
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal west toward the mapped sports-complex facilities",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "AECOM describes the 50,000-seat main arena and repeated precast structure with a porous basket-inspired envelope.",
+    "The architect describes beadwork-inspired concession pods and a translucent wire envelope. The contractor and government identify the main crowd venue separately from adjacent courts, training, aquatics and other facilities.",
+    "The steel construction case study reports westward site fall of 7 m, exposed diamonds and a membrane roof."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://aecom.com/projects/japoma-stadium-douala-cameroon/",
+    "https://cisp.cachefly.net/assets/articles/attachments/78334_japoma.pdf#page=2",
+    "https://www.spm.gov.cm/site/?q=fr%2Fnode%2F593",
+    "https://mapcarta.com/W533192151",
+    "https://whc.unesco.org/en/statesparties/cm/",
+    "https://www.promozioneacciaio.it/realizzazioni/japoma-stadium-complex/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      9.82514,
+      4.00531
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W533192151",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named stadium way anchors the standalone main structure. Its exact signed perimeter and playing field axis remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Width, height, exact steel envelope and pod sections are medium-fidelity estimates. The model covers the stadium and its attached outer pods. Adjacent separate sporting facilities remain host context."
+  ],
+  "qaCameras": [
+    {
+      "name": "wide-basket-envelope-and-bowl",
+      "position": [
+        242,
+        190,
+        273
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "porous-screen-and-concessions",
+      "position": [
+        40,
+        19,
+        160
+      ],
+      "lookAt": [
+        0,
+        16,
+        98
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-and-pitch",
+      "position": [
+        -255,
+        203,
+        -258
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s0/s0w/japoma_stadium_douala/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "footing": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91
+      },
+      "walls": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.75
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.64
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#76898b",
+        "name": "Recessed stadium screens",
+        "roughness": 0.49
+      },
+      "seats": {
+        "slot": "trim",
+        "localRef": "palette:#778555",
+        "name": "Seat-band colors",
+        "roughness": 0.86
+      },
+      "field": {
+        "slot": "wall",
+        "localRef": "palette:#708650",
+        "name": "Football pitch",
+        "roughness": 0.94
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "walls": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.75
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#76898b",
+            "name": "Recessed stadium screens",
+            "roughness": 0.49
+          },
+          "seats": {
+            "slot": "trim",
+            "localRef": "palette:#778555",
+            "name": "Seat-band colors",
+            "roughness": 0.86
+          },
+          "field": {
+            "slot": "wall",
+            "localRef": "palette:#708650",
+            "name": "Football pitch",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "walls": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.75
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#76898b",
+            "name": "Recessed stadium screens",
+            "roughness": 0.49
+          },
+          "seats": {
+            "slot": "trim",
+            "localRef": "palette:#778555",
+            "name": "Seat-band colors",
+            "roughness": 0.86
+          },
+          "field": {
+            "slot": "wall",
+            "localRef": "palette:#708650",
+            "name": "Football pitch",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 12692,
+    "vertices": 24768,
+    "materials": 6,
+    "bytes": 1047436,
+    "sha256": "sha256:ac16c4e76d565bcbdc8c5a0d0972c37aa7408fcf5340d781e68ea1ffd62ecb6b"
+  }
+}

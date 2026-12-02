@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teatro_nacional_eduardo_brito",
+  "kind": "static-structure",
+  "title": "Teatro Nacional Eduardo Brito",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teatro_nacional_eduardo_brito",
+        "output": "assets/places/d7/d7q/teatro_nacional_eduardo_brito/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa2e1230fcb3f318cf3fb07df52f694fe97eb9a41ef4ce48eecc46d2bbe4b074"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

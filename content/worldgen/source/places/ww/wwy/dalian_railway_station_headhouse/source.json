@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dalian_railway_station_headhouse",
+  "kind": "static-structure",
+  "title": "Dalian Railway Station Headhouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dalian_railway_station_headhouse",
+        "output": "assets/places/ww/wwy/dalian_railway_station_headhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:adeed4a5874b1f0e86817f6100e07d682ee23767d717898d250703913934c0a4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/dalian-station.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

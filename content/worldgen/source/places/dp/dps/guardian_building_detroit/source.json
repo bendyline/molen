@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guardian_building_detroit",
+  "kind": "static-structure",
+  "title": "Guardian Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guardian_building_detroit",
+        "output": "assets/places/dp/dps/guardian_building_detroit/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe54f84e34185603e36145a64e549196643f04e3878f36036afb9c179e517d82"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/guardian-building.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

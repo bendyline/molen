@@ -1,0 +1,198 @@
+{
+  "id": "pavilion_of_prince_teng",
+  "assetId": "molen.worldgen.structure.pavilion_of_prince_teng",
+  "title": "Pavilion of Prince Teng",
+  "category": "pavilion",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 115.87518,
+    "latitude": 28.68443
+  },
+  "visualBrief": "The reconstructed elevated riverside pavilion with red framed galleries, green upturned roofs, stacked central floors, wing courts and grand masonry stair.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the public stair approach. Confirm the central axis, platform elevation and the west edge clearing the riverfront."
+  },
+  "sourceFacts": {
+    "reconstructionYear": 1989,
+    "internalLevels": 9,
+    "architecturalHeightMeters": 57.5,
+    "platformHeightMeters": 12
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://dhq.nc.gov.cn/dhqrmzf/dhfctpk/202010/5de41659934e42f6842c956dfabdbb0c.shtml",
+    "https://commons.wikimedia.org/wiki/Category:Pavilion_of_Prince_Teng",
+    "https://www.xinsijiaocai.com/UploadFile/2012-04/55134d69-a891-487b-b9cf-15e92b8376fc.pdf#page=14",
+    "https://mapcarta.com/W482592826",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      115.87518,
+      28.68443
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/482592826",
+    "sourceDocument": "site-reference.json",
+    "note": "Named main-pavilion footprint at the river is distinct from a similarly named metro station and the way mapped one kilometre south."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wt4/pavilion_of_prince_teng/models/pavilion-of-prince-teng.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "terrace": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "base": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.87
+          },
+          "soffit": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.78
+          },
+          "raised": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.79
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.31
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "riverside-pavilion",
+      "position": [
+        90,
+        53,
+        125
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "terrace-and-upturned-eaves",
+      "position": [
+        29,
+        10,
+        73
+      ],
+      "lookAt": [
+        0,
+        24,
+        4
+      ],
+      "fov": 53
+    },
+    {
+      "name": "roof-tiers",
+      "position": [
+        -76,
+        95,
+        -109
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    98,
+    57.5,
+    79.11555099487305
+  ],
+  "actualBounds": {
+    "min": [
+      -49,
+      0,
+      -28
+    ],
+    "max": [
+      49,
+      57.5,
+      51.11555099487305
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14228,
+    "vertices": 34876,
+    "materials": 6,
+    "bytes": 1429932,
+    "sha256": "sha256:b946a941a25bdcb287968d8f5218c7a3d0138e2b7c5f2b49d49360e802e9f474"
+  }
+}

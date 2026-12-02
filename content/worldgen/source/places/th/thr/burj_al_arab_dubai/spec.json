@@ -1,0 +1,217 @@
+{
+  "id": "burj_al_arab_dubai",
+  "assetId": "molen.worldgen.structure.burj_al_arab_dubai",
+  "title": "Burj Al Arab",
+  "category": "hotel",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 55.18528,
+    "latitude": 25.14139
+  },
+  "visualBrief": "Offshore tapered sail hotel with white fabric atrium membrane, two blue-glazed accommodation flanks, white diagonal bracing, a projecting helipad, rear restaurant and slender mast.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z points approximately seawards, facing the main white sail. Entrance, causeway and helipad plan fit need native verification."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 321,
+    "offshoreMeters": 280,
+    "opened": 1999
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.jumeirah.com/en/article/stories/dubai/the-story-of-an-icon",
+    "https://www.alabbargroup.com/projects/burj-al-arab/",
+    "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+    "https://ourairports.com/airports/AE-0002/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      55.18528,
+      25.14139
+    ],
+    "heading": -2.12,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z points approximately seawards, facing the main white sail. Entrance, causeway and helipad plan fit need native verification. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/thr/burj_al_arab_dubai/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "membrane": {
+        "graph": "membrane",
+        "slot": "wall",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "steel": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.67,
+        "metallic": 0.21
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "blue hotel glazing",
+        "slot": "window",
+        "roughness": 0.24,
+        "metallic": 0.17
+      },
+      "base": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "deck": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.8,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "membrane": {
+            "graph": "membrane",
+            "slot": "wall",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.67,
+            "metallic": 0.21
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue hotel glazing",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.17
+          },
+          "base": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        260,
+        180,
+        445
+      ],
+      "lookAt": [
+        0,
+        155,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -260,
+        198,
+        -415
+      ],
+      "lookAt": [
+        0,
+        155,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        -125,
+        222,
+        -102
+      ],
+      "lookAt": [
+        -2,
+        203,
+        -15
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    88.89122009277344,
+    321,
+    70.4000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -44.44561004638672,
+      0,
+      -42.400001525878906
+    ],
+    "max": [
+      44.44561004638672,
+      321,
+      28
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2768,
+    "vertices": 5336,
+    "materials": 5,
+    "bytes": 228508,
+    "sha256": "sha256:5614d964615c94f9782593d3760fa8adf797238c9317058767ec6e41c8ff7d8b"
+  }
+}

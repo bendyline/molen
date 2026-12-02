@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tangshan_earthquake_memorial_monument",
+  "kind": "static-structure",
+  "title": "Tangshan Earthquake Memorial Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tangshan_earthquake_memorial_monument",
+        "output": "assets/places/wx/wxh/tangshan_earthquake_memorial_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee4a0e8d74297f4e8dd92ed35e3a1486c0dfacdc5da40f9ef4e19bb2e4046269"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/tangshan-earthquake-memorial-monument.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

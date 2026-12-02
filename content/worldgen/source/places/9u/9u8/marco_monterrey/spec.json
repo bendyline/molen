@@ -1,0 +1,258 @@
+{
+  "id": "marco_monterrey",
+  "assetId": "molen.worldgen.structure.marco_monterrey",
+  "title": "Museo de Arte Contemporáneo de Monterrey",
+  "category": "art museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -100.30983,
+    "latitude": 25.66471
+  },
+  "visualBrief": "Ricardo Legorreta 1991 courtyard museum · Colored stucco and concrete gallery masses · Central patio and shaded arcaded approaches",
+  "size": [
+    112.08000183105469,
+    25.049999713897705,
+    98.06000137329102
+  ],
+  "actualBounds": {
+    "min": [
+      -56.08000183105469,
+      -2.6500000953674316,
+      -47.060001373291016
+    ],
+    "max": [
+      56,
+      22.399999618530273,
+      51
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal north toward Zuazua and Jardón public approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Legorreta identifies 1991, its location between Cathedral and Palacio Municipal and a central arcaded patio surrounded by galleries.",
+    "An architectural thesis describes warm rose and terracotta entrances, a reflecting water area and roof-lit gallery volumes."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.legorreta.mx/proyecto-marco-museo-de-arte-contemporaneo",
+    "https://www.marco.org.mx/wp-content/uploads/2021/07/2.-Finalc_PAMM.pdf#page=4",
+    "https://tesiunamdocumentos.dgb.unam.mx/ptb2011/abril/0668716/0668716_A1.pdf#page=51",
+    "https://mapcarta.com/es/W158243505",
+    "https://whc.unesco.org/en/statesparties/MX/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -100.30983,
+      25.66471
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/es/W158243505",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The model occupies only the identified MARCO venue way at the corner of Macroplaza. The signed transform is provisional pending exact native footprint and terrain review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Published main mass position is secure. Overall height, wall openings, exact roof outlines and courtyard proportions are estimated. The public sculptures and art collection are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "entry-and-colored-gallery-walls",
+      "position": [
+        105,
+        66,
+        111
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "open-patio-and-arcades",
+      "position": [
+        14,
+        39,
+        33
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "south-gallery-and-roof",
+      "position": [
+        -100,
+        58,
+        -109
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9u/9u8/marco_monterrey/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "grade": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "stucco": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.79
+      },
+      "cap": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.84
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#5b7475",
+        "name": "Recessed patio glazing",
+        "roughness": 0.46
+      },
+      "water": {
+        "slot": "window",
+        "localRef": "palette:#6f9491",
+        "name": "Courtyard reflecting surface",
+        "roughness": 0.32
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "grade": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.79
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5b7475",
+            "name": "Recessed patio glazing",
+            "roughness": 0.46
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#6f9491",
+            "name": "Courtyard reflecting surface",
+            "roughness": 0.32
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "grade": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.79
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5b7475",
+            "name": "Recessed patio glazing",
+            "roughness": 0.46
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#6f9491",
+            "name": "Courtyard reflecting surface",
+            "roughness": 0.32
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1224,
+    "vertices": 2448,
+    "materials": 6,
+    "bytes": 106400,
+    "sha256": "sha256:43da0b919e4916d726a09b4c1ba58e592afca0c862a80525a0eb0540efd8f3cd"
+  }
+}

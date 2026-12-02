@@ -1,0 +1,186 @@
+{
+  "id": "design_museum_holon",
+  "assetId": "molen.worldgen.structure.design_museum_holon",
+  "title": "Design Museum Holon",
+  "category": "design museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 34.77761,
+    "latitude": 32.01092
+  },
+  "visualBrief": "Six rust-colored ribbons sweep around two offset gallery buildings, widening and dipping above an open courtyard. The pale plinth and entrance slot leave room to read the curves from ground level.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the plaza approach. Draft north heading awaits alignment to the Mediatheque access ramp.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "openedYear": 2010,
+    "exteriorRibbonCount": 6,
+    "architectReportedNetAreaSquareMeters": 3200
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://ronarad.com/projects/design-museum-holon/",
+    "https://www.dmh.org.il/en/about-us/",
+    "https://www.dmh.org.il/en/visitor-information/",
+    "https://www.ssab.com/en/brands-and-products/ssab-cor-ten/in-architecture/design-museum-holon",
+    "https://divisare.com/projects/126581-ron-arad-yael-pincus-takumi-ota-design-museum-holon",
+    "https://whc.unesco.org/en/list/1096/maps/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dil",
+    "https://mapcarta.com/W861124596",
+    "https://www.openstreetmap.org/way/861124596"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      34.77761,
+      32.01092
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/861124596",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W861124596 maps the museum building. The museum documents approach from the Mediatheque parking lot. Its exact frontage and courtyard-to-map alignment remain provisional."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/sv8/design_museum_holon/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.85
+          },
+          "ribbon": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.26
+          },
+          "glazing": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The gallery spans, ribbon paths, and local grades are medium-fi estimates.",
+    "Native orientation, ground contact and neighboring overlaps await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        85,
+        42,
+        98
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -83,
+        45,
+        -98
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        5,
+        8,
+        48
+      ],
+      "lookAt": [
+        0,
+        6,
+        6
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    79.52322387695312,
+    18.344208672642708,
+    51.290000915527344
+  ],
+  "actualBounds": {
+    "min": [
+      -39.749969482421875,
+      -0.20999999344348907,
+      -23.5
+    ],
+    "max": [
+      39.77325439453125,
+      18.13420867919922,
+      27.790000915527344
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3304,
+    "vertices": 6600,
+    "materials": 4,
+    "bytes": 280132,
+    "sha256": "sha256:1846b50da311984dc654c8faa81687060fdc0df58eecd3985de6a3d303c82a40"
+  }
+}

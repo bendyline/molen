@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.centro_de_convencoes_salvador",
+  "kind": "static-structure",
+  "title": "Centro de Convenções Salvador",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.centro_de_convencoes_salvador",
+        "output": "assets/places/7j/7js/centro_de_convencoes_salvador/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97897210a2a4fb0dc8fca229eb3c3ef266e7226744eb7a7b8afab5ed94733865"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

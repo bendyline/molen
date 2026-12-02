@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.djamaa_el_djazair_algiers",
+  "kind": "static-structure",
+  "title": "Djamaa el Djazaïr",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.djamaa_el_djazair_algiers",
+        "output": "assets/places/sn/snd/djamaa_el_djazair_algiers/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:707c89883511a1f7fb71bdfe94ba586018d41e8d902dfc27013136b2e721cd5e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/djamaa-el-djazair.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

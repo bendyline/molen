@@ -1,0 +1,189 @@
+{
+  "id": "urumqi_cultural_center",
+  "assetId": "molen.worldgen.structure.urumqi_cultural_center",
+  "title": "Ürümqi Cultural Center",
+  "category": "culture_center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 87.61807,
+    "latitude": 43.86995
+  },
+  "visualBrief": "Six white petal-shaped cultural buildings frame a slender central tower in a single snow-lotus composition.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the southern campus entrance. Individual building positions require separately retained occupied outlines."
+  },
+  "sourceFacts": {
+    "outerHallCount": 6,
+    "centralTowerCount": 1,
+    "architecturalHeightMeters": 77.7,
+    "grandTheatreHeightMeters": 37.3
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.wlmq.gov.cn/wlmqs/c119052/202410/33d28033567046678f292a13a6368490.shtml",
+    "https://upspr.thupdi.com/project/view?id=2207",
+    "https://www.qhnews.com/newscenter/system/2024/12/16/030320145.shtml",
+    "https://mapcarta.com/W923019377",
+    "https://whc.unesco.org/en/statesparties/cn/",
+    "https://www.xinjiangnet.com.cn/yclm/202603/t20260331_33754952.html",
+    "https://english.ts.cn/system/2023/07/21/036865805.shtml",
+    "https://www.22mcc.com.cn/22yzq/xjgs/banner/202604/t20260410_392469.html"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      87.61807,
+      43.86995
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/923019377",
+    "sourceDocument": "site-reference.json",
+    "note": "Named mapped campus at the civic cluster south of the exhibition center. The registered asset is the ensemble of six independent buildings and a central tower. The campus outline is unsuitable as an occupied building cutout."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tz/tzy/urumqi_cultural_center/models/urumqi-culture-center.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.18
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.67,
+            "metallic": 0.24
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.42
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "six-petal-layout",
+      "position": [
+        253,
+        196,
+        280
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "central-court",
+      "position": [
+        24,
+        10,
+        56
+      ],
+      "lookAt": [
+        0,
+        33,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "petal-roofs",
+      "position": [
+        -198,
+        245,
+        -197
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    413.6060028076172,
+    77.69999694824219,
+    365.8383331298828
+  ],
+  "actualBounds": {
+    "min": [
+      -213.3578643798828,
+      0,
+      -183.5430908203125
+    ],
+    "max": [
+      200.24813842773438,
+      77.69999694824219,
+      182.2952423095703
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 11720,
+    "vertices": 26640,
+    "materials": 5,
+    "bytes": 1102968,
+    "sha256": "sha256:d5803ef118ff082dbdc34171c6a11d1146df851bb892e02525dd471e6f4be674"
+  }
+}

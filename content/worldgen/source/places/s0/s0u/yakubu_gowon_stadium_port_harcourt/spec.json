@@ -1,0 +1,270 @@
+{
+  "id": "yakubu_gowon_stadium_port_harcourt",
+  "assetId": "molen.worldgen.structure.yakubu_gowon_stadium_port_harcourt",
+  "title": "Yakubu Gowon Stadium",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.02192,
+    "latitude": 4.82491
+  },
+  "visualBrief": "Elekahia stadium with an open red-and-blue terraced bowl, covered stand, turf, track and high floodlights.",
+  "size": [
+    237.44000244140625,
+    36.56000077724457,
+    149.7300033569336
+  ],
+  "actualBounds": {
+    "min": [
+      -118.72000122070312,
+      -0.36000001430511475,
+      -71.43000030517578
+    ],
+    "max": [
+      118.72000122070312,
+      36.20000076293945,
+      78.30000305175781
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X follows the pitch length and +Z points toward the covered stand",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The Nigerian league’s pitch inventory names Liberation Stadium in Port Harcourt. The named mapped stadium bowl records its current Yakubu Gowon identity.",
+    "Exterior and stadium-edge photography document red and blue seating areas, high floodlights, an open track and a prominent covered grandstand."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://npfl.ng/images/circular/Table_of_Approved_Pitches.pdf#page=1",
+    "https://hotels.ng/places/rivers/1174-yakubu-gowon-stadium",
+    "https://mapcarta.com/W178248319",
+    "https://mapcarta.com/W178248417"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      7.02192,
+      4.82491
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W178248319",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named way 178248319 identifies the stadium bowl and is separate from the differently named surrounding sports facility. The drafted pitch axis and signed grandstand side are approximate. Ground and overlap review remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The rendering reconstructs the visible bowl and spectator stand. Stadium geometry, pitch material, mast height and exact orientation are photo-scaled. The outer sports tract and auxiliary buildings are separate."
+  ],
+  "qaCameras": [
+    {
+      "name": "outer-bowl-and-blue-red-seats",
+      "position": [
+        174,
+        130,
+        -191
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "grandstand-and-track",
+      "position": [
+        28,
+        24,
+        -72
+      ],
+      "lookAt": [
+        0,
+        9,
+        35
+      ],
+      "fov": 55
+    },
+    {
+      "name": "covered-end-and-floodlights",
+      "position": [
+        -153,
+        93,
+        174
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s0/s0u/yakubu_gowon_stadium_port_harcourt/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89
+      },
+      "seats": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82
+      },
+      "canopy": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.78
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71
+      },
+      "pitch": {
+        "slot": "foundation",
+        "localRef": "palette:#74865c",
+        "name": "Playing surface and markings",
+        "roughness": 0.94
+      },
+      "track": {
+        "slot": "foundation",
+        "localRef": "palette:#9e6b58",
+        "name": "Running track and lane paint",
+        "roughness": 0.89
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#4b625e",
+        "name": "Press and seating space glazing",
+        "roughness": 0.42
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "pitch": {
+            "slot": "foundation",
+            "localRef": "palette:#74865c",
+            "name": "Playing surface and markings",
+            "roughness": 0.94
+          },
+          "track": {
+            "slot": "foundation",
+            "localRef": "palette:#9e6b58",
+            "name": "Running track and lane paint",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4b625e",
+            "name": "Press and seating space glazing",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "pitch": {
+            "slot": "foundation",
+            "localRef": "palette:#74865c",
+            "name": "Playing surface and markings",
+            "roughness": 0.94
+          },
+          "track": {
+            "slot": "foundation",
+            "localRef": "palette:#9e6b58",
+            "name": "Running track and lane paint",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4b625e",
+            "name": "Press and seating space glazing",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5708,
+    "vertices": 11664,
+    "materials": 6,
+    "bytes": 491952,
+    "sha256": "sha256:8b898f468c7eee28e3b49a70af9cb33c289bc5f2ccdd009374de9d6d38d14f09"
+  }
+}

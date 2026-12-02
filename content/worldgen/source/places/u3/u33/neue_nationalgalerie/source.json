@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.neue_nationalgalerie",
+  "kind": "static-structure",
+  "title": "Neue Nationalgalerie",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.neue_nationalgalerie",
+        "output": "assets/places/u3/u33/neue_nationalgalerie/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8cec487b2a5ac7aa6be7bbb4a8586e1658cee13b9cd117fca49e25a6af0bcb66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/nationalgalerie.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "preview.png",
+      "import-report.json",
+      "draft-placement-evidence.json"
+    ]
+  }
+}

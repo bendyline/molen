@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.deekshabhoomi_stupa_nagpur",
+  "kind": "static-structure",
+  "title": "Deekshabhoomi Stupa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.deekshabhoomi_stupa_nagpur",
+        "output": "assets/places/tg/tgb/deekshabhoomi_stupa_nagpur/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ae1e95eba90f27094228757e3f89570bf19696ae896a26de3e152641a1b42c0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

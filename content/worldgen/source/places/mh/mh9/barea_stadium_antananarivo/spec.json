@@ -1,0 +1,231 @@
+{
+  "id": "barea_stadium_antananarivo",
+  "assetId": "molen.worldgen.structure.barea_stadium_antananarivo",
+  "title": "Kianja Barea Mahamasina",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 47.525884916,
+    "latitude": -18.9193982991
+  },
+  "visualBrief": "Open athletics bowl with green and red stands around a rust-red running track and grass pitch. Angular white perforated envelope, taller covered main grandstand and four floodlight masts.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the main northwestern stand, along the normal of the measured chord between its two outer end corners.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "openingOfCurrentProjectYear": 2021,
+    "constructor": "China State Construction Engineering Corporation",
+    "publishedSeats": 40000,
+    "publishedProjectAreaSquareMeters": 130000,
+    "osmStadiumRelation": 16814959,
+    "reportedRelationPerimeterMeters": 923,
+    "osmWay": 1230598101,
+    "outerMembers": [
+      1230598101,
+      1230598103
+    ],
+    "mappedWidthMeters": 252.42,
+    "mappedDepthMeters": 232.72
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://english.cscec.com/CompanyNews/CorporateNews/202109/3399858.html",
+    "https://www.openstreetmap.org/relation/16814959",
+    "https://whc.unesco.org/en/statesparties/mg",
+    "https://english.cscec.com/CompanyNews/CorporateNews/202507/3882364.html",
+    "https://www.presidence.gov.mg/velirano-13-le-sport-une-fierte-nationale/stade-barea-antananarivo-region-analamanga.html",
+    "https://whc.unesco.org/en/tentativelists/6078",
+    "https://www.openstreetmap.org/way/1230598103"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      47.525884916,
+      -18.9193982991
+    ],
+    "heading": 4.0840448067370065,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/relation/16814959",
+    "terrainReference": {
+      "anchor": [
+        47.525884916,
+        -18.9193982991
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "The 37 unique nodes of R16814959 outer ways W1230598101 and W1230598103 were retained and projected. Center derives from the rotated bounding envelope. The northwestern stand direction uses the mapped outer stand end corners. Local shell geometry follows the mapped perimeter; ground datum and approach contact remain pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/mh/mh9/barea_stadium_antananarivo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "shell": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "skin": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.69,
+            "metallic": 0.23
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.73,
+            "metallic": 0.27
+          },
+          "track": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "turf": {
+            "localRef": "palette:#ffffff",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "seats": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.77,
+            "metallic": 0
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.49,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Stadium bowl, roof, façade and four floodlight silhouettes. Training grounds and plaza are excluded. The model is based on the completed 2021 project."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        207,
+        158,
+        244
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        26,
+        322
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -192,
+        112,
+        -222
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        24,
+        419,
+        29
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    256.09825897216797,
+    44.5,
+    236.24726104736328
+  ],
+  "actualBounds": {
+    "min": [
+      -127.63175201416016,
+      0,
+      -118.03201293945312
+    ],
+    "max": [
+      128.4665069580078,
+      44.5,
+      118.21524810791016
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4338,
+    "vertices": 8872,
+    "materials": 6,
+    "bytes": 375060,
+    "sha256": "sha256:2e95654ae1d19b3969bbecf2306fec57e6339b7227e9981292d927a56b4a21e8"
+  }
+}

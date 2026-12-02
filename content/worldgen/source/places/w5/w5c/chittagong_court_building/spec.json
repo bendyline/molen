@@ -1,0 +1,199 @@
+{
+  "id": "chittagong_court_building",
+  "assetId": "molen.worldgen.structure.chittagong_court_building",
+  "title": "Chittagong Court Building",
+  "category": "courthouse",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 91.83461,
+    "latitude": 22.33483
+  },
+  "visualBrief": "A long red brick courthouse with layered arched verandas, a central southern pavilion, domed square towers, and a laterally extended east wing.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X faces east along the principal range. Local +Z faces the southern facade. The main pedestrian entrance is on the east.",
+    "origin": "Local Y 0 is an estimated southern forecourt level. Northern down-slope lower storey is interpreted below that level."
+  },
+  "sourceFacts": {
+    "constructionYears": [
+      1892,
+      1898
+    ],
+    "style": "Indo-British with Mughal and European features",
+    "mainRangeStories": 2,
+    "northEndStories": 3
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://en.banglapedia.org/index.php/Chittagong_Court_Building",
+    "https://www.bip.org.bd/admin/uploads/bip-publication/publication-12/paper/20141118151352.pdf#page=6",
+    "https://www.thedailystar.net/news/bangladesh/news/ctg-admin-lawyers-face-over-parir-pahar-2179156",
+    "https://mapcarta.com/N1329024520",
+    "https://whc.unesco.org/en/statesparties/bd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      91.83461,
+      22.33483
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/1329024520",
+    "sourceDocument": "site-reference.json",
+    "note": "The courthouse node identifies Fairy Hill. Banglapedia independently establishes the east-west range, east entrance, return wings and extra lower storey on the north end. The node is an identity point. Precisely locate the main range center, north grade drop and Court Road contact before activation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w5/w5c/chittagong_court_building/models/fairy-hill-court.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "band": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "void": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The asset includes the recognizable historic courthouse exterior and return wings. Site landscape, street, retaining walls and later court annexes are separate.",
+    "The extent, facade bay intervals and lower grade offset are estimates. The depression is documented, without an as-built elevation."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-courtyard",
+      "position": [
+        47,
+        26,
+        103
+      ],
+      "lookAt": [
+        0,
+        9,
+        1
+      ],
+      "fov": 54
+    },
+    {
+      "name": "east-pedestrian-entry",
+      "position": [
+        102,
+        16,
+        0
+      ],
+      "lookAt": [
+        45,
+        7,
+        -3
+      ],
+      "fov": 58
+    },
+    {
+      "name": "terrace-and-return-wings",
+      "position": [
+        -72,
+        82,
+        -72
+      ],
+      "lookAt": [
+        0,
+        6,
+        -7
+      ],
+      "fov": 56
+    },
+    {
+      "name": "southern-domes-and-arches",
+      "position": [
+        -19,
+        8,
+        37
+      ],
+      "lookAt": [
+        0,
+        8,
+        9
+      ],
+      "fov": 65
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    110.5,
+    24.040000677108765,
+    54.59000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -55.400001525878906,
+      -2.430000066757202,
+      -33.86000061035156
+    ],
+    "max": [
+      55.099998474121094,
+      21.610000610351562,
+      20.729999542236328
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4440,
+    "vertices": 9348,
+    "materials": 5,
+    "bytes": 393076,
+    "sha256": "sha256:37aed2be3f1b1fbb63812e7134746f373adad038380894e16e57a88daefd9ea4"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yunnan_provincial_museum",
+  "kind": "static-structure",
+  "title": "Yunnan Provincial Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yunnan_provincial_museum",
+        "output": "assets/places/wk/wk3/yunnan_provincial_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2d7b2daad35f2bcc625cd847272f54a7c28d86771a25cfe06d70be5fdde25b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/yunnan-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dakar_cathedral",
+  "kind": "static-structure",
+  "title": "Cathédrale du Souvenir Africain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dakar_cathedral",
+        "output": "assets/places/ed/ede/dakar_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fdddabe763c016fd1ee7557dae407f2b824feca61baadfae35519ce132c5f16d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/dakar-cathedral.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "guangxi_culture_arts_center",
+  "assetId": "molen.worldgen.structure.guangxi_culture_arts_center",
+  "title": "Guangxi Culture and Arts Center",
+  "category": "arts_center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 108.36585,
+    "latitude": 22.78027
+  },
+  "visualBrief": "Three karst-like performing halls under an open, white folded aluminum slatted canopy above a shared stone plinth.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the nominal public southern arrival. Confirm waterfront, entry stairs and open roof connections."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 50.75,
+    "roofLengthMeters": 214,
+    "roofWidthMeters": 206,
+    "hallCount": 3
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.gmp.de/en/projects/3231/guangxi-culture-arts-center",
+    "https://www.archdaily.com/901449/guangxi-culture-and-art-center-gmp-architects",
+    "https://cdn.archilovers.com/projects/3740f909-f7fd-4434-aa7a-ae3852d17c5c.pdf#page=2",
+    "https://mapcarta.com/W819620330",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      108.36585,
+      22.78027
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/819620330",
+    "sourceDocument": "site-reference.json",
+    "note": "The named art center polygon on the Yong River identifies all three halls as one built ensemble. The current source covers the public plinth, individual halls and common roof only."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wk/wkj/guangxi_culture_arts_center/models/guangxi-arts.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "slats": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68,
+            "metallic": 0.22
+          },
+          "strut": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.17
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.2
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "karst-roof",
+      "position": [
+        158,
+        78,
+        190
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "slatted-entrance",
+      "position": [
+        52,
+        11,
+        105
+      ],
+      "lookAt": [
+        0,
+        20,
+        13
+      ],
+      "fov": 53
+    },
+    {
+      "name": "joined-roof-and-halls",
+      "position": [
+        -126,
+        109,
+        -147
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    216,
+    50.75,
+    205.98452758789062
+  ],
+  "actualBounds": {
+    "min": [
+      -108,
+      0,
+      -102.98452758789062
+    ],
+    "max": [
+      108,
+      50.75,
+      103
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5778,
+    "vertices": 16128,
+    "materials": 5,
+    "bytes": 653176,
+    "sha256": "sha256:c29d5b0842b6dadbc464c05f0f8dfd77cb500db3d94b65dd36fbfe34e2fbc5bc"
+  }
+}

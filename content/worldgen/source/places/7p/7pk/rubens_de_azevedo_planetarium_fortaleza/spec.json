@@ -1,0 +1,234 @@
+{
+  "id": "rubens_de_azevedo_planetarium_fortaleza",
+  "assetId": "molen.worldgen.structure.rubens_de_azevedo_planetarium_fortaleza",
+  "title": "Planetário Rubens de Azevedo",
+  "category": "planetarium pavilion",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -38.52024,
+    "latitude": -3.72153
+  },
+  "visualBrief": "A pale, faceted hemispherical dome sits on a round pavilion above a column-supported checkered terrace linked by a blue-railed access bridge.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The named planetarium node identifies the individual pavilion. The circular volume is axial only at its steps and approach bridge. Local positive Z faces the public checkered deck provisionally. Native review requires the immediate elevated plaza and grade."
+  },
+  "sourceFacts": {
+    "publishedInteriorDomeDiameterMeters": 10.5,
+    "publicOpening": 1999
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://dragaodomar.org.br/historico/",
+    "https://planetarios.org.br/planetarios/planetario-rubens-de-azevedo/",
+    "https://mapcarta.com/N11014315906",
+    "https://commons.wikimedia.org/wiki/File:Planet%C3%A1rio_Rubens_de_Azevedo_03.jpg",
+    "https://mais.opovo.com.br/reportagens-especiais/raio-x-espacos-culturais-fortaleza/2023/08/28/o-entorno-o-eterno-dilema-do-dragao-do-mar.html"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -38.52024,
+      -3.72153
+    ],
+    "heading": -1.4,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N11014315906",
+    "sourceDocument": "site-reference.json",
+    "note": "The named planetarium node identifies the individual pavilion. The circular volume is axial only at its steps and approach bridge. Local positive Z faces the public checkered deck provisionally. Native review requires the immediate elevated plaza and grade. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7p/7pk/rubens_de_azevedo_planetarium_fortaleza/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "panel": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "roof",
+        "roughness": 0.59,
+        "metallic": 0.33
+      },
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "rail": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.7,
+        "metallic": 0.17
+      },
+      "wood": {
+        "graph": "wood_plain",
+        "slot": "wall",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "warm dark entry glazing",
+        "slot": "window",
+        "roughness": 0.44,
+        "metallic": 0.08
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "panel": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "roof",
+            "roughness": 0.59,
+            "metallic": 0.33
+          },
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "rail": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0.17
+          },
+          "wood": {
+            "graph": "wood_plain",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "warm dark entry glazing",
+            "slot": "window",
+            "roughness": 0.44,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        31,
+        21,
+        37
+      ],
+      "lookAt": [
+        0,
+        4.9,
+        1.6
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -33,
+        23,
+        -35
+      ],
+      "lookAt": [
+        0,
+        4.9,
+        1.6
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        13,
+        5.2,
+        22
+      ],
+      "lookAt": [
+        1,
+        5.8,
+        1.9
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    25.600000381469727,
+    13.800000190734863,
+    28.829999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -12.800000190734863,
+      0,
+      -11.149999618530273
+    ],
+    "max": [
+      12.800000190734863,
+      13.800000190734863,
+      17.68000030517578
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2226,
+    "vertices": 5178,
+    "materials": 6,
+    "bytes": 216860,
+    "sha256": "sha256:e071e5336486da3bf3ef2d11cec025cfa8c55d2a61ffd7d9962d6d0bc038b8eb"
+  }
+}

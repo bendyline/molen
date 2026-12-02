@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jami_ul_alfar_mosque_colombo",
+  "kind": "static-structure",
+  "title": "Jami Ul-Alfar Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jami_ul_alfar_mosque_colombo",
+        "output": "assets/places/tc/tc0/jami_ul_alfar_mosque_colombo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a96f81a400e86a861c7fbaa0aa7bfd37f4842258002f466a3836fa20b17d2e25"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/striped-brick-and-pomegranates.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

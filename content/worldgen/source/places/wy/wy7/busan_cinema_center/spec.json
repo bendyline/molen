@@ -1,0 +1,243 @@
+{
+  "id": "busan_cinema_center",
+  "assetId": "molen.worldgen.structure.busan_cinema_center",
+  "title": "Busan Cinema Center",
+  "category": "performing-arts-center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 129.1272,
+    "latitude": 35.1712
+  },
+  "visualBrief": "Asymmetric steel flying roof with a hollow double-cone support, filament underside, smaller outdoor cinema canopy and angular Cine Mountain theater.",
+  "size": [
+    129.33406829833984,
+    36.49999922513962,
+    145.29000091552734
+  ],
+  "actualBounds": {
+    "min": [
+      -68.17926025390625,
+      -0.699999988079071,
+      -77
+    ],
+    "max": [
+      61.154808044433594,
+      35.79999923706055,
+      68.29000091552734
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward BIFF Hill and the public court",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Coop Himmelb(l)au identifies an 85-m column-free cantilever, two independent LED roofs and the steel lattice Double Cone as the only vertical support of the large roof.",
+    "The municipal venue record identifies Cine Mountain, BIFF Hill and the Double Cone, and gives the operating address. The roughly 60 × 120 m roof profile follows the published project description.",
+    "Cinemountain is mapped just north of the architecture project location, while BIFF Hall is independently mapped southeast of it."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://coop-himmelblau.at/projects/busan-cinema-center-busan-international-film-festival/",
+    "https://www.archdaily.com/347512/busan-cinema-center-coop-himmelblau",
+    "https://www.busan.go.kr/eng/bsfacility01/795651",
+    "https://www.architravel.com/project/busan-cinema-center/",
+    "https://mapcarta.com/W569696778",
+    "https://mapcarta.com/N5478364332"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      129.1272,
+      35.1712
+    ],
+    "heading": 0.17453292519943295,
+    "groundModelY": 0,
+    "source": "https://www.architravel.com/project/busan-cinema-center/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The project locator and mapped theater names establish this site. The global venue point does not independently resolve the exact two roof polygons or Double Cone grade. Local footprint and terrain review are pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior schematic follows project drawings and photography. Roof contours, height and auditorium seating are approximate; complex mechanical assemblies and animated media are excluded.",
+    "The draft anchor and relative placement of court and theater carry positional uncertainty."
+  ],
+  "qaCameras": [
+    {
+      "name": "flying-roof-and-double-cone",
+      "position": [
+        135,
+        90,
+        156
+      ],
+      "lookAt": [
+        5,
+        12,
+        -12
+      ],
+      "fov": 54
+    },
+    {
+      "name": "cone-and-urban-foyer",
+      "position": [
+        -51,
+        15,
+        22
+      ],
+      "lookAt": [
+        -23,
+        13,
+        -4
+      ],
+      "fov": 65
+    },
+    {
+      "name": "two-roofs-and-hill",
+      "position": [
+        -96,
+        143,
+        -167
+      ],
+      "lookAt": [
+        0,
+        13,
+        -5
+      ],
+      "fov": 54
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wy/wy7/busan_cinema_center/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.67
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#466371",
+        "name": "Cine Mountain glazing",
+        "roughness": 0.45
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.67
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#466371",
+            "name": "Cine Mountain glazing",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.67
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#466371",
+            "name": "Cine Mountain glazing",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6200,
+    "vertices": 13790,
+    "materials": 5,
+    "bytes": 574100,
+    "sha256": "sha256:41dfcb103152b8e9c9f3882f8ce9b4d17296ccd53772de126c42bf58707c64b3"
+  }
+}

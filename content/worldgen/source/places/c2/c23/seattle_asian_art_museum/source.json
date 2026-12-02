@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.seattle_asian_art_museum",
+  "kind": "static-structure",
+  "title": "Seattle Asian Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.seattle_asian_art_museum",
+        "output": "assets/places/c2/c23/seattle_asian_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e8b97c5f7d13d8e768239737ad09961cae7b9afb8e178d8585445e0a79a5f33e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/art-moderne-and-park-gallery.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

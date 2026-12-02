@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jamiatul_falah_mosque_chattogram",
+  "kind": "static-structure",
+  "title": "Jamiatul Falah Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jamiatul_falah_mosque_chattogram",
+        "output": "assets/places/w5/w5c/jamiatul_falah_mosque_chattogram/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4690acccfdc3079701aa7521c5d3ba3624f623e58be571ceb1ed1972d2545310"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/jamiatul-falah.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

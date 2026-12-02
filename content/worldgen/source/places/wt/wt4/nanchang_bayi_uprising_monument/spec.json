@@ -1,0 +1,185 @@
+{
+  "id": "nanchang_bayi_uprising_monument",
+  "assetId": "molen.worldgen.structure.nanchang_bayi_uprising_monument",
+  "title": "Monument to the August 1st Nanchang Uprising",
+  "category": "monument",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 115.8997389,
+    "latitude": 28.6760111
+  },
+  "visualBrief": "A granite memorial with splayed side walls and a tall stepped central shaft capped by an angular stone flag relief.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z presents the broad public steps and shaft front. Confirm approach azimuth and platform edge grades against the actual square."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 53.6,
+    "dedicated": 1979
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://xhq.nc.gov.cn/xhqrmzf/bsxx/202208/1c1f22e119294d57b3013d03e3ac99fb.shtml",
+    "https://commons.wikimedia.org/wiki/Category:Monument_to_the_August_1st_Nanchang_Uprising",
+    "https://www.wikidata.org/wiki/Q130222450",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      115.8997389,
+      28.6760111
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q130222450",
+    "sourceDocument": "site-reference.json",
+    "note": "Published WGS84 point identifies the monument at the south side of Bayi Square. It is a separate site from the historical uprising museum and the provincial art gallery."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wt4/nanchang_bayi_uprising_monument/models/nanchang-bayi-monument.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "shaft": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "terrace": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "relief": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.91
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "band": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.8
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "bayi-shaft-and-flag",
+      "position": [
+        56,
+        27,
+        88
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "memorial-terrace",
+      "position": [
+        20,
+        9,
+        44
+      ],
+      "lookAt": [
+        0,
+        19,
+        8
+      ],
+      "fov": 53
+    },
+    {
+      "name": "relief-and-terrace",
+      "position": [
+        -45,
+        59,
+        -76
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    46,
+    53.599998474121094,
+    44
+  ],
+  "actualBounds": {
+    "min": [
+      -23,
+      0,
+      -21
+    ],
+    "max": [
+      23,
+      53.599998474121094,
+      23
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 610,
+    "vertices": 1344,
+    "materials": 5,
+    "bytes": 59016,
+    "sha256": "sha256:e8f37271baa6a1152e761406259d6d07ddbfefd73cfc44bde7b1a8e64fd7d907"
+  }
+}

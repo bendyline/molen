@@ -1,0 +1,183 @@
+{
+  "id": "dalian_shell_museum",
+  "assetId": "molen.worldgen.structure.dalian_shell_museum",
+  "title": "Dalian Shell Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.58506,
+    "latitude": 38.8772
+  },
+  "visualBrief": "Two layered, sweeping metallic shell roofs curl around a blue-glazed waterfront museum, with a recessed public entrance.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the public arrival and water in the proposal. Distinguish the glazed and semi-closed edges during native review."
+  },
+  "sourceFacts": {
+    "storiesAboveGround": 4
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://shellmuseum.cn/col.jsp?id=104",
+    "https://www.archdaily.com/55139/dalian-shell-museum-the-design-institute-of-civil-engineering-architecture-of-dut",
+    "https://wcp.hunterdouglas.asia/project/dalian-shell-museum",
+    "https://mapcarta.com/W232559525",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.58506,
+      38.8772
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/232559525",
+    "sourceDocument": "site-reference.json",
+    "note": "The named Dalian Shell Museum way identifies the new purpose-built structure at Xinghai Square, distinct from the old castle location and next-door fossil museum."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwy/dalian_shell_museum/models/dalian-shell.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "steel": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.67,
+            "metallic": 0.27
+          },
+          "fiber": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.14
+          },
+          "site": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.21
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "swept-shells",
+      "position": [
+        88,
+        47,
+        116
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "glazed-entrance",
+      "position": [
+        22,
+        9,
+        50
+      ],
+      "lookAt": [
+        0,
+        10,
+        11
+      ],
+      "fov": 53
+    },
+    {
+      "name": "overlapping-metal-roofs",
+      "position": [
+        -69,
+        79,
+        -93
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    106,
+    28.152816772460938,
+    77.32625579833984
+  ],
+  "actualBounds": {
+    "min": [
+      -53,
+      0,
+      -36
+    ],
+    "max": [
+      53,
+      28.152816772460938,
+      41.326255798339844
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9506,
+    "vertices": 22640,
+    "materials": 5,
+    "bytes": 932344,
+    "sha256": "sha256:a3e95b8ba3623e927d58833354ff0335bab65ead9e46e9e265e670ab5d9bc8d8"
+  }
+}

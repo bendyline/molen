@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aden_adde_international_terminal",
+  "kind": "static-structure",
+  "title": "Aden Adde International Terminal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aden_adde_international_terminal",
+        "output": "assets/places/t0/t02/aden_adde_international_terminal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a2b2ad59a08b2b8e6e6a5c671d81556bf034de8c43281d364e34eeb22511728"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

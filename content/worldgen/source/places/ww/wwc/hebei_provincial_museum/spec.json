@@ -1,0 +1,190 @@
+{
+  "id": "hebei_provincial_museum",
+  "assetId": "molen.worldgen.structure.hebei_provincial_museum",
+  "title": "Hebei Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.5167,
+    "latitude": 38.04
+  },
+  "visualBrief": "A broad pale stone main museum with a monumental full-height colonnade, axial stair and raised central glazed roof.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the photographed main public stair. Check the exact museum axes and main-court relationships against current map vectors."
+  },
+  "sourceFacts": {
+    "modelScope": "main provincial museum building and its attached roof masses"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://english.visitbeijing.com.cn/article/49OTT1I71KC",
+    "https://www.sohu.com/a/779830154_121106842",
+    "https://www.bw10000.com/topic/236/details",
+    "https://mapcarta.com/W802539004",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.5167,
+      38.04
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/802539004",
+    "sourceDocument": "site-reference.json",
+    "note": "The named main museum campus way identifies the Hebei Museum. The expo center and separate Shijiazhuang City Museum are distinct sites."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwc/hebei_provincial_museum/models/hebei-provincial-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "walls": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "column": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.88
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "stone-colonnade",
+      "position": [
+        125,
+        43,
+        165
+      ],
+      "lookAt": [
+        0,
+        13,
+        10
+      ],
+      "fov": 47
+    },
+    {
+      "name": "entry-and-roof-crest",
+      "position": [
+        43,
+        13,
+        88
+      ],
+      "lookAt": [
+        0,
+        17,
+        8
+      ],
+      "fov": 55
+    },
+    {
+      "name": "main-roof-and-courts",
+      "position": [
+        -112,
+        111,
+        -139
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    172,
+    36.68000030517578,
+    107.72999954223633
+  ],
+  "actualBounds": {
+    "min": [
+      -86,
+      0,
+      -67
+    ],
+    "max": [
+      86,
+      36.68000030517578,
+      40.72999954223633
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4856,
+    "vertices": 9670,
+    "materials": 6,
+    "bytes": 410056,
+    "sha256": "sha256:630fcccef4c836fd79a9417413f3b318e19fe9c76b921f0bfdf1b0072050d068"
+  }
+}

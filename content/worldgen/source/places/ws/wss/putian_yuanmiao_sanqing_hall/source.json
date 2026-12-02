@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.putian_yuanmiao_sanqing_hall",
+  "kind": "static-structure",
+  "title": "Yuanmiao Temple Sanqing Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.putian_yuanmiao_sanqing_hall",
+        "output": "assets/places/ws/wss/putian_yuanmiao_sanqing_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a27bbe814ee29b5e173c6edee9ca412d2e68ed443cba6d20e682354b6752cf89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/putian-yuanmiao-sanqing-hall.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dragon_tower_harbin",
+  "kind": "static-structure",
+  "title": "Dragon Tower, Harbin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dragon_tower_harbin",
+        "output": "assets/places/yb/yb4/dragon_tower_harbin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:230ace628dab6add9cea7b2a02781facd3a8174bccfa01d1306e085432bfa46f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/dragon-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

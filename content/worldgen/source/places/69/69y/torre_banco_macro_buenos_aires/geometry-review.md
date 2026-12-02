@@ -1,22 +1,17 @@
 # Torre Banco Macro geometry review
 
-The overall cameras show the inward curve and taper from both sides. The upper camera resolves the swept white crown. The low camera checks the curved lobby canopy. The skyline keeps the crown and the rounded glass outline.
-
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometry shading. Molen browser lighting and native Earth grade remain pending.
+The fitted model follows the complete retained OSM building shell and preserves the tapered glass elevations, swept white crown and west-southwest arrival canopy. The apron was shortened after checking the nearby service drive.
 
 | Check | Evidence |
 | --- | --- |
-| Source master | 7,740 triangles. Byte-exact regeneration passed. `sha256:9088075abdfe9870bbf442de316dab560a6427e76c0c161238e5715d09222546`. |
-| Imported model | Molen hash verification passed. `sha256:c58771fd9ef0250d6ad8e6785b08251750e2fb92407c73cb27e16df44031d781`. |
-| Skyline | 862 triangles. File hash and budget verified. `sha256:899bf91ee657df8b65b8f6cedc08617750bbc9b8ba7bf5f4fee081e3e3d516a0`. |
-| District | 3,080 triangles. File hash and budget verified. `sha256:61181f9da0c3291433f82509db0a4fd73acceb4f6ab00e9d9ed3c14ed0562247`. |
-| Street | 7,740 triangles. File hash and budget verified. `sha256:fe56a5f25726e1bf7388b9408ca2e5d8f573284998bc10232b351db386b5f9b0`. |
-| Closeup | 7,740 triangles. File hash and budget verified. `sha256:fe56a5f25726e1bf7388b9408ca2e5d8f573284998bc10232b351db386b5f9b0`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:ab676fe3e86c602998a55a782dd6e62962adf7b01ce06ccd377ae63c7b2cc57c`. |
+| Source master | 7,752 triangles. Deterministic regeneration verified. `sha256:c1ef3488a3b5373208f382e39eed22d7dbe5114d7500ad3f542b8aa96a2b737b`. |
+| Imported model | Imported bytes verified. `sha256:372389b7fc94a8be1e7f601512170c228b90a1fca02f451011844e916ddb5622`. |
+| skyline | 874 triangles. `sha256:cfe88b74d3b33f087cfd1463f0af0602001bd69174595ec9c6f2b7c9120b2383`. |
+| district | 3,092 triangles. `sha256:b458ed98cd8693f8c7c6f3d789148310ff43907846ebe11bcb4dc67782e4b4aa`. |
+| street | 7,752 triangles. `sha256:876266251f43278b3434b973894e2184f74caeadd255f5391d99b2218e67ad52`. |
+| closeup | 7,752 triangles. `sha256:876266251f43278b3434b973894e2184f74caeadd255f5391d99b2218e67ad52`. |
+| [Preview](preview.png) | Current geometry render. `sha256:7040f11fe429ea85b63c0fa1566a458bbd227f49b082da6f273eba49c12e59e1`. |
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+Four World Explorer views confirmed the signed orientation, occupied shell, local foundation contact and clearances around the arrival canopy. The closest mapped building lies 17.856 m from the tower shell and the apron clears the nearest service-drive centerline by 5.272 m. The retained terrain and mapped context support the exterior Earth preview. Surveyed lobby threshold levels and the full Eduardo Madero frontage remain outside the verification coverage.
 
-The named OpenStreetMap building way gives the point. The architect’s interview identifies the flattened city-facing elevation and clear approach from Alem and Plaza San Martín. The slight rotations of the entry, rounded tower footprint and ground fit still need native verification.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+[Native placement review](native-placement-review.json)

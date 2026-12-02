@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilique_sainte_anne_du_congo",
+  "kind": "static-structure",
+  "title": "Basilique Sainte-Anne-du-Congo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilique_sainte_anne_du_congo",
+        "output": "assets/places/kr/kr4/basilique_sainte_anne_du_congo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df64a7e497c33bc0483bb06c3d047cc9e1a809584df8fe6e0c5326bfc04ea359"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/basilique-sainte-anne-du-congo.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

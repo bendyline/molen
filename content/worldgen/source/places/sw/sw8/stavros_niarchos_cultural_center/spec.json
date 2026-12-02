@@ -1,0 +1,188 @@
+{
+  "id": "stavros_niarchos_cultural_center",
+  "assetId": "molen.worldgen.structure.stavros_niarchos_cultural_center",
+  "title": "Stavros Niarchos Foundation Cultural Center",
+  "category": "cultural center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.692038,
+    "latitude": 37.939835
+  },
+  "visualBrief": "A floating solar canopy crowns the opera and library at the head of a sloping park. Transparent galleries and slim columns frame the esplanade and Agora.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the principal visible arrival elevation. Confirm WGS84 bearing, mapped footprint and terrain before activation."
+  },
+  "sourceFacts": {
+    "canopyWidthMeters": 100,
+    "canopyLengthMeters": 100,
+    "canopySupports": 30,
+    "parkSlopeRunPerRise": 20
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://fondazionerenzopiano.org/en/project/stavros-niarchos-foundation-cultural-center/",
+    "https://www.snf.org/en/news-stories/news/announcements/construction-of-the-snfcc-energy-canopy-has-been-completed/",
+    "https://snfcc.snfccmedia.com/wp-container-prd/2026/05/SNFCC-Map-Info-EN.pdf#page=1",
+    "https://www.latlong.net/place/stavros-niarchos-foundation-cultural-center-greece-33652.html",
+    "https://whc.unesco.org/en/list/404/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      23.692038,
+      37.939835
+    ],
+    "heading": 2.52,
+    "groundModelY": 0,
+    "source": "https://www.latlong.net/place/stavros-niarchos-foundation-cultural-center-greece-33652.html",
+    "sourceDocument": "site-reference.json",
+    "note": "Published Kallithea complex point. Only the opera/library exterior, canopy, and immediate roof-garden ramp are in this reconstruction. Register both wing envelopes to the Agora and check the grade along the real canal-side approach."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sw/sw8/stavros_niarchos_cultural_center/models/stavros-niarchos-cultural-center.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          },
+          "lawn": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "esplanade-and-canopy",
+      "position": [
+        151,
+        76,
+        202
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "slim-columns-and-terrace",
+      "position": [
+        68,
+        27,
+        141
+      ],
+      "lookAt": [
+        -12,
+        26,
+        10
+      ],
+      "fov": 52
+    },
+    {
+      "name": "roof-garden",
+      "position": [
+        125,
+        106,
+        -184
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    182.72000122070312,
+    45.663639068603516,
+    230
+  ],
+  "actualBounds": {
+    "min": [
+      -90,
+      0,
+      -179
+    ],
+    "max": [
+      92.72000122070312,
+      45.663639068603516,
+      51
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2138,
+    "vertices": 5052,
+    "materials": 6,
+    "bytes": 211096,
+    "sha256": "sha256:d5ee3d75cab885a226c67b0eea010b215a1505288e7819eb1249ded7b06bfe07"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "id": "national_heroes_stadium_lusaka",
+  "assetId": "molen.worldgen.structure.national_heroes_stadium_lusaka",
+  "title": "National Heroes Stadium",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.27267,
+    "latitude": -15.36956
+  },
+  "visualBrief": "Oval bowl, white-and-gold wave canopy and orange portals over concrete galleries. A blue track and contrasting red and blue stands remain visible through the open roof.",
+  "size": [
+    244,
+    38.85000151395798,
+    280
+  ],
+  "actualBounds": {
+    "min": [
+      -122,
+      -0.44999998807907104,
+      -140
+    ],
+    "max": [
+      122,
+      38.400001525878906,
+      140
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the approximate southern end of the long pitch axis",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "StadiumDB documents approximately 60,000 seats and the 2014 inauguration.",
+    "Dated aerial and exhibition photographs document the pale roof, gold bands, orange frames, concrete galleries, steel underside and blue track."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://stadiumdb.com/stadiums/zam/national_heroes_stadium",
+    "https://www.behance.net/gallery/47036583/Experimental-Aerial-Photography",
+    "https://www.bata.co.zm/wp-content/uploads/2019/07/ICR-2019-HIGHLIGHTS.pdf#page=4",
+    "https://www.openstreetmap.org/relation/9099651"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.27267,
+      -15.36956
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/9099651",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Draft at the named stadium relation. Exact edges, signed pitch bearing, entrance grade and nearby overlaps still need native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Envelope dimensions, roof rise and stand count are photo-scaled. Adjacent stadium, memorial grounds and parking are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "wave-canopy-and-track",
+      "position": [
+        205,
+        168,
+        218
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "entrance-and-gallery",
+      "position": [
+        63,
+        22,
+        185
+      ],
+      "lookAt": [
+        0,
+        16,
+        88
+      ],
+      "fov": 60
+    },
+    {
+      "name": "opposite-gallery-and-canopy",
+      "position": [
+        -185,
+        73,
+        -170
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kt/ktk/national_heroes_stadium_lusaka/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.78
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.81
+      },
+      "field": {
+        "slot": "foundation",
+        "localRef": "palette:#6a864c",
+        "name": "Field and track",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#476575",
+        "name": "Gallery glazing",
+        "roughness": 0.43
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#6a864c",
+            "name": "Field and track",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#476575",
+            "name": "Gallery glazing",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#6a864c",
+            "name": "Field and track",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#476575",
+            "name": "Gallery glazing",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 13236,
+    "vertices": 30120,
+    "materials": 5,
+    "bytes": 1246272,
+    "sha256": "sha256:461bc3084ea16d6218d6572eb684ef12d347e49e832a3a06ecc87841468094d0"
+  }
+}

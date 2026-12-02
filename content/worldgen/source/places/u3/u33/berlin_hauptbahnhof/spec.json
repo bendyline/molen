@@ -1,0 +1,198 @@
+{
+  "id": "berlin_hauptbahnhof",
+  "assetId": "molen.worldgen.structure.berlin_hauptbahnhof",
+  "title": "Berlin Hauptbahnhof",
+  "category": "railway station",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.369398,
+    "latitude": 52.525085
+  },
+  "visualBrief": "Long glazed east-west rail shed. Transverse north-south hall. Pair of steel-and-glass bracket buildings spanning the station.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The main south-facing Washingtonplatz approach",
+    "origin": "Published reference point with local grade at zero"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 46,
+    "eastWestRailShedLengthMeters": 321,
+    "eastWestRailShedMaximumSpanMeters": 66,
+    "northSouthHallLengthMeters": 160,
+    "northSouthHallRoofSpanMeters": 40,
+    "bracketClearSpanMeters": 87,
+    "upperRailTracks": 6
+  },
+  "referencePages": [
+    "https://www.gmp.de/en/projects/463/berlin-central-station",
+    "https://www.sbp.de/en/project/berlin-main-train-station/",
+    "https://www.voessing.de/en/projects/shell-construction-and-facades-of-arched-constructions-and-glass-rooves-berlin-central-station~pr304",
+    "https://www.sbp.solar/project/hauptbahnhof-berlin/?lang=en",
+    "https://whc.unesco.org/en/statesparties/de/"
+  ],
+  "geometrySource": "Original procedural mesh based on published facts and architectural appearance.",
+  "fidelityTarget": "medium-fi",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u3/u33/berlin_hauptbahnhof/models/hauptbahnhof.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.49,
+            "metallic": 0.19
+          },
+          "cap": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "rail": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "trim",
+            "roughness": 0.46,
+            "metallic": 0.22
+          },
+          "office": {
+            "localRef": "palette:#ffffff",
+            "name": "office-curtain-wall",
+            "slot": "window",
+            "baseColorFactor": [
+              0.45,
+              0.56,
+              0.59,
+              0.79
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.24,
+            "metallic": 0.1
+          },
+          "canopy": {
+            "localRef": "palette:#fefefe",
+            "name": "station-roof-glass",
+            "slot": "window",
+            "baseColorFactor": [
+              0.51,
+              0.66,
+              0.7,
+              0.54
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.24,
+            "metallic": 0.05
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Canopy curvature, bracket bay spacing, braking patterns and plinth outline are simplified. Railway tracks retain six visible alignments without separate track beds feeding the wider network.",
+    "Below-grade rail levels, management signs, trains and navigation are outside the static exterior model."
+  ],
+  "qaCameras": [
+    {
+      "name": "south plaza and crossing",
+      "position": [
+        190,
+        102,
+        234
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "transverse hall and six-track roof",
+      "position": [
+        -215,
+        133,
+        -155
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "glazed entrance and exposed steel",
+      "position": [
+        53,
+        27,
+        130
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "size": [
+    321.19000244140625,
+    46,
+    167.39999389648438
+  ],
+  "actualBounds": {
+    "min": [
+      -160.69000244140625,
+      0,
+      -83.69999694824219
+    ],
+    "max": [
+      160.5,
+      46,
+      83.69999694824219
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 12372,
+    "vertices": 34232,
+    "materials": 6,
+    "bytes": 1384444,
+    "sha256": "sha256:41278ac70feef03c1799cc6b8a546295a538806ae2ecaecc98d0bfffc17b1d09"
+  }
+}

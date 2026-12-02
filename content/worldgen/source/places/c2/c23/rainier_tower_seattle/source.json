@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rainier_tower_seattle",
+  "kind": "static-structure",
+  "title": "Rainier Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rainier_tower_seattle",
+        "output": "assets/places/c2/c23/rainier_tower_seattle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8cc645a52c0abe7a1aecd857f9d1b7fc21bdad143fe05353d381e642436a579b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/curved-concrete-pedestal.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "id": "thomas_sankara_mausoleum",
+  "assetId": "molen.worldgen.structure.thomas_sankara_mausoleum",
+  "title": "Thomas Sankara Mausoleum",
+  "category": "mausoleum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.5079,
+    "latitude": 12.37688
+  },
+  "visualBrief": "The completed laterite mausoleum has a 34 m dome, repeating terracotta masonry bays and paired ochre louvred gates. A modest red entrance pavilion fronts the dome.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the east gate, one end of the documented east–west gate axis.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "domeDiameterMeters": 34,
+    "projectAreaSquareMeters": 450,
+    "columnCount": 13,
+    "completedYear": 2025
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.kerearchitecture.com/work/building/mausoleum-thomas-sankara",
+    "https://www.archdaily.com/1030302/thomas-sankara-mausoleum-kere-architecture",
+    "https://mapcarta.com/W1389523849"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.5079,
+      12.37688
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1389523849",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W1389523849 identifies a mapped memorial building. The architect independently gives the east–west alignment of its gates. Confirm the dome centre, ground and the adjacent pavilion against native map and terrain."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ef/efn/thomas_sankara_mausoleum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.76
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior height, bay openings and the reduced entry pavilion follow visible proportions. The memorial park and future tower are outside this asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "Front and characteristic silhouette",
+      "position": [
+        39,
+        20,
+        56
+      ],
+      "lookAt": [
+        0,
+        5,
+        6
+      ],
+      "fov": 41
+    },
+    {
+      "name": "Opposite elevated view",
+      "position": [
+        -32,
+        43,
+        38
+      ],
+      "lookAt": [
+        0,
+        3,
+        4
+      ],
+      "fov": 40
+    },
+    {
+      "name": "Entrance detail",
+      "position": [
+        10,
+        6.5,
+        44
+      ],
+      "lookAt": [
+        0,
+        3.5,
+        10
+      ],
+      "fov": 41
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    36.29999923706055,
+    11.580000035464764,
+    46.29999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -18.149999618530273,
+      -0.11999999731779099,
+      -18.149999618530273
+    ],
+    "max": [
+      18.149999618530273,
+      11.460000038146973,
+      28.149999618530273
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2028,
+    "vertices": 3864,
+    "materials": 4,
+    "bytes": 166324,
+    "sha256": "sha256:8e73ec738dac4dc4324e9c8da82f4b2f46869aba88f6e5950ca1c7ba6da356c7"
+  }
+}

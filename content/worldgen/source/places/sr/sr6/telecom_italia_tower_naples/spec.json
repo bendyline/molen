@@ -1,0 +1,171 @@
+{
+  "id": "telecom_italia_tower_naples",
+  "assetId": "molen.worldgen.structure.telecom_italia_tower_naples",
+  "title": "Torre Telecom Italia",
+  "category": "office skyscraper",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.2797278,
+    "latitude": 40.8582056
+  },
+  "sourceFacts": {
+    "publishedHeightMeters": 129,
+    "floors": 33,
+    "completed": 1995
+  },
+  "visualBrief": "Tall dark central shaft composed of strong vertical bays. Stepped shoulders between tower and podium. Two much lower bodies frame the office tower.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is the broad podium entrance side. The provisional heading follows the orthogonal paths of the Centro Direzionale development.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/telecom-italia/4603",
+    "https://it.wikipedia.org/wiki/Torre_Telecom_Italia_(Napoli)",
+    "https://www.wikidata.org/wiki/Q3995301",
+    "https://it.wikipedia.org/wiki/Torre_Telecom_Italia_(Napoli)",
+    "https://whc.unesco.org/en/list/726/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Wing widths, façade bay spacing, visible lower shapes and roof installations are approximate photo-based controls.",
+    "Verify podium project limits independently from the adjacent Centro Direzionale lots."
+  ],
+  "qaCameras": [
+    {
+      "name": "tower and two lower podium bodies",
+      "position": [
+        112,
+        89,
+        154
+      ],
+      "lookAt": [
+        0,
+        54,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "tower rear and stepped shoulders",
+      "position": [
+        -104,
+        133,
+        -125
+      ],
+      "lookAt": [
+        0,
+        59,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "vertical bays and podium exterior",
+      "position": [
+        41,
+        19,
+        72
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sr/sr6/telecom_italia_tower_naples/models/telecom-italia.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0.28
+          },
+          "wall": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "plinth": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "smoky reflective office glazing",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    92,
+    129,
+    54.10000038146973
+  ],
+  "actualBounds": {
+    "min": [
+      -46,
+      0,
+      -26
+    ],
+    "max": [
+      46,
+      129,
+      28.100000381469727
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1228,
+    "vertices": 2456,
+    "materials": 5,
+    "bytes": 106328,
+    "sha256": "sha256:a9d3ec1faf0b8428ac54f2c24face6d0ba3185cd1751b574a37a1ab3b9c785f4"
+  }
+}

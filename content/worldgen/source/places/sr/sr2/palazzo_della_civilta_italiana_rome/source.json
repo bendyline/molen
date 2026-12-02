@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palazzo_della_civilta_italiana_rome",
+  "kind": "static-structure",
+  "title": "Palazzo della Civiltà Italiana",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palazzo_della_civilta_italiana_rome",
+        "output": "assets/places/sr/sr2/palazzo_della_civilta_italiana_rome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01afe96761083dca720ab37ee0b380b77330aad8251acdf7a5bf814e4a05b67f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/palazzo-civilta.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

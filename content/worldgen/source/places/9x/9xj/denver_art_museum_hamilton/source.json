@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.denver_art_museum_hamilton",
+  "kind": "static-structure",
+  "title": "Denver Art Museum Hamilton Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.denver_art_museum_hamilton",
+        "output": "assets/places/9x/9xj/denver_art_museum_hamilton/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5dd1128ae08589b737b87adf237e7e7078aeade1efc629a309aca141946ee0c5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/denver-art-museum-hamilton.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

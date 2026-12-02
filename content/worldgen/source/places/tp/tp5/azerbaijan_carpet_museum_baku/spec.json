@@ -1,0 +1,220 @@
+{
+  "id": "azerbaijan_carpet_museum_baku",
+  "assetId": "molen.worldgen.structure.azerbaijan_carpet_museum_baku",
+  "title": "Azerbaijan National Carpet Museum",
+  "category": "art museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 49.83557,
+    "latitude": 40.35986
+  },
+  "visualBrief": "Long museum clad as a partly unfurled carpet. Tight curl in the section with a glass-ended gallery. Angular geometric ornament above a low waterfront plinth.",
+  "size": [
+    121.25,
+    18.970332324504852,
+    22.748794555664062
+  ],
+  "actualBounds": {
+    "min": [
+      -60.625,
+      -0.44999998807907104,
+      -11.29881477355957
+    ],
+    "max": [
+      60.625,
+      18.52033233642578,
+      11.449979782104492
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Caspian side of the facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Azerbaijan’s presidential construction account gives 121.25 m long, 22.3 m wide and 18.5 m overall height.",
+    "The 2014 building was designed by Franz Janz as a partly rolled carpet. The contemporary waterfront building is distinct from the traditional weaving practice listed as intangible heritage."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.hoffmann-janz.com/en/projects/carpet-museum-baku/",
+    "https://president.az/en/articles/view/1807/print",
+    "https://mapcarta.com/W253082269",
+    "https://whc.unesco.org/en/list/958/maps",
+    "https://whc.unesco.org/en/statesparties/az"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      49.83557,
+      40.35986
+    ],
+    "heading": 2.12,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W253082269",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OSM building way 253082269. Check the relationship to the promenade edge and Small Venice, the long building bearing and the entry grade."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The pattern is an original simplified geometric treatment following the surface rhythm. The central glass profile and plinth are approximate."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        72.75,
+        17.575,
+        118.825
+      ],
+      "lookAt": [
+        0,
+        7.955,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -44.8625,
+        12.025,
+        92.15
+      ],
+      "lookAt": [
+        0,
+        7.77,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -86.08749999999999,
+        24.05,
+        -124.8875
+      ],
+      "lookAt": [
+        0,
+        8.14,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tp/tp5/azerbaijan_carpet_museum_baku/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "shell": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.76
+      },
+      "motif": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6d8a89",
+        "name": "Continuous museum glazing",
+        "roughness": 0.53
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.76
+          },
+          "motif": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6d8a89",
+            "name": "Continuous museum glazing",
+            "roughness": 0.53
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.76
+          },
+          "motif": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6d8a89",
+            "name": "Continuous museum glazing",
+            "roughness": 0.53
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5108,
+    "vertices": 12280,
+    "materials": 4,
+    "bytes": 506184,
+    "sha256": "sha256:b26a6cbd97e159b3d257f9888b0b2c32de476aa8d4da66c79060079c24363ce0"
+  }
+}

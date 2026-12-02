@@ -1,0 +1,198 @@
+{
+  "id": "green_park_stadium_kanpur",
+  "assetId": "molen.worldgen.structure.green_park_stadium_kanpur",
+  "title": "Green Park Stadium",
+  "category": "stadium",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.34777594823964,
+    "latitude": 26.482045011368065
+  },
+  "visualBrief": "A long open cricket bowl with varied blue-green tiered galleries, flanking press balconies, floodlights, and a glazed players pavilion.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces south in the projected WGS84 local frame. The field follows the mapped field boundary.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "pitchUse": "Cricket",
+    "mappedFieldAxisSpansMeters": [
+      167.2443,
+      162.6155
+    ],
+    "galleryForms": [
+      "Old Directorate Pavilion",
+      "Modern players pavilion",
+      "Student gallery"
+    ]
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.openstreetmap.org/way/611986415",
+    "https://mapcarta.com/W665592716",
+    "https://in.bmscdn.com/bmsin/static/pdf-press-release/19-04-17-sales-for-g-l%27s-kanpur.pdf#page=2",
+    "https://kanpursmartcity.org/KSCL_CTB_2022_READABLE_Final.pdf",
+    "https://timesofindia.indiatimes.com/videos/entertainment/events/lucknow/green-park-stadium-gets-a-new-pavilion/videoshow/81528256.cms",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.34777594823964,
+      26.482045011368065
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/665592716",
+    "sourceDocument": "site-reference.json",
+    "note": "The old Green Park complex W665592716 is the compound. Exact OSM cricket field W611986415 sets the 26-point inner ring and area centroid. Stadium way W43967444 shares much of that outline. The museum pavilion, modern players block and stand orientations need site-matched outer vectors and native grade before activation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tu9/green_park_stadium_kanpur/models/green-park.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "glazing": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model represents the stadium and pitch. The outer compound, adjacent roads, practice fields and gates stay separate.",
+    "The playing field perimeter is mapped exactly. The gallery heights, façade details and grade are approximated until measured architectural and site controls are available."
+  ],
+  "qaCameras": [
+    {
+      "name": "whole-bowl",
+      "position": [
+        164,
+        161,
+        175
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "players-pavilion",
+      "position": [
+        -14,
+        10,
+        48
+      ],
+      "lookAt": [
+        -17,
+        12,
+        81
+      ],
+      "fov": 66
+    },
+    {
+      "name": "tiered-galleries",
+      "position": [
+        37,
+        15,
+        -7
+      ],
+      "lookAt": [
+        -68,
+        10,
+        5
+      ],
+      "fov": 65
+    },
+    {
+      "name": "river-side-overview",
+      "position": [
+        -158,
+        120,
+        -138
+      ],
+      "lookAt": [
+        0,
+        4,
+        5
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    203.11144256591797,
+    30.06999969482422,
+    203
+  ],
+  "actualBounds": {
+    "min": [
+      -105.05631256103516,
+      0,
+      -104.19999694824219
+    ],
+    "max": [
+      98.05513000488281,
+      30.06999969482422,
+      98.80000305175781
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3616,
+    "vertices": 7226,
+    "materials": 5,
+    "bytes": 306668,
+    "sha256": "sha256:843714715aa99337fa5c016147667b96de03532bf689009a05a33c5be6e900e5"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "format": "molen/scene@3",
+  "name": "Salk Institute Laboratory Complex exterior preview",
+  "seed": "salk_institute_la_jolla",
+  "tickRate": 30,
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.salk_institute_la_jolla",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "grade",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.13,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            195.05,
+            0.2,
+            204.45000000000002
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#b4b2a8",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#c4dcec",
+            "ground": "#8a8074",
+            "intensity": 1.4
+          },
+          "sun": {
+            "direction": [
+              -8,
+              14,
+              9
+            ],
+            "color": "#fff6e7",
+            "intensity": 3,
+            "castShadow": true
+          },
+          "background": "#c4dcec",
+          "toneMapping": "neutral",
+          "exposure": 1.03,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      69.72,
+      14.399999999999999,
+      123.53999999999999
+    ],
+    "lookAt": [
+      0,
+      8.4,
+      0
+    ],
+    "fov": 49
+  },
+  "physics": {
+    "engine": "none"
+  }
+}

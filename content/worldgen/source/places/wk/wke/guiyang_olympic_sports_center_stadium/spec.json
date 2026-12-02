@@ -1,0 +1,195 @@
+{
+  "id": "guiyang_olympic_sports_center_stadium",
+  "assetId": "molen.worldgen.structure.guiyang_olympic_sports_center_stadium",
+  "title": "Guiyang Olympic Sports Center Stadium",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.60585,
+    "latitude": 26.62073
+  },
+  "visualBrief": "An outdoor stadium with paired sweeping roof shells, a broad visible bowl opening and exposed diagonal light-colored supports.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the draft public axis. Verify bowl and roof axes and corridors independent of the surrounding sports complex."
+  },
+  "sourceFacts": {
+    "mainVenue": "outdoor football and athletics stadium"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.neac.gov.cn/seac/c100721/201108/1093948.shtml",
+    "https://stadiumdb.com/stadiums/chn/guiyang_olympic_stadium",
+    "https://app.xinhuanet.com/news/article.html?articleId=20260605db07252411be41008a3e3868d51c6ff0",
+    "https://mapcarta.com/W664472010",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.60585,
+      26.62073
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/664472010",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact mapped principal outdoor stadium polygon matches named sports authorities. Exclude the neighboring halls."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wk/wke/guiyang_olympic_sports_center_stadium/models/guiyang-olympic-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.79
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "stand": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "track": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          },
+          "seats": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "stadium-shells-and-open-bowl",
+      "position": [
+        177,
+        88,
+        222
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "stadium-supports-at-entry",
+      "position": [
+        60,
+        10,
+        112
+      ],
+      "lookAt": [
+        0,
+        15,
+        12
+      ],
+      "fov": 54
+    },
+    {
+      "name": "athletics-bowl",
+      "position": [
+        -153,
+        158,
+        -190
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    290.5700988769531,
+    41.30198287963867,
+    224.8992462158203
+  ],
+  "actualBounds": {
+    "min": [
+      -145.28504943847656,
+      0,
+      -112.44962310791016
+    ],
+    "max": [
+      145.28504943847656,
+      41.30198287963867,
+      112.44962310791016
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10140,
+    "vertices": 23736,
+    "materials": 7,
+    "bytes": 980300,
+    "sha256": "sha256:0d1b99d135374c034d91e7b3d97b72fa2163d1a8fa7bf8a3fc6b50d745d76201"
+  }
+}

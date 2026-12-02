@@ -1,0 +1,197 @@
+{
+  "id": "birla_mandir_jaipur",
+  "assetId": "molen.worldgen.structure.birla_mandir_jaipur",
+  "title": "Birla Mandir, Jaipur",
+  "category": "temple",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.81549,
+    "latitude": 26.89216
+  },
+  "visualBrief": "A white marble temple raised on stepped platforms with a tiered temple roof, a tall curved shikhara and a low rounded rear dome.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the provisional approach from the temple entry side. The bearing needs site verification.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "domes": 3,
+    "material": "White marble",
+    "platform": "Elevated terrace at the base of Moti Dungri"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.tourism.rajasthan.gov.in/birla-temple.html",
+    "https://commons.wikimedia.org/wiki/File:LAXMI_NARAYAN_TEMPLE.._JAIPUR.jpg",
+    "https://commons.wikimedia.org/wiki/File:Birla_Mandir_front.JPG",
+    "https://mapcarta.com/W230927032",
+    "https://whc.unesco.org/en/documents/176277",
+    "https://whc.unesco.org/document/176193",
+    "https://whc.unesco.org/document/123790"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      75.81549,
+      26.89216
+    ],
+    "heading": 1.62,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/230927032",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM way 230927032 is the named temple building. It is south of the inscribed walled city and far from Amber Fort. The ICOMOS assessment includes adjacent Moti Dungri fort in the Jaipur buffer. The temple outline has not been resolved against the precise buffer edge. Keep draft while confirming that edge and the approach direction, grade and neighboring geometry."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsv/birla_mandir_jaipur/models/birla-mandir.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.77
+          },
+          "carving": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.77
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "stair": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "shade": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.92
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the secular exterior shape, marble plinth and axial stair. Temple grounds, adjacent fort, interior and ritual detail remain separate.",
+    "The three forms and elevated white marble architecture follow tourism and photographic observations. Proportions, stair grade and entry bearing are estimated."
+  ],
+  "qaCameras": [
+    {
+      "name": "marble-stair",
+      "position": [
+        22,
+        14,
+        65
+      ],
+      "lookAt": [
+        0,
+        10,
+        4
+      ],
+      "fov": 52
+    },
+    {
+      "name": "three-roof-profiles",
+      "position": [
+        58,
+        27,
+        12
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "upper-side",
+      "position": [
+        -39,
+        48,
+        -38
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "plinth-arrival",
+      "position": [
+        -7,
+        4,
+        43
+      ],
+      "lookAt": [
+        0,
+        9,
+        13
+      ],
+      "fov": 66
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    29.399999618530273,
+    29.190000534057617,
+    49.64999961853027
+  ],
+  "actualBounds": {
+    "min": [
+      -14.699999809265137,
+      0,
+      -22.149999618530273
+    ],
+    "max": [
+      14.699999809265137,
+      29.190000534057617,
+      27.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2836,
+    "vertices": 5536,
+    "materials": 5,
+    "bytes": 236556,
+    "sha256": "sha256:57ce385e6607677d75a7ff670412ced0cfa53fda86a16badda899be3c8e7c57d"
+  }
+}

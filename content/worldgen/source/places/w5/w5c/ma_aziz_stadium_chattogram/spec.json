@@ -1,0 +1,204 @@
+{
+  "id": "ma_aziz_stadium_chattogram",
+  "assetId": "molen.worldgen.structure.ma_aziz_stadium_chattogram",
+  "title": "MA Aziz Stadium",
+  "category": "stadium",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 91.82442512981147,
+    "latitude": 22.345884249855214
+  },
+  "visualBrief": "The urban district stadium forms a low open concrete bowl with a field, floodlights, a two-tier stand opposing a pavilion and a separate press block.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points south. Pavilion and gallery directions are provisional within the central Chattogram stadium precinct.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "formerName": "Niaz Stadium",
+    "uses": [
+      "Football",
+      "Historic cricket"
+    ],
+    "galleryForms": [
+      "Open concrete galleries",
+      "Two-tier opposite stand",
+      "Covered pavilion",
+      "Separate press block"
+    ],
+    "mappedInnerWay": 516114707,
+    "mappedInnerFieldMeters": [
+      183.8763,
+      216.4941
+    ],
+    "outerWay": 516114708
+  },
+  "geometrySource": "Original authored geometry with the inner field ring positioned to OSM way 516114707.",
+  "referencePages": [
+    "https://sports.ndtv.com/cricket/grounds/1988-ma-aziz-stadium-chittagong-groundprofile",
+    "https://commons.wikimedia.org/wiki/File:The_Gallery,_East_Gallery,_M._A._Aziz_Stadium_(01).jpg",
+    "https://bd.geoview.info/ma_aziz_stadium,7477923r",
+    "https://www.hrpb.org.bd/public/images/interest/Protection_of_Sports_ground_Chittagong_Outer_Statdium_sports_field.pdf",
+    "https://whc.unesco.org/en/statesparties/bd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      91.82442512981147,
+      22.345884249855214
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/7477923",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM relation 7477923 inner way W516114707 supplies the 34-point playing-field ring and its area centroid. The outer stand geometry and level remain unresolved. Original retained Terrarium samples span 14.232–25.630 m across the field controls and do not resolve the actual pitch and entry grade."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w5/w5c/ma_aziz_stadium_chattogram/models/district-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stand": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "rim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          },
+          "shade": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.91
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The asset includes the inner stadium and immediate stand structure. The separately named Outer Stadium field, nearby park, adjacent roads and sports offices stay separate.",
+    "The inner edge follows OSM W516114707. Gallery width and position, outer perimeter, floodlights and terrain registration remain estimates. The original site surface is kept in the placement draft."
+  ],
+  "qaCameras": [
+    {
+      "name": "inner-stadium-overview",
+      "position": [
+        185,
+        192,
+        239
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "grass-bowl-and-two-tiers",
+      "position": [
+        67,
+        18,
+        63
+      ],
+      "lookAt": [
+        -50,
+        7,
+        0
+      ],
+      "fov": 72
+    },
+    {
+      "name": "covered-pavilion",
+      "position": [
+        53,
+        16,
+        -5
+      ],
+      "lookAt": [
+        103,
+        7,
+        1
+      ],
+      "fov": 63
+    },
+    {
+      "name": "press-end-overview",
+      "position": [
+        -215,
+        122,
+        -135
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    224.35899353027344,
+    35.439998626708984,
+    248.2159881591797
+  ],
+  "actualBounds": {
+    "min": [
+      -110.0689926147461,
+      0,
+      -127.30000305175781
+    ],
+    "max": [
+      114.29000091552734,
+      35.439998626708984,
+      120.91598510742188
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3806,
+    "vertices": 7646,
+    "materials": 5,
+    "bytes": 324072,
+    "sha256": "sha256:b7cb01c2172ba53658410e07098fe00c57446372cb69f42422c3844445a47521"
+  }
+}

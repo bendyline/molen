@@ -1,0 +1,193 @@
+{
+  "id": "salk_institute_la_jolla",
+  "assetId": "molen.worldgen.structure.salk_institute_la_jolla",
+  "title": "Salk Institute Laboratory Complex",
+  "category": "campus architecture",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -117.24668,
+    "latitude": 32.88762
+  },
+  "visualBrief": "Paired concrete laboratories and projecting teak-windowed study towers flank a travertine courtyard with a long water channel.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +X leads to the east arrival along the longitudinal court. Local +Z is south. Verify the real neighboring approach and exterior terraces."
+  },
+  "sourceFacts": {
+    "laboratoryLengthMeters": 74.676,
+    "laboratoryWidthMeters": 19.812,
+    "courtLengthMeters": 82.296,
+    "courtWidthMeters": 27.432
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.salk.edu/about/about-salk-architecture/",
+    "https://www.salk.edu/explore-salk-architecture-guide/",
+    "https://docs.sandiego.gov/councildockets_attach/2008/October/10-21-2008_Item_330_Part_2_of_8.pdf#page=164",
+    "https://mapcarta.com/W60735906",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -117.24668,
+      32.88762
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/60735906",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap identifies the wider institute. The model covers the historic paired wings, so verify the precise court midpoint and terrace datum."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9m/9mu/salk_institute_la_jolla/models/salk-institute-la-jolla.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          },
+          "dark": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "arrival-and-silhouette",
+      "position": [
+        69.72,
+        14.399999999999999,
+        123.53999999999999
+      ],
+      "lookAt": [
+        0,
+        8.4,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "east-court-and-runnel",
+      "position": [
+        55,
+        3.58,
+        1.2
+      ],
+      "lookAt": [
+        -20,
+        5.5,
+        0
+      ],
+      "fov": 64
+    },
+    {
+      "name": "opposing-elevation",
+      "position": [
+        58.099999999999994,
+        18.400000000000002,
+        -117.45
+      ],
+      "lookAt": [
+        0,
+        8.8,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    82.2959976196289,
+    17.139999389648438,
+    80.55000305175781
+  ],
+  "actualBounds": {
+    "min": [
+      -41.14799880981445,
+      0,
+      -40.275001525878906
+    ],
+    "max": [
+      41.14799880981445,
+      17.139999389648438,
+      40.275001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3324,
+    "vertices": 6648,
+    "materials": 5,
+    "bytes": 282376,
+    "sha256": "sha256:749fec3bdd003de90e84529c9f92ae8175626f3aa5398c815bf6290c774591a1"
+  }
+}

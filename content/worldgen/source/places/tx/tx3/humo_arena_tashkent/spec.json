@@ -1,0 +1,221 @@
+{
+  "id": "humo_arena_tashkent",
+  "assetId": "molen.worldgen.structure.humo_arena_tashkent",
+  "title": "Humo Arena",
+  "category": "indoor arena",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 69.25193,
+    "latitude": 41.30796
+  },
+  "visualBrief": "Broad metallic layered roof with a high oval main rink and lower secondary rink, continuous silver fins, dark lobby glass and a wide stepped forecourt.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The named arena way gives a mapped center. The long wing-like roof follows an approximate west-southwest to east-northeast axis. The principal public forecourt faces the local positive Z side. Footprint wall, axis and stylobate grade remain draft."
+  },
+  "sourceFacts": {
+    "architecturalWidthMeters": 187,
+    "architecturalHeightMeters": 40,
+    "publishedDepthMeters": 104,
+    "seats": 12500,
+    "opened": 2019,
+    "steelworkHeightMeters": 36
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://hchumo.uz/uz/show-text.asp?t=arena",
+    "https://president.uz/en/2433",
+    "https://www.haslinger.co.at/en/projects/sports-complexes/project/details/projekt/humo-arena-tashkent/311/",
+    "https://mapcarta.com/W636288920",
+    "https://nestone.mbc.uz/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      69.25193,
+      41.30796
+    ],
+    "heading": 0.41,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W636288920",
+    "sourceDocument": "site-reference.json",
+    "note": "The named arena way gives a mapped center. The long wing-like roof follows an approximate west-southwest to east-northeast axis. The principal public forecourt faces the local positive Z side. Footprint wall, axis and stylobate grade remain draft. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tx/tx3/humo_arena_tashkent/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "graph": "concrete_panel",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "wall": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "wall",
+        "roughness": 0.6,
+        "metallic": 0.34
+      },
+      "shell": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.6,
+        "metallic": 0.34
+      },
+      "trim": {
+        "graph": "metal_stainless",
+        "slot": "trim",
+        "roughness": 0.52,
+        "metallic": 0.32
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "blue-gray lobby and clerestory glass",
+        "slot": "window",
+        "roughness": 0.34,
+        "metallic": 0.11
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "wall",
+            "roughness": 0.6,
+            "metallic": 0.34
+          },
+          "shell": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.6,
+            "metallic": 0.34
+          },
+          "trim": {
+            "graph": "metal_stainless",
+            "slot": "trim",
+            "roughness": 0.52,
+            "metallic": 0.32
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue-gray lobby and clerestory glass",
+            "slot": "window",
+            "roughness": 0.34,
+            "metallic": 0.11
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        167,
+        83,
+        185
+      ],
+      "lookAt": [
+        0,
+        17.7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -170,
+        99,
+        -167
+      ],
+      "lookAt": [
+        0,
+        17.7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        38,
+        8,
+        99
+      ],
+      "lookAt": [
+        12,
+        14,
+        46
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    187,
+    40,
+    104.02993774414062
+  ],
+  "actualBounds": {
+    "min": [
+      -93.5,
+      0,
+      -52.01496887207031
+    ],
+    "max": [
+      93.5,
+      40,
+      52.01496887207031
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3264,
+    "vertices": 6680,
+    "materials": 5,
+    "bytes": 282904,
+    "sha256": "sha256:52f92898c7dc7cb08edad17bf2b17bcc53c278db0770f0b35c5f0876a7e19506"
+  }
+}

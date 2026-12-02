@@ -1,0 +1,220 @@
+{
+  "id": "gwangan_bridge_busan",
+  "assetId": "molen.worldgen.structure.gwangan_bridge_busan",
+  "title": "Gwangan Bridge",
+  "category": "bridge",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 129.12838,
+    "latitude": 35.14568
+  },
+  "visualBrief": "Double-deck main suspension crossing with cream portal pylons, paired main cables and immediate Warren truss approaches.",
+  "size": [
+    1628.4000244140625,
+    121.5,
+    44.400001525878906
+  ],
+  "actualBounds": {
+    "min": [
+      -814.2000122070312,
+      -5,
+      -22.200000762939453
+    ],
+    "max": [
+      814.2000122070312,
+      116.5,
+      22.200000762939453
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X toward the Haeundae side; +Z toward the open bay",
+    "origin": "Approximate main-span midpoint at provisional sea level"
+  },
+  "sourceFacts": [
+    "Busan Infrastructure Corporation documents the 900 m suspension section as 200 + 500 + 200 m, the 24 m wide double-deck, the 116.5 m pylon steel columns and the adjoining 360 m Warren truss on each side.",
+    "The operator's brochure describes the two main cables, hangers, two tower piers and two anchor blocks. A technical structural study shows the longitudinal elevation and both geographic sides."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.bisco.or.kr/gwanganbridge/image/brochure/gwanganbridge_brochure.pdf#page=5",
+    "https://ishmii.org/wp-content/uploads/2010/07/SHMII3-SARS2.pdf#page=2",
+    "https://mapcarta.com/W382760140",
+    "https://www.yna.co.kr/view/AKR20190725090800051"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      129.12838,
+      35.14568
+    ],
+    "heading": 1.04,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W382760140",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named bridge way locates the principal crossing, while the route drawing and waterfront imagery establish its direction. The draft approximates the main-span midpoint. Surveyed pylon positions, exact main span azimuth, grade, water datum and approach joins remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior reconstruction covers the 1,620 m suspension and immediate truss section. The 5,800 m road approach network requires independently mapped curved alignments and remains outside the authored model.",
+    "Water datum, navigation clearance, pylon footing, pier dimensions and full site alignment are provisional."
+  ],
+  "qaCameras": [
+    {
+      "name": "double-deck-bay-elevation",
+      "position": [
+        150,
+        271,
+        1110
+      ],
+      "lookAt": [
+        0,
+        55,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "pylon-cables-and-trusses",
+      "position": [
+        390,
+        95,
+        188
+      ],
+      "lookAt": [
+        208,
+        62,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "two-pylons-and-approaches",
+      "position": [
+        -480,
+        420,
+        -890
+      ],
+      "lookAt": [
+        0,
+        49,
+        0
+      ],
+      "fov": 60
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wy/wy5/gwangan_bridge_busan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "deck": {
+        "slot": "roof",
+        "localRef": "palette:#565e60",
+        "name": "Double roadway asphalt",
+        "roughness": 0.91
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68
+      },
+      "frame": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "support": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "deck": {
+            "slot": "roof",
+            "localRef": "palette:#565e60",
+            "name": "Double roadway asphalt",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "frame": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "support": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "deck": {
+            "slot": "roof",
+            "localRef": "palette:#565e60",
+            "name": "Double roadway asphalt",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "frame": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "support": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 16368,
+    "vertices": 34144,
+    "materials": 4,
+    "bytes": 1428384,
+    "sha256": "sha256:58341f3e96f15c6e09ab183afd98562b1c9a2500ea5d433dd96286ad4fa165fa"
+  }
+}

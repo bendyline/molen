@@ -1,0 +1,218 @@
+{
+  "id": "tashkent_city_congress_center",
+  "assetId": "molen.worldgen.structure.tashkent_city_congress_center",
+  "title": "Tashkent City Congress Centre",
+  "category": "convention center",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 69.24898,
+    "latitude": 41.31289
+  },
+  "visualBrief": "Broad convention hall with a shallow wavy metal crown, geometric silver lattice on dark glazed walls and a long recessed public entrance.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The Congress Hall way anchors the hall as a separate building from the hotel north of it. The glass entrance and meeting paving face positive Z in the draft. Native comparison must establish the oblique footprint and exact orientation."
+  },
+  "sourceFacts": {
+    "publishedMainHallSpanMeters": 70,
+    "publishedMainHallCeilingMeters": 14,
+    "reportedGrossSquareMeters": 43000,
+    "completed": 2019
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.archnet.org/sites/21493",
+    "https://tcibc.uz/projects/kongress-centr-i-gostinica-hilton-ofisnoe-zdanie-koncertno-opernyj-teatr-i-restoran-novikov/",
+    "https://mapcarta.com/W1076824766",
+    "https://uz.geoview.info/congress_hall%2C21076824766w"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      69.24898,
+      41.31289
+    ],
+    "heading": 0.2,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1076824766",
+    "sourceDocument": "site-reference.json",
+    "note": "The Congress Hall way anchors the hall as a separate building from the hotel north of it. The glass entrance and meeting paving face positive Z in the draft. Native comparison must establish the oblique footprint and exact orientation. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tx/tx3/tashkent_city_congress_center/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "facade": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "wall",
+        "roughness": 0.59,
+        "metallic": 0.32
+      },
+      "filigree": {
+        "graph": "metal_stainless",
+        "slot": "trim",
+        "roughness": 0.53,
+        "metallic": 0.37
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.62,
+        "metallic": 0.31
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "dark blue-gray convention glazing",
+        "roughness": 0.32,
+        "metallic": 0.15,
+        "slot": "window"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "facade": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "wall",
+            "roughness": 0.59,
+            "metallic": 0.32
+          },
+          "filigree": {
+            "graph": "metal_stainless",
+            "slot": "trim",
+            "roughness": 0.53,
+            "metallic": 0.37
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.62,
+            "metallic": 0.31
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark blue-gray convention glazing",
+            "roughness": 0.32,
+            "metallic": 0.15,
+            "slot": "window"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        196,
+        103,
+        211
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -216,
+        113,
+        -197
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        38,
+        10,
+        118
+      ],
+      "lookAt": [
+        11,
+        12,
+        70
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    241.9575653076172,
+    28.600000381469727,
+    151.91259002685547
+  ],
+  "actualBounds": {
+    "min": [
+      -120.9787826538086,
+      0,
+      -74.91259002685547
+    ],
+    "max": [
+      120.9787826538086,
+      28.600000381469727,
+      77
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7640,
+    "vertices": 15408,
+    "materials": 5,
+    "bytes": 649676,
+    "sha256": "sha256:f3cd7c31df10243e002e31179b8e9e7f6fc373978af1be028ce2cd895dc047b6"
+  }
+}

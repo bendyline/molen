@@ -1,0 +1,261 @@
+{
+  "id": "mapo_hall_ibadan",
+  "assetId": "molen.worldgen.structure.mapo_hall_ibadan",
+  "title": "Mapo Hall",
+  "category": "civic-hall",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.897,
+    "latitude": 7.37596
+  },
+  "visualBrief": "Raised pale town hall with classical columns, a broad ceremonial stair, recurring arched openings and a clock gable.",
+  "size": [
+    50.58000183105469,
+    21.879999607801437,
+    39.640000343322754
+  ],
+  "actualBounds": {
+    "min": [
+      -25.290000915527344,
+      -0.47999998927116394,
+      -15.300000190734863
+    ],
+    "max": [
+      25.290000915527344,
+      21.399999618530273,
+      24.34000015258789
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X follows the east–west hall axis; +Z faces the nominal south approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The University of Ibadan handbook identifies the town hall on Mapo Hill and dates commissioning to 1929. It documents a clock gable and symmetrical arched apertures.",
+    "The architectural field study reports a long east–west building mass, shaded deep verandahs and a raised hall with upper galleries.",
+    "The dated exterior photo shows the pale portico, elevated platform and wide approach stair."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://pgcollege.ui.edu.ng/image/handbook.pdf#page=75",
+    "https://gala.gre.ac.uk/id/eprint/36748/6/36748_ADEWUMI_Passive_cooling_consideration.pdf#page=4",
+    "https://commons.wikimedia.org/wiki/File:The_Mapo_hall.jpg",
+    "https://mapcarta.com/W82244395",
+    "https://repository.ui.edu.ng/server/api/core/bitstreams/e33fa0ee-9063-49d3-b7cc-33eaf112c618/content#page=107"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      3.897,
+      7.37596
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W82244395",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Way 82244395 supplies the named hall anchor. The field study gives the main body's east–west axis. The signed stair direction and terrace grade require native context."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior volumes, overall scale and fenestration are photo-estimated. The model excludes detached memorial sculpture, aerials and the wider hill base."
+  ],
+  "qaCameras": [
+    {
+      "name": "hill-stair-and-colonnade",
+      "position": [
+        48,
+        29,
+        61
+      ],
+      "lookAt": [
+        0,
+        9,
+        4
+      ],
+      "fov": 49
+    },
+    {
+      "name": "porch-and-arch-bays",
+      "position": [
+        -15,
+        11,
+        44
+      ],
+      "lookAt": [
+        0,
+        9,
+        16
+      ],
+      "fov": 52
+    },
+    {
+      "name": "long-gallery-and-roof",
+      "position": [
+        -53,
+        31,
+        -61
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s16/mapo_hall_ibadan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.89
+      },
+      "cast": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.88
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#465359",
+        "name": "Recessed hall glazing",
+        "roughness": 0.45
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "cast": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#465359",
+            "name": "Recessed hall glazing",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "cast": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#465359",
+            "name": "Recessed hall glazing",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4713,
+    "vertices": 8017,
+    "materials": 6,
+    "bytes": 348884,
+    "sha256": "sha256:f3515d7be990a3d5fff93376d6a5e8babb72d51d3364ed18b458c0834aa2e568"
+  }
+}

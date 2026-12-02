@@ -1,0 +1,217 @@
+{
+  "id": "rainier_tower_seattle",
+  "assetId": "molen.worldgen.structure.rainier_tower_seattle",
+  "title": "Rainier Tower",
+  "category": "office tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.33435,
+    "latitude": 47.60882
+  },
+  "visualBrief": "Yamasaki's long curve widens the facade from a tiled reinforced concrete pedestal to a pale office shaft with narrow recessed glazing.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces southeast along the Seattle downtown street grid. The retained long and short roof edges give a 31.24° local heading.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 156.6672,
+    "pedestalHeightMeters": 36.8808,
+    "principalOfficeFloors": 29,
+    "mappedMainRoofWidthDepthMeters": [
+      43.08,
+      45.71
+    ],
+    "completed": 1977,
+    "mappedPedestalWidthDepthMeters": [
+      21.58,
+      21.23
+    ],
+    "architect": "Minoru Yamasaki and Associates with Naramore, Bain, Brady and Johanson"
+  },
+  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "referencePages": [
+    "https://sah-archipedia.org/buildings/WA-01-033-0077",
+    "https://wayne.contentdm.oclc.org/digital/api/collection/yamasaki/id/21485/download#page=1",
+    "https://www.commercialmls.com/content/upload/photos/pdf/fl/637801_1.pdf?modifiedDate=1619797140#page=3",
+    "https://mapcarta.com/W35824879",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -122.33435,
+      47.60882
+    ],
+    "heading": 0.5452408583230285,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        -122.33435,
+        47.60882
+      ],
+      "modelHeight": 0,
+      "basis": "Proposed grade control against the retained Mapzen/USGS Terrain Tiles z14. Detailed threshold and surrounding contact remain pending native review."
+    },
+    "source": "https://mapcarta.com/W35824879",
+    "sourceDocument": "site-reference.json",
+    "note": "Named place W35824879 and retained Protomaps building feature 35184407913711. Context realigned from the exact local ring. Verify threshold datum and mapped neighbors in World Explorer."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c23/rainier_tower_seattle/models/curved-concrete-pedestal.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "tile": {
+            "graph": "tile_ceramic",
+            "slot": "foundation",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.57,
+            "metallic": 0.2
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.21
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "The original 1977 Rainier Tower. The 2020 neighboring Rainier Square Tower and its stepped podium remain independent. The local roof plan follows retained map outline dimensions, while the pedestal waist and aperture details are stylized from photographs."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        148,
+        119,
+        209
+      ],
+      "lookAt": [
+        0,
+        77,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "street-front",
+      "position": [
+        28,
+        7,
+        57
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -164,
+        138,
+        -195
+      ],
+      "lookAt": [
+        0,
+        77,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        111,
+        242,
+        128
+      ],
+      "lookAt": [
+        0,
+        115,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    43.34000015258789,
+    156.66720581054688,
+    45.939998626708984
+  ],
+  "actualBounds": {
+    "min": [
+      -21.670000076293945,
+      0,
+      -22.969999313354492
+    ],
+    "max": [
+      21.670000076293945,
+      156.66720581054688,
+      22.969999313354492
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3780,
+    "vertices": 7528,
+    "materials": 5,
+    "bytes": 319608,
+    "sha256": "sha256:8cc645a52c0abe7a1aecd857f9d1b7fc21bdad143fe05353d381e642436a579b"
+  }
+}

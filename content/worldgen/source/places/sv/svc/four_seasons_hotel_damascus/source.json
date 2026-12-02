@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.four_seasons_hotel_damascus",
+  "kind": "static-structure",
+  "title": "Four Seasons Hotel Damascus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.four_seasons_hotel_damascus",
+        "output": "assets/places/sv/svc/four_seasons_hotel_damascus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0afc667ae728022da77b73cfae2a76037f733203d9a321f15cf7fd432d432021"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/four-seasons.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

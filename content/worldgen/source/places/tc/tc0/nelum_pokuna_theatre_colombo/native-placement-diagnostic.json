@@ -1,0 +1,117 @@
+{
+  "reviewedOn": "2026-12-01",
+  "app": "Molen World Explorer WebGL",
+  "state": "draft",
+  "sourceHash": "sha256:d5e36e9037d773b5de2f67172e2bde5e8ecb9528eb149fe33f002b48b14512d6",
+  "runtimeHash": "sha256:bcaf653ef7f16722fe7572d38c016434cb92aca6ec3297c4cf4c2d52132b8525",
+  "placementTrialHash": "sha256:e6a3329fc1d21f94ef59fed4a1ee47c25d398e54c8c42a2d9ac15757a7fece49",
+  "packageProvenanceHash": "sha256:0ea61ee035b896aeaa54008fb88327d1399226d842425a1e867082ea180c7f67",
+  "nativeInputs": {
+    "originalMapSha256": "sha256:ed84b1a79868dc0690450208f960406a8b3bc3cd5c8bf2bdd913736e41d4f170",
+    "missingEdgeSamples": 770,
+    "map": "https://api.openstreetmap.org/api/0.6/map?bbox=79.8588,6.9084,79.8637,6.9123",
+    "mapLicense": "ODbL-1.0",
+    "derivedArchive": "sha256:d7dd9e82987489f9f0c76cf09f9b41a4cb5d836d6a18c26b6457f53cb640d27a",
+    "terrainArchive": "sha256:565a3ce2653d032af6d6b888ab65c155ca86bea361a9c85a762b53b6f8c823a7",
+    "retainedTileChecksums": [
+      {
+        "z": 15,
+        "x": 23652,
+        "y": 15753,
+        "hash": "sha256:b38df8e0337aa757be37442520e630843034cf7b766d73f5cbfdbff824e7f970"
+      },
+      {
+        "z": 15,
+        "x": 23653,
+        "y": 15753,
+        "hash": "sha256:33777f1aaaf869d47005bdcedd8e8660c50cc31fc7c035cbbf1b273f49a099d2"
+      }
+    ],
+    "mapFeatureCounts": {
+      "roads": 69,
+      "landuse": 24,
+      "buildings": 153
+    },
+    "mapNotes": "Re-encoded retained map geometry for browser site review. The geographically limited extract and layer simplification are recorded. Original Terrarium samples were converted to viewer PNG16 using the declared package elevation range. Where a neighbor tile is missing the outmost sample duplicates its last known edge."
+  },
+  "originalMapFootprint": {
+    "id": "35184604813239",
+    "rawMvtArea": 7447.867317074138,
+    "cutoutCoveredArea": 7435.9023858740275,
+    "proportion": 0.9983935090824348,
+    "minimumCoverage": 0.96,
+    "sourceWay": 232724407,
+    "verifiedRenderedBuildingCountChange": -1
+  },
+  "placementTrial": ".artifacts/next-100-landmarks/parallel-colombo/nelum_pokuna_theatre_colombo-placement-native-cutout-trial.json",
+  "observations": [
+    {
+      "name": "retained-theatre-baseline",
+      "receiptHash": "sha256:ad485ca58309bec3804b9e6876b5c93294d3526a407870d0db24b9053401d220",
+      "imageHash": "sha256:f7af8db68c5924a54a8f16b903428ea4f091ee9ad15d1b89b6c7f5352b93c40b",
+      "modelDrawn": false,
+      "tier": null,
+      "nativeVisibleBuildings": 153,
+      "sourceHash": "sha256:d5e36e9037d773b5de2f67172e2bde5e8ecb9528eb149fe33f002b48b14512d6",
+      "runtimeHash": "sha256:bcaf653ef7f16722fe7572d38c016434cb92aca6ec3297c4cf4c2d52132b8525",
+      "terrainState": "tiles 2 resident · 0 loading terrain · 0 loading layers · 0 failed",
+      "contactClearancesMeters": []
+    },
+    {
+      "name": "retained-theatre-grade-baseline",
+      "receiptHash": "sha256:a066ae5d0d8da3b0b4501584944d475ebd12b3a2c7c6d615f417244a91865051",
+      "imageHash": "sha256:8dde67da959819ed710b680e87cfdcfebe286e0e707a82406e5a6aad7a29a4fb",
+      "modelDrawn": true,
+      "tier": "street",
+      "nativeVisibleBuildings": 153,
+      "sourceHash": "sha256:d5e36e9037d773b5de2f67172e2bde5e8ecb9528eb149fe33f002b48b14512d6",
+      "runtimeHash": "sha256:bcaf653ef7f16722fe7572d38c016434cb92aca6ec3297c4cf4c2d52132b8525",
+      "terrainState": "tiles 2 resident · 0 loading terrain · 0 loading layers · 0 failed",
+      "contactClearancesMeters": [
+        -0.054,
+        -1.327,
+        2.49,
+        -2.872,
+        3.17,
+        -0.149,
+        1.407,
+        0
+      ]
+    },
+    {
+      "name": "retained-theatre-cutout",
+      "receiptHash": "sha256:7044efb27d766d5c8987492c8f1e572b096a45ef38e1c2cf2e6e1855cf33aae9",
+      "imageHash": "sha256:1bbb435736b61683e169f492eb9313a729c69e307d0646a5dd1de4d4721d7299",
+      "modelDrawn": true,
+      "tier": "street",
+      "nativeVisibleBuildings": 152,
+      "sourceHash": "sha256:d5e36e9037d773b5de2f67172e2bde5e8ecb9528eb149fe33f002b48b14512d6",
+      "runtimeHash": "sha256:bcaf653ef7f16722fe7572d38c016434cb92aca6ec3297c4cf4c2d52132b8525",
+      "terrainState": "tiles 2 resident · 0 loading terrain · 0 loading layers · 0 failed",
+      "contactClearancesMeters": [
+        0.025,
+        -1.363,
+        2.49,
+        -2.872,
+        3.17,
+        -0.149,
+        1.407,
+        0
+      ]
+    }
+  ],
+  "elevation": {
+    "contacts": ".artifacts/next-100-landmarks/parallel-colombo/native-input/terrain-contact-controls.json",
+    "contactsHash": "sha256:d6ff19c3309d2331498f85c5aac4d310e083ff2f280d18ca50660a0dbba1f027",
+    "sourceOutlineRangeMeters": [
+      9.0877,
+      16.9421
+    ],
+    "trialAnchorMeters": 13.188,
+    "nativeBaseClearanceRangeMeters": [
+      -2.872,
+      3.17
+    ]
+  },
+  "review": "The native test uses the street model and 0-degree authored east/south axes. The north entrance fronts the retained approach. The explicit traced outline removes one whole default building at the same camera; the surrounding exact map is retained. The flat grade trial sinks at some base controls and floats at others. Surveyed threshold and perimeter grade and an appropriate footings correction remain pending."
+}

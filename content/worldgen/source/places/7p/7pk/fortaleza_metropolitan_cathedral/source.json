@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fortaleza_metropolitan_cathedral",
+  "kind": "static-structure",
+  "title": "Fortaleza Metropolitan Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fortaleza_metropolitan_cathedral",
+        "output": "assets/places/7p/7pk/fortaleza_metropolitan_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b12013403f1b867651a4bbd580bb0f60933816a0df3a2dbfa3c597b358031fba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

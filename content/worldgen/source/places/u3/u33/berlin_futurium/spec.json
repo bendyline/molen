@@ -1,0 +1,191 @@
+{
+  "id": "berlin_futurium",
+  "assetId": "molen.worldgen.structure.berlin_futurium",
+  "title": "Futurium",
+  "category": "science museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.37445,
+    "latitude": 52.52401
+  },
+  "visualBrief": "Faceted low block clad in patterned cast glass. Recessed tall windows facing the Spree and the city. Walkable roof with a raised public terrace.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The Spree-side entrance, approximately south",
+    "origin": "Published reference point with local grade at zero"
+  },
+  "sourceFacts": {
+    "approximateFootprintSquareMeters": 4000,
+    "maximumEntranceCantileverMeters": 18,
+    "glazedViewingFacadeWidthMeters": 28,
+    "glazedViewingFacadeHeightsMeters": [
+      8,
+      11
+    ],
+    "nominalFacadeCassetteEdgeMeters": 0.7
+  },
+  "referencePages": [
+    "https://richtermusikowski.com/en/project/fut-futurium-en/",
+    "https://futurium.de/en/about-us/architecture",
+    "https://www.saint-gobain-glass.com/futurium-exhibition-center-germany",
+    "https://mapcarta.com/W500735910",
+    "https://whc.unesco.org/en/statesparties/de/"
+  ],
+  "geometrySource": "Original procedural mesh based on published facts and architectural appearance.",
+  "fidelityTarget": "medium-fi",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u3/u33/berlin_futurium/models/futurium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "skin": {
+            "graph": "glass_frit_triangular",
+            "slot": "wall",
+            "roughness": 0.33,
+            "metallic": 0.12
+          },
+          "flashing": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "trim",
+            "roughness": 0.46,
+            "metallic": 0.22
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.77,
+            "metallic": 0
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "large-glazed-walls",
+            "slot": "window",
+            "baseColorFactor": [
+              0.48,
+              0.66,
+              0.72,
+              0.76
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.24,
+            "metallic": 0.06
+          },
+          "solar": {
+            "localRef": "palette:#fefefe",
+            "name": "roof-solar-cells",
+            "slot": "roof",
+            "roughness": 0.28,
+            "metallic": 0.27
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Overall outline, rise and site paving are approximated from architectural views and published scale references. The modeled cassettes group the original 0.7 m units at medium detail.",
+    "Exact site footprint, nearby bridges, pavement and entrance levels remain unverified."
+  ],
+  "qaCameras": [
+    {
+      "name": "Spree approach",
+      "position": [
+        79,
+        37,
+        112
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "Alexanderufer forecourt",
+      "position": [
+        -91,
+        37,
+        -72
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "solar roof and skywalk",
+      "position": [
+        65,
+        101,
+        -72
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "size": [
+    76,
+    23.24788475036621,
+    65
+  ],
+  "actualBounds": {
+    "min": [
+      -39,
+      0,
+      -31
+    ],
+    "max": [
+      37,
+      23.24788475036621,
+      34
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.glass_frit_triangular",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5024,
+    "vertices": 12136,
+    "materials": 6,
+    "bytes": 500760,
+    "sha256": "sha256:f63e312c08e3468391b8d58180d4049f4043fec4131b3755d21394b4c6cb581a"
+  }
+}

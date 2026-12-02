@@ -1,0 +1,196 @@
+{
+  "id": "catetinho_brasilia",
+  "assetId": "molen.worldgen.structure.catetinho_brasilia",
+  "title": "Palácio do Catetinho",
+  "category": "historic residence",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -47.98845,
+    "latitude": -15.94764
+  },
+  "visualBrief": "A low early Brasília presidential residence in white-painted wood, raised on slender pilotis with an outside straight stair and long horizontal veranda.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the provisional front clearing. The main straight stair reaches a shallow upper balcony.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Oscar Niemeyer",
+    "constructionYear": 1956,
+    "federalListingYear": 1959,
+    "form": "Two levels with timber construction and a single-slope shallow roof"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://portal.iphan.gov.br/uploads/publicacao/roteiro_dos_acampamentos_pioneiros_no_distrito_federal.pdf#page=13",
+    "https://atom.arquivopublico.df.gov.br/index.php/informationobject/browse?genres=3860&page=8&places=3729&sf_culture=pt",
+    "https://letsbrasilia.com.br/museu-do-catetinho/",
+    "https://mapcarta.com/pt/N2673931012",
+    "https://whc.unesco.org/en/list/445/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -47.98845,
+      -15.94764
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/2673931012",
+    "sourceDocument": "site-reference.json",
+    "note": "The exact named Catetinho museum node identifies the main heritage complex beside BR-040. Archives distinguish the first preserved Catetinho from support buildings and the later Catetinho II. The building center, façade bearing and local terrain need a measured site model."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6v/6vj/catetinho_brasilia/models/catetinho.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_weatherboard",
+            "roughness": 0.92
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_weatherboard",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "glass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.41
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "This is the original surviving Catetinho I building. The kitchen support and surrounding grounds remain separate.",
+    "The archive confirms the timber form and straight stair. Room widths, total extent, terrain and bearing are visually estimated. Dimensions from the later Catetinho II are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "raised-wooden-residence",
+      "position": [
+        14,
+        6.6,
+        29
+      ],
+      "lookAt": [
+        0,
+        3,
+        2
+      ],
+      "fov": 55
+    },
+    {
+      "name": "stair-and-veranda",
+      "position": [
+        -5.4,
+        2.6,
+        16
+      ],
+      "lookAt": [
+        0,
+        4.2,
+        4.5
+      ],
+      "fov": 67
+    },
+    {
+      "name": "roof-and-pilotis",
+      "position": [
+        18,
+        17,
+        14
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "rear-building-line",
+      "position": [
+        -20,
+        13,
+        -18
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    23.100000381469727,
+    6.789999961853027,
+    13.305000305175781
+  ],
+  "actualBounds": {
+    "min": [
+      -11.550000190734863,
+      0,
+      -4.880000114440918
+    ],
+    "max": [
+      11.550000190734863,
+      6.789999961853027,
+      8.425000190734863
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_weatherboard",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_weatherboard",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1650,
+    "vertices": 3300,
+    "materials": 5,
+    "bytes": 141852,
+    "sha256": "sha256:ecd1078d6b35836f4181b7c747648a8f004a304b49d166ac6241013be39ada87"
+  }
+}

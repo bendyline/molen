@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.theatro_jose_de_alencar_fortaleza",
+  "kind": "static-structure",
+  "title": "Theatro José de Alencar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.theatro_jose_de_alencar_fortaleza",
+        "output": "assets/places/7p/7pk/theatro_jose_de_alencar_fortaleza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a86a6a18967c268466db9c0b64afd59bf1962f58f4fb39cb847e3e7ac9cab84"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

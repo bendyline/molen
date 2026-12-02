@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ushaka_phantom_ship_durban",
+  "kind": "static-structure",
+  "title": "uShaka Phantom Ship",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ushaka_phantom_ship_durban",
+        "output": "assets/places/kd/kdw/ushaka_phantom_ship_durban/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7601154746133a72f1797886bb5c3b6f77c8773e0fdd268efdc6bacb8f0b534c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.charles_h_wright_museum_detroit",
+  "kind": "static-structure",
+  "title": "Charles H. Wright Museum of African American History",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.charles_h_wright_museum_detroit",
+        "output": "assets/places/dp/dps/charles_h_wright_museum_detroit/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f2cd99cf16f1b953c803820db13b348464a030f8c2b6aace114cb9a30735f475"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/wright-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

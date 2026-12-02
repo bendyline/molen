@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_mosque_al_mashun_medan",
+  "kind": "static-structure",
+  "title": "Great Mosque of Medan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_mosque_al_mashun_medan",
+        "output": "assets/places/w0/w0w/great_mosque_al_mashun_medan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8b6a75dfb2b278e2e2ba01c390480c9d5c9e437dcfd6d92d89f179643602387b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

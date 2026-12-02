@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dr_chau_chak_wing_building",
+  "kind": "static-structure",
+  "title": "Dr Chau Chak Wing Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dr_chau_chak_wing_building",
+        "output": "assets/places/r3/r3g/dr_chau_chak_wing_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bfc00c3ec891e0f443d025d2e7ac14bb55e63f9f2ae063a5c438d98479ef06e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/chak-wing.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "draft-placement-evidence.json"
+    ]
+  }
+}

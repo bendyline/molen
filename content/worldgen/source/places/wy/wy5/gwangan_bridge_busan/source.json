@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gwangan_bridge_busan",
+  "kind": "static-structure",
+  "title": "Gwangan Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gwangan_bridge_busan",
+        "output": "assets/places/wy/wy5/gwangan_bridge_busan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:58341f3e96f15c6e09ab183afd98562b1c9a2500ea5d433dd96286ad4fa165fa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

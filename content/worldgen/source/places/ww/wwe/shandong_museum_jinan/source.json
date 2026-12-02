@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shandong_museum_jinan",
+  "kind": "static-structure",
+  "title": "Shandong Museum, Jinan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shandong_museum_jinan",
+        "output": "assets/places/ww/wwe/shandong_museum_jinan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d01399c6671a069300c8326d106c8e674f98110a3753acacb93e0e9d718dd6c8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/shandong-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.daniels_fisher_tower_denver",
+  "kind": "static-structure",
+  "title": "Daniels & Fisher Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.daniels_fisher_tower_denver",
+        "output": "assets/places/9x/9xj/daniels_fisher_tower_denver/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dfa96976b8b1ee40526167abf21ab12997c83449c6518f1867c62ee91192cc80"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/daniels-fisher-tower-denver.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

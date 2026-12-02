@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kanpur_sangrahalaya",
+  "kind": "static-structure",
+  "title": "Kanpur Sangrahalaya",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kanpur_sangrahalaya",
+        "output": "assets/places/tu/tu9/kanpur_sangrahalaya/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ddedb01049a4e43bf2a97de61e3d50b070d92bbcc31abfeae65ca81389732782"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/kem-hall.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

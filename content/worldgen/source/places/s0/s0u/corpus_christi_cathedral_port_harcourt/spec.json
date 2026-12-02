@@ -1,0 +1,260 @@
+{
+  "id": "corpus_christi_cathedral_port_harcourt",
+  "assetId": "molen.worldgen.structure.corpus_christi_cathedral_port_harcourt",
+  "title": "Corpus Christi Cathedral",
+  "category": "cathedral",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.00422,
+    "latitude": 4.79765
+  },
+  "visualBrief": "Ochre cathedral shell with tall arched windows, paired entrance-side towers, shaded portico and raised facade steps.",
+  "size": [
+    33.70000076293945,
+    26.06999921798706,
+    65.36999893188477
+  ],
+  "actualBounds": {
+    "min": [
+      -16.850000381469727,
+      -0.5199999809265137,
+      -33.904998779296875
+    ],
+    "max": [
+      16.850000381469727,
+      25.549999237060547,
+      31.46500015258789
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal Kaduna Street frontage",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The Diocese identifies the Corpus Et Sanguis Christi Cathedral at 1 Kaduna Street in D-Line and dates erection to October 1991.",
+    "The dated exterior photograph provides the gabled massing and repeated openings. A separate street view documents warm ochre walls, domed entrance-side forms and dark entrance cladding.",
+    "The named map building is separate from the surrounding religious property."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.catholicdioceseph.org/port-harcourt-deanery/",
+    "https://commons.wikimedia.org/wiki/File:3D_view_of_Corpus_Christi_Cathedral_Catholic_Church.jpg",
+    "https://en.advisor.travel/poi/Corpus-Christi-Cathedral-Port-Harcourt-30893",
+    "https://mapcarta.com/W665790934"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      7.00422,
+      4.79765
+    ],
+    "heading": 0.63,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W665790934",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named cathedral way 665790934 supplies the building center. A published geotag places the camera southeast of the mapped shell. The photographed angle provides a provisional southeast-facing entrance; exact azimuth and ground grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior height, tower profiles, widths and annex forms are proportional estimates from photographs. The surrounding complex and interiors are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "entrance-and-paired-towers",
+      "position": [
+        50,
+        29,
+        63
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "entry-arches-and-steps",
+      "position": [
+        -14,
+        10,
+        42
+      ],
+      "lookAt": [
+        0,
+        10,
+        20
+      ],
+      "fov": 59
+    },
+    {
+      "name": "sanctuary-and-window-rhythm",
+      "position": [
+        -38,
+        26,
+        -60
+      ],
+      "lookAt": [
+        0,
+        10,
+        -7
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s0/s0u/corpus_christi_cathedral_port_harcourt/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.89
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.87
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.78
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#4f5d55",
+        "name": "Recessed cathedral windows",
+        "roughness": 0.44
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4f5d55",
+            "name": "Recessed cathedral windows",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4f5d55",
+            "name": "Recessed cathedral windows",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4277,
+    "vertices": 7323,
+    "materials": 6,
+    "bytes": 318676,
+    "sha256": "sha256:e1f9a13c1e04c8c33ff9326bc44fc1ff2f7b0ce9dd4ddcf6fbb95b29266cfa30"
+  }
+}

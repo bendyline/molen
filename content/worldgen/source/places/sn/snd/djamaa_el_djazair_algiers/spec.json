@@ -1,0 +1,185 @@
+{
+  "id": "djamaa_el_djazair_algiers",
+  "assetId": "molen.worldgen.structure.djamaa_el_djazair_algiers",
+  "title": "Djamaa el Djazaïr",
+  "category": "mosque",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.14078,
+    "latitude": 36.73476
+  },
+  "sourceFacts": {
+    "minaretMeters": 265,
+    "centralComplexLengthMeters": 600,
+    "prayerHallSideMeters": 145,
+    "domeBaseDiameterMeters": 50,
+    "domeTopMeters": 70,
+    "completed": 2020
+  },
+  "visualBrief": "Detached 265 m tapered square minaret. Square colonnaded prayer hall and large central dome. Low procession of open and enclosed courts.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X runs toward the prayer end on the east-southeast complex axis. The provisional heading follows the plan’s Mecca orientation and needs georeferenced footprint and court control.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.ksp-engel.com/media/pages/presse/35fcd55b24-1713777748/211225-cp-gma-prix-national-d-architecture-d-algerie_fr.pdf#page=2",
+    "https://cdn.pressebox.de/a/585c9fc430531cbc/attachments/1179863.attachment/filename/KSP_GMA_Informations_sur_larchitecture.pdf#page=2",
+    "https://www.openstreetmap.org/way/226928471",
+    "https://mapcarta.com/W226928471",
+    "https://whc.unesco.org/en/list/565/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Individual prayer and court levels, secondary building boundaries and site-relative tower offsets are approximate; the authored object focuses on the axial prayer, court and minaret group.",
+    "The surrounding theological school, conference facilities and landscape campus are outside the core model footprint."
+  ],
+  "qaCameras": [
+    {
+      "name": "minaret prayer hall and courtyard axis",
+      "position": [
+        515,
+        314,
+        446
+      ],
+      "lookAt": [
+        10,
+        87,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof dome and separated tower",
+      "position": [
+        -493,
+        257,
+        -407
+      ],
+      "lookAt": [
+        0,
+        77,
+        1
+      ],
+      "fov": 46
+    },
+    {
+      "name": "calla colonnade and prayer hall",
+      "position": [
+        220,
+        37,
+        144
+      ],
+      "lookAt": [
+        94,
+        20,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sn/snd/djamaa_el_djazair_algiers/models/djamaa-el-djazair.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "paving": {
+            "graph": "stone_travertine",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "screen": {
+            "graph": "metal_perforated_square",
+            "slot": "trim",
+            "roughness": 0.63,
+            "metallic": 0.15
+          },
+          "dome": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.69,
+            "metallic": 0.12
+          },
+          "relief": {
+            "graph": "stone_ashlar",
+            "slot": "trim",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed prayer hall and minaret glazing",
+            "slot": "window",
+            "roughness": 0.33,
+            "metallic": 0.07
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    604.989990234375,
+    265,
+    152.4000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -313,
+      0,
+      -79.4000015258789
+    ],
+    "max": [
+      291.989990234375,
+      265,
+      73
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5756,
+    "vertices": 11424,
+    "materials": 6,
+    "bytes": 484064,
+    "sha256": "sha256:707c89883511a1f7fb71bdfe94ba586018d41e8d902dfc27013136b2e721cd5e"
+  }
+}

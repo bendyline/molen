@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.place_ville_marie_montreal",
+  "kind": "static-structure",
+  "title": "1 Place Ville Marie",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.place_ville_marie_montreal",
+        "output": "assets/places/f2/f25/place_ville_marie_montreal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8912355d89b87009440b4f906be937e885ad188a3863555d1f91c918e99375d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/place-ville-marie.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

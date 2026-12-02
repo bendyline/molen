@@ -1,0 +1,218 @@
+{
+  "id": "great_mosque_al_mashun_medan",
+  "assetId": "molen.worldgen.structure.great_mosque_al_mashun_medan",
+  "title": "Great Mosque of Medan",
+  "category": "mosque",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 98.687321,
+    "latitude": 3.575111
+  },
+  "visualBrief": "Octagonal ivory prayer hall with green detail, bulbous faceted dark roof domes, four entrance wings, pronounced arches and a detached northwest tower.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z is the street-facing entrance wing in the northeastern view. The building's named Wikimedia/heritage point identifies the octagonal prayer hall. The northwest detached minaret is an approximate site component. No verified OSM polygon ID for the hall is available in the retained sources."
+  },
+  "sourceFacts": {
+    "completed": 1909,
+    "reportedHallAreaSquareMeters": 874,
+    "reportedMainHallPlanSpanMeters": 30
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://medantourism.medan.go.id/destinasi_wisata/public/detail/3",
+    "https://cagarbudayamedan.com/sites/masjid-raya-al-mashun",
+    "https://repositori.kemendikdasmen.go.id/31210/1/EXPLORING%20OLD%20MOSQUES%20IN%20NORTH%20SUMATRA.PDF#page=20",
+    "https://commons.wikimedia.org/wiki/File:Masjid_Raya_Al_Mashun_1.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Great_Mosque_of_Medan"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      98.687321,
+      3.575111
+    ],
+    "heading": 2.79,
+    "groundModelY": 0,
+    "source": "https://commons.wikimedia.org/wiki/Category:Great_Mosque_of_Medan",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z is the street-facing entrance wing in the northeastern view. The building's named Wikimedia/heritage point identifies the octagonal prayer hall. The northwest detached minaret is an approximate site component. No verified OSM polygon ID for the hall is available in the retained sources. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w0/w0w/great_mosque_al_mashun_medan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "footing": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "tile_flat",
+        "slot": "roof",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "tile_glazed",
+        "slot": "trim",
+        "roughness": 0.68,
+        "metallic": 0.12
+      },
+      "shade": {
+        "localRef": "palette:#ffffff",
+        "name": "shaded horseshoe openings",
+        "slot": "window",
+        "roughness": 0.82,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "footing": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "tile_glazed",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "shade": {
+            "localRef": "palette:#ffffff",
+            "name": "shaded horseshoe openings",
+            "slot": "window",
+            "roughness": 0.82,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        70,
+        37,
+        85
+      ],
+      "lookAt": [
+        4,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -70,
+        49,
+        -88
+      ],
+      "lookAt": [
+        4,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        20,
+        8,
+        45
+      ],
+      "lookAt": [
+        0,
+        11,
+        12
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    48.94000053405762,
+    27.31999969482422,
+    43.08000183105469
+  ],
+  "actualBounds": {
+    "min": [
+      -21.540000915527344,
+      0,
+      -21.540000915527344
+    ],
+    "max": [
+      27.399999618530273,
+      27.31999969482422,
+      21.540000915527344
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3572,
+    "vertices": 7008,
+    "materials": 5,
+    "bytes": 298388,
+    "sha256": "sha256:8b6a75dfb2b278e2e2ba01c390480c9d5c9e437dcfd6d92d89f179643602387b"
+  }
+}

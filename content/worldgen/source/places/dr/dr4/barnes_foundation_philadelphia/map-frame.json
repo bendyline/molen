@@ -7,7 +7,7 @@
   "heading": 2.98253257416,
   "headingUncertaintyDegrees": 12,
   "northControl": "Design narrative orients the exterior reflecting pool north, the west cantilever and east forecourt independently. The model's front is toward the pool.",
-  "grade": "Center bilinear sample is 11.30 m from retained z15 raw DEM. Native plaza grade, east approach and parcel geometry need separate review.",
+  "grade": "At the current draft pose, the retained z15 raster places the center at 11.277 m. The diagnostic shows the south gallery base can be 1.495 m above that raster and the reflecting-pool apron can be 1.573 m below it. Native public approach and parcel geometry remain pending.",
   "nativeCoverage": {
     "standardLocalTerrainAvailable": true,
     "standardLocalFootprintAvailable": false,
@@ -37,5 +37,181 @@
     ]
   },
   "status": "draft",
-  "replaceFootprint": false
+  "replaceFootprint": false,
+  "terrainDiagnostic": {
+    "id": "barnes.foundation.philadelphia",
+    "sourceHash": "sha256:61785327ba761785b4b60812670211bb1ef7e1624b1bccd235fe1990e3c63956",
+    "runtimeHash": "sha256:040126775a41a715fd9830182d900150856734c5f535f3f326b8fc41398d5c0f",
+    "state": "draft",
+    "anchor": [
+      -75.17271,
+      39.96063
+    ],
+    "heading": 2.98253257416,
+    "terrainDatumMeters": 11.277,
+    "sources": [
+      {
+        "z": 15,
+        "x": 9541,
+        "y": 12408,
+        "sha256": "sha256:6c5e22ec3ebd05473bb0f4ecd52c96f4a5c473d452f9f2fb87a05134347c4f1c",
+        "source": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9541/12408.png"
+      },
+      {
+        "z": 15,
+        "x": 9541,
+        "y": 12409,
+        "sha256": "sha256:bac60a66685eeb1182872d55d39d1db55b808186e163a969714dab84a53caeea",
+        "source": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9541/12409.png"
+      }
+    ],
+    "attribution": "Mapzen elevation tiles. Recovered original Terrarium samples.",
+    "resolutionMeters": 3.662,
+    "method": "Projected the authored foundation and paving envelopes using the draft heading, then sampled the original z15 raster at 2 m intervals and at the envelope corners. Each clearance refers to the bottom of the listed part relative to the retained raster.",
+    "groundContacts": [
+      {
+        "name": "South gallery foundation",
+        "rectangle": [
+          -47.32,
+          -28.27,
+          39.42,
+          -6.08
+        ],
+        "baseLocalY": 0,
+        "samples": 532,
+        "terrainMeters": [
+          9.782,
+          11.59
+        ],
+        "clearanceMeters": [
+          -0.313,
+          1.495
+        ],
+        "lowestPoint": [
+          39.42,
+          -28.27
+        ],
+        "highestPoint": [
+          -47.32,
+          -18.27
+        ]
+      },
+      {
+        "name": "North gallery foundation",
+        "rectangle": [
+          -46.62,
+          7.54,
+          32.42,
+          22.09
+        ],
+        "baseLocalY": 0,
+        "samples": 324,
+        "terrainMeters": [
+          11.025,
+          12.106
+        ],
+        "clearanceMeters": [
+          -0.829,
+          0.253
+        ],
+        "lowestPoint": [
+          32.42,
+          7.54
+        ],
+        "highestPoint": [
+          -46.62,
+          22.09
+        ]
+      },
+      {
+        "name": "West linking gallery foundation",
+        "rectangle": [
+          -48.82,
+          -13.01,
+          -35.88,
+          20.23
+        ],
+        "baseLocalY": 0,
+        "samples": 123,
+        "terrainMeters": [
+          11.471,
+          12.004
+        ],
+        "clearanceMeters": [
+          -0.726,
+          -0.193
+        ],
+        "lowestPoint": [
+          -36.82,
+          -9.01
+        ],
+        "highestPoint": [
+          -40.82,
+          18.99
+        ]
+      },
+      {
+        "name": "Reflecting-pool paved apron",
+        "rectangle": [
+          -34,
+          26.05,
+          33.9,
+          40.2
+        ],
+        "baseLocalY": 0,
+        "samples": 276,
+        "terrainMeters": [
+          11.351,
+          12.85
+        ],
+        "clearanceMeters": [
+          -1.573,
+          -0.073
+        ],
+        "lowestPoint": [
+          33.9,
+          26.05
+        ],
+        "highestPoint": [
+          -34,
+          40.2
+        ]
+      },
+      {
+        "name": "Entrance deck",
+        "rectangle": [
+          -24.45,
+          21.75,
+          -11.7,
+          37.28
+        ],
+        "baseLocalY": 0.48,
+        "samples": 60,
+        "terrainMeters": [
+          11.57,
+          12.504
+        ],
+        "clearanceMeters": [
+          -0.746,
+          0.187
+        ],
+        "lowestPoint": [
+          -11.7,
+          21.75
+        ],
+        "highestPoint": [
+          -24.45,
+          37.28
+        ]
+      }
+    ],
+    "geography": {
+      "osmWay": 183620616,
+      "cityFootprintSource": "https://opendataphilly.org/datasets/building-footprints/",
+      "independentElevationSource": "https://apps.nationalmap.gov/epqs/",
+      "exactFootprintAvailable": false,
+      "reportedVerticalDatum": "Retained provider only; city and USGS queries unavailable."
+    },
+    "decision": "Draft. Recorded diagnostic terrain contact at the current model pose. Obtain the exact building and plaza outlines and independent entrance and street elevations before approving native placement."
+  }
 }

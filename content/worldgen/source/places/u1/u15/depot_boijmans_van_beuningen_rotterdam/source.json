@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.depot_boijmans_van_beuningen_rotterdam",
+  "kind": "static-structure",
+  "title": "Depot Boijmans Van Beuningen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.depot_boijmans_van_beuningen_rotterdam",
+        "output": "assets/places/u1/u15/depot_boijmans_van_beuningen_rotterdam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f42a243c50b695c0a70a8b280b3c25a5955ff7b0f1fc78465e4d8633a204c98a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/depot-boijmans.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

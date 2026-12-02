@@ -1,0 +1,179 @@
+{
+  "id": "palais_des_sports_ouaga_2000",
+  "assetId": "molen.worldgen.structure.palais_des_sports_ouaga_2000",
+  "title": "Palais des Sports de Ouaga 2000",
+  "category": "sports arena",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.49855,
+    "latitude": 12.31576
+  },
+  "visualBrief": "The circular 90 m indoor hall has a shallow steel roof, pale masonry, splayed perimeter supports and broad stairs framing a central entrance clock.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the photographed clock entrance. The real compass bearing remains provisional.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "hallDiameterMeters": 90,
+    "roofSteelTonnes": 400
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.aicagencebf.com/index.php?id_rea=57&page=realisation",
+    "https://burkina24.com/2011/09/27/palais-des-sports-de-ouaga-2000-la-necessite-de-construire-des-plateaux-annexes/",
+    "https://gouvernement.gov.bf/?p=15903",
+    "https://mapcarta.com/W149548250"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.49855,
+      12.31576
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/149548250",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W149548250 identifies the sports complex. Its published point is a draft search centre. Confirm the exact circular arena and its clock-side approach in native mapping before approval."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ef/efn/palais_des_sports_ouaga_2000/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.76
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof height, stairs and support profiles are estimated from published exterior photos. The model covers the main arena and immediate approach."
+  ],
+  "qaCameras": [
+    {
+      "name": "Front and characteristic silhouette",
+      "position": [
+        71,
+        39,
+        118
+      ],
+      "lookAt": [
+        0,
+        8,
+        10
+      ],
+      "fov": 40
+    },
+    {
+      "name": "Opposite elevated view",
+      "position": [
+        -85,
+        86,
+        85
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 39
+    },
+    {
+      "name": "Entrance detail",
+      "position": [
+        22,
+        10,
+        87
+      ],
+      "lookAt": [
+        0,
+        8,
+        43
+      ],
+      "fov": 42
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    92.94392395019531,
+    16.58999939262867,
+    99.70357513427734
+  ],
+  "actualBounds": {
+    "min": [
+      -46.471961975097656,
+      -0.20000000298023224,
+      -46.457698822021484
+    ],
+    "max": [
+      46.471961975097656,
+      16.389999389648438,
+      53.24587631225586
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2984,
+    "vertices": 5470,
+    "materials": 4,
+    "bytes": 235636,
+    "sha256": "sha256:c179db95bde850e183b1e6b63b917692e6d4a666a768b5a2fde2bb707e5da7ef"
+  }
+}

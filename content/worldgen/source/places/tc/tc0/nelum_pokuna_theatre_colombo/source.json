@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nelum_pokuna_theatre_colombo",
+  "kind": "static-structure",
+  "title": "Nelum Pokuna Mahinda Rajapaksa Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nelum_pokuna_theatre_colombo",
+        "output": "assets/places/tc/tc0/nelum_pokuna_theatre_colombo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d5e36e9037d773b5de2f67172e2bde5e8ecb9528eb149fe33f002b48b14512d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/scalloped-open-air-roof.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

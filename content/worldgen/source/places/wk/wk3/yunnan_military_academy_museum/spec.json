@@ -1,0 +1,183 @@
+{
+  "id": "yunnan_military_academy_museum",
+  "assetId": "molen.worldgen.structure.yunnan_military_academy_museum",
+  "title": "Yunnan Military Academy History Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 102.699,
+    "latitude": 25.0508
+  },
+  "visualBrief": "Four ochre masonry school wings with red window frames, roof tiles and corner arch passages around a square courtyard.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the south wing and central entrance study. Exact historic perimeter alignment and stairs require the original map review."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 10,
+    "wingCount": 4,
+    "wingLengthMeters": 120,
+    "wingDepthMeters": 10
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.yunnanmilitaryacademymuseum.com/intro",
+    "https://m.voc.com.cn/news/detail/14554016",
+    "https://commons.wikimedia.org/wiki/Category:Yunnan_Military_Academy",
+    "https://mapcarta.com/W24046825",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      102.699,
+      25.0508
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/24046825",
+    "sourceDocument": "site-reference.json",
+    "note": "The mapped academy museum grounds sit beside Green Lake. This asset models the permanent historic four-wing main building and open courtyard."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wk/wk3/yunnan_military_academy_museum/models/yunnan-academy.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "ochre-quadrangle",
+      "position": [
+        112,
+        73,
+        146
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "southern-portico",
+      "position": [
+        17,
+        5,
+        91
+      ],
+      "lookAt": [
+        0,
+        5,
+        59
+      ],
+      "fov": 55
+    },
+    {
+      "name": "courtyard-and-roofs",
+      "position": [
+        -100,
+        100,
+        -116
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    121.1500015258789,
+    10,
+    121.1500015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -60.57500076293945,
+      0,
+      -60.57500076293945
+    ],
+    "max": [
+      60.57500076293945,
+      10,
+      60.57500076293945
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8696,
+    "vertices": 17400,
+    "materials": 5,
+    "bytes": 734008,
+    "sha256": "sha256:611762e82a21d8db41cd4b29f2ae4923e60f3a97f793e4f12acaa606b7aeeb20"
+  }
+}

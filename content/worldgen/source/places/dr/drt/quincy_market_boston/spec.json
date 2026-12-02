@@ -1,0 +1,184 @@
+{
+  "id": "quincy_market_boston",
+  "assetId": "molen.worldgen.structure.quincy_market_boston",
+  "title": "Quincy Market",
+  "category": "market hall",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.0548,
+    "latitude": 42.36022
+  },
+  "visualBrief": "Long gray granite market wings with repeated bays. Four-column Doric porticos and gable pediments at both ends. Arched center pavilion with a low copper dome and lantern.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The south market lane from the long central façade, with the Faneuil Hall portico on local -X",
+    "origin": "Published reference point with local grade at zero"
+  },
+  "sourceFacts": {
+    "wholeLengthMeters": 163.068,
+    "hallWidthMeters": 15.24,
+    "centralPavilionLengthMeters": 22.7076,
+    "centralPavilionWidthMeters": 16.764,
+    "bayCount": 59,
+    "porticoColumnsPerEnd": 4
+  },
+  "referencePages": [
+    "https://www.boston.gov/sites/default/files/embed/q/quincy-market-study-report.pdf",
+    "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000784_text",
+    "https://mapcarta.com/W29573399",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geometrySource": "Original procedural mesh based on measured design facts and appearance.",
+  "fidelityTarget": "medium-fi",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/drt/quincy_market_boston/models/quincy-market.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_granite",
+            "slot": "wall",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "foundation": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_granite",
+            "slot": "trim",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "copper": {
+            "graph": "metal_copper",
+            "slot": "roof",
+            "roughness": 0.6,
+            "metallic": 0.16
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "market glazing",
+            "slot": "window",
+            "roughness": 0.3,
+            "metallic": 0.02,
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Exterior main market building only. Faneuil Hall, the North Market and the South Market are separate structures. Storefront fixtures and glass details are generalized."
+  ],
+  "qaCameras": [
+    {
+      "name": "Faneuil Hall portico and central pavilion",
+      "position": [
+        -111,
+        43,
+        74
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "opposite market elevation",
+      "position": [
+        66,
+        51,
+        -82
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "arched pavilion and lantern",
+      "position": [
+        14,
+        12,
+        31
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "size": [
+    163.0919952392578,
+    17.049999237060547,
+    17.304000854492188
+  ],
+  "actualBounds": {
+    "min": [
+      -81.5459976196289,
+      0,
+      -8.652000427246094
+    ],
+    "max": [
+      81.5459976196289,
+      17.049999237060547,
+      8.652000427246094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8608,
+    "vertices": 20116,
+    "materials": 6,
+    "bytes": 831148,
+    "sha256": "sha256:afaeaac24c297ba6a158fdf70ef1387437992e8b764b5e76d8de36b3d664766a"
+  }
+}

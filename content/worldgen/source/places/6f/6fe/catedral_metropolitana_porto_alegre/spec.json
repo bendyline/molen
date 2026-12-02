@@ -1,0 +1,194 @@
+{
+  "id": "catedral_metropolitana_porto_alegre",
+  "assetId": "molen.worldgen.structure.catedral_metropolitana_porto_alegre",
+  "title": "Catedral Metropolitana de Porto Alegre",
+  "category": "cathedral",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -51.23004195,
+    "latitude": -30.0339692
+  },
+  "sourceFacts": {
+    "municipalLengthMeters": 80,
+    "overallHeightMeters": 65,
+    "completed": 1986,
+    "mapBuildingRelation": 6229597
+  },
+  "visualBrief": "Tall central ribbed dome and lantern. Paired square towers framing the pediment and main entrance. Renaissance nave and broad transepts.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points toward the Praça da Matriz plaza opening between the twin front towers. The exact pose follows retained map evidence.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://prefeitura.poa.br/smde/noticias/onze-marcos-arquitetonicos-para-conhecer-em-porto-alegre",
+    "https://www.catedralpoa.com.br/par%C3%B3quia",
+    "https://www.openstreetmap.org/relation/6229597",
+    "https://www.openstreetmap.org/way/419053911",
+    "https://whc.unesco.org/en/statesparties/br/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The ground outline and key part locations follow retained OSM boundaries. Minor architectural relief, mosaics and interior details are simplified.",
+    "Exact modern thresholds depend on terrain and neighbor review. Coarse source height at the map's parent way does not measure the whole building."
+  ],
+  "qaCameras": [
+    {
+      "name": "Praça da Matriz twin towers and dome",
+      "position": [
+        74,
+        65,
+        143
+      ],
+      "lookAt": [
+        0,
+        27,
+        3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "transept apse and Renaissance dome",
+      "position": [
+        -75,
+        83,
+        -123
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "arched entry portico and pediment",
+      "position": [
+        17,
+        19,
+        83
+      ],
+      "lookAt": [
+        1,
+        18,
+        29
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6f/6fe/catedral_metropolitana_porto_alegre/models/catedral-metropolitana.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_granite",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_copper",
+            "slot": "roof",
+            "roughness": 0.77,
+            "metallic": 0.12
+          },
+          "tile": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "door": {
+            "graph": "wood_vertical",
+            "slot": "door",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark arched cathedral glazing",
+            "slot": "window",
+            "roughness": 0.43,
+            "metallic": 0.025
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    49.08699989318848,
+    65,
+    81.73666191101074
+  ],
+  "actualBounds": {
+    "min": [
+      -24.756669998168945,
+      0,
+      -30.56785011291504
+    ],
+    "max": [
+      24.33032989501953,
+      65,
+      51.1688117980957
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2260,
+    "vertices": 4896,
+    "materials": 7,
+    "bytes": 207548,
+    "sha256": "sha256:4a1bd2608c3a1c8bf842ddc7bb16cb63e38c5f6895635ae98e82916f8dd81ba9"
+  }
+}

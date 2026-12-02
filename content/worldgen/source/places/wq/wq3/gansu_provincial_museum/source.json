@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gansu_provincial_museum",
+  "kind": "static-structure",
+  "title": "Gansu Provincial Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gansu_provincial_museum",
+        "output": "assets/places/wq/wq3/gansu_provincial_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed7f75fd114a6eca1f6bbe274c40ca7a32b6a21535eee2c4d52239ea0b558c6f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/gansu-provincial-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

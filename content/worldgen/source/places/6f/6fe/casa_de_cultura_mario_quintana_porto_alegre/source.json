@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casa_de_cultura_mario_quintana_porto_alegre",
+  "kind": "static-structure",
+  "title": "Casa de Cultura Mario Quintana",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casa_de_cultura_mario_quintana_porto_alegre",
+        "output": "assets/places/6f/6fe/casa_de_cultura_mario_quintana_porto_alegre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a5ca0e129fda2d816db23fdf10423c905a30bc71d53e652eb84de759e6f6a24"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/casa-cultura-quintana.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "fuzhou_strait_culture_arts_center",
+  "assetId": "molen.worldgen.structure.fuzhou_strait_culture_arts_center",
+  "title": "Fuzhou Strait Culture and Arts Center",
+  "category": "arts_center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 119.41335,
+    "latitude": 25.99927
+  },
+  "visualBrief": "Five white jacquard-like jasmine petal venues with stepped roof surfaces, textured louvers and plazas around river-edge gaps.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the nominal southern arrival. Individual occupied hull outlines and channel edge grades are required for placement."
+  },
+  "sourceFacts": {
+    "petalVenueCount": 5
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.pesark.com/strait.html",
+    "https://architectureprize.com/winners/winner.php?id=5339",
+    "https://english.cscec.com/english_cscec/CompanyNews/CorporateNews/202107/3370911.html",
+    "https://mapcarta.com/W1547649656",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      119.41335,
+      25.99927
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1547649656",
+    "sourceDocument": "site-reference.json",
+    "note": "The mapped arts center names the intended riverside ensemble specifically. The model includes five halls, the terrace connections and open gaps. The 2021 World Heritage Committee meeting was hosted here, while the building is an independent modern venue."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wss/fuzhou_strait_culture_arts_center/models/fuzhou-strait-arts.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "seam": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "ceramic": {
+            "slot": "wall",
+            "graph": "tile_ceramic",
+            "roughness": 0.74
+          },
+          "slat": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.65
+          },
+          "soffit": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "jasmine-petal-layout",
+      "position": [
+        266,
+        160,
+        286
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "public-splay-and-louvres",
+      "position": [
+        66,
+        13,
+        120
+      ],
+      "lookAt": [
+        0,
+        15,
+        12
+      ],
+      "fov": 54
+    },
+    {
+      "name": "waterfront-roof-sequence",
+      "position": [
+        -226,
+        236,
+        -262
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    368.07981872558594,
+    45.01106262207031,
+    247.30353546142578
+  ],
+  "actualBounds": {
+    "min": [
+      -176.43800354003906,
+      0,
+      -155.92332458496094
+    ],
+    "max": [
+      191.64181518554688,
+      45.01106262207031,
+      91.38021087646484
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 13634,
+    "vertices": 32078,
+    "materials": 7,
+    "bytes": 1322628,
+    "sha256": "sha256:18bf36f286baf3e6a91928be100ef0a01440c0c55ae6a0643e336ab31bef6e54"
+  }
+}

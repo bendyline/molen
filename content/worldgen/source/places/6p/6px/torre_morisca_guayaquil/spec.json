@@ -1,0 +1,239 @@
+{
+  "id": "torre_morisca_guayaquil",
+  "assetId": "molen.worldgen.structure.torre_morisca_guayaquil",
+  "title": "Torre Morisca",
+  "category": "clock tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.8804,
+    "latitude": -2.19571
+  },
+  "visualBrief": "Octagonal ochre tower with white molding. Round clock faces, arched windows and colored tile bands. Dark green tiled dome.",
+  "size": [
+    9.739999771118164,
+    23.239999994635582,
+    9.739999771118164
+  ],
+  "actualBounds": {
+    "min": [
+      -4.869999885559082,
+      -0.23999999463558197,
+      -4.869999885559082
+    ],
+    "max": [
+      4.869999885559082,
+      23,
+      4.869999885559082
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the nominal southern side",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Municipal documentation fixes the present clock tower inauguration on August 24, 1931.",
+    "A historical inventory gives 23 m height, octagonal base, four storeys and a green tiled dome. The municipal socioeconomic report gives 30 m, so the draft height remains unresolved."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://guayaquil.gob.ec/municipio-organiza-visitas-guiadas-torre-morisca-anos-inauguracion/",
+    "https://dspace.espol.edu.ec/retrieve/a4b1233e-8a05-4a96-b94c-2e37f82d30ca/D-64525.pdf#page=76",
+    "https://mapcarta.com/es/N869224821",
+    "https://whc.unesco.org/en/statesparties/EC"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -79.8804,
+      -2.19571
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/es/N869224821",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Exact mapped historical node identifies the tower. Verify base footprint, actual dome elevation and pedestrian detail."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model simplifies sculptural ornament and interior spaces. Nearby public grounds and unrelated mapped buildings are outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-approach",
+      "position": [
+        8.459999999999999,
+        18.400000000000002,
+        15.39
+      ],
+      "lookAt": [
+        0,
+        9.89,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "exterior-profile",
+      "position": [
+        -13.950000000000001,
+        13.799999999999999,
+        7.2
+      ],
+      "lookAt": [
+        0,
+        9.89,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "opposite-elevation",
+      "position": [
+        -12.06,
+        30.360000000000003,
+        -15.93
+      ],
+      "lookAt": [
+        0,
+        10.35,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6p/6px/torre_morisca_guayaquil/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.86
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.85
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "Clock faces and slate recesses",
+        "roughness": 0.7
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Clock faces and slate recesses",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Clock faces and slate recesses",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3976,
+    "vertices": 9776,
+    "materials": 5,
+    "bytes": 402888,
+    "sha256": "sha256:408dd219bfd7f4b6dd4fa821cf49e9edf75f8b9de3e1e2d709e118b4236e6334"
+  }
+}

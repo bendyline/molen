@@ -1,0 +1,199 @@
+{
+  "id": "nepal_art_council",
+  "assetId": "molen.worldgen.structure.nepal_art_council",
+  "title": "Nepal Art Council",
+  "category": "art gallery",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 85.323462,
+    "latitude": 27.6922191
+  },
+  "visualBrief": "A compact blue-painted modern gallery with high continuous clerestory glazing, a wide entrance canopy and small rooftop pagoda.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the provisional southwestern short facade. The model aligns to the named rectangular outline.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "designer": "Narendra Pradhan with Lain Singh Bangdel",
+    "permanentGalleryOpeningYear": 1991,
+    "designFeatures": [
+      "Two original main stories",
+      "High clerestory windows",
+      "Small pagoda open to terrace"
+    ]
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://nepalartcouncil.org.np/floor-plan/",
+    "https://www.towson.edu/campus/artsculture/centers/asianarts/documents/transformations_catalogue_high_res.pdf#page=23",
+    "https://nepaltraveller.com/sidetrack/after-kt-2077-a-look-back",
+    "https://www.openstreetmap.org/way/207293089",
+    "https://whc.unesco.org/en/list/121/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      85.323462,
+      27.6922191
+    ],
+    "heading": -0.328,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/207293089",
+    "sourceDocument": "site-reference.json",
+    "note": "The exact four-point building way supplies the approximate 15 × 25.3 m body and building axis. The entrance lies provisionally on the southwest short face. Roof, doorway access and ground need native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tuu/nepal_art_council/models/nepal-art-council.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "painted": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "stair": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The asset represents the principal purpose-built gallery. The older rooms at Babar Mahal and other nearby institutions are separate.",
+    "Wall color follows recent exterior imagery. Pavilion height, fascia and entrance proportions remain visual estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "gallery-entrance",
+      "position": [
+        10.2,
+        8.2,
+        35.8
+      ],
+      "lookAt": [
+        0,
+        5,
+        4
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roof-pagoda",
+      "position": [
+        17.1,
+        22,
+        20.1
+      ],
+      "lookAt": [
+        0,
+        7.7,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "clerestory-band",
+      "position": [
+        -16.5,
+        8.5,
+        9.9
+      ],
+      "lookAt": [
+        -1,
+        6.5,
+        1
+      ],
+      "fov": 59
+    },
+    {
+      "name": "rear-elevation",
+      "position": [
+        -14.2,
+        15,
+        -25.1
+      ],
+      "lookAt": [
+        0,
+        6.8,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    15.460000038146973,
+    13.960000038146973,
+    26.97000026702881
+  ],
+  "actualBounds": {
+    "min": [
+      -7.730000019073486,
+      0,
+      -12.84000015258789
+    ],
+    "max": [
+      7.730000019073486,
+      13.960000038146973,
+      14.130000114440918
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 888,
+    "vertices": 1776,
+    "materials": 5,
+    "bytes": 77824,
+    "sha256": "sha256:ad75ec264abb4368fa897a4c4fad6f7ac3c54f0e1be21be9cee8a799357a1806"
+  }
+}

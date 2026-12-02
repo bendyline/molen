@@ -1,0 +1,181 @@
+{
+  "id": "hejaz_railway_station_damascus",
+  "assetId": "molen.worldgen.structure.hejaz_railway_station_damascus",
+  "title": "Hejaz Railway Station",
+  "category": "historic railway station",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.29495,
+    "latitude": 33.51123
+  },
+  "sourceFacts": {
+    "completionYearCirca": 1917,
+    "entrySteps": 8,
+    "frontPlinthHeightMetersApproximate": 1.2
+  },
+  "visualBrief": "Symmetrical pale and dark stone façade with three gables. Clock and column-supported central balcony over a triple entrance. Raised dark basalt plinth and eight front steps.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The documented public north façade faces Hejaz Square.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://naseemalsham.com/uploads/Component/word%20new/Arabic/Landmarks/2012/Sa7et_7ejaz/Sa7et_7ejaz.pdf#page=3",
+    "https://commons.wikimedia.org/wiki/File:Al_hijaz_railway_station.jpg",
+    "https://whc.unesco.org/en/tentativelists/6026/",
+    "https://mapcarta.com/12693238",
+    "https://whc.unesco.org/document/115896"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The façade follows published architectural descriptions and photographs. The extent and height of the rear stay provisional. This model covers the station building without rail infrastructure."
+  ],
+  "qaCameras": [
+    {
+      "name": "northern front",
+      "position": [
+        55,
+        29,
+        77
+      ],
+      "lookAt": [
+        0,
+        8,
+        2
+      ],
+      "fov": 39
+    },
+    {
+      "name": "rear wings",
+      "position": [
+        -57,
+        31,
+        -57
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "triple entrance",
+      "position": [
+        15,
+        9,
+        46
+      ],
+      "lookAt": [
+        0,
+        9,
+        11
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/svc/hejaz_railway_station_damascus/models/hejaz-station.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "pale": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "basalt": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "wood_vertical",
+            "slot": "trim",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "inset station glazing",
+            "slot": "window",
+            "roughness": 0.44,
+            "metallic": 0.04
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    56,
+    18.399999618530273,
+    30.155000686645508
+  ],
+  "actualBounds": {
+    "min": [
+      -28,
+      0,
+      -14
+    ],
+    "max": [
+      28,
+      18.399999618530273,
+      16.155000686645508
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3210,
+    "vertices": 6710,
+    "materials": 6,
+    "bytes": 283736,
+    "sha256": "sha256:9205553181cc465355d9df383bbce925f241fde9e1d61ceee13751aa2ea31024"
+  }
+}

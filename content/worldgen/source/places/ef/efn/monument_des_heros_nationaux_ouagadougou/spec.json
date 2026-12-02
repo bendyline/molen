@@ -1,0 +1,174 @@
+{
+  "id": "monument_des_heros_nationaux_ouagadougou",
+  "assetId": "molen.worldgen.structure.monument_des_heros_nationaux_ouagadougou",
+  "title": "Monument des Héros Nationaux",
+  "category": "monument",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.50262,
+    "latitude": 12.31219
+  },
+  "visualBrief": "Four cream concrete arms sweep inward around a dark ring gallery and a warm calabash-shaped crown. The central lower calabash and stair define the memorial entrance.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the modeled ceremonial steps. The four-arm monument is approximately rotationally symmetric.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 55,
+    "concreteSupportCount": 4,
+    "calabashCount": 2
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://burkinatourism.com/Place-Memorial-aux-Heros-Nationaux.html",
+    "https://commons.wikimedia.org/wiki/File:Monument_aux_h%C3%A9ros_nationaux_-_Ouagadougou_-_2024.jpg",
+    "https://mapcarta.com/N1482784214"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.50262,
+      12.31219
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/1482784214",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM N1482784214 identifies the monument. A separate Commons subject or camera point does not replace the named OSM control. The compass alignment of the formal approach and plinth still need a map tie."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ef/efn/monument_des_heros_nationaux_ouagadougou/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.76
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Support dimensions, plaza extent and gallery elevation are proportioned from current exterior photographs."
+  ],
+  "qaCameras": [
+    {
+      "name": "Front and characteristic silhouette",
+      "position": [
+        61,
+        34,
+        100
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite elevated view",
+      "position": [
+        -71,
+        25,
+        64
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "Entrance detail",
+      "position": [
+        66,
+        83,
+        68
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 40
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    56,
+    55.150000005960464,
+    56
+  ],
+  "actualBounds": {
+    "min": [
+      -28,
+      -0.15000000596046448,
+      -28
+    ],
+    "max": [
+      28,
+      55,
+      28
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3100,
+    "vertices": 5624,
+    "materials": 3,
+    "bytes": 242040,
+    "sha256": "sha256:d6eaef1f37be613490cf4e6bfe762527dfa248aaf8a2ebc69a769da2efc8207f"
+  }
+}

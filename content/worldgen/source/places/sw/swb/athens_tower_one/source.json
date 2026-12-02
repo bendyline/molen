@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.athens_tower_one",
+  "kind": "static-structure",
+  "title": "Athens Tower 1",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.athens_tower_one",
+        "output": "assets/places/sw/swb/athens_tower_one/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba6b13d42f7359a2f333574f84ea61a561d2dc91ba8e64ea39b036aa2e4cafc7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/athens-tower-one.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

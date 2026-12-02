@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auditorium_parco_della_musica_rome",
+  "kind": "static-structure",
+  "title": "Auditorium Parco della Musica Ennio Morricone",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auditorium_parco_della_musica_rome",
+        "output": "assets/places/sr/sr2/auditorium_parco_della_musica_rome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f752d6bdc7eaac18b6a239b3b504f995a79ecf8e96589a57f04b8eb220a855f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/parco-della-musica.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

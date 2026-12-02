@@ -1,0 +1,190 @@
+{
+  "id": "changchun_tongde_hall",
+  "assetId": "molen.worldgen.structure.changchun_tongde_hall",
+  "title": "Tongde Hall",
+  "category": "palace",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 125.34323,
+    "latitude": 43.90398
+  },
+  "visualBrief": "A tall glazed-tile central roof and two matching yellow tiled wing roofs above a pale modern palace facade with stone entrance columns.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the documented front portico. Check orientation, connections and adjacent wings independently from the complex-wide anchor."
+  },
+  "sourceFacts": {
+    "building": "Tongde Hall palace museum building"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://dfz.jl.gov.cn/ybjl/201805/t20180502_5217176.html",
+    "https://www.sohu.com/a/410614338_278194",
+    "https://www.mxiqi.com/article.info.show/33039",
+    "https://mapcarta.com/W227328266",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      125.34323,
+      43.90398
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/227328266",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact named historic building way identifies Tongde Hall in the local palace museum, distinct from the Ming/Qing sites in Beijing and Shenyang and from other Changchun halls."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wz/wzc/changchun_tongde_hall/models/changchun-tongde-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.72
+          },
+          "soffit": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "tongde-hall-front",
+      "position": [
+        76,
+        33,
+        114
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "stone-portico-and-roofs",
+      "position": [
+        30,
+        9,
+        58
+      ],
+      "lookAt": [
+        0,
+        13,
+        6
+      ],
+      "fov": 53
+    },
+    {
+      "name": "palace-wings",
+      "position": [
+        -65,
+        70,
+        -90
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    94.33537292480469,
+    27.3700008392334,
+    49.2549991607666
+  ],
+  "actualBounds": {
+    "min": [
+      -47.167686462402344,
+      0,
+      -22.03499984741211
+    ],
+    "max": [
+      47.167686462402344,
+      27.3700008392334,
+      27.219999313354492
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7100,
+    "vertices": 17044,
+    "materials": 6,
+    "bytes": 702488,
+    "sha256": "sha256:f928f9abe9e9b7482b92dc50a369da2e53b126486a23088b985369f20d443dba"
+  }
+}

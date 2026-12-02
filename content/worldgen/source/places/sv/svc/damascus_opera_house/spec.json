@@ -1,0 +1,169 @@
+{
+  "id": "damascus_opera_house",
+  "assetId": "molen.worldgen.structure.damascus_opera_house",
+  "title": "Damascus Opera House",
+  "category": "performing arts centre",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.27843,
+    "latitude": 33.51238
+  },
+  "sourceFacts": {
+    "opened": 2004,
+    "stages": 3,
+    "architect": "Renton Howard Wood Levin"
+  },
+  "visualBrief": "Pale angular stone auditorium blocks. Tall arched openings inset across the ceremonial face. Recessed stepped balconies and wide flat upper cornices.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the Umayyad Square approach approximately northwest.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1F51F0391460293C75FE3394918FAD88/S0266464X1600021Xa.pdf/opera_house_in_damascus_and_the_state_of_exception_in_syria.pdf#page=10",
+    "https://www.emc-imc.org/fileadmin/user_upload/MOTS/MumeInt_Overview_MumeProjects_2008-2009_KB_080526.pdf#page=8",
+    "https://mapcarta.com/N1246877086",
+    "https://whc.unesco.org/document/115896"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Exterior volumes and openings are image-derived. The mapped node gives venue identity without a surveyed shell outline or foyer level."
+  ],
+  "qaCameras": [
+    {
+      "name": "square and foyer",
+      "position": [
+        81,
+        46,
+        96
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "auditorium wings",
+      "position": [
+        -86,
+        45,
+        -77
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "front openings",
+      "position": [
+        34,
+        12,
+        65
+      ],
+      "lookAt": [
+        0,
+        11,
+        12
+      ],
+      "fov": 40
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/svc/damascus_opera_house/models/opera-house.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "foundation": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark foyer glazing",
+            "slot": "window",
+            "roughness": 0.44,
+            "metallic": 0.03
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    89,
+    30.3700008392334,
+    57.2400016784668
+  ],
+  "actualBounds": {
+    "min": [
+      -45,
+      0,
+      -28.200000762939453
+    ],
+    "max": [
+      44,
+      30.3700008392334,
+      29.040000915527344
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1410,
+    "vertices": 2926,
+    "materials": 5,
+    "bytes": 125464,
+    "sha256": "sha256:022614b67f7b5c986a06f22ab7651c68d3d752b929061ceb34bb3ce909fc97ae"
+  }
+}

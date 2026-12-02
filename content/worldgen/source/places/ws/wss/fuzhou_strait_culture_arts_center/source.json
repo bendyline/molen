@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fuzhou_strait_culture_arts_center",
+  "kind": "static-structure",
+  "title": "Fuzhou Strait Culture and Arts Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fuzhou_strait_culture_arts_center",
+        "output": "assets/places/ws/wss/fuzhou_strait_culture_arts_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:18bf36f286baf3e6a91928be100ef0a01440c0c55ae6a0643e336ab31bef6e54"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/fuzhou-strait-arts.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brandreth_gate_gujranwala",
+  "kind": "static-structure",
+  "title": "Brandreth Gate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brandreth_gate_gujranwala",
+        "output": "assets/places/tt/tts/brandreth_gate_gujranwala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b332925bedd3655e61fd30f925148c1c85777269439fd6e58860932610af06c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

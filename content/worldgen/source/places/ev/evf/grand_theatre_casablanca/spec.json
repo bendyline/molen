@@ -1,0 +1,234 @@
+{
+  "id": "grand_theatre_casablanca",
+  "assetId": "molen.worldgen.structure.grand_theatre_casablanca",
+  "title": "Grand Théâtre de Casablanca",
+  "category": "performing arts center",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.6196,
+    "latitude": 33.59106
+  },
+  "visualBrief": "An elongated group of sculptural white-metal mesh volumes, a deep glazed plaza entrance, warm inner soffits and darker side panels.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z represents the principal plaza-facing portico. The point identifies the modern CasArts theatre site approximately. Exact building ring, approach direction and paved grade are unverified."
+  },
+  "sourceFacts": {
+    "performanceHallSeats": 1800,
+    "secondTheatreSeats": 600,
+    "musicHallSeats": 450
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.casa-amenagement.ma/fr/nos-projets/grand-theatre-de-casablanca",
+    "https://tgcc.ma/projets/grand-theatre-de-casablanca/",
+    "https://tp.ma/fr/projet/54",
+    "https://casablanca.worldplaces.me/review/132607555-theatre-casa-art.html"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -7.6196,
+      33.59106
+    ],
+    "heading": 2.75,
+    "groundModelY": 0,
+    "source": "https://casablanca.worldplaces.me/review/132607555-theatre-casa-art.html",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z represents the principal plaza-facing portico. The point identifies the modern CasArts theatre site approximately. Exact building ring, approach direction and paved grade are unverified. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ev/evf/grand_theatre_casablanca/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "screen": {
+        "graph": "metal_perforated_square",
+        "slot": "wall",
+        "roughness": 0.63,
+        "metallic": 0.23
+      },
+      "back": {
+        "graph": "concrete_panel",
+        "slot": "wall",
+        "roughness": 0.79,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "roof",
+        "roughness": 0.66,
+        "metallic": 0.24
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.72,
+        "metallic": 0.14
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "recessed foyer glazing",
+        "roughness": 0.29,
+        "metallic": 0.19,
+        "slot": "window"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "screen": {
+            "graph": "metal_perforated_square",
+            "slot": "wall",
+            "roughness": 0.63,
+            "metallic": 0.23
+          },
+          "back": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "roof",
+            "roughness": 0.66,
+            "metallic": 0.24
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.72,
+            "metallic": 0.14
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed foyer glazing",
+            "roughness": 0.29,
+            "metallic": 0.19,
+            "slot": "window"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        134,
+        45,
+        173
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -136,
+        62,
+        -135
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        54,
+        11,
+        68
+      ],
+      "lookAt": [
+        0,
+        13,
+        12
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    139.06734466552734,
+    37.60243606567383,
+    77.5
+  ],
+  "actualBounds": {
+    "min": [
+      -69.86734771728516,
+      0,
+      -42.849998474121094
+    ],
+    "max": [
+      69.19999694824219,
+      37.60243606567383,
+      34.650001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2400,
+    "vertices": 4960,
+    "materials": 6,
+    "bytes": 211124,
+    "sha256": "sha256:2180c9202041483f7e47bf5b091a915457f79975a25cf75c4c0a77ae5f25948a"
+  }
+}

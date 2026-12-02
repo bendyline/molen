@@ -1,0 +1,240 @@
+{
+  "id": "museo_del_noreste_monterrey",
+  "assetId": "molen.worldgen.structure.museo_del_noreste_monterrey",
+  "title": "Museo del Noreste",
+  "category": "history museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -100.30663,
+    "latitude": 25.67079
+  },
+  "visualBrief": "Light, angular museum masses recalling geologic strata · Layered ramp and courtyard elevations · Separate connector to the Museo de Historia Mexicana",
+  "size": [
+    71,
+    21.399999618530273,
+    54.85000038146973
+  ],
+  "actualBounds": {
+    "min": [
+      -36.11000061035156,
+      -2.5,
+      -26
+    ],
+    "max": [
+      34.88999938964844,
+      18.899999618530273,
+      28.850000381469727
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal west toward the connecting museum bridge",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Operator names Edmundo Salinas and Manuel Lasheras. The modern building evokes geologic strata and connects to Museo de Historia Mexicana across a bridge.",
+    "Mexico tourism study records the relevant address and a pale angular exterior. Santa Lucía linear promenade remains separate."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.3museos.com/sobre-3-museos/museo-del-noreste/",
+    "https://www.sectur.gob.mx/wp-content/uploads/2015/02/PDF-Monterrey.pdf#page=611",
+    "https://mapcarta.com/W92150698",
+    "https://mapcarta.com/es/W115515939",
+    "https://whc.unesco.org/en/statesparties/MX/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -100.30663,
+      25.67079
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/es/W115515939",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The draft refers to the occupied Museo del Noreste way outside its adjoining museum and bridge. The signed transform is provisional pending exact native footprint and terrain review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Individual facade folds, roof terraces, widths and reported height are modeled estimates. The registered short bridge landing stops at the edge of the museum and does not replace existing routes."
+  ],
+  "qaCameras": [
+    {
+      "name": "layered-museum-front",
+      "position": [
+        92,
+        59,
+        104
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "bridge-side-recess",
+      "position": [
+        21,
+        16,
+        74
+      ],
+      "lookAt": [
+        3,
+        8,
+        24
+      ],
+      "fov": 47
+    },
+    {
+      "name": "east-roof-courtyard",
+      "position": [
+        -98,
+        64,
+        -98
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9u/9u8/museo_del_noreste_monterrey/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.79
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6a7d7a",
+        "name": "Recessed glazed foyer",
+        "roughness": 0.49
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.79
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6a7d7a",
+            "name": "Recessed glazed foyer",
+            "roughness": 0.49
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.79
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6a7d7a",
+            "name": "Recessed glazed foyer",
+            "roughness": 0.49
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 582,
+    "vertices": 1148,
+    "materials": 5,
+    "bytes": 51520,
+    "sha256": "sha256:2218e5fca3c59706cc92a347d9315ae4a52464ef9a03db44be29c6a9514aae59"
+  }
+}

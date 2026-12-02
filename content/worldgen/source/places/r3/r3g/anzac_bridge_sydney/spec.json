@@ -1,0 +1,172 @@
+{
+  "id": "anzac_bridge_sydney",
+  "assetId": "molen.worldgen.structure.anzac_bridge_sydney",
+  "title": "Anzac Bridge",
+  "category": "bridge",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 151.185555556,
+    "latitude": -33.86910353476303
+  },
+  "visualBrief": "The original bridge carries 128 pale cable stays in symmetric fans from two tall concrete A-frame pylons over Johnstons Bay.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X is eastwards towards Pyrmont on the straight central deck and +Y is up.",
+    "origin": "Local Y 0 is the harbor water datum. Solid piers extend beneath this level."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 120,
+    "totalLengthMetres": 805,
+    "deckWidthMetres": 32.2,
+    "centralSpanMetres": 345,
+    "channelClearanceMetres": 27,
+    "stayCables": 128
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://apps.environment.nsw.gov.au/dpcheritageapp/ViewHeritageItemDetails.aspx?ID=4305018",
+    "https://www.transport.nsw.gov.au/sites/default/files/media/documents/rww/projects/01documents/western-distributor-transport-corridor/western-distributor-transport-corridor-appendix-d-non-aboriginal-statement-of-heritage-impact-2022-08.pdf#page=67",
+    "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/protected-areas/world-heritage-listed-areas"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      151.185555556,
+      -33.86910353476303
+    ],
+    "heading": -0.3019268366488377,
+    "groundModelY": 0,
+    "source": "https://apps.environment.nsw.gov.au/dpcheritageapp/ViewHeritageItemDetails.aspx?ID=4305018",
+    "sourceDocument": "site-reference.json",
+    "note": "The main bearing and anchor are computed from the paired retained Western Distributor bridge carriageways. The model follows the published span and cable section. The upper road approach and first adjoining retained segment require an exact grade join and a bounded replacement of the procedural deck."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/r3/r3g/anzac_bridge_sydney/models/anzac-bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.93
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.98
+          },
+          "cable": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model depicts the cable-stayed crossing between Glebe Island and Pyrmont. The motorway approaches are retained geometry.",
+    "Steel cable counts and key dimensions are documented. Deck slope and pier lengths need a measured source and native registration."
+  ],
+  "qaCameras": [
+    {
+      "name": "johnstons-bay",
+      "position": [
+        159,
+        114,
+        411
+      ],
+      "lookAt": [
+        0,
+        52,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "west-approach",
+      "position": [
+        -460,
+        51,
+        -60
+      ],
+      "lookAt": [
+        -75,
+        52,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "deck-and-cables",
+      "position": [
+        -32,
+        43,
+        54
+      ],
+      "lookAt": [
+        159,
+        87,
+        0
+      ],
+      "fov": 69
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    817,
+    122.56488990783691,
+    49.28049087524414
+  ],
+  "actualBounds": {
+    "min": [
+      -408.5,
+      -2.564889907836914,
+      -24.64024543762207
+    ],
+    "max": [
+      408.5,
+      120,
+      24.64024543762207
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8160,
+    "vertices": 16320,
+    "materials": 4,
+    "bytes": 688212,
+    "sha256": "sha256:2a24490a3c23795552c08cc340b82551afaf238469c0ee6d4c54107a2677023c"
+  }
+}

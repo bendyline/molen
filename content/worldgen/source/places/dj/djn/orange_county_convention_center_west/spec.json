@@ -1,0 +1,187 @@
+{
+  "id": "orange_county_convention_center_west",
+  "assetId": "molen.worldgen.structure.orange_county_convention_center_west",
+  "title": "Orange County Convention Center West Concourse",
+  "category": "convention center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.46953,
+    "latitude": 28.42524
+  },
+  "visualBrief": "Long pale exhibition halls form a stepped mass behind the International Drive arrival side. Glazed A/B and E/F entries mark the front concourse, with a separate Westwood approach.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Front +Z faces northeast toward International Drive. Local +X points approximately northwest from the E/F end toward A/B. Draft yaw inferred from adjoining hotel and skybridge positions."
+  },
+  "sourceFacts": {
+    "exhibitAreaSqFt": 1104940,
+    "hallALengthMeters": 219.456,
+    "hallAWidthMeters": 155.448
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://occc.net/Portals/0/Library/docs/01-28-20%20OCCC%2011x17%20West%20Building%20Floor%20Plan.pdf#page=2",
+    "https://occc.net/Portals/0/Library/docs/OCCC_FacilityFloorPlans.pdf#page=6",
+    "https://www.occompt.com/DocumentCenter/View/25917/2013-04-23-Administrative-Services-Consent-Item-05#page=2",
+    "https://s4.goeshow.com/atssa/annual/2025/Map/Orange_County_Convention_Center.pdf#page=2",
+    "https://view.publitas.com/orange-county-convention-center/occc-location-map-for-accessibility-west/page/2",
+    "https://mapcarta.com/W140619642",
+    "https://mapcarta.com/W331939982",
+    "https://sportsplanningguide.com/orange-county-convention-center-a-venue-for-all-sports-events/",
+    "https://mapcarta.com/W549089333",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -81.46953,
+      28.42524
+    ],
+    "heading": 2.39,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/549089333",
+    "sourceDocument": "site-reference.json",
+    "note": "Register only the named West Concourse. The operator accessibility plan and mapped hotel endpoints establish the provisional northwest and southeast hall order. Survey the actual polygon, entrance grades, frontage, and pedestrian bridge clearances."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dj/djn/orange_county_convention_center_west/models/orange-county-convention-center-west.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.87
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "international-drive-facades",
+      "position": [
+        455,
+        245,
+        509
+      ],
+      "lookAt": [
+        0,
+        16,
+        10
+      ],
+      "fov": 47
+    },
+    {
+      "name": "hall-roofs-and-service",
+      "position": [
+        -450,
+        321,
+        -491
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "glazed-arrival",
+      "position": [
+        -285,
+        39,
+        159
+      ],
+      "lookAt": [
+        -260,
+        17,
+        51
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    719.280029296875,
+    30.459999084472656,
+    205
+  ],
+  "actualBounds": {
+    "min": [
+      -354.1400146484375,
+      0,
+      -105
+    ],
+    "max": [
+      365.1400146484375,
+      30.459999084472656,
+      100
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3520,
+    "vertices": 7048,
+    "materials": 5,
+    "bytes": 299224,
+    "sha256": "sha256:36dc1c55e3b0fb9f3a8ef3c9f10437f900462000c5a809e01e7c5f0493d00e8a"
+  }
+}

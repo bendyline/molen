@@ -1,0 +1,192 @@
+{
+  "id": "notre_dame_d_afrique_algiers",
+  "assetId": "molen.worldgen.structure.notre_dame_d_afrique_algiers",
+  "title": "Notre-Dame d’Afrique",
+  "category": "basilica",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.04262,
+    "latitude": 36.80105
+  },
+  "sourceFacts": {
+    "completed": 1872,
+    "buildingHeightMeters": 54,
+    "publishedDomeHeightMeters": 48
+  },
+  "visualBrief": "Pale masonry basilica with a Byzantine ribbed central dome. Blue and white decorative band and arcaded elevations. Tall square belfry and a rounded rear apse.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is the principal arched entrance and terrace approach. Review the signed church axis and promontory access against the mapped footprint.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://cartes.patrimoineculturelalgerien.org/fr/lieu/16-alger/994",
+    "https://mapcarta.com/17317934",
+    "https://mapcarta.com/17317934",
+    "https://whc.unesco.org/en/list/565/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Individual stone motifs, terrace retaining walls, aisle bay divisions and furnishings are approximations or beyond the exterior model.",
+    "Neither the full hillside nor promenade terrain is part of the geometry."
+  ],
+  "qaCameras": [
+    {
+      "name": "entrance belfry and Byzantine dome",
+      "position": [
+        70,
+        46,
+        107
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rounded apse and dome profile",
+      "position": [
+        -81,
+        55,
+        -91
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "arcaded entrance and blue band",
+      "position": [
+        18,
+        12,
+        57
+      ],
+      "lookAt": [
+        0,
+        13,
+        8
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sn/snd/notre_dame_d_afrique_algiers/models/notre-dame-afrique.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "walls": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_marble",
+            "slot": "trim",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "tile": {
+            "graph": "tile_glazed",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.015
+          },
+          "roof": {
+            "graph": "metal_copper",
+            "slot": "roof",
+            "roughness": 0.78,
+            "metallic": 0.14
+          },
+          "door": {
+            "graph": "wood_vertical",
+            "slot": "door",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "arched basilica windows",
+            "slot": "window",
+            "roughness": 0.44,
+            "metallic": 0.025
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    36,
+    54,
+    69.33090019226074
+  ],
+  "actualBounds": {
+    "min": [
+      -18,
+      0,
+      -37.6609001159668
+    ],
+    "max": [
+      18,
+      54,
+      31.670000076293945
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2284,
+    "vertices": 4452,
+    "materials": 7,
+    "bytes": 191800,
+    "sha256": "sha256:d77be6ccbf870500eed369674eca165772352f480a98c4bd3b12ac2c51ab5ba5"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "id": "bahai_house_of_worship_kampala",
+  "assetId": "molen.worldgen.structure.bahai_house_of_worship_kampala",
+  "title": "Bahá’í House of Worship, Kampala",
+  "category": "house of worship",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.58848,
+    "latitude": 0.36439
+  },
+  "visualBrief": "Nine stone entry bays on a circular hilltop terrace, with amber clerestory glazing, a tapering green dome and a slender finial.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z points out through one of the nine repeated entry bays.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 39.624,
+    "domeDiameterMeters": 13.4112,
+    "sides": 9,
+    "dedicatedYear": 1961
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://visitkampala.kcca.go.ug/business_details/bahai-temple",
+    "https://bahaiug.org/house-of-worship/",
+    "https://commons.wikimedia.org/wiki/File:03_Bahai_Temple_Kampala_Exterior_Approach_Lane1.jpg",
+    "https://www.openstreetmap.org/way/44111742",
+    "https://whc.unesco.org/en/list/1022/maps"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.58848,
+      0.36439
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/44111742",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OSM building identifies the Kikaya Hill sanctuary. The repeated entrances make this center and nominal heading suitable for a draft. Match the surveyed radial path and terrace before activation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s8/s8p/bahai_house_of_worship_kampala/models/kikaya-temple.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "masonry": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "terrace": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "tile": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.63,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.16
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.35,
+            "metallic": 0.05
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Medium-fi exterior with representative glazing mullions, masonry joints and tile bands. The authoring heights between the published base and top rely on visual proportions and the footprint index.",
+    "Interior and garden grounds lie outside the authored model. The circular plinth and exact pavement contact require a native site review."
+  ],
+  "qaCameras": [
+    {
+      "name": "entrance and green dome",
+      "position": [
+        50,
+        23,
+        61
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "nine radial entry bays",
+      "position": [
+        34,
+        49,
+        -53
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "main steps from eye height",
+      "position": [
+        5,
+        1.7,
+        34
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "roof and lantern",
+      "position": [
+        -42,
+        36,
+        -34
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    36.93029022216797,
+    39.624000549316406,
+    37.5
+  ],
+  "actualBounds": {
+    "min": [
+      -18.465145111083984,
+      0,
+      -18.75
+    ],
+    "max": [
+      18.465145111083984,
+      39.624000549316406,
+      18.75
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3042,
+    "vertices": 6084,
+    "materials": 5,
+    "bytes": 258772,
+    "sha256": "sha256:70190b97019bb7e37c6babf109dc2dc8c0a568917980b680d35954bb6f7d7b89"
+  }
+}

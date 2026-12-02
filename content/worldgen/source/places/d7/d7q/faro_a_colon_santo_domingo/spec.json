@@ -1,0 +1,202 @@
+{
+  "id": "faro_a_colon_santo_domingo",
+  "assetId": "molen.worldgen.structure.faro_a_colon_santo_domingo",
+  "title": "Faro a Colón",
+  "category": "monument",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -69.86749,
+    "latitude": 18.47859
+  },
+  "visualBrief": "An exceptionally long concrete Latin cross with low broad plinth, successive stepped shoulders, lateral arms and a deep west-front cleft leading to the public approach.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The main body follows published east–west alignment. Local +Z points west toward the mapped entrance and approach. The named OSM building centroid identifies the draft site. Shoulder and crossbar extents remain approximate without the occupied ring."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 31,
+    "publishedBodyLengthMeters": 210,
+    "publishedCrossArmSpanMeters": 60,
+    "completed": 1992
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.diariolibre.com/actualidad/el-faro-a-coln-espacio-abierto-para-los-turistas-HEDL47559",
+    "https://dgcine.gob.do/locaciones/locacion/faro-a-colon/",
+    "https://cdn.bancentral.gov.do/documents/transparencia/plan-estrategico/documents/Memoria-2024.pdf?v=1765065600153#page=187",
+    "https://museosrd.gob.do/museos/museo-faro-a-colon/",
+    "https://mapcarta.com/es/19364654"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -69.86749,
+      18.47859
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://museosrd.gob.do/museos/museo-faro-a-colon/",
+    "sourceDocument": "site-reference.json",
+    "note": "The main body follows published east–west alignment. Local +Z points west toward the mapped entrance and approach. The named OSM building centroid identifies the draft site. Shoulder and crossbar extents remain approximate without the occupied ring. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d7/d7q/faro_a_colon_santo_domingo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_boardformed",
+        "slot": "wall",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "plinth": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "shadow": {
+        "localRef": "palette:#ffffff",
+        "name": "recessed exterior slots",
+        "slot": "window",
+        "roughness": 0.86,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "plinth": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "shadow": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed exterior slots",
+            "slot": "window",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        155,
+        115,
+        168
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -159,
+        126,
+        -121
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        25,
+        12,
+        155
+      ],
+      "lookAt": [
+        0,
+        10,
+        97
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    60,
+    31,
+    210.0279998779297
+  ],
+  "actualBounds": {
+    "min": [
+      -30,
+      0,
+      -105
+    ],
+    "max": [
+      30,
+      31,
+      105.02799987792969
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6042,
+    "vertices": 12084,
+    "materials": 4,
+    "bytes": 510268,
+    "sha256": "sha256:225213f335af714023b48d66ce3bc3d55041f310c11c48baf151837e44cf4494"
+  }
+}

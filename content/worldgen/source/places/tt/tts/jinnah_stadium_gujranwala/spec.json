@@ -1,0 +1,216 @@
+{
+  "id": "jinnah_stadium_gujranwala",
+  "assetId": "molen.worldgen.structure.jinnah_stadium_gujranwala",
+  "title": "Jinnah Stadium",
+  "category": "cricket stadium",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 74.1908,
+    "latitude": 32.1636
+  },
+  "visualBrief": "An open oval cricket bowl with gently terraced pale stands, a red-seated covered pavilion, a central cricket square, and tall floodlight masts.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Independent mapped cricket ground and stadium locality agree near this field center, while an older directory point is almost 700 m away. Local pavilion and pitch axes are representative until the bowl outline and compass bearing are surveyed."
+  },
+  "sourceFacts": {
+    "sport": "Cricket",
+    "referenceYear": 2026
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://sportsboard.punjab.gov.pk/cricket_grounds",
+    "https://cricketfieldguide.com/ground/jinnah-stadium-gujranwala",
+    "https://gwmc.com.pk/media/downloads/environment-and-social-consideration-survey-report.pdf#page=76",
+    "https://commons.wikimedia.org/wiki/File:Jinnah_Stadium_Gujranwala.png"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      74.1908,
+      32.1636
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://cricketfieldguide.com/ground/jinnah-stadium-gujranwala",
+    "sourceDocument": "site-reference.json",
+    "note": "Independent mapped cricket ground and stadium locality agree near this field center, while an older directory point is almost 700 m away. Local pavilion and pitch axes are representative until the bowl outline and compass bearing are surveyed. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tts/jinnah_stadium_gujranwala/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "wall": {
+        "graph": "concrete_panel",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "seat": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.8,
+        "metallic": 0.07
+      },
+      "cover": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.75,
+        "metallic": 0.15
+      },
+      "lawn": {
+        "localRef": "palette:#ffffff",
+        "name": "matte cricket field",
+        "slot": "foundation",
+        "roughness": 0.98,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "seat": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0.07
+          },
+          "cover": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.75,
+            "metallic": 0.15
+          },
+          "lawn": {
+            "localRef": "palette:#ffffff",
+            "name": "matte cricket field",
+            "slot": "foundation",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        176,
+        102,
+        198
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -182,
+        108,
+        -185
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        33,
+        13,
+        24
+      ],
+      "lookAt": [
+        63,
+        6.7,
+        49
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    205.4106903076172,
+    34.560001373291016,
+    180.1999969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -102.7053451538086,
+      0,
+      -90.0999984741211
+    ],
+    "max": [
+      102.7053451538086,
+      34.560001373291016,
+      90.0999984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3712,
+    "vertices": 7362,
+    "materials": 5,
+    "bytes": 312824,
+    "sha256": "sha256:bfaddaa91e5b1084164e1ca1bd6d4163b36c4d3952b5e5a73d57c31c797b0c10"
+  }
+}

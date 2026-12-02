@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maison_du_peuple_ouagadougou",
+  "kind": "static-structure",
+  "title": "Maison du Peuple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maison_du_peuple_ouagadougou",
+        "output": "assets/places/ef/efn/maison_du_peuple_ouagadougou/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee20f3ac0deb9c781e1911f8129a27105e42ee9d877be271b3668a25052b967e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

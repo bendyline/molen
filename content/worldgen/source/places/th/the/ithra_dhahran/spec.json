@@ -1,0 +1,201 @@
+{
+  "id": "ithra_dhahran",
+  "assetId": "molen.worldgen.structure.ithra_dhahran",
+  "title": "King Abdulaziz Center for World Culture",
+  "category": "cultural center",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 50.12104,
+    "latitude": 26.33623
+  },
+  "visualBrief": "A tall leaning pebble over the auditorium, Great Hall and library, with the suspended Keystone completing the joint silhouette. Suggest close-following stainless tubes with slate-gray reflective cladding, low-frequency striation and occasional blue-black glazing between volumes.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z shows the tower-left approach composition. Anchor uses a mapped component of the multi-part complex. The combined footprint origin and signed approach heading require site registration."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 110,
+    "modeledAboveGroundVolumes": 5,
+    "reportedStainlessTubeLengthKilometers": 350,
+    "towerHeightBasis": "Snøhetta's current project page reports 110 m for the tower. The facade contractor describes forms rising up to 90 m. The model uses the architect's figure as the whole tower scale."
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.snohetta.com/projects/king-abdulaziz-centre-for-world-culture-ithra",
+    "https://mapcarta.com/W711880054",
+    "https://seele.com/ar/project/parametric-design-education-building",
+    "https://arquitecturaviva.com/works/centro-cultural-cking-abdulaziz-5"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      50.12104,
+      26.33623
+    ],
+    "heading": 0.2,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W711880054",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z shows the tower-left approach composition. Anchor uses a mapped component of the multi-part complex. The combined footprint origin and signed approach heading require site registration. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/the/ithra_dhahran/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "steel": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "wall",
+        "roughness": 0.64,
+        "metallic": 0.29
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.63,
+        "metallic": 0.2
+      },
+      "stone": {
+        "graph": "stone_sandstone",
+        "slot": "foundation",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "glaze": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.46,
+        "metallic": 0.18,
+        "name": "Blue gray glazed skin"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "steel": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "wall",
+            "roughness": 0.64,
+            "metallic": 0.29
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.63,
+            "metallic": 0.2
+          },
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "glaze": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.46,
+            "metallic": 0.18,
+            "name": "Blue gray glazed skin"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        150,
+        104,
+        228
+      ],
+      "lookAt": [
+        0,
+        43,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -188,
+        111,
+        -192
+      ],
+      "lookAt": [
+        0,
+        43,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        50,
+        37,
+        121
+      ],
+      "lookAt": [
+        5,
+        26,
+        4
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    153.21646118164062,
+    110,
+    96
+  ],
+  "actualBounds": {
+    "min": [
+      -80.21646118164062,
+      0,
+      -52
+    ],
+    "max": [
+      73,
+      110,
+      44
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2390,
+    "vertices": 6750,
+    "materials": 4,
+    "bytes": 274456,
+    "sha256": "sha256:b93efeaee2e62722b2fa5249234c65d290493383ecda70dc695cd6833df97bdd"
+  }
+}

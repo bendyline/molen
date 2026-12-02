@@ -1,0 +1,190 @@
+{
+  "id": "azrieli_sarona_tower_tel_aviv",
+  "assetId": "molen.worldgen.structure.azrieli_sarona_tower_tel_aviv",
+  "title": "Azrieli Sarona Tower",
+  "category": "office skyscraper",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 34.78888,
+    "latitude": 32.0721
+  },
+  "visualBrief": "Two overlapping glazed volumes turn as they rise above a low retail podium. Regular silvery facade courses clarify the twist against the cooler blue-gray glazing.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z represents the Begin Road retail frontage. The east draft heading remains provisional.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "modeledTopHeightMeters": 238.5,
+    "reportedRetailLevels": 3
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://global.ctbuh.org/resources/papers/1947-Tzur_2014_DiversityandChangeinVerticalUrbanism.pdf#page=6",
+    "https://azrieligroup.com/properties/azrieli-tel-aviv-sarona/",
+    "https://www.usgbc.org/projects/sarona-tower",
+    "https://commons.wikimedia.org/wiki/File:Azriely_Sarona2.jpg",
+    "https://whc.unesco.org/en/list/1096/maps/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dil",
+    "https://mapcarta.com/W509799257",
+    "https://www.openstreetmap.org/way/509799257"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      34.78888,
+      32.0721
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/509799257",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W509799257 maps the named Sarona high-rise, which is a separate development from Azrieli Center. The operator’s Begin Road address identifies the draft street edge. Exact podium alignment and tower-to-podium offset remain pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/sv8/azrieli_sarona_tower_tel_aviv/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.36,
+            "metallic": 0.14
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.58,
+            "metallic": 0.18
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.79
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Model height follows the USGBC project profile. Floor plate dimensions, twist angles and street frontage are medium-fi estimates. The older Azrieli Center complex is separate.",
+    "Native orientation, ground contact and neighboring overlaps await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        317,
+        149,
+        325
+      ],
+      "lookAt": [
+        0,
+        114,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -278,
+        163,
+        -344
+      ],
+      "lookAt": [
+        0,
+        114,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        52,
+        35,
+        109
+      ],
+      "lookAt": [
+        0,
+        6,
+        6
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    74.30000305175781,
+    238.73999999463558,
+    61.28999900817871
+  ],
+  "actualBounds": {
+    "min": [
+      -37.150001525878906,
+      -0.23999999463558197,
+      -31.239999771118164
+    ],
+    "max": [
+      37.150001525878906,
+      238.5,
+      30.049999237060547
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6144,
+    "vertices": 12272,
+    "materials": 5,
+    "bytes": 518884,
+    "sha256": "sha256:7d411fffba6c32ad074f6fdfa552821ad3d84cc455e01aba369d86a04de5257e"
+  }
+}

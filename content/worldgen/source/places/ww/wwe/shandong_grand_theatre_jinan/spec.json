@@ -1,0 +1,184 @@
+{
+  "id": "shandong_grand_theatre_jinan",
+  "assetId": "molen.worldgen.structure.shandong_grand_theatre_jinan",
+  "title": "Shandong Grand Theatre, Jinan",
+  "category": "theatre",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.90281,
+    "latitude": 36.66798
+  },
+  "visualBrief": "Three metallic rounded theatre shells rising from a single low cultural podium, with glazed layers spanning the public forecourt.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the southern public streets. Individual shells run approximately east-west across the model."
+  },
+  "sourceFacts": {
+    "outerShellCount": 3,
+    "opened": 2013
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://divisare.com/projects/249842-richez_associes-architecture-paul-andreu-architecte-paris-philippe-ruault-cultural-centre-in-jinan",
+    "https://www.mingtiandi.com/real-estate/design-and-construction/paul-andreu-designed-theatre-completed-in-jinan/",
+    "https://mapcarta.com/N12019758137",
+    "https://mapcarta.com/W555357297",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      116.90281,
+      36.66798
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/555357297",
+    "sourceDocument": "site-reference.json",
+    "note": "Named building way identifies the combined theatre complex. The OSM opera and concert hall nodes confirm its individual east and west venues. Adjacent north towers and other arts buildings remain outside scope."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwe/shandong_grand_theatre_jinan/models/shandong-theatre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "steel": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.69,
+            "metallic": 0.24
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.16
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28,
+            "metallic": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "three-theatre-shells",
+      "position": [
+        157,
+        77,
+        205
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "low-foyer",
+      "position": [
+        50,
+        12,
+        99
+      ],
+      "lookAt": [
+        0,
+        13,
+        12
+      ],
+      "fov": 54
+    },
+    {
+      "name": "theatre-roofs",
+      "position": [
+        -138,
+        125,
+        -156
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    262,
+    42.10417938232422,
+    124.45458221435547
+  ],
+  "actualBounds": {
+    "min": [
+      -131,
+      0,
+      -57.45458221435547
+    ],
+    "max": [
+      131,
+      42.10417938232422,
+      67
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8256,
+    "vertices": 18672,
+    "materials": 5,
+    "bytes": 774500,
+    "sha256": "sha256:2271c0058d5b444c4c649564f24a1c8f0e2342f60f587e3e54eeeafe698da95c"
+  }
+}

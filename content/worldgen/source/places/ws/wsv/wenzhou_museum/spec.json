@@ -1,0 +1,179 @@
+{
+  "id": "wenzhou_museum",
+  "assetId": "molen.worldgen.structure.wenzhou_museum",
+  "title": "Wenzhou Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.69407,
+    "latitude": 27.99177
+  },
+  "visualBrief": "A low modern public museum with horizontally layered pale blocks, a raised center and long glazed vestibules.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the draft visitor side. Check the public stairs, polygon axis and shoulder wings against the current site."
+  },
+  "sourceFacts": {
+    "modelScope": "main public museum exterior"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://wzmuseum.cn/",
+    "https://www.wzmuseum.cn/Col/Col66/Index.aspx",
+    "https://mapcarta.com/W276856058",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.69407,
+      27.99177
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/276856058",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact mapped museum footprint is the civic museum described by its own visitor office. Exclude unrelated cultural facilities along the square."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsv/wenzhou_museum/models/wenzhou-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "museum-civic-front",
+      "position": [
+        112,
+        42,
+        147
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entry-glazing-and-steps",
+      "position": [
+        39,
+        9,
+        67
+      ],
+      "lookAt": [
+        0,
+        13,
+        8
+      ],
+      "fov": 54
+    },
+    {
+      "name": "museum-plan",
+      "position": [
+        -89,
+        80,
+        -106
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    136.3000030517578,
+    26.040000915527344,
+    83.13000106811523
+  ],
+  "actualBounds": {
+    "min": [
+      -68.4000015258789,
+      0,
+      -50.33000183105469
+    ],
+    "max": [
+      67.9000015258789,
+      26.040000915527344,
+      32.79999923706055
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3140,
+    "vertices": 6192,
+    "materials": 5,
+    "bytes": 263840,
+    "sha256": "sha256:863067c96fecce9d8e948859db74db78f139923191e3148a8258425bd3e7ef29"
+  }
+}

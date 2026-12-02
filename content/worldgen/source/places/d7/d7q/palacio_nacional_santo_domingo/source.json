@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palacio_nacional_santo_domingo",
+  "kind": "static-structure",
+  "title": "Palacio Nacional",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palacio_nacional_santo_domingo",
+        "output": "assets/places/d7/d7q/palacio_nacional_santo_domingo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3c54b434bdffbb7aaf7750903a7062ea1ac5a5d0e8e2186d9191272604b6e6ef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

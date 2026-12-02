@@ -1,0 +1,236 @@
+{
+  "id": "palacio_nacional_santo_domingo",
+  "assetId": "molen.worldgen.structure.palacio_nacional_santo_domingo",
+  "title": "Palacio Nacional",
+  "category": "civic palace",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -69.8978,
+    "latitude": 18.47457
+  },
+  "visualBrief": "Pale stone neoclassical palace with a raised southern columned portico, symmetrical long wings, lower red-brown roofs and a warm stone domed central drum.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z is the photographed public south facade with the main formal portico. The OSM way identifies the public building. Draft scope is the exterior volume, without venue operations or auxiliary structures."
+  },
+  "sourceFacts": {
+    "completed": 1947,
+    "publishedDomeDiameterMeters": 18,
+    "publishedCrownHeightMeters": 34,
+    "publishedFloorAreaSquareMeters": 18000
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.presidencia.gob.do/series/conoce-el-palacio-nacional/cupula",
+    "https://mapre.gob.do/palacio-nacional/",
+    "https://emuseum.centroleon.org.do/objects/3299/palacio-nacional-de-republica-dominicana",
+    "https://en.wikipedia.org/wiki/National_Palace_(Dominican_Republic)",
+    "https://mapcarta.com/es/W221169529"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -69.8978,
+      18.47457
+    ],
+    "heading": 0.04,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/es/W221169529",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z is the photographed public south facade with the main formal portico. The OSM way identifies the public building. Draft scope is the exterior volume, without venue operations or auxiliary structures. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d7/d7q/palacio_nacional_santo_domingo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "trim": {
+        "graph": "stone_ashlar",
+        "slot": "trim",
+        "metallic": 0,
+        "roughness": 0.82
+      },
+      "plinth": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.92
+      },
+      "roof": {
+        "graph": "tile_flat",
+        "slot": "roof",
+        "metallic": 0,
+        "roughness": 0.89
+      },
+      "dome": {
+        "graph": "plaster_lime",
+        "slot": "roof",
+        "metallic": 0,
+        "roughness": 0.81
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "recessed civic palace panes",
+        "slot": "window",
+        "metallic": 0.15,
+        "roughness": 0.3
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "trim": {
+            "graph": "stone_ashlar",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "plinth": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "dome": {
+            "graph": "plaster_lime",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed civic palace panes",
+            "slot": "window",
+            "metallic": 0.15,
+            "roughness": 0.3
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        117,
+        66,
+        169
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -135,
+        71,
+        -132
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        36,
+        14,
+        78
+      ],
+      "lookAt": [
+        0,
+        15,
+        25
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    109.5999984741211,
+    34,
+    70.5
+  ],
+  "actualBounds": {
+    "min": [
+      -54.79999923706055,
+      0,
+      -28.5
+    ],
+    "max": [
+      54.79999923706055,
+      34,
+      42
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3285,
+    "vertices": 7455,
+    "materials": 6,
+    "bytes": 311444,
+    "sha256": "sha256:3c54b434bdffbb7aaf7750903a7062ea1ac5a5d0e8e2186d9191272604b6e6ef"
+  }
+}

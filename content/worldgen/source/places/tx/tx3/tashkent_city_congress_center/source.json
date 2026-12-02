@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tashkent_city_congress_center",
+  "kind": "static-structure",
+  "title": "Tashkent City Congress Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tashkent_city_congress_center",
+        "output": "assets/places/tx/tx3/tashkent_city_congress_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f3cd7c31df10243e002e31179b8e9e7f6fc373978af1be028ce2cd895dc047b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

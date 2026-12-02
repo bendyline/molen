@@ -1,0 +1,108 @@
+{
+  "format": "molen/scene@3",
+  "name": "Denver Art Museum Hamilton Building exterior preview",
+  "seed": "denver_art_museum_hamilton",
+  "tickRate": 30,
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.denver_art_museum_hamilton",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "grade",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.13,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            192.70000000000002,
+            0.2,
+            162.15
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#b4b2a8",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#c4dcec",
+            "ground": "#8a8074",
+            "intensity": 1.4
+          },
+          "sun": {
+            "direction": [
+              -8,
+              14,
+              9
+            ],
+            "color": "#fff6e7",
+            "intensity": 3,
+            "castShadow": true
+          },
+          "background": "#c4dcec",
+          "toneMapping": "neutral",
+          "exposure": 1.03,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      68.88,
+      19.439999999999998,
+      97.97999999999999
+    ],
+    "lookAt": [
+      0,
+      11.34,
+      0
+    ],
+    "fov": 49
+  },
+  "physics": {
+    "engine": "none"
+  }
+}

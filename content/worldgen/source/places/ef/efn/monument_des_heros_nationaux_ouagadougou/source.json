@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monument_des_heros_nationaux_ouagadougou",
+  "kind": "static-structure",
+  "title": "Monument des Héros Nationaux",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monument_des_heros_nationaux_ouagadougou",
+        "output": "assets/places/ef/efn/monument_des_heros_nationaux_ouagadougou/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6eaef1f37be613490cf4e6bfe762527dfa248aaf8a2ebc69a769da2efc8207f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

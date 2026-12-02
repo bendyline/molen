@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rubens_de_azevedo_planetarium_fortaleza",
+  "kind": "static-structure",
+  "title": "Planetário Rubens de Azevedo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rubens_de_azevedo_planetarium_fortaleza",
+        "output": "assets/places/7p/7pk/rubens_de_azevedo_planetarium_fortaleza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e071e5336486da3bf3ef2d11cec025cfa8c55d2a61ffd7d9962d6d0bc038b8eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

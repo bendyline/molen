@@ -1,0 +1,235 @@
+{
+  "id": "national_nordic_museum_seattle",
+  "assetId": "molen.worldgen.structure.national_nordic_museum_seattle",
+  "title": "National Nordic Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.39178,
+    "latitude": 47.66825
+  },
+  "visualBrief": "Vertically ribbed zinc galleries form a low linear body with angular wings and a wood-framed, glazed west arrival.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X points east. Local -Z faces NW Market Street. The slight real building rotation is already drawn in the local shell. The west entry remains at local -X.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "storeys": 3,
+    "engineerGrossFloorSquareFeet": 57000,
+    "architectGrossFloorSquareFeet": 59000,
+    "mappedSiteEnvelopeMeters": [
+      122.65,
+      40.21
+    ],
+    "completed": 2018,
+    "architect": "Mithun"
+  },
+  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "referencePages": [
+    "https://mithun.com/project/nordic-heritage-museum/",
+    "https://www.mka.com/projects/national-nordic-museum/",
+    "https://team4ea.com/projects/national-nordic-museum/",
+    "https://mapcarta.com/W438457488",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -122.39178,
+      47.66825
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        -122.39178,
+        47.66825
+      ],
+      "modelHeight": 0,
+      "basis": "Proposed grade control against the retained Mapzen/USGS Terrain Tiles z14. Detailed threshold and surrounding contact remain pending native review."
+    },
+    "source": "https://mapcarta.com/W438457488",
+    "sourceDocument": "site-reference.json",
+    "note": "Named place W438457488 and retained Protomaps building feature 35184992253071. Context realigned from the exact local ring. Verify threshold datum and mapped neighbors in World Explorer."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c22/national_nordic_museum_seattle/models/zinc-fjord-galleries.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "zinc": {
+            "graph": "metal_standing_seam",
+            "slot": "wall",
+            "roughness": 0.66,
+            "metallic": 0.32
+          },
+          "panel": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.73,
+            "metallic": 0.24
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.63,
+            "metallic": 0.21
+          },
+          "cedar": {
+            "graph": "wood_vertical",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0.02
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "The present 2018 Ballard building and its exterior gallery wings follow the retained outline proportions. Published figures for gross floor area vary by inclusion. The exact roof section and interior fjord sequence are simplified."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        -115,
+        41,
+        105
+      ],
+      "lookAt": [
+        -6,
+        6,
+        -9
+      ],
+      "fov": 51
+    },
+    {
+      "name": "street-front",
+      "position": [
+        -128,
+        7,
+        31
+      ],
+      "lookAt": [
+        -6,
+        6,
+        -9
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        103,
+        54,
+        -104
+      ],
+      "lookAt": [
+        -6,
+        6,
+        -9
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        30,
+        104,
+        60
+      ],
+      "lookAt": [
+        -6,
+        6,
+        -9
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    122.54999923706055,
+    12.300000071525574,
+    41.489356994628906
+  ],
+  "actualBounds": {
+    "min": [
+      -68.93000030517578,
+      -0.12999999523162842,
+      -30.936599731445312
+    ],
+    "max": [
+      53.619998931884766,
+      12.170000076293945,
+      10.552757263183594
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6014,
+    "vertices": 12038,
+    "materials": 7,
+    "bytes": 509752,
+    "sha256": "sha256:928272f70dc7f6f0e890e6a37dfab30f22377f050381eed126bf5938fdc48287"
+  }
+}

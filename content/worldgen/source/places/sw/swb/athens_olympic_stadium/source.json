@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.athens_olympic_stadium",
+  "kind": "static-structure",
+  "title": "Athens Olympic Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.athens_olympic_stadium",
+        "output": "assets/places/sw/swb/athens_olympic_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6a785203e5c9159793e316aac67139904aa11adac7aa76d57d7377aa3a102f9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/athens-olympic-stadium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

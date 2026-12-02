@@ -1,0 +1,178 @@
+{
+  "id": "lake_eola_amphitheater_orlando",
+  "assetId": "molen.worldgen.structure.lake_eola_amphitheater_orlando",
+  "title": "Walt Disney Amphitheater at Lake Eola",
+  "category": "outdoor amphitheater",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.37518889,
+    "latitude": 28.54381944
+  },
+  "visualBrief": "The compact municipal bandshell rises from the west shore with a tapering roof, broad ribbed entrance arch, and documented commemorative rainbow detailing.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Front +Z faces land-side seating approximately westward. Provisional yaw."
+  },
+  "sourceFacts": {
+    "estimatedShellWidthMeters": 31,
+    "estimatedShellDepthMeters": 22,
+    "estimatedShellHeightMeters": 14
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.orlando.gov/Parks-the-Environment/Directory/Lake-Eola-Park/Lake-Eola-History",
+    "https://www.orlando.gov/files/sharedassets/public/v/1/departments/parks-amp-rec/lake-eola/master-plan/2021_lake-eola-master-plan.pdf#page=39",
+    "https://www.orlandoweekly.com/news/lake-eola-bandshell-painted-with-rainbow-theme-in-honor-of-pulse-victims-2531173/",
+    "https://pixels.com/featured/2-aerial-photo-lake-eola-amphitheater-painted-rainbow-colors-felix-mizioznikov.html",
+    "https://commons.wikimedia.org/wiki/Category:Walt_Disney_Amphitheater_at_Lake_Eola",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -81.37518889,
+      28.54381944
+    ],
+    "heading": -1.5,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/67571409",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the named bandshell point and align the opening toward the land-side seats. Verify rear shell shoreline clearance, stepped platform contact and the visible paint scheme against a dated photo before final registration."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dj/djn/lake_eola_amphitheater_orlando/models/lake-eola-amphitheater-orlando.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "deck": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.8
+          },
+          "arch": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "ribbed-arch",
+      "position": [
+        26,
+        16,
+        37
+      ],
+      "lookAt": [
+        0,
+        5,
+        1
+      ],
+      "fov": 46
+    },
+    {
+      "name": "shore-side-roof",
+      "position": [
+        -25,
+        25,
+        -35
+      ],
+      "lookAt": [
+        0,
+        5,
+        -2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "stage-interior",
+      "position": [
+        5,
+        4.2,
+        23
+      ],
+      "lookAt": [
+        0,
+        4.4,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    32.20000076293945,
+    13.960000038146973,
+    26.880001068115234
+  ],
+  "actualBounds": {
+    "min": [
+      -16.100000381469727,
+      0,
+      -18.200000762939453
+    ],
+    "max": [
+      16.100000381469727,
+      13.960000038146973,
+      8.680000305175781
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1780,
+    "vertices": 3644,
+    "materials": 4,
+    "bytes": 155432,
+    "sha256": "sha256:256fd33badd14c069a46447c22d954f882242221777c5329d09f44eeefd16acd"
+  }
+}

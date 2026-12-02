@@ -1,0 +1,181 @@
+{
+  "format": "molen/asset@1",
+  "id": "molen.worldgen.structure.200_clarendon_boston",
+  "kind": "model",
+  "files": {
+    "main": "model.glb",
+    "variants": {
+      "district": "model.district.glb",
+      "street": "model.street.glb",
+      "closeup": "model.closeup.glb",
+      "skyline": "model.skyline.glb"
+    }
+  },
+  "hash": "sha256:9b5b8341ff4d7aba9dcafc733710237290c157f790bc345d084c3c7cdae0618f",
+  "sourceHash": "sha256:356a8f7401250bcb3dce96465f064970f4751eea36286d82f5e8edc202e45595",
+  "bounds": {
+    "aabb": {
+      "min": [
+        -27.993,
+        0,
+        -38.9983
+      ],
+      "max": [
+        27.993,
+        241,
+        39.6483
+      ]
+    },
+    "sphere": {
+      "center": [
+        0,
+        120.5,
+        0.325
+      ],
+      "radius": 129.8082
+    }
+  },
+  "stats": {
+    "triangles": 9808,
+    "vertices": 19616,
+    "meshes": 1,
+    "primitives": 4,
+    "materials": 4,
+    "textures": 0,
+    "animations": 0,
+    "sizeBytes": 456124
+  },
+  "nodes": [
+    {
+      "name": "worldgen",
+      "triangles": 9808
+    }
+  ],
+  "nodesTruncated": false,
+  "animations": [],
+  "materials": [
+    {
+      "name": "membrane",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "metal_painted",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "stone_granite",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "blue mirror glass",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    }
+  ],
+  "collision": {
+    "hulls": [
+      {
+        "node": "worldgen",
+        "points": [
+          -27.993,
+          0,
+          -38.9983,
+          -27.993,
+          0,
+          39.6483,
+          -27.993,
+          241,
+          -38.9983,
+          -27.993,
+          241,
+          39.6483,
+          27.993,
+          0,
+          -38.9983,
+          27.993,
+          0,
+          39.6483,
+          27.993,
+          241,
+          -38.9983,
+          27.993,
+          241,
+          39.6483
+        ]
+      }
+    ]
+  },
+  "extensionsUsed": [
+    "KHR_mesh_quantization"
+  ],
+  "runtimeLods": {
+    "recipe": 1,
+    "recipeHash": "sha256:b1e2f092b91232a04f19ca462b1993bb757755ebb85f65c11a37a054bd056316",
+    "masterHash": "sha256:9b5b8341ff4d7aba9dcafc733710237290c157f790bc345d084c3c7cdae0618f",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:23641f222f3e7e9fb3d19f4899641443e72ed8bace13dde3713e1fbb1918f32c",
+        "bytes": 30820,
+        "gzipBytes": 5361,
+        "triangles": 376,
+        "cpuBytes": 29472,
+        "gpuBytes": 29472,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:1f551f9395d4fca881ee9b039491f5b89ee1266627fb6e8fb74c92d93d3f3fa2",
+        "bytes": 207188,
+        "gzipBytes": 31863,
+        "triangles": 2596,
+        "cpuBytes": 202488,
+        "gpuBytes": 202488,
+        "errorMeters": 2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:98f194990aa6ffc8eff33a89d8d2ef273e0c270c8e8e88c3f805cb3923fbedc1",
+        "bytes": 456992,
+        "gzipBytes": 87749,
+        "triangles": 9808,
+        "cpuBytes": 452296,
+        "gpuBytes": 452296,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:98f194990aa6ffc8eff33a89d8d2ef273e0c270c8e8e88c3f805cb3923fbedc1",
+        "bytes": 456992,
+        "gzipBytes": 87749,
+        "triangles": 9808,
+        "cpuBytes": 452296,
+        "gpuBytes": 452296,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  }
+}

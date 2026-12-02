@@ -1,0 +1,237 @@
+{
+  "id": "burton_barr_central_library_phoenix",
+  "assetId": "molen.worldgen.structure.burton_barr_central_library_phoenix",
+  "title": "Burton Barr Central Library",
+  "category": "public library",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -112.07317,
+    "latitude": 33.46248
+  },
+  "visualBrief": "A long library block frames two broad glazed facades between dark copper-clad curved service masses. Folded white sails shade the north and horizontal solar louvers shade the south.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is the south glazed facade with solar louvers. Local -Z is the north glazed facade with fabric sails. The east and west entries are cut through copper saddlebags.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "overallLengthMeters": 91.44,
+    "architecturalHeightMeters": 30.48,
+    "stories": 5,
+    "grossSquareFeet": 280000,
+    "standardStructuralBayMeters": 9.9568,
+    "completionYear": 1995,
+    "architect": "Will Bruder with DWL Architects"
+  },
+  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "referencePages": [
+    "https://www.dwlarchitects.com/portfolio/burton-barr/",
+    "https://willbruderarchitects.com/wp-content/uploads/2015/06/May-1995-spreads.pdf#page=7",
+    "https://willbruderarchitects.com/wp-content/uploads/2015/06/will-power-progressive-arch-july-1995-spreads.pdf#page=6",
+    "https://www.archdaily.com/255208/burton-barr-central-library-will-bruderpartners",
+    "https://sah-archipedia.org/buildings/AZ-01-013-0014",
+    "https://www.phoenix.gov/newsroom/public-library-news/3274.html",
+    "https://mapcarta.com/W35421843",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -112.07317,
+      33.46248
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        -112.072819,
+        33.46248
+      ],
+      "modelHeight": 0,
+      "basis": "Proposed ground-level east entry approach. The library's named OSM building locates the origin. I-10 deck, elevated approaches and site grades still need native terrain verification."
+    },
+    "source": "https://mapcarta.com/W35421843",
+    "sourceDocument": "site-reference.json",
+    "note": "Named library building way W35421843. Ground plan in the architect's Progressive Architecture archive places the central box and the paired curved saddlebags. The map tags height 20 m while the contemporary article records 100 ft overall. Verify respective roof and above-roof heights before authoring."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9t/9tb/burton_barr_central_library_phoenix/models/copper-saddlebags.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.75,
+            "metallic": 0.11
+          },
+          "copper": {
+            "graph": "metal_copper",
+            "slot": "wall",
+            "roughness": 0.69,
+            "metallic": 0.34
+          },
+          "corrugation": {
+            "graph": "metal_corrugated",
+            "slot": "wall",
+            "roughness": 0.72,
+            "metallic": 0.28
+          },
+          "steel": {
+            "graph": "metal_stainless",
+            "slot": "trim",
+            "roughness": 0.45,
+            "metallic": 0.34
+          },
+          "sail": {
+            "graph": "fabric_canvas",
+            "slot": "trim",
+            "roughness": 0.83,
+            "metallic": 0,
+            "doubleSided": true
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.29,
+            "metallic": 0.2
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Overall length and top height follow contemporaneous published dimensions. With the exact building ring unavailable for this pass, depth of shade assemblies, the net width and upper roof details are approximations. This exterior model omits the library's interior, landscaped approaches and highway infrastructure."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        101,
+        55,
+        108
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-front",
+      "position": [
+        5,
+        15,
+        113
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -104,
+        56,
+        -109
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        38,
+        110,
+        38
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    65.97999954223633,
+    30.479999542236328,
+    95.24536514282227
+  ],
+  "actualBounds": {
+    "min": [
+      -32.540000915527344,
+      0,
+      -48.50536346435547
+    ],
+    "max": [
+      33.439998626708984,
+      30.479999542236328,
+      46.7400016784668
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10242,
+    "vertices": 19572,
+    "materials": 7,
+    "bytes": 831696,
+    "sha256": "sha256:dcfeae207167afa1fd8b0f218f8c91d94453280baf75a69be11764e148b9dc05"
+  }
+}

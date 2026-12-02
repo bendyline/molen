@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ar_rahman_mosque_aleppo",
+  "kind": "static-structure",
+  "title": "Ar-Rahman Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ar_rahman_mosque_aleppo",
+        "output": "assets/places/sy/sy6/ar_rahman_mosque_aleppo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9afd2f0675a2a2459d979c059d4900d65812c6280d5dc529e9f739ef050c3e68"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/ar-rahman.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

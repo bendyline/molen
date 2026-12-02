@@ -139,6 +139,574 @@
     "findings": [
       "The staged south footing is seated across nine controls. The north hotel sill is 0.165 m above the retained ground at its center.",
       "A duplicate-looking strip remains visible at the south edge under the exact mask. Native coverage lacks complete approaches to the south frontage and elevated north gates. Confirm the strip source and gate approaches before placement activation."
+    ],
+    "integratedModel": {
+      "sourceHash": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4",
+      "runtimeHash": "sha256:fba4083d0d51229f502ec27ab1d966853db13a79fbe1a51329701fdd9f4f8609",
+      "runtimeLods": [
+        {
+          "name": "skyline",
+          "hash": "sha256:2844065b72aeeda778919b6ac962dc6c434baf102c31f14e02e5a60d092148b6",
+          "triangles": 988
+        },
+        {
+          "name": "district",
+          "hash": "sha256:c163fd400f6c42ae08731919f19a2612189ebdf90c8c7bf8bcdcca958f2e7814",
+          "triangles": 2772
+        },
+        {
+          "name": "street",
+          "hash": "sha256:0b842f403d2958a6c390272662b7d62c149efb5bf543621274be38f93613b539",
+          "triangles": 6464
+        },
+        {
+          "name": "closeup",
+          "hash": "sha256:15554621666bbc6ffca6f898ee012fcaa49ceb25fbb4603c2764639bae766059",
+          "triangles": 10244
+        }
+      ]
+    }
+  },
+  "northApproachCrossCheck": {
+    "checkedOn": "2026-12-01",
+    "structure": "rogers_centre_toronto",
+    "status": "draft",
+    "sources": [
+      {
+        "url": "https://www.toronto.ca/legdocs/mmis/2022/te/bgrd/backgroundfile-227462.pdf",
+        "source": "City of Toronto Community Planning application 19 204347 STE 10 OZ, June 15 2022",
+        "locator": "p. 31 Published text under Rail Deck Park, and site plan p. 82",
+        "finding": "The existing over-track deck at Blue Jays Way serves Marriott Hotel vehicle access. Existing landscaped open space occupies its east side. The urban planning map covers the corridor up to the Rod Robbie pedestrian bridge, and its proposed track overbuild describes a different phase.",
+        "scope": "The municipal report independently confirms adjacent deck identity and above-rail separation. No existing hotel sill or public gate elevation is labeled in the cited material."
+      },
+      {
+        "url": "https://www.toronto.ca/wp-content/uploads/2017/11/97bf-FINAL_AODA_RDP_ENGSTUDYAPPENDICES_RED.pdf",
+        "source": "City of Toronto, Rail Deck Park Engineering and Costing Study appendices",
+        "locator": "Drawings RDP-APP-B-10 through B-14, plan locator and rail-section datum plots",
+        "finding": "The project section family provides regional rail and embankment elevations. These sections do not identify stadium gate threshold levels.",
+        "scope": "Regional vertical cross-reference. Exclude elevations drawn for the proposed rail deck when fitting the existing Rogers Centre model."
+      }
+    ],
+    "decision": "Obtain an existing-grade spot height for both pedestrian approaches and the northern Marriott sill before native placement approval."
+  },
+  "footageIsolation": {
+    "reviewedOn": "2026-12-01",
+    "sourceHash": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4",
+    "runtimeHash": "sha256:fba4083d0d51229f502ec27ab1d966853db13a79fbe1a51329701fdd9f4f8609",
+    "previousRenderedFrame": "sha256:e4cc851703750d7a80514b254e6305b7e25065b67f3ce82f02d1cac378dc4b5f",
+    "isolatedChange": "Removed draft bounds while preserving the explicit 98% mapped ring cutout, Level 15 entry, heading, datum, and camera.",
+    "trials": [
+      {
+        "mode": "worker",
+        "hash": "sha256:da93e9b46093d7e2953ec41229ba7d0747b68e371784d8c4a5a34d43d05073aa",
+        "error": "TimeoutError: page.waitForFunction: Timeout 40000ms exceeded.",
+        "rendererStatus": "worldgen off (pack unavailable)"
+      },
+      {
+        "mode": "main thread",
+        "hash": "sha256:56b80cffbeb5fce22f9144f6f7f7020a5b99cbeb7a4a17eae0470877388ad93d",
+        "error": "TimeoutError: page.waitForFunction: Timeout 40000ms exceeded.",
+        "rendererStatus": "worldgen off (pack unavailable)"
+      }
+    ],
+    "status": "draft",
+    "decision": "The bounded stock model-footprint replacement cleared the extra southern strip in the retained test package. Verify neighboring footprints and both elevated northern approaches before activating the site.",
+    "packValidation": "The exact building cutout schema requires defined bounds. Removing them disabled the style pack before rendering.",
+    "bufferedBoundsTrial": {
+      "from": [
+        -79.39092192016602,
+        43.64043754952543,
+        -79.3875476423645,
+        43.642856742485655
+      ],
+      "to": [
+        -79.39392192016602,
+        43.63743754952543,
+        -79.3845476423645,
+        43.645856742485655
+      ],
+      "sourceHash": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4",
+      "runtimeHash": "sha256:fba4083d0d51229f502ec27ab1d966853db13a79fbe1a51329701fdd9f4f8609",
+      "nativeReceiptHash": "sha256:570b0b9d31f03cf2d96f524c54d5eee5371fe54b6e314e005a9b3465160cc9b1",
+      "frameHash": "sha256:c143406e41167568b83df01172b06d5e606dfd821d6748d4285d6f924cbe1e96",
+      "modelDrawn": true,
+      "activeDetailLevel": "street",
+      "contactSamples": [
+        {
+          "model": [
+            -99.286,
+            -1.065,
+            -54.815
+          ],
+          "sample": [
+            -6395255.239467905,
+            81.23858226861756,
+            -3915065.1472990923
+          ],
+          "ground": 83.32073675244186,
+          "clearance": -2.082154483824297
+        },
+        {
+          "model": [
+            -77.464,
+            -2.1,
+            -86.396
+          ],
+          "sample": [
+            -6395267.8325869,
+            80.20358226861757,
+            -3915028.8847481757
+          ],
+          "ground": 81.78989531891852,
+          "clearance": -1.5863130503009586
+        },
+        {
+          "model": [
+            -54.775,
+            -2.1,
+            -104.037
+          ],
+          "sample": [
+            -6395284.984863582,
+            80.20358226861757,
+            -3915005.82406721
+          ],
+          "ground": 80.93588394364838,
+          "clearance": -0.7323016750308113
+        },
+        {
+          "model": [
+            -28.354,
+            -2.1,
+            -115.127
+          ],
+          "sample": [
+            -6395307.483438278,
+            80.20358226861757,
+            -3914988.079448936
+          ],
+          "ground": 80.69654846372615,
+          "clearance": -0.4929661951085791
+        },
+        {
+          "model": [
+            0,
+            -2.1,
+            -118.91
+          ],
+          "sample": [
+            -6395333.796624285,
+            80.20358226861757,
+            -3914976.859972695
+          ],
+          "ground": 81.56416641578602,
+          "clearance": -1.3605841471684528
+        },
+        {
+          "model": [
+            28.354,
+            -2.1,
+            -115.127
+          ],
+          "sample": [
+            -6395362.1308450885,
+            80.20358226861757,
+            -3914972.931571433
+          ],
+          "ground": 82.28287320156755,
+          "clearance": -2.079290932949988
+        },
+        {
+          "model": [
+            54.775,
+            -2.1,
+            -104.037
+          ],
+          "sample": [
+            -6395390.554155677,
+            80.20358226861757,
+            -3914976.5610006144
+          ],
+          "ground": 82.56533469630256,
+          "clearance": -2.3617524276849906
+        },
+        {
+          "model": [
+            77.464,
+            -2.1,
+            -86.396
+          ],
+          "sample": [
+            -6395417.130982936,
+            80.20358226861757,
+            -3914987.500280978
+          ],
+          "ground": 82.94560328585493,
+          "clearance": -2.742021017237363
+        },
+        {
+          "model": [
+            99.286,
+            -1.065,
+            -54.815
+          ],
+          "sample": [
+            -6395446.595976074,
+            81.23858226861756,
+            -3915012.1046184897
+          ],
+          "ground": 84.27410718666374,
+          "clearance": -3.0355249180461783
+        }
+      ],
+      "visibleResult": "The same ground-level window strip persists on the photograph-right half of the stadium. The larger bounds leave its abrupt center seam in place."
+    },
+    "boundedReplacementComparison": [
+      {
+        "name": "south-footing-exact-mask-buffered-bounds",
+        "receiptHash": "sha256:570b0b9d31f03cf2d96f524c54d5eee5371fe54b6e314e005a9b3465160cc9b1",
+        "frameHash": "sha256:c143406e41167568b83df01172b06d5e606dfd821d6748d4285d6f924cbe1e96",
+        "sourceHash": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4",
+        "runtimeHash": "sha256:fba4083d0d51229f502ec27ab1d966853db13a79fbe1a51329701fdd9f4f8609",
+        "bounds": [
+          -79.39392192016602,
+          43.63743754952543,
+          -79.3845476423645,
+          43.645856742485655
+        ],
+        "camera": {
+          "offset": [
+            -34,
+            3.5,
+            -159
+          ],
+          "target": [
+            -21,
+            10,
+            -105
+          ]
+        },
+        "mode": "Explicit whole feature threshold",
+        "visibleResult": "The low storefront strip remains visible on the right-hand side of the facade."
+      },
+      {
+        "name": "south-footing-exact-mask-spatial-clip",
+        "receiptHash": "sha256:ffd779d95f416f71b79d854f35bd4b06a5ebd9e2923fe4a7b855fcf0dc9267e3",
+        "frameHash": "sha256:e3281afc3e4232c7d84553750f772e4cb2a8e43e6d8b213c1456d10389a55ac1",
+        "sourceHash": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4",
+        "runtimeHash": "sha256:fba4083d0d51229f502ec27ab1d966853db13a79fbe1a51329701fdd9f4f8609",
+        "bounds": [
+          -79.39392192016602,
+          43.63743754952543,
+          -79.3845476423645,
+          43.645856742485655
+        ],
+        "camera": {
+          "offset": [
+            -34,
+            3.5,
+            -159
+          ],
+          "target": [
+            -21,
+            10,
+            -105
+          ]
+        },
+        "mode": "Explicit spatial clipping",
+        "visibleResult": "The low storefront strip remains visible on the right-hand side of the facade."
+      },
+      {
+        "name": "south-footing-bounded-default-replacement",
+        "receiptHash": "sha256:4dc2d6a7d4dde3de0944db9929c1818fc05b7db38c7eb0f67b515675fc070115",
+        "frameHash": "sha256:bc63ac4c959c7aed1421e386806bcf6959f35db4c8be22a57e5bc0bfb3037996",
+        "sourceHash": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4",
+        "runtimeHash": "sha256:fba4083d0d51229f502ec27ab1d966853db13a79fbe1a51329701fdd9f4f8609",
+        "bounds": [
+          -79.39392192016602,
+          43.63743754952543,
+          -79.3845476423645,
+          43.645856742485655
+        ],
+        "camera": {
+          "offset": [
+            -34,
+            3.5,
+            -159
+          ],
+          "target": [
+            -21,
+            10,
+            -105
+          ]
+        },
+        "mode": "Model footprint replacement",
+        "visibleResult": "The duplicate-looking low storefront strip is absent in the inspected south facade view."
+      }
     ]
+  },
+  "northApproachComparison": {
+    "state": "draft",
+    "reviewedOn": "2026-12-01",
+    "app": "Molen World Explorer WebGL",
+    "placementTrial": {
+      "id": "toronto.rogers.centre",
+      "title": "Rogers Centre (SkyDome)",
+      "asset": "molen.worldgen.structure.rogers_centre_toronto",
+      "anchor": [
+        -79.38918181968084,
+        43.641610815660805
+      ],
+      "heading": -2.871188792578312,
+      "datum": "sea-level",
+      "orientation": "fixed",
+      "mapIdentity": {
+        "wikidata": "Q76318",
+        "names": [
+          "Rogers Centre",
+          "SkyDome"
+        ]
+      },
+      "replaceFootprint": true,
+      "status": "preview",
+      "source": "https://www.openstreetmap.org/way/7969701",
+      "elevation": 82.30358226861756,
+      "bounds": [
+        -79.39392192016602,
+        43.63743754952543,
+        -79.3845476423645,
+        43.645856742485655
+      ],
+      "minLevel": 15
+    },
+    "views": [
+      {
+        "id": "north-hotel-and-terrace-bounded-default",
+        "frameHash": "sha256:6101871231e8acf90c133fc7cf54298f3780dccc0d3329387e4a7b3b69abb560",
+        "receiptHash": "sha256:760b308692d58325534ea484747abbabc6e76c8c8f39b42e10465bb06f1c6f8c",
+        "tier": "district",
+        "sourceHash": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4",
+        "runtimeHash": "sha256:fba4083d0d51229f502ec27ab1d966853db13a79fbe1a51329701fdd9f4f8609",
+        "camera": {
+          "offset": [
+            40,
+            12,
+            154
+          ],
+          "target": [
+            4,
+            17,
+            100
+          ]
+        },
+        "clearanceRangeMeters": [
+          -0.1027604313859598,
+          2.3005686340953417
+        ],
+        "samples": [
+          {
+            "model": [
+              -55,
+              6.24,
+              103.11
+            ],
+            "sample": [
+              -6395340.101279515,
+              88.54358226861756,
+              -3915205.504088566
+            ],
+            "ground": 88.64634270000352,
+            "clearance": -0.1027604313859598
+          },
+          {
+            "model": [
+              -40,
+              6.24,
+              103.11
+            ],
+            "sample": [
+              -6395354.556225944,
+              88.54358226861756,
+              -3915201.4972789
+            ],
+            "ground": 88.37449041752433,
+            "clearance": 0.16909185109322777
+          },
+          {
+            "model": [
+              -20,
+              6.24,
+              103.11
+            ],
+            "sample": [
+              -6395373.829487852,
+              88.54358226861756,
+              -3915196.1548660113
+            ],
+            "ground": 88.17493672986268,
+            "clearance": 0.36864553875487616
+          },
+          {
+            "model": [
+              0,
+              6.24,
+              103.11
+            ],
+            "sample": [
+              -6395393.102749758,
+              88.54358226861756,
+              -3915190.8124531233
+            ],
+            "ground": 88.37902211522743,
+            "clearance": 0.16456015339012708
+          },
+          {
+            "model": [
+              20,
+              6.24,
+              103.11
+            ],
+            "sample": [
+              -6395412.376011665,
+              88.54358226861756,
+              -3915185.470040235
+            ],
+            "ground": 88.18753091172735,
+            "clearance": 0.3560513568902053
+          },
+          {
+            "model": [
+              40,
+              6.24,
+              103.11
+            ],
+            "sample": [
+              -6395431.6492735725,
+              88.54358226861756,
+              -3915180.1276273467
+            ],
+            "ground": 86.89099791001794,
+            "clearance": 1.6525843585996114
+          },
+          {
+            "model": [
+              55,
+              6.24,
+              103.11
+            ],
+            "sample": [
+              -6395446.104220002,
+              88.54358226861756,
+              -3915176.1208176804
+            ],
+            "ground": 86.24301363452221,
+            "clearance": 2.3005686340953417
+          }
+        ],
+        "observation": "The modeled sill has a visible step at the east end. Retained map and terrain show scattered vegetation in front of the facade. The raised hotel arrival deck cannot be independently traced in the loaded package."
+      },
+      {
+        "id": "north-east-john-street-side-bounded-default",
+        "frameHash": "sha256:c45a8ebd9560338dd2146963ad0002f72a26b5498d13626db9a739921fc8d0bb",
+        "receiptHash": "sha256:81b192e42decfe3e0277c1f3cda9d71f4de93b6fe53c07a12c161a7d891f9294",
+        "tier": "street",
+        "sourceHash": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4",
+        "runtimeHash": "sha256:fba4083d0d51229f502ec27ab1d966853db13a79fbe1a51329701fdd9f4f8609",
+        "camera": {
+          "offset": [
+            -79,
+            13,
+            151
+          ],
+          "target": [
+            -34,
+            14,
+            100
+          ]
+        },
+        "clearanceRangeMeters": [
+          -1.23016673516004,
+          0.4763086629863835
+        ],
+        "samples": [
+          {
+            "model": [
+              -67,
+              6.24,
+              90
+            ],
+            "sample": [
+              -6395325.035370722,
+              88.54358226861756,
+              -3915196.075913119
+            ],
+            "ground": 89.7737490037776,
+            "clearance": -1.23016673516004
+          },
+          {
+            "model": [
+              -82,
+              7.5,
+              87
+            ],
+            "sample": [
+              -6395309.779062359,
+              89.80358226861756,
+              -3915197.1917334995
+            ],
+            "ground": 89.94400377394473,
+            "clearance": -0.14042150532716846
+          },
+          {
+            "model": [
+              -86,
+              7.5,
+              100
+            ],
+            "sample": [
+              -6395309.396978354,
+              89.80358226861756,
+              -3915210.787836316
+            ],
+            "ground": 89.90655594574176,
+            "clearance": -0.10297367712419714
+          },
+          {
+            "model": [
+              -95,
+              7.5,
+              118
+            ],
+            "sample": [
+              -6395305.5321820965,
+              89.80358226861756,
+              -3915230.5378578324
+            ],
+            "ground": 89.43198385180193,
+            "clearance": 0.37159841681562966
+          },
+          {
+            "model": [
+              -105,
+              7.5,
+              145
+            ],
+            "sample": [
+              -6395303.1078085415,
+              89.80358226861756,
+              -3915259.227967851
+            ],
+            "ground": 89.32727360563118,
+            "clearance": 0.4763086629863835
+          }
+        ],
+        "observation": "The model sits close to the sampled ground along most of the test connector. The actual pedestrian bridge deck and its threshold are absent from the retained map and terrain context."
+      }
+    ],
+    "topographySources": [
+      "https://uwaterloo.ca/lib-geospatial/collections/canadian-geospatial-data-resources/city-toronto-and-greater-toronto-area-gta/city-toronto-lidar-2015",
+      "https://open.canada.ca/data/en/dataset/7c3d7022-2631-45bc-8f6b-f3d51b7779a7"
+    ],
+    "conclusion": "The stock model-footprint replacement resolves the south facade strip. The retained ground varies from 0.103 m above to 2.301 m below the modeled north hotel sill. The John Street side ranges from 1.230 m above to 0.476 m below the test approach controls. These are retained terrain samples, while the built pedestrian and vehicle decks are vertically separated from terrain. Keep the placement draft until both deck connections can be checked."
   }
 }

@@ -1,0 +1,181 @@
+{
+  "id": "putian_museum",
+  "assetId": "molen.worldgen.structure.putian_museum",
+  "title": "Putian Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 119.01249,
+    "latitude": 25.4609
+  },
+  "visualBrief": "An S-shaped municipal museum with two circular pavilions, a sweeping glazed connector and a red-clad principal hall.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is provisional public approach. Confirm the north-side campus floors and access plaza with authentic map and terrain."
+  },
+  "sourceFacts": {
+    "modelScope": "municipal museum main public building"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://slt.fujian.gov.cn/wzsy/mtjj/202310/t20231026_6286080.htm",
+    "https://you.ctrip.com/sight/putian317/1832951.html",
+    "https://sg.trip.com/travel-guide/attraction/putian/putian-museum-24652090/",
+    "https://www.museumschina.cn/Museums?pages=2&province=1168&size=20",
+    "https://mapcarta.com/W1424329960",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      119.01249,
+      25.4609
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1424329960",
+    "sourceDocument": "site-reference.json",
+    "note": "Named OSM building way marks the present municipal museum by Yanshou Creek. The original smaller exhibitions elsewhere in the city are separate."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wss/putian_museum/models/putian-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "glaze": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "raised": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "museum-and-foyer",
+      "position": [
+        112,
+        42,
+        144
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "public-foyer",
+      "position": [
+        42,
+        10,
+        68
+      ],
+      "lookAt": [
+        0,
+        13,
+        10
+      ],
+      "fov": 54
+    },
+    {
+      "name": "gallery-roofs",
+      "position": [
+        -99,
+        93,
+        -111
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    167.8290023803711,
+    29.539997100830078,
+    117.4540023803711
+  ],
+  "actualBounds": {
+    "min": [
+      -86.25800323486328,
+      0,
+      -55.05400085449219
+    ],
+    "max": [
+      81.57099914550781,
+      29.539997100830078,
+      62.400001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7500,
+    "vertices": 15092,
+    "materials": 5,
+    "bytes": 636576,
+    "sha256": "sha256:8411ede3fbb6de688071def2c3a158da66779186138e5d39f5f5a59d4b86c6aa"
+  }
+}

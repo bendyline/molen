@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ocean_pavilion_seattle_aquarium",
+  "kind": "static-structure",
+  "title": "Seattle Aquarium Ocean Pavilion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ocean_pavilion_seattle_aquarium",
+        "output": "assets/places/c2/c23/ocean_pavilion_seattle_aquarium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70fb344a7654824bfcbd4c29c4a1e913e9dd72d491028ea3f70674d54ab1bcbb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/curved-cedar-and-roof-walk.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

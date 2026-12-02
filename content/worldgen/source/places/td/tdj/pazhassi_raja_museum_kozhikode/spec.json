@@ -1,0 +1,238 @@
+{
+  "id": "pazhassi_raja_museum_kozhikode",
+  "assetId": "molen.worldgen.structure.pazhassi_raja_museum_kozhikode",
+  "title": "Pazhassi Raja Archaeological Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.77816,
+    "latitude": 11.29269
+  },
+  "visualBrief": "Low East Hill Bungalow with white walls. Deep verandah and broad sloping terracotta roof. Central stone entrance steps.",
+  "size": [
+    34.22999954223633,
+    8.439999803900719,
+    25.401790618896484
+  ],
+  "actualBounds": {
+    "min": [
+      -17.114999771118164,
+      -0.23999999463558197,
+      -12.32179069519043
+    ],
+    "max": [
+      17.114999771118164,
+      8.199999809265137,
+      13.079999923706055
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the nominal verandah front",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The state tourism department identifies the 1812 East Hill Bungalow as the museum and records its completed renovation."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.keralatourism.org/malabar/pazhassi-raja-museum/88",
+    "https://www.keralatourism.org/newsletter/news/2022/renovated-pazhassi-raja-museum/2090",
+    "https://mapcarta.com/W798844442",
+    "https://whc.unesco.org/en/statesparties/IN"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      75.77816,
+      11.29269
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W798844442",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named building polygon identifies the main museum. Its adjacent art gallery and visitor grounds are outside the model. Native surrounding geometry, grade and signed placement still need review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Dimensional grid and details are adapted from photographs. Interior fabric, lettering and public grounds are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach-and-roof",
+      "position": [
+        33.32,
+        6.805999999999999,
+        52.36
+      ],
+      "lookAt": [
+        0,
+        3.526,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "entrance-and-facade",
+      "position": [
+        -13.26,
+        3.4439999999999995,
+        32.3
+      ],
+      "lookAt": [
+        0,
+        3.28,
+        7.48
+      ],
+      "fov": 51
+    },
+    {
+      "name": "side-and-rear",
+      "position": [
+        -41.82,
+        10.331999999999999,
+        -61.2
+      ],
+      "lookAt": [
+        0,
+        3.69,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/td/tdj/pazhassi_raja_museum_kozhikode/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.89
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.83
+      },
+      "inset": {
+        "slot": "window",
+        "localRef": "palette:#534b3d",
+        "name": "Shaded bungalow openings",
+        "roughness": 0.79
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.83
+          },
+          "inset": {
+            "slot": "window",
+            "localRef": "palette:#534b3d",
+            "name": "Shaded bungalow openings",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.83
+          },
+          "inset": {
+            "slot": "window",
+            "localRef": "palette:#534b3d",
+            "name": "Shaded bungalow openings",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1924,
+    "vertices": 3816,
+    "materials": 5,
+    "bytes": 163732,
+    "sha256": "sha256:45fb2db2ced97218ddb4856a5921eca7f270d6a7c7b89dae49705ba24b61c830"
+  }
+}

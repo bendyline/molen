@@ -1,0 +1,159 @@
+{
+  "id": "200_clarendon_boston",
+  "assetId": "molen.worldgen.structure.200_clarendon_boston",
+  "title": "200 Clarendon Street",
+  "category": "skyscraper",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.07513,
+    "latitude": 42.34922
+  },
+  "visualBrief": "Prismatic rhomboid plan and narrow notched end walls. Unbroken reflective blue-glass façades. 241 m flat-crowned silhouette beside Copley Square.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Short notched façades face the Copley Square side and opposite district edge",
+    "origin": "Published reference point with local grade at zero"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 241,
+    "documentedCompletionYear": 1976,
+    "notchedShortFaces": 2
+  },
+  "referencePages": [
+    "https://www.bxp.com/wp-content/uploads/2021/02/2015BXPSustainabilityReport.pdf#page=19",
+    "https://architect-atlas.com/buildings/john-hancock-tower-boston/",
+    "https://www.usmodernist.org/AJ/A-2011-05.pdf#page=44",
+    "https://mapcarta.com/22227574",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geometrySource": "Original procedural mesh based on measured design facts and appearance.",
+  "fidelityTarget": "medium-fi",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/drt/200_clarendon_boston/models/clarendon.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue mirror glass",
+            "slot": "window",
+            "roughness": 0.17,
+            "metallic": 0.34
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.49,
+            "metallic": 0.15
+          },
+          "stone": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Rhombus offsets and glass color are approximated from architectural references. Exact block angle and lower entrance contact require additional georeferenced data."
+  ],
+  "qaCameras": [
+    {
+      "name": "Copley Square skyline",
+      "position": [
+        232,
+        145,
+        331
+      ],
+      "lookAt": [
+        0,
+        116,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "full-height notch and roof",
+      "position": [
+        -265,
+        265,
+        -217
+      ],
+      "lookAt": [
+        0,
+        112,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "base and upper glass",
+      "position": [
+        50,
+        14,
+        83
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "size": [
+    56,
+    241,
+    78.6500015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -28,
+      0,
+      -39
+    ],
+    "max": [
+      28,
+      241,
+      39.650001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9808,
+    "vertices": 19628,
+    "materials": 4,
+    "bytes": 827016,
+    "sha256": "sha256:356a8f7401250bcb3dce96465f064970f4751eea36286d82f5e8edc202e45595"
+  }
+}

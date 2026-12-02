@@ -1,0 +1,242 @@
+{
+  "id": "palais_de_la_culture_sawa_douala",
+  "assetId": "molen.worldgen.structure.palais_de_la_culture_sawa_douala",
+  "title": "Palais de la Culture Sawa",
+  "category": "cultural center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.69099,
+    "latitude": 4.04475
+  },
+  "visualBrief": "Pirogue-like cultural venue inaugurated in 2023 · Long curled exterior form and raised entrance · Distinct civic building in the Bessèkè valley",
+  "size": [
+    64.16000366210938,
+    19.899999618530273,
+    33.73683738708496
+  ],
+  "actualBounds": {
+    "min": [
+      -32.08000183105469,
+      -2,
+      -13.778924942016602
+    ],
+    "max": [
+      32.08000183105469,
+      17.899999618530273,
+      19.95791244506836
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal long public frontage toward the Bessèkè approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Cameroon Tribune reports the December 2023 opening in the Bessèkè valley.",
+    "Public documentation credits architect Félix Mbarga and identifies the long pirogue form, on an estimated 5,000 m² lot.",
+    "Berlin Mitte’s municipal partner documentation shows the actual yellow glazed façade, tall columns and inclined public ramp."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.cameroon-tribune.cm/article.html/61955/fr.html/patrimoine-le-palais-de-la-culture",
+    "https://tourismincameroon.com/fr/region/littoral/maison-des-arts-et-de-la-culture-sawa",
+    "https://lavoixdelacite.com/palais-de-la-culture-sawa/",
+    "https://mapcarta.com/W1244876522",
+    "https://whc.unesco.org/en/statesparties/cm/",
+    "https://www.berlin.de/ba-mitte/politik-und-verwaltung/entwicklungspolitik/staedtepartnerschaften/artikel.1373396.php"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      9.69099,
+      4.04475
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1244876522",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The proposal places the principal Palais de la Culture Sawa building. Confirm exact frontage, site threshold and adjoining grounds in World Explorer."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Modeled volumes and roof profile follow the visual concept. Dimensions and facade rhythm are illustrative estimates. Adjacent support buildings, cultural objects, civic grounds and landscaping stay host context."
+  ],
+  "qaCameras": [
+    {
+      "name": "long-pirogue-and-front-entry",
+      "position": [
+        75,
+        39,
+        86
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "narrow-end-and-raised-roof",
+      "position": [
+        58,
+        15,
+        31
+      ],
+      "lookAt": [
+        9,
+        8,
+        1
+      ],
+      "fov": 46
+    },
+    {
+      "name": "valley-side-and-terraces",
+      "position": [
+        -67,
+        44,
+        -74
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s0/s0w/palais_de_la_culture_sawa_douala/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.81
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.66
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#5e7a7c",
+        "name": "Recessed cultural center glazing",
+        "roughness": 0.43
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.81
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5e7a7c",
+            "name": "Recessed cultural center glazing",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.81
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5e7a7c",
+            "name": "Recessed cultural center glazing",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1904,
+    "vertices": 3468,
+    "materials": 5,
+    "bytes": 150928,
+    "sha256": "sha256:31a10d52d7ea00738d29402ede9f52c5be527e42871b3b0b3285a020b64ea318"
+  }
+}

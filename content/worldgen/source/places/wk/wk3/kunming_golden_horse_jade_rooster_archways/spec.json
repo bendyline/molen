@@ -1,0 +1,178 @@
+{
+  "id": "kunming_golden_horse_jade_rooster_archways",
+  "assetId": "molen.worldgen.structure.kunming_golden_horse_jade_rooster_archways",
+  "title": "Golden Horse and Jade Rooster Archways",
+  "category": "monument",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 102.708645,
+    "latitude": 25.03626
+  },
+  "visualBrief": "The two richly painted three-opening ceremonial gates with traditional tiled eaves and red columns across Kunming's central plaza.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the public southern approach. The independent west and east mapped axes are represented by separate portal assemblies."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 12,
+    "gateWidthMeters": 18,
+    "gateCount": 2,
+    "separationMeters": 63.55
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://en.www.km.gov.cn/2021-09/24/c_663346.htm",
+    "https://mapcarta.com/W1259609779",
+    "https://travel-ff.com/spots/golden-horse-jade-rooster/transport",
+    "https://mapcarta.com/W1259609778",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      102.708645,
+      25.03626
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1259609778",
+    "sourceDocument": "site-reference.json",
+    "note": "Both gates are separately mapped. The two published longitude centres share the same latitude. The anchor is their midpoint, with Jade Rooster 31.7 m west and Golden Horse 31.7 m east. Only the gate structures are included."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wk/wk3/kunming_golden_horse_jade_rooster_archways/models/kunming-archways.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "column": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.83
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "tiles": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.86
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "paired-ceremonial-gates",
+      "position": [
+        36,
+        18,
+        97
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "brackets-and-columns",
+      "position": [
+        42,
+        5,
+        19
+      ],
+      "lookAt": [
+        31.76,
+        7,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "paired-roofs",
+      "position": [
+        -39,
+        36,
+        -69
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    81.6305923461914,
+    12,
+    5.059999942779541
+  ],
+  "actualBounds": {
+    "min": [
+      -40.8152961730957,
+      0,
+      -2.5299999713897705
+    ],
+    "max": [
+      40.8152961730957,
+      12,
+      2.5299999713897705
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9320,
+    "vertices": 23248,
+    "materials": 4,
+    "bytes": 951664,
+    "sha256": "sha256:de78315b8f548de9390ebbb57436c568b07e252de496ffe108dbc0413286a209"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "id": "peace_palace_the_hague",
+  "assetId": "molen.worldgen.structure.peace_palace_the_hague",
+  "title": "Peace Palace",
+  "category": "courthouse and conference palace",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 4.2955,
+    "latitude": 52.0866
+  },
+  "sourceFacts": {
+    "opened": 1913,
+    "architecturalHeightMeters": 80
+  },
+  "visualBrief": "Asymmetric Neo-Renaissance red-brick palace with stone bands. Tall square clock tower and shorter round entrance tower. Steep slate roofs, stepped gables, and arched public entry.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The front faces Carnegieplein toward the east-northeast. Clock tower is on the left of the principal facade.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.peacepalace.org/en/architectuur",
+    "https://icj-web.leman.un-icc.cloud/practical-information",
+    "https://commons.wikimedia.org/wiki/File:Palais_de_la_Paix_Vredespaleis.jpg",
+    "https://whc.unesco.org/en/statesparties/nl",
+    "https://commons.wikimedia.org/wiki/Institution:Peace_Palace,_The_Hague",
+    "https://whc.unesco.org/en/statesparties/nl"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The clock tower height follows the documented control. Exterior wall positions and steps follow the reference views. Gardens, separate visitor building and sculptural details are outside the modeled envelope."
+  ],
+  "qaCameras": [
+    {
+      "name": "clock tower and Carnegieplein frontage",
+      "position": [
+        110,
+        92,
+        134
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "rear wing and roofline",
+      "position": [
+        -96,
+        74,
+        -107
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "stone entrances and leaded windows",
+      "position": [
+        21,
+        15,
+        76
+      ],
+      "lookAt": [
+        4,
+        18,
+        10
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u17/peace_palace_the_hague/models/peace-palace.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "step": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "wood": {
+            "graph": "wood_vertical",
+            "slot": "door",
+            "roughness": 0.72,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "inset leads and glazing",
+            "slot": "window",
+            "roughness": 0.43,
+            "metallic": 0.06
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.09
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    108.45000076293945,
+    80,
+    78.37999725341797
+  ],
+  "actualBounds": {
+    "min": [
+      -57.150001525878906,
+      0,
+      -37.599998474121094
+    ],
+    "max": [
+      51.29999923706055,
+      80,
+      40.779998779296875
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3124,
+    "vertices": 6292,
+    "materials": 6,
+    "bytes": 267692,
+    "sha256": "sha256:5e8a8fb51ca9608fccafcf1368eb6fd0bd71a238d3cc0dacfb0fc7b050de0dd6"
+  }
+}

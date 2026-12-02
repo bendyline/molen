@@ -1,0 +1,192 @@
+{
+  "id": "san_diego_central_library",
+  "assetId": "molen.worldgen.structure.san_diego_central_library",
+  "title": "San Diego Central Library",
+  "category": "library",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -117.15421,
+    "latitude": 32.70888
+  },
+  "visualBrief": "An open steel dome of eight sail bays crowns offset glazed wings and horizontal sunshades.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the modeled public approach. The draft bearing uses contemporary architectural views. Verify the actual perimeter and approach in Earth."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 77.724,
+    "domeDiameterMeters": 43.5864,
+    "domeRibs": 8
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.sandiego.gov/public-library/central-library",
+    "https://www.sandiego.gov/sites/default/files/legacy/public-library/pdf/2014/centralconstructionfacts.pdf#page=2",
+    "https://www.sandiego.gov/sites/default/files/legacy/cip/pdf/2013-10-15_report.pdf#page=9",
+    "https://mapcarta.com/W377357193",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -117.15421,
+      32.70888
+    ],
+    "heading": -1.31,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/377357193",
+    "sourceDocument": "site-reference.json",
+    "note": "Named main library building, distinct from neighboring parking and auditorium records."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9m/9mu/san_diego_central_library/models/san-diego-central-library.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          },
+          "dark": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "arrival-and-silhouette",
+      "position": [
+        64.67999999999999,
+        55.96128,
+        109.33999999999999
+      ],
+      "lookAt": [
+        0,
+        32.64408,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "street-and-envelope",
+      "position": [
+        -47.74,
+        24.094440000000002,
+        80.08
+      ],
+      "lookAt": [
+        0,
+        31.089600000000004,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "opposing-elevation",
+      "position": [
+        53.9,
+        71.50608000000001,
+        -103.95
+      ],
+      "lookAt": [
+        0,
+        34.19856,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    70,
+    77.7239990234375,
+    68.5
+  ],
+  "actualBounds": {
+    "min": [
+      -36.5,
+      0,
+      -34.5
+    ],
+    "max": [
+      33.5,
+      77.7239990234375,
+      34
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4520,
+    "vertices": 9432,
+    "materials": 4,
+    "bytes": 396528,
+    "sha256": "sha256:36e8f1f679b41fcd0b536d09c258e7eba3771e3f8d8a8205483c6cbe8230c9ee"
+  }
+}

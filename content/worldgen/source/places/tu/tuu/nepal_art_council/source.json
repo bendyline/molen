@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nepal_art_council",
+  "kind": "static-structure",
+  "title": "Nepal Art Council",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nepal_art_council",
+        "output": "assets/places/tu/tuu/nepal_art_council/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad75ec264abb4368fa897a4c4fad6f7ac3c54f0e1be21be9cee8a799357a1806"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/nepal-art-council.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

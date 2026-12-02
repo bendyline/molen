@@ -1,0 +1,208 @@
+{
+  "id": "narayanhiti_palace_museum",
+  "assetId": "molen.worldgen.structure.narayanhiti_palace_museum",
+  "title": "Narayanhiti Palace Museum",
+  "category": "palace museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 85.31780555556,
+    "latitude": 27.7140277778
+  },
+  "visualBrief": "The 1969 palace combines long brick wings, a formal marble stair, a two-tier main pagoda roof and a taller narrow plaster tower.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the approximate southern arrival along Durbar Marg.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "modernBuildingCompletionYear": 1969,
+    "architects": [
+      "Benjamin Polk",
+      "Binoy Chatterjee"
+    ],
+    "roofTiers": 2,
+    "separateModernistTower": true
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://narayanhitipalacemuseum.com/about/history/",
+    "https://icomosnepal.org.np/storage/download/2025/01/2182-inventory-of-19th-and-20th-architectural-and-industrial-heritage-of-nepal_1st-revision_icomos-nepal_2020.pdf#page=40",
+    "https://commons.wikimedia.org/wiki/File:The_palace_Narayanhiti.jpg",
+    "https://whc.unesco.org/en/list/121/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      85.31780555556,
+      27.7140277778
+    ],
+    "heading": 0.15553639044209433,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/24758025",
+    "sourceDocument": "site-reference.json",
+    "note": "ICOMOS Nepal gives the main royal palace point 27°42′50.5″ N, 85°19′04.1″ E, inside the larger named OSM compound. A geotagged frontal photo gives a provisional south arrival. Native ground, building shell and terrace need review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tuu/narayanhiti_palace_museum/models/narayanhiti-palace.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The asset depicts the principal 1969 public palace frontage and adjacent wings. Lawn, gate, walls, secondary residences and interiors are separate.",
+    "The elevations are proportioned from official inventory views. Exact envelope, building orientation and terrace contact need native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "durbar-marg-frontage",
+      "position": [
+        33,
+        20,
+        114
+      ],
+      "lookAt": [
+        0,
+        15,
+        3
+      ],
+      "fov": 54
+    },
+    {
+      "name": "pagoda-and-tower",
+      "position": [
+        72,
+        65,
+        73
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "marble-stair-and-window",
+      "position": [
+        -13,
+        7,
+        41
+      ],
+      "lookAt": [
+        0,
+        14,
+        18
+      ],
+      "fov": 67
+    },
+    {
+      "name": "long-wing-rear",
+      "position": [
+        -75,
+        48,
+        -85
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    108.5999984741211,
+    37.31999969482422,
+    49.040000915527344
+  ],
+  "actualBounds": {
+    "min": [
+      -54.29999923706055,
+      0,
+      -20.600000381469727
+    ],
+    "max": [
+      54.29999923706055,
+      37.31999969482422,
+      28.440000534057617
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2168,
+    "vertices": 4354,
+    "materials": 6,
+    "bytes": 186448,
+    "sha256": "sha256:5b8cf16380eddcad7e078a0d69345bbedc65ebda8e5c4e1b960a2d09b63c8d60"
+  }
+}

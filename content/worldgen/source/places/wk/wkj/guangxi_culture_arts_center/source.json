@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guangxi_culture_arts_center",
+  "kind": "static-structure",
+  "title": "Guangxi Culture and Arts Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guangxi_culture_arts_center",
+        "output": "assets/places/wk/wkj/guangxi_culture_arts_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c29d5b0842b6dadbc464c05f0f8dfd77cb500db3d94b65dd36fbfe34e2fbc5bc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/guangxi-arts.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

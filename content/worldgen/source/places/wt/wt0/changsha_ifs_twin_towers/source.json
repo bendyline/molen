@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.changsha_ifs_twin_towers",
+  "kind": "static-structure",
+  "title": "Changsha IFS Twin Towers",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.changsha_ifs_twin_towers",
+        "output": "assets/places/wt/wt0/changsha_ifs_twin_towers/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd52fd1d2bb9f84fe9e5331e56663e1a1e769890198ee0d5e1b7140a81068d2f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/changsha-ifs-twin-towers.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

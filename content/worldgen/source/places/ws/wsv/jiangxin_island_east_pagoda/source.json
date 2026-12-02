@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jiangxin_island_east_pagoda",
+  "kind": "static-structure",
+  "title": "Jiangxin Island East Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jiangxin_island_east_pagoda",
+        "output": "assets/places/ws/wsv/jiangxin_island_east_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f90074340e286032ec5b044c61a25a17a32d83fb13ac1e6ea0a6597a3b550d5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/jiangxin-island-east-pagoda.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "id": "fujian_provincial_museum",
+  "assetId": "molen.worldgen.structure.fujian_provincial_museum",
+  "title": "Fujian Provincial Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 119.28203,
+    "latitude": 26.09704
+  },
+  "visualBrief": "A modern pale museum with a dramatic saddle-shaped roof, rhythmic local cultural columns and glazed volume beside Fuzhou West Lake.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the draft entrance and public stairs. Confirm shoreline-side anchors and orientation on the present site."
+  },
+  "sourceFacts": {
+    "opened": 2002
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://zjt.fujian.gov.cn/xxgk/gzdt/bmdt/202507/t20250703_6961375.htm",
+    "https://www.museumschina.cn/museums/details?id=202002021522051013",
+    "https://www.crt.com.cn/news2007/news/hsjq_fz/2008/1219/08121925228KBEE7CDF34D6C9CJK1EI.html",
+    "https://mapcarta.com/W311521711",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      119.28203,
+      26.09704
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/311521711",
+    "sourceDocument": "site-reference.json",
+    "note": "Named exhibit building at West Lake and the separate lake-side natural museum figure are distinct. The model contains the current principal museum building."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wss/fujian_provincial_museum/models/fujian-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "relief": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.65
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "saddle-and-colonnade",
+      "position": [
+        87,
+        37,
+        115
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "columned-entry",
+      "position": [
+        31,
+        9,
+        57
+      ],
+      "lookAt": [
+        0,
+        13,
+        9
+      ],
+      "fov": 54
+    },
+    {
+      "name": "lake-facing-roofs",
+      "position": [
+        -70,
+        70,
+        -101
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    136.4000015258789,
+    27.364957809448242,
+    79.00396728515625
+  ],
+  "actualBounds": {
+    "min": [
+      -68,
+      0,
+      -46
+    ],
+    "max": [
+      68.4000015258789,
+      27.364957809448242,
+      33.00396728515625
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3142,
+    "vertices": 7394,
+    "materials": 6,
+    "bytes": 307592,
+    "sha256": "sha256:c7884ea109f1e267d05226f0af519b7ae755358b7e6c8a197e3414721b2c097a"
+  }
+}

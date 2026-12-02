@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vancouver_city_hall",
+  "kind": "static-structure",
+  "title": "Vancouver City Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vancouver_city_hall",
+        "output": "assets/places/c2/c2b/vancouver_city_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:239734e5f7f4659e2b67dd4d2758b5c3a084f1ea21fbe4b97cf4863f5fce6e5a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/vancouver-city-hall.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

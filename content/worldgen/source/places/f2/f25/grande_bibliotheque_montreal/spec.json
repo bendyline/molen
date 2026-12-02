@@ -1,0 +1,186 @@
+{
+  "id": "grande_bibliotheque_montreal",
+  "assetId": "molen.worldgen.structure.grande_bibliotheque_montreal",
+  "title": "Grande Bibliothèque",
+  "category": "library",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.56244,
+    "latitude": 45.51543
+  },
+  "sourceFacts": {
+    "publishedFloorAreaSquareMeters": 33000,
+    "publishedLevels": 6,
+    "opened": 2005
+  },
+  "visualBrief": "Deep rectilinear library volume. Pale glazed screen and visible interior volumes. Distinct entrance frontage on Berri Street.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Main public opening and projecting entrance toward Berri and boulevard De Maisonneuve Est.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.patkau.ca/projects/banq",
+    "https://designmontreal.com/sites/default/files/cahier_bonnes_pratiques_03.pdf#page=55",
+    "https://www.openstreetmap.org/way/23028929",
+    "https://mapcarta.com/W23028929",
+    "https://whc.unesco.org/en/statesparties/ca/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Glass panel opacity and visible interior timber are reduced to a stylized screen. The service wing and deep overhangs follow reference photos.",
+    "Exact footprint points and the nearby Berri approach height are pending a retained complete site source."
+  ],
+  "qaCameras": [
+    {
+      "name": "pale glass library and public entrance",
+      "position": [
+        106,
+        49,
+        121
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear glass volume and roof steps",
+      "position": [
+        -98,
+        73,
+        -93
+      ],
+      "lookAt": [
+        0,
+        13,
+        -5
+      ],
+      "fov": 49
+    },
+    {
+      "name": "entrance and interior timber volumes",
+      "position": [
+        18,
+        11,
+        64
+      ],
+      "lookAt": [
+        0,
+        12,
+        3
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/f2/f25/grande_bibliotheque_montreal/models/grande-bibliotheque.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.54,
+            "metallic": 0.25
+          },
+          "timber": {
+            "graph": "wood_vertical",
+            "slot": "wall",
+            "roughness": 0.73,
+            "metallic": 0
+          },
+          "paleGlass": {
+            "localRef": "palette:#ffffff",
+            "name": "frosted pale glazed screen",
+            "slot": "window",
+            "roughness": 0.53,
+            "metallic": 0.04
+          },
+          "clearGlass": {
+            "localRef": "palette:#ffffff",
+            "name": "clear stair and atrium glazing",
+            "slot": "window",
+            "roughness": 0.23,
+            "metallic": 0.04,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.47
+            ],
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    78.11000061035156,
+    30.899999618530273,
+    76.11000061035156
+  ],
+  "actualBounds": {
+    "min": [
+      -39.05500030517578,
+      0,
+      -41.05500030517578
+    ],
+    "max": [
+      39.05500030517578,
+      30.899999618530273,
+      35.05500030517578
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1092,
+    "vertices": 2184,
+    "materials": 5,
+    "bytes": 94960,
+    "sha256": "sha256:f0ddcb863b09f217cac8ab16d6a60ed2238f886a7525f1ef7cc1b3f7e367cc5b"
+  }
+}

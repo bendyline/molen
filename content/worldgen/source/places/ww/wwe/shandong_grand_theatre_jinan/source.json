@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shandong_grand_theatre_jinan",
+  "kind": "static-structure",
+  "title": "Shandong Grand Theatre, Jinan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shandong_grand_theatre_jinan",
+        "output": "assets/places/ww/wwe/shandong_grand_theatre_jinan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2271c0058d5b444c4c649564f24a1c8f0e2342f60f587e3e54eeeafe698da95c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/shandong-theatre.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

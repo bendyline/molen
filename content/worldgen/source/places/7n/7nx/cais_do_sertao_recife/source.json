@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cais_do_sertao_recife",
+  "kind": "static-structure",
+  "title": "Cais do Sertão",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cais_do_sertao_recife",
+        "output": "assets/places/7n/7nx/cais_do_sertao_recife/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a36ce47d2c121bcf52b040c9a57253b31701889c5378bd41c7a84c2a57982e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

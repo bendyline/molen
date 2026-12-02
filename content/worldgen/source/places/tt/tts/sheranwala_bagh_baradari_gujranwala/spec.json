@@ -1,0 +1,185 @@
+{
+  "id": "sheranwala_bagh_baradari_gujranwala",
+  "assetId": "molen.worldgen.structure.sheranwala_bagh_baradari_gujranwala",
+  "title": "Sheranwala Bagh Baradari",
+  "category": "Sikh-era garden pavilion",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 74.188568,
+    "latitude": 32.155842
+  },
+  "visualBrief": "A low red-brick garden pavilion with three open central arches, layered rectangular blind niches, decorative cornices and a shallow pale terrace.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Use the photo-bearing archaeology record’s mapped point. The October 2026 architectural photograph identifies the principal face as eastern, represented by local positive Z. Exact footprint and garden path relationship remain draft."
+  },
+  "sourceFacts": {
+    "heritageDesignation": "Pakistani Antiquities Act",
+    "entryArches": 3
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://doam.gov.pk/public/sites/6546",
+    "https://urbanunit.gov.pk/Download/publications/Files/27/2025/Gujranwala-CBAP-KA20082025.pdf#page=15",
+    "https://www.jssd.org.pk/index.php/jssd/article/download/345/280#page=9",
+    "https://commons.wikimedia.org/wiki/File:Baradari_-_Sheranwala_Bagh,_Gujranwala.jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      74.188568,
+      32.155842
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://doam.gov.pk/public/sites/6546",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the photo-bearing archaeology record’s mapped point. The October 2026 architectural photograph identifies the principal face as eastern, represented by local positive Z. Exact footprint and garden path relationship remain draft. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tts/sheranwala_bagh_baradari_gujranwala/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "graph": "brick_longformat",
+        "slot": "wall",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "paving": {
+        "graph": "stone_limestone_weathered",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "paving": {
+            "graph": "stone_limestone_weathered",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        26,
+        17,
+        34
+      ],
+      "lookAt": [
+        0,
+        3.9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -26,
+        19,
+        -33
+      ],
+      "lookAt": [
+        0,
+        3.9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        6,
+        3.6,
+        19
+      ],
+      "lookAt": [
+        0,
+        3.6,
+        3.2
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    29.5,
+    8.260000228881836,
+    16.280000686645508
+  ],
+  "actualBounds": {
+    "min": [
+      -14.75,
+      0,
+      -8.140000343322754
+    ],
+    "max": [
+      14.75,
+      8.260000228881836,
+      8.140000343322754
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2658,
+    "vertices": 4932,
+    "materials": 3,
+    "bytes": 211872,
+    "sha256": "sha256:ec1d16ada1bf44b79e5e15c6978940b9bf192bfdf19b5660037d425e003217a1"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "id": "guizhou_provincial_museum",
+  "assetId": "molen.worldgen.structure.guizhou_provincial_museum",
+  "title": "Guizhou Provincial Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.639,
+    "latitude": 26.6513
+  },
+  "visualBrief": "A stepped bronze angular museum with dark horizontal cladding, a multicolored inset panel and tall broad forecourt.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the public plaza direction. Verify the high wing split, access terraces and slope at the current city block."
+  },
+  "sourceFacts": {
+    "currentBuildingOpened": 2017
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.gzmuseum.com/",
+    "https://gz.cri.cn/20171019/514f3ee6-e8e5-37f4-6c53-7da85601c591.html",
+    "https://art.icity.ly/museums/kyqitsd",
+    "https://mapcarta.com/W671094641",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.639,
+      26.6513
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/671094641",
+    "sourceDocument": "site-reference.json",
+    "note": "This exact mapped building identifies the new Guanshanhu provincial museum, distinctly separate from the old city museum location."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wk/wke/guizhou_provincial_museum/models/guizhou-provincial-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "bronze": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "ribbon": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.82
+          },
+          "mural": {
+            "slot": "wall",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "striped-masses-and-color-panel",
+      "position": [
+        112,
+        46,
+        158
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "terraces-and-public-foyer",
+      "position": [
+        49,
+        10,
+        76
+      ],
+      "lookAt": [
+        0,
+        13,
+        13
+      ],
+      "fov": 54
+    },
+    {
+      "name": "museum-roof-steps",
+      "position": [
+        -98,
+        100,
+        -119
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    177,
+    33.20000076293945,
+    111.5
+  ],
+  "actualBounds": {
+    "min": [
+      -88,
+      0,
+      -67
+    ],
+    "max": [
+      89,
+      33.20000076293945,
+      44.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7844,
+    "vertices": 19958,
+    "materials": 6,
+    "bytes": 816292,
+    "sha256": "sha256:3092f3810ecc7ddc0bc4703d5317b421361f5e2efb05db34a9888838e15c5432"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palacio_de_bellas_artes_santo_domingo",
+  "kind": "static-structure",
+  "title": "Palacio de Bellas Artes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palacio_de_bellas_artes_santo_domingo",
+        "output": "assets/places/d7/d7q/palacio_de_bellas_artes_santo_domingo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f9d961e9e5db8470a22329d4f13c46ce02a535759ef7b246588f3aed88cfb34"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

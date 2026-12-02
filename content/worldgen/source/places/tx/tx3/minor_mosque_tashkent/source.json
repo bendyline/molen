@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.minor_mosque_tashkent",
+  "kind": "static-structure",
+  "title": "Minor Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.minor_mosque_tashkent",
+        "output": "assets/places/tx/tx3/minor_mosque_tashkent/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0913c70f4b381e935cfdc4bf63eecc149c0f268aa5b523aa864cbd1164c7505d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

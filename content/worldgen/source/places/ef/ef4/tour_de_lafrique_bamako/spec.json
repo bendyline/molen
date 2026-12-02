@@ -1,0 +1,166 @@
+{
+  "id": "tour_de_lafrique_bamako",
+  "assetId": "molen.worldgen.structure.tour_de_lafrique_bamako",
+  "title": "Tour de l’Afrique",
+  "category": "monument",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.94329,
+    "latitude": 12.58458
+  },
+  "visualBrief": "Bamako’s tapered 46 m baobab-inspired monument with flared root buttresses, wrapping bands, a perforated crown vessel and an Africa outline finial.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces one principal sculpted buttress in the draft.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 46
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://gouvernement.ml/celebration-de-la-journee-de-lafrique-la-tour-de-lafrique-un-outil-dintegration/",
+    "https://anewz.tv/data/images/2025-06-10/10359_tourafrique_f.jpg",
+    "https://cloudfront-eu-central-1.images.arcpublishing.com/lepoint/WRNFHIYPZFEMLE3DCEUZ4QF4KQ.jpg",
+    "https://www.openstreetmap.org/node/741064288"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -7.94329,
+      12.58458
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/741064288",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact named monument node gives the roundabout center. The nominal bearing needs review against the mapped island and the main access road."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ef/ef4/tour_de_lafrique_bamako/models/baobab-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "sand": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "band": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.56,
+            "metallic": 0.17
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The heritage motifs are simplified in original geometry. Diameters, profiles, band positions and exterior colors use photographic estimates.",
+    "The exterior excludes the roundabout roads, flags and interior. The map node alone leaves terrain contact and sculpture heading pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "roundabout-profile",
+      "position": [
+        49,
+        21,
+        68
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "crown-details",
+      "position": [
+        -37,
+        43,
+        36
+      ],
+      "lookAt": [
+        0,
+        30,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "baobab-buttresses",
+      "position": [
+        23,
+        6,
+        -26
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    19.700000762939453,
+    46.010066986083984,
+    19.700000762939453
+  ],
+  "actualBounds": {
+    "min": [
+      -9.850000381469727,
+      0,
+      -9.850000381469727
+    ],
+    "max": [
+      9.850000381469727,
+      46.010066986083984,
+      9.850000381469727
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2076,
+    "vertices": 4556,
+    "materials": 3,
+    "bytes": 191364,
+    "sha256": "sha256:8fd99fb9c60406f423ab61d7a820852280ec07ddbe21986f8bc697221ed62df2"
+  }
+}

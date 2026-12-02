@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.memorial_pierre_savorgnan_de_brazza",
+  "kind": "static-structure",
+  "title": "Mémorial Pierre Savorgnan de Brazza",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.memorial_pierre_savorgnan_de_brazza",
+        "output": "assets/places/kr/kr4/memorial_pierre_savorgnan_de_brazza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f2ae2ac4b275c5f442168970e6289a6895f3535f2b850f7a8a65a4414453d80f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/memorial-pierre-savorgnan-de-brazza.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

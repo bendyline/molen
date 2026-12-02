@@ -1,0 +1,218 @@
+{
+  "id": "national_theatre_somalia",
+  "assetId": "molen.worldgen.structure.national_theatre_somalia",
+  "title": "National Theatre of Somalia",
+  "category": "theatre",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 45.33745556,
+    "latitude": 2.03735
+  },
+  "visualBrief": "Restored curved pink-and-white theatre with a blue-grey vertical window band, yellow foyer supports and a low blue-and-white entrance canopy above a shallow platform.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z faces the photographed public forecourt and projecting entrance, with a provisional yaw. The newer Commons map point accompanies the named OSM relation and supersedes the distant older Wikidata coordinates for this draft."
+  },
+  "sourceFacts": {
+    "opened": 1967,
+    "reopened": 2020,
+    "recentPhotoYear": 2023
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://revenuedirectorate.gov.so/sites/default/files/gbb-uploads/2023000360SOMeng003_Fiscal%20Pulse%20.pdf#page=7",
+    "https://unsom.unmissions.org/en/somalia%E2%80%99s-national-theatre-rebuilt-renovated-and-helping-renew-rich-cultural-sector",
+    "https://www.fmprc.gov.cn/mfa_eng/xw/zwbd/202507/t20250718_11672879.html",
+    "https://commons.wikimedia.org/wiki/File:National_Theatre_of_Somalia.jpg",
+    "https://commons.wikimedia.org/wiki/Category:National_Theatre_of_Somalia"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      45.33745556,
+      2.03735
+    ],
+    "heading": 0.28,
+    "groundModelY": 0,
+    "source": "https://commons.wikimedia.org/wiki/Category:National_Theatre_of_Somalia",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z faces the photographed public forecourt and projecting entrance, with a provisional yaw. The newer Commons map point accompanies the named OSM relation and supersedes the distant older Wikidata coordinates for this draft. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t0/t02/national_theatre_somalia/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "canopy": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.71,
+        "metallic": 0.14
+      },
+      "trim": {
+        "graph": "concrete_plain",
+        "slot": "trim",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "blue-grey theatre glazing",
+        "slot": "window",
+        "roughness": 0.27,
+        "metallic": 0.19
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "canopy": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.71,
+            "metallic": 0.14
+          },
+          "trim": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue-grey theatre glazing",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.19
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        81,
+        39,
+        124
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -93,
+        49,
+        -107
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        26,
+        8.4,
+        55
+      ],
+      "lookAt": [
+        0,
+        11,
+        18
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    73.5999984741211,
+    22.969999313354492,
+    60.25
+  ],
+  "actualBounds": {
+    "min": [
+      -36.79999923706055,
+      0,
+      -24.799999237060547
+    ],
+    "max": [
+      36.79999923706055,
+      22.969999313354492,
+      35.45000076293945
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1092,
+    "vertices": 2136,
+    "materials": 5,
+    "bytes": 93252,
+    "sha256": "sha256:817594e831c5d3ef8809bd4a38e8897555c17470dd10d2343f6ccd3dc139f249"
+  }
+}

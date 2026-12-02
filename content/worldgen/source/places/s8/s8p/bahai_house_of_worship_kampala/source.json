@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bahai_house_of_worship_kampala",
+  "kind": "static-structure",
+  "title": "Bahá’í House of Worship, Kampala",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bahai_house_of_worship_kampala",
+        "output": "assets/places/s8/s8p/bahai_house_of_worship_kampala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70190b97019bb7e37c6babf109dc2dc8c0a568917980b680d35954bb6f7d7b89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/kikaya-temple.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

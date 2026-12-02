@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casa_do_cantador",
+  "kind": "static-structure",
+  "title": "Casa do Cantador",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casa_do_cantador",
+        "output": "assets/places/6v/6vj/casa_do_cantador/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d375ebd49f105aea1f166c4aee805d9cd6066cefaea0ca0995c07220537f56c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/cantador.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

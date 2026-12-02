@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lanzhou_zhongshan_bridge",
+  "kind": "static-structure",
+  "title": "Lanzhou Zhongshan Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lanzhou_zhongshan_bridge",
+        "output": "assets/places/wq/wq3/lanzhou_zhongshan_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b223c3cb1410facebd9ca6a7f02d0f3806f94e9aaf033c520a766d83f02ce5ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/lanzhou-zhongshan-bridge.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

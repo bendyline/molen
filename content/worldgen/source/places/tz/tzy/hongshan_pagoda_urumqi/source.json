@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hongshan_pagoda_urumqi",
+  "kind": "static-structure",
+  "title": "Hongshan Pagoda, Ürümqi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hongshan_pagoda_urumqi",
+        "output": "assets/places/tz/tzy/hongshan_pagoda_urumqi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0505c5f5f50b0565fead01682fd3a0dc38139c330ecd93bf52569d711fd3d6d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/hongshan-pagoda.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

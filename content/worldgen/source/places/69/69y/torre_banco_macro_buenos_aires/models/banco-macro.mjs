@@ -23,6 +23,105 @@ const stone = [0.653, 0.651, 0.617];
 const roof = [0.61, 0.657, 0.67];
 const tint = (color, value) => color.map((v) => v * value);
 
+// W611221580 in local metres at heading -1.46. The entrance faces local +Z.
+const groundOutline = [
+  [
+    15.45195,
+    -0.7612
+  ],
+  [
+    18.84956,
+    8.26543
+  ],
+  [
+    19.76088,
+    13.26279
+  ],
+  [
+    17.8503,
+    18.75759
+  ],
+  [
+    12.66779,
+    22.75429
+  ],
+  [
+    -0.97909,
+    26.6207
+  ],
+  [
+    -8.6723,
+    26.90814
+  ],
+  [
+    -13.89037,
+    23.87502
+  ],
+  [
+    -16.0923,
+    20.20932
+  ],
+  [
+    -17.71735,
+    8.43862
+  ],
+  [
+    -18.91653,
+    -1.32078
+  ],
+  [
+    -19.79001,
+    -9.57791
+  ],
+  [
+    -19.41172,
+    -15.89783
+  ],
+  [
+    -17.4829,
+    -21.55657
+  ],
+  [
+    -13.57762,
+    -25.85211
+  ],
+  [
+    -8.79412,
+    -27.77253
+  ],
+  [
+    -4.06047,
+    -27.73458
+  ],
+  [
+    2.23472,
+    -25.72495
+  ],
+  [
+    6.65716,
+    -21.48028
+  ],
+  [
+    11.53342,
+    -12.45512
+  ]
+];
+
+function siteRadius(x, z) {
+  for (let i = 0; i < groundOutline.length; i++) {
+    const [ax, az] = groundOutline[i];
+    const [bx, bz] = groundOutline[(i + 1) % groundOutline.length];
+    const dx = bx - ax;
+    const dz = bz - az;
+    const divisor = x * dz - z * dx;
+    if (Math.abs(divisor) < 1e-10) continue;
+    const distance = (ax * dz - az * dx) / divisor;
+    const segment = (ax * z - az * x) / divisor;
+    if (distance > 0 && segment >= 0 && segment <= 1) return distance;
+  }
+  throw new Error('The Banco Macro ground outline does not enclose its model origin.');
+}
+
 function panel(out, slot, points, color) {
   quad(out, slot, points, normalFor(points[0], points[1], points[2]), color);
 }
@@ -31,23 +130,22 @@ function towerPoint(theta, y, offset = 0) {
   const t = y / 126;
   const sin = Math.sin(theta);
   const cos = Math.cos(theta);
-  const front = Math.max(0, sin);
   const tapered = 1 - 0.094 * t + 0.038 * Math.sin(Math.PI * t);
   const pinch = 0.17 * Math.pow(Math.max(0, (t - 0.53) / 0.47), 1.65) * Math.pow(Math.abs(cos), 3);
-  const z = sin < 0 ? sin : Math.pow(front, 0.64);
+  const radius = siteRadius(cos, sin) * tapered + offset;
   const curve = 4 * Math.cos(theta * 2) - 1.4 * Math.sin(theta);
   const crest =
     y === 126 ? Math.min(130, y + curve) : y + (y > 112 ? ((y - 112) / (126 - 112)) * curve : 0);
   return [
-    (26.5 * tapered + offset) * cos * (1 - 0.085 * front - pinch),
+    radius * cos * (1 - pinch),
     crest,
-    (16.8 * tapered + offset) * z + 1.8 * t * t,
+    radius * sin + 1.8 * t * t,
   ];
 }
 
 function body(out, segments, floors, tier) {
   const step = -tau / segments;
-  const land = 1.02;
+  const land = 1.26;
   const lobby = 11.4;
   const work = 113;
   for (let i = 0; i < segments; i++) {
@@ -111,8 +209,8 @@ function canopy(out, tier) {
   const detail = tier !== 'skyline';
   const count = master ? 28 : detail ? 16 : 8;
   const p = (u, d) => {
-    const half = 15.8;
-    return [u * half, 6.85 + (3.85 - 2.4 * d) * u * u + 1.33 * d, 22.9 - 6.46 * d - 2.7 * u * u];
+    const half = 14.22;
+    return [u * half, 6.85 + (3.85 - 2.4 * d) * u * u + 1.33 * d, 32.9 - 6.46 * d - 2.7 * u * u];
   };
   const eaves = [];
   for (let i = 0; i < count; i++) {
@@ -130,10 +228,11 @@ function canopy(out, tier) {
       tubePath(out, 'steel', rib, 0.055, eave, 4);
     }
   }
-  for (const x of [-13.68, 13.68]) {
-    box(out, 'steel', [x - 0.17, 0, 20.6], [x + 0.17, 9.62, 21.06], eave);
+  for (const x of [-12.31, 12.31]) {
+    box(out, 'steel', [x - 0.17, 0, 30.6], [x + 0.17, 9.62, 31.06], eave);
   }
-  box(out, 'stone', [-16.7, 0, 13.1], [16.7, 0.38, 23.55], stone);
+  box(out, 'stone', [-13.1, 0, 23.1], [13.1, 0.9, 31.4], stone);
+  box(out, 'stone', [-8.9, 0, 31.4], [8.9, 0.45, 33.15], stone);
 }
 
 function crownScreen(out, count) {

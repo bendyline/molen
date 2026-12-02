@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.green_park_stadium_kanpur",
+  "kind": "static-structure",
+  "title": "Green Park Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "field-boundary.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.green_park_stadium_kanpur",
+        "output": "assets/places/tu/tu9/green_park_stadium_kanpur/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:843714715aa99337fa5c016147667b96de03532bf689009a05a33c5be6e900e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/green-park.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mapped-field-ring",
+        "path": "models/mapped-field-ring.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

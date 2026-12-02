@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anzac_bridge_sydney",
+  "kind": "static-structure",
+  "title": "Anzac Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anzac_bridge_sydney",
+        "output": "assets/places/r3/r3g/anzac_bridge_sydney/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2a24490a3c23795552c08cc340b82551afaf238469c0ee6d4c54107a2677023c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/anzac-bridge.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "draft-placement-evidence.json"
+    ]
+  }
+}

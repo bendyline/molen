@@ -1,0 +1,181 @@
+{
+  "id": "dalian_railway_station_headhouse",
+  "assetId": "molen.worldgen.structure.dalian_railway_station_headhouse",
+  "title": "Dalian Railway Station Headhouse",
+  "category": "railway_station",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.62819,
+    "latitude": 38.92127
+  },
+  "visualBrief": "A cream railway headhouse with a horizontally banded façade, rounded ends, clock tower and a tall central blue-glazed entrance strip.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the arrival plaza to the south. Tracks and separate north concourse are behind it."
+  },
+  "sourceFacts": {
+    "opened": 1937
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://rmda.kulib.kyoto-u.ac.jp/item/rb00030696",
+    "https://zh.wikipedia.org/wiki/%E5%A4%A7%E8%BF%9E%E7%AB%99",
+    "https://note.com/tamaga_wa/n/n6ec35e074c45",
+    "https://mapcarta.com/W219032855",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.62819,
+      38.92127
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/219032855",
+    "sourceDocument": "site-reference.json",
+    "note": "The OSM train-station building at the south edge of the full rail precinct is the historic passenger headhouse. Station nodes, adjacent landmark names, platform sheds and the metro do not control this footprint."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwy/dalian_railway_station_headhouse/models/dalian-station.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-facade",
+      "position": [
+        88,
+        38,
+        119
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "clock-and-entrance",
+      "position": [
+        24,
+        12,
+        55
+      ],
+      "lookAt": [
+        0,
+        12,
+        12
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof-and-wings",
+      "position": [
+        -65,
+        58,
+        -93
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    122,
+    24.75,
+    45.68499946594238
+  ],
+  "actualBounds": {
+    "min": [
+      -61,
+      0,
+      -23
+    ],
+    "max": [
+      61,
+      24.75,
+      22.684999465942383
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3180,
+    "vertices": 6444,
+    "materials": 5,
+    "bytes": 273348,
+    "sha256": "sha256:adeed4a5874b1f0e86817f6100e07d682ee23767d717898d250703913934c0a4"
+  }
+}

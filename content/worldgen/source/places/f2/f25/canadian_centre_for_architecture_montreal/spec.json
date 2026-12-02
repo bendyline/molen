@@ -1,0 +1,193 @@
+{
+  "id": "canadian_centre_for_architecture_montreal",
+  "assetId": "molen.worldgen.structure.canadian_centre_for_architecture_montreal",
+  "title": "Canadian Centre for Architecture",
+  "category": "architecture museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.578556,
+    "latitude": 45.491
+  },
+  "sourceFacts": {
+    "museumOpened": 1989,
+    "shaughnessyHouseBuilt": 1874
+  },
+  "visualBrief": "Museum wings around the retained Shaughnessy House. Low pale stone galleries. Formal contrasting historic and modern facades.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z covers the historic Shaughnessy House frontage. The modern gallery entrance and forecourt are on the opposite side of the E-plan complex.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.cca.qc.ca/en/archives/144578/peter-rose-fonds/474194/architectural-projects/474195/canadian-centre-for-architecture-montreal-quebec",
+    "https://www.cca.qc.ca/fr/recherche/details/collection/object/498146",
+    "https://www.mtl.org/en/what-to-do/culture-arts-heritage/canadian-centre-for-architecture",
+    "https://en.wikipedia.org/wiki/Canadian_Centre_for_Architecture",
+    "https://mapcarta.com/N12670489944",
+    "https://whc.unesco.org/en/statesparties/ca/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Stepped limestone gallery wings, metal galleries and historic mansards retain the recognizable site composition. Bay spacing and private roof furniture are approximated.",
+    "The independent sculpture garden across the highway is not included. Review the full E-plan, entrance levels and surrounding context before assigning a final heading."
+  ],
+  "qaCameras": [
+    {
+      "name": "retained house and limestone wings",
+      "position": [
+        100,
+        46,
+        103
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "gallery entrance and courtyard",
+      "position": [
+        -112,
+        58,
+        -106
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "paired mansards and historic arches",
+      "position": [
+        13,
+        10,
+        69
+      ],
+      "lookAt": [
+        0,
+        9,
+        20
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/f2/f25/canadian_centre_for_architecture_montreal/models/canadian-centre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "historic": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "plinth": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.72,
+            "metallic": 0.12
+          },
+          "slate": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0.02
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "glazed gallery and historic windows",
+            "slot": "window",
+            "roughness": 0.35,
+            "metallic": 0.035
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    79.4000015258789,
+    16.549999237060547,
+    79
+  ],
+  "actualBounds": {
+    "min": [
+      -39.20000076293945,
+      0,
+      -39
+    ],
+    "max": [
+      40.20000076293945,
+      16.549999237060547,
+      40
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1580,
+    "vertices": 3288,
+    "materials": 7,
+    "bytes": 141488,
+    "sha256": "sha256:a5a9d11e2c349602f330f9b9d2ed088a51b721411b5ac0e7811f04a0c1289daf"
+  }
+}

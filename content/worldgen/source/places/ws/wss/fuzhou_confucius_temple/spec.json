@@ -1,0 +1,180 @@
+{
+  "id": "fuzhou_confucius_temple",
+  "assetId": "molen.worldgen.structure.fuzhou_confucius_temple",
+  "title": "Fuzhou Confucius Temple",
+  "category": "temple",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 119.29721,
+    "latitude": 26.08152
+  },
+  "visualBrief": "Axial courtyard temple with wood and stone gates, dark tiled ridge roofs and a large double-eaved Dacheng Hall over a pale plinth.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces south along the municipal heritage description's axial entrance to the north main hall."
+  },
+  "sourceFacts": {
+    "mainTerraceDimensionsMeters": [
+      33,
+      9,
+      1.4
+    ],
+    "footprintSiteSquareMeters": 7552
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.gl.gov.cn/xjwz/rw/mdgl/gjms/201202/t20120203_1840787.htm",
+    "https://www.gl.gov.cn/xjwz/rw/mdgl/gjms/201611/t20161117_1840829.htm",
+    "https://commons.wikimedia.org/wiki/Category:Fuzhou_Confucian_Temple",
+    "https://mapcarta.com/W585149803",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      119.29721,
+      26.08152
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/585149803",
+    "sourceDocument": "site-reference.json",
+    "note": "The historic-place OSM way and named provincial cultural property identify the separate Shengmiao Road compound. The main hall, entrance and immediate open courts are represented."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wss/fuzhou_confucius_temple/models/fuzhou-confucius.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.86
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "axial-temple-halls",
+      "position": [
+        58,
+        36,
+        105
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "tiled-eaves",
+      "position": [
+        21,
+        7,
+        43
+      ],
+      "lookAt": [
+        0,
+        8,
+        -10
+      ],
+      "fov": 53
+    },
+    {
+      "name": "court-axes",
+      "position": [
+        -75,
+        82,
+        -94
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    51.84000015258789,
+    15.9399995803833,
+    75.07999801635742
+  ],
+  "actualBounds": {
+    "min": [
+      -25.920000076293945,
+      0,
+      -29.479999542236328
+    ],
+    "max": [
+      25.920000076293945,
+      15.9399995803833,
+      45.599998474121094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6576,
+    "vertices": 17088,
+    "materials": 4,
+    "bytes": 696976,
+    "sha256": "sha256:1186c2d02d757c6196c5ca297ff0451e119c9e55c4ea7375088a6692401e1c6b"
+  }
+}

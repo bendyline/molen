@@ -1,0 +1,196 @@
+{
+  "id": "nelson_mandela_stadium_baraki",
+  "assetId": "molen.worldgen.structure.nelson_mandela_stadium_baraki",
+  "title": "Stade Nelson Mandela",
+  "category": "football stadium",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.12203,
+    "latitude": 36.69389
+  },
+  "sourceFacts": {
+    "opened": 2023,
+    "publishedCapacityApproximate": 40000,
+    "roofType": "open centre truss canopy"
+  },
+  "visualBrief": "Rounded stand enclosure and open ring canopy. Perforated pale roof rim and glazed concourse base. Close football stands around a rectangular pitch.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is a short entrance end. The long pitch is aligned on local Z; fit that axis to the mapped field and gate approaches before activation.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.cafonline.com/caf-african-nations-championship/news/dr-patrice-motsepe-totalenergies-chan-algeria-will-be-a-great-success/",
+    "https://stadiumdb.com/stadiums/alg/stade_nelson_mandela",
+    "https://www.openstreetmap.org/way/1128130753",
+    "https://mapcarta.com/fr/W1128130753",
+    "https://whc.unesco.org/en/list/565/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Individual row counts, exterior panel spacing and perimeter width are approximate. The stadium configuration leaves the football pitch open to daylight.",
+    "The surrounding grounds, parking and auxiliary facilities are separate from the stadium asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "open oval roof and entrance concourse",
+      "position": [
+        169,
+        107,
+        187
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "football bowl and radial roof",
+      "position": [
+        -136,
+        184,
+        -148
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "glazed base and canopy rim",
+      "position": [
+        43,
+        20,
+        155
+      ],
+      "lookAt": [
+        0,
+        17,
+        84
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sn/snd/nelson_mandela_stadium_baraki/models/nelson-mandela-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "footing": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roofEdge": {
+            "graph": "metal_perforated_square",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.14
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed concourse glazing",
+            "slot": "window",
+            "roughness": 0.34,
+            "metallic": 0.08
+          },
+          "pitch": {
+            "localRef": "palette:#ffffff",
+            "name": "natural turf and pitch markings",
+            "slot": "foundation",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "seat": {
+            "localRef": "palette:#ffffff",
+            "name": "Baraki stadium seating",
+            "slot": "trim",
+            "roughness": 0.84,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    190,
+    33.099998474121094,
+    220
+  ],
+  "actualBounds": {
+    "min": [
+      -95,
+      0,
+      -110
+    ],
+    "max": [
+      95,
+      33.099998474121094,
+      110
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2928,
+    "vertices": 5856,
+    "materials": 8,
+    "bytes": 250344,
+    "sha256": "sha256:ba35e5e973362e4b54535e1d5bffb7aac2fa0b48cbdac8d10dd5553da5a5d542"
+  }
+}

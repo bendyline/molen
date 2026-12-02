@@ -1,0 +1,218 @@
+{
+  "id": "biblioteca_santo_domingo_savio_medellin",
+  "assetId": "molen.worldgen.structure.biblioteca_santo_domingo_savio_medellin",
+  "title": "Parque Biblioteca Santo Domingo Savio",
+  "category": "library",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.5442,
+    "latitude": 6.2947
+  },
+  "visualBrief": "Three irregular faceted stone-black volumes, taller library at one end, lower auditorium at the other, all on a shared partly raised plaza. Use the reopened exterior appearance with dark slate-facing and glazed openings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The three-volume line and +Z common podium view are derived provisionally from exterior photos. Slope and exact site elevation vary under the three volumes and need independent native verification."
+  },
+  "sourceFacts": {
+    "originalOpeningYear": 2007,
+    "completedRehabilitationYear": 2026,
+    "architecturalVolumes": 3,
+    "originalPublishedFloorAreaSquareMeters": 3727
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.elcolombiano.com/cultura/biblioteca-espana-esta-lista-parque-santo-domingo-savio-FA42533305",
+    "https://www.canonreferences.com/arch/spain-library",
+    "https://www.elcolombiano.com/medellin/inauguran-nueva-biblioteca-espana-recuperada-tras-11-anos-e-inversion-millonaria-FL37876388",
+    "https://www.elespectador.com/colombia/medellin/tras-11-anos-cerrada-la-antigua-biblioteca-espana-reabre-sus-puertas-en-medellin/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -75.5442,
+      6.2947
+    ],
+    "heading": -0.76,
+    "groundModelY": 0,
+    "source": "https://www.canonreferences.com/arch/spain-library",
+    "sourceDocument": "site-reference.json",
+    "note": "The three-volume line and +Z common podium view are derived provisionally from exterior photos. Slope and exact site elevation vary under the three volumes and need independent native verification. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d3/d34/biblioteca_santo_domingo_savio_medellin/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "slate": {
+        "graph": "stone_basalt",
+        "slot": "wall",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.85,
+        "metallic": 0.1
+      },
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.75,
+        "metallic": 0.2
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.48,
+        "metallic": 0.1,
+        "name": "Blue gray hillside glazing"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "slate": {
+            "graph": "stone_basalt",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0.1
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.75,
+            "metallic": 0.2
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.48,
+            "metallic": 0.1,
+            "name": "Blue gray hillside glazing"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        60,
+        48,
+        105
+      ],
+      "lookAt": [
+        1,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -63,
+        54,
+        -82
+      ],
+      "lookAt": [
+        1,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        17,
+        17,
+        35
+      ],
+      "lookAt": [
+        0,
+        10,
+        2
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    69.4000015258789,
+    27,
+    30.399999618530273
+  ],
+  "actualBounds": {
+    "min": [
+      -34,
+      0,
+      -14.699999809265137
+    ],
+    "max": [
+      35.400001525878906,
+      27,
+      15.699999809265137
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1180,
+    "vertices": 3090,
+    "materials": 5,
+    "bytes": 128644,
+    "sha256": "sha256:917c9b3cae31eca852984fb25172914017ecd0716511ef858b167a89b70afc56"
+  }
+}

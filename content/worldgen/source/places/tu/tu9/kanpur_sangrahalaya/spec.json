@@ -1,0 +1,197 @@
+{
+  "id": "kanpur_sangrahalaya",
+  "assetId": "molen.worldgen.structure.kanpur_sangrahalaya",
+  "title": "Kanpur Sangrahalaya",
+  "category": "museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.3622,
+    "latitude": 26.4668
+  },
+  "visualBrief": "The historic KEM Hall rises from long pale colonial masonry wings to a four-faced central clock tower with smaller dome pavilions.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the approximate public garden arrival. Local Y 0 is the estimated forecourt.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "historicName": "King Edward Memorial Hall",
+    "localName": "Gandhi Bhawan",
+    "cityReportDateOfBuilding": 1910,
+    "clockFaces": 4
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://kanpursmartcity.org/KSCL_CTB_2022_READABLE_Final.pdf#page=20",
+    "https://culture.gov.in/files/inline-documents/Directory_of_Indian_Museums_080620231.pdf#page=640",
+    "https://commons.wikimedia.org/wiki/File:Kanpur_Sangrahalaya.JPG",
+    "https://en.wikipedia.org/wiki/Kanpur_Sangrahalaya",
+    "https://en.wikipedia.org/wiki/Phool_Bagh",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.3622,
+      26.4668
+    ],
+    "heading": -1.853713092271304,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Kanpur_Sangrahalaya",
+    "sourceDocument": "site-reference.json",
+    "note": "The published museum representative point lies by the Phool Bagh park. Ministry of Culture and Kanpur Smart City independently identify the museum with Gandhi Bhawan and KEM Hall. Facing toward the park from the museum point provides a rough approach angle. No exact building outline or as-built grade has been confirmed."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tu9/kanpur_sangrahalaya/models/kem-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "pale": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "roofing": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "shadow": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The asset covers the historic hall exterior and immediate entrance steps. The municipal library shares the hall. The park and other civic structures stay separate.",
+    "Published exterior views support the clock tower, pale wings and domes. Geometry dimensions, orientation, pavement and grade remain estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-frontage",
+      "position": [
+        31,
+        19,
+        78
+      ],
+      "lookAt": [
+        0,
+        13,
+        5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "central-clock",
+      "position": [
+        22,
+        14,
+        51
+      ],
+      "lookAt": [
+        0,
+        18,
+        6
+      ],
+      "fov": 55
+    },
+    {
+      "name": "domed-cupolas",
+      "position": [
+        53,
+        55,
+        29
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "back-wing",
+      "position": [
+        -55,
+        39,
+        -62
+      ],
+      "lookAt": [
+        0,
+        12,
+        -2
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    74.80000305175781,
+    31.65999984741211,
+    34.760000228881836
+  ],
+  "actualBounds": {
+    "min": [
+      -37.400001525878906,
+      0,
+      -16.75
+    ],
+    "max": [
+      37.400001525878906,
+      31.65999984741211,
+      18.010000228881836
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4774,
+    "vertices": 10026,
+    "materials": 5,
+    "bytes": 421464,
+    "sha256": "sha256:ddedb01049a4e43bf2a97de61e3d50b070d92bbcc31abfeae65ca81389732782"
+  }
+}

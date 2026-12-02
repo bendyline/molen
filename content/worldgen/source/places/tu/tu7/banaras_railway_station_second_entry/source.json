@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.banaras_railway_station_second_entry",
+  "kind": "static-structure",
+  "title": "Banaras Railway Station Second Entry",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.banaras_railway_station_second_entry",
+        "output": "assets/places/tu/tu7/banaras_railway_station_second_entry/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ac7907435ab102304ea1f64bb023b2761aff1f52b6fa1a1af02e37e4160e6d74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

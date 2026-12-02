@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bmich_conference_hall_colombo",
+  "kind": "static-structure",
+  "title": "Bandaranaike Memorial International Conference Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bmich_conference_hall_colombo",
+        "output": "assets/places/tc/tc0/bmich_conference_hall_colombo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:efb151c30157573fc8b530f0be1b30a51e1889b03cff6cdf864db08d54e8131e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/marble-octagon.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

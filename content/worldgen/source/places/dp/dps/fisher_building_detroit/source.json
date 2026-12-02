@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fisher_building_detroit",
+  "kind": "static-structure",
+  "title": "Fisher Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fisher_building_detroit",
+        "output": "assets/places/dp/dps/fisher_building_detroit/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d1a6adff3a9a3ef6d5b3efacfc534faf26108ea39db4a68376c1e4ab180b6ed4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/fisher-building.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

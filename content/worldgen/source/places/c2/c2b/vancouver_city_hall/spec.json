@@ -1,0 +1,190 @@
+{
+  "id": "vancouver_city_hall",
+  "assetId": "molen.worldgen.structure.vancouver_city_hall",
+  "title": "Vancouver City Hall",
+  "category": "civic building",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.11393,
+    "latitude": 49.26088
+  },
+  "visualBrief": "A stepped pale Art Deco civic tower with small vertical window bands above lower formal wings and a stone podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the draft civic entrance. Verify original lawn slope, entrance elevation and tower-body axis before activation."
+  },
+  "sourceFacts": {
+    "modelScope": "principal civic building"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.seabc.ca/wordpress/files/notable_structures/Vancouver_Notable_Structures_IABSE_SEABC_2017.pdf#page=55",
+    "https://vancouver.ca/your-government/city-hall.aspx",
+    "https://en.wikipedia.org/wiki/Vancouver_City_Hall",
+    "https://mapcarta.com/W121175909",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -123.11393,
+      49.26088
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/121175909",
+    "sourceDocument": "site-reference.json",
+    "note": "Engineering GPS and named OSM building identify the principal 1930s City Hall on West 12th Avenue. Nearby annexes are separate."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c2b/vancouver_city_hall/models/vancouver-city-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.91
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "art-deco-civic-tower",
+      "position": [
+        79,
+        39,
+        107
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "civic-entrance",
+      "position": [
+        23,
+        8,
+        53
+      ],
+      "lookAt": [
+        0,
+        12,
+        9
+      ],
+      "fov": 54
+    },
+    {
+      "name": "tower-and-plinth",
+      "position": [
+        -63,
+        67,
+        -87
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    88.4000015258789,
+    58.58000183105469,
+    54.47999954223633
+  ],
+  "actualBounds": {
+    "min": [
+      -44.20000076293945,
+      0,
+      -23
+    ],
+    "max": [
+      44.20000076293945,
+      58.58000183105469,
+      31.479999542236328
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5028,
+    "vertices": 10056,
+    "materials": 6,
+    "bytes": 426060,
+    "sha256": "sha256:239734e5f7f4659e2b67dd4d2758b5c3a084f1ea21fbe4b97cf4863f5fce6e5a"
+  }
+}

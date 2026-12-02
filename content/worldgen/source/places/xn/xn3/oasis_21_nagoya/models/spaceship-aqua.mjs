@@ -37,6 +37,10 @@ const glass = [0.392, 0.647, 0.653];
 const pavement = [0.626, 0.62, 0.562];
 const shadow = [0.361, 0.443, 0.44];
 const lawn = [0.293, 0.443, 0.246];
+const parkGrade = 7.8;
+// City of Nagoya's measured 36 × 126 m opening above the Galaxy Plaza floor.
+const openingRadiusX = 18;
+const openingRadiusZ = 63;
 const tau = 2 * Math.PI;
 const row = (x, y, z, n) =>
   Array.from({ length: n }, (_, i) => [
@@ -67,12 +71,13 @@ function fill(out, slot, points, color) {
 }
 
 function plaza(out, n, tier) {
-  const deck = row(32.5, 8, 63, n),
-    lip = row(25.4, 8, 58, n);
-  fill(out, 'floor', row(23.6, 0, 55.3, n), pavement);
-  wall(out, 'stone', row(23.6, 0, 55.3, n).reverse(), [...lip].reverse(), shadow);
+  const deck = row(32.5, parkGrade, 64.5, n);
+  const lip = row(openingRadiusX, parkGrade, openingRadiusZ, n);
+  const floor = row(openingRadiusX - 0.15, 0, openingRadiusZ - 0.15, n);
+  fill(out, 'floor', floor, pavement);
+  wall(out, 'stone', [...floor].reverse(), [...lip].reverse(), shadow);
   annulus(out, 'floor', lip, deck, pavement);
-  wall(out, 'stone', row(32.5, 0, 63, n), deck, pavement);
+  wall(out, 'stone', row(32.5, 0, 64.5, n), deck, pavement);
   if (tier === 'skyline') return;
   const angleStep = tier === 'master' ? 2 : 4;
   for (let i = 1; i < n; i += angleStep) {
@@ -88,9 +93,23 @@ function plaza(out, n, tier) {
       glass,
     );
   }
-  tubePath(out, 'steel', row(25.32, 8.93, 57.8, n), 0.09, steel, 4, true);
+  tubePath(
+    out,
+    'steel',
+    row(openingRadiusX + 0.1, parkGrade + 0.93, openingRadiusZ + 0.1, n),
+    0.09,
+    steel,
+    4,
+    true,
+  );
   for (const x of [-1, 1]) {
-    box(out, 'floor', [x * 28.8 - 1.2, 8, -24], [x * 28.8 + 1.2, 8.16, 23.5], lawn);
+    box(
+      out,
+      'floor',
+      [x * 28.8 - 1.2, parkGrade, -24],
+      [x * 28.8 + 1.2, parkGrade + 0.16, 23.5],
+      lawn,
+    );
   }
 }
 

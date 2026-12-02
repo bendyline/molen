@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.urumqi_cultural_center",
+  "kind": "static-structure",
+  "title": "Ürümqi Cultural Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.urumqi_cultural_center",
+        "output": "assets/places/tz/tzy/urumqi_cultural_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d5803ef118ff082dbdc34171c6a11d1146df851bb892e02525dd471e6f4be674"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/urumqi-culture-center.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dalian_international_conference_center",
+  "kind": "static-structure",
+  "title": "Dalian International Conference Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dalian_international_conference_center",
+        "output": "assets/places/ww/wwy/dalian_international_conference_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bad9161e516ac667f4d5c566ea1f44ca0b3e4fd02b0b50c15cd094a9bf8b7f44"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/dalian-conference.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "id": "tampa_theatre",
+  "assetId": "molen.worldgen.structure.tampa_theatre",
+  "title": "Tampa Theatre and Office Building",
+  "category": "theatre",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -82.45881,
+    "latitude": 27.95038
+  },
+  "visualBrief": "Ten-storey brick office frontage and lower theatre. Narrow six-bay west façade with decorative terracotta. Upper twin end towers and projecting marquee.",
+  "size": [
+    32.29999923706055,
+    46.37999999523163,
+    71.22999954223633
+  ],
+  "actualBounds": {
+    "min": [
+      -15.149999618530273,
+      -0.3799999952316284,
+      -44.79999923706055
+    ],
+    "max": [
+      17.149999618530273,
+      46,
+      26.43000030517578
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal main approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The National Register describes John Eberson’s ten-story brick and tile building, its six-bay west façade and two projecting top towers. Theater operator gives 1926 opening."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/78000945_text#page=2",
+    "https://tampatheatre.org/about/history/",
+    "https://mapcarta.com/W186133293",
+    "https://whc.unesco.org/en/statesparties/US"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -82.45881,
+      27.95038
+    ],
+    "heading": -1.5708,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W186133293",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named W186133293 building. West façade based on National Register. Exact storefront access, sidewalk clearance and adjoining lot boundaries need native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Unmeasured offsets and details are taken from photographs. Fine inscriptions, interiors, and neighboring structures are outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach-and-silhouette",
+      "position": [
+        38.949999999999996,
+        40.48,
+        63.550000000000004
+      ],
+      "lookAt": [
+        0,
+        22.08,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "entrance-and-facade",
+      "position": [
+        -18.04,
+        25.3,
+        35.67
+      ],
+      "lookAt": [
+        0,
+        20.7,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "side-and-rear",
+      "position": [
+        -48.379999999999995,
+        57.04,
+        -67.64999999999999
+      ],
+      "lookAt": [
+        0,
+        21.619999999999997,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dh/dhv/tampa_theatre/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "tile_ceramic",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.88
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.67
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#5e574e",
+        "name": "Theatre and office glazing",
+        "roughness": 0.55
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.67
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5e574e",
+            "name": "Theatre and office glazing",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.67
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5e574e",
+            "name": "Theatre and office glazing",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2644,
+    "vertices": 5440,
+    "materials": 6,
+    "bytes": 231260,
+    "sha256": "sha256:393c438f2e275afae3eca20e7ae68257bf17fb856e8a53f5e4856aeacd371ea4"
+  }
+}

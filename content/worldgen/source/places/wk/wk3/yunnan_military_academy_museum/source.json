@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yunnan_military_academy_museum",
+  "kind": "static-structure",
+  "title": "Yunnan Military Academy History Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yunnan_military_academy_museum",
+        "output": "assets/places/wk/wk3/yunnan_military_academy_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:611762e82a21d8db41cd4b29f2ae4923e60f3a97f793e4f12acaa606b7aeeb20"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/yunnan-academy.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

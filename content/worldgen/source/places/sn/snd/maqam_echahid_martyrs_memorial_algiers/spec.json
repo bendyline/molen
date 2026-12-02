@@ -1,0 +1,182 @@
+{
+  "id": "maqam_echahid_martyrs_memorial_algiers",
+  "assetId": "molen.worldgen.structure.maqam_echahid_martyrs_memorial_algiers",
+  "title": "Maqam Echahid",
+  "category": "memorial",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.06973,
+    "latitude": 36.74571
+  },
+  "sourceFacts": {
+    "heightMeters": 92,
+    "concretePalmCount": 3,
+    "dedicated": 1982
+  },
+  "visualBrief": "Three tall concrete palms rising from separated feet. Circular upper chamber with a smaller green cap. Low ring platform on an open esplanade.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z follows one palm-foot axis toward the open esplanade. The indexed El Madania monument point is distinct from the replica elsewhere in Algiers.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.ambassade-algerie.ch/exposition_culturelle/medias/encyclotimbrefr.pdf#page=407",
+    "https://dspace.ummto.dz/server/api/core/bitstreams/44179c25-3395-4182-a52e-eb7f89a82f60/content#page=85",
+    "https://www.openstreetmap.org/node/7023985185",
+    "https://mapcarta.com/N7023985185",
+    "https://whc.unesco.org/en/list/565/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Palm-section widths, the plaza steps and bronze forms beside the three feet are schematic exterior approximations.",
+    "The buried museum and wider esplanade landscape are separate from the monument model."
+  ],
+  "qaCameras": [
+    {
+      "name": "three concrete palms and upper chamber",
+      "position": [
+        87,
+        62,
+        114
+      ],
+      "lookAt": [
+        0,
+        43,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "radial palms and circular platform",
+      "position": [
+        -93,
+        106,
+        -97
+      ],
+      "lookAt": [
+        0,
+        43,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "concrete feet and memorial entry",
+      "position": [
+        18,
+        16,
+        67
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sn/snd/maqam_echahid_martyrs_memorial_algiers/models/maqam-echahid.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_copper",
+            "slot": "roof",
+            "roughness": 0.76,
+            "metallic": 0.17
+          },
+          "bronze": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.64,
+            "metallic": 0.25
+          },
+          "window": {
+            "localRef": "palette:#ffffff",
+            "name": "observation chamber shadow",
+            "slot": "window",
+            "roughness": 0.56,
+            "metallic": 0.02
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    63.20000076293945,
+    92,
+    63.20000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -31.600000381469727,
+      0,
+      -31.600000381469727
+    ],
+    "max": [
+      31.600000381469727,
+      92,
+      31.600000381469727
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2342,
+    "vertices": 4018,
+    "materials": 6,
+    "bytes": 176468,
+    "sha256": "sha256:524b217eef80df3b5b825a166fba696d16ad4049c4a184c71bc3b127a91f8e74"
+  }
+}

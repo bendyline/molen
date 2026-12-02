@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.montreal_biosphere",
+  "kind": "static-structure",
+  "title": "Montréal Biosphere",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.montreal_biosphere",
+        "output": "assets/places/f2/f25/montreal_biosphere/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fa82af72c5935db51502243eb5c3591e0ff67c94dad77c01c7164c3ab6f204ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/biosphere.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

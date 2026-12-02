@@ -1,0 +1,258 @@
+{
+  "id": "mother_of_god_cathedral_kozhikode",
+  "assetId": "molen.worldgen.structure.mother_of_god_cathedral_kozhikode",
+  "title": "Mother of God Cathedral",
+  "category": "cathedral",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.77437,
+    "latitude": 11.25302
+  },
+  "visualBrief": "Pale pink and white façade with twin towers and crosses. Central arched windows, statues and projecting portico. Pitched nave roof behind the central gable.",
+  "size": [
+    30.200000762939453,
+    30.219999611377716,
+    51.46999931335449
+  ],
+  "actualBounds": {
+    "min": [
+      -15.100000381469727,
+      -0.3199999928474426,
+      -28.149999618530273
+    ],
+    "max": [
+      15.100000381469727,
+      29.899999618530273,
+      23.31999969482422
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the nominal west-facing portico",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The Sahapedia city inventory describes a Gothic-influenced 30 metre cathedral, tall arches and brickwork. Kerala Tourism distinguishes its 1513 church history from the twentieth-century diocese."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.keralatourism.org/malabar/mother-god-cathedral/84",
+    "https://www.sahapedia.org/sites/default/files/2025-05/MyCityMyHeritage_MyKozhikode_City%20Booklet_0.pdf#page=23",
+    "https://mapcarta.com/W1335581703",
+    "https://whc.unesco.org/en/statesparties/IN"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      75.77437,
+      11.25302
+    ],
+    "heading": -1.5708,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1335581703",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The mapped building way identifies the cathedral shell near Beach Road. Approach heading remains approximate and the separate diocesan grounds are outside this model. Native surrounding geometry, grade and signed placement still need review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Dimensional grid and details are adapted from photographs. Interior fabric, lettering and public grounds are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach-and-roof",
+      "position": [
+        29.4,
+        24.816999999999997,
+        46.2
+      ],
+      "lookAt": [
+        0,
+        12.857,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "entrance-and-facade",
+      "position": [
+        -11.700000000000001,
+        12.557999999999998,
+        28.5
+      ],
+      "lookAt": [
+        0,
+        11.96,
+        6.6
+      ],
+      "fov": 51
+    },
+    {
+      "name": "side-and-rear",
+      "position": [
+        -36.9,
+        37.674,
+        -54
+      ],
+      "lookAt": [
+        0,
+        13.455,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/td/tdj/mother_of_god_cathedral_kozhikode/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.84
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#524d43",
+        "name": "Dark cathedral glazing and doors",
+        "roughness": 0.69
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#524d43",
+            "name": "Dark cathedral glazing and doors",
+            "roughness": 0.69
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#524d43",
+            "name": "Dark cathedral glazing and doors",
+            "roughness": 0.69
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2524,
+    "vertices": 5576,
+    "materials": 6,
+    "bytes": 234752,
+    "sha256": "sha256:2e02b4ea1250512d14ca993c531b1b60e35e1489fe384388db71482ea2c58464"
+  }
+}

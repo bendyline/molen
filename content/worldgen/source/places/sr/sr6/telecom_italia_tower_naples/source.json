@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.telecom_italia_tower_naples",
+  "kind": "static-structure",
+  "title": "Torre Telecom Italia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.telecom_italia_tower_naples",
+        "output": "assets/places/sr/sr6/telecom_italia_tower_naples/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a9d3ec1faf0b8428ac54f2c24face6d0ba3185cd1751b574a37a1ab3b9c785f4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/telecom-italia.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

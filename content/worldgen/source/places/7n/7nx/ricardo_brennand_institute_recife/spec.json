@@ -1,0 +1,215 @@
+{
+  "id": "ricardo_brennand_institute_recife",
+  "assetId": "molen.worldgen.structure.ricardo_brennand_institute_recife",
+  "title": "Instituto Ricardo Brennand",
+  "category": "castle museum",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -34.96404,
+    "latitude": -8.06511
+  },
+  "visualBrief": "A red-brick museum castle with a square battlemented clock tower, pale arch stones, patterned merlons and terra-cotta roofs over the lower building wings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The geometry represents Castelo São João, the institution’s castle museum. Local +Z faces the generally eastward approach. The institution node 9633608900 is about 1.2 km from the separately named castle way, so the latter controls this draft."
+  },
+  "sourceFacts": {
+    "instituteOpened": 2002
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.institutoricardobrennand.org.br/index.php/oinstituto",
+    "https://visite.museus.gov.br/instituicoes/instituto-ricardo-brennand/",
+    "https://mapcarta.com/W249080161",
+    "https://mapcarta.com/N9633608900"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -34.96404,
+      -8.06511
+    ],
+    "heading": 1.57,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W249080161",
+    "sourceDocument": "site-reference.json",
+    "note": "The geometry represents Castelo São João, the institution’s castle museum. Local +Z faces the generally eastward approach. The institution node 9633608900 is about 1.2 km from the separately named castle way, so the latter controls this draft. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7n/7nx/ricardo_brennand_institute_recife/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "brick_longformat",
+        "slot": "wall",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "tile_flat",
+        "slot": "roof",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "inset": {
+        "localRef": "palette:#ffffff",
+        "name": "dark castle recess and clock details",
+        "slot": "window",
+        "roughness": 0.69,
+        "metallic": 0.05
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "inset": {
+            "localRef": "palette:#ffffff",
+            "name": "dark castle recess and clock details",
+            "slot": "window",
+            "roughness": 0.69,
+            "metallic": 0.05
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        59,
+        39,
+        92
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -63,
+        49,
+        -85
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        16,
+        8,
+        51
+      ],
+      "lookAt": [
+        0,
+        13,
+        18
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    51.02000045776367,
+    26.260000228881836,
+    43.970001220703125
+  ],
+  "actualBounds": {
+    "min": [
+      -25.510000228881836,
+      0,
+      -25.200000762939453
+    ],
+    "max": [
+      25.510000228881836,
+      26.260000228881836,
+      18.770000457763672
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1906,
+    "vertices": 3894,
+    "materials": 5,
+    "bytes": 166320,
+    "sha256": "sha256:302728194a0ba33dea9c5262f993b391aacace81b4d901d353f35259f6025615"
+  }
+}

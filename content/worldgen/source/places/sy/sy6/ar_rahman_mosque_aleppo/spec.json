@@ -1,0 +1,162 @@
+{
+  "id": "ar_rahman_mosque_aleppo",
+  "assetId": "molen.worldgen.structure.ar_rahman_mosque_aleppo",
+  "title": "Ar-Rahman Mosque",
+  "category": "contemporary mosque",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.13826,
+    "latitude": 36.21626
+  },
+  "sourceFacts": {
+    "completionYearReported": 1994,
+    "tallMinaretHeightMetersApproximate": 75,
+    "tallMinarets": 2,
+    "shortTowers": 4
+  },
+  "visualBrief": "Two tall squared minarets with distinctive bracketed crowns. Four short square towers surrounding the main hall. Stepped metal-banded dome and repeated inset stone panels.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The proposed main photographed frontage faces roughly southeast toward the arterial approach.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://syrian-heritage.org/the-modern-ar-rahman-mosque-with-its-square-double-minarets-in-the-new-city-of-aleppo-on-a-prominent-site-on-the-north-western-arterial-road-view-from-the-southeast/",
+    "https://www.discoversyria.store/en/places/ar-rahman-mosque/",
+    "https://comesyria.com/en/places/ar-rahman-mosque-aleppo",
+    "https://commons.wikimedia.org/wiki/File:Rahman_mosque.jpg",
+    "https://whc.unesco.org/document/119296",
+    "https://mapcarta.com/N7714851985",
+    "https://whc.unesco.org/document/119296"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The exterior silhouette and panel arrangement are image-derived. The text panels are represented by stone relief geometry without legible lettering. Main hall footprint and entrance grade remain provisional."
+  ],
+  "qaCameras": [
+    {
+      "name": "principal frontage and minarets",
+      "position": [
+        89,
+        82,
+        109
+      ],
+      "lookAt": [
+        0,
+        35,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "metal-banded dome and short towers",
+      "position": [
+        -87,
+        82,
+        -105
+      ],
+      "lookAt": [
+        0,
+        35,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "entry columns and stone panels",
+      "position": [
+        28,
+        15,
+        62
+      ],
+      "lookAt": [
+        0,
+        21,
+        8
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sy/sy6/ar_rahman_mosque_aleppo/models/ar-rahman.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_ashlar",
+            "slot": "trim",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "copper": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.61,
+            "metallic": 0.15
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed glazing and shadow",
+            "slot": "window",
+            "roughness": 0.63,
+            "metallic": 0.07
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    65.5999984741211,
+    75,
+    65.95999908447266
+  ],
+  "actualBounds": {
+    "min": [
+      -32.79999923706055,
+      0,
+      -32
+    ],
+    "max": [
+      32.79999923706055,
+      75,
+      33.959999084472656
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2610,
+    "vertices": 4926,
+    "materials": 4,
+    "bytes": 211408,
+    "sha256": "sha256:9afd2f0675a2a2459d979c059d4900d65812c6280d5dc529e9f739ef050c3e68"
+  }
+}

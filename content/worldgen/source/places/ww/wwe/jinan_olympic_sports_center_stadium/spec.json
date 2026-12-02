@@ -1,0 +1,186 @@
+{
+  "id": "jinan_olympic_sports_center_stadium",
+  "assetId": "molen.worldgen.structure.jinan_olympic_sports_center_stadium",
+  "title": "Jinan Olympic Sports Center Stadium",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.11024,
+    "latitude": 36.65617
+  },
+  "visualBrief": "The larger western open oval athletics stadium, with slanted silver willow-shaped roof sections enclosing a track and playing field.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the south end of the draft oval. Verify oval axis, plaza levels and entrances with mapped venue context."
+  },
+  "sourceFacts": {
+    "opened": 2009,
+    "seatCount": 60000,
+    "roofLeafStructures": 128
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.jinan.gov.cn/cms_files/complat3/49/attach/20261/d5faa5491c4b403fa96d9cadfb05b0ef.pdf#page=18",
+    "https://www.rheinzink.com/reference-projects/olympic-sports-centre-jinan/download/",
+    "https://en.wikipedia.org/wiki/Jinan_Olympic_Sports_Center",
+    "https://shandong-chorography.org/database/d1/section/16/article/6/",
+    "https://sd.dzwww.com/jinanxinwen/200710/t20071029_2559236.htm",
+    "https://mapcarta.com/W387045130",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      117.11024,
+      36.65617
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/387045130",
+    "sourceDocument": "site-reference.json",
+    "note": "The named main stadium way identifies the Western Willow athletics ground. Its east gymnasium and aquatics venue and the newer Jinan Football Center are independent."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwe/jinan_olympic_sports_center_stadium/models/jinan-olympic-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.19
+          },
+          "strut": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          },
+          "seats": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "turf": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "open-oval",
+      "position": [
+        189,
+        103,
+        221
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "willow-roof",
+      "position": [
+        82,
+        15,
+        126
+      ],
+      "lookAt": [
+        0,
+        19,
+        6
+      ],
+      "fov": 53
+    },
+    {
+      "name": "track-and-canopy",
+      "position": [
+        -136,
+        170,
+        -152
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    265.20001220703125,
+    48.755001068115234,
+    294
+  ],
+  "actualBounds": {
+    "min": [
+      -132.60000610351562,
+      0,
+      -147
+    ],
+    "max": [
+      132.60000610351562,
+      48.755001068115234,
+      147
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8064,
+    "vertices": 17240,
+    "materials": 5,
+    "bytes": 720672,
+    "sha256": "sha256:1122e1e2f201ba0242c3b19d2a64940867e74220bd830ea02291d266f1061979"
+  }
+}

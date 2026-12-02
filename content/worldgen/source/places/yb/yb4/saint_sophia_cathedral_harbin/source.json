@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_sophia_cathedral_harbin",
+  "kind": "static-structure",
+  "title": "Saint Sophia Cathedral, Harbin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_sophia_cathedral_harbin",
+        "output": "assets/places/yb/yb4/saint_sophia_cathedral_harbin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:491a905e7bc421230af7118759e7625c2356531f078736de98b42dec9c79d951"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/saint-sophia.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

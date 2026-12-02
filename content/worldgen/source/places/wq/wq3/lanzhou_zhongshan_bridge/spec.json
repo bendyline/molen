@@ -1,0 +1,186 @@
+{
+  "id": "lanzhou_zhongshan_bridge",
+  "assetId": "molen.worldgen.structure.lanzhou_zhongshan_bridge",
+  "title": "Lanzhou Zhongshan Bridge",
+  "category": "bridge",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 103.814518,
+    "latitude": 36.064846
+  },
+  "visualBrief": "Five repeated arched steel through-truss spans over masonry piers on the Yellow River.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local X follows the draft bridge deck axis. Verify abutment span and elevations against mapped banks and river surface."
+  },
+  "sourceFacts": {
+    "spanCount": 5,
+    "reportedLengthMeters": 233
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://lanzhou.gogansu.com/2026-08/24/c_1207819.htm",
+    "https://lanzhou.gogansu.com/2023-10/17/c_960732.htm",
+    "https://en.wikipedia.org/wiki/Zhongshan_Bridge",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%B1%B1%E6%A1%A5_%28%E5%85%B0%E5%B7%9E%29",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      103.814518,
+      36.064846
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%B1%B1%E6%A1%A5_%28%E5%85%B0%E5%B7%9E%29",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact published WGS84 identifies Lanzhou's historic crossing and distinguishes it from the other Zhongshan bridges and newer Yellow River crossings."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wq/wq3/lanzhou_zhongshan_bridge/models/lanzhou-zhongshan-bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "truss": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "joint": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_corrugated",
+            "roughness": 0.89
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "five-steel-spans",
+      "position": [
+        147,
+        48,
+        173
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "through-truss-and-deck",
+      "position": [
+        15,
+        9,
+        28
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "stone-piers-and-trusses",
+      "position": [
+        -119,
+        95,
+        -160
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    239.3000030517578,
+    16.460222244262695,
+    11.9399995803833
+  ],
+  "actualBounds": {
+    "min": [
+      -119.6500015258789,
+      0,
+      -5.96999979019165
+    ],
+    "max": [
+      119.6500015258789,
+      16.460222244262695,
+      5.96999979019165
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8716,
+    "vertices": 18720,
+    "materials": 5,
+    "bytes": 781884,
+    "sha256": "sha256:b223c3cb1410facebd9ca6a7f02d0f3806f94e9aaf033c520a766d83f02ce5ab"
+  }
+}

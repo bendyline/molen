@@ -15,12 +15,100 @@
     "pointScope": "Federal inventory site center",
     "axisMethod": "Site-to-camera line from the south-side clock tower photograph at [67.029444,24.861944], consistent with the recorded south front."
   },
-  "note": "The federal heritage point and south-front photograph support a draft pose. Native footprint correspondence, terrain contact and live rendering remain pending.",
+  "note": "The federal heritage inventory and south-front photograph support a draft pose. Alternate published locations fall approximately 22 m and 39 m from the draft. Retained terrain varies by nearly 6 m under the current authored foundation. An exact building outline, sidewalk grade and live fit remain open.",
   "format": "molen/source-map-frame@1",
   "candidateId": "empress_market_karachi",
   "terrainEvidence": {
-    "status": "pending",
-    "note": "Native map tiles and terrain samples were unavailable in the session. The offline review uses a neutral flat grade."
+    "checkedOn": "2026-12-01",
+    "id": "karachi.empress.market",
+    "status": "retained-terrain-diagnostic",
+    "sourceHash": "sha256:8a04c970a3d3dd5fa44778f5c030ad7456bf54803d2eec5f363093ca9754f936",
+    "runtimeHash": "sha256:26eed8e5f54fc6f6d59e0f385efb48e57572c4b2c4de917af30ba6499f62eb25",
+    "heading": 0.19273,
+    "foundation": {
+      "west": -35.31,
+      "east": 35.31,
+      "north": -29.56,
+      "south": 30.8,
+      "bottom": -0.48
+    },
+    "sourceTerrain": {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22485/14046.png",
+      "tile": [
+        15,
+        22485,
+        14046
+      ],
+      "path": "content/worldgen/source/places/tk/tkr/saint_patrick_s_cathedral_karachi/terrain-sources/terrarium-15-22485-14046.png",
+      "hash": "sha256:29aef324cd4495049f7618e1735198c41fc50302d822b3983a98cc0e09277305",
+      "attribution": "Mapzen elevation tiles; NASA, USGS and other contributors"
+    },
+    "context": {
+      "path": ".artifacts/qualla-batch/next-500/karachi-cathedral-map/map-context.json",
+      "hash": "sha256:19f9b416869292b3cef46a1bf4ea56842d9fa0b6b76b728072daa5714a6e2867",
+      "scope": "Retained cathedral selection only. It lacks a geometry ring for the Empress Market building."
+    },
+    "method": "Terrarium raster projected and bilinearly sampled at each independent point and on a two-metre grid across the authored foundation box at the same draft heading.",
+    "evaluations": [
+      {
+        "name": "Federal architecture inventory",
+        "anchor": [
+          67.029341667,
+          24.862422222
+        ],
+        "ref": "https://doam.gov.pk/public/sites/5846",
+        "observedCentreElevationMeters": 14.314,
+        "gridPointCount": 1116,
+        "distanceFromDraftMeters": 0,
+        "terrainRangeMeters": [
+          13,
+          18.972
+        ],
+        "undersideClearanceRangeMeters": [
+          -5.139,
+          0.834
+        ]
+      },
+      {
+        "name": "Heritage trust map link",
+        "anchor": [
+          67.029529,
+          24.862525
+        ],
+        "ref": "https://heritage.eftsindh.com/site/609/karachi/empress-market",
+        "observedCentreElevationMeters": 15.777,
+        "gridPointCount": 1116,
+        "distanceFromDraftMeters": 22.111,
+        "terrainRangeMeters": [
+          13,
+          18.207
+        ],
+        "undersideClearanceRangeMeters": [
+          -2.91,
+          2.297
+        ]
+      },
+      {
+        "name": "OpenStreetMap marketplace node 4950372523, displayed rounded",
+        "anchor": [
+          67.02949,
+          24.8621
+        ],
+        "ref": "https://mapcarta.com/34582582",
+        "observedCentreElevationMeters": 18.034,
+        "gridPointCount": 1116,
+        "distanceFromDraftMeters": 38.873,
+        "terrainRangeMeters": [
+          13.154,
+          20
+        ],
+        "undersideClearanceRangeMeters": [
+          -2.446,
+          4.4
+        ]
+      }
+    ],
+    "decision": "Keep draft. Published building and amenity points differ appreciably. The exact occupied building ring, sidewalk height and native context remain open."
   },
   "orientationControl": {
     "uncertaintyDegrees": 20,

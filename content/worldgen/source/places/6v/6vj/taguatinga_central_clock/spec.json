@@ -1,0 +1,192 @@
+{
+  "id": "taguatinga_central_clock",
+  "assetId": "molen.worldgen.structure.taguatinga_central_clock",
+  "title": "Relógio Central de Taguatinga",
+  "category": "clock tower",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -48.0567088889,
+    "latitude": -15.8331111111
+  },
+  "visualBrief": "A slender off-white hexagonal concrete clock tower with blue acrylic strips and four analog faces in a square crown.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Y is up. Four clock faces follow the model axes. Plaza rotation is provisional.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 17,
+    "faces": 4,
+    "shaftCrossSection": "hexagonal",
+    "installedYear": 1970,
+    "designer": "Adail Dalla Bernardina"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://projetos.seduh.df.gov.br/storage/reuniaoEmpreendimento/reuniaoEmpreendimento_anexo_1683635205.pdf#page=194",
+    "https://www.ipatrimonio.org/brasilia-relogio-da-praca-central-de-taguatinga/",
+    "https://agenciabrasilia.df.gov.br/w/praca-do-relogio-e-devolvida-a-populacao-apos-passar-por-reforma-de-r-6-milhoes",
+    "https://commons.wikimedia.org/wiki/Category:Rel%C3%B3gio_da_Pra%C3%A7a_Central_de_Taguatinga",
+    "https://whc.unesco.org/en/list/445/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -48.0567088889,
+      -15.8331111111
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q111923721",
+    "sourceDocument": "site-reference.json",
+    "note": "The heritage object location identifies the clock alone in Praça do Relógio. The municipal renovation restored the clock structure and acrylic separately from the plaza and its changes. The draft represents the tower. Exact face angle and plaza gradient remain pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6v/6vj/taguatinga_central_clock/models/taguatinga-clock.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "band": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "acrylic": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "face": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.92
+          },
+          "hands": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.79
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The asset depicts the listed clock monument. The surrounding fountain, plaza and transit works are separate.",
+    "Some descriptions round the shaft height to about 15 m. The official GDF neighborhood study uses 17 m for the full monument. Widths and clocks are visually proportioned."
+  ],
+  "qaCameras": [
+    {
+      "name": "clock-and-shaft",
+      "position": [
+        10,
+        8.5,
+        22
+      ],
+      "lookAt": [
+        0,
+        8.5,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "clock-crown-detail",
+      "position": [
+        6,
+        13,
+        9
+      ],
+      "lookAt": [
+        0,
+        14.9,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "overlooking-the-plaza",
+      "position": [
+        16,
+        23,
+        16
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "opposite-faces",
+      "position": [
+        -15,
+        10,
+        -19
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    2.240000009536743,
+    17,
+    2.180000066757202
+  ],
+  "actualBounds": {
+    "min": [
+      -1.1200000047683716,
+      0,
+      -1.090000033378601
+    ],
+    "max": [
+      1.1200000047683716,
+      17,
+      1.090000033378601
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 584,
+    "vertices": 1272,
+    "materials": 5,
+    "bytes": 55928,
+    "sha256": "sha256:1620500c34ba98118ff3e230befbcbbe466dd493dc19d2ee1a42d42dd60eadf1"
+  }
+}

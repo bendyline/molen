@@ -1,0 +1,184 @@
+{
+  "id": "ningbo_international_conference_center",
+  "assetId": "molen.worldgen.structure.ningbo_international_conference_center",
+  "title": "Ningbo International Conference Center",
+  "category": "convention_center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.63523,
+    "latitude": 29.76383
+  },
+  "visualBrief": "A long low lakeside sequence of Chinese-inspired sweeping roofs, glazed and slatted meeting buildings and open elevated links.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z follows the architect’s southward venue sequence. Open waterfront and wetland strips require site-specific fit."
+  },
+  "sourceFacts": {
+    "publishedComplexLengthMeters": 1000,
+    "publishedStripDepthMeters": 100
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://tanghuaarchitects.com/en/project/ningbo-internatinal-conference-center/",
+    "https://www.archdaily.com/1012462/ningbo-international-conference-center-tanghua-architect-and-associates",
+    "https://tanghuaarchitects.com/project/%E5%AE%81%E6%B3%A2%E5%9B%BD%E9%99%85%E4%BC%9A%E8%AE%AE%E4%B8%AD%E5%BF%83/",
+    "https://mapcarta.com/es/W1522962439",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.63523,
+      29.76383
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1522962439",
+    "sourceDocument": "site-reference.json",
+    "note": "The named commercial precinct at Dongqian Lake identifies the built conference complex. Its landuse perimeter is separate from occupied building footprints."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wtq/ningbo_international_conference_center/models/ningbo-conference.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.2
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.16
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "lakeside-sequence",
+      "position": [
+        510,
+        360,
+        653
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "meeting-hall-louvres",
+      "position": [
+        99,
+        17,
+        -31
+      ],
+      "lookAt": [
+        0,
+        17,
+        -37
+      ],
+      "fov": 53
+    },
+    {
+      "name": "roof-sequence",
+      "position": [
+        -580,
+        500,
+        -654
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    92.79999923706055,
+    37.54999923706055,
+    996.0359802246094
+  ],
+  "actualBounds": {
+    "min": [
+      -47.5,
+      0,
+      -499.01507568359375
+    ],
+    "max": [
+      45.29999923706055,
+      37.54999923706055,
+      497.0209045410156
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 15732,
+    "vertices": 37064,
+    "materials": 5,
+    "bytes": 1526372,
+    "sha256": "sha256:da4fa3ec3e35b96590c965777631dc3a794b89ca2f75f7ca03b5846b83b3255d"
+  }
+}

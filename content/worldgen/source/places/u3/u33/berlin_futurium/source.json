@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.berlin_futurium",
+  "kind": "static-structure",
+  "title": "Futurium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.berlin_futurium",
+        "output": "assets/places/u3/u33/berlin_futurium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f63e312c08e3468391b8d58180d4049f4043fec4131b3755d21394b4c6cb581a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/futurium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

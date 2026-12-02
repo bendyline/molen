@@ -1,0 +1,216 @@
+{
+  "id": "dubai_opera",
+  "assetId": "molen.worldgen.structure.dubai_opera",
+  "title": "Dubai Opera",
+  "category": "performance venue",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 55.271889,
+    "latitude": 25.195611
+  },
+  "visualBrief": "Long dhow-inspired low theatre beneath a pale thin sweeping roof, with a tall canted glass bow, fine vertical glazing fins and a receding layered stern.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z is the tall glazed bow front. In-ground extent, facade bearing and sight lines await native map validation."
+  },
+  "sourceFacts": {
+    "theatreSeats": 2000,
+    "opened": 2016
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.emaar.com/en/dubai-opera",
+    "https://www.atkinsrealis.com/en/projects/dubai-opera",
+    "https://www.dubaiopera.com/en/our-story",
+    "https://en.wikipedia.org/wiki/Dubai_Opera"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      55.271889,
+      25.195611
+    ],
+    "heading": 0.57,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Dubai_Opera",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z is the tall glazed bow front. In-ground extent, facade bearing and sight lines await native map validation. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/thr/dubai_opera/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plaster": {
+        "graph": "concrete_panel",
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.81
+      },
+      "limestone": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "canopy": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "roof",
+        "metallic": 0.35,
+        "roughness": 0.54
+      },
+      "frame": {
+        "graph": "metal_bronze_cast",
+        "slot": "trim",
+        "metallic": 0.53,
+        "roughness": 0.57
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "warm blue-gray glazing",
+        "slot": "window",
+        "metallic": 0.17,
+        "roughness": 0.26
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "plaster": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "canopy": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "roof",
+            "metallic": 0.35,
+            "roughness": 0.54
+          },
+          "frame": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "metallic": 0.53,
+            "roughness": 0.57
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "warm blue-gray glazing",
+            "slot": "window",
+            "metallic": 0.17,
+            "roughness": 0.26
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        88,
+        46,
+        120
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -69,
+        55,
+        -115
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        37,
+        8,
+        62
+      ],
+      "lookAt": [
+        0,
+        16,
+        10
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    55.430599212646484,
+    34.47999954223633,
+    103.82579803466797
+  ],
+  "actualBounds": {
+    "min": [
+      -27.329599380493164,
+      0,
+      -55.808998107910156
+    ],
+    "max": [
+      28.10099983215332,
+      34.47999954223633,
+      48.01679992675781
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1029,
+    "vertices": 2053,
+    "materials": 5,
+    "bytes": 89528,
+    "sha256": "sha256:3fe831db61e8aefdaf1b6e220d8d9c6f8d5f733e7f2cce6ee92d081a2c068f88"
+  }
+}

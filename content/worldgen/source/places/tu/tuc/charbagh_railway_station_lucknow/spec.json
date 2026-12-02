@@ -1,0 +1,200 @@
+{
+  "id": "charbagh_railway_station_lucknow",
+  "assetId": "molen.worldgen.structure.charbagh_railway_station_lucknow",
+  "title": "Charbagh Railway Station",
+  "category": "railway station",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.92381,
+    "latitude": 26.83102
+  },
+  "visualBrief": "A long red-and-buff Indo-Saracenic rail terminal with a stepped three-bay portico and grouped domed pavilions.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the approximate northeast forecourt. Local +Y is up.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "foundationYear": 1914,
+    "designer": "J. H. Hornimen",
+    "style": "Rajput, Mughal and Awadhi",
+    "architecture": [
+      "Linear rectangular plan",
+      "Projecting porticos",
+      "Tudor arches",
+      "Domed chhatris"
+    ]
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.indianrailwaysresult.in/railwayboard/uploads/directorate/Heritage/Indian%20Railways%20Heritage%20Listing-%20Booklet%20by%20INTACH.pdf#page=5",
+    "https://artsandculture.google.com/asset/lucknow-s-charbagh-station/eQHKFIyfYbrPOQ?hl=en",
+    "https://mapcarta.com/W101225610",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.92381,
+      26.83102
+    ],
+    "heading": 2.82,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/101225610",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM way 101225610 identifies the northern railway station building. The separately mapped station point is 56 m east and the INTACH rail inventory locator is in the same corridor. The main frontage orientation and platform-side footprint require a retained survey."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tuc/charbagh_railway_station_lucknow/models/charbagh-station.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.88
+          },
+          "opening": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.93
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model represents the heritage Northern Railway forecourt building. Platforms, later rear halls, rail tracks and adjacent Lucknow Junction remain outside this model.",
+    "Façade length, dome profiles, wall articulation, orientation and grade are provisional. The modernization brief describes proposed station works as separate context."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-forecourt",
+      "position": [
+        27,
+        23,
+        122
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "east-portico",
+      "position": [
+        100,
+        31,
+        62
+      ],
+      "lookAt": [
+        27,
+        9,
+        5
+      ],
+      "fov": 54
+    },
+    {
+      "name": "dome-groups",
+      "position": [
+        -45,
+        79,
+        58
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "entrance-bays",
+      "position": [
+        -11,
+        5,
+        43
+      ],
+      "lookAt": [
+        0,
+        11,
+        7
+      ],
+      "fov": 66
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    147.60000610351562,
+    24.729999542236328,
+    36.760000228881836
+  ],
+  "actualBounds": {
+    "min": [
+      -73.80000305175781,
+      0,
+      -16
+    ],
+    "max": [
+      73.80000305175781,
+      24.729999542236328,
+      20.760000228881836
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4838,
+    "vertices": 9042,
+    "materials": 5,
+    "bytes": 386800,
+    "sha256": "sha256:f410b2f0e83c02ce106beca610939af3878534c15608bf6939413349b1e6616f"
+  }
+}

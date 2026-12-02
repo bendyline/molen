@@ -1,0 +1,239 @@
+{
+  "id": "holy_cross_cathedral_lusaka",
+  "assetId": "molen.worldgen.structure.holy_cross_cathedral_lusaka",
+  "title": "Cathedral of the Holy Cross",
+  "category": "cathedral",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.30361,
+    "latitude": -15.41878
+  },
+  "visualBrief": "Cathedral Hill’s brick-and-concrete nave, ribbed glazing, copper roof and cylindrical brick entrance tower.",
+  "size": [
+    36.040000915527344,
+    23.100000381469727,
+    58
+  ],
+  "actualBounds": {
+    "min": [
+      -18.040000915527344,
+      -0.5,
+      -28
+    ],
+    "max": [
+      18,
+      22.600000381469727,
+      30
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the photographed west-facing approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Church history documents the 1962 cathedral and copper roof with multicolored glazing.",
+    "The west approach and high pale concrete detail are known from two independent published exterior photographs."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://scielo.org.za/scielo.php?pid=S1017-04992021000100007&script=sci_arttext",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Holy_Cross,_Lusaka,_exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:Anglican_Cathedral_of_the_Holy_Cross,_Lusaka.jpg",
+    "https://mapcarta.com/W1422882767"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.30361,
+      -15.41878
+    ],
+    "heading": -1.334,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1422882767",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named building way anchors the draft. Heading approximates the reversed 76.4 degree west-approach photo ray. Exact roof and threshold grade, signed placement fit and neighboring overlaps need native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Footprint, heights, copper patina and clerestory pattern are photo-scaled. Grounds and interiors are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "western-approach",
+      "position": [
+        39,
+        17,
+        61
+      ],
+      "lookAt": [
+        0,
+        8,
+        10
+      ],
+      "fov": 53
+    },
+    {
+      "name": "copper-nave-and-glazing",
+      "position": [
+        -48,
+        27,
+        18
+      ],
+      "lookAt": [
+        0,
+        9,
+        -4
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -53,
+        30,
+        -71
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kt/ktk/holy_cross_cathedral_lusaka/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.87
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.82
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Colored cathedral glazing",
+        "roughness": 0.45
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.87
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Colored cathedral glazing",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.87
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Colored cathedral glazing",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3368,
+    "vertices": 6568,
+    "materials": 5,
+    "bytes": 280072,
+    "sha256": "sha256:fad0612ff743703f0fd4ef19b5233db2abde0afd61747895c661ca326e6cae81"
+  }
+}

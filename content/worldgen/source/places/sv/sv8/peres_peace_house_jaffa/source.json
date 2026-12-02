@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peres_peace_house_jaffa",
+  "kind": "static-structure",
+  "title": "Peres Peace House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peres_peace_house_jaffa",
+        "output": "assets/places/sv/sv8/peres_peace_house_jaffa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77158e10163c649df737651f074e849d58d009fae98cc16c2e4cb1c0d2b12222"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "id": "tangshan_earthquake_memorial_monument",
+  "assetId": "molen.worldgen.structure.tangshan_earthquake_memorial_monument",
+  "title": "Tangshan Earthquake Memorial Monument",
+  "category": "monument",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.17637,
+    "latitude": 39.62308
+  },
+  "visualBrief": "Four closely spaced rising monumental columns on a broad terrace commemorate Tangshan's earthquake and recovery.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the draft primary stair. Confirm the square's orientation, adjacent water/planting and stair grade."
+  },
+  "sourceFacts": {
+    "modelScope": "memorial monument and its immediate terrace",
+    "architecturalHeightMeters": 33,
+    "baseHeightMeters": 3,
+    "columnCount": 4,
+    "reliefCount": 8
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://s.visitbeijing.com.cn/attraction/119204",
+    "https://s.visitbeijing.com.cn/gallery/14247",
+    "https://cn.govopendata.com/renminribao/1986/07/04/1/",
+    "https://zh.wikipedia.org/wiki/%E5%94%90%E5%B1%B1%E6%8A%97%E9%9C%87%E7%BA%AA%E5%BF%B5%E7%A2%91",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.17637,
+      39.62308
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://zh.wikipedia.org/wiki/%E5%94%90%E5%B1%B1%E6%8A%97%E9%9C%87%E7%BA%AA%E5%BF%B5%E7%A2%91",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact published WGS84 marks the original monument in the city center, independent from the memorial hall, the ruins museum park and subsequent exhibitions."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wx/wxh/tangshan_earthquake_memorial_monument/models/tangshan-earthquake-memorial-monument.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "column": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "relief": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "plate": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.86
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "memorial-columns",
+      "position": [
+        55,
+        29,
+        82
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "memorial-terrace",
+      "position": [
+        29,
+        7,
+        50
+      ],
+      "lookAt": [
+        0,
+        10,
+        3
+      ],
+      "fov": 54
+    },
+    {
+      "name": "column-gaps-and-platform",
+      "position": [
+        -49,
+        56,
+        -67
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    22.600000381469727,
+    33,
+    33.499999046325684
+  ],
+  "actualBounds": {
+    "min": [
+      -11.300000190734863,
+      0,
+      -11.199999809265137
+    ],
+    "max": [
+      11.300000190734863,
+      33,
+      22.299999237060547
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 644,
+    "vertices": 1376,
+    "materials": 4,
+    "bytes": 60192,
+    "sha256": "sha256:ee4a0e8d74297f4e8dd92ed35e3a1486c0dfacdc5da40f9ef4e19bb2e4046269"
+  }
+}

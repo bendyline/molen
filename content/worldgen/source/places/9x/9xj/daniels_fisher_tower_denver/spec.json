@@ -1,0 +1,198 @@
+{
+  "id": "daniels_fisher_tower_denver",
+  "assetId": "molen.worldgen.structure.daniels_fisher_tower_denver",
+  "title": "Daniels & Fisher Tower",
+  "category": "clock tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -104.99569,
+    "latitude": 39.7481
+  },
+  "visualBrief": "A narrow masonry shaft leads to four clock dials, cream cornices and a steep dark roof with a slender finial.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the modeled public approach. The draft bearing uses contemporary architectural views. Verify the actual perimeter and approach in Earth."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 99.1,
+    "floors": 20,
+    "shaftWidthMeters": 9.7536,
+    "clockDiameterMeters": 4.8768
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/wd/17101",
+    "https://history.denverlibrary.org/news/denver/exploring-15-floors-daniels-fisher-department-store",
+    "https://history.denverlibrary.org/building/daniels-and-fishers-clock-tower",
+    "https://mapcarta.com/W36729544",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -104.99569,
+      39.7481
+    ],
+    "heading": 0.79,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/36729544",
+    "sourceDocument": "site-reference.json",
+    "note": "Mapped freestanding tower at Arapahoe Street and 16th Street. The discontinued department-store wings are outside scope."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9x/9xj/daniels_fisher_tower_denver/models/daniels-fisher-tower-denver.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          },
+          "dark": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "arrival-and-silhouette",
+      "position": [
+        62.16,
+        71.35199999999999,
+        112.17999999999999
+      ],
+      "lookAt": [
+        0,
+        41.62199999999999,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "street-and-envelope",
+      "position": [
+        -45.88,
+        30.720999999999997,
+        82.16
+      ],
+      "lookAt": [
+        0,
+        39.64,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "opposing-elevation",
+      "position": [
+        51.8,
+        91.172,
+        -106.65
+      ],
+      "lookAt": [
+        0,
+        43.604,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    11.800000190734863,
+    99.0999984741211,
+    11.753600120544434
+  ],
+  "actualBounds": {
+    "min": [
+      -5.900000095367432,
+      0,
+      -5.876800060272217
+    ],
+    "max": [
+      5.900000095367432,
+      99.0999984741211,
+      5.876800060272217
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1150,
+    "vertices": 2374,
+    "materials": 6,
+    "bytes": 102872,
+    "sha256": "sha256:dfa96976b8b1ee40526167abf21ab12997c83449c6518f1867c62ee91192cc80"
+  }
+}

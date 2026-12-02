@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_santi_pietro_e_paolo_eur_rome",
+  "kind": "static-structure",
+  "title": "Basilica dei Santi Pietro e Paolo, EUR",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_santi_pietro_e_paolo_eur_rome",
+        "output": "assets/places/sr/sr2/basilica_santi_pietro_e_paolo_eur_rome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a24268316d08b5221f18846013ba16f00eb6a6f3523ee268e6add58d964dad4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/eur-basilica.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

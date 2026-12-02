@@ -1,0 +1,188 @@
+{
+  "id": "dragon_palace_temple_nagpur",
+  "assetId": "molen.worldgen.structure.dragon_palace_temple_nagpur",
+  "title": "Dragon Palace Temple",
+  "category": "Buddhist temple",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 79.2030833,
+    "latitude": 21.2083056
+  },
+  "visualBrief": "The white prayer hall rises behind its everyday courtyard on twin stairways. A broad triangular gable and a balcony on pale columns frame blue-gray glazing and warm gold finials.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z represents the front twin stairways. Draft heading assumes the longer visitor approach axis pending geo-confirmation.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "openingYear": 1999
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://nagpur.gov.in/historical-places/",
+    "https://commons.wikimedia.org/wiki/File:Dragon_Palace_Temple.jpg",
+    "https://mapcarta.com/W392786028",
+    "https://commons.wikimedia.org/wiki/Category:Dragon_Palace_Temple"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      79.2030833,
+      21.2083056
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/392786028",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W392786028 labels the temple grounds. Its map center is about 68 m southeast of the independently published temple subject position used for this draft. Confirm the hall outline, approach bearing and landing grade in native context."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tg/tgb/dragon_palace_temple_nagpur/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "cream": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.83
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.79
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.46,
+            "metallic": 0.12
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.72
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The main white hall and stairways are recreated from exterior references. The plaza garden, meditation center, outdoor decorations and interior are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        55,
+        29,
+        76
+      ],
+      "lookAt": [
+        0,
+        9,
+        8
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite elevation",
+      "position": [
+        -50,
+        45,
+        60
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and foundation",
+      "position": [
+        13,
+        10,
+        55
+      ],
+      "lookAt": [
+        0,
+        10,
+        14
+      ],
+      "fov": 42
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    48.5,
+    23.280000388622284,
+    63.39999961853027
+  ],
+  "actualBounds": {
+    "min": [
+      -24.25,
+      -0.18000000715255737,
+      -22.600000381469727
+    ],
+    "max": [
+      24.25,
+      23.100000381469727,
+      40.79999923706055
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2051,
+    "vertices": 4081,
+    "materials": 5,
+    "bytes": 174872,
+    "sha256": "sha256:5a0a8441e5bbc54b3961c6646828c54d18d68a89a68a0469f5f323b146815172"
+  }
+}

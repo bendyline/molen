@@ -1,0 +1,222 @@
+{
+  "id": "city_hall_antananarivo",
+  "assetId": "molen.worldgen.structure.city_hall_antananarivo",
+  "title": "Hôtel de Ville d’Antananarivo",
+  "category": "city hall",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 47.5237266358,
+    "latitude": -18.9052399739
+  },
+  "visualBrief": "Rebuilt Art Deco city hall with a cream three-storey façade and taller red-roofed end pavilions. Shallow arched windows, a raised central entry and repeated facade pilasters.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the civic plaza to the northeast, perpendicular to the long axis measured on the building outline.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "currentOpeningYear": 2010,
+    "architect": "Mamy Rajaobelina",
+    "osmWay": 315568540,
+    "publishedWidthMeters": 70,
+    "publishedDepthMeters": 30,
+    "mappedWidthMeters": 74.02,
+    "mappedDepthMeters": 29.32
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://fr.wikipedia.org/wiki/H%C3%B4tel_de_ville_d%27Antananarivo",
+    "https://www.openstreetmap.org/way/315568540",
+    "https://whc.unesco.org/en/statesparties/mg",
+    "https://french.xinhuanet.com/20260125/a8c2fd0b575a4babbab20b4f52c0db0f/c.html",
+    "https://whc.unesco.org/en/tentativelists/6078"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      47.5237266358,
+      -18.9052399739
+    ],
+    "heading": 2.294166807943184,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/way/315568540",
+    "terrainReference": {
+      "anchor": [
+        47.5237266358,
+        -18.9052399739
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "Mapped civic outline W315568540 has 16 unique ordered nodes. Local projection yields an approximately 74 m by 29 m envelope, consistent with the published 70 m by 30 m building. Front end pavilion edges face the Avenue de l’Indépendance plaza; rear annex differs."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/mh/mh9/city_hall_antananarivo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "body": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "clay_fired",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "joinery": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.69,
+            "metallic": 0.21
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.43,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Civic building exterior. Vertical dimensions are photo-based estimates. Movable flags, reflecting pool and plaza furniture are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        50,
+        28,
+        62
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        11,
+        82
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -52,
+        31,
+        -63
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        8,
+        112,
+        13
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    74.5199966430664,
+    17.75,
+    29.610000610351562
+  ],
+  "actualBounds": {
+    "min": [
+      -37.2599983215332,
+      0,
+      -14.850000381469727
+    ],
+    "max": [
+      37.2599983215332,
+      17.75,
+      14.760000228881836
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3724,
+    "vertices": 7798,
+    "materials": 6,
+    "bytes": 329116,
+    "sha256": "sha256:f2d7e8e0d8044b5457027b0246cbf0d26a0c9b0b773f5b4576e356159c055503"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kia_center_orlando",
+  "kind": "static-structure",
+  "title": "Kia Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kia_center_orlando",
+        "output": "assets/places/dj/djn/kia_center_orlando/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba7e43e71ef2d065179096bc17d8fba57c8c3a44b3a7e953d6774c65597b69b1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/kia-center-orlando.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

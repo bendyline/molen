@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yunnan_grand_theatre",
+  "kind": "static-structure",
+  "title": "Yunnan Grand Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yunnan_grand_theatre",
+        "output": "assets/places/wk/wk3/yunnan_grand_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77d626ff9d9ac52626f87b6c18cc376e33057387a502321ac02575f81a5c8f34"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/yunnan-theatre.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

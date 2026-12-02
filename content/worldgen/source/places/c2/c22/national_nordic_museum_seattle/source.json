@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_nordic_museum_seattle",
+  "kind": "static-structure",
+  "title": "National Nordic Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_nordic_museum_seattle",
+        "output": "assets/places/c2/c22/national_nordic_museum_seattle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:928272f70dc7f6f0e890e6a37dfab30f22377f050381eed126bf5938fdc48287"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/zinc-fjord-galleries.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

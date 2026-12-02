@@ -1,0 +1,216 @@
+{
+  "id": "aden_adde_international_terminal",
+  "assetId": "molen.worldgen.structure.aden_adde_international_terminal",
+  "title": "Aden Adde International Terminal",
+  "category": "public passenger terminal",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 45.30375,
+    "latitude": 2.01779
+  },
+  "visualBrief": "Wide low modern terminal with blue-grey rectangular glazing, dark graphite fascias, a projecting public entry slab and segmented blue-and-white roofline.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z faces the white-lettered landside public entrance and +X runs along the terminal. Bearing is an approximate inference from the building’s approach, pending independent map fit. Scope is the public terminal exterior."
+  },
+  "sourceFacts": {
+    "opened": 2015,
+    "reportedMappedAreaSquareMeters": 12000
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:2015_01_25_Turkish_President_Visit_to_Somalia-3_(16176886347).jpg",
+    "https://www.favoriairports.com/medya/video",
+    "https://somaliainvestor.so/inside-the-new-aden-adde-airport-terminal/",
+    "https://so.geoview.info/new_terminal%2C20477792622w"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      45.30375,
+      2.01779
+    ],
+    "heading": -2.44,
+    "groundModelY": 0,
+    "source": "https://so.geoview.info/new_terminal%2C20477792622w",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z faces the white-lettered landside public entrance and +X runs along the terminal. Bearing is an approximate inference from the building’s approach, pending independent map fit. Scope is the public terminal exterior. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t0/t02/aden_adde_international_terminal/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "graphite": {
+        "graph": "metal_painted",
+        "slot": "wall",
+        "metallic": 0.17,
+        "roughness": 0.68
+      },
+      "apron": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.91
+      },
+      "white": {
+        "graph": "concrete_plain",
+        "slot": "trim",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "metallic": 0.23,
+        "roughness": 0.64
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "blue terminal glazing",
+        "slot": "window",
+        "metallic": 0.17,
+        "roughness": 0.29
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "graphite": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.17,
+            "roughness": 0.68
+          },
+          "apron": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "white": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "metallic": 0.23,
+            "roughness": 0.64
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue terminal glazing",
+            "slot": "window",
+            "metallic": 0.17,
+            "roughness": 0.29
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        166,
+        63,
+        212
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -168,
+        69,
+        -211
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        41,
+        10,
+        81
+      ],
+      "lookAt": [
+        0,
+        8,
+        24
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    169.60000610351562,
+    16.309999465942383,
+    75.39999771118164
+  ],
+  "actualBounds": {
+    "min": [
+      -84.80000305175781,
+      0,
+      -35.79999923706055
+    ],
+    "max": [
+      84.80000305175781,
+      16.309999465942383,
+      39.599998474121094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1040,
+    "vertices": 2080,
+    "materials": 5,
+    "bytes": 90628,
+    "sha256": "sha256:1a2b2ad59a08b2b8e6e6a5c671d81556bf034de8c43281d364e34eeb22511728"
+  }
+}

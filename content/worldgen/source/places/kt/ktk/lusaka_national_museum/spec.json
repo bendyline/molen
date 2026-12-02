@@ -1,0 +1,240 @@
+{
+  "id": "lusaka_national_museum",
+  "assetId": "molen.worldgen.structure.lusaka_national_museum",
+  "title": "Lusaka National Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.29134,
+    "latitude": -15.42189
+  },
+  "visualBrief": "Low pale stone-panelled museum around a stepped forecourt, glazed entrance and recessed central terrace.",
+  "size": [
+    70.5999984741211,
+    15.189999997615814,
+    55.261112213134766
+  ],
+  "actualBounds": {
+    "min": [
+      -35.29999923706055,
+      -0.4399999976158142,
+      -24.360000610351562
+    ],
+    "max": [
+      35.29999923706055,
+      14.75,
+      30.901111602783203
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z addresses the nominal southern forecourt",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The National Museums Board identifies the Lusaka museum as a political-history institution established in 1996.",
+    "Dated street views show neutral rectangular facade panels, broad pedestrian steps, a recessed glass entrance and horizontally layered museum walls.",
+    "The footprint way is separate from the Independence Avenue memorial node."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://nmb.co.zm/lusaka-national-museum/",
+    "https://www.explorelusaka.com/post/top-5-must-visit-attractions-in-lusaka",
+    "https://hist.hse.ru/ica/zamb",
+    "https://mapcarta.com/W288801150"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.29134,
+      -15.42189
+    ],
+    "heading": -0.64,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W288801150",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named museum building way 288801150 supplies the occupied-site center. The signed entrance angle is broadly southwesterly toward the avenue context and still provisional. Local threshold elevations and building corners require map geometry."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior levels, depth and exact dimensional grid are photo-scaled. The outdoor recycled sculpture and separate Freedom Statue are outside the building model."
+  ],
+  "qaCameras": [
+    {
+      "name": "panelled-museum-and-entry",
+      "position": [
+        55,
+        28,
+        81
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "steps-and-recessed-glass",
+      "position": [
+        -15,
+        11,
+        49
+      ],
+      "lookAt": [
+        0,
+        6,
+        21
+      ],
+      "fov": 56
+    },
+    {
+      "name": "gallery-shell-and-roofs",
+      "position": [
+        -68,
+        41,
+        -74
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kt/ktk/lusaka_national_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.87
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#5a6f66",
+        "name": "Museum entrance glazing",
+        "roughness": 0.44
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5a6f66",
+            "name": "Museum entrance glazing",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5a6f66",
+            "name": "Museum entrance glazing",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1164,
+    "vertices": 2264,
+    "materials": 5,
+    "bytes": 98700,
+    "sha256": "sha256:1637d2fdf84a0226283a3e38ee620ce8f2a3aad7a14f08f4bc30b9705524a524"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "id": "yunnan_provincial_museum",
+  "assetId": "molen.worldgen.structure.yunnan_provincial_museum",
+  "title": "Yunnan Provincial Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 102.7522,
+    "latitude": 24.95224
+  },
+  "visualBrief": "Pale terracotta and ochre blocks face deep angled canyon entrances in the bold square plan of Kunming's modern provincial museum.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces an approximate public approach along the illuminated recess. Confirm walls, quarter axes and grade around the site."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 34.2,
+    "publicStoreys": 5
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.archdaily.com/769671/yunnan-museum-rocco-design-architects",
+    "https://www.building.com.hk/forum/2014hkia.pdf#page=3",
+    "https://www.tbkmetal.com/wp-content/uploads/2025/06/Facade-Cladding-System-Ver.-20250602.pdf#page=63",
+    "https://mapcarta.com/W631619836",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      102.7522,
+      24.95224
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/631619836",
+    "sourceDocument": "site-reference.json",
+    "note": "Named new museum building is separate from the neighboring circular Yunnan Grand Theatre, traditional landmarks and old city museum site."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wk/wk3/yunnan_provincial_museum/models/yunnan-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_perforated_square",
+            "roughness": 0.78
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "terracotta-canyons",
+      "position": [
+        119,
+        49,
+        154
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "recessed-entry",
+      "position": [
+        40,
+        12,
+        81
+      ],
+      "lookAt": [
+        0,
+        17,
+        25
+      ],
+      "fov": 54
+    },
+    {
+      "name": "roof-massings",
+      "position": [
+        -106,
+        101,
+        -117
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    104,
+    34.20000076293945,
+    107
+  ],
+  "actualBounds": {
+    "min": [
+      -52,
+      0,
+      -52
+    ],
+    "max": [
+      52,
+      34.20000076293945,
+      55
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5806,
+    "vertices": 16452,
+    "materials": 6,
+    "bytes": 665632,
+    "sha256": "sha256:b2d7b2daad35f2bcc625cd847272f54a7c28d86771a25cfe06d70be5fdde25b5"
+  }
+}

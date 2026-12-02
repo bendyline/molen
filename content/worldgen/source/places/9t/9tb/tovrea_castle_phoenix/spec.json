@@ -1,0 +1,254 @@
+{
+  "id": "tovrea_castle_phoenix",
+  "assetId": "molen.worldgen.structure.tovrea_castle_phoenix",
+  "title": "Tovrea Castle at Carraro Heights",
+  "category": "historic desert villa",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -111.97173,
+    "latitude": 33.44816
+  },
+  "visualBrief": "Stacked cream stucco octagons step into crenellated roof decks and a striped cupola above the northern terrazzo entry.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is the north entry toward Van Buren Street.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "basementExcavationFeet": [
+      60,
+      40
+    ],
+    "terracedLevels": 4,
+    "flagpoleMeters": 2.4384,
+    "constructionYears": [
+      1928,
+      1930
+    ],
+    "periodOfVisibleRestoration": [
+      2009,
+      2012
+    ],
+    "modeledGroundFloorWidthDepthMeters": [
+      17.1,
+      11.5
+    ],
+    "architect": "Alessio Carraro with H.D. Frankfurt"
+  },
+  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "referencePages": [
+    "https://npgallery.nps.gov/GetAsset/dc2f0b66-5a31-4573-9a01-8026dcd3a8ec#page=7",
+    "https://npgallery.nps.gov/GetAsset/dc2f0b66-5a31-4573-9a01-8026dcd3a8ec#page=9",
+    "https://sah-archipedia.org/buildings/AZ-01-013-0020",
+    "https://commons.wikimedia.org/wiki/File:2021_Tovrea_Castle_at_Carraro_Heights_from_north.jpg",
+    "https://www.phoenix.gov/content/dam/phoenix/pddsite/documents/hp/pdd_hp_pdf_00118.pdf#page=11",
+    "https://mapcarta.com/W136668541",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -111.97173,
+      33.44816
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        -111.97173,
+        33.448224
+      ],
+      "modelHeight": 0,
+      "basis": "Proposed north concrete terrace contact near the terrazzo stair. Derived from the named building center and archival entry orientation. Native knoll grade remains to be sampled."
+    },
+    "source": "https://mapcarta.com/W136668541",
+    "sourceDocument": "site-reference.json",
+    "note": "Named building polygon W136668541. Separate historic park polygon W136668545. The NPS register describes the rock knoll, terracing and the multilevel building."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9t/9tb/tovrea_castle_phoenix/models/terraced-octagons.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "stucco": {
+            "graph": "stucco",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stucco",
+            "slot": "trim",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "grade": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "terrace": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "joinery": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.72,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.53,
+            "metallic": 0.15
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.41,
+            "metallic": 0.1
+          },
+          "flag": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.76,
+            "metallic": 0,
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "The modeled castle and its immediate terrace are exterior only. Historic excavation dimensions guide the first-floor scale. Deck proportions and individual openings are interpreted from section, plan and photographs. The cactus garden, cellar tunnels, extensive hillside and public approach require separate site evidence."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        18,
+        13,
+        24
+      ],
+      "lookAt": [
+        0,
+        6.5,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        3.4,
+        25
+      ],
+      "lookAt": [
+        0,
+        6.5,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -22,
+        13,
+        -22
+      ],
+      "lookAt": [
+        0,
+        6.5,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        9,
+        32,
+        15
+      ],
+      "lookAt": [
+        0,
+        6.5,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    20.920000076293945,
+    14.838399887084961,
+    16.059999465942383
+  ],
+  "actualBounds": {
+    "min": [
+      -10.460000038146973,
+      0,
+      -8.029999732971191
+    ],
+    "max": [
+      10.460000038146973,
+      14.838399887084961,
+      8.029999732971191
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4396,
+    "vertices": 8704,
+    "materials": 8,
+    "bytes": 370616,
+    "sha256": "sha256:e04c3f0beb52838cdca5cf09ee3ef1b9b831a483c4deb90b8c7e510bd596f90a"
+  }
+}

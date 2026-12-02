@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.du_fu_river_pavilion",
+  "kind": "static-structure",
+  "title": "Du Fu River Pavilion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.du_fu_river_pavilion",
+        "output": "assets/places/wt/wt0/du_fu_river_pavilion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7abe9a238e1240c07d95822d4a12c588fe7268caaa62df624e05ae1bdaf08916"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/du-fu-river-pavilion.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

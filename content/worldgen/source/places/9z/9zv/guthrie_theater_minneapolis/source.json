@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guthrie_theater_minneapolis",
+  "kind": "static-structure",
+  "title": "Guthrie Theater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guthrie_theater_minneapolis",
+        "output": "assets/places/9z/9zv/guthrie_theater_minneapolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1bf691526257112f5cff429e8a42f639c925c4a863d9742b130d2d35b91b2b34"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/guthrie-theater-minneapolis.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

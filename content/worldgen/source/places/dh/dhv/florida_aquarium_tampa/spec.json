@@ -1,0 +1,238 @@
+{
+  "id": "florida_aquarium_tampa",
+  "assetId": "molen.worldgen.structure.florida_aquarium_tampa",
+  "title": "The Florida Aquarium",
+  "category": "aquarium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -82.44486,
+    "latitude": 27.94404
+  },
+  "visualBrief": "White waterfront aquarium volume. Tall segmented, shell-like glazed habitat dome. Purple entry mass and red steel columns.",
+  "size": [
+    126.04999923706055,
+    24.93098494410515,
+    95
+  ],
+  "actualBounds": {
+    "min": [
+      -62.5,
+      -0.47999998927116394,
+      -47.5
+    ],
+    "max": [
+      63.54999923706055,
+      24.450984954833984,
+      47.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal main approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The builder gives an 80 foot shell-shaped glass roof. Architectural Record documents 1,100 exterior panes and the daylighted habitat."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.turnerconstruction.com/projects/the-florida-aquarium",
+    "https://www.usmodernist.org/AR/AR-1995-06.pdf#page=44",
+    "https://mapcarta.com/26229634",
+    "https://whc.unesco.org/en/statesparties/US"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -82.44486,
+      27.94404
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/26229634",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named main aquarium shell W1043784499. Current photographed aquarium exterior is modeled, with future expansion absent. Exact curve axes and grade need native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Unmeasured offsets and details are taken from photographs. Fine inscriptions, interiors, and neighboring structures are outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach-and-silhouette",
+      "position": [
+        104.5,
+        21.45792,
+        170.5
+      ],
+      "lookAt": [
+        0,
+        11.70432,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "entrance-and-facade",
+      "position": [
+        -48.4,
+        13.411200000000001,
+        95.7
+      ],
+      "lookAt": [
+        0,
+        10.972800000000001,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "side-and-rear",
+      "position": [
+        -129.79999999999998,
+        30.23616,
+        -181.5
+      ],
+      "lookAt": [
+        0,
+        11.460479999999999,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dh/dhv/florida_aquarium_tampa/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.73
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#7a9da0",
+        "name": "Segmented aquarium roof glazing",
+        "roughness": 0.49
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#7a9da0",
+            "name": "Segmented aquarium roof glazing",
+            "roughness": 0.49
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#7a9da0",
+            "name": "Segmented aquarium roof glazing",
+            "roughness": 0.49
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4728,
+    "vertices": 11352,
+    "materials": 5,
+    "bytes": 468632,
+    "sha256": "sha256:03cadaadcefb7f2a627997e4ceabbbdca2182c0636d4987b6ea337344afac44c"
+  }
+}

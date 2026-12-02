@@ -1,0 +1,200 @@
+{
+  "id": "sabhyata_dwar_patna",
+  "assetId": "molen.worldgen.structure.sabhyata_dwar_patna",
+  "title": "Sabhyata Dwar",
+  "category": "monumental gateway",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 85.143886,
+    "latitude": 25.621935
+  },
+  "visualBrief": "Tall ivory and red sandstone civic gateway. Open central arch with flanking passages. Broad steps, round heraldic motifs and a stupa-like lion crown.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the landward facade with a provisional south-southeast yaw.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 32,
+    "inaugurated": 2018
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://bsdma.bihar.gov.in/en/monument/Sabhyata-Dwar",
+    "https://en.wikipedia.org/wiki/Sabhyata_Dwar",
+    "https://whc.unesco.org/en/statesparties/IN",
+    "https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/menus/Tourist_Destinationmenu.pdf#page=6",
+    "https://commons.wikimedia.org/wiki/File:Sabhyata_Dwar_,patna.jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      85.143886,
+      25.621935
+    ],
+    "heading": 0.4886921905584123,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://en.wikipedia.org/wiki/Sabhyata_Dwar",
+    "terrainReference": {
+      "anchor": [
+        85.143886,
+        25.621935
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "The published structure coordinate identifies the gate inside the larger convention precinct. A southeast frontal photo confirms the general landward view; the exact yaw and outer stair limits need survey."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tus/sabhyata_dwar_patna/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "ashlar": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "sandstone": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "crown": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.58,
+            "metallic": 0.26
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Opening geometry follows official front photography. Capital sculpture and inscriptions are represented by simplified architectural massing; the plaza and grounds are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        29,
+        33,
+        55
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        10,
+        54
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -32,
+        28,
+        -48
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        9,
+        76,
+        7
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    30.799999237060547,
+    32,
+    21.600000381469727
+  ],
+  "actualBounds": {
+    "min": [
+      -15.399999618530273,
+      0,
+      -10.800000190734863
+    ],
+    "max": [
+      15.399999618530273,
+      32,
+      10.800000190734863
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1776,
+    "vertices": 3540,
+    "materials": 4,
+    "bytes": 151616,
+    "sha256": "sha256:32171ca7afd60e3bcc703c97cbc7eedf8ecd2245cc8f9963c81185ae1770f73a"
+  }
+}

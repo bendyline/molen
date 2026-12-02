@@ -1,0 +1,228 @@
+{
+  "id": "senhor_do_bonfim_basilica_salvador",
+  "assetId": "molen.worldgen.structure.senhor_do_bonfim_basilica_salvador",
+  "title": "Basílica do Senhor do Bonfim",
+  "category": "basilica",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -38.5081217,
+    "latitude": -12.9237536
+  },
+  "visualBrief": "White tiled church frontage with twin bell towers. Curved central pediment, stone trim and broad steps. Arcaded pilgrimage galleries beneath a red tile nave roof.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the southwest tiled frontage toward Largo do Bonfim.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "mappedWidthMeters": 26.32393999254591,
+    "mappedLengthMeters": 42.13761316775584,
+    "osmWay": 116714419
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://hpip.org/pt/Heritage/Details/1148",
+    "https://www.openstreetmap.org/way/116714419",
+    "https://whc.unesco.org/en/list/309/maps/",
+    "https://commons.wikimedia.org/wiki/File:Igreja_de_Nosso_Senhor_do_Bonfim_Salvador_2021-7341.jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -38.5081217,
+      -12.9237536
+    ],
+    "heading": -0.6271252437293255,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/way/116714419",
+    "terrainReference": {
+      "anchor": [
+        -38.5081217,
+        -12.9237536
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "The four nodes of mapped church W116714419 set the 26.32 m × 42.14 m envelope. The southwest short edge faces the documented square and the geotagged front photograph."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7j/7js/senhor_do_bonfim_basilica_salvador/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "clay_fired",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "footing": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.72,
+            "metallic": 0.1
+          },
+          "tile": {
+            "graph": "tile_glazed",
+            "slot": "wall",
+            "roughness": 0.66,
+            "metallic": 0
+          },
+          "inset": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "The mapped footprint is used for the church body. Heights and the frontage stair run are interpreted from exterior photography. The pilgrims’ houses and fence outside the church footprint are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        43,
+        27,
+        55
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        8,
+        51
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -38,
+        25,
+        -46
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        8,
+        85,
+        5
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    26.5,
+    23.260000228881836,
+    46.07000160217285
+  ],
+  "actualBounds": {
+    "min": [
+      -13.25,
+      0,
+      -21.040000915527344
+    ],
+    "max": [
+      13.25,
+      23.260000228881836,
+      25.030000686645508
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1544,
+    "vertices": 3252,
+    "materials": 7,
+    "bytes": 139736,
+    "sha256": "sha256:edbdb9954cb190b05273866bcb3075b6570f69516d6a957bb640a56fb850b99f"
+  }
+}

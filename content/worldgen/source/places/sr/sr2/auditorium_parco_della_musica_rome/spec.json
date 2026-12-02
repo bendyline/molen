@@ -1,0 +1,179 @@
+{
+  "id": "auditorium_parco_della_musica_rome",
+  "assetId": "molen.worldgen.structure.auditorium_parco_della_musica_rome",
+  "title": "Auditorium Parco della Musica Ennio Morricone",
+  "category": "concert hall complex",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.474557,
+    "latitude": 41.929075
+  },
+  "sourceFacts": {
+    "completed": 2002,
+    "indoorConcertHalls": 3,
+    "separateOutdoorCavea": true
+  },
+  "visualBrief": "Three independent concert halls with softly curved dark roofs. Terracotta-colored hall bases around a fan-shaped cavea. Low connecting terraces beside the outdoor stage.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The draft positive local Z faces the public cavea opening and the approach from Viale Pietro de Coubertin to the south.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://fondazionerenzopiano.org/en/project/auditorium-parco-della-musica/",
+    "https://www.fondazionerenzopiano.org/en/project/auditorium-parco-della-musica/drawing-189.pdf#page=1",
+    "https://atlantearchitetturacontemporanea.cultura.gov.it/en/auditorium-parco-della-musica/",
+    "https://turismoroma.it/en/node/3264",
+    "https://whc.unesco.org/en/list/091/maps/",
+    "https://en.wikipedia.org/wiki/Auditorium_Parco_della_Musica",
+    "https://whc.unesco.org/en/list/091/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The authored hall proportions and arrangement follow published roof plans. The draft anchor still needs alignment of all three mapped building footprints."
+  ],
+  "qaCameras": [
+    {
+      "name": "three halls and open cavea",
+      "position": [
+        182,
+        153,
+        201
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "three lead roofs and rear terrace",
+      "position": [
+        -144,
+        101,
+        -163
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "cavea and public entry",
+      "position": [
+        51,
+        24,
+        117
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sr/sr2/auditorium_parco_della_musica_rome/models/parco-della-musica.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "pale": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "lead": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.71,
+            "metallic": 0.12
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue-green entrance glazing",
+            "slot": "window",
+            "roughness": 0.43,
+            "metallic": 0.07
+          },
+          "green": {
+            "localRef": "palette:#ffffff",
+            "name": "roof garden surface",
+            "slot": "roof",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "step": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    201.98365783691406,
+    32.085662841796875,
+    149.2337875366211
+  ],
+  "actualBounds": {
+    "min": [
+      -107.76634216308594,
+      0,
+      -91.7337875366211
+    ],
+    "max": [
+      94.21731567382812,
+      32.085662841796875,
+      57.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9112,
+    "vertices": 17788,
+    "materials": 6,
+    "bytes": 753348,
+    "sha256": "sha256:f752d6bdc7eaac18b6a239b3b504f995a79ecf8e96589a57f04b8eb220a855f1"
+  }
+}

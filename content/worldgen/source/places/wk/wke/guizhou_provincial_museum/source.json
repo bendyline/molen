@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guizhou_provincial_museum",
+  "kind": "static-structure",
+  "title": "Guizhou Provincial Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guizhou_provincial_museum",
+        "output": "assets/places/wk/wke/guizhou_provincial_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3092f3810ecc7ddc0bc4703d5317b421361f5e2efb05db34a9888838e15c5432"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/guizhou-provincial-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

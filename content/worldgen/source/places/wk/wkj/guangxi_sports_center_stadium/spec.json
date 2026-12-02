@@ -1,0 +1,182 @@
+{
+  "id": "guangxi_sports_center_stadium",
+  "assetId": "molen.worldgen.structure.guangxi_sports_center_stadium",
+  "title": "Guangxi Sports Center Stadium",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 108.38953,
+    "latitude": 22.76299
+  },
+  "visualBrief": "A large athletics bowl with a continuous sweeping light roof and layered exterior ring around the running track.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z follows the nominal south end of the draft bowl. Verify the signed gates and nearby approach grades."
+  },
+  "sourceFacts": {
+    "isAthleticsStadium": true
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.gxhl.com/themes/pc/default/upload/Hualan-Group.pdf#page=5",
+    "https://en.wikipedia.org/wiki/Guangxi_Sports_Centre_Stadium",
+    "https://mapcarta.com/W632631565",
+    "https://mapcarta.com/W632631565",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      108.38953,
+      22.76299
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/632631565",
+    "sourceDocument": "site-reference.json",
+    "note": "Named main stadium OSM way inside the larger Guangxi Sports Center. Independent hall venues, external practice pitches and separate Guangxi Zhuang Autonomous Region Stadium are outside scope."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wk/wkj/guangxi_sports_center_stadium/models/guangxi-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.17
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78,
+            "metallic": 0.09
+          },
+          "tiers": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "sport": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "open-bowl",
+      "position": [
+        180,
+        130,
+        220
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "perimeter-roof",
+      "position": [
+        87,
+        17,
+        139
+      ],
+      "lookAt": [
+        0,
+        21,
+        9
+      ],
+      "fov": 54
+    },
+    {
+      "name": "oval-roof-and-track",
+      "position": [
+        -151,
+        168,
+        -185
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    281.5199890136719,
+    37.305641174316406,
+    310.0799865722656
+  ],
+  "actualBounds": {
+    "min": [
+      -140.75999450683594,
+      0,
+      -155.0399932861328
+    ],
+    "max": [
+      140.75999450683594,
+      37.305641174316406,
+      155.0399932861328
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8376,
+    "vertices": 18756,
+    "materials": 5,
+    "bytes": 779016,
+    "sha256": "sha256:a4476dc3ce3c336b5e1b29c85b8f9dc5ea87fffd65f544b532ae2ad20d2d356f"
+  }
+}

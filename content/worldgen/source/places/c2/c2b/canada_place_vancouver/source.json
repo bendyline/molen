@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.canada_place_vancouver",
+  "kind": "static-structure",
+  "title": "Canada Place",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.canada_place_vancouver",
+        "output": "assets/places/c2/c2b/canada_place_vancouver/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:06ddc768caea925e5f8b2900bc4535bf242d8bbc4c77fc71cbb4ba36790e2af8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/canada-place-vancouver.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

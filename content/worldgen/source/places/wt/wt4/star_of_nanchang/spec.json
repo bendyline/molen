@@ -1,0 +1,187 @@
+{
+  "id": "star_of_nanchang",
+  "assetId": "molen.worldgen.structure.star_of_nanchang",
+  "title": "Star of Nanchang",
+  "category": "observation wheel",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 115.84565,
+    "latitude": 28.65944
+  },
+  "visualBrief": "A white landmark Ferris wheel with sixty enclosed gondolas, radial steel bracing, A-frame legs and a compact public loading base.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "The wheel is in the local XY plane. Confirm the wheel bearing relative to the Gan River bank and the loading apron terrain."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 160,
+    "wheelDiameterMeters": 153,
+    "gondolas": 60,
+    "opened": 2006
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://hgt.nc.gov.cn/hgtqrmzf/hgtfm/202604/64b0ce1e49bd44f4afb01588d607af48.shtml",
+    "https://commons.wikimedia.org/wiki/Category:Star_of_Nanchang",
+    "https://mapcarta.com/W1154196338",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      115.84565,
+      28.65944
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1154196338",
+    "sourceDocument": "site-reference.json",
+    "note": "Named OSM wheel feature matches the government description of the 160 m Star of Nanchang on the Gan River west bank."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wt4/star_of_nanchang/models/star-of-nanchang.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "structure": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "rim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "cabin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "shade": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "wheel-and-riverfront-legs",
+      "position": [
+        108,
+        87,
+        215
+      ],
+      "lookAt": [
+        0,
+        77,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "loading-platform",
+      "position": [
+        38,
+        9,
+        55
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "spokes-and-gondolas",
+      "position": [
+        -85,
+        143,
+        186
+      ],
+      "lookAt": [
+        0,
+        101,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    153,
+    160,
+    46
+  ],
+  "actualBounds": {
+    "min": [
+      -76.5,
+      0,
+      -24
+    ],
+    "max": [
+      76.5,
+      160,
+      22
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 11212,
+    "vertices": 21888,
+    "materials": 5,
+    "bytes": 925708,
+    "sha256": "sha256:f9bd7b452c4502de66478e22061b86d385d4dcea152b8a62652079385b16945f"
+  }
+}

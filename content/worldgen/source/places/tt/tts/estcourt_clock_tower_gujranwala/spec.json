@@ -1,0 +1,202 @@
+{
+  "id": "estcourt_clock_tower_gujranwala",
+  "assetId": "molen.worldgen.structure.estcourt_clock_tower_gujranwala",
+  "title": "Estcourt Clock Tower",
+  "category": "clock tower",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 74.180309,
+    "latitude": 32.1587
+  },
+  "visualBrief": "A narrow red-brick clock tower with a tall dark base, four circular pale dials, stacked white mouldings, and a small finial.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The named tower point locates the four-faced shaft. Relative placement in the intersection is a draft. Local Z is an illustrative face until surveyed."
+  },
+  "sourceFacts": {
+    "constructionEra": "Early twentieth century",
+    "clockFaces": 4
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://jrap.neduet.edu.pk/arch-journal/JRAP_2013%28FirstIssue%29/JRAP-2013%28FirstIssue%29.pdf#page=32",
+    "https://en.wikipedia.org/wiki/Clock_Tower%2C_Gujranwala",
+    "https://www.dawn.com/news/1991446/gujranwala-clock-tower-being-revamped",
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower_and_Temple_view2.jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      74.180309,
+      32.1587
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Clock_Tower%2C_Gujranwala",
+    "sourceDocument": "site-reference.json",
+    "note": "The named tower point locates the four-faced shaft. Relative placement in the intersection is a draft. Local Z is an illustrative face until surveyed. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tts/estcourt_clock_tower_gujranwala/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "graph": "brick_longformat",
+        "slot": "wall",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "plaster": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "iron": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.74,
+        "metallic": 0.15
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.74,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        16,
+        15,
+        22
+      ],
+      "lookAt": [
+        0,
+        8.8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -15,
+        15,
+        -20
+      ],
+      "lookAt": [
+        0,
+        8.8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        8.8,
+        7.6,
+        13
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    4.099999904632568,
+    18.540000915527344,
+    4.099999904632568
+  ],
+  "actualBounds": {
+    "min": [
+      -2.049999952316284,
+      0,
+      -2.049999952316284
+    ],
+    "max": [
+      2.049999952316284,
+      18.540000915527344,
+      2.049999952316284
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1024,
+    "vertices": 1736,
+    "materials": 4,
+    "bytes": 77668,
+    "sha256": "sha256:0481231b95b8a25037f916fdb2c68accdf81ffc1489a2ce57e35c33da29538e5"
+  }
+}

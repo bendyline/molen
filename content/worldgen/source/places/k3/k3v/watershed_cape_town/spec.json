@@ -1,0 +1,241 @@
+{
+  "id": "watershed_cape_town",
+  "assetId": "molen.worldgen.structure.watershed_cape_town",
+  "title": "Watershed, V&A Waterfront",
+  "category": "market hall",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.41848,
+    "latitude": -33.90703
+  },
+  "visualBrief": "Reused waterfront industrial shed · Open pedestrian street through the hall · 50 m by 50 m mezzanine suspended from the former workshop gantry structure",
+  "size": [
+    52.6452579498291,
+    17.572293043136597,
+    103.18999862670898
+  ],
+  "actualBounds": {
+    "min": [
+      -26.32555389404297,
+      -1.0499999523162842,
+      -51.59000015258789
+    ],
+    "max": [
+      26.319704055786133,
+      16.522293090820312,
+      51.599998474121094
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal southwest toward the Two Oceans Aquarium",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The architect documents a pedestrian street through the former dry-dock electrical repair shed, with a 50 m × 50 m floor supported from old crane structure. The owner confirms 2014 opening and its position next to the Aquarium.",
+    "A technical supplier identifies an industrial steel-truss roof and a 45 m × 45 m office fit-out within the mezzanine."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.wolffarchitects.co.za/projects/all/watershed/",
+    "https://www.waterfront.co.za/articles/discover-cape-towns-powerful-design-story-at-the-watershed",
+    "https://metalwindows.co.za/workshop-17-v-a-waterfront/",
+    "https://mapcarta.com/W39086350",
+    "https://whc.unesco.org/en/list/916/maps/",
+    "https://whc.unesco.org/en/list/1007/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      18.41848,
+      -33.90703
+    ],
+    "heading": -0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W39086350",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named Watershed way and operator identity agree. The published plans and nearby Aquarium sign a nominal southwest pedestrian portal. Actual field orientation, edge heights, and dock overlap remain subject to measurement."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior plan and roof ridge heights are visual estimates. Lower and upper decks preserve a continuous pedestrian opening. Individual tenant partitions, market stock, and dock infrastructure are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "aquarium-portal-and-ridges",
+      "position": [
+        104,
+        60,
+        116
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "walk-through-and-truss",
+      "position": [
+        -4,
+        8,
+        85
+      ],
+      "lookAt": [
+        1,
+        8,
+        12
+      ],
+      "fov": 46
+    },
+    {
+      "name": "dry-dock-side",
+      "position": [
+        -101,
+        53,
+        -109
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/k3/k3v/watershed_cape_town/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.65
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.64
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#77989d",
+        "roughness": 0.52,
+        "name": "Pale translucent end gables"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.65
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#77989d",
+            "roughness": 0.52,
+            "name": "Pale translucent end gables"
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.65
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#77989d",
+            "roughness": 0.52,
+            "name": "Pale translucent end gables"
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3184,
+    "vertices": 6364,
+    "materials": 5,
+    "bytes": 270592,
+    "sha256": "sha256:074e472f7e6e38dce6117d31eac900a15e7134f06a1f40f5d5dae184689f7f5a"
+  }
+}

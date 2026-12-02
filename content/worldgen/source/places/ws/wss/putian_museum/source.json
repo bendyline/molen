@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.putian_museum",
+  "kind": "static-structure",
+  "title": "Putian Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.putian_museum",
+        "output": "assets/places/ws/wss/putian_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8411ede3fbb6de688071def2c3a158da66779186138e5d39f5f5a59d4b86c6aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/putian-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

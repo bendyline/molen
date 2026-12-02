@@ -1,0 +1,221 @@
+{
+  "id": "bmich_conference_hall_colombo",
+  "assetId": "molen.worldgen.structure.bmich_conference_hall_colombo",
+  "title": "Bandaranaike Memorial International Conference Hall",
+  "category": "conference hall",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 79.87282,
+    "latitude": 6.90176
+  },
+  "visualBrief": "An octagonal hall with an imposing marble colonnade, gold capitals, shaded glass and a shallow roof cantilevered above ceremonial stairs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The authored local +Z is the ceremonial stair towards the Bauddhaloka Mawatha approach to the north. The signed angle remains provisional.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 28,
+    "perimeterColumns": 40,
+    "columnsPerSide": 5,
+    "mainAuditoriumSeats": 1500,
+    "completed": 1973,
+    "architect": "Dai Nianci and the Sino-Sri Lankan design and construction team"
+  },
+  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "referencePages": [
+    "https://www.bmich.lk/our-story/",
+    "https://scholars.cityu.edu.hk/files/81258563/147_1759_2_PB.pdf#page=7",
+    "https://www.bmich.com/our-history/",
+    "https://mapcarta.com/W198138267",
+    "https://whc.unesco.org/en/statesparties/lk"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      79.87282,
+      6.90176
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        79.87282,
+        6.90176
+      ],
+      "modelHeight": 0,
+      "basis": "Use the named structure point as the trial terrain sample. Detailed perimeter ground contact and physical threshold elevations remain pending."
+    },
+    "source": "https://mapcarta.com/W198138267",
+    "sourceDocument": "site-reference.json",
+    "note": "Named building way W198138267 centers the original hall. Sources distinguish the octagon from the attached lower offices and later exhibition buildings. Surveyed exterior ring and signed approach angle remain pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tc/tc0/bmich_conference_hall_colombo/models/marble-octagon.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "marble": {
+            "graph": "stone_marble",
+            "slot": "wall",
+            "roughness": 0.7,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.73,
+            "metallic": 0.24
+          },
+          "fascia": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.2
+          },
+          "brass": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.39
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.19
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "The historic main conference octagon and steps are included. The low attached conference wings, water court and later exhibition centre are separate. Current roof diameter and exact footprint need verified surveyed comparison."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        71,
+        39,
+        105
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "street-front",
+      "position": [
+        2,
+        6,
+        105
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -111,
+        53,
+        -95
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        32,
+        126,
+        38
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    80.96256256103516,
+    28.022732090204954,
+    85.83132934570312
+  ],
+  "actualBounds": {
+    "min": [
+      -40.48128128051758,
+      -0.022732090204954147,
+      -40.48128128051758
+    ],
+    "max": [
+      40.48128128051758,
+      28,
+      45.35004806518555
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 11420,
+    "vertices": 21992,
+    "materials": 6,
+    "bytes": 932532,
+    "sha256": "sha256:efb151c30157573fc8b530f0be1b30a51e1889b03cff6cdf864db08d54e8131e"
+  }
+}

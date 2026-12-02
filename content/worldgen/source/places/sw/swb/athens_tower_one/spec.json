@@ -1,0 +1,181 @@
+{
+  "id": "athens_tower_one",
+  "assetId": "molen.worldgen.structure.athens_tower_one",
+  "title": "Athens Tower 1",
+  "category": "office tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.7608,
+    "latitude": 37.98461
+  },
+  "visualBrief": "A narrow International Style office tower with fine aluminum mullions, warm gray horizontal spandrels and a recessed marble-column base.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the principal visible arrival elevation. Confirm WGS84 bearing, mapped footprint and terrain before activation."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 103,
+    "floors": 28
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/athens-tower-1/5033",
+    "https://vikelas.gr/work/tower-of-athens",
+    "https://architect-atlas.com/buildings/athens-tower-athens/",
+    "https://mapcarta.com/W1430053643",
+    "https://whc.unesco.org/en/list/404/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      23.7608,
+      37.98461
+    ],
+    "heading": 0.32,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1430053643",
+    "sourceDocument": "site-reference.json",
+    "note": "Named commercial building in Ampelokipoi. This is the principal 28-floor tower and its immediate base. The separately mapped lower tower remains outside the asset."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sw/swb/athens_tower_one/models/athens-tower-one.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "tower-and-marble-arrival",
+      "position": [
+        82,
+        78,
+        104
+      ],
+      "lookAt": [
+        0,
+        48,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "glass-grid-and-entry",
+      "position": [
+        58,
+        18,
+        61
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "tower-crown",
+      "position": [
+        -82,
+        95,
+        -99
+      ],
+      "lookAt": [
+        0,
+        53,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    44,
+    103,
+    40
+  ],
+  "actualBounds": {
+    "min": [
+      -22,
+      0,
+      -20
+    ],
+    "max": [
+      22,
+      103,
+      20
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3412,
+    "vertices": 6824,
+    "materials": 5,
+    "bytes": 289780,
+    "sha256": "sha256:ba6b13d42f7359a2f333574f84ea61a561d2dc91ba8e64ea39b036aa2e4cafc7"
+  }
+}

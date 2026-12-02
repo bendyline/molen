@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jiangxi_provincial_art_museum",
+  "kind": "static-structure",
+  "title": "Jiangxi Provincial Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jiangxi_provincial_art_museum",
+        "output": "assets/places/wt/wt4/jiangxi_provincial_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1538cf6e7acbe901342a79563657754f3c37b27f6096704ce71bfbe6329dae4b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/jiangxi-art-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

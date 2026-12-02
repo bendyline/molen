@@ -1,0 +1,218 @@
+{
+  "id": "bihar_museum_patna",
+  "assetId": "molen.worldgen.structure.bihar_museum_patna",
+  "title": "Bihar Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 85.121,
+    "latitude": 25.6081
+  },
+  "visualBrief": "Low weathering-steel gallery volumes divided by courtyards. Angled cantilevered metal canopy above the entry court. Pale masonry and continuous shaded connectors.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the modeled road-side courtyard and canopy, provisionally north.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "architects": "Maki and Associates and Opolis",
+    "publishedRoofAreaSquareMeters": 19716,
+    "publishedSiteAreaSquareMeters": 53480
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://www.archdaily.com/889978/the-bihar-museum-maki-and-associates-plus-opolis",
+    "https://patnadivision.bih.nic.in/places-centres/bihar-museum/",
+    "https://whc.unesco.org/en/statesparties/IN",
+    "https://architecture-history.org/architects/architects/MAKI/OBJECTS/2017%2C%20The%20Bihar%20Museum%2C%20Patna%2C%20Bihar%2C%20India.html",
+    "https://www.incredibleindia.gov.in/en/bihar/patna/bihar-museum"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      85.121,
+      25.6081
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://patnadivision.bih.nic.in/places-centres/bihar-museum/",
+    "terrainReference": {
+      "anchor": [
+        85.121,
+        25.6081
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "The Patna Division directory links its venue pin at 25.6081 N, 85.1210 E. It locates the facility. Exact occupied footprint, front threshold and yaw remain provisional."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tus/bihar_museum_patna/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "weathering": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0.21
+          },
+          "terracotta": {
+            "graph": "clay_fired",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "paving": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.78,
+            "metallic": 0.16
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.43,
+            "metallic": 0.11
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "The exterior follows the documented low campus of gallery volumes and open courtyards. Module dimensions and the relationship to the published venue pin are approximate. Urban terrain and interiors are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        130,
+        65,
+        149
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-front",
+      "position": [
+        5,
+        14,
+        135
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -139,
+        58,
+        -133
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        20,
+        280,
+        26
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    168.75999450683594,
+    17.309999465942383,
+    147.38000106811523
+  ],
+  "actualBounds": {
+    "min": [
+      -84.37999725341797,
+      0,
+      -63.380001068115234
+    ],
+    "max": [
+      84.37999725341797,
+      17.309999465942383,
+      84
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5220,
+    "vertices": 10444,
+    "materials": 6,
+    "bytes": 442320,
+    "sha256": "sha256:cc87501345693854ce93a0f24a933a154855ab9cb65d85983aa41b19cb0ce0fe"
+  }
+}

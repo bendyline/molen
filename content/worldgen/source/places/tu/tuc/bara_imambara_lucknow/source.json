@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bara_imambara_lucknow",
+  "kind": "static-structure",
+  "title": "Bara Imambara",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bara_imambara_lucknow",
+        "output": "assets/places/tu/tuc/bara_imambara_lucknow/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:040ff1a5eab1aec6a15518eff0c956ef3b8a9eb7cefa8606280853ec59ff3102"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/bara-imambara.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bharat_kala_bhavan_varanasi",
+  "kind": "static-structure",
+  "title": "Bharat Kala Bhavan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bharat_kala_bhavan_varanasi",
+        "output": "assets/places/tu/tu7/bharat_kala_bhavan_varanasi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f3fa17f72a9b84069df6ea1dabb86f79d5299dceeaa0ea58c7f40b6d4a0a17cf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

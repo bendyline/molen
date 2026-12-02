@@ -1,0 +1,216 @@
+{
+  "id": "la_nouvelle_liberte_douala",
+  "assetId": "molen.worldgen.structure.la_nouvelle_liberte_douala",
+  "title": "La Nouvelle Liberté",
+  "category": "monument",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.70685,
+    "latitude": 4.0642
+  },
+  "visualBrief": "Twelve-meter recycled metal figure on a pedestal · Raised left arm lifting a globe · Right arm bent with hand near the hip",
+  "size": [
+    3.6600000858306885,
+    12.519999980926514,
+    2.8165502548217773
+  ],
+  "actualBounds": {
+    "min": [
+      -1.8300000429153442,
+      -0.5199999809265137,
+      -1.4082751274108887
+    ],
+    "max": [
+      1.8300000429153442,
+      12,
+      1.4082751274108887
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal front of the figure",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Doual’art identifies the twelve-meter recycled-metal work by Joseph Francis Sumégné, first installed in 1996 and formally inaugurated in 2007.",
+    "Published scholarly reference describes the raised left arm with globe, bent right arm and weight carried by the right foot."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://doualart.org/portfolio/la-nouvelle-liberte-de-sumegne/",
+    "https://www.explore-vc.org/en/objects/sumegne-nouvelle-liberte.html",
+    "https://mapcarta.com/N2061315571",
+    "https://whc.unesco.org/en/statesparties/cm/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      9.70685,
+      4.0642
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N2061315571",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The location is the monument node on Rond-Point Deïdo. Determine actual facing and original plinth grade before activation."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The outer pose is stylized, with original illustrative metal plates rather than replica found components. Exact plinth cross-section and monument azimuth remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "figure-and-raised-globe",
+      "position": [
+        12,
+        11.4,
+        17
+      ],
+      "lookAt": [
+        0,
+        5.4,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "scrap-metal-construction",
+      "position": [
+        6,
+        7.2,
+        10
+      ],
+      "lookAt": [
+        0,
+        6.8,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "asymmetric-rear-view",
+      "position": [
+        -14,
+        10,
+        -15
+      ],
+      "lookAt": [
+        0,
+        5.8,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s0/s0w/la_nouvelle_liberte_douala/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "steel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.71
+      },
+      "panels": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "globe": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "panels": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "globe": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "panels": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "globe": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2206,
+    "vertices": 4468,
+    "materials": 3,
+    "bytes": 189748,
+    "sha256": "sha256:ac9399866a4ca65e41230ef497aaf6d3e62b42fa85176ca767db00c642f1c030"
+  }
+}

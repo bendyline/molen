@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.scitech_al_khobar",
+  "kind": "static-structure",
+  "title": "Sultan Bin Abdulaziz Science and Technology Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.scitech_al_khobar",
+        "output": "assets/places/th/the/scitech_al_khobar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7fda893c09f94ce7d220dc03905e8ca0ffda35b835875528bc3286d4e9ee60ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sheranwala_bagh_baradari_gujranwala",
+  "kind": "static-structure",
+  "title": "Sheranwala Bagh Baradari",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sheranwala_bagh_baradari_gujranwala",
+        "output": "assets/places/tt/tts/sheranwala_bagh_baradari_gujranwala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ec1d16ada1bf44b79e5e15c6978940b9bf192bfdf19b5660037d425e003217a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

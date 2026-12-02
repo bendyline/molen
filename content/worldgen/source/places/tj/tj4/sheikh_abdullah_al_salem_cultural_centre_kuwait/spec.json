@@ -1,0 +1,216 @@
+{
+  "id": "sheikh_abdullah_al_salem_cultural_centre_kuwait",
+  "assetId": "molen.worldgen.structure.sheikh_abdullah_al_salem_cultural_centre_kuwait",
+  "title": "Sheikh Abdullah Al Salem Cultural Centre",
+  "category": "museum campus",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 48.04022,
+    "latitude": 29.34263
+  },
+  "visualBrief": "Low pale-stone museum pavilions grouped along an oversized patterned canopy and public promenade. Distinct screened facades, projecting roof planes and selective dark glass distinguish the halls.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The mapped attraction anchors the south arrival area. Local +Z faces toward that public approach. The named museum point farther north provides an independent campus axis control. Building order and canopy extent require native confirmation."
+  },
+  "sourceFacts": {
+    "campusSquareMeters": 127000,
+    "developmentBuildings": 8,
+    "opened": 2018
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.sshic.com/our-projects/the-sheikh-abdullah-al-salem-cultural-centre/",
+    "https://e.gov.kw/sites/kgoenglish/Pages/Visitors/TourismInKuwait/ActivitiesInKuwaitAttractiveSpots.aspx",
+    "https://mapcarta.com/N7251459291"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      48.04022,
+      29.34263
+    ],
+    "heading": 0.36,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N7251459291",
+    "sourceDocument": "site-reference.json",
+    "note": "The mapped attraction anchors the south arrival area. Local +Z faces toward that public approach. The named museum point farther north provides an independent campus axis control. Building order and canopy extent require native confirmation. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tj/tj4/sheikh_abdullah_al_salem_cultural_centre_kuwait/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "foundation": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.73,
+        "metallic": 0.18
+      },
+      "steel": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "trim",
+        "roughness": 0.61,
+        "metallic": 0.41
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "dark blue-green pavilion glazing",
+        "slot": "window",
+        "roughness": 0.39,
+        "metallic": 0.12
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "foundation": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.73,
+            "metallic": 0.18
+          },
+          "steel": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "trim",
+            "roughness": 0.61,
+            "metallic": 0.41
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark blue-green pavilion glazing",
+            "slot": "window",
+            "roughness": 0.39,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        240,
+        145,
+        330
+      ],
+      "lookAt": [
+        0,
+        17,
+        -14
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -276,
+        167,
+        -275
+      ],
+      "lookAt": [
+        0,
+        17,
+        -14
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        43,
+        14,
+        116
+      ],
+      "lookAt": [
+        1,
+        13,
+        -5
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    218.10000610351562,
+    27.700000762939453,
+    234.32000350952148
+  ],
+  "actualBounds": {
+    "min": [
+      -108.55000305175781,
+      0,
+      -189.5500030517578
+    ],
+    "max": [
+      109.55000305175781,
+      27.700000762939453,
+      44.77000045776367
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3184,
+    "vertices": 6288,
+    "materials": 5,
+    "bytes": 267892,
+    "sha256": "sha256:5c817dc3367e96cdaf795f8558409552aead90657eda16c91dd7217fadcfb72f"
+  }
+}

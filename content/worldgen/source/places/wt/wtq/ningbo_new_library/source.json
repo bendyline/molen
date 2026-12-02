@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ningbo_new_library",
+  "kind": "static-structure",
+  "title": "Ningbo New Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ningbo_new_library",
+        "output": "assets/places/wt/wtq/ningbo_new_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:18864f1df3c466cfe6c82a04c61a265a7f3c27f366a10273de8b12b00348a0fa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/ningbo-library.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

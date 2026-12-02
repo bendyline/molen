@@ -1,0 +1,227 @@
+{
+  "id": "colombo_fort_clock_tower",
+  "assetId": "molen.worldgen.structure.colombo_fort_clock_tower",
+  "title": "Colombo Fort Clock Tower",
+  "category": "historic clock tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 79.84283,
+    "latitude": 6.93473
+  },
+  "visualBrief": "A tapered warm stone clock tower with four large dials, a balustraded gallery and a dark former lighthouse lantern.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "At the centered plinth. Four repeated clock faces make the default cardinal orientation provisional.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 29,
+    "clockFaces": 4,
+    "completed": 1857,
+    "lighthouseDecommissioned": 1952,
+    "architect": "Emily Elizabeth Ward and the Ceylon Public Works Department"
+  },
+  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "referencePages": [
+    "https://www.culturaldept.gov.lk/images/2026/Guwanviduli/book_lonch/A-Century_of_Radio_Broadcasting.pdf#page=126",
+    "https://www.touristboard.wp.gov.lk/destination.php?destid=165",
+    "https://en.wikipedia.org/wiki/Old_Colombo_Lighthouse",
+    "https://www.cbsl.gov.lk/sites/default/files/cbslweb_images/publications/museum_guide_e.pdf#page=7",
+    "https://mapcarta.com/W1465741240",
+    "https://whc.unesco.org/en/statesparties/lk"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      79.84283,
+      6.93473
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        79.84283,
+        6.93473
+      ],
+      "modelHeight": 0,
+      "basis": "Use the named structure point as the trial terrain sample. Detailed perimeter ground contact and physical threshold elevations remain pending."
+    },
+    "source": "https://mapcarta.com/W1465741240",
+    "sourceDocument": "site-reference.json",
+    "note": "Named retained place identity at the intersection of Chatham Street and Janadhipathi Mawatha. Mapcarta W1465741240 identifies the surviving clock tower. Its early date marking refers to a predecessor. The current tower was completed in 1857. Spacing to the road geometry and true bearing remain draft."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tc/tc0/colombo_fort_clock_tower/models/clock-and-lantern.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "wall",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "slate": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.68,
+            "metallic": 0.3
+          },
+          "iron": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.18
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.22,
+            "metallic": 0.2
+          },
+          "clock": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Exterior of the 1857 clock tower. Height follows the national account. Width, exact local bearing and the graded traffic island around the foot remain estimates. The present Galle Buck Lighthouse and Khan Clock Tower are separate structures."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        38,
+        22,
+        42
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-front",
+      "position": [
+        11,
+        3,
+        29
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -39,
+        26,
+        -38
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        28,
+        54,
+        30
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    6.239999771118164,
+    29,
+    6.239999771118164
+  ],
+  "actualBounds": {
+    "min": [
+      -3.119999885559082,
+      0,
+      -3.119999885559082
+    ],
+    "max": [
+      3.119999885559082,
+      29,
+      3.119999885559082
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3652,
+    "vertices": 7286,
+    "materials": 7,
+    "bytes": 310196,
+    "sha256": "sha256:b8b0874d88729a3426adf1fc12677c6a4113d8dbe19fb14adf9afb8562d22d61"
+  }
+}

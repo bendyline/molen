@@ -1,0 +1,182 @@
+{
+  "id": "guardian_building_detroit",
+  "assetId": "molen.worldgen.structure.guardian_building_detroit",
+  "title": "Guardian Building",
+  "category": "office tower",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -83.0461,
+    "latitude": 42.32956
+  },
+  "sourceFacts": {
+    "towerHeightFeet": 496,
+    "publishedStories": 40,
+    "completed": 1929
+  },
+  "visualBrief": "Orange brick Art Deco shaft. Individually stepped profiles and decorated parapets. Prominent base windows on the street-facing sides.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Approximate south end toward Congress Street. The long entrance frontage faces Griswold Street.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.guardianbuilding.com/history",
+    "https://historicdetroit.org/buildings/guardian-building",
+    "https://mapcarta.com/W330839648",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Upper massing and precise brick bay spacing are interpretive. Tiled inserts are geometric indications of the exterior color treatment.",
+    "Interior tile murals, fixtures and tower mechanical details are generalized or omitted."
+  ],
+  "qaCameras": [
+    {
+      "name": "Griswold and orange brick towers",
+      "position": [
+        160,
+        100,
+        155
+      ],
+      "lookAt": [
+        0,
+        66,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "north crown and linking section",
+      "position": [
+        -157,
+        166,
+        -135
+      ],
+      "lookAt": [
+        0,
+        68,
+        -3
+      ],
+      "fov": 49
+    },
+    {
+      "name": "granite base and tall glazing",
+      "position": [
+        61,
+        25,
+        82
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dps/guardian_building_detroit/models/guardian-building.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "granite": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "tile": {
+            "graph": "brick_glazed",
+            "slot": "trim",
+            "roughness": 0.61,
+            "metallic": 0.04
+          },
+          "metal": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.59,
+            "metallic": 0.2
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "bronze-framed glazing",
+            "slot": "window",
+            "doubleSided": true,
+            "roughness": 0.3,
+            "metallic": 0.06
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    49.55000114440918,
+    150.97000122070312,
+    80.31000137329102
+  ],
+  "actualBounds": {
+    "min": [
+      -24.200000762939453,
+      0,
+      -40.150001525878906
+    ],
+    "max": [
+      25.350000381469727,
+      150.97000122070312,
+      40.15999984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8911,
+    "vertices": 17855,
+    "materials": 6,
+    "bytes": 753404,
+    "sha256": "sha256:fe54f84e34185603e36145a64e549196643f04e3878f36036afb9c179e517d82"
+  }
+}

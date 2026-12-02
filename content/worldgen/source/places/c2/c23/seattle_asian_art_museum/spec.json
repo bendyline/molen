@@ -1,0 +1,250 @@
+{
+  "id": "seattle_asian_art_museum",
+  "assetId": "molen.worldgen.structure.seattle_asian_art_museum",
+  "title": "Seattle Asian Art Museum",
+  "category": "art museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.31418,
+    "latitude": 47.63028
+  },
+  "visualBrief": "Blank horizontal wings of warm sandstone frame the tall three-bay Art Moderne entry. The rear steps down to a contemporary glass park lobby and gallery.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the reservoir and park road at the historical west entrance. Local heading is -63.7° in the measured building frame and local -Z faces the contemporary east gallery addition.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "historicalWidthMeters": 71.9328,
+    "historicalTypicalDepthMeters": 24.384,
+    "mainFloorAboveSidewalkMeters": 2.8956,
+    "entryAboveWingsMeters": 3.048,
+    "completed": 1933,
+    "additionOpened": 2020,
+    "architect": "Bebb & Gould, with LMN Architects for the 2020 renovation and addition"
+  },
+  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "referencePages": [
+    "https://dahp.wa.gov/sites/default/files/SeattleArtMuseum_FINAL.pdf#page=3",
+    "https://digitalcollections.lib.washington.edu/digital/collection/ac/id/1608/",
+    "https://lmnarchitects.com/lmn-celebrates-the-reopening-of-the-seattle-asian-art-museum",
+    "https://mapcarta.com/27779782",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -122.31418,
+      47.63028
+    ],
+    "heading": -1.111774733520388,
+    "groundModelY": 2.0356,
+    "terrainReference": {
+      "anchor": [
+        -122.31448,
+        47.63021
+      ],
+      "modelHeight": 2.0356,
+      "basis": "Proposed grade control against the retained Mapzen/USGS Terrain Tiles z14. Detailed threshold and surrounding contact remain pending native review."
+    },
+    "source": "https://mapcarta.com/27779782",
+    "sourceDocument": "site-reference.json",
+    "note": "Named place W36839785 and retained Protomaps building feature 35184408928617. Context realigned from the exact local ring. Verify threshold datum and mapped neighbors in World Explorer."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c23/seattle_asian_art_museum/models/art-moderne-and-park-gallery.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trimmedStone": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "plinth": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.54,
+            "metallic": 0.25
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "modern": {
+            "graph": "metal_standing_seam",
+            "slot": "wall",
+            "roughness": 0.66,
+            "metallic": 0.28
+          },
+          "aluminum": {
+            "graph": "metal_stainless",
+            "slot": "trim",
+            "roughness": 0.58,
+            "metallic": 0.29
+          },
+          "water": {
+            "localRef": "palette:#ffffff",
+            "slot": "roof",
+            "roughness": 0.3,
+            "metallic": 0.16
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Current museum includes the 1933 building and the 2020 rear addition, with the former's physically windowless west wings. The sandstone grille, broad five-rise approach, terminal fountains and 2020 glass link are represented with simplified exterior details."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        61,
+        30,
+        103
+      ],
+      "lookAt": [
+        -4,
+        5,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        4.5,
+        91
+      ],
+      "lookAt": [
+        -4,
+        5,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -72,
+        27,
+        -94
+      ],
+      "lookAt": [
+        -4,
+        5,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        23,
+        96,
+        27
+      ],
+      "lookAt": [
+        -4,
+        5,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    72.31000137329102,
+    17.7979998588562,
+    51.47999954223633
+  ],
+  "actualBounds": {
+    "min": [
+      -39.27000045776367,
+      -5.099999904632568,
+      -27.59000015258789
+    ],
+    "max": [
+      33.040000915527344,
+      12.697999954223633,
+      23.889999389648438
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1772,
+    "vertices": 3432,
+    "materials": 9,
+    "bytes": 149856,
+    "sha256": "sha256:e8b97c5f7d13d8e768239737ad09961cae7b9afb8e178d8585445e0a79a5f33e"
+  }
+}

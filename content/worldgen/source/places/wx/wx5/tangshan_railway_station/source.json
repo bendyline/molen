@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tangshan_railway_station",
+  "kind": "static-structure",
+  "title": "Tangshan Railway Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tangshan_railway_station",
+        "output": "assets/places/wx/wx5/tangshan_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e2fb26bcc16933b0eba878defbdc2f5d68902d9c83a59609255f798581b5adb0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/tangshan-railway-station.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_diego_central_library",
+  "kind": "static-structure",
+  "title": "San Diego Central Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_diego_central_library",
+        "output": "assets/places/9m/9mu/san_diego_central_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:36e8f1f679b41fcd0b536d09c258e7eba3771e3f8d8a8205483c6cbe8230c9ee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/san-diego-central-library.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

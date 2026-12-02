@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.denver_central_library",
+  "kind": "static-structure",
+  "title": "Denver Central Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.denver_central_library",
+        "output": "assets/places/9x/9xj/denver_central_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b85ec7be6a0149738d2358bc34a54019b90a8461c08be54f4867ec24691e4153"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/denver-central-library.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

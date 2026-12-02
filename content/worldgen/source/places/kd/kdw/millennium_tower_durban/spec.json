@@ -1,0 +1,218 @@
+{
+  "id": "millennium_tower_durban",
+  "assetId": "molen.worldgen.structure.millennium_tower_durban",
+  "title": "Millennium Tower",
+  "category": "harbour landmark tower",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.057553,
+    "latitude": -29.875781
+  },
+  "visualBrief": "A tapered concrete shaft supporting three offset blue-glazed discs and a sculptural crown inspired by cane shoots and nautical forms. Model records the documented original architectural profile.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The architecture register coordinate locates the tower on the Bluff. The owner’s public procurement point identifies the wider property sector. Model frames orient the glazed terraces approximately toward the harbour and retain draft terrain clearance."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 75,
+    "reportedGlazedDecks": 3,
+    "completed": 2002,
+    "originalCowlRemovalReported": 2017
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://saiakzn.org.za/building/millennium-tower/",
+    "https://civils.org.za/pdf/magazine/CivilEngFeb05.pdf#page=18",
+    "https://www.artefacts.co.za/main/Buildings/bldgframes.php?bldgid=10490",
+    "https://iol.co.za/dailynews/news/2020-01-13-millennium-tower-may-take-years-to-be-fixed/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      31.057553,
+      -29.875781
+    ],
+    "heading": 0.3,
+    "groundModelY": 0,
+    "source": "https://www.artefacts.co.za/main/Buildings/bldgframes.php?bldgid=10490",
+    "sourceDocument": "site-reference.json",
+    "note": "The architecture register coordinate locates the tower on the Bluff. The owner’s public procurement point identifies the wider property sector. Model frames orient the glazed terraces approximately toward the harbour and retain draft terrain clearance. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kd/kdw/millennium_tower_durban/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_boardformed",
+        "slot": "wall",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "shell": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "roof",
+        "roughness": 0.63,
+        "metallic": 0.38
+      },
+      "steel": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.67,
+        "metallic": 0.26
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "storm-blue accommodation glazing",
+        "slot": "window",
+        "roughness": 0.36,
+        "metallic": 0.12
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "shell": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "roof",
+            "roughness": 0.63,
+            "metallic": 0.38
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.67,
+            "metallic": 0.26
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "storm-blue accommodation glazing",
+            "slot": "window",
+            "roughness": 0.36,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        78,
+        48,
+        106
+      ],
+      "lookAt": [
+        0,
+        36,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -77,
+        52,
+        -105
+      ],
+      "lookAt": [
+        0,
+        36,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        25,
+        38,
+        48
+      ],
+      "lookAt": [
+        0,
+        54,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    17.62460947036743,
+    75,
+    13.776000022888184
+  ],
+  "actualBounds": {
+    "min": [
+      -7.154609203338623,
+      0,
+      -5.776000022888184
+    ],
+    "max": [
+      10.470000267028809,
+      75,
+      8
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3296,
+    "vertices": 6324,
+    "materials": 5,
+    "bytes": 270476,
+    "sha256": "sha256:e1889b7001d7a8e8576133c790783e0d4712b3f8c0801e3eb95c71bfe8643358"
+  }
+}

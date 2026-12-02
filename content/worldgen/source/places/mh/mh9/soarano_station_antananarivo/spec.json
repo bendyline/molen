@@ -1,0 +1,221 @@
+{
+  "id": "soarano_station_antananarivo",
+  "assetId": "molen.worldgen.structure.soarano_station_antananarivo",
+  "title": "Gare de Soarano",
+  "category": "railway station",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 47.5211572653,
+    "latitude": -18.9033103505
+  },
+  "visualBrief": "Low rose-buff neoclassical railway frontage with a central clock gable. Regular arched openings and limestone trim under terra-cotta hip roofs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the avenue, along the southeast normal of the measured station façade.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "openingYear": 1910,
+    "osmWay": 53260159,
+    "mappedFrontWidthMeters": 53.68,
+    "mappedPlanDepthMeters": 20.72,
+    "architect": "Georges Auguste Fouchard"
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://www.cafedelagare.mg/la-gare",
+    "https://www.openstreetmap.org/way/53260159",
+    "https://whc.unesco.org/en/statesparties/mg",
+    "https://commons.wikimedia.org/wiki/File:Gare_de_Soarano_Train_Station_in_Antananarivo.jpg",
+    "https://www.openstreetmap.org/node/335803824",
+    "https://whc.unesco.org/en/tentativelists/6078"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      47.5211572653,
+      -18.9033103505
+    ],
+    "heading": 0.718756305486945,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/way/53260159",
+    "terrainReference": {
+      "anchor": [
+        47.5211572653,
+        -18.9033103505
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "W53260159 is tagged building=train_station and currently named for the Orange Digital Center tenant. Its eight ordered outline nodes resolve the train station shell and central entrance projection. The separate rail node N335803824 sits behind the building."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/mh/mh9/soarano_station_antananarivo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "body": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "tiles": {
+            "graph": "clay_fired",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "plinth": {
+            "graph": "stone_sandstone",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.69,
+            "metallic": 0.29
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.43,
+            "metallic": 0.14
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Principal station house exterior. Height and roof pitches are photo-based estimates. Track ballast, annexes and the café interior are outside the shell."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        38,
+        23,
+        48
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        9,
+        60
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -42,
+        23,
+        -49
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        6,
+        92,
+        12
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    54.35999870300293,
+    15.489999771118164,
+    21.90999984741211
+  ],
+  "actualBounds": {
+    "min": [
+      -27.139999389648438,
+      0,
+      -10.65999984741211
+    ],
+    "max": [
+      27.219999313354492,
+      15.489999771118164,
+      11.25
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1374,
+    "vertices": 3008,
+    "materials": 6,
+    "bytes": 128460,
+    "sha256": "sha256:5e395a043c1d49e8c743d5f2fa1695e0463ab5558178a739ebc15cf915dcd650"
+  }
+}

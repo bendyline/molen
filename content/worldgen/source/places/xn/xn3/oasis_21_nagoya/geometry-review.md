@@ -1,22 +1,20 @@
-# Oasis 21 – Spaceship-Aqua geometry review
+# Oasis 21 – Spaceship-Aqua geometry and placement review
 
-The roof plan checks the long oval outline and separates the glass promenade from the water basin. The ground and below-roof views show its slender framing and four leaning columns around the sunken plaza. Each tier preserves the open center and the two public levels.
+The 2025 Nagoya parks annual report gives the park opening as a 36 × 126 m ellipse with Galaxy Plaza 7.8 m below grade. The model uses these dimensions for the opening, floor and railing. The 36 × 106 m canopy and its four columns retain their dimensions. The campus extent, court position and north–south axis are visible in the municipal plan. [City parks annual report](https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/037/726/20252midorinonenpou.s.pdf#page=42) · [Venue section and plan](https://www.sakaepark.co.jp/about/)
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors, geometry shading and approximate glass opacity. Molen browser lighting and native Earth grade remain pending.
+| File | Triangles | SHA-256 |
+| --- | ---: | --- |
+| Source | 4,028 | `sha256:c128d09341b30793b22923367adda1553acc65700e6bbe776ea0f9cdc464927c` |
+| Imported master | 4,028 | `sha256:51ff269779ea3018e02e9a2576101f22303146fd63b4eadf9916ee17e1b6b906` |
+| Skyline | 768 | `sha256:da2f090edb9a269f43523c950cabbe8fc5db3c2e0c2eadfc33ae6dd380599526` |
+| District | 2,362 | `sha256:adf47bdbeaecf5fffe75ca0c5a5c3accb64093f7736feca4e606309790fe0f9b` |
+| Street | 4,028 | `sha256:929e9a8bed3e5ba9e21adb57675a211b32cc17a40fe4c90bd260b2816a8d89df` |
+| Closeup | 4,028 | `sha256:929e9a8bed3e5ba9e21adb57675a211b32cc17a40fe4c90bd260b2816a8d89df` |
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 4,028 triangles. Byte-exact regeneration passed. `sha256:69b680f01ffa08f8f9cbe1181ceb3b34df523484ff1fb2031c60db1fc09fbf5f`. |
-| Imported model | Molen hash verification passed. `sha256:51d2ac947522331da77707543e9725d01abfd54cbc61177d0a1a2e6b1b700775`. |
-| Skyline | 768 triangles. File hash and budget verified. `sha256:39a391054d0d89b6be8dc20c423c3cfec3e841c0cedb418c9e936218b33d831d`. |
-| District | 2,362 triangles. File hash and budget verified. `sha256:9f00e38bdb0223e6ec7c0fa1962485fc976b9c6116e386b3e0a0f5f3b69794a2`. |
-| Street | 4,028 triangles. File hash and budget verified. `sha256:3aa7dc681b181ffd77b6efa0dcdc2f78976626c75b049adf335b02c4bd62b2ea`. |
-| Closeup | 4,028 triangles. File hash and budget verified. `sha256:3aa7dc681b181ffd77b6efa0dcdc2f78976626c75b049adf335b02c4bd62b2ea`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:a0a2fb81ea49ca63692454019b24856d7ba1e125ddf9a40083f84d080d0a03c0`. |
+Source regeneration and both independent production LOD compiles returned identical bytes. Asset verification passed. The portable scene validated and ran 30 headless ticks. The local model sheets showed the lower court and columns from the floor, the park edge, across the roof and overhead. The four runtime tiers preserve the open court. District through closeup carry ceramic, painted-metal and concrete shared material bindings and UVs. The skyline carries vertex colors. The [preview](preview.png) has hash `sha256:8fd9119aba5d608b82431675f5bbd790d6644d191ece35ac077abea5e02f534b`.
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+World Explorer rendered the street tier from local eye `[71,42,105]` aimed at `[0,6,0]` using the original GSI DEM5A tile and retained map. The paving, framing and water were visible. The center floor was 7.804 m below the raw terrain sample. East and west inner lips were 0.016 and 0.041 m above the raw sample. The enclosing wall closed the north and south grade differences of 0.259 and 0.633 m. The elongated axis followed the municipal plan at a provisional heading of 0°. The 3,558.9 m² opening was fully inside the named Oasis 21 park and clear of all retained mapped roads, buildings and other features. The retained scan covers the named park and west approach. Its coverage east and south is incomplete.
 
-OpenStreetMap W230302740 identifies the Oasis 21 park and bus complex. Its center provides the provisional roof anchor. The municipal plan shows the elongated roof running north-south. The official section places Hisaya Odori and Central Park to the west and Aichi Arts Center to the east. The park-level terrain contact is local Y 8 above the plaza. Check the exact canopy center and terrain visibility of the sunken plaza in native review.
+The retained landcover grew a crown through the pool and scattered plants in the plaza. A separate local fixture added a paved polygon inside the measured opening and made the same ring a hole in the park landcover. The fixture preserved the surrounding plant cover, all 70 mapped road features, all 36 mapped buildings and the original elevation samples. The matched view showed the lower court and pool clear. A small tree remained on the exterior apron beyond the opening. [Municipal renovation plan](https://www.city.nagoya.jp/houdou/_res/projects/project_houdou/_page_/003/006/140/oasis21.pdf#page=1)
 
-The GSI terrain probe registers 13.54 m at the draft anchor and 12.95–13.58 m around the perimeter samples. The flat grid cannot resolve the interior plaza level. Native vector fit and visibility of the plaza remain pending.
+Placement stays draft pending a more precise canopy anchor and bearing, coverage of the east and south context, and a court-scoped vegetation exclusion in the standard viewer. [Native diagnostic](native-placement-diagnostic.json) records contact samples and image hashes.

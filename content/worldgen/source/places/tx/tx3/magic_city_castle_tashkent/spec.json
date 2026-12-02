@@ -1,0 +1,232 @@
+{
+  "id": "magic_city_castle_tashkent",
+  "assetId": "molen.worldgen.structure.magic_city_castle_tashkent",
+  "title": "Magic City Castle",
+  "category": "theme park landmark",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 69.244916,
+    "latitude": 41.303535
+  },
+  "visualBrief": "A fairy-tale pink and ivory gatehouse with stepped turrets, tall blue conical roofs, a central pointed public entrance and a lake-side frontage.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The published named park point fixes the geographic search area. The castle is an individual waterfront park building. Local positive Z faces the public fountain promenade provisionally. A feature-specific castle outline and bearing remain to be confirmed."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 60
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://visittashkent.uz/places/magic-city/",
+    "https://www.advantour.com/uzbekistan/tashkent/magic-city.htm",
+    "https://aboutthepoint.com/en/point/enh-magic-city",
+    "https://commons.wikimedia.org/wiki/File:Magic_City_parkining_tungi_ko%CA%BBrinishi.jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      69.244916,
+      41.303535
+    ],
+    "heading": -1.16,
+    "groundModelY": 0,
+    "source": "https://aboutthepoint.com/en/point/enh-magic-city",
+    "sourceDocument": "site-reference.json",
+    "note": "The published named park point fixes the geographic search area. The castle is an individual waterfront park building. Local positive Z faces the public fountain promenade provisionally. A feature-specific castle outline and bearing remain to be confirmed. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tx/tx3/magic_city_castle_tashkent/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "tile": {
+        "graph": "tile_glazed",
+        "slot": "roof",
+        "roughness": 0.59,
+        "metallic": 0.04
+      },
+      "gold": {
+        "graph": "metal_bronze_cast",
+        "slot": "trim",
+        "roughness": 0.53,
+        "metallic": 0.34
+      },
+      "dark": {
+        "localRef": "palette:#ffffff",
+        "name": "muted slate and entrance glazing",
+        "slot": "window",
+        "roughness": 0.5,
+        "metallic": 0.1
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "tile": {
+            "graph": "tile_glazed",
+            "slot": "roof",
+            "roughness": 0.59,
+            "metallic": 0.04
+          },
+          "gold": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.53,
+            "metallic": 0.34
+          },
+          "dark": {
+            "localRef": "palette:#ffffff",
+            "name": "muted slate and entrance glazing",
+            "slot": "window",
+            "roughness": 0.5,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        77,
+        55,
+        106
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -85,
+        62,
+        -99
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        27,
+        12,
+        65
+      ],
+      "lookAt": [
+        4,
+        18,
+        23
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    63.400001525878906,
+    60,
+    44.09000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -31.700000762939453,
+      0,
+      -21.309999465942383
+    ],
+    "max": [
+      31.700000762939453,
+      60,
+      22.780000686645508
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3366,
+    "vertices": 6870,
+    "materials": 6,
+    "bytes": 291416,
+    "sha256": "sha256:53d044f07912651ea489a2ff65bb02d4bfa592cecf3a425005a6ab6cc9fb9904"
+  }
+}

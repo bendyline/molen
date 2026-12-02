@@ -1,0 +1,194 @@
+{
+  "id": "ningbo_history_museum",
+  "assetId": "molen.worldgen.structure.ningbo_history_museum",
+  "title": "Ningbo History Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.540913,
+    "latitude": 29.817416
+  },
+  "visualBrief": "A broad dark masonry museum with sloped outer walls, jagged upper volumes separated by roof canyons, and recycled brick courses.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the approximate visitor approach. Fix exact entry cave position and roof plan axes against local geographic geometry."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 24,
+    "lengthMeters": 144,
+    "widthMeters": 65,
+    "opened": 2008
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://ad.ntust.edu.tw/grad/think/HOMEWORK/University/101_2_Contemporary_Architecture/b%E7%B5%84/index/B9913023/b9913023.html",
+    "https://en.wikiarquitectura.com/building/ningbo-historic-museum/",
+    "https://mapcarta.com/W251731104",
+    "https://www.modumag.com/maps/fullscreen/marker/479/",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.540913,
+      29.817416
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/251731104",
+    "sourceDocument": "site-reference.json",
+    "note": "The Yinzhou museum uses the named Mapcarta building and corroborating independent architecture-project coordinates. The Ningbo Museum of Art by the same architect is a separate building."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wtq/ningbo_history_museum/models/ningbo-history.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "tile": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "threshold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "sloping-masonry",
+      "position": [
+        101,
+        43,
+        118
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entry-rift",
+      "position": [
+        32,
+        9,
+        58
+      ],
+      "lookAt": [
+        0,
+        9,
+        14
+      ],
+      "fov": 54
+    },
+    {
+      "name": "roof-canyons",
+      "position": [
+        -73,
+        94,
+        -88
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    144,
+    24,
+    65
+  ],
+  "actualBounds": {
+    "min": [
+      -72,
+      0,
+      -32.5
+    ],
+    "max": [
+      72,
+      24,
+      32.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 15500,
+    "vertices": 46392,
+    "materials": 6,
+    "bytes": 1859780,
+    "sha256": "sha256:c1c2bc1e047e33fa35af1301613e71b9616faeb8ca1cf4535881a53a89b82d74"
+  }
+}

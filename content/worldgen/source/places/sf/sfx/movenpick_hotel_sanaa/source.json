@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.movenpick_hotel_sanaa",
+  "kind": "static-structure",
+  "title": "Mövenpick Hotel Sana’a",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.movenpick_hotel_sanaa",
+        "output": "assets/places/sf/sfx/movenpick_hotel_sanaa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61348768d8bc60e12db3cf387936af2330d67668272657af97b99c534d3a2bc0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

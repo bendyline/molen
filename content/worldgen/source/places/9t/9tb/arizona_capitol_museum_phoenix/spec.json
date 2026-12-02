@@ -1,0 +1,249 @@
+{
+  "id": "arizona_capitol_museum_phoenix",
+  "assetId": "molen.worldgen.structure.arizona_capitol_museum_phoenix",
+  "title": "Arizona Capitol Museum",
+  "category": "historic state capitol",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -112.097094,
+    "latitude": 33.448099
+  },
+  "visualBrief": "A low copper rotunda crowns the tan tufa capitol. Its long cut-face granite plinth supports the east Ionic colonnade and triangular pediment.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the east government mall",
+    "origin": "Original rotunda building block at grade"
+  },
+  "sourceFacts": {
+    "originalLengthMeters": 56.083200000000005,
+    "originalDepthMeters": 25.6032,
+    "domeHeightMeters": 23.1648,
+    "wingedVictoryHeightMeters": 4.8768,
+    "architecturalHeightMeters": 28.041600000000003,
+    "completionYear": 1901,
+    "originalArchitect": "James Riely Gordon",
+    "restorationCompleted": 1981
+  },
+  "geometrySource": "Original deterministic meter-scale construction from the territorial report, National Register record and archived exterior photographs.",
+  "referencePages": [
+    "https://azmemory.azlibrary.gov/nodes/view/225",
+    "https://azmemory.azlibrary.gov/pdf/4.0.189/web/viewer.html?file=%2Fassets%2Fdisplaypdf%2F256698",
+    "https://npgallery.nps.gov/NRHP/AssetDetail/9afe1b5e-0fe2-4207-81e1-5614a3649b86",
+    "https://sah-archipedia.org/buildings/AZ-01-013-0008",
+    "https://www.loc.gov/pictures/item/az0207/",
+    "https://azcapitolmuseum.gov/pdfs/2022_museum_self_guided_interactive_packet.pdf#page=1",
+    "https://www.topoquest.com/place/arizona/building/arizona-state-library-capitol-museum/2669493",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -112.097094,
+      33.448099
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        -112.096928,
+        33.448099
+      ],
+      "modelHeight": 0,
+      "basis": "Proposed grade sample immediately east of the original entry steps, projected from the GNIS museum point and documented east orientation. Terrain contact is pending native review."
+    },
+    "source": "https://www.topoquest.com/place/arizona/building/arizona-state-library-capitol-museum/2669493",
+    "sourceDocument": "site-reference.json",
+    "note": "GNIS 2669493 is the historic museum point, corroborated by GeoNames 8109052. The 1899 territorial report gives the original building as 184 ft by 84 ft and explicitly puts its front east. Campus-wide Wikidata Q670442 is a separate point. Draft, pending footprint and terrain."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9t/9tb/arizona_capitol_museum_phoenix/models/copper-dome-and-tufa.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "granite": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "tufa": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "roofing": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.68,
+            "metallic": 0.18
+          },
+          "roof": {
+            "graph": "metal_copper",
+            "slot": "roof",
+            "roughness": 0.52,
+            "metallic": 0.38
+          },
+          "bronze": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.18
+          },
+          "zinc": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.48,
+            "metallic": 0.24
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "historical-exterior-review",
+  "limitations": [
+    "Exterior of the original 1901 rotunda building. The 1918–1919 west annex, 1938–1939 west wing, separate legislature chambers, grounds and modern executive tower are site context.",
+    "The overall original dimensions and the dome and figure heights follow the territorial report. Window rhythm, Ionic capitals, relief, figure and roofs are simplified from elevations. Detailed current footprint, exact geodetic origin and terrain contact need native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-front-and-dome",
+      "position": [
+        47,
+        28,
+        66
+      ],
+      "lookAt": [
+        0,
+        12,
+        1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "across-the-mall",
+      "position": [
+        3,
+        4.5,
+        65
+      ],
+      "lookAt": [
+        0,
+        12,
+        1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rotunda-and-rear-wing",
+      "position": [
+        -49,
+        32,
+        -62
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "high-east-copper-roof",
+      "position": [
+        25,
+        78,
+        29
+      ],
+      "lookAt": [
+        0,
+        12,
+        1
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    56.883201599121094,
+    28.04159927368164,
+    27.631600379943848
+  ],
+  "actualBounds": {
+    "min": [
+      -28.441600799560547,
+      0,
+      -13.201600074768066
+    ],
+    "max": [
+      28.441600799560547,
+      28.04159927368164,
+      14.430000305175781
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7369,
+    "vertices": 14385,
+    "materials": 8,
+    "bytes": 610968,
+    "sha256": "sha256:5a32f48ddcefe4dc6ca45801ac19fc6387ae2955d07b4fc27f4c891ba093812c"
+  }
+}

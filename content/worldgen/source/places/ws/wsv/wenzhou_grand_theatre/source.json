@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wenzhou_grand_theatre",
+  "kind": "static-structure",
+  "title": "Wenzhou Grand Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wenzhou_grand_theatre",
+        "output": "assets/places/ws/wsv/wenzhou_grand_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d4d9f928f7140a8b3baa1bc679c88677e98c57e49dad3c774ceaa1e9d311e5be"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/wenzhou-grand-theatre.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

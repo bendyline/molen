@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paco_do_frevo_recife",
+  "kind": "static-structure",
+  "title": "Paço do Frevo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paco_do_frevo_recife",
+        "output": "assets/places/7n/7nx/paco_do_frevo_recife/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1ee295a45639687e49fa2a0bbba056511e0ed404eb4104124cece892b7a35bf3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

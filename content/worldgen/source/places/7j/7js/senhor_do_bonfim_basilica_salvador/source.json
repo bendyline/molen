@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.senhor_do_bonfim_basilica_salvador",
+  "kind": "static-structure",
+  "title": "Basílica do Senhor do Bonfim",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.senhor_do_bonfim_basilica_salvador",
+        "output": "assets/places/7j/7js/senhor_do_bonfim_basilica_salvador/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:edbdb9954cb190b05273866bcb3075b6570f69516d6a957bb640a56fb850b99f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

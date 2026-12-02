@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teatro_santa_isabel_recife",
+  "kind": "static-structure",
+  "title": "Teatro de Santa Isabel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teatro_santa_isabel_recife",
+        "output": "assets/places/7n/7nx/teatro_santa_isabel_recife/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f95e4314211b430cd60cec94f6464d177107cc1705b7ea255ea7d82c720d760"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}
