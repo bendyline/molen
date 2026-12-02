@@ -7,7 +7,8 @@
     "definitions": [
       "spec.json",
       "scene.json",
-      "site-reference.json"
+      "site-reference.json",
+      "map-frame.json"
     ],
     "models": [
       {
@@ -15,7 +16,7 @@
         "assetId": "molen.worldgen.structure.enid_haupt_conservatory",
         "output": "assets/places/dr/dr7/enid_haupt_conservatory/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:f96eeb55074945e425174ee5e3f69bdf0626d8a0f209525549ec6a612bdf739c"
+        "sha256": "sha256:a67702d16889ba6497d168066626b467d5695eb485731141167f88e72d5cbae5"
       }
     ],
     "generators": [
@@ -26,6 +27,10 @@
       {
         "id": "master",
         "path": "models/generate.mjs"
+      },
+      {
+        "id": "site",
+        "path": "models/retained-plan.mjs"
       }
     ],
     "scripts": [],
@@ -36,7 +41,8 @@
       "reference-rights/sources.json",
       "geometry-review.md",
       "preview.png",
-      "import-report.json"
+      "import-report.json",
+      "native-placement-review.json"
     ]
   }
 }

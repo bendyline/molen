@@ -6,6 +6,8 @@ import {
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
+import site from './site-controls.json' with { type: 'json' };
+
 export const surfaces = {
   plinth: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
   skin: { graph: 'glass_frit_triangular', slot: 'wall', roughness: 0.33, metallic: 0.12 },
@@ -30,26 +32,8 @@ export const surfaces = {
   },
 };
 
-const upper = [
-  [-39, -7],
-  [-24, -29],
-  [16, -29],
-  [28, -19],
-  [37, 13],
-  [23, 34],
-  [-24, 31],
-  [-38, 13],
-];
-const lower = [
-  [-36, -7],
-  [-22, -12],
-  [12, -12],
-  [25, -17],
-  [32, 12],
-  [17, 16],
-  [-18, 15],
-  [-32, 11],
-];
+const { outer: upper, lower } = site;
+const approachByEdge = new Map(site.approaches.map((side) => [side.edge, side]));
 const silver = [0.74, 0.81, 0.82];
 const flashing = [0.5, 0.58, 0.6];
 const dark = [0.19, 0.23, 0.25];
@@ -58,7 +42,7 @@ const concrete = [0.67, 0.65, 0.61];
 const ref = 'palette:#ffffff';
 
 function roofHeight(x, z) {
-  return 20.4 + 0.035 * x + 0.043 * z;
+  return 17.82 + 0.102 * Math.abs(z + 0.08 * x) + 0.012 * x;
 }
 
 function mix(a, b, t) {
@@ -69,70 +53,155 @@ function face(out, surface, points, color) {
   quad(out, surface, points, normalFor(points[0], points[1], points[2]), color);
 }
 
-function plate(out, surface, ring, y, color) {
-  const center = [0, y(0, 0), 0];
-  for (let i = 0; i < ring.length; i++) {
-    const [x, z] = ring[i];
-    const [nx, nz] = ring[(i + 1) % ring.length];
-    const vertices = [center, [nx, y(nx, nz), nz], [x, y(x, z), z]];
+function ridge([x, z]) {
+  return z + 0.08 * x;
+}
+
+function roofFace(out, ring) {
+  const tint = [0.36, 0.39, 0.38];
+  const points = ring.map(([x, z]) => [x, roofHeight(x, z), z]);
+  for (let i = 1; i < points.length - 1; i++) {
+    const triangle = [points[0], points[i + 1], points[i]];
     out.addTriangle(
-      surface,
+      'roof',
       ref,
-      vertices,
-      normalFor(...vertices),
+      triangle,
+      normalFor(...triangle),
       [
         [0, 0],
         [1, 0],
         [0, 1],
       ],
-      color,
+      tint,
     );
   }
 }
 
+function roofFacets(ring, sign) {
+  return ring.flatMap((a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    const u = sign * ridge(a),
+      v = sign * ridge(b);
+    const crossing = u > 0 !== v > 0;
+    const hits = crossing ? [mix(a, b, u / (u - v))] : [];
+    return u > 0 ? [a, ...hits] : hits;
+  });
+}
+
+function inside([x, z], ring) {
+  return ring.every(([a, b], i) => {
+    const [c, d] = ring[(i + 1) % ring.length];
+    return (c - a) * (z - b) - (d - b) * (x - a) > 0.025;
+  });
+}
+
 function crown(out, level) {
-  plate(out, 'roof', upper, roofHeight, [0.36, 0.39, 0.38]);
+  roofFace(out, roofFacets(upper, -1));
+  roofFace(out, roofFacets(upper, 1));
   if (level === 'skyline') return;
-  const rows = level === 'master' ? 9 : 5;
-  const columns = level === 'master' ? 8 : 4;
-  for (let row = 0; row < rows; row++) {
-    const z0 = -18 + (row * 36) / rows;
-    const z1 = z0 + 36 / rows - 0.42;
-    for (let column = 0; column < columns; column++) {
-      const x0 = -22.5 + (column * 45) / columns;
-      const x1 = x0 + 45 / columns - 0.34;
-      const vertices = [
+  const rows = level === 'master' ? 12 : 7;
+  const columns = level === 'master' ? 9 : 5;
+  const xmin = -27,
+    xmax = 27,
+    zmin = -35,
+    zmax = 36;
+  const width = (xmax - xmin) / columns,
+    depth = (zmax - zmin) / rows;
+  for (let row = 0; row < rows; row++)
+    for (let col = 0; col < columns; col++) {
+      const x0 = xmin + col * width,
+        x1 = x0 + width - 0.5,
+        z0 = zmin + row * depth,
+        z1 = z0 + depth - 0.42;
+      const corners = [
         [x0, z1],
         [x1, z1],
         [x1, z0],
         [x0, z0],
-      ].map(([x, z]) => [x, roofHeight(x, z) + 0.16, z]);
-      const tint = 0.83 + ((row * 17 + column * 11) % 7) * 0.038;
-      face(out, 'solar', vertices, [0.18 * tint, 0.27 * tint, 0.34 * tint]);
+      ];
+      if (corners.some((p) => !inside(p, upper))) continue;
+      if (corners.some((p) => ridge(p) < 0) && corners.some((p) => ridge(p) > 0)) continue;
+      const points = corners.map(([x, z]) => [x, roofHeight(x, z) + 0.17, z]);
+      const tint = 0.83 + ((row * 17 + col * 11) % 7) * 0.038;
+      face(out, 'solar', points, [0.18 * tint, 0.27 * tint, 0.34 * tint]);
     }
-  }
-  const walk = [
-    [-28, -18],
-    [-25, 18],
-    [-21, 24],
-    [15, 26],
-    [24, 18],
-    [22, -17],
-  ];
-  const rail = walk.map(([x, z]) => [x, roofHeight(x, z) + 1.13, z]);
-  tubePath(out, 'flashing', rail, 0.075, flashing, 5);
-  if (level === 'master') {
-    for (let i = 0; i < rail.length; i++) {
-      const [x, y, z] = rail[i];
-      box(out, 'flashing', [x - 0.07, y - 1.12, z - 0.07], [x + 0.07, y, z + 0.07], flashing);
+  const rail = upper.map(([x, z]) => [x * 0.87, roofHeight(x * 0.87, z * 0.87) + 1.1, z * 0.87]);
+  tubePath(out, 'flashing', [...rail, rail[0]], 0.072, flashing, 5);
+  if (level === 'master')
+    for (const [x, y, z] of rail) {
+      box(out, 'flashing', [x - 0.06, y - 1.1, z - 0.06], [x + 0.06, y, z + 0.06], flashing);
     }
-  }
 }
 
 function viewingSize(edge) {
-  if (edge === 1) return [28, 8];
-  if (edge === 5) return [28, 11];
-  return null;
+  const side = approachByEdge.get(edge);
+  return side ? [side.width, side.height] : null;
+}
+
+function lowerFacade(out, edge, level, canopyA, canopyB) {
+  const [x, z] = lower[edge];
+  const [u, v] = lower[(edge + 1) % lower.length];
+  const approach = approachByEdge.get(edge);
+  const delta = [u - x, v - z];
+  const length = Math.hypot(...delta);
+  const floor = (along) =>
+    approach
+      ? approach.sill + (along - approach.doorFraction) * length * approach.crossSlope
+      : 0.26;
+  const p = (s, y, offset = 0) => [
+    x + delta[0] * s + (offset * delta[1]) / length,
+    y,
+    z + delta[1] * s - (offset * delta[0]) / length,
+  ];
+  const head = 4.6;
+  face(out, 'flashing', [p(0, head), p(1, head), canopyB, canopyA], [0.58, 0.63, 0.63]);
+  const count = level === 'master' ? Math.ceil(length / 2.6) : level === 'district' ? 5 : 1;
+  const key = approach ? 'glazing' : 'skin';
+  for (let i = 0; i < count; i++) {
+    const a = i / count,
+      b = (i + 1) / count;
+    face(
+      out,
+      key,
+      [p(b, floor(b)), p(a, floor(a)), p(a, head), p(b, head)],
+      approach ? darkGlass : silver,
+    );
+    face(
+      out,
+      'plinth',
+      [p(b, site.foot), p(a, site.foot), p(a, floor(a)), p(b, floor(b))],
+      concrete,
+    );
+    if (level !== 'skyline')
+      tubePath(out, 'flashing', [p(a, floor(a)), p(a, head)], 0.057, dark, 5);
+  }
+  if (!approach || level === 'skyline') return;
+  const d = approach.doorFraction;
+  const height = Math.min(2.78, head - floor(d) - 0.12);
+  const half = 1.71 / length;
+  const a = d - half,
+    b = d + half;
+  face(
+    out,
+    'glazing',
+    [
+      p(b, floor(b) + 0.03, 0.025),
+      p(a, floor(a) + 0.03, 0.025),
+      p(a, floor(a) + height, 0.025),
+      p(b, floor(b) + height, 0.025),
+    ],
+    [0.43, 0.56, 0.61],
+  );
+  for (const s of [a, d, b]) {
+    tubePath(
+      out,
+      'flashing',
+      [p(s, floor(s), 0.03), p(s, floor(s) + height, 0.03)],
+      0.055,
+      dark,
+      5,
+    );
+  }
 }
 
 function envelope(out, level) {
@@ -140,8 +209,8 @@ function envelope(out, level) {
     const following = (edge + 1) % upper.length;
     const [x, z] = upper[edge];
     const [nx, nz] = upper[following];
-    const lowA = [x, level === 'skyline' ? 7.7 : 8.1, z];
-    const lowB = [nx, level === 'skyline' ? 7.7 : 8.1, nz];
+    const lowA = [x, 6.5, z];
+    const lowB = [nx, 6.5, nz];
     const topA = [x, roofHeight(x, z), z];
     const topB = [nx, roofHeight(nx, nz), nz];
     const distance = Math.hypot(nx - x, nz - z);
@@ -156,7 +225,7 @@ function envelope(out, level) {
     const openLeft = glazing ? (1 - glazing[0] / distance) / 2 : 1;
     const openRight = 1 - openLeft;
     const pointAt = (u, v) => mix(mix(lowA, lowB, u), mix(topA, topB, u), v);
-    const topOfOpening = glazing ? glazing[1] / (pointAt(0.5, 1)[1] - 8.1) : 0;
+    const topOfOpening = glazing ? Math.min(0.94, glazing[1] / (pointAt(0.5, 1)[1] - 6.5)) : 0;
     const ranges = glazing
       ? [
           [0, openLeft, 0, 1],
@@ -196,46 +265,24 @@ function envelope(out, level) {
           [pointAt(right, 0), bottom, top, pointAt(right, topOfOpening)],
           darkGlass,
         );
-        if (level !== 'skyline') tubePath(out, 'flashing', [bottom, top], 0.054, dark, 5);
+        if (level !== 'skyline') {
+          const insideGlass = (p) => [
+            p[0] + (0.063 * (z - nz)) / distance,
+            p[1],
+            p[2] + (0.063 * (nx - x)) / distance,
+          ];
+          tubePath(out, 'flashing', [insideGlass(bottom), insideGlass(top)], 0.054, dark, 5);
+        }
       }
     }
-    const [bx, bz] = lower[edge];
-    const [cx, cz] = lower[following];
-    const footA = [bx, 0.22, bz];
-    const footB = [cx, 0.22, cz];
-    const headA = [bx, 4.1, bz];
-    const headB = [cx, 4.1, cz];
-    face(out, 'flashing', [headA, headB, lowB, lowA], [0.58, 0.63, 0.63]);
-    const floorDivisions =
-      level === 'master' ? Math.ceil(distance / 3.0) : level === 'district' ? 4 : 1;
-    for (let bay = 0; bay < floorDivisions; bay++) {
-      const a = bay / floorDivisions;
-      const b = (bay + 1) / floorDivisions;
-      const surface = viewingSize(edge) || edge === 6 ? 'glazing' : 'skin';
-      face(
-        out,
-        surface,
-        [
-          mix(footB, footA, 1 - b),
-          mix(footB, footA, 1 - a),
-          mix(headA, headB, a),
-          mix(headA, headB, b),
-        ],
-        surface === 'skin' ? silver : darkGlass,
-      );
-      if (level !== 'skyline')
-        tubePath(out, 'flashing', [mix(footA, footB, a), mix(headA, headB, a)], 0.055, dark, 5);
-    }
-    face(out, 'plinth', [[cx, 0, cz], [bx, 0, bz], footA, footB], concrete);
+    lowerFacade(out, edge, level, lowA, lowB);
   }
 }
 
 function futurium(out, level) {
   envelope(out, level);
   crown(out, level);
-  box(out, 'plinth', [-22, 0, 11], [22, 0.18, 31], concrete);
-  box(out, 'plinth', [-24, 0, -31], [16, 0.18, -8], concrete);
-  box(out, 'flashing', [-7.5, 0.19, -4.0], [8.0, 4.0, 5.5], dark);
+  box(out, 'flashing', [-11.4, site.foot, -4.0], [2.9, 4.0, 5.5], dark);
 }
 
 export const buildMaster = (out) => futurium(out, 'master');

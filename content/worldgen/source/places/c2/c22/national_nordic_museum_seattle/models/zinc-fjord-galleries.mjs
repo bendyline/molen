@@ -1,8 +1,11 @@
 import {
   beam,
+  loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+
+import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 
 export const surfaces = {
   zinc: { graph: 'metal_standing_seam', slot: 'wall', roughness: 0.66, metallic: 0.32 },
@@ -22,12 +25,18 @@ const dark = [0.24, 0.27, 0.25];
 const cedar = [0.59, 0.36, 0.21];
 const glass = [0.15, 0.29, 0.31];
 
+const footing = -1.58;
+export const courtyardNorthOutline = [
+  [-54.9,-29.59],[43.6,-30.19],[43.8,-11.84],[-40.43,-11.52],[-41.46,-11.26],[-54.9,-11.54],
+];
+const northRoofHeights = [10.25,10.9,10.26,11.46,11.48,11.64];
+
 function face(out, slot, p, color) {
   quad(out, slot, p, normalFor(...p.slice(0, 3)), color);
 }
 
 function wing(out, points, heights, detail, tint, slot = 'zinc') {
-  const low = points.map(([x, z]) => [x, -0.13, z]);
+  const low = points.map(([x, z]) => [x, footing, z]);
   const high = points.map(([x, z], i) => [x, heights[i], z]);
   for (let i = 0; i < low.length; i++) {
     const next = (i + 1) % low.length;
@@ -47,15 +56,9 @@ function wing(out, points, heights, detail, tint, slot = 'zinc') {
       }
     }
   }
-  const top = [...high].reverse();
-  const uv = [
-    [0, 0],
-    [1, 0],
-    [0, 1],
-  ];
-  for (let j = 1; j < top.length - 1; j++) {
-    const tri = [top[0], top[j], top[j + 1]];
-    out.addTriangle('roof', 'palette:#ffffff', tri, normalFor(...tri), uv, roof);
+  const roofHeight = ([x,z])=>heights[points.findIndex(p=>p[0]===x&&p[1]===z)];
+  if(!out.addCap('roof','palette:#ffffff',points,[],roofHeight,[0,1,0],p=>p,roof)){
+    throw new Error('Museum gallery roof plan failed to triangulate');
   }
 }
 
@@ -116,7 +119,8 @@ function galleryFront(out, detail) {
     b = [-44.26, 0.92, westFace(-44.26)];
   windows(out, [a, b, [b[0], 7.78, b[2]], [a[0], 7.78, a[2]]], detail === 2 ? 12 : 6, detail);
   beam(out, 'cedar', [a[0] - 0.36, 8.15, a[2]], [b[0] + 0.36, 8.15, b[2]], 1.05, 0.79, cedar);
-  box(out, 'base', [-67.17, 0.0, 4.12], [-41.55, 0.46, 10.1], base);
+  const plinth=[[b[0],b[2]-.22],[a[0],a[2]-.22],[a[0],a[2]+.32],[b[0],b[2]+.32]];
+  loft(out,'base',[plinth.map(([x,z])=>[x,footing,z]),plinth.map(([x,z])=>[x,.46,z])],base);
   box(out, 'trim', [-68.83, 7.36, -4.8], [-64.46, 7.62, 8.34], dark);
   const gardenFace = (x) => 2.52 + ((-8.17 - 2.52) * (x + 14.31)) / 57.11 + 0.08;
   const left = -13.32,
@@ -134,19 +138,29 @@ function galleryFront(out, detail) {
   );
 }
 
-function build(out, detail) {
-  wing(
-    out,
-    [
-      [-54.9, -29.59],
-      [43.6, -30.19],
-      [43.8, -11.84],
-      [-54.9, -10.71],
-    ],
-    [10.25, 10.9, 10.26, 11.64],
-    detail,
-    zinc,
-  );
+function westEntry(out,detail) {
+  const west=-55.71;
+  const doorPlane=-54.955;
+  const north=-17.65,south=-14.95;
+  const threshold=[[west,north],[west,south],[-54.82,south],[-54.82,north]];
+  const frontGrade=z=>.658-.031*(z+16.3);
+  loft(out,'base',[
+    threshold.map(([x,z])=>[x,footing,z]),
+    threshold.map(([x,z])=>[x,frontGrade(z)+.025*(x-west)/.89,z]),
+  ],base);
+
+  windows(out,[
+    [doorPlane,frontGrade(north)+.051,north],[doorPlane,frontGrade(south)+.051,south],
+    [doorPlane,4.46,south],[doorPlane,4.46,north],
+  ],detail===2?4:2,detail);
+  for(const z of [north-.16,south])
+    box(out,'cedar',[-55.12,.70,z],[-54.86,4.68,z+.155],cedar);
+  box(out,'cedar',[-55.12,4.44,north-.16],[-54.86,4.68,south+.16],cedar);
+}
+
+function build(sink, detail) {
+  const out=withFootprintCaps(sink);
+  wing(out,courtyardNorthOutline,northRoofHeights,detail,zinc);
   wing(
     out,
     [
@@ -201,6 +215,7 @@ function build(out, detail) {
   box(out, 'roof', [-48.01, 11.41, -19.18], [-18.4, 12.17, -15.25], pale);
   marketElevation(out, detail);
   galleryFront(out, detail);
+  westEntry(out,detail);
 }
 
 export const buildMaster = (out) => build(out, 2);

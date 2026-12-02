@@ -9,16 +9,18 @@
     "longitude": 31.224072,
     "latitude": 30.042584
   },
-  "visualBrief": "Stepped pale limestone theatre wings and arcades around a shadowed, tall entrance bay.",
+  "visualBrief": "Two domes and pale stepped limestone wings frame the northeast arcades, arched gateway and open courtyard.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the garden and fountain approach northwards from the primary hall."
+    "origin": "Public approach datum at the foot of the entrance stair.",
+    "note": "Local +Z faces the northeastern garden and Saad Zaghloul statue."
   },
   "sourceFacts": {
     "opened": 1988,
-    "mainHallCapacity": 1200
+    "mainHallCapacity": 1200,
+    "architect": "Nikken Sekkei",
+    "architecturalHeightMeters": 42
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
@@ -27,19 +29,25 @@
     "https://www.bibalex.org/Attachments/Publications/Files/201608231017052559_hassanfathiwebsite.pdf#page=109",
     "https://commons.wikimedia.org/wiki/Category:Cairo_Opera_House",
     "https://www.mapmasr.com/en/place/cairo-opera-house",
-    "https://whc.unesco.org/en/list/89/maps/"
+    "https://whc.unesco.org/en/list/89/maps/",
+    "https://www.nikken.jp/en/about/tg1is200000002uf-att/MENA_Brochure_2017.pdf#page=30",
+    "https://bu.edu.eg/portal/uploads/Engineering%2C%20Benha/Architectural%20Engineering/6066/publications/Assoc.%20Prof/%20Kamal%20Mahmoud%20Kamal%20Mohamed%20Elgabalawy_8%20The%20meaning%20behind%20the%20domes.pdf#page=13",
+    "https://www.cairotoptours.com/en-au/egypt-travel-guide/cairo-travel-guide/egyptian-opera-house"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       31.224072,
       30.042584
     ],
-    "heading": 2.9845130209103035,
-    "groundModelY": 0,
+    "heading": 2.1739492862589023,
+    "groundModelY": 0.027321462509269565,
     "source": "https://www.openstreetmap.org/relation/2844528",
     "sourceDocument": "site-reference.json",
-    "note": "The named Gezira opera campus relation and published visitor point identify the modern venue. The aerial view from north places the garden in front of the hall. The model uses a near-north bearing as an estimate. The main hall footprint and signed entry bearing need native verification."
+    "note": "The two domes, courtyard, stepped arcades and entrance follow the retained opera building. The northeastern entrance faces the Saad Zaghloul statue and the independently mapped garden approach.",
+    "elevationMeters": 21.063,
+    "mapGeometryHash": "sha256:1512e008e59fa9ed250a3b728227d0134b7f16f0030972f8423d96ea0c43b184",
+    "mapGeometrySource": "map-frame.json"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -89,49 +97,48 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Roof subdivisions, individual arches and stair dimensions use representative exterior proportions. The main roof crown follows Nikken Sekkei’s published 42 m height."
   ],
   "qaCameras": [
     {
-      "name": "fountain-approach",
+      "name": "northeast-garden",
       "position": [
-        42,
-        26,
-        114
-      ],
-      "lookAt": [
-        0,
-        15,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "recessed-arcades",
-      "position": [
-        -5,
-        5,
-        67
-      ],
-      "lookAt": [
-        0,
-        12,
-        27
-      ],
-      "fov": 57
-    },
-    {
-      "name": "stepped-rear",
-      "position": [
-        -92,
-        77,
-        -92
+        56,
+        34,
+        132
       ],
       "lookAt": [
         0,
         13,
-        0
+        18
+      ],
+      "fov": 40
+    },
+    {
+      "name": "court-and-domes",
+      "position": [
+        -71,
+        95,
+        65
+      ],
+      "lookAt": [
+        3,
+        15,
+        13
+      ],
+      "fov": 42
+    },
+    {
+      "name": "main-portal",
+      "position": [
+        17,
+        8.7,
+        89
+      ],
+      "lookAt": [
+        6,
+        7.5,
+        58
       ],
       "fov": 46
     }
@@ -140,20 +147,20 @@
     "optimize": false
   },
   "size": [
-    108,
-    28.299999237060547,
-    87
+    99.43510055541992,
+    43.1599999666214,
+    141.91425323486328
   ],
   "actualBounds": {
     "min": [
-      -54,
-      0,
-      -41
+      -47.121681213378906,
+      -1.159999966621399,
+      -73.36425018310547
     ],
     "max": [
-      54,
-      28.299999237060547,
-      46
+      52.313419342041016,
+      42,
+      68.55000305175781
     ]
   },
   "sharedSurfaces": [
@@ -179,10 +186,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1844,
-    "vertices": 3688,
+    "triangles": 2406,
+    "vertices": 4844,
     "materials": 5,
-    "bytes": 158088,
-    "sha256": "sha256:bd3de9b06d7d2c3b5c17fee8cff4ef24b4214362f462c27854f70614e31a6dae"
+    "bytes": 206512,
+    "sha256": "sha256:e1a788b2eebdc68a8883de6747b9bd2bf393dc87d11429fbee43b0fb85bb758e"
   }
 }

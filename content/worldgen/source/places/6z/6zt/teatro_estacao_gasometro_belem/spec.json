@@ -1,0 +1,373 @@
+{
+  "id": "teatro_estacao_gasometro_belem",
+  "assetId": "molen.worldgen.structure.teatro_estacao_gasometro_belem",
+  "title": "Teatro Estação Gasômetro",
+  "category": "theatre pavilion",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -48.4732085466,
+    "latitude": -1.4534002265
+  },
+  "visualBrief": "A colonial-green iron theatre pavilion with clear gables, exposed trusses, acoustic metal roof and two canopy skylight bays.",
+  "size": [
+    26.59177589416504,
+    10.640000104904175,
+    38.75860404968262
+  ],
+  "actualBounds": {
+    "min": [
+      -13.004483222961426,
+      -1.2999999523162842,
+      -18.66915512084961
+    ],
+    "max": [
+      13.587292671203613,
+      9.34000015258789,
+      20.089448928833008
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z points toward the approximate west-facing park entry gable. +X runs along the gable toward the park’s south edge.",
+    "origin": "Local fitted grade at the theatre"
+  },
+  "sourceFacts": {
+    "reassembled": 1997,
+    "site": "Parque da Residência",
+    "structure": "Reused former Largo São José gasworks iron shed"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.openstreetmap.org/way/683751569",
+    "https://secult.pa.gov.br/espacosecultpag/22/teatros/",
+    "https://portal.iphan.gov.br/uploads/ckfinder/arquivos/VI_coloquio_t1_restauracao_gasometro.pdf#page=6",
+    "https://bdm.ufpa.br/server/api/core/bitstreams/fda8ef62-531c-468a-9d26-2403d615997c/content#page=13",
+    "https://palcobelem.com.br/local/teatro-esta%C3%A7%C3%A3o-gas%C3%B4metro",
+    "https://whc.unesco.org/en/list/1774/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -48.4732085466,
+      -1.4534002265
+    ],
+    "heading": -1.5253730473740734,
+    "groundModelY": 0,
+    "elevationMeters": 17.25,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:10baf2db288e29713ca0653befc485172b56326346faae4108bb14008cf7617d",
+    "source": "https://www.openstreetmap.org/way/683751569",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The independent theatre pavilion fits its park-side footprint. The adjacent governor’s residence and public park circulation stay separate."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The retained outline controls the envelope. The roof height, iron sections, glazing divisions, sill, apron and the visible suggestion of seating use representative exterior proportions. The retained park vectors do not resolve the final pedestrian connection up to the apron."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-gable",
+      "position": [
+        -25,
+        12,
+        57
+      ],
+      "lookAt": [
+        1,
+        4,
+        8
+      ],
+      "fov": 43
+    },
+    {
+      "name": "roof-and-sidelights",
+      "position": [
+        31,
+        38,
+        -37
+      ],
+      "lookAt": [
+        1,
+        3,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "green-iron-doorway",
+      "position": [
+        -7,
+        4.2,
+        33
+      ],
+      "lookAt": [
+        1,
+        3.6,
+        18
+      ],
+      "fov": 38
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6z/6zt/teatro_estacao_gasometro_belem/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.25
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.73,
+        "metallic": 0.24
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "footing": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "stage": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.75,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#dfedee",
+        "name": "Clear pavilion glazing",
+        "roughness": 0.21,
+        "metallic": 0.02,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.37
+        ],
+        "doubleSided": true
+      },
+      "roofGlass": {
+        "slot": "roof",
+        "localRef": "palette:#b4d2cb",
+        "name": "Tempered roof glazing",
+        "roughness": 0.25,
+        "metallic": 0.05,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.52
+        ],
+        "doubleSided": true
+      },
+      "fascia": {
+        "slot": "trim",
+        "localRef": "palette:#f3e2b0",
+        "name": "Entrance sign trim",
+        "roughness": 0.69,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.73,
+            "metallic": 0.24
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "footing": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "stage": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#dfedee",
+            "name": "Clear pavilion glazing",
+            "roughness": 0.21,
+            "metallic": 0.02,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.37
+            ],
+            "doubleSided": true
+          },
+          "roofGlass": {
+            "slot": "roof",
+            "localRef": "palette:#b4d2cb",
+            "name": "Tempered roof glazing",
+            "roughness": 0.25,
+            "metallic": 0.05,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.52
+            ],
+            "doubleSided": true
+          },
+          "fascia": {
+            "slot": "trim",
+            "localRef": "palette:#f3e2b0",
+            "name": "Entrance sign trim",
+            "roughness": 0.69,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.73,
+            "metallic": 0.24
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "footing": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "stage": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#dfedee",
+            "name": "Clear pavilion glazing",
+            "roughness": 0.21,
+            "metallic": 0.02,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.37
+            ],
+            "doubleSided": true
+          },
+          "roofGlass": {
+            "slot": "roof",
+            "localRef": "palette:#b4d2cb",
+            "name": "Tempered roof glazing",
+            "roughness": 0.25,
+            "metallic": 0.05,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.52
+            ],
+            "doubleSided": true
+          },
+          "fascia": {
+            "slot": "trim",
+            "localRef": "palette:#f3e2b0",
+            "name": "Entrance sign trim",
+            "roughness": 0.69,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3586,
+    "vertices": 7174,
+    "materials": 8,
+    "bytes": 305736,
+    "sha256": "sha256:a79483a7a886c01916a47793cd9d768fb3f179cc017addf92f7cf826a9d5f292"
+  }
+}

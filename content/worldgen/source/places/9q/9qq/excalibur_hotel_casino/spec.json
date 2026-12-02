@@ -11,20 +11,20 @@
   },
   "visualBrief": "White crenellated castle front · Alternating red and blue conical turrets · Pair of pale hotel wings behind",
   "size": [
-    189.46500396728516,
-    76,
-    169.5
+    247.28599548339844,
+    83.66499996185303,
+    244.1500015258789
   ],
   "actualBounds": {
     "min": [
-      -95.06500244140625,
-      0,
-      -95.4000015258789
+      -126.47799682617188,
+      -3.6649999618530273,
+      -118.68099975585938
     ],
     "max": [
-      94.4000015258789,
-      76,
-      74.0999984741211
+      120.80799865722656,
+      80,
+      125.46900177001953
     ]
   },
   "nativeAxes": {
@@ -37,11 +37,6 @@
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -60,7 +55,11 @@
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
     "https://en.wikipedia.org/wiki/Excalibur_Hotel_and_Casino",
     "https://static.mgmresorts.com/content/dam/MGM/excalibur/hotel/excalibur-property-map.pdf",
-    "https://excalibur.mgmresorts.com/"
+    "https://excalibur.mgmresorts.com/",
+    "https://www.openstreetmap.org/relation/8086330",
+    "https://www.openstreetmap.org/way/114857390",
+    "https://www.openstreetmap.org/way/114859870",
+    "https://www.skyscrapercenter.com/complex/624"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -70,18 +69,29 @@
     ],
     "heading": 1.5707963267948966,
     "groundModelY": 0,
+    "mappedFootprint": "Retained R8086330 resort plan and W114857390 and W114859870 tower plans, preserving four courtyards.",
+    "terrainElevation": 652,
+    "terrainBasis": "Standard World Explorer terrain and surface grading over retained effective zoom-13 relief below the property.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/9q/9qq/excalibur_hotel_casino/models/skyline.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6
+    "errorMeters": 6,
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 1.5,
+        "prune": true
+      }
+    }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Castle details and hotel window grouping approximate the exterior. The overpass, tram access, and neighboring buildings remain native."
   ],
   "qaCameras": [
     {
@@ -103,10 +113,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3252,
-    "vertices": 6344,
-    "materials": 5,
-    "bytes": 270608,
-    "sha256": "sha256:2f6279885e62f16a88ae57184436a68437a05076533cf39e160dafe6109178f3"
+    "triangles": 6010,
+    "vertices": 12104,
+    "materials": 4,
+    "bytes": 510652,
+    "sha256": "sha256:040ffac63031b674810bc846f84d9d88093d3a9fa847bf316c77f305ce65b4a7"
   }
 }

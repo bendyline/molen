@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abai_opera_ballet_theatre_almaty",
+  "kind": "static-structure",
+  "title": "Abai Kazakh National Opera and Ballet Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abai_opera_ballet_theatre_almaty",
+        "output": "assets/places/tx/txw/abai_opera_ballet_theatre_almaty/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6318ef2728d285d4cb23b11350013efdc1345bdc43b72ae2e8af9d805da111f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

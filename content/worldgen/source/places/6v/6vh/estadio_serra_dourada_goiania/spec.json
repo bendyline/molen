@@ -1,0 +1,250 @@
+{
+  "id": "estadio_serra_dourada_goiania",
+  "assetId": "molen.worldgen.structure.estadio_serra_dourada_goiania",
+  "title": "Estádio Serra Dourada",
+  "category": "stadium",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -49.23415717275574,
+    "latitude": -16.699117365993256
+  },
+  "sourceFacts": {
+    "architect": "Paulo Mendes da Rocha",
+    "opened": 1975,
+    "structure": "Reinforced concrete bowl and two long cantilever sectors",
+    "pitchMeters": [
+      110,
+      75
+    ],
+    "turfMeters": [
+      118,
+      80
+    ],
+    "lightMasts": 6,
+    "scoreboards": 2,
+    "architecturalHeightMeters": 35,
+    "heightEstimated": true
+  },
+  "visualBrief": "Oval urban stadium with a sunken grass pitch, pale concrete grandstands, two shallow cantilevers, open end courts and six lighting masts.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z follows the long pitch axis toward the south scoreboard and court.",
+    "origin": "Centre of the retained stadium pitch and standard terrain datum."
+  },
+  "geometrySource": "Original metre-scale model from the exact retained stadium shell and published Goiás and architectural references.",
+  "referencePages": [
+    "https://goias.gov.br/esporte/estadio-serra-dourada/",
+    "https://goias.gov.br/esporte/wp-content/uploads/sites/53/2024/10/4.-Anexo-C.1-Memorial-Descritivo.pdf#page=2",
+    "https://arquitecturaviva.com/obras/estadio-municipal-serra-dourada",
+    "https://creago.org.br/uploads/pagina/3063/CIKwGm0cvm33PMgfeLVpq8sMME4o968n.pdf#page=156",
+    "https://www.openstreetmap.org/relation/2512536",
+    "https://mapcarta.com/W130986209",
+    "https://whc.unesco.org/en/list/0993/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -49.23415717275574,
+      -16.699117365993256
+    ],
+    "heading": -0.15887073297941962,
+    "datum": "sea-level",
+    "elevation": 805.021,
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/2512536",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6v/6vh/estadio_serra_dourada_goiania/models/serra-dourada.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.4,
+        "surfaces": {
+          "podium": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "apron": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.46,
+            "roughness": 0.69
+          },
+          "pitch": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          },
+          "seats": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.89
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "podium": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "apron": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.46,
+            "roughness": 0.69
+          },
+          "pitch": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          },
+          "seats": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.89
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Approximate survey-free representation of the public exterior and open bowl. Concourse height, seating rows, turf and scoreboard dimensions are simplified.",
+    "The existing public era is represented. The model covers the stadium alone. Goiânia Arena, parking, plazas, and public roads follow the ordinary World Explorer map."
+  ],
+  "qaCameras": [
+    {
+      "name": "open-bowl",
+      "position": [
+        194,
+        105,
+        165
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "cantilever-and-concourse",
+      "position": [
+        -216,
+        32,
+        -45
+      ],
+      "lookAt": [
+        -12,
+        15,
+        -4
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    272.7880096435547,
+    37.09999990463257,
+    280.08399963378906
+  ],
+  "actualBounds": {
+    "min": [
+      -135.56100463867188,
+      -2.0999999046325684,
+      -145.78799438476562
+    ],
+    "max": [
+      137.2270050048828,
+      35,
+      134.29600524902344
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7825,
+    "vertices": 15349,
+    "materials": 7,
+    "bytes": 650568,
+    "sha256": "sha256:c405574e29e59f1062460d6ba5ae96c42716888121797e5bdbee496d4fb7647d"
+  }
+}

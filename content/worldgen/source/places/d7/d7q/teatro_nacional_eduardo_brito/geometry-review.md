@@ -1,11 +1,16 @@
 # Teatro Nacional Eduardo Brito exterior review
 
-The pale arch sequence and deep foyer shade are prominent in the public front, with a contrasting taller auditorium block beyond. The field of shallow steps follows the documented approach and omits landscaping.
+The theatre aligns to its exact retained axis. The stage tower, lower wings, recessed glazing, and separately mapped portico columns fit the original tile. The public canopy and stone stair meet the forecourt grade. The building mask affects the theatre and its attached mapped parts, with the campus buildings and surrounding routes preserved.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+Representative public exterior with simplified stair, individual arch and glazing detail. Mapped heights determine the major masses. Existing viewer forecourt surfaces are preserved. Procedural park plants remain visible on a small portion of the lower stair.
 
-Source hash sha256:aa2e1230fcb3f318cf3fb07df52f694fe97eb9a41ef4ce48eecc46d2bbe4b074
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 944 |
+| district | 1280 |
+| street | 1436 |
+| closeup | 1436 |
 
-Staged runtime hash sha256:ba2c419b4e976f54e9c74716e1a88f29b2b7a6f5d10e36cded43764c6be621e8
+Source sha256:c4a85b8f85a541e3320e2e42e926bfe7af830e0156e7c5ea3747979739f511be. Runtime sha256:1aad0b96f62c1f82c6839c3e98b1510edd69c336f9e2ad997e80768ce4e5bcd1.
 
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+[Native geographic placement review](native-placement-review.json)

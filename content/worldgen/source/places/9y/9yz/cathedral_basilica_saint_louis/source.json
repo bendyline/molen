@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_basilica_saint_louis",
+  "kind": "static-structure",
+  "title": "Cathedral Basilica of Saint Louis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_basilica_saint_louis",
+        "output": "assets/places/9y/9yz/cathedral_basilica_saint_louis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a99bb1ea2b3be3dee7e075ee93a74b2ae06c63e274f84cb558260473f67a4f15"
+      }
+    ],
+    "generators": [
+      {
+        "id": "outline",
+        "path": "models/site-outline.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/basilica.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

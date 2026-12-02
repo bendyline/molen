@@ -1,0 +1,244 @@
+{
+  "id": "villa_empain_brussels",
+  "assetId": "molen.worldgen.structure.villa_empain_brussels",
+  "title": "Villa Empain",
+  "category": "cultural centre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 4.38427,
+    "latitude": 50.80746
+  },
+  "sourceFacts": {
+    "architect": "Michel Polak",
+    "owner": "Boghossian Foundation",
+    "style": "Art Deco",
+    "publicCulturalCentreSince": 2010,
+    "mappedHeightMeters": 11,
+    "modelTopMeters": 10.7135,
+    "baseMinMeters": -1.089,
+    "villaWay": 159475646,
+    "attachedCanopyWay": 1089799188
+  },
+  "visualBrief": "Three terraced granite levels with rounded corners, copper setback roof, bronze-framed bays and a geometric entry canopy.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces northeast toward Avenue Franklin Roosevelt. Local −Z faces the garden.",
+    "origin": "Retained centre and terrain reference of W159475646."
+  },
+  "geometrySource": "Original metre-scale interpretation of exact retained W159475646 and its attached front canopy, with proportions and materials from Brussels-Capital and the restoration team.",
+  "referencePages": [
+    "https://villaempain.com/en/the-boghossian-foundation/the-villa-empain/",
+    "https://villaempain.com/en/the-boghossian-foundation/the-villa-empain/louis-empain-and-michel-polak/",
+    "https://doc.patrimoine.brussels/REGISTRE/AG/042_056.pdf#page=3",
+    "https://www.ma2.be/en/projects/villa-empain-18/",
+    "https://crms.brussels/sites/default/files/avis/733/BXL21054_733_PREA_Villa_Empain_terrasse.pdf#page=1",
+    "https://www.openstreetmap.org/way/159475646",
+    "https://www.openstreetmap.org/way/1089799188",
+    "https://whc.unesco.org/document/159805#page=6"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      4.38427,
+      50.80746
+    ],
+    "heading": 1.9832067683909353,
+    "elevation": 98.56155374106379,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/159475646",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u15/villa_empain_brussels/models/villa-empain.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 1.35,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.88,
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.78
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.81
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.88
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "metallic": 0.38,
+            "roughness": 0.57
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "metallic": 0.33,
+            "roughness": 0.69
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.22,
+            "roughness": 0.41
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.78
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.81
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.88
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "metallic": 0.38,
+            "roughness": 0.57
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "metallic": 0.33,
+            "roughness": 0.69
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.22,
+            "roughness": 0.41
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Approximate medium-fi public exterior, including the attached northeast metal canopy, steps and house-side pergolas.",
+    "Brasswork, paving, bronze window proportions and multiple roof heights are simplified from the exterior references. The separate southwest terrace, pool, lodge and pergolas remain ordinary map features."
+  ],
+  "qaCameras": [
+    {
+      "name": "roosevelt-entrance",
+      "position": [
+        -13,
+        4.9,
+        32
+      ],
+      "lookAt": [
+        2.3,
+        3.8,
+        10.5
+      ],
+      "fov": 55
+    },
+    {
+      "name": "garden-massing",
+      "position": [
+        27,
+        9.4,
+        -31
+      ],
+      "lookAt": [
+        1.9,
+        4.7,
+        -2
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    31.251147270202637,
+    11.802500009536743,
+    29.59200096130371
+  ],
+  "actualBounds": {
+    "min": [
+      -14.428147315979004,
+      -1.0889999866485596,
+      -11.71500015258789
+    ],
+    "max": [
+      16.822999954223633,
+      10.713500022888184,
+      17.87700080871582
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3386,
+    "vertices": 6820,
+    "materials": 7,
+    "bytes": 290336,
+    "sha256": "sha256:26bfe47649f3e0de4fdac212e475916ce1e4730aee9dc16eebb58746311c08b2"
+  }
+}

@@ -4,6 +4,12 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import {
+  outwardRing,
+  wallFace,
+  fbox,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import site from './site-controls.json' with { type: 'json' };
 import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -90,89 +96,220 @@ function arch(out, x, width, start, depth, wallHeight, detail) {
       quad(out, 'wall', p, q, [q[0], q[1], depth - 0.57], [p[0], p[1], depth - 0.57], cream);
   }
 }
-function wing(out, sign, detail) {
-  const bounds = [sign * 15.5, sign * 70.8],
-    x0 = Math.min(...bounds),
-    x1 = Math.max(...bounds);
-  const xCentre = (x0 + x1) / 2;
-  box(out, 'wall', [x0, 0.32, -20.3], [x1, 14.1, 18.16], ivory);
-  box(out, 'base', [x0 - 0.52, 0.2, 17.9], [x1 + 0.52, 1.26, 23.79], stone);
-  box(out, 'wall', [x0 - 0.51, 7.8, 18.1], [x1 + 0.51, 13.5, 22.1], ivory);
-  box(out, 'wall', [x0 - 0.9, 13.35, -20.65], [x1 + 0.9, 14.33, 23.28], ivory);
-  hip(out, x0 - 1.21, x1 + 1.21, -22.35, 24.35, 14.26, 20.4, 11.7, detail);
-  box(out, 'glass', [x0 + 0.35, 2.12, 18.13], [x1 - 0.35, 7.55, 18.61], dark);
-  const bays = [5, 7, 9, 11][detail],
-    span = (x1 - x0 - 0.3) / bays;
-  for (let i = 0; i < bays; i++) {
-    const x = x0 + 0.15 + span * (i + 0.5);
-    arch(out, x, span - 0.95, 5.12, 22.7, 8.08, detail);
-    const edge = x - span / 2;
-    box(out, 'wall', [edge - 0.4, 1.01, 18.5], [edge + 0.43, 8.01, 22.78], ivory);
-    if (detail) {
-      box(out, 'trim', [x - 0.21, 2.65, 18.56], [x + 0.21, 7.21, 18.79], shadow);
-      box(out, 'glass', [x - span * 0.31, 9.48, 22.02], [x + span * 0.31, 12.4, 22.22], blue);
-      if (detail >= 2) beam(out, 'wall', [x, 9.45, 22.24], [x, 12.45, 22.24], 0.19, 0.17, white);
-    }
-  }
-  box(out, 'wall', [x1 - 0.64, 1.01, 18.37], [x1 + 0.1, 8.18, 22.83], ivory);
-  const rear = [sign * 42.4, sign * 63.1],
-    a = Math.min(...rear),
-    b = Math.max(...rear);
-  box(out, 'wall', [a, 0.25, -40.7], [b, 13.25, -20.12], cream);
-  hip(out, a - 0.85, b + 0.85, -41.2, -18.9, 13.22, 17.7, 5.1, detail);
-  if (detail) {
-    for (let i = 0; i < 6; i++) {
-      const x = xCentre - 22.2 + 8.8 * i;
-      box(out, 'glass', [x - 1.27, 7.83, -20.41], [x + 1.27, 11.23, -20.24], blue);
+export const mappedOutline = site.outline;
+const { front, center, approach } = site;
+const left = site.outline[2][0],
+  right = site.outline[1][0];
+const bell = 13.26,
+  wingEave = 14.34;
+const yDoor = approach.top + 0.045;
+function wallPanel(out, slot, F, u0, u1, y0, y1, d, color) {
+  quad(out, slot, F.P(u0, y0, d), F.P(u1, y0, d), F.P(u1, y1, d), F.P(u0, y1, d), color);
+}
+function sitePerimeter(out, detail) {
+  const ring = outwardRing(mappedOutline);
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i],
+      b = ring[(i + 1) % ring.length];
+    const F = wallFace(a, b);
+    const frontFace = a[1] === front && b[1] === front;
+    const g0 = site.grades[mappedOutline.indexOf(a)],
+      g1 = site.grades[mappedOutline.indexOf(b)];
+    const plinth = F.P(0, g0);
+    const rise = F.P(F.length, g1);
+    const plinthColor = frontFace ? cream : stone;
+    quad(out, 'base', F.P(0, site.baseY), F.P(F.length, site.baseY), rise, plinth, plinthColor);
+    if (frontFace) continue;
+    quad(
+      out,
+      'wall',
+      plinth,
+      rise,
+      F.P(F.length, wingEave),
+      F.P(0, wingEave),
+      i % 3 ? ivory : cream,
+    );
+    if (detail === 0) continue;
+    fbox(out, 'wall', F, 0.04, F.length - 0.04, 13.68, 14.22, 0, 0.3, white);
+    const bays = Math.max(1, Math.round(F.length / (detail === 1 ? 8.3 : 5.35)));
+    for (let j = 0; j < bays; j++) {
+      const ratio = (j + 0.5) / bays;
+      const u = F.length * ratio;
+      const ground = g0 + (g1 - g0) * ratio;
+      const windowLow = Math.max(-0.25, ground + 0.84);
+      if (detail >= 2)
+        fbox(
+          out,
+          'wall',
+          F,
+          u - 1.27,
+          u + 1.27,
+          windowLow - 0.12,
+          windowLow + 0.06,
+          0.01,
+          0.24,
+          white,
+        );
+      wallPanel(out, 'glass', F, u - 1.06, u + 1.06, windowLow, windowLow + 3.1, 0.055, dark);
+      wallPanel(out, 'glass', F, u - 1.08, u + 1.08, 8.94, 11.9, 0.061, blue);
+      if (detail >= 2) {
+        wallPanel(out, 'trim', F, u - 0.065, u + 0.065, windowLow, windowLow + 3.1, 0.09, cream);
+        wallPanel(out, 'trim', F, u - 0.07, u + 0.07, 8.94, 11.9, 0.09, white);
+      }
     }
   }
 }
-function turret(out, detail) {
-  box(out, 'base', [-17.8, -0.44, -20.44], [17.8, 0.42, 33.25], stone);
-  box(out, 'wall', [-16.23, 0.36, -19.4], [16.23, 17.82, 25.52], ivory);
-  box(out, 'glass', [-14.92, 1.05, 25.47], [14.92, 8.5, 26.02], dark);
-  for (let i = 0; i < 3; i++) {
-    const x = -9.1 + 9.1 * i;
-    arch(out, x, 7.16, 5.62, 27.96, 9.14, detail);
-    box(out, 'wall', [x - 4.52, 0.55, 25.39], [x - 3.56, 9.37, 28.06], white);
-  }
-  box(out, 'wall', [12.61, 0.55, 25.33], [14.2, 9.33, 28.09], white);
-  box(out, 'wall', [-17, 9.02, 21.88], [17, 10.16, 28.31], white);
-  if (detail) {
-    for (const x of [-9.1, 0, 9.1]) {
-      box(out, 'wall', [x - 2.18, 11.68, 25.38], [x + 2.18, 15.81, 25.67], white);
-      box(out, 'glass', [x - 1.71, 12.22, 25.66], [x + 1.71, 15.46, 25.85], blue);
-      beam(out, 'wall', [x, 12.26, 25.87], [x, 15.44, 25.87], 0.14, 0.14, ivory);
-    }
-    box(out, 'wall', [-16.09, 16.19, 25.47], [16.09, 16.61, 25.74], white);
-  }
-  box(out, 'wall', [-14.97, 15.96, -9.43], [14.97, 19.7, 23.7], cream);
-  hip(out, -16.87, 16.87, -11.24, 25.38, 19.6, 22.8, 8.2, detail);
-  box(out, 'wall', [-6.44, 20.65, -2.66], [6.44, 24.22, 11.03], ivory);
-  box(out, 'glass', [-4.37, 21.22, 10.95], [4.37, 23.45, 11.13], dark);
-  hip(out, -7.32, 7.32, -3.9, 12.26, 24.16, 26.38, 6.28, detail);
-  box(out, 'wall', [-4.18, 25.7, 0.36], [4.18, 27.41, 8.06], ivory);
-  hip(out, -4.93, 4.93, -0.44, 8.88, 27.35, 29.15, 4.23, detail);
-  box(out, 'wall', [-1.18, 28.87, 3.18], [1.18, 29.7, 5.27], shadow);
-  tube(out, 'trim', [0, 29.67, 4.22], [0, 33, 4.22], 0.078, gold, 6);
-  for (let i = 0; i < 6; i++) {
-    const y = 29.88 + 0.46 * i;
-    const r = 0.42 - 0.038 * i;
-    tube(out, 'trim', [0, y, 4.22], [0, y + 0.16, 4.22], r, gold, detail ? 8 : 5);
-  }
-  for (let i = 0; i < 4; i++)
+function arcadedFront(out, x0, x1, base, head, count, detail) {
+  const pier = 0.58;
+  const span = (x1 - x0) / count;
+  const ap = front - 0.07,
+    glassZ = front - 2.52;
+  box(out, 'wall', [x0, head - 0.08, glassZ - 0.22], [x1, wingEave, front], ivory);
+  box(out, 'glass', [x0 + 0.17, base, glassZ], [x1 - 0.17, head, glassZ + 0.13], dark);
+  for (let i = 0; i < count; i++) {
+    const x = x0 + span * (i + 0.5);
+    arch(out, x, span - 2 * pier, head - 2.31, ap, head + 0.015, detail);
+    const edge = x0 + span * i;
     box(
       out,
-      'base',
-      [-12.3, 0.04, 28.04 + i * 0.76],
-      [12.3, 0.83 - 0.19 * i, 29.05 + i * 0.76],
+      'wall',
+      [edge + 0.015, site.baseY, glassZ],
+      [edge + pier, head, ap],
+      i % 2 ? ivory : white,
+    );
+    if (detail > 0) {
+      box(out, 'wall', [x - 1.33, 9.12, ap - 0.052], [x + 1.33, 12.72, ap + 0.1], white);
+      box(out, 'glass', [x - 1.04, 9.47, front + 0.047], [x + 1.04, 12.39, front + 0.12], blue);
+      if (detail >= 2)
+        beam(out, 'wall', [x, 9.5, front + 0.144], [x, 12.37, front + 0.144], 0.126, 0.108, cream);
+      box(
+        out,
+        'wall',
+        [edge + pier + 0.02, base, glassZ + 0.127],
+        [edge + pier + 0.28, head - 0.46, glassZ + 0.23],
+        ivory,
+      );
+    }
+  }
+  box(out, 'wall', [x1 - pier, site.baseY, glassZ], [x1 - 0.015, head, ap], ivory);
+  box(out, 'wall', [x0, head - 0.19, glassZ], [x1, head + 0.21, front + 0.16], white);
+  box(out, 'wall', [x0, 13.21, front - 0.26], [x1, 14.41, front + 0.25], ivory);
+}
+function northGallery(out, detail) {
+  const wings = [left, center - bell, center + bell, right];
+  const count = [5, 6, 8, 9][detail];
+  arcadedFront(out, wings[0], wings[1], -0.18, 8.04, count, detail);
+  arcadedFront(out, wings[2], wings[3], -0.71, 8.04, count, detail);
+  const lo = wings[1],
+    hi = wings[2],
+    recess = front - 2.9;
+  box(out, 'wall', [lo, 9.02, recess - 0.24], [hi, 17.82, front - 0.015], ivory);
+  box(out, 'glass', [lo + 0.34, yDoor, recess], [hi - 0.34, 9.16, recess + 0.15], dark);
+  const span = (hi - lo) / 3;
+  for (let i = 0; i < 3; i++) {
+    const x = lo + span * (i + 0.5);
+    arch(out, x, span - 1.05, 5.51, front - 0.052, 9.16, detail);
+    const edge = lo + span * i;
+    box(out, 'wall', [edge + 0.02, site.baseY, recess], [edge + 0.75, 9.24, front - 0.028], white);
+    if (detail > 0) {
+      box(out, 'glass', [x - 1.55, 11.44, front - 0.02], [x + 1.55, 15.07, front + 0.12], blue);
+      beam(out, 'wall', [x, 11.53, front + 0.15], [x, 15.01, front + 0.15], 0.134, 0.108, ivory);
+    }
+  }
+  box(out, 'wall', [hi - 0.72, site.baseY, recess], [hi - 0.025, 9.31, front - 0.029], white);
+  box(out, 'wall', [lo, 9.11, front - 0.28], [hi, 10.11, front + 0.245], white);
+  if (detail > 0) {
+    box(
+      out,
+      'trim',
+      [center - 1.17, yDoor, recess + 0.155],
+      [center + 1.17, yDoor + 3.04, recess + 0.205],
+      shadow,
+    );
+    box(
+      out,
+      'glass',
+      [center - 1.01, yDoor + 0.1, recess + 0.204],
+      [center + 1.01, yDoor + 2.91, recess + 0.249],
+      blue,
+    );
+    box(
+      out,
+      'trim',
+      [center - 0.063, yDoor + 0.05, recess + 0.249],
+      [center + 0.063, yDoor + 3.01, recess + 0.313],
       stone,
     );
+  }
+  // The recessed entry floor spans the stoop to the protected frontage edge.
+  box(
+    out,
+    'base',
+    [center - approach.width * 0.5, approach.top - 0.33, recess],
+    [center + approach.width * 0.5, approach.top, front],
+    stone,
+  );
+}
+function roofs(out, detail) {
+  for (const [low, high] of [
+    [left - 0.9, center - bell + 0.75],
+    [center + bell - 0.75, right + 0.9],
+  ])
+    hip(out, low, high, -4.16, front + 0.95, wingEave - 0.04, 20.05, 12.2, detail);
+  hip(out, -19.76, 20.52, -37.8, 1.05, wingEave - 0.04, 19.67, 12.35, detail);
+  box(out, 'wall', [center - 12.65, 14.08, -4.15], [center + 12.65, 19.64, front - 0.45], cream);
+  hip(out, center - 14.01, center + 14.01, -5.48, front + 0.7, 19.62, 22.8, 7.35, detail);
+  box(out, 'wall', [center - 5.61, 20.59, 11.97], [center + 5.61, 24.19, 24.46], ivory);
+  box(out, 'glass', [center - 3.84, 21.21, 24.42], [center + 3.84, 23.6, 24.61], dark);
+  if (detail >= 2) {
+    for (const shift of [-2.55, 0, 2.55])
+      beam(
+        out,
+        'wall',
+        [center + shift, 21.41, 24.66],
+        [center + shift, 23.59, 24.66],
+        0.195,
+        0.166,
+        white,
+      );
+  }
+  hip(out, center - 6.41, center + 6.41, 10.89, 25.55, 24.13, 26.41, 5.55, detail);
+  box(out, 'wall', [center - 3.73, 25.71, 14.71], [center + 3.73, 27.44, 21.86], ivory);
+  hip(out, center - 4.41, center + 4.41, 13.95, 22.66, 27.4, 29.15, 3.82, detail);
+  const z = 18.32;
+  box(out, 'wall', [center - 0.97, 28.87, z - 1.0], [center + 0.97, 29.72, z + 0.99], shadow);
+  tube(out, 'trim', [center, 29.67, z], [center, 33, z], 0.078, gold, 6);
+  for (let i = 0; i < 6; i++) {
+    const y = 29.88 + 0.46 * i,
+      radius = 0.42 - 0.038 * i;
+    tube(out, 'trim', [center, y, z], [center, y + 0.16, z], radius, gold, detail ? 8 : 5);
+  }
+}
+function entrySteps(out) {
+  const { x, z, width, depth, count, top, floor, centerSkew } = approach;
+  for (let i = 0; i < count; i++) {
+    const t = i / (count - 1),
+      near = z + (depth * i) / count,
+      far = z + (depth * (i + 1)) / count;
+    const y = top + (floor - top) * t;
+    const l = x - width * 0.5,
+      r = x + width * 0.5;
+    const skew = centerSkew * width * 0.5 * t * t;
+    const a = [l, y - skew, near],
+      b = [r, y + skew, near],
+      c = [r, y + skew, far],
+      d = [l, y - skew, far];
+    quad(out, 'base', d, c, b, a, stone);
+    quad(out, 'base', [l, site.baseY, far], [r, site.baseY, far], c, d, stone);
+    quad(out, 'base', [l, site.baseY, near], [l, site.baseY, far], d, a, stone);
+    quad(out, 'base', [r, site.baseY, far], [r, site.baseY, near], b, c, stone);
+  }
 }
 function hall(out, detail) {
-  wing(out, -1, detail);
-  wing(out, 1, detail);
-  turret(out, detail);
+  sitePerimeter(out, detail);
+  northGallery(out, detail);
+  roofs(out, detail);
+  entrySteps(out);
 }
 export const buildSkyline = (out) => hall(out, 0);
 export const buildDistrict = (out) => hall(out, 1);

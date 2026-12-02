@@ -1,0 +1,253 @@
+{
+  "id": "great_patriotic_war_museum_minsk",
+  "assetId": "molen.worldgen.structure.great_patriotic_war_museum_minsk",
+  "title": "Belarusian State Museum of the History of the Great Patriotic War",
+  "category": "historical museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.537901997566223,
+    "latitude": 53.91632686936267
+  },
+  "visualBrief": "Low angular ceramic-clad galleries, a fan of bright steel façade rays and a blue-green glazed Hall of Glory dome.",
+  "size": [
+    110.98546981811523,
+    27.37999963760376,
+    88.3538932800293
+  ],
+  "actualBounds": {
+    "min": [
+      -55.41645812988281,
+      -3.9000000953674316,
+      -44.78139877319336
+    ],
+    "max": [
+      55.56901168823242,
+      23.479999542236328,
+      43.57249450683594
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z follows the dome-to-Heroes Square axis and local +X points toward the lower park approach.",
+    "origin": "Same-ID retained museum venue point."
+  },
+  "sourceFacts": [
+    "The current museum opened in July 2014 in Victory Park.",
+    "Four angular blocks slope with the terrain. Eleven stainless-steel rays mark the primary ceremonial façade.",
+    "The Hall of Glory sits beneath the glazed roof dome; the retained dome part height is 21 metres.",
+    "The lower public park entrance and the higher Heroes Square entrance face different independent paved approaches.",
+    "The Hero City obelisk, its monument base and public stairs are separate mapped features."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.memorialmuseums.org/memorialmuseum/belarusian-state-museum-of-the-history-of-the-great-patriotic-war?locale=en",
+    "https://ais.by/story/3062",
+    "https://archi.ru/tech/55932/zdanie-kak-simvol-novyi-muzei-istorii-velikoi-otechestvennoi-voiny",
+    "https://idfi.ge/public/upload/IDFI_2019/Archieve/Conference_2019_PDF/Gabowitsch_Memorials.pdf#page=8",
+    "https://kprf.ru/international/ussr/132792.html",
+    "https://www.openstreetmap.org/way/127103385",
+    "https://www.openstreetmap.org/way/346360734"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      27.537901997566223,
+      53.91632686936267
+    ],
+    "heading": -0.04155685862075833,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/127103385",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The museum uses its independently mapped shell and contained Hall of Glory dome. Both public thresholds are set at their respective native grades."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exact dimensions of the angled rays, roof divisions and glass panels are medium-fi exterior approximations.",
+    "The model covers the museum building and its short entrance sills. The separate obelisk and Victory Park paths use retained map geometry."
+  ],
+  "qaCameras": [
+    {
+      "name": "Heroes Square frontage",
+      "position": [
+        78,
+        43,
+        119
+      ],
+      "lookAt": [
+        -2,
+        8,
+        -1
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Park entrance and Hall of Glory",
+      "position": [
+        101,
+        49,
+        -91
+      ],
+      "lookAt": [
+        12,
+        8,
+        -12
+      ],
+      "fov": 42
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u9/u9e/great_patriotic_war_museum_minsk/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "panel": {
+        "graph": "concrete_panel",
+        "slot": "wall",
+        "roughness": 0.87
+      },
+      "plinth": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.91
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.86
+      },
+      "steel": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.46,
+        "metallic": 0.28
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.35,
+        "metallic": 0.06
+      },
+      "textile": {
+        "localRef": "palette:#ffffff",
+        "name": "Flag fabric",
+        "slot": "trim",
+        "roughness": 0.94
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "panel": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.87
+          },
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.46,
+            "metallic": 0.28
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.35,
+            "metallic": 0.06
+          },
+          "textile": {
+            "localRef": "palette:#ffffff",
+            "name": "Flag fabric",
+            "slot": "trim",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "panel": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.87
+          },
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.46,
+            "metallic": 0.28
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.35,
+            "metallic": 0.06
+          },
+          "textile": {
+            "localRef": "palette:#ffffff",
+            "name": "Flag fabric",
+            "slot": "trim",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5562,
+    "vertices": 12394,
+    "materials": 6,
+    "bytes": 516584,
+    "sha256": "sha256:f54456940f67931faef93d77400230ec43f80b54a0c444e8be440f4a39e9bfdd"
+  }
+}

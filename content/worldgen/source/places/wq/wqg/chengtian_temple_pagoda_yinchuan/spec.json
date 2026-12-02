@@ -1,0 +1,235 @@
+{
+  "id": "chengtian_temple_pagoda_yinchuan",
+  "assetId": "molen.worldgen.structure.chengtian_temple_pagoda_yinchuan",
+  "title": "Chengtian Temple Pagoda",
+  "category": "brick pagoda",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.26527085900307,
+    "latitude": 38.463057547734
+  },
+  "visualBrief": "Tapering gray brick octagonal pagoda with eleven stacked corbelled eaves, a tall east-facing entrance arch, alternating small openings, and a glazed blue-green crowning finial.",
+  "size": [
+    26,
+    69,
+    30.610000610351562
+  ],
+  "actualBounds": {
+    "min": [
+      -13.169096946716309,
+      -4.5,
+      -11.579999923706055
+    ],
+    "max": [
+      12.830903053283691,
+      64.5,
+      19.030000686645508
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z is the east-facing courtyard approach.",
+    "origin": "Mapped tower centre in WGS84 and 1,116 metres representative sea-level grade."
+  },
+  "sourceFacts": {
+    "originalConstructionYear": 1050,
+    "presentReconstructionYear": 1820,
+    "publishedOverallHeightMetres": 64.5,
+    "publishedPlatformWidthMetres": 26,
+    "publishedPlatformHeightMetres": 2.6,
+    "publishedFirstStoreySideMetres": 5,
+    "octagonalStoreys": 11,
+    "primaryEntrance": "East"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://nx.people.com.cn/n2/2025/0109/c192482-41102558.html",
+    "https://www.chinaculturalcentre.my/wp-content/uploads/2021/08/yinchuan_downloadpdf_en.pdf#page=1",
+    "https://en.wikipedia.org/wiki/Pagoda_of_Chengtian_Temple",
+    "https://izy.cn/travel_guide/24b/0_0_6186_1_0_0.html",
+    "https://commons.wikimedia.org/wiki/File:20260810_Chengtian_Temple_Pagoda_01.jpg",
+    "https://zwgk.mct.gov.cn/zfxxgkml/qt/202012/t20201206_918486.html",
+    "https://www.openstreetmap.org/way/628248642"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.26527085900307,
+      38.463057547734
+    ],
+    "heading": 1.2722973955370909,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/628248642",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Retained tower and hall alignments set the axis. The documented square platform is offset 1.37 metres east of the shaft centre to leave the independent west hall unobstructed. The entrance treads are fitted to retained grade."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Representative intact exterior using documented architectural dimensions. Masonry details, individual windows, stair construction and platform alignment are approximate. Current conservation work and historic operating phases are documented by the source references.",
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        4,
+        23,
+        99
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "rear",
+      "position": [
+        -56,
+        31,
+        -75
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wq/wqg/chengtian_temple_pagoda_yinchuan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.92
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.91
+      },
+      "glaze": {
+        "slot": "roof",
+        "graph": "tile_glazed",
+        "roughness": 0.52,
+        "metallic": 0.07
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.66,
+        "metallic": 0.18
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.92
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "glaze": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.52,
+            "metallic": 0.07
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.66,
+            "metallic": 0.18
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.92
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "glaze": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.52,
+            "metallic": 0.07
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.66,
+            "metallic": 0.18
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7741,
+    "vertices": 16319,
+    "materials": 5,
+    "bytes": 683636,
+    "sha256": "sha256:186a7170d1aa23ba92fe10d798b3f8fbe66edbcb0c78812898cbc94ebd4a1168"
+  }
+}

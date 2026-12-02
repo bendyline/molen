@@ -17,7 +17,8 @@ const concrete = rgb('a4a7a1'),
 const front = 12.6;
 
 function mass(out, tier) {
-  box(out, 'stair', [-7.73, 0, -12.84], [7.73, 0.61, front + 0.2], concrete);
+  // Continue the gallery plinth below grade on the downhill side of the site.
+  box(out, 'stair', [-7.73, -3.65, -12.84], [7.73, 0.61, front + 0.2], concrete);
   box(out, 'painted', [-7.49, 0.61, -12.65], [7.49, 8.28, front], blue);
   box(out, 'trim', [-7.64, 8.21, -12.83], [7.64, 8.68, front + 0.19], pale);
   for (const x of [-7.47, 7.47])
@@ -44,7 +45,13 @@ function mass(out, tier) {
   const count = tier === 2 ? 6 : tier === 1 ? 4 : 3;
   for (let i = 0; i < count; i++) {
     const length = 1.53 * (1 - i / count);
-    box(out, 'stair', [-3.82, 0, 12.42], [3.82, (0.62 * (i + 1)) / count, 12.6 + length], concrete);
+    box(
+      out,
+      'stair',
+      [-3.82, i === 0 ? -1.25 : 0, 12.42],
+      [3.82, (0.62 * (i + 1)) / count, 12.6 + length],
+      concrete,
+    );
   }
 }
 function build(out, tier) {

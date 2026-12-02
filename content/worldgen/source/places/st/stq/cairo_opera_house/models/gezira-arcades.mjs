@@ -1,5 +1,11 @@
 /** Contemporary Gezira theater with a recessed entry and low stone arcades. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  loft,
+  normalFor,
+  radialRing,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import site from './site-controls.json' with { type: 'json' };
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -29,7 +35,7 @@ function face(out, name, points, color, direction = [0, 0, 1]) {
     n.reduce((sum, x, i) => sum + x * direction[i], 0) >= 0 ? points : [...points].reverse();
   quad(out, name, oriented, normalFor(...oriented.slice(0, 3)), color);
 }
-function arcade(out, cx, base, h, r, top, z, depth, segments, finish) {
+function arcade(out, cx, base, h, r, top, z, depth, segments, finish, glazed = true) {
   const profile = (i) => {
     const u = (i * 2) / segments - 1;
     return [cx + r * u, base + h + r * 0.94 * Math.pow(Math.max(0, 1 - u * u), 0.56)];
@@ -75,13 +81,14 @@ function arcade(out, cx, base, h, r, top, z, depth, segments, finish) {
       shaded,
     );
   }
-  box(
-    out,
-    'glass',
-    [cx - r + 0.06, base, z - depth - 0.19],
-    [cx + r - 0.06, base + h + r * 0.97, z - depth - 0.11],
-    closed,
-  );
+  if (glazed)
+    box(
+      out,
+      'glass',
+      [cx - r + 0.06, base, z - depth - 0.19],
+      [cx + r - 0.06, base + h + r * 0.97, z - depth - 0.11],
+      closed,
+    );
 }
 function screen(out, x, z, detailed) {
   const width = 3.35,
@@ -126,60 +133,275 @@ function screen(out, x, z, detailed) {
     }
   }
 }
-function build(out, segments, mode) {
-  const lite = mode === 'skyline';
-  box(out, 'plinth', [-54, 0, -41], [54, 0.92, 40], ground);
-  for (let i = 0; i < 4; i++) {
-    box(
-      out,
-      'plinth',
-      [-22 + i * 0.45, 0, 39 + i * 0.3],
-      [22 - i * 0.45, 0.23 + i * 0.24, 46 - i * 1.4],
-      ground,
+function roofCap(out, rings, y, mat, color) {
+  const points = rings.flat();
+  const offsets = [];
+  for (let i = 1, total = rings[0].length; i < rings.length; i++) {
+    offsets.push(total);
+    total += rings[i].length;
+  }
+  const indices = triangulate(points.flat(), offsets, 2);
+  for (let i = 0; i < indices.length; i += 3) {
+    const tri = indices.slice(i, i + 3).map((j) => [points[j][0], y, points[j][1]]);
+    if (normalFor(...tri)[1] < 0) tri.reverse();
+    out.addTriangle(
+      mat,
+      'palette:#ffffff',
+      tri,
+      normalFor(...tri),
+      [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+      ],
+      color,
     );
   }
-  box(out, 'body', [-29, 0.92, -39], [29, 20, 9], cream);
-  box(out, 'body', [-20, 20, -36], [22, 27.5, -4], cream);
-  box(out, 'roof', [-20.5, 27.5, -36.5], [22.5, 28.3, -3.5], roof);
-  box(out, 'body', [-34, 0.92, -15], [34, 21.3, 16.7], cream);
-  box(out, 'roof', [-35, 21.28, -15.6], [35, 22.4, 17.3], pale);
-  box(out, 'body', [-14, 22.92, 15], [14, 23.5, 34], cream);
-  box(out, 'body', [-19, 22.1, 9], [19, 25.35, 30], cream);
-  box(out, 'roof', [-19.5, 25.35, 8.5], [19.5, 26.3, 30.5], pale);
-  box(out, 'roof', [-14.8, 23.45, 14.8], [14.8, 24.25, 35.1], pale);
-  for (const side of [-1, 1]) {
-    const left = side < 0 ? -51 : 15,
-      right = side < 0 ? -15 : 51;
-    box(out, 'body', [left, 0.92, -20], [right, 11.2, 27], cream);
-    box(out, 'roof', [left - 0.4, 11.17, -20.4], [right + 0.4, 11.84, 27.4], pale);
-    const x = side * 21;
-    box(out, 'body', [x - 4.2, 0.92, 17], [x + 4.2, 22.8, 34], pale);
-    box(out, 'roof', [x - 4.65, 22.8, 16.6], [x + 4.65, 23.5, 34.4], pale);
-    if (lite) {
-      for (let j = 0; j < 4; j++) {
-        const center = side * (26 + j * 6.2);
-        box(out, 'glass', [center - 1.35, 1.1, 27.06], [center + 1.35, 6.5, 27.15], closed);
+}
+
+function walls(out, shapes, low, high, slot, tint) {
+  for (const rings of shapes) {
+    for (const ring of rings)
+      for (const [i, [x, z]] of ring.entries()) {
+        const [u, v] = ring[(i + 1) % ring.length];
+        if (Math.hypot(u - x, v - z) < 0.004) continue;
+        face(
+          out,
+          slot,
+          [
+            [x, low, z],
+            [u, low, v],
+            [u, high, v],
+            [x, high, z],
+          ],
+          tint,
+          [v - z, 0, x - u],
+        );
       }
-    } else {
-      screen(out, x, 34.02, mode === 'master');
-      for (let j = 0; j < 4; j++)
-        arcade(out, side * (27.6 + j * 5.85), 0.92, 4.66, 2.55, 9.7, 30.43, 3.22, segments, cream);
-      box(out, 'trim', [left - 0.2, 9.66, 27.32], [right + 0.2, 10.35, 30.74], pale);
+  }
+}
+
+function block(out, shapes, low, high, tint) {
+  walls(out, shapes, low, high, 'body', tint);
+  for (const rings of shapes) roofCap(out, rings, high, 'roof', roof);
+}
+
+function cupola(out, x, z, rise, diameter, sides, baseY, detail) {
+  const radius = diameter / 2;
+  const oct = (y, r) => radialRing(y, r, r, 8, [x, z], Math.PI / 8);
+  loft(
+    out,
+    'trim',
+    [
+      oct(baseY - 0.12, radius * 1.16),
+      oct(baseY + 0.43, radius * 1.16),
+      oct(baseY + 2.15, radius),
+      oct(baseY + 2.54, radius * 1.045),
+    ],
+    pale,
+  );
+  if (detail > 0) {
+    const drum = oct(baseY + 0.7, radius * 1.012);
+    for (const [i, pt] of drum.entries()) {
+      const next = drum[(i + 1) % drum.length];
+      const a = pt.map((n, j) => n * 0.72 + next[j] * 0.28);
+      const b = pt.map((n, j) => n * 0.28 + next[j] * 0.72);
+      const direction = [(a[0] + b[0]) / 2 - x, 0, (a[2] + b[2]) / 2 - z];
+      const ext = (point) => [
+        point[0] + direction[0] * 0.018,
+        point[1],
+        point[2] + direction[2] * 0.018,
+      ];
+      const aa = ext(a),
+        bb = ext(b);
+      face(
+        out,
+        'glass',
+        [aa, bb, [bb[0], bb[1] + 1.28, bb[2]], [aa[0], aa[1] + 1.28, aa[2]]],
+        closed,
+        direction,
+      );
     }
   }
-  arcade(out, 0, 0.92, 10.8, 10.5, 23.45, 35.06, 6.3, segments * 2, pale);
-  box(out, 'trim', [-11.35, 23.43, 29], [11.35, 24.18, 35.44], pale);
-  for (let j = 0; j < (lite ? 3 : 10); j++) {
-    const x = -9.6 + (j + 0.5) * (19.2 / (lite ? 3 : 10));
-    box(out, 'trim', [x - 0.06, 0.94, 28.82], [x + 0.06, 10.9, 28.95], shaded);
+  const y = baseY + 2.52;
+  const lift = rise - 2.52;
+  const profile = [
+    [0, 1.0],
+    [0.11, 0.998],
+    [0.25, 0.977],
+    [0.43, 0.92],
+    [0.61, 0.81],
+    [0.75, 0.66],
+    [0.87, 0.48],
+    [0.95, 0.27],
+    [0.984, 0.11],
+    [1, 0.024],
+  ];
+  const selected =
+    detail > 0 ? profile : profile.filter((_, i) => i % 2 === 0 || i === profile.length - 1);
+  loft(
+    out,
+    'body',
+    selected.map(([h, w]) => radialRing(y + h * lift, w * radius, w * radius, sides, [x, z])),
+    pale,
+  );
+}
+
+function stairs(out, detail) {
+  const { x, z } = site.portal;
+  const count = detail === 0 ? 2 : 5;
+  const start = 68.55;
+  const end = z + 0.16;
+  const depth = (start - end) / count;
+  const point = (width, d, level) => [
+    x + width,
+    level + (width * site.stairSlope * (d - end)) / (start - end),
+    d,
+  ];
+  for (let i = 0; i < count; i++) {
+    const y = site.stairY + ((site.floor - site.stairY) * (i + 1)) / count;
+    const front = start - i * depth;
+    const back = front - depth - 0.005;
+    const ring = [
+      point(-8.07, front, y),
+      point(8.07, front, y),
+      point(8.07, back, y),
+      point(-8.07, back, y),
+    ];
+    face(out, 'plinth', ring, ground, [0, 1, 0]);
+    for (const [j, a] of ring.entries()) {
+      const b = ring[(j + 1) % ring.length],
+        base = site.stairY - 0.58;
+      face(out, 'plinth', [a, b, [b[0], base, b[2]], [a[0], base, a[2]]], ground, [
+        a[2] - b[2],
+        0,
+        b[0] - a[0],
+      ]);
+    }
   }
-  if (!lite) {
-    for (let j = 0; j < 9; j++) {
-      const x = -17.6 + j * 4.4;
-      box(out, 'glass', [x - 1.2, 3.7, -39.08], [x + 1.2, 8.5, -39.02], glass);
+  box(out, 'plinth', [x - 8.05, site.foot, z - 5.2], [x + 8.05, site.floor, z + 0.19], ground);
+  if (detail === 0) return;
+  for (const direction of [-1, 1]) {
+    const offset = x + direction * 8.03;
+    box(
+      out,
+      'trim',
+      [offset - 0.115, site.floor, z - 6.06],
+      [offset + 0.115, site.floor + 0.32, z + 0.18],
+      pale,
+    );
+  }
+}
+
+function portal(out, segments, detail) {
+  const { x, z, halfWidth, passageClearance } = site.portal;
+  const base = site.floor;
+  const radius = halfWidth - 0.21;
+  arcade(
+    out,
+    x,
+    base,
+    passageClearance - base - radius * 0.94,
+    radius,
+    12.4,
+    z + 0.045,
+    2.62,
+    segments,
+    pale,
+    false,
+  );
+  if (detail > 0) {
+    for (const side of [-1, 1]) {
+      const a = x + side * 10.18;
+      screen(out, a, z + 0.053, detail > 1);
+    }
+  }
+  box(out, 'trim', [x - 10.65, 11.77, z - 0.12], [x + 10.65, 12.16, z + 0.17], pale);
+  for (let i = 0; i < 4; i++) {
+    const y = site.floor - 0.14 * (i + 1);
+    const edge = 59.24 - i * 0.43;
+    box(out, 'plinth', [x - 7.72, site.foot, edge - 0.44], [x + 7.72, y, edge + 0.02], ground);
+  }
+}
+
+function exteriorArcade(out, segments, detail) {
+  for (const [centers, z] of [
+    [[-39.8, -34.7, -29.6, -24.5], 42.146],
+    [[26.8, 32, 37.15, 42.3, 47.45], 43.078],
+  ]) {
+    for (const x of centers) {
+      const r = 1.67;
+      const base = 3.44;
+      const spring = 6.34;
+      face(
+        out,
+        'glass',
+        [
+          [x - r, base, z],
+          [x + r, base, z],
+          [x + r, spring, z],
+          [x - r, spring, z],
+        ],
+        closed,
+      );
+      for (let i = 0; i < segments; i++) {
+        const arc = (j, rad) => {
+          const u = (Math.PI * j) / segments;
+          return [x + rad * Math.cos(u), spring + rad * 0.91 * Math.sin(u), z];
+        };
+        const a = arc(i, r),
+          b = arc(i + 1, r);
+        const triangle = [[x, spring, z], a, b];
+        if (normalFor(...triangle)[2] < 0) triangle.reverse();
+        out.addTriangle(
+          'glass',
+          'palette:#ffffff',
+          triangle,
+          normalFor(...triangle),
+          [
+            [0, 0],
+            [1, 0],
+            [0, 1],
+          ],
+          closed,
+        );
+        if (detail > 0) face(out, 'trim', [a, arc(i, r + 0.19), arc(i + 1, r + 0.19), b], pale);
+      }
+      if (detail > 0)
+        face(
+          out,
+          'trim',
+          [
+            [x - r - 0.13, base - 0.14, z + 0.012],
+            [x + r + 0.13, base - 0.14, z + 0.012],
+            [x + r + 0.13, base, z + 0.012],
+            [x - r - 0.13, base, z + 0.012],
+          ],
+          shaded,
+        );
     }
   }
 }
-export const buildSkyline = (out) => build(out, 3, 'skyline');
-export const buildDistrict = (out) => build(out, 5, 'district');
-export const buildMaster = (out) => build(out, 10, 'master');
+
+function build(out, segments, detail) {
+  const lowerTop = 12.2;
+  walls(out, site.lower, site.foot, site.floor, 'plinth', ground);
+  walls(out, site.lower, site.floor, lowerTop, 'body', cream);
+  block(out, site.skirt, lowerTop - 0.015, 14.42, cream);
+  block(out, site.sideRoofs, 14.4, 15.44, pale);
+  block(out, site.tall, 15.4, 23.8, cream);
+  block(out, site.auditorium, 23.78, 28.1, pale);
+  block(out, site.lobby, 23.78, 25.65, pale);
+  cupola(out, 5.66, -34.08, 13.9, 23.1, detail === 0 ? 12 : detail === 1 ? 18 : 32, 28.1, detail);
+  cupola(out, 5.66, 29.8, 7.72, 12.38, detail === 0 ? 10 : detail === 1 ? 14 : 22, 25.65, detail);
+  exteriorArcade(out, segments, detail);
+  portal(out, segments * 2, detail);
+  stairs(out, detail);
+  if (detail < 1) return;
+  for (const x of [-19.2, -14.3, -9.4, -4.5, 0.4, 5.3, 10.2, 15.1]) {
+    box(out, 'glass', [x - 1.05, 4.75, -70.105], [x + 1.05, 8.89, -69.99], glass);
+  }
+}
+export const buildSkyline = (out) => build(out, 3, 0);
+export const buildDistrict = (out) => build(out, 5, 1);
+export const buildMaster = (out) => build(out, 10, 2);

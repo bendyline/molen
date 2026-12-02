@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lake_heart_pavilion_taichung",
+  "kind": "static-structure",
+  "title": "Lake Heart Pavilion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lake_heart_pavilion_taichung",
+        "output": "assets/places/ws/wsm/lake_heart_pavilion_taichung/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9a19ad2c937b06131cce95776437ce997ed9175880cf209f6f9a87ba82e59a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

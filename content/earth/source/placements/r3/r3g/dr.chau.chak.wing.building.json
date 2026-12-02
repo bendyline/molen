@@ -10,13 +10,13 @@
   "orientation": "fixed",
   "datum": "sea-level",
   "elevation": 5,
-  "status": "draft",
+  "status": "preview",
   "source": "https://www.openstreetmap.org/way/337700228",
-  "note": "Exact site polygon way 337700228 in the retained Sydney Protomaps archive. Local Y 0 is the +5.000 m ground level in Gehry Partners section. The nearby Goods Line entrance is Level 3 at +9.600 m and public street entrances are separate. The retained terrain blends raised street and path elevations. Keep draft pending exact entrance and underside contact checks.",
+  "note": "Exact mapped wall cutout and Australian Height Datum control retained. Level 3 glazed Goods Line access and its short fitted connector use the exact mapped branch. Separate Level 2 approaches are represented at their UTS campus frontages.",
   "bounds": [
     151.20100378990173,
     -33.88121155116341,
-    151.20157778263092,
+    151.20170666085085,
     -33.8805680159986
   ],
   "replaceFootprint": true,
@@ -225,5 +225,108 @@
     "wikidata": "Q5304516",
     "maxDistance": 75
   },
-  "minLevel": 14
+  "minLevel": 15,
+  "replaceRoads": {
+    "length": 16.913523,
+    "width": 2.64,
+    "outline": [
+      [
+        19.453619,
+        7.052297
+      ],
+      [
+        35.254543,
+        1.019217
+      ],
+      [
+        36.196235,
+        3.485553
+      ],
+      [
+        20.395311,
+        9.518633
+      ]
+    ],
+    "deckHeights": [
+      4.6,
+      3.67
+    ],
+    "deckEndpoints": [
+      [
+        19.924465,
+        8.285465
+      ],
+      [
+        35.725389,
+        2.252385
+      ]
+    ],
+    "deckProfile": [
+      [
+        19.924465,
+        4.6,
+        8.285465
+      ],
+      [
+        21.99843,
+        4.6,
+        7.493588
+      ],
+      [
+        35.725389,
+        3.67,
+        2.252385
+      ]
+    ],
+    "bridgeFeatureIds": [
+      35184417426720,
+      35184417426729
+    ],
+    "approachFeatureIds": [
+      35184417426720,
+      35184417426729
+    ]
+  },
+  "groundCutout": {
+    "outline": [
+      [
+        -10.839126,
+        -24.183364
+      ],
+      [
+        -11.896031,
+        -26.797814
+      ],
+      [
+        -16.021671,
+        -25.130003
+      ],
+      [
+        -14.964766,
+        -22.515552
+      ]
+    ],
+    "pavingOutlines": [
+      [
+        [
+          -10.839126,
+          -24.183364
+        ],
+        [
+          -11.896031,
+          -26.797814
+        ],
+        [
+          -16.021671,
+          -25.130003
+        ],
+        [
+          -14.964766,
+          -22.515552
+        ]
+      ]
+    ],
+    "preservePaving": true,
+    "basis": "Narrow threshold and approach opening at the UTS Mary Ann Street ramp. The modeled pavement covers this 12.5 square metre opening while mapped public paving and streets remain active."
+  }
 }

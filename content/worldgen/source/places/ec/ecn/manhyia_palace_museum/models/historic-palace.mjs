@@ -3,12 +3,14 @@ import {
   beam,
   loft,
   normalFor,
+  normalize,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   box,
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import site from './site-controls.json' with { type: 'json' };
 export const surfaces = {
   wall: { graph: 'plaster_lime', slot: 'wall', roughness: 0.87, metallic: 0 },
   ground: { graph: 'stone_ashlar', slot: 'foundation', roughness: 0.9, metallic: 0 },
@@ -154,28 +156,86 @@ function arches(out, tier) {
   box(out, 'trim', [-6.81, 8.21, 6.57], [6.81, 8.55, 11.01], red);
   hip(out, 0, 8.9, 7.03, 2.71, 8.55, 1.54, 'skyline');
 }
-function build(out, tier) {
-  box(out, 'ground', [-17, 0, -11.8], [17, 0.42, 13.3], ground);
-  box(out, 'wall', [-16.2, 0.42, -7.4], [16.2, 8.12, 6.85], plaster);
-  box(out, 'wall', [-16.35, 3.91, -7.51], [16.35, 4.19, 6.96], tint(cream, 0.98));
-  box(out, 'trim', [-16.6, 7.84, -7.72], [16.6, 8.21, 7.12], red);
-  hip(out, 0, -0.27, 17.25, 8.22, 8.21, 4.09, tier);
-  box(out, 'wall', [-7.2, 0.43, -10.9], [6.7, 5.3, -7.2], tint(plaster, 0.89));
-  hip(out, -0.25, -9.18, 7.55, 2.41, 5.29, 1.39, 'skyline');
-  for (const s of [-1, 1])
-    for (const y of [1.24, 5.02]) {
-      for (const x of [-13.7, -10, -7.31, 7.31, 10, 13.7])
-        pane(out, x, y, s > 0 ? 6.85 : -7.41, s, tier);
-    }
-  for (let i = 0; i < 4; i++)
+function foundation(out) {
+  for (const [i, a] of site.wall.entries()) {
+    const b = site.wall[(i + 1) % site.wall.length];
+    const [x, y, z] = a,
+      [u, v, w] = b;
+    quad(
+      out,
+      'ground',
+      [
+        [x, y, z],
+        [u, v, w],
+        [u, 0.42, w],
+        [x, 0.42, z],
+      ],
+      normalize([w - z, 0, x - u]),
+      ground,
+    );
+  }
+  for (let i = 0; i < site.deckTriangles.length; i += 3) {
+    const points = site.deckTriangles.slice(i, i + 3).map((index) => {
+      const [x, z] = site.outline[index];
+      return [x, 0.42, z];
+    });
+    out.addTriangle(
+      'ground',
+      'palette:#ffffff',
+      points,
+      [0, 1, 0],
+      points.map(([x, , z]) => [x, z]),
+      ground,
+    );
+  }
+}
+
+function porch(out, tier) {
+  const sx = 0.47,
+    sz = 0.65;
+  const at = ([x, y, z]) => [x * sx, y, z * sz - 0.39];
+  const fitted = Object.fromEntries(
+    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((method) => [
+      method,
+      (slot, ref, points, [nx, ny, nz], uv, color) =>
+        out[method](slot, ref, points.map(at), normalize([nx / sx, ny, nz / sz]), uv, color),
+    ]),
+  );
+  arches(fitted, tier);
+  const rises = 4;
+  for (let step = 0; step < rises; step++) {
+    const t = step / (rises - 1);
+    const front = 8.14 - 0.36 * step;
+    const y = site.outerTread + (0.85 - site.outerTread) * t;
     box(
       out,
       'ground',
-      [-5.5, 0.42, 10.8 + 0.43 * i],
-      [5.5, 0.88 - 0.106 * i, 11.23 + 0.43 * i],
-      tint(ground, 0.97 + 0.02 * i),
+      [-2.6, site.apronBase, front - 0.37],
+      [2.6, y, front],
+      tint(ground, 0.99 + step * 0.018),
     );
-  arches(out, tier);
+  }
+}
+
+function build(out, tier) {
+  foundation(out);
+  for (const [x0, x1] of [
+    [-8.66, -3.17],
+    [3.17, 8.69],
+  ]) {
+    box(out, 'wall', [x0, 0.421, -6.31], [x1, 8.18, 6.43], plaster);
+    box(out, 'wall', [x0, 3.91, 6.425], [x1, 4.19, 6.49], tint(cream, 0.98));
+  }
+  box(out, 'wall', [-3.17, 0.421, -6.31], [3.17, 8.18, 4.04], plaster);
+  box(out, 'trim', [-8.74, 7.94, -6.45], [8.74, 8.21, 6.5], red);
+  hip(out, 0, 0.012, 8.96, 6.69, 8.21, 4.09, tier);
+  box(out, 'wall', [-3.58, 0.42, -8.86], [2.45, 4.98, -6.27], tint(plaster, 0.93));
+  hip(out, -0.565, -7.67, 3.27, 1.44, 4.96, 1.25, 'skyline');
+  for (const y of [1.18, 4.95]) {
+    for (const x of [-7.45, -5.17, 5.17, 7.45]) pane(out, x, y, 6.44, 1, tier);
+    for (const x of [-7.45, -5.17, 4.65, 7.12]) pane(out, x, y, -6.31, -1, tier);
+  }
+  porch(out, tier);
 }
 export const buildMaster = (out) => build(out, 'master');
 export const buildDistrict = (out) => build(out, 'district');

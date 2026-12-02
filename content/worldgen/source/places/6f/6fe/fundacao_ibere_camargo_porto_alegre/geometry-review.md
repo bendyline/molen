@@ -1,9 +1,16 @@
 # Fundação Iberê Camargo geometry review
 
-Álvaro Siza's original plans and the foundation's account ground the white concrete gallery and return ramps. Three exterior enclosed ramp paths and a low recessed doorway depict the waterfront elevation.
+Corrected outward roof and wall winding. Added the mapped platform, courtyard outline, visitor ramp and concrete edges along the cut bank. The original white cantilevered ramp volumes remain. Five settled native views confirmed the public ramp, hillside platform and courtyard. The independent café, avenue, side footway, cycleway and tunnel remain in place.
 
-The retained profile preserves the curved building block and the independent three ramp silhouettes in the front, rear and close images. Pale concrete and recessed glazing are legible in all four levels.
+The apron and quarry edge are representative exterior geometry. The retained source grade and the project’s architectural elevations use distinct reference frames. The review covers the visual exterior.
 
-Three master viewpoints and all four runtime variants were inspected. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:ea8e499a60a2c38403e845607bba1b667141e22d995e9abb70296490dee57912`. Shared bindings use the existing world material catalog.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 489 |
+| district | 513 |
+| street | 519 |
+| closeup | 579 |
 
-The proposed placement remains a draft. Acquire the building outline within W285776281, hillside and road grades along Padre Cacique, approach and neighboring context. The campus map point is provisional for the gallery volume.
+Source sha256:089d4548a0474737f10949dd41cd75a8d2444ec1f84865b0d2ac3249d48ee45d. Runtime sha256:9ba2b264335d261f52f8c3f61eda6b8ecd26c5b564b9d69ef9acf9588be98797.
+
+[Native geographic placement review](native-placement-review.json)

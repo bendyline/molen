@@ -1,0 +1,288 @@
+{
+  "id": "yinchuan_drum_tower",
+  "assetId": "molen.worldgen.structure.yinchuan_drum_tower",
+  "title": "Yinchuan Drum Tower",
+  "category": "historic drum tower",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.27675473690033,
+    "latitude": 38.46470984289735
+  },
+  "visualBrief": "The Xingqing Drum Tower has a square grey brick platform with four crossing arched passages, a red three-tier wooden pavilion, dark swept tiles and four roofed corner kiosks.",
+  "size": [
+    21.37047004699707,
+    28.749999523162842,
+    21.37047004699707
+  ],
+  "actualBounds": {
+    "min": [
+      -10.685235023498535,
+      -2.3499999046325684,
+      -10.685235023498535
+    ],
+    "max": [
+      10.685235023498535,
+      26.399999618530273,
+      10.685235023498535
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the historical east gateway and Jiefang East Road",
+    "origin": "Tower island center at sea level 1117.18 m"
+  },
+  "sourceFacts": [
+    "The 1821 platform and later pavilion were completed in phases between the Qing and early Republican periods.",
+    "The detailed conservation account records a 26.4 m overall height, an 8.4 m podium and four communicating archways.",
+    "The east face has two subsidiary arches. The 1917 corner kiosks and the three-tier central gallery are preserved in the exterior model.",
+    "The retained W905045288 envelope is 21.3 m across. The conservation text reports 24.4 m for the masonry base."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.ctnews.com.cn/sqnx/content/2026-04/30/content_186761.html",
+    "https://www.sohu.com/a/457550841_120207613",
+    "https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?_fromV2_=&_from_=&courseId=83952438&knowledgeId=83952578&rtag=",
+    "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/szfbgt/xxgkml_1841/zfwj/yzbf/202511/P020251111372313292173.pdf#page=22",
+    "https://cnaluxury.channelnewsasia.com/experiences/ningxia-china-travel-guide-294321",
+    "https://yc.bendibao.com/news/2021108/42602.shtm",
+    "https://www.openstreetmap.org/way/905045288",
+    "https://www.openstreetmap.org/way/249443048",
+    "https://www.openstreetmap.org/way/249443054"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.27675473690033,
+      38.46470984289735
+    ],
+    "heading": 1.2698760924827188,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/905045288",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The retained platform preserves four open arch passages and the east-facing auxiliary doors. The historical pavilion stands over the mapped intersection island with independent routes and Ningyuan grounds preserved."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model follows the retained platform outline and the documented 26.4 m height. Decorative plaques, timber brackets and glazed tile profiles are representative.",
+    "The exterior review covers the four passage openings and their contact with the rendered ground."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-historic-face",
+      "position": [
+        -31,
+        16,
+        49
+      ],
+      "lookAt": [
+        0,
+        10,
+        1
+      ],
+      "fov": 44
+    },
+    {
+      "name": "northwest-kiosks",
+      "position": [
+        36,
+        31,
+        -48
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wq/wqg/yinchuan_drum_tower/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.94,
+        "baseColorFactor": [
+          0.54,
+          0.65,
+          0.7,
+          1
+        ]
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "clay": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.91
+      },
+      "lacquer": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.79
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.74
+      },
+      "shade": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.94,
+            "baseColorFactor": [
+              0.54,
+              0.65,
+              0.7,
+              1
+            ]
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "lacquer": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.79
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.74
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.94,
+            "baseColorFactor": [
+              0.54,
+              0.65,
+              0.7,
+              1
+            ]
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "lacquer": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.79
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.74
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7414,
+    "vertices": 15040,
+    "materials": 7,
+    "bytes": 634640,
+    "sha256": "sha256:fd13e70181ab030330f34add210ae24919d6156e1926e8c9a7a6937906ba8a20"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "id": "abai_opera_ballet_theatre_almaty",
+  "assetId": "molen.worldgen.structure.abai_opera_ballet_theatre_almaty",
+  "title": "Abai Kazakh National Opera and Ballet Theatre",
+  "category": "opera house",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.945790648,
+    "latitude": 43.24865303
+  },
+  "visualBrief": "Pale yellow symmetrical theatre with eight white columns at the north portico, a broad decorated frieze, green roof and tall stagehouse.",
+  "size": [
+    84.34000015258789,
+    36.34999990463257,
+    122.5
+  ],
+  "actualBounds": {
+    "min": [
+      -42.529998779296875,
+      -3.3499999046325684,
+      -56.849998474121094
+    ],
+    "max": [
+      41.810001373291016,
+      33,
+      65.6500015258789
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the north portico and Kabanbay Batyr Street plaza.",
+    "origin": "Approximate north forecourt grade"
+  },
+  "sourceFacts": [
+    "The theatre records construction in 1936–1941 by N. A. Kruglov with local architects.",
+    "The documented north public facade faces the plaza along Kabanbay Batyr Street. The retained regional map lists a 20 m main mass and 33 m raised stagehouse."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://abaykazntob.kz/en/about-the-theater/",
+    "https://cultural.kz/slider/images/221-en.pdf#page=75",
+    "https://www.lonelyplanetitalia.it/articoli/citta-del-mondo/almaty-la-citta-delle-mele-tra-le-montagne-del-kazakistan",
+    "https://www.openstreetmap.org/relation/6609239",
+    "https://whc.unesco.org/en/tentativelists/6915/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      76.945790648,
+      43.24865303
+    ],
+    "heading": -3.043,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/6609239",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The mapped north projection and named street establish the theatre approach. The full rear wings remain distinct from the main 20 m mass and stagehouse."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior decoration is simplified into facade bands, pilasters and restrained material tints. The open rear courtyard and its circulation remain native in the terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "north-portico",
+      "position": [
+        22,
+        13,
+        101
+      ],
+      "lookAt": [
+        0,
+        8,
+        36
+      ],
+      "fov": 48
+    },
+    {
+      "name": "theatre-and-stagehouse",
+      "position": [
+        95,
+        45,
+        93
+      ],
+      "lookAt": [
+        0,
+        11,
+        7
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-wings",
+      "position": [
+        -81,
+        48,
+        -83
+      ],
+      "lookAt": [
+        0,
+        9,
+        -11
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tx/txw/abai_opera_ballet_theatre_almaty/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.89
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.84
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#405957",
+        "roughness": 0.43
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#405957",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#405957",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3592,
+    "vertices": 7244,
+    "materials": 5,
+    "bytes": 307160,
+    "sha256": "sha256:6318ef2728d285d4cb23b11350013efdc1345bdc43b72ae2e8af9d805da111f2"
+  }
+}

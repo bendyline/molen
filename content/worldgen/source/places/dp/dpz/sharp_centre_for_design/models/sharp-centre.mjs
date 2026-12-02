@@ -1,5 +1,5 @@
 /** Sawtooth black pixels and slope-legged steel supports at the OCAD addition. */
-import { loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { beam, loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
   facade,
@@ -7,12 +7,12 @@ import {
   quad4,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   metal: { slot: 'wall', graph: 'metal_painted', roughness: 0.81, metallic: 0.18 },
   column: { slot: 'trim', graph: 'metal_painted', roughness: 0.68, metallic: 0.16 },
   paving: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
-  brick: { slot: 'wall', graph: 'brick_stack', roughness: 0.9, metallic: 0 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.36, metallic: 0.13 },
 };
 
@@ -23,7 +23,6 @@ const charcoal = rgb('333937');
 const slate = rgb('435052');
 const darkGlass = rgb('465955');
 const paleGlass = rgb('52645f');
-const brick = rgb('987a67');
 const paving = rgb('a4a293');
 const yellow = rgb('c6a73e');
 const scarlet = rgb('a04b43');
@@ -40,18 +39,18 @@ const levels = {
 };
 
 const legs = [
-  { from: [-36.1, 0.18, 15.2], to: [-31.7, 26.13, 8.45], color: yellow },
-  { from: [-30.9, 0.18, 15.4], to: [-39.1, 26.13, 5.8], color: green },
-  { from: [-18.65, 0.18, 12.7], to: [-23.33, 26.13, 5.8], color: yellow },
-  { from: [-17.45, 0.18, 12.82], to: [-9.5, 26.13, 10.65], color: charcoal },
-  { from: [-1.8, 0.18, 13.3], to: [6.0, 26.13, 7.1], color: yellow },
-  { from: [1.25, 0.18, 13.0], to: [-6.6, 26.13, 9.5], color: scarlet },
-  { from: [17.8, 0.18, 11.9], to: [20.3, 26.13, 9.4], color: blue },
-  { from: [25.4, 0.18, 12.2], to: [15.7, 26.13, 6.2], color: yellow },
-  { from: [-28.6, 0.18, -9.5], to: [-19.2, 26.13, -10.9], color: charcoal },
-  { from: [-27.55, 0.18, -9.87], to: [-35.1, 26.13, -5.52], color: yellow },
-  { from: [25.15, 0.18, -10.03], to: [35.1, 26.13, -7.8], color: violet },
-  { from: [26.4, 0.18, -10.41], to: [25.4, 26.13, -13.02], color: green },
+  { to: [-31.7, 26.13, 8.45], color: yellow },
+  { to: [-39.1, 26.13, 5.8], color: green },
+  { to: [-23.33, 26.13, 5.8], color: yellow },
+  { to: [-9.5, 26.13, 10.65], color: charcoal },
+  { to: [6.0, 26.13, 7.1], color: yellow },
+  { to: [-6.6, 26.13, 9.5], color: scarlet },
+  { to: [20.3, 26.13, 9.4], color: blue },
+  { to: [15.7, 26.13, 6.2], color: yellow },
+  { to: [-19.2, 26.13, -10.9], color: charcoal },
+  { to: [-35.1, 26.13, -5.52], color: yellow },
+  { to: [35.1, 26.13, -7.8], color: violet },
+  { to: [25.4, 26.13, -13.02], color: green },
 ];
 
 function supports(out, options) {
@@ -60,10 +59,11 @@ function supports(out, options) {
       const a = (-2 * Math.PI * i) / options.sides;
       return [x + radius * Math.cos(a), y, z + radius * Math.sin(a)];
     });
-  for (const { from, to, color } of legs) {
-    const [x, , z] = from;
-    abox(out, 'paving', [x - 0.66, 0.06, z - 0.6], [x + 0.66, 0.25, z + 0.6], paving);
-    loft(out, 'column', [ring(from, 0.55), ring(to, 0.34)], color, { cap: false });
+  for (const [index, { to, color }] of legs.entries()) {
+    const { bottom, pad } = site.footings[index];
+    const [x, , z] = bottom;
+    if (pad) abox(out, 'paving', [x - .64, pad[0], z - .62], [x + .64, pad[1], z + .62], paving);
+    loft(out, 'column', [ring(bottom, pad ? .55 : .45), ring(to, .34)], color, { cap: false });
   }
 }
 
@@ -141,37 +141,14 @@ function tabletop(out, options) {
   abox(out, 'metal', [4.3, 34.06, -5.45], [17.1, 34.996, 8.2], mutedWhite);
 }
 
-function base(out, options) {
-  abox(out, 'paving', [-45.3, 0, -18.8], [44.2, 0.16, 18.9], paving);
-  abox(out, 'brick', [-11.0, 0.15, -17.5], [33.2, 12.95, 4.2], brick);
-  abox(out, 'paving', [-11.47, 12.89, -18.03], [32.61, 13.53, 4.53], mutedWhite);
-  abox(out, 'metal', [1.72, 12.83, -5.63], [11.62, 26.08, 4.06], charcoal);
-  abox(out, 'glass', [3.02, 13.82, 4.07], [10.16, 24.96, 4.25], darkGlass);
-  abox(out, 'column', [2.42, 13.56, 4.12], [2.83, 25.47, 4.45], scarlet);
-  const street = facade([-10.9, 4.24], [1, 0]);
-  for (const y of [1.55, 5.4, 9.1]) {
-    const columns = Math.max(4, options.glass);
-    for (let i = 0; i < columns; i++) {
-      const pitch = 42.7 / columns;
-      const x = 0.8 + (i + 0.12) * pitch;
-      fbox(
-        out,
-        'glass',
-        street,
-        x,
-        x + pitch * 0.68,
-        y,
-        y + 2.1,
-        0.002,
-        0.032,
-        i % 3 ? slate : paleGlass,
-      );
-    }
-  }
+function connectors(out) {
+  const ring = (y) => site.core.map(([x, z]) => [x, y, z]);
+  loft(out, 'metal', [ring(12.85), ring(26.25)], charcoal);
+  beam(out, 'column', [-7.49, 13.1, 9.6], [-1.37, 26.24, 9.6], 4.4, 1.35, scarlet);
 }
 
 function build(out, options) {
-  base(out, options);
+  connectors(out);
   supports(out, options);
   tabletop(out, options);
 }

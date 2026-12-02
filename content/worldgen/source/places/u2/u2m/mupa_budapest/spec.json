@@ -1,0 +1,247 @@
+{
+  "id": "mupa_budapest",
+  "assetId": "molen.worldgen.structure.mupa_budapest",
+  "title": "Müpa Budapest, Palace of Arts",
+  "category": "arts centre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.07164,
+    "latitude": 47.46954
+  },
+  "visualBrief": "The glazed city-facing principal elevation and tall limestone columns unify the three cultural wings. Distinguish the lower river museum block, recessed central circulation and large rounded concert-hall roof above.",
+  "size": [
+    168.3270034790039,
+    29.780000686645508,
+    83.96200180053711
+  ],
+  "actualBounds": {
+    "min": [
+      -84.31500244140625,
+      -3.75,
+      -42.46900177001953
+    ],
+    "max": [
+      84.01200103759766,
+      26.030000686645508,
+      41.49300003051758
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local −Z faces the Pest city side. Local X points east along the principal glazed elevation.",
+    "origin": "Center reference on the retained Palace of Arts building."
+  },
+  "sourceFacts": [
+    "The current architect page dates the complex to 2002–2005 and describes 72,000 square metres of floor area. The principal façade faces the city.",
+    "The Ludwig Museum describes concrete, glass and local Süttő limestone. Its galleries occupy the west wing.",
+    "The structural engineer identifies museum, concert hall and theatre structure volumes, and shows the glazed front and raised curved roof.",
+    "The operator documents both stairs and a ramp at the main entrance.",
+    "Retained building parts are tagged 17, 23 and 26 meters, with 26 m used as an approximate maximum volume height."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.zda.hu/en/projektek/m%C3%BCpa",
+    "https://www.ludwigmuseum.hu/en/building",
+    "https://www.ludwigmuseum.hu/en/location-getting-here",
+    "https://www.dketto.com/0_menu/2_fotok/MuPa.pdf#page=1",
+    "https://mupa.hu/en/contact",
+    "https://www.openstreetmap.org/way/35779030"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      19.07164,
+      47.46954
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W35779030",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The two retained map tile fragments join on the same OSM building. Fit the limestone podium and recessed glazed entry independently of the National Theatre and transport corridors."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Published references guide the major massing and materials. Window joints, roof curvature and the exterior stair configuration are representative."
+  ],
+  "qaCameras": [
+    {
+      "name": "principal elevation",
+      "position": [
+        15,
+        34,
+        -138
+      ],
+      "lookAt": [
+        0,
+        12,
+        -7
+      ],
+      "fov": 50
+    },
+    {
+      "name": "Danube facade",
+      "position": [
+        -130,
+        37,
+        -65
+      ],
+      "lookAt": [
+        -9,
+        12,
+        3
+      ],
+      "fov": 50
+    },
+    {
+      "name": "roof profile",
+      "position": [
+        118,
+        75,
+        75
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u2/u2m/mupa_budapest/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "limestone": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "roughness": 0.76
+      },
+      "podium": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.86
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.83
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.51,
+        "metallic": 0.22
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.21,
+        "metallic": 0.2
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.76
+          },
+          "podium": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.83
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.51,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.21,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.76
+          },
+          "podium": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.83
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.51,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.21,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2394,
+    "vertices": 4866,
+    "materials": 5,
+    "bytes": 207160,
+    "sha256": "sha256:556a400ca55e0f6f09717663451ae119490ab8b9d4ac3b96e73256e9705c2aba"
+  }
+}

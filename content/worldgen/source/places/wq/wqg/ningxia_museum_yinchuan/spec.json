@@ -1,0 +1,247 @@
+{
+  "id": "ningxia_museum_yinchuan",
+  "assetId": "molen.worldgen.structure.ningxia_museum_yinchuan",
+  "title": "Ningxia Museum",
+  "category": "regional museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.23072803020476,
+    "latitude": 38.48445691801312
+  },
+  "visualBrief": "A compact light-stone museum with a square stone podium, tall recessed arched portals and a dark upper glazed screen band.",
+  "size": [
+    103.67643737792969,
+    26.80000066757202,
+    108.30445861816406
+  ],
+  "actualBounds": {
+    "min": [
+      -50.915016174316406,
+      -5.599999904632568,
+      -52.93975830078125
+    ],
+    "max": [
+      52.76142120361328,
+      21.200000762939453,
+      55.36470031738281
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the west approach on People’s Square East Road; local +X faces the southern entrance.",
+    "origin": "Same-ID retained museum POI near the middle of the building."
+  },
+  "sourceFacts": [
+    "The museum opened on People’s Square East Road in Yinchuan in 2008.",
+    "The new building has a documented maximum height of 21.2 m and 30,258 square metres of floor area.",
+    "The square stone enclosure has four recessed arches, light-faced exterior panels and open screen frames in front of some third-floor glazing.",
+    "The current region museum occupancy, the adjacent Grand Theatre and the public square have separate map evidence."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://whhlyt.nx.gov.cn/ggfw/ggwhcs/201910/t20191025_3645028.html",
+    "https://iidos.cn/AboutDigitalBo/info.aspx?itemid=203",
+    "https://thirdpage.thepaper.cn/h5/jrtt/31373385",
+    "https://www.pandavoyage.com/blogs/destination-guides/ningxia-museum-yinchuan-history-visit-guide",
+    "https://www.sina.cn/news/detail/5315809111968127.html",
+    "https://www.openstreetmap.org/way/334447456"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.23072803020476,
+      38.48445691801312
+    ],
+    "heading": -1.6582019251905593,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/334447456",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The building follows its exact retained four-edge plan. Each entrance is fitted at its own local drawn approach grade."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The roof screen and shallow relief interpret the exterior at medium-fi resolution.",
+    "The four portal depths and stair treads are an exterior approximation fitted to the retained ground."
+  ],
+  "qaCameras": [
+    {
+      "name": "West and south entries",
+      "position": [
+        103,
+        57,
+        129
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "North and east façades",
+      "position": [
+        -115,
+        63,
+        -119
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wq/wqg/ningxia_museum_yinchuan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "graph": "concrete_panel",
+        "slot": "wall",
+        "roughness": 0.89
+      },
+      "foundation": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "arch": {
+        "graph": "stone_sandstone",
+        "slot": "trim",
+        "roughness": 0.92
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.89
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.72
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.39
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.89
+          },
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "arch": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.92
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.89
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.72
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.39
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.89
+          },
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "arch": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.92
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.89
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.72
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.39
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2166,
+    "vertices": 6222,
+    "materials": 6,
+    "bytes": 253696,
+    "sha256": "sha256:8e944055f51cc2fb7980f801f166cf88b651ac0b9cd881c35ad7223ab6ce6ae6"
+  }
+}

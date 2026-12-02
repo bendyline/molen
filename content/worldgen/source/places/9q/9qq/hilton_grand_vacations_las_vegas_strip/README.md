@@ -1,6 +1,6 @@
 # Hilton Grand Vacations Club on the Las Vegas Strip
 
-- Staggered tan high-rise slabs
+- Two tan towers and a low common lobby
 - Recessed green-grey balcony bands
 - Vertical pale corner piers
 

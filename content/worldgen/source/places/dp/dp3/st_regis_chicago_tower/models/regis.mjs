@@ -20,10 +20,11 @@ const roof = rgb('7b8e85');
 const louver = rgb('44575d');
 const baseGlass = rgb('497279');
 const air = [303, 311.5344];
+// Centers are the three retained tower parts in the St. Regis viewer map frame.
 const stems = [
-  { x: 24.75, z: 0.7, start: 15.1, height: 362.9, bands: 7, phase: 0 },
-  { x: 0, z: -5.7, start: 19.1, height: 260, bands: 5, phase: 1 },
-  { x: -24.75, z: -1.6, start: 13.8, height: 176.2, bands: 3, phase: 0 },
+  { x: 26.525, z: 3.504, start: 15.1, height: 362.9, bands: 7, phase: 0 },
+  { x: 0, z: 0, start: 19.1, height: 260, bands: 5, phase: 1 },
+  { x: -26.465, z: -3.946, start: 13.8, height: 176.2, bands: 3, phase: 0 },
 ];
 
 function profile(s, y) {
@@ -141,9 +142,9 @@ function base(out, detail) {
     }
   }
   for (const x of [-10.8, 10.8]) {
-    box(out, 'concrete', [x - 0.82, 0, -10.5], [x + 0.82, 19.4, -8.1], slab);
+    box(out, 'concrete', [x - 0.82, 0, -4.8], [x + 0.82, 19.4, -2.4], slab);
   }
-  box(out, 'glass', [-12.4, 16.9, -7.5], [12.4, 19.5, 3.6], baseGlass);
+  box(out, 'glass', [-12.4, 16.9, -1.8], [12.4, 19.5, 9.3], baseGlass);
 }
 
 function build(out, detail) {

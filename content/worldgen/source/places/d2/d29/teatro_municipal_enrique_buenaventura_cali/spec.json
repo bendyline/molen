@@ -1,0 +1,241 @@
+{
+  "id": "teatro_municipal_enrique_buenaventura_cali",
+  "assetId": "molen.worldgen.structure.teatro_municipal_enrique_buenaventura_cali",
+  "title": "Teatro Municipal Enrique Buenaventura",
+  "category": "theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.5358230471611,
+    "latitude": 3.449174853765399
+  },
+  "sourceFacts": {
+    "architects": "Borrero y Ospina",
+    "opened": 1927,
+    "style": "French classically ordered Baroque frontage with an Italian theatre plan",
+    "primaryApproach": "Carrera 5 near Calle 7",
+    "frontArchedPortals": 3,
+    "frontUpperArches": 3,
+    "material": "Masonry, warm painted render and stone trim, with modern marble-covered service additions",
+    "architecturalHeightMeters": 20.48,
+    "heightEstimated": true
+  },
+  "visualBrief": "Cali municipal theatre with three round-arched portals, pale paired orders and balcony on a warm façade, cornice relief and stepped roof volumes over the auditorium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the Carrera 5 forecourt, north-northwest.",
+    "origin": "Retained terrain immediately in front of the main stair."
+  },
+  "geometrySource": "Original, metre-scale exterior that follows the retained viewer-map polygon and local municipal architecture sources.",
+  "referencePages": [
+    "https://idesc.cali.gov.co/download/bic_2014/BICN-30.pdf#page=1",
+    "https://www.filmincali.com.co/locaciones/teatro-municipal-enrique-buenaventura/",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_-_Cali.jpg",
+    "https://upcommons.upc.edu/bitstreams/2e6abdc5-7919-45fa-a936-b7872a996a55/download#page=61",
+    "https://www.openstreetmap.org/way/235405774",
+    "https://www.openstreetmap.org/relation/6660244",
+    "https://whc.unesco.org/en/statesparties/co/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -76.5358230471611,
+      3.449174853765399
+    ],
+    "heading": -2.831424592783817,
+    "datum": "sea-level",
+    "elevation": 1017.103,
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/235405774",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d2/d29/teatro_municipal_enrique_buenaventura_cali/models/teatro-municipal.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.8,
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "pane": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.39
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.47,
+            "roughness": 0.73
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.84
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "pane": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.39
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.47,
+            "roughness": 0.73
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.84
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Play-scale approximate exterior. The published frontage sets the assembly and visual hierarchy, and the auditorium roof, upper service block and less visible walls are simplified.",
+    "Retained regional terrain controls the visible height of the foundation. The block’s actual street-level engineering and interior are outside the exterior model."
+  ],
+  "qaCameras": [
+    {
+      "name": "carrera-five",
+      "position": [
+        3,
+        10,
+        83
+      ],
+      "lookAt": [
+        -0.8,
+        8,
+        29
+      ],
+      "fov": 49
+    },
+    {
+      "name": "auditorium-and-service-wings",
+      "position": [
+        70,
+        30,
+        -82
+      ],
+      "lookAt": [
+        0,
+        8,
+        -1
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    42.76629447937012,
+    29.1299991607666,
+    74.25761795043945
+  ],
+  "actualBounds": {
+    "min": [
+      -17.316802978515625,
+      -8.649999618530273,
+      -34.53761672973633
+    ],
+    "max": [
+      25.449491500854492,
+      20.479999542236328,
+      39.720001220703125
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5398,
+    "vertices": 10974,
+    "materials": 7,
+    "bytes": 464044,
+    "sha256": "sha256:0dd9c07d3b0e5677d61c2b600f84229157833beff6a7750600a296df1a5a7026"
+  }
+}

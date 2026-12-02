@@ -1,4 +1,5 @@
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -23,14 +24,60 @@ const stone = [0.67, 0.64, 0.57];
 const shadow = [0.27, 0.36, 0.37];
 const cedar = [0.46, 0.36, 0.29];
 const dullRoof = [0.6, 0.61, 0.58];
-const radius = 21.25;
+const footprint = [
+  [-21.85, 7.17],
+  [-22.08, -16.99],
+  [5.42, -16.99],
+  [5.63, -20.48],
+  [16.06, -20.5],
+  [15.46, 18.48],
+  [6.55, 20.96],
+  [2.81, 12.88],
+  [-1.25, 9.49],
+  [-5.74, 7.52],
+];
+const auditorium = [
+  [-21.76, -16.92],
+  [5.6, -16.92],
+  [5.74, 9.78],
+  [5.3, 17.8],
+  [2.71, 12.81],
+  [-1.34, 9.37],
+  [-5.82, 7.38],
+  [-21.78, 7.05],
+];
+const screenPath = [
+  [-21.78, 7.05],
+  [-5.82, 7.38],
+  [-1.34, 9.37],
+  [2.71, 12.81],
+  [5.3, 17.8],
+];
 const left = -1.12;
 const right = 1.15;
 const lower = 4.48;
 const upper = 11.66;
+const distances = [0];
+for (let i = 1; i < screenPath.length; i++) {
+  const [a, b] = screenPath[i - 1];
+  const [x, z] = screenPath[i];
+  distances.push(distances[i - 1] + Math.hypot(x - a, z - b));
+}
+const screenLength = distances.at(-1);
+const radius = screenLength / (right - left);
 
 function arc(theta, y, offset = 0) {
-  return [-7.3 + (radius + offset) * Math.sin(theta), y, -7 + (radius + offset) * Math.cos(theta)];
+  const distance = Math.min(screenLength, Math.max(0, (theta - left) * radius));
+  const index = distances.findIndex((value, i) => i > 0 && value >= distance);
+  const [a, b] = screenPath[index - 1];
+  const [x, z] = screenPath[index];
+  const length = distances[index] - distances[index - 1];
+  const t = (distance - distances[index - 1]) / length;
+  return [
+    a + (x - a) * t - (offset * (z - b)) / length,
+    y,
+    b + (z - b) * t + (offset * (x - a)) / length,
+  ];
 }
 
 function face(out, material, points, tint) {
@@ -102,61 +149,75 @@ function bowedAuditorium(out, detail) {
       );
     }
   }
-  const capSegments = [12, 20, 32][detail];
-  const edge = Array.from({ length: capSegments + 1 }, (_, i) =>
-    arc(left + ((right - left) * i) / capSegments, 12.49, 0.19),
-  );
-  const first = edge[0];
-  const last = edge.at(-1);
-  const backLeft = [first[0], 12.49, -24.35];
-  const backRight = [last[0], 12.49, -24.35];
-  out.addConvexPolygon(
-    'roof',
-    'palette:#ffffff',
-    [...edge, backRight, backLeft],
-    [0, 1, 0],
-    (p) => [p[0] / 4, p[2] / 4],
-    dullRoof,
-  );
-  for (const [a, b] of [
-    [last, backRight],
-    [backRight, backLeft],
-    [backLeft, first],
-  ]) {
-    face(out, 'walls', [[a[0], 0.25, a[2]], [b[0], 0.25, b[2]], b, a], walls);
+  flat(out, 'roof', auditorium, 12.49, dullRoof);
+  for (let i = 0; i < 3; i++) {
+    const a = auditorium[i],
+      b = auditorium[i + 1];
+    wall(out, 'walls', b, a, 4.27, 12.49, walls);
+  }
+  wall(out, 'walls', auditorium[0], auditorium.at(-1), 4.27, 12.49, walls);
+}
+function flat(out, slot, ring, y, color, up = true) {
+  const indices = earcut(ring.flat());
+  for (let i = 0; i < indices.length; i += 3) {
+    const points = indices.slice(i, i + 3).map((index) => [ring[index][0], y, ring[index][1]]);
+    const normal = up ? 1 : -1;
+    if (normalFor(...points)[1] * normal < 0) points.reverse();
+    out.addTriangle(
+      slot,
+      'palette:#ffffff',
+      points,
+      [0, normal, 0],
+      points.map(([x, , z]) => [x / 4, z / 4]),
+      color,
+    );
   }
 }
-
+function wall(out, slot, [a, b], [x, z], low, high, color) {
+  face(
+    out,
+    slot,
+    [
+      [a, low, b],
+      [x, low, z],
+      [x, high, z],
+      [a, high, b],
+    ],
+    color,
+  );
+}
 function approach(out, detail) {
-  box(out, 'stone', [-35.6, 0, -28.7], [37.2, 0.29, 28.5], stone);
-  box(out, 'walls', [13.02, 0.25, -24.7], [34.8, 15.62, -2.89], walls);
-  box(out, 'roof', [12.83, 15.42, -24.95], [35.04, 16.09, -2.64], dullRoof);
-  box(out, 'walls', [13.32, 14.8, -20.28], [23.82, 17.12, -8.65], walls);
-  box(out, 'roof', [13.22, 16.93, -20.42], [23.96, 17.34, -8.48], dullRoof);
-  box(out, 'walls', [16.94, 0.26, -1.56], [35.7, 5.78, 17.22], walls);
-  box(out, 'terrazzo', [16.8, 5.46, -2.14], [36.04, 6.05, 17.36], cream);
-  box(out, 'walls', [-33.05, 0.23, -11.69], [-22.15, 4.33, 18.78], walls);
-  box(out, 'terrazzo', [-33.56, 4.02, -12.02], [-21.98, 4.64, 19.03], cream);
-  box(out, 'glass', [-26.12, 0.61, 11.66], [15.35, 3.77, 11.88], shadow);
-  box(out, 'terrazzo', [-27.05, 3.65, 11.19], [16.44, 4.14, 19.98], cream);
-  const positions = [-25.25, -17.0, -8.81, -0.62, 7.58, 15.47];
-  for (const x of positions) {
-    box(out, 'terrazzo', [x - 0.26, 0.29, 18.6], [x + 0.26, 3.76, 19.13], cream);
+  flat(out, 'stone', footprint, -2.3, stone, false);
+  flat(out, 'terrazzo', footprint, 4.27, cream);
+  for (let i = 0; i < footprint.length; i++) {
+    const a = footprint[i],
+      b = footprint[(i + 1) % footprint.length];
+    wall(out, 'stone', b, a, -2.3, 0.27, stone);
+    if (i < 6) wall(out, 'walls', b, a, 0.27, 4.27, walls);
   }
-  for (let i = 0; i < (detail ? 6 : 3); i++) {
-    box(out, 'stone', [-25.2, 0.28, 17.8], [15.25, 0.337 + i * 0.051, 23.02 - i * 0.69], stone);
+  box(out, 'walls', [8.15, 0.23, -3.38], [15.25, 4.26, 16.72], walls);
+  box(out, 'terrazzo', [8.02, 0.24, 18.63], [8.55, 4.26, 19.12], cream);
+  box(out, 'walls', [6.07, 4.24, -19.98], [15.53, 16.07, -3.35], walls);
+  box(out, 'roof', [6.15, 16.05, -19.89], [15.45, 16.39, -3.44], dullRoof);
+  box(out, 'walls', [7.1, 16.38, -17.83], [12.82, 17.11, -6.92], walls);
+  box(out, 'roof', [7.02, 17.08, -17.88], [12.9, 17.34, -6.87], dullRoof);
+  const sections = detail === 2 ? 32 : detail === 1 ? 17 : 9;
+  for (let i = 0; i < sections; i++) {
+    const a = left + (i * (right - left)) / sections;
+    const b = left + ((i + 1) * (right - left)) / sections;
+    const p = arc(a, 0, -0.63),
+      q = arc(b, 0, -0.63);
+    wall(out, 'glass', [p[0], p[2]], [q[0], q[2]], 0.27, 3.86, shadow);
+    if (detail) {
+      const r = arc(a + 0.005, 0, -0.61);
+      wall(out, 'wood', [p[0], p[2]], [r[0], r[2]], 0.27, 3.86, cedar);
+    }
   }
   if (detail) {
-    const count = detail === 2 ? 23 : 12;
-    for (let i = 0; i <= count; i++) {
-      const x = -25.92 + (41.05 * i) / count;
-      box(out, 'wood', [x - 0.054, 0.63, 11.87], [x + 0.054, 3.75, 11.99], cedar);
-    }
-    box(out, 'wood', [-26.15, 2.51, 11.89], [15.45, 2.58, 12.01], cedar);
-    const vents = detail === 2 ? 10 : 6;
+    const vents = detail === 2 ? 8 : 4;
     for (let i = 0; i < vents; i++) {
-      const y = 9.35 + 0.32 * i;
-      box(out, 'wood', [23.83, y, -2.92], [32.42, y + 0.095, -2.84], cedar);
+      const y = 10.25 + i * 0.38;
+      box(out, 'wood', [8.2, y, -3.36], [13.7, y + 0.072, -3.29], cedar);
     }
   }
 }

@@ -1,0 +1,266 @@
+{
+  "id": "lanxess_arena_cologne",
+  "assetId": "molen.worldgen.structure.lanxess_arena_cologne",
+  "title": "LANXESS Arena",
+  "category": "arena",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.98286,
+    "latitude": 50.93846
+  },
+  "visualBrief": "The glazed oval Deutz arena, low silver suspended roof and distinctive blue-grey steel arch with its two separate feet and cable stays.",
+  "size": [
+    123.3944320678711,
+    82.19999980926514,
+    185.71720123291016
+  ],
+  "actualBounds": {
+    "min": [
+      -59.56006622314453,
+      -6.199999809265137,
+      -92.3812026977539
+    ],
+    "max": [
+      63.83436584472656,
+      76,
+      93.33599853515625
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the arch toward Gummersbacher Straße, north entrances at −Z.",
+    "origin": "Retained local ground around the site center."
+  },
+  "sourceFacts": {
+    "opened": 1998,
+    "operatorPublishedArchTopMeters": 76,
+    "periodEngineeringArchSpanMeters": 183,
+    "retainedArchPartWay": 293699204,
+    "arenaOutlineWay": 7827669,
+    "venue": "Willy-Brandt-Platz, Cologne-Deutz"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.lanxess-arena.de/die-arena/daten-fakten",
+    "https://www.ikz.de/ikz-archiv/1998/06/9806072.php",
+    "https://www.diekaelte.de/sites/default/files/ulmer/file_171793.pdf#page=1",
+    "https://www.lanxess-arena.de/besucherinfos/barrierefreiheit",
+    "https://www.kvb.koeln/haltestellen/download/umgebungsplan/BDK_BfDeutz_Lanxess.pdf",
+    "https://www.openstreetmap.org/way/7827669",
+    "https://commons.wikimedia.org/wiki/File:LANXESS_arena_in_Cologne,_Germany_(48987561968).jpg",
+    "https://whc.unesco.org/en/list/1631/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      6.98286,
+      50.93846
+    ],
+    "heading": -0.15981628336362277,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/7827669",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Arena perimeter and the two mapped steel support feet are independent exact controls. North, southwest and southeast portal faces follow the official site plan."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative arena exterior. Steel section, roof curvature, glass bays and external fittings are approximate.",
+    "Model covers the arena envelope and published arch. The wider raised public plateau, Stadthaus, paths and transport remain their separately mapped context."
+  ],
+  "qaCameras": [
+    {
+      "name": "arc-and-forecourt",
+      "position": [
+        145,
+        69,
+        133
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 34
+    },
+    {
+      "name": "west-approach",
+      "position": [
+        -138,
+        57,
+        120
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 35
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u1h/lanxess_arena_cologne/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.84
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.58,
+        "metallic": 0.12
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.66,
+        "metallic": 0.11
+      },
+      "frames": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.72,
+        "metallic": 0.11
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "arena curtain glass",
+        "roughness": 0.25,
+        "metallic": 0.15
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.84
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66,
+            "metallic": 0.11
+          },
+          "frames": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.72,
+            "metallic": 0.11
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "arena curtain glass",
+            "roughness": 0.25,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.84
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66,
+            "metallic": 0.11
+          },
+          "frames": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.72,
+            "metallic": 0.11
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "arena curtain glass",
+            "roughness": 0.25,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6069,
+    "vertices": 12199,
+    "materials": 6,
+    "bytes": 515740,
+    "sha256": "sha256:af48e6258e2d07ded76b432c09aa15e8a2ad512c5c527da12a9199a21e06a11a"
+  }
+}

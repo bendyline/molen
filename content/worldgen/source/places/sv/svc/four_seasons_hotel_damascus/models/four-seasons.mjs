@@ -87,7 +87,8 @@ function glazedFloors(out, level, m) {
 }
 
 function hotel(out, level) {
-  prism(out, 'base', podium, 0, 1.2, base);
+  // Keep the modeled stone base continuous along the sloping frontage.
+  prism(out, 'base', podium, -2.2, 1.2, base);
   prism(out, 'stone', podium, 1.2, 7.5, wall);
   prism(out, 'trim', podium, 7.5, 7.86, rim);
   for (const m of masses) {
@@ -103,7 +104,7 @@ function hotel(out, level) {
       box(out, 'glass', [x - 1.22, 2, 13.0], [x + 1.22, 4.65, 13.14], pane);
     box(out, 'trim', [-8.2, 5.15, 13.08], [8.2, 5.71, 17.2], rim);
     for (const x of [-7.4, 7.4])
-      box(out, 'base', [x - 0.38, 0, 16.12], [x + 0.38, 5.2, 16.86], base);
+      box(out, 'base', [x - 0.38, -2.2, 16.12], [x + 0.38, 5.2, 16.86], base);
   }
 }
 export function buildMaster(out) {

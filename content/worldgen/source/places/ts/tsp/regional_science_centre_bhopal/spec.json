@@ -1,0 +1,327 @@
+{
+  "id": "regional_science_centre_bhopal",
+  "assetId": "molen.worldgen.structure.regional_science_centre_bhopal",
+  "title": "Regional Science Centre, Bhopal",
+  "category": "science museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 77.38979950547217,
+    "latitude": 23.236254245018536
+  },
+  "visualBrief": "A stepped cream-and-stone four-wing science centre, with a central public entrance court, red-orange curved canopies and glazed gallery bands.",
+  "size": [
+    86.97468185424805,
+    26.64400005340576,
+    61.88562202453613
+  ],
+  "actualBounds": {
+    "min": [
+      -42.1829833984375,
+      -13.800000190734863,
+      -31.776622772216797
+    ],
+    "max": [
+      44.79169845581055,
+      12.843999862670898,
+      30.108999252319336
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Exact footprint midpoint at 537.60 m sea level"
+  },
+  "sourceFacts": [
+    "The owner identifies the facility as a National Council of Science Museums centre that opened in 1995 at Banganga Road, Shyamla Hills.",
+    "Current owner photographs show cream gallery walls, dark stone cladding, orange curved awnings and a closely fitted public entrance.",
+    "The municipal background and adjacent science park are independent of the precise retained main building."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://rscbhopal.gov.in/english/",
+    "https://rscbhopal.gov.in/wp-content/uploads/2023/09/RSCB_Building.jpg",
+    "https://rscbhopal.gov.in/wp-content/uploads/2024/05/RSC-Bhopal.jpeg-1024x768.jpg",
+    "https://rscbhopal.gov.in/about-us/about-rsc-bhopal/",
+    "https://www.openstreetmap.org/way/415267881",
+    "https://www.openstreetmap.org/way/367366395"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      77.38979950547217,
+      23.236254245018536
+    ],
+    "heading": -2.2709,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/415267881",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The independently mapped four-wing science centre fronts the northwest elevated visitor approach. Separate museum grounds, hill paths and service roads remain in the native scene."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Gallery roof elevations, awning profiles and façade details use representative proportions from the owner photographs.",
+    "The model covers the public exterior. Independent exhibits, grounds, driveways and neighbouring structures use the native scene.",
+    "The retained viewer interpolates level 13 elevation at level 15."
+  ],
+  "qaCameras": [
+    {
+      "name": "arrival-court",
+      "position": [
+        -23,
+        26,
+        72
+      ],
+      "lookAt": [
+        1,
+        5,
+        4
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rear-wings",
+      "position": [
+        32,
+        28,
+        -76
+      ],
+      "lookAt": [
+        1,
+        5,
+        -3
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsp/regional_science_centre_bhopal/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "cream": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.9
+      },
+      "ashlar": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.94
+      },
+      "lintel": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.86
+      },
+      "roof": {
+        "graph": "concrete_panel",
+        "slot": "roof",
+        "roughness": 0.91
+      },
+      "canopy": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.74,
+        "metallic": 0.15
+      },
+      "steps": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.91
+      },
+      "glass": {
+        "localRef": "palette:#455355",
+        "name": "recessed blue-gray gallery glass",
+        "slot": "window",
+        "roughness": 0.5,
+        "baseColorFactor": [
+          0.36,
+          0.41,
+          0.43,
+          1
+        ]
+      },
+      "joinery": {
+        "localRef": "palette:#524740",
+        "name": "dark brown glazing frames",
+        "slot": "trim",
+        "roughness": 0.76,
+        "baseColorFactor": [
+          0.42,
+          0.33,
+          0.28,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "cream": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.9
+          },
+          "ashlar": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "lintel": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "concrete_panel",
+            "slot": "roof",
+            "roughness": 0.91
+          },
+          "canopy": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.74,
+            "metallic": 0.15
+          },
+          "steps": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.91
+          },
+          "glass": {
+            "localRef": "palette:#455355",
+            "name": "recessed blue-gray gallery glass",
+            "slot": "window",
+            "roughness": 0.5,
+            "baseColorFactor": [
+              0.36,
+              0.41,
+              0.43,
+              1
+            ]
+          },
+          "joinery": {
+            "localRef": "palette:#524740",
+            "name": "dark brown glazing frames",
+            "slot": "trim",
+            "roughness": 0.76,
+            "baseColorFactor": [
+              0.42,
+              0.33,
+              0.28,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "cream": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.9
+          },
+          "ashlar": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "lintel": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "concrete_panel",
+            "slot": "roof",
+            "roughness": 0.91
+          },
+          "canopy": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.74,
+            "metallic": 0.15
+          },
+          "steps": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.91
+          },
+          "glass": {
+            "localRef": "palette:#455355",
+            "name": "recessed blue-gray gallery glass",
+            "slot": "window",
+            "roughness": 0.5,
+            "baseColorFactor": [
+              0.36,
+              0.41,
+              0.43,
+              1
+            ]
+          },
+          "joinery": {
+            "localRef": "palette:#524740",
+            "name": "dark brown glazing frames",
+            "slot": "trim",
+            "roughness": 0.76,
+            "baseColorFactor": [
+              0.42,
+              0.33,
+              0.28,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3262,
+    "vertices": 6632,
+    "materials": 8,
+    "bytes": 282484,
+    "sha256": "sha256:9d3dc0023b8fc89027dcb164a43eebe302ff8b8268a644504b6a2d6b6a4cc1b8"
+  }
+}

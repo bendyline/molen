@@ -1,9 +1,16 @@
 # Cathedral Basilica of the Most Holy Trinity review
 
-Inspected the three round portals and red stair, the circular rose window and bell tower, the long grey aisles and the rounded apse from four outside viewpoints. Small changes in camera elevation confirmed that the gables and crosses have visible clearance above the facade. The elevation and the smaller stone joints remain photo estimates.
+The west-facing rose window, three portals and red stair align with the mapped basilica. The stair fits the downhill entrance and the foundation follows the side slope. The rear apse and both aisle rooflines remain distinct. The adjacent campus road stays clear.
 
-Skyline, district, street and closeup contain 520, 2,430, 3,967 and 4,772 triangles. All four passed mesh validation and were rendered and visually inspected. The coarse model retains three arches, connected body and tower. The finer levels add radial glazing, window frames and side piers. The offline render displays the modeled geometry and fallback colors. Host lighting, graph finish and terrain remain to be reviewed in Earth.
+The terrace and stair grade use representative exterior dimensions from the retained regional terrain. The rest of the forecourt, monuments and interior stay outside the authored model. Visible context reflects the features mapped in the local source.
 
-The generator reproduced source SHA-256 `deba3bbddabb6e524b77eec8903260d4f0d08c40e1ea944dc7385ada2cf4091c`. Canonical import verified runtime master SHA-256 `21a1fca1aa30fb3dd0de85222bdf40e253a1b483256f285562e77f0fac186fa5` and preserved limestone, concrete, fired clay, ceramic tile, painted metal and wood bindings. The preview passed scene validation and 30 deterministic ticks with state hash `19aa4ed71c4a30fb0d4ac42c0bbad8a380c94f267f0e0137cd7df3ddbef28f98`.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 544 |
+| district | 2598 |
+| street | 4147 |
+| closeup | 4940 |
 
-The schema-checked draft uses mapped building 669486591. The rectangular porch protrudes at the western end and the apse is rounded at the east, signing the axis toward the public stair. No exact standard local Terrarium tile was retained. Datum and pavement fit remain draft.
+Source sha256:3446ec63c720a4dac7fa19ce0f7e4e8c691d5db0b6e4036c233c58c7a637c34e. Runtime sha256:4a38e695d0b22ccc6be341a556992ec4825ddd7f0869d7435a29f3680a93d360.
+
+[Native geographic placement review](native-placement-review.json)

@@ -4,13 +4,17 @@ Reviewed on 2026-12-01 from three exterior angles and at all four runtime detail
 
 CTBUH records 99.1 m including the tower crown and twenty floors. Denver Public Library documents a 32 ft square shaft and 16 ft dial. The remaining proportions use the archived exterior views.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 418 | 1000 | 1 |
-| district | 974 | 4000 | 6 |
-| street | 1150 | 16000 | 6 |
-| closeup | 1150 | 64000 | 6 |
+| Runtime level | Triangles | Draw calls |
+| --- | ---: | ---: |
+| skyline | 418 | 1 |
+| district | 1034 | 6 |
+| street | 1210 | 6 |
+| closeup | 1210 | 6 |
 
-Source generation reproduced the same bytes under `--check`. Asset import, four detail level hashes and scene validation passed. District, street and closeup preserve the source shared-surface bindings. The local geometry views show the model colors. The shared material appearance at the site remains part of live review. Source sha256:dfa96976b8b1ee40526167abf21ab12997c83449c6518f1867c62ee91192cc80. Runtime sha256:ee51d5519e83ca758d1a225a318a839e5ecb2234ad9ad6ee1ab05efb67939674. Preview sha256:18fea5864948cd8a96e5c8727cd91c0045a9c61eb332163a2413024df0032cbc. Geometry review sheet sha256:8873e3e6a7b5db21c4bd8c4bc57fffec041fc54e950272fda67f308751745f03.
+The extended plinth meets the modeled grade at all four corners. The reconstructed bronze entrance faces the 16th Street Mall. The exact mask removes thirteen generated tower parts, preserving the attached annex, other buildings and both mapped streets.
 
-Mapped freestanding tower at Arapahoe Street and 16th Street. The discontinued department-store wings are outside scope. Keep the registered placement in draft pending orientation, ground contact, footprint and overlap review in World Explorer. [Map feature](https://mapcarta.com/W36729544)
+The medium-fi entrance dimensions are representative. World Explorer renders the grade from an interpolated retained z13 elevation tile.
+
+Deterministic source sha256:1e7505f8621cfec056db0c78c91da501af6c344ddc09616850c6afaffe935ccf and canonical runtime sha256:a9537182589c5055516ac96fe56a001759308c32f08268ce537f8e414d71d067. All four detail levels and two shared-material views passed.
+
+[Native geographic review](native-placement-review.json)

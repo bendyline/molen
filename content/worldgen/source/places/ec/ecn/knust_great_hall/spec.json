@@ -6,14 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -1.573234375,
-    "latitude": 6.6745625
+    "longitude": -1.5733113283737363,
+    "latitude": 6.674670898013531
   },
   "visualBrief": "Broad concrete floor plates and fins shade a two-storey ceremonial hall, with a deep canopy over tall glazed foyer doors and stairs.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the Queens Road campus approach and the tall recessed glazed foyer.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+X follows the east-to-west campus facade axis. +Z faces the open north approach and recessed glazed foyer.",
+    "origin": "World Explorer visible grade near the middle of the covered entrance."
   },
   "sourceFacts": {
     "architects": "Max Gerlach and Gillies-Reyburn",
@@ -37,19 +37,25 @@
     "https://commons.wikimedia.org/wiki/File:An_architectural_study_of_the_Great_Hall_at_Kwame_Nkrumah_University_of_Science_and_Technology_(KNUST),_Kumasi,_showcasing_its_iconic_brutalist_design_through_a_series_of_ground-level_and_aerial_perspectives._(26033).jpg",
     "https://www.google.com/maps?f=q&geocode=&hl=en&q=KNUST+Great+Hall+Kumasi+Ghana",
     "https://mapcarta.com/N6939024562",
-    "https://whc.unesco.org/en/list/35/maps/"
+    "https://whc.unesco.org/en/list/35/maps/",
+    "https://www.openstreetmap.org/relation/14540209",
+    "https://www.openstreetmap.org/way/378630226",
+    "https://www.openstreetmap.org/way/238044880"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -1.573234375,
-      6.6745625
+      -1.5733113283737363,
+      6.674670898013531
     ],
-    "heading": 2.978,
+    "heading": 3.1373008344448574,
     "groundModelY": 0,
-    "source": "https://www.google.com/maps?f=q&geocode=&hl=en&q=KNUST+Great+Hall+Kumasi+Ghana",
+    "source": "https://www.openstreetmap.org/relation/14540209",
     "sourceDocument": "site-reference.json",
-    "note": "Use the center of the Great Hall’s published Queens Road plus code 6CRWMCFG+RPC. The university campus map and two geotagged record photographs independently locate the hall on the KNUST campus. The provisional +Z bearing faces the reported northeast approach photo from Raizkgh. The actual facade and ceremonial stairs need matching to the building outline and terrain."
+    "note": "The Great Hall retains its concrete canopy, shaded entrance and courtyard opening within the mapped campus building. The Prempeh II Library, chapel, and campus routes remain in the viewer map.",
+    "elevationMeters": 268.081047,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d981e3d5a7a717ee622ec00b4a4a473eec92e28a49e263597ca15603b2ff2512"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -98,20 +104,19 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The assembly hall and primary shaded wing are modeled as an exterior. The chapel and obelisk are separate structures. Ceremonial art, interior fixtures and graphics are outside the exterior model.",
-    "The primary halls and fins follow the documented two-storey project and photographs. Exact roof geometry, grade and layout of the surrounding campus require native review."
+    "The canopy profiles, stair and window proportions follow the photographed exterior at medium-fi detail. The service opening follows the retained route, with representative clearances."
   ],
   "qaCameras": [
     {
       "name": "queens-road-arrival",
       "position": [
-        -54,
-        24,
-        113
+        -62,
+        34,
+        106
       ],
       "lookAt": [
-        1,
-        10,
+        0,
+        6,
         0
       ],
       "fov": 53
@@ -119,14 +124,14 @@
     {
       "name": "recessed-ceremonial-foyer",
       "position": [
-        -8,
-        3.1,
-        51
+        -6,
+        6,
+        42
       ],
       "lookAt": [
-        -3,
-        9,
-        16
+        2,
+        6,
+        12
       ],
       "fov": 60
     },
@@ -163,20 +168,20 @@
     "optimize": false
   },
   "size": [
-    80.5999984741211,
-    18.440000534057617,
-    63.5
+    99.45218658447266,
+    17.65915560722351,
+    42.66366195678711
   ],
   "actualBounds": {
     "min": [
-      -40.29999923706055,
-      0,
-      -32
+      -49.770790100097656,
+      -2.7591559886932373,
+      -20.66366195678711
     ],
     "max": [
-      40.29999923706055,
-      18.440000534057617,
-      31.5
+      49.681396484375,
+      14.899999618530273,
+      22
     ]
   },
   "sharedSurfaces": [
@@ -202,10 +207,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1680,
-    "vertices": 3360,
+    "triangles": 1774,
+    "vertices": 3572,
     "materials": 5,
-    "bytes": 144336,
-    "sha256": "sha256:069c3954645bb0741fd7280ede0df4fd45c9764d8c4cd60f7cbd6a24c8147cef"
+    "bytes": 153128,
+    "sha256": "sha256:1d92909f430bbca1f4e70c9882863e2d1add514c53fcaf625640981d46e58dc8"
   }
 }

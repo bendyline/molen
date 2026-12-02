@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monumento_direitos_humanos_goiania",
+  "kind": "static-structure",
+  "title": "Monumento aos Direitos Humanos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monumento_direitos_humanos_goiania",
+        "output": "assets/places/6v/6vh/monumento_direitos_humanos_goiania/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b54b12db7797b18ea4ca8808ab34f6bfe7041ac6a49471250490e0f9cf060605"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "plan",
+        "path": "models/plan.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

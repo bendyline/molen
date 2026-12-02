@@ -1,0 +1,349 @@
+{
+  "id": "swedish_history_museum_stockholm",
+  "assetId": "molen.worldgen.structure.swedish_history_museum_stockholm",
+  "title": "Swedish History Museum",
+  "category": "museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.09014931347704,
+    "latitude": 59.334846090665195
+  },
+  "visualBrief": "The four pale ochre wings of Stockholm’s 1943 Swedish History Museum. Keep the open grass court, low dark roofs, square northwest tower and bronze Narvavägen entrance identifiable at city scale.",
+  "size": [
+    55.092464447021484,
+    22.32200002670288,
+    99.33335494995117
+  ],
+  "actualBounds": {
+    "min": [
+      -27.5843448638916,
+      -4.019999980926514,
+      -47.48335647583008
+    ],
+    "max": [
+      27.508119583129883,
+      18.302000045776367,
+      51.849998474121094
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Centre of the four-wing shell at sea level 24.30 m in World Explorer"
+  },
+  "sourceFacts": [
+    "Architects Bengt Romare and Georg Scherman and engineer Gösta Nilsson designed the block. The museum was inaugurated in 1943.",
+    "The owner identifies four wings around a large rectangular court with lawn and basin, a square northwest tower with simulated embrasures and a great stair facing Narvavägen.",
+    "The Narvavägen main stair and lift are on the front façade. The northwest tower, sparse upper façade glazing and high Gothic-inspired west window are documented.",
+    "The mapped 1930s building is R93398. The two smaller courts and former barracks footprint sit separately to the south."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://historiska.se/en/about-the-museum/history-of-the-museum/",
+    "https://www.sfv.se/vara-fastigheter/sverige/stockholms-lan/oevrigt/kvarteret-krubban-stockholm",
+    "https://www.sfv.se/vara-fastigheter/sverige/stockholms-lan/museer/historiska-museet-i-stockholm",
+    "https://cms.sfv.se/media/npepmdrf/kv2000_4_hel.pdf#page=10",
+    "https://historiska.se/en/visit/museum-map/",
+    "https://historiska.se/en/visit/getting-here/",
+    "https://historiska.se/en/visit/accessibility/",
+    "https://commons.wikimedia.org/wiki/File:Historiska_museet,_jan_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:Statens_historiska_museum,_innerg%C3%A5rd.jpg",
+    "https://www.openstreetmap.org/relation/93398",
+    "https://www.openstreetmap.org/way/32137659",
+    "https://www.openstreetmap.org/way/288112942",
+    "https://www.openstreetmap.org/way/118393110"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      18.09014931347704,
+      59.334846090665195
+    ],
+    "heading": 1.1878976097163285,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/93398",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The main door axis faces east-southeast toward Narvavägen. The retained courtyard has an independent inner ring."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The retained building plan and open courtyard fix the footprint. Wing eaves and tower heights are representative dimensions informed by the mapped 11 m building tag and historic exterior proportions.",
+    "Exterior steps and lift entry align with the rendered public approach. Bronze relief and ironwork use original simplified shapes.",
+    "The World Explorer fixture uses retained level 15 vectors with terrain resampled from level 13."
+  ],
+  "qaCameras": [
+    {
+      "name": "narvavagen-front",
+      "position": [
+        38,
+        31,
+        101
+      ],
+      "lookAt": [
+        0,
+        5,
+        12
+      ],
+      "fov": 46
+    },
+    {
+      "name": "courtyard-and-tower",
+      "position": [
+        -42,
+        44,
+        -84
+      ],
+      "lookAt": [
+        0,
+        4,
+        -5
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u6/u6s/swedish_history_museum_stockholm/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.92
+      },
+      "base": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.93
+      },
+      "cut": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.88
+      },
+      "roof": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.83,
+        "baseColorFactor": [
+          0.52,
+          0.55,
+          0.535,
+          1
+        ]
+      },
+      "lawn": {
+        "localRef": "palette:#598245",
+        "name": "courtyard lawn",
+        "slot": "trim",
+        "roughness": 1,
+        "baseColorFactor": [
+          0.56,
+          0.72,
+          0.49,
+          1
+        ]
+      },
+      "water": {
+        "localRef": "palette:#354d45",
+        "name": "court basin water",
+        "slot": "trim",
+        "roughness": 0.42
+      },
+      "glass": {
+        "localRef": "palette:#464645",
+        "name": "dark warm glazing",
+        "slot": "window",
+        "roughness": 0.54,
+        "baseColorFactor": [
+          0.48,
+          0.477,
+          0.46,
+          1
+        ]
+      },
+      "bronze": {
+        "localRef": "palette:#302a24",
+        "name": "weathered bronze and ironwork",
+        "slot": "door",
+        "roughness": 0.72,
+        "metallic": 0.11
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.92
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.93
+          },
+          "cut": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.88
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.83,
+            "baseColorFactor": [
+              0.52,
+              0.55,
+              0.535,
+              1
+            ]
+          },
+          "lawn": {
+            "localRef": "palette:#598245",
+            "name": "courtyard lawn",
+            "slot": "trim",
+            "roughness": 1,
+            "baseColorFactor": [
+              0.56,
+              0.72,
+              0.49,
+              1
+            ]
+          },
+          "water": {
+            "localRef": "palette:#354d45",
+            "name": "court basin water",
+            "slot": "trim",
+            "roughness": 0.42
+          },
+          "glass": {
+            "localRef": "palette:#464645",
+            "name": "dark warm glazing",
+            "slot": "window",
+            "roughness": 0.54,
+            "baseColorFactor": [
+              0.48,
+              0.477,
+              0.46,
+              1
+            ]
+          },
+          "bronze": {
+            "localRef": "palette:#302a24",
+            "name": "weathered bronze and ironwork",
+            "slot": "door",
+            "roughness": 0.72,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.92
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.93
+          },
+          "cut": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.88
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.83,
+            "baseColorFactor": [
+              0.52,
+              0.55,
+              0.535,
+              1
+            ]
+          },
+          "lawn": {
+            "localRef": "palette:#598245",
+            "name": "courtyard lawn",
+            "slot": "trim",
+            "roughness": 1,
+            "baseColorFactor": [
+              0.56,
+              0.72,
+              0.49,
+              1
+            ]
+          },
+          "water": {
+            "localRef": "palette:#354d45",
+            "name": "court basin water",
+            "slot": "trim",
+            "roughness": 0.42
+          },
+          "glass": {
+            "localRef": "palette:#464645",
+            "name": "dark warm glazing",
+            "slot": "window",
+            "roughness": 0.54,
+            "baseColorFactor": [
+              0.48,
+              0.477,
+              0.46,
+              1
+            ]
+          },
+          "bronze": {
+            "localRef": "palette:#302a24",
+            "name": "weathered bronze and ironwork",
+            "slot": "door",
+            "roughness": 0.72,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2146,
+    "vertices": 4294,
+    "materials": 8,
+    "bytes": 184676,
+    "sha256": "sha256:cb013269df6deaa462b6b136753cccd4c3518cb524adfe61bfb999797f3e23c0"
+  }
+}

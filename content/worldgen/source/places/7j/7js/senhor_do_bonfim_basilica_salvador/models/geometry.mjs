@@ -8,6 +8,8 @@ import {
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
+import site from './site-controls.json' with { type: 'json' };
+
 export const surfaces = {
   wall: { graph: 'plaster_lime', slot: 'wall', roughness: 0.84, metallic: 0 },
   trim: { graph: 'stone_limestone', slot: 'trim', roughness: 0.86, metallic: 0 },
@@ -127,7 +129,27 @@ function ring(x, y, z, radius, sides) {
   });
 }
 
+function stonePlatform(out) {
+  const profile = site.foundation;
+  const foot = ([x, z, y]) => [x, y, z];
+  const sill = ([x, z]) => [x, 0, z];
+  const face = (points) => quad(out, 'footing', points, normalFor(...points.slice(0, 3)), stone);
+  for (const [i, point] of profile.entries()) {
+    const next = profile[(i + 1) % profile.length];
+    face([foot(next), foot(point), sill(point), sill(next)]);
+  }
+  const [west, south] = site.apron[0], [east, north] = site.apron[2];
+  box(out, 'footing', [west, -0.60, south], [east, 0.02, north], stone);
+  const [nearLeft, nearRight, farRight, farLeft] = site.connector;
+  const at = ([x, z], y) => [x, y, z];
+  const farY = -site.drop;
+  face([at(farLeft, farY), at(farRight, farY), at(nearRight, 0.02), at(nearLeft, 0.02)]);
+  face([at(nearLeft, -0.58), at(farLeft, -0.58), at(farLeft, farY), at(nearLeft, 0.02)]);
+  face([at(farRight, -0.58), at(nearRight, -0.58), at(nearRight, 0.02), at(farRight, farY)]);
+}
+
 function basilica(out, detail) {
+  stonePlatform(out);
   box(out, 'footing', [-13.09, 0, -21.04], [13.09, 0.7, 20.87], stone);
   box(out, 'wall', [-8.5, 0.64, -20.62], [8.5, 11.55, 17.7], plaster);
   gable(out, -8.95, 8.95, -21.03, 18.46, 11.53, 15.18, clay);

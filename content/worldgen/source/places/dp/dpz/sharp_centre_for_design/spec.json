@@ -21,20 +21,20 @@
   },
   "actualBounds": {
     "min": [
-      -45.29999923706055,
-      0,
-      -18.799999237060547
+      -42.02299880981445,
+      -0.6106789708137512,
+      -15.541999816894531
     ],
     "max": [
-      44.20000076293945,
+      42.02299880981445,
       35,
-      18.899999618530273
+      16.020000457763672
     ]
   },
   "size": [
-    89.5,
-    35,
-    37.69999885559082
+    84.0459976196289,
+    35.61067897081375,
+    31.562000274658203
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -44,11 +44,6 @@
   "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.brick_stack",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
@@ -70,15 +65,18 @@
     "https://www.designingbuildings.co.uk/wiki/Sharp_Centre_for_Design",
     "https://www.architecturalrecord.com/ext/resources/archives/backissues/2004-08.pdf?1091332800=#page=133",
     "https://mapcarta.com/W27616814",
-    "https://whc.unesco.org/en/statesparties/ca/"
+    "https://whc.unesco.org/en/statesparties/ca/",
+    "https://openresearch.ocadu.ca/id/eprint/1300/1/Sketch_magazine_Summer2014.pdf#page=11",
+    "https://www.toronto.ca/legdocs/mmis/2012/ed/bgrd/backgroundfile-44700.pdf#page=11"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -79.39118,
       43.65296
     ],
     "heading": 1.8500490071139892,
+    "elevationMeters": 93.019485,
     "groundModelY": 0,
     "source": "https://mapcarta.com/W27616814",
     "note": "Named university feature 27616814 anchors the raised block. Architect and contemporary coverage establish McCaul Street as the east-facing long elevation and Grange Park as the rear. The signed +Z assignment uses an approximate 74 degree east-northeast downtown grid bearing. Exact building vertices remain to be measured."
@@ -104,12 +102,6 @@
       "paving": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.9,
-        "metallic": 0
-      },
-      "brick": {
-        "slot": "wall",
-        "graph": "brick_stack",
         "roughness": 0.9,
         "metallic": 0
       },
@@ -143,12 +135,6 @@
             "roughness": 0.9,
             "metallic": 0
           },
-          "brick": {
-            "slot": "wall",
-            "graph": "brick_stack",
-            "roughness": 0.9,
-            "metallic": 0
-          },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
@@ -176,12 +162,6 @@
           "paving": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.9,
-            "metallic": 0
-          },
-          "brick": {
-            "slot": "wall",
-            "graph": "brick_stack",
             "roughness": 0.9,
             "metallic": 0
           },
@@ -215,12 +195,6 @@
             "roughness": 0.9,
             "metallic": 0
           },
-          "brick": {
-            "slot": "wall",
-            "graph": "brick_stack",
-            "roughness": 0.9,
-            "metallic": 0
-          },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
@@ -234,7 +208,7 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Table dimensions and steel support count are published. The cladding pattern, column geometry and attachment to the existing campus block are original simplified exterior interpretations. Ground datum, exact leg positions and campus overlap remain draft."
+    "The tabletop dimensions and support count are published. Column geometry, façade pixel pattern and circulation junctions are representative exterior interpretations. Native World Explorer grade and the retained OCAD campus control the site footings."
   ],
   "qaCameras": [
     {
@@ -298,10 +272,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4020,
-    "vertices": 8040,
-    "materials": 5,
-    "bytes": 340924,
-    "sha256": "sha256:33f69408e5490a441a09abcf77d405384d70bb2c98e17241acebe8f71a8be62d"
+    "triangles": 3498,
+    "vertices": 6996,
+    "materials": 4,
+    "bytes": 296640,
+    "sha256": "sha256:cadb83fc252cf84d53fbaf8b76ae8edc0399a652a48f9ff44a295f04df017842"
   }
 }

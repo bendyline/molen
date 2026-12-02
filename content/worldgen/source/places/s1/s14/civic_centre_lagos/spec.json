@@ -6,32 +6,32 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 3.43087,
-    "latitude": 6.44013
+    "longitude": 3.430934921,
+    "latitude": 6.440033049
   },
   "visualBrief": "The low waterfront event hall rises through outward-projecting levels, long slanted side fins and an open three-chord roof truss.",
   "size": [
-    71,
-    37.57509994506836,
-    52.10000038146973
+    40.970001220703125,
+    31.415122628211975,
+    28.61453628540039
   ],
   "actualBounds": {
     "min": [
-      -35.5,
-      0,
-      -24.700000762939453
+      -20.485000610351562,
+      -1.600000023841858,
+      -14.307268142700195
     ],
     "max": [
-      35.5,
-      37.57509994506836,
-      27.399999618530273
+      20.485000610351562,
+      29.815122604370117,
+      14.307268142700195
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
     "longitudinal": "+X along the waterfront frontage",
-    "front": "+Z toward Cowrie Creek, approximately north-northeast",
-    "origin": "Ground below the convention center footprint midpoint"
+    "front": "+Z faces Cowrie Creek to the north-northwest",
+    "origin": "Building ground datum at the center of the four fitted levels"
   },
   "sourceFacts": {
     "completedYear": 2006,
@@ -72,26 +72,32 @@
     "https://www.theciviccentre.com/contact-us",
     "https://www.structurecity.com/project/civic-centre-lagos-1672656546",
     "https://mapcarta.com/W591832836",
-    "https://whc.unesco.org/en/statesparties/ng/"
+    "https://whc.unesco.org/en/statesparties/ng/",
+    "https://www.openstreetmap.org/way/530073334",
+    "https://www.openstreetmap.org/way/530073335",
+    "https://www.openstreetmap.org/way/530073336",
+    "https://www.openstreetmap.org/way/224261453",
+    "https://www.openstreetmap.org/way/415781967",
+    "https://www.theciviccentre.com/event-halls/the-waterfront"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      3.43087,
-      6.44013
+      3.430934921,
+      6.440033049
     ],
-    "heading": 2.86,
+    "heading": -2.9190627230562556,
     "groundModelY": 0,
     "source": "https://mapcarta.com/W591832836",
-    "featureId": "way/591832836",
-    "note": "Mapped convention hall point at Ozumba Mbadiwe Avenue, with the square waterfront facade oriented approximately toward Cowrie Creek. The adjacent Civic Towers office building is a distinct asset. Creek-facing azimuth, dock edge, cutout and grade remain pending."
+    "featureId": "way/530073334",
+    "note": "Four retained building outlines identify the convention hall above its small footprint and wider stepped levels. The waterfront face follows the Cowrie Creek shore. The independent pier, Civic Towers and road remain in the base map."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Level extents, ramp positions, fin count and several structural proportions are original visual estimates from section and photographs.",
+    "The four stepped body outlines and mapped 5/10/15/19 m bands control the fit. Height and exact framing of the flying truss and the landward entrance details are estimates from the published photo and section.",
     "The envelope represents the convention and events pavilion. Civic Towers, boats, logos and the lagoon itself are outside the model.",
-    "Standard-viewer terrain tile 15/16696/15796 is absent from the local cache. Exact dock contact remains pending."
+    "The revised proposal uses retained zoom-15 map and effective zoom-13 elevation for standard World Explorer footprint, waterfront and entrance grade review."
   ],
   "qaCameras": [
     {
@@ -224,6 +230,49 @@
             "metallic": 0.15
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "fin": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.14
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#759399",
+            "name": "lagoon-facing glazed strips",
+            "roughness": 0.3,
+            "metallic": 0.15
+          }
+        }
       }
     }
   },
@@ -231,10 +280,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2200,
-    "vertices": 4904,
+    "triangles": 1990,
+    "vertices": 4484,
     "materials": 6,
-    "bytes": 206624,
-    "sha256": "sha256:371ae796fc2af1b6908f249fa2872cd09e218166dd5bae8540984b42888ee3f6"
+    "bytes": 189032,
+    "sha256": "sha256:5a794c663453c0838f4d9a7b83b870a119f37deed8f194e259f4e4f5978e8fd6"
   }
 }

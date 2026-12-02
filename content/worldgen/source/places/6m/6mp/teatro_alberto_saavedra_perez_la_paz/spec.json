@@ -1,0 +1,249 @@
+{
+  "id": "teatro_alberto_saavedra_perez_la_paz",
+  "assetId": "molen.worldgen.structure.teatro_alberto_saavedra_perez_la_paz",
+  "title": "Teatro Municipal Alberto Saavedra Pérez",
+  "category": "historic municipal theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -68.1350103020668,
+    "latitude": -16.493587194665224
+  },
+  "visualBrief": "Pale ochre neoclassical three-bay public front with a sheltered tall timber portal, prominent Doric pilasters, a triangular crest, and a simple red-brick return rising along Indaburo.",
+  "size": [
+    34.04578685760498,
+    25.850000381469727,
+    45.07907676696777
+  ],
+  "actualBounds": {
+    "min": [
+      -15.556548118591309,
+      -10.25,
+      -22.20911979675293
+    ],
+    "max": [
+      18.489238739013672,
+      15.600000381469727,
+      22.869956970214844
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces Genaro Sanjinéz and Plaza Wenceslao Monrroy. +X faces Indaburo.",
+    "origin": "Retained exact theatre POI at a representative 3663.4 m sea level."
+  },
+  "sourceFacts": {
+    "architect": "José Núñez del Prado",
+    "opened": 1845,
+    "facadeRestoration": 2022,
+    "restoredFinish": "white ochre",
+    "mapBuildingWay": 526712402
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://lapaz.bo/agendajiwaki/teatro-alberto-saavedra-perez/",
+    "https://amun.bo/arias-entrega-restaurado-teatro-municipal-y-anuncia-butacas-nuevas-calefaccion-y-telon/",
+    "https://www.fundacionemegece.org/Gobernabilidad/pdf_gobernabilidad/LibroCentrosHistoricos.pdf#page=61",
+    "https://biblioteca.uajms.edu.bo/biblioteca/opac_css/doc_num.php?explnum_id=44644#page=149",
+    "https://sim.lapaz.bo/anuario/2021/cuadros/html/ca04/ca403.html",
+    "https://www.eldiario.net/portal/2025/11/28/yantra-teatro-estrena-the-secret-of-pachamama/",
+    "https://www.openstreetmap.org/way/526712402"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -68.1350103020668,
+      -16.493587194665224
+    ],
+    "heading": 0.9983365556332594,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/526712402",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Independent theatre shell follows the concrete map footprint; both thresholds are matched to the retained streetscape."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Representative restored public exterior, with approximate roof and cornice heights, profile of the timber doors, lateral openings and crest relief. The separate Norma Merlo chamber theatre and public approaches remain independent.",
+  "qaCameras": [
+    {
+      "name": "Genaro and Plaza Wenceslao Monrroy",
+      "position": [
+        31,
+        23,
+        57
+      ],
+      "lookAt": [
+        1,
+        6,
+        3
+      ],
+      "fov": 44
+    },
+    {
+      "name": "Indaburo return",
+      "position": [
+        48,
+        23,
+        -36
+      ],
+      "lookAt": [
+        0,
+        6,
+        2
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6m/6mp/teatro_alberto_saavedra_perez_la_paz/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.89
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.67,
+        "metallic": 0.13
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.79
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.68
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.67,
+            "metallic": 0.13
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.79
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.67,
+            "metallic": 0.13
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.79
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1148,
+    "vertices": 2418,
+    "materials": 6,
+    "bytes": 104548,
+    "sha256": "sha256:1edfd3b58d1ce1bddb5dd37c091aa7f5bcb890abfb8bb6a7da2e8c3985c48d27"
+  }
+}

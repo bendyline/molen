@@ -1,5 +1,8 @@
 /** Boston City Hall's stepped brick plinth, external hoods and exposed concrete frames. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  loft,
+  normalFor,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from './site-controls.json' with { type: 'json' };
 
@@ -58,13 +61,24 @@ function partBox(out, id, slot, y0, y1, tint) {
   slab(out, slot, ...envelope(shape.outline), y0, y1, tint);
 }
 function base(out, level) {
-  const feet = site.perimeterGrade;
-  for (let i = 0; i < feet.length; i++) {
-    const a = feet[i],
-      b = feet[(i + 1) % feet.length];
-    const bottom = ([x, y, z]) => [x, Math.max(0, y - 0.19), z];
-    const cap = ([x, y, z]) => [x, Math.max(y + 0.28, 3.6 + Math.min(1.5, (z + 39) * 0.018)), z];
-    face(out, 'brick', [bottom(a), bottom(b), cap(b), cap(a)], i % 3 === 0 ? red : brick);
+  const wallTop = ([x, z]) => [x, 3.6 + Math.min(1.5, (z + 39) * 0.018), z];
+  for (let index = 0; index < site.plinthOutline.length; index++) {
+    const a = site.plinthOutline[index];
+    const b = site.plinthOutline[(index + 1) % site.plinthOutline.length];
+    const bottom = ([x, z]) => [x, -0.6, z];
+    const rim = [wallTop(a), wallTop(b)];
+    face(out, 'brick', [bottom(a), bottom(b), rim[1], rim[0]], index % 3 === 0 ? red : brick);
+    face(
+      out,
+      'brick',
+      [
+        rim[0],
+        rim[1],
+        [rim[1][0] * 0.992, rim[1][1], rim[1][2] * 0.992],
+        [rim[0][0] * 0.992, rim[0][1], rim[0][2] * 0.992],
+      ],
+      red,
+    );
   }
   partBox(out, 35185792381987, 'brick', 1.5, 5.2, red);
   partBox(out, 35185792381988, 'brick', 4.7, 8.05, brick);
@@ -72,13 +86,46 @@ function base(out, level) {
   partBox(out, 35185792381986, 'brick', 3.9, 8.65, red);
   slab(out, 'brick', -38.2, -31.1, 58.9, 37.3, 3.25, 7.08, brick);
   slab(out, 'trim', -36.8, -35.12, 58.6, 41.5, 7.08, 7.58, shadow);
-  const count = level === 'skyline' ? 4 : level === 'district' ? 8 : 14;
-  for (let step = 0; step < count; step++) {
-    const south = 38.1 + (4.1 * step) / count,
-      north = 38.1 + (4.1 * (step + 1)) / count;
-    slab(out, 'brick', -2.65, south, 16.17, north, 3.23, 7.07 - (2.9 * step) / count, red);
-  }
+  plazaEntrance(out, level);
 }
+
+function plazaEntrance(out, level) {
+  const left = 2.7;
+  const right = 11.1;
+  const plaza = 53.5;
+  const landing = 38.25;
+  const entrance = 37.4;
+  loft(
+    out,
+    'brick',
+    [
+      [
+        [left, 1.2, plaza],
+        [right, 1.2, plaza],
+        [right, 1.2, landing],
+        [left, 1.2, landing],
+      ],
+      [
+        [left, 2.42, plaza],
+        [right, 2.42, plaza],
+        [right, 3.38, landing],
+        [left, 3.38, landing],
+      ],
+    ],
+    red,
+  );
+  slab(out, 'brick', left, entrance, right, landing, 1.2, 3.38, red);
+  if (level === 'skyline') return;
+
+  slab(out, 'trim', left - 0.18, 37.22, right + 0.18, 37.58, 3.38, 6.84, shadow);
+  const bay = (right - left - 0.3) / 5;
+  for (let index = 0; index < 5; index++) {
+    const x = left + 0.15 + index * bay;
+    slab(out, 'glass', x, 37.58, x + bay - 0.07, 37.6, 3.42, 6.68, dark);
+  }
+  slab(out, 'trim', left - 0.25, 37.24, right + 0.25, 37.89, 6.69, 6.94, shadow);
+}
+
 function lobby(out, level) {
   slab(out, 'glass', -30.1, -27.2, 50.6, 30.5, 7.56, 13.88, dark);
   const count = level === 'master' ? 20 : level === 'district' ? 11 : 3;

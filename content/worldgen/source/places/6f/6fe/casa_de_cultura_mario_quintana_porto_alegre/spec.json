@@ -7,8 +7,8 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -51.23454,
-    "latitude": -30.03113
+    "longitude": -51.23447191950409,
+    "latitude": -30.031106609983517
   },
   "sourceFacts": {
     "hotelConstructionStart": 1916,
@@ -18,61 +18,62 @@
   "visualBrief": "Two pink former hotel wings separated by a pedestrian passage. Raised arch and enclosed connectors across the passage. Paired ornamental cornices and rounded entrance corners.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces Rua dos Andradas. The raised bridges cross the pedestrian passage between the two wings. Verify sign and anchor against the upper arches and street path.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z follows Cataventos toward Rua dos Andradas",
+    "origin": "Mapped passage midpoint with terrain elevations in model metres above the placement datum."
   },
   "referencePages": [
     "https://cultura.rs.gov.br/ccmq",
-    "https://mapcarta.com/N5187236721",
-    "https://acervosdehistoria.blogspot.com/2014/01/museus-casa-de-cultura-mario-quintana.html",
-    "https://mapcarta.com/N5187236721",
-    "https://whc.unesco.org/en/statesparties/br/"
+    "https://www.turismo.rs.gov.br/turismo/atrativo/visualizar/3394",
+    "https://cultura.rs.gov.br/vitrola-rs-promove-cultura-do-vinil-na-travessa-dos-cataventos",
+    "https://estado.rs.gov.br/casa-de-cultura-mario-quintana-comemora-108-anos-de-nascimento-do-poeta",
+    "https://www.openstreetmap.org/relation/2895718",
+    "https://www.openstreetmap.org/way/71824656"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural exterior fitted to retained OpenStreetMap wing and overhead part polygons, sample-interpolated Mapzen terrain, and state exterior references.",
   "limitations": [
-    "Paired volumes, portal and bridges approximate external photos. The detailed decorative sculpture and its interior use are outside the medium-fi model.",
-    "The mapped node gives the public location. Separate wing footprints and the actual street-level arch clearance remain to be verified."
+    "Visible floor and roof detail, portal arches and window spacing are medium-fi visual approximations.",
+    "Exterior base follows retained terrain samples. The public street remains a native pedestrian mesh."
   ],
   "qaCameras": [
     {
-      "name": "pale hotel wings and crossing arches",
+      "name": "andradas-wings",
       "position": [
-        57,
-        39,
-        99
+        32,
+        26,
+        100
+      ],
+      "lookAt": [
+        0,
+        13,
+        9
+      ],
+      "fov": 45
+    },
+    {
+      "name": "setembro-wings",
+      "position": [
+        -35,
+        37,
+        -100
       ],
       "lookAt": [
         0,
         15,
-        0
+        -7
       ],
-      "fov": 48
+      "fov": 45
     },
     {
-      "name": "rear wings and diagonal gallery bridges",
+      "name": "cataventos-passage",
       "position": [
-        -55,
-        58,
-        -85
+        0,
+        7.5,
+        55
       ],
       "lookAt": [
         0,
-        16,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "ground passage and rounded corners",
-      "position": [
-        8,
-        11,
-        57
-      ],
-      "lookAt": [
-        0,
-        12,
-        9
+        7,
+        7
       ],
       "fov": 50
     }
@@ -81,11 +82,54 @@
     "level": "skyline",
     "module": "content/worldgen/source/places/6f/6fe/casa_de_cultura_mario_quintana_porto_alegre/models/casa-cultura-quintana.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 1.35,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 0.65,
+        "surfaces": {
+          "wall": {
+            "graph": "stucco",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.81,
+            "metallic": 0.1
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.18
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Majestic Hotel glazed window bays",
+            "slot": "window",
+            "roughness": 0.42,
+            "metallic": 0.035
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.22,
         "surfaces": {
           "wall": {
             "graph": "stucco",
@@ -126,23 +170,62 @@
           }
         }
       }
+    },
+    "surfaces": {
+      "wall": {
+        "graph": "stucco",
+        "slot": "wall",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.81,
+        "metallic": 0.1
+      },
+      "iron": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.68,
+        "metallic": 0.18
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "Majestic Hotel glazed window bays",
+        "slot": "window",
+        "roughness": 0.42,
+        "metallic": 0.035
+      }
     }
   },
   "size": [
-    61.31999969482422,
-    31.299999237060547,
-    51.460018157958984
+    33.09842491149902,
+    28.799999237060547,
+    70.62665557861328
   ],
   "actualBounds": {
     "min": [
-      -30.149999618530273,
+      -16.594202041625977,
       0,
-      -28.170000076293945
+      -35.31666564941406
     ],
     "max": [
-      31.170000076293945,
-      31.299999237060547,
-      23.29001808166504
+      16.504222869873047,
+      28.799999237060547,
+      35.30998992919922
     ]
   },
   "sharedSurfaces": [
@@ -173,10 +256,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3520,
-    "vertices": 6928,
+    "triangles": 4189,
+    "vertices": 8357,
     "materials": 6,
-    "bytes": 295376,
-    "sha256": "sha256:7a5ca0e129fda2d816db23fdf10423c905a30bc71d53e652eb84de759e6f6a24"
+    "bytes": 354856,
+    "sha256": "sha256:35801fdb678aee3c9104aad162c93cb2a70c2831fecc85a39a860d9079cd94f2"
   }
 }

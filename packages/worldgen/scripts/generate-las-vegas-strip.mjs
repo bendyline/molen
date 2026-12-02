@@ -176,6 +176,8 @@ async function generate(model, module) {
     lookAt: [center[0], Math.min(22, height * 0.38), center[2]],
     fov: 52,
   };
+  const detailLevels = Object.entries(model.runtimeDetailLevels ?? {});
+  const detailExport = (name) => 'build' + name[0].toUpperCase() + name.slice(1);
   const spec = {
     id,
     assetId,
@@ -214,6 +216,16 @@ async function generate(model, module) {
       module: sourcePath + '/models/skyline.mjs',
       export: 'buildSkyline',
       errorMeters: model.skylineErrorMeters ?? 6,
+      ...(detailLevels.length
+        ? {
+            authoredLevels: Object.fromEntries(
+              detailLevels.map(([name, { errorMeters }]) => [
+                name,
+                { export: detailExport(name), errorMeters, surfaces: vegasSurfaces },
+              ]),
+            ),
+          }
+        : {}),
       ...(mesh.triangleCount > 4000
         ? { caps: { district: { triangles: 4000, errorMeters: 1.5, prune: true } } }
         : {}),
@@ -277,7 +289,13 @@ async function generate(model, module) {
       `// Skyline geometry ${hashBytes(skyline.bytes)}\n` +
         `import { ${districts[model.district][1]} } from '${recipe}';\n\n` +
         `const model = ${districts[model.district][1]}.find(({ id }) => id === '${id}');\n\n` +
-        'export function buildSkyline(out) {\n  model.build(out, false);\n}\n',
+        'export function buildSkyline(out) {\n  model.build(out, false);\n}\n' +
+        detailLevels
+          .map(
+            ([name, { detail }]) =>
+              `\nexport function ${detailExport(name)}(out) {\n  model.build(out, ${detail});\n}\n`,
+          )
+          .join(''),
     ),
   );
   await emit(resolve(dir, 'models/source.glb'), bytes);

@@ -6,14 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -1.61594,
-    "latitude": 6.70416
+    "longitude": -1.615928336977959,
+    "latitude": 6.704168943459291
   },
   "visualBrief": "Warm pale walls, oxblood shutters and an arched upper veranda distinguish the former royal residence. A broad corrugated hipped roof shelters the two storeys.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the main entrance porch and the east-southeast forecourt.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+X follows the long veranda facade. +Z faces the publicly photographed porch forecourt.",
+    "origin": "World Explorer grade directly below the front veranda."
   },
   "sourceFacts": {
     "residenceBuilt": 1925,
@@ -29,19 +29,24 @@
     "https://commons.wikimedia.org/wiki/File:Manhyia_Palace_Museum_(Kumasi,_Ghana_2017).jpg",
     "https://afrocitytours.org/",
     "https://mapcarta.com/N3577283361",
-    "https://whc.unesco.org/en/list/35/maps/"
+    "https://whc.unesco.org/en/list/35/maps/",
+    "https://www.openstreetmap.org/way/678379052",
+    "https://www.openstreetmap.org/node/3577283361"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -1.61594,
-      6.70416
+      -1.615928336977959,
+      6.704168943459291
     ],
-    "heading": 1.355,
+    "heading": 2.2960262390449437,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/N3577283361",
+    "source": "https://www.openstreetmap.org/way/678379052",
     "sourceDocument": "site-reference.json",
-    "note": "Named museum node N3577283361 and the museum’s history identify the 1925 residence within the Manhyia district. The draft +Z direction follows the line to Dan Sloan’s geotagged 2017 museum photograph east-southeast of the mapped node. The photograph is an oblique control. Fit the actual porch angle and house footprint in native review."
+    "note": "The historic museum porch faces the exposed long facade indicated by the public exterior references. The later palace and separately mapped neighboring buildings remain in the current map.",
+    "elevationMeters": 286.147966,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:53fa9435c1610d1c3a471b4af57a937cf9c05a9415ef387bbefb6d51ca522650"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -90,16 +95,15 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The historic museum residence is modeled as a two-storey exterior, with a simplified forecourt and screening. Fixtures, sculptures, royal objects and other palace buildings are separate.",
-    "Room proportions and roof ridge are derived from completed photographs. Restoration photos show different exterior colors. This version follows the warm walls and dark red trim photographed on the later visitor façade."
+    "The museum heights, veranda moulding, roof eaves and shutter spacing use medium-fi exterior proportions. The photographed approach establishes the signed facade direction as an oblique reference."
   ],
   "qaCameras": [
     {
       "name": "arched-palace-porch",
       "position": [
-        26,
+        18.72,
         13,
-        42
+        30.24
       ],
       "lookAt": [
         0,
@@ -111,23 +115,23 @@
     {
       "name": "near-forecourt",
       "position": [
-        2,
+        1.44,
         2.7,
-        22
+        15.84
       ],
       "lookAt": [
         0,
         5.3,
-        9
+        6.4799999999999995
       ],
       "fov": 62
     },
     {
       "name": "hipped-roof-and-veranda",
       "position": [
-        -28,
+        -20.16,
         38,
-        24
+        17.28
       ],
       "lookAt": [
         0,
@@ -139,9 +143,9 @@
     {
       "name": "historic-residence-reverse",
       "position": [
-        -30,
+        -21.599999999999998,
         14,
-        -28
+        -20.16
       ],
       "lookAt": [
         0,
@@ -155,20 +159,20 @@
     "optimize": false
   },
   "size": [
-    34.5,
-    12.380393028259277,
-    25.100000381469727
+    17.920000076293945,
+    12.853702902793884,
+    17.25
   ],
   "actualBounds": {
     "min": [
-      -17.25,
-      0,
-      -11.800000190734863
+      -8.960000038146973,
+      -0.47446000576019287,
+      -9.109999656677246
     ],
     "max": [
-      17.25,
-      12.380393028259277,
-      13.300000190734863
+      8.960000038146973,
+      12.379242897033691,
+      8.140000343322754
     ]
   },
   "sharedSurfaces": [
@@ -194,10 +198,10 @@
     }
   ],
   "mesh": {
-    "triangles": 9456,
-    "vertices": 18840,
+    "triangles": 7172,
+    "vertices": 14278,
     "materials": 5,
-    "bytes": 794960,
-    "sha256": "sha256:f9cde43ee5b5290c824833fc75d58e72dceaba6221a36d6aa87623169757acf5"
+    "bytes": 603360,
+    "sha256": "sha256:395881444128128072334e828532d1579bf4a18eebbaa06c2562267d1083e5c7"
   }
 }

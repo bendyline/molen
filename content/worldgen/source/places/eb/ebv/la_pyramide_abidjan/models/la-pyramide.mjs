@@ -4,7 +4,9 @@ import {
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   concrete: { graph: 'concrete_plain', slot: 'wall', roughness: 0.9, metallic: 0 },
@@ -24,15 +26,9 @@ const wall = (out, slot, p, color) => quad(out, slot, p, normalFor(...p.slice(0,
 function footprint(y, inset = 0) {
   const t = Math.max(0, Math.min(1, (y - 4.25) / 51.8));
   const scale = 1 - 0.72 * t - inset;
-  const cx = -3.1 - 8.2 * t,
-    cz = 1.4 - 6.4 * t;
-  return [
-    [-25, 18],
-    [23, 22],
-    [31, 12],
-    [-3, -23],
-    [-16, -17],
-  ].map(([x, z]) => [cx + x * scale, y, cz + z * scale]);
+  const cx = -8.2 * t,
+    cz = -6.4 * t;
+  return site.body.map(([x, z]) => [cx + x * scale, y, cz + z * scale]);
 }
 
 function railing(out, a, b, y, tier) {
@@ -127,74 +123,89 @@ function body(out, tier) {
   }
 }
 
-function lobby(out, tier) {
-  box(out, 'base', [-30.5, 0, -25.3], [29.5, 0.3, 26.2], tint(gray, 1.12));
-  loft(out, 'glass', [footprint(0.3, 0.085), footprint(4.1, 0.085)], tint(glass, 0.83), {
-    cap: false,
-  });
-  loft(out, 'concrete', [footprint(3.95, 0.018), footprint(4.32, 0.019)], cream);
-  for (const x of [-24, -19, -11, -2, 9, 15]) {
-    box(
-      out,
-      'concrete',
-      [x - 0.39, 0.3, 17 + (x + 10) * 0.08],
-      [x + 0.39, 4.07, 18 + (x + 10) * 0.08],
-      pale,
-    );
+function approach(out) {
+  const rows = site.steps;
+  for (let i = 0; i < rows.length - 1; i++) {
+    const near = rows[i],
+      far = rows[i + 1];
+    for (let j = 0; j < near.length - 1; j++) {
+      const a = near[j],
+        b = near[j + 1];
+      const c = [far[j][0], a[1], far[j][2]],
+        d = [far[j + 1][0], b[1], far[j + 1][2]];
+      wall(out, 'base', [a, b, d, c], tint(gray, 1.17));
+      const lower = i === rows.length - 2;
+      const ca = [c[0], far[j][1] - (lower ? 0.45 : 0), c[2]];
+      const cb = [d[0], far[j + 1][1] - (lower ? 0.45 : 0), d[2]];
+      if (lower || Math.abs(c[1] - ca[1]) + Math.abs(d[1] - cb[1]) > 1e-5)
+        wall(out, 'base', [cb, ca, c, d], tint(gray, 1.06));
+    }
+    for (const end of [0, near.length - 1]) {
+      const a = near[end],
+        b = [far[end][0], a[1], far[end][2]];
+      const face = [[a[0], -0.97, a[2]], a, b, [b[0], -0.97, b[2]]];
+      wall(out, 'base', end === 0 ? face : face.reverse(), tint(gray, 1.06));
+    }
   }
-  if (tier === 'skyline') return;
-  const [a, b] = footprint(0.3, 0.085);
-  const wallPoint = (t, y, shift = 0) => [
-    a[0] + t * (b[0] - a[0]),
-    y,
-    a[2] + t * (b[2] - a[2]) + shift,
-  ];
-  for (let i = 0; i < 17; i++) {
-    const u = (i + 0.025) / 17,
-      v = (i + 0.94) / 17;
+}
+
+function lobby(out, tier) {
+  const floor = 0.78;
+  const selected = tier === 'skyline' ? site.coarseSamples : site.foundation.map((_, i) => i);
+  for (const [i, index] of selected.entries()) {
+    const next = selected[(i + 1) % selected.length];
+    const a = site.foundation[index],
+      b = site.foundation[next];
+    const z = (p, y) => [p[0], y, p[2]];
+    wall(out, 'base', [a, z(a, floor), z(b, floor), b], tint(gray, 1.12));
+    const p = (t, y) => [a[0] + (b[0] - a[0]) * t, y, a[2] + (b[2] - a[2]) * t];
+    const left = p(0.05, floor),
+      right = p(0.95, floor);
+    const top = 4.1;
     wall(
       out,
       'glass',
-      [
-        wallPoint(u, 0.37, 0.07),
-        wallPoint(v, 0.37, 0.07),
-        wallPoint(v, 3.7, 0.07),
-        wallPoint(u, 3.7, 0.07),
-      ],
-      tint(glass, 1 + (i % 6) * 0.072),
+      [left, z(left, top), z(right, top), right],
+      tint(glass, 0.94 + (i % 5) * 0.06),
     );
-    wall(
-      out,
-      'metal',
+    for (const u of [0, 0.96]) {
+      const first = p(u, floor),
+        last = p(u + 0.04, floor);
+      wall(out, 'concrete', [first, z(first, top), z(last, top), last], pale);
+    }
+    if (tier !== 'skyline' && Math.max(site.surfaceY[index], site.surfaceY[next]) < -2.8) {
+      const dx = b[0] - a[0],
+        dz = b[2] - a[2],
+        len = Math.hypot(dx, dz);
+      const q = (t, y) => {
+        const pnt = p(t, y);
+        return [pnt[0] + (dz * 0.023) / len, y, pnt[2] - (dx * 0.023) / len];
+      };
+      wall(
+        out,
+        'glass',
+        [q(0.14, -2.65), q(0.14, -0.65), q(0.87, -0.65), q(0.87, -2.65)],
+        tint(glass, 0.64),
+      );
+    }
+  }
+  const index = earcut(site.outline.flat());
+  for (let i = 0; i < index.length; i += 3) {
+    const p = index.slice(i, i + 3).map((j) => [site.outline[j][0], 4.1, site.outline[j][1]]);
+    out.addTriangle(
+      'concrete',
+      'palette:#ffffff',
+      p,
+      [0, 1, 0],
       [
-        wallPoint(v, 0.34, 0.1),
-        wallPoint(v + 0.003, 0.34, 0.1),
-        wallPoint(v + 0.003, 3.82, 0.1),
-        wallPoint(v, 3.82, 0.1),
+        [0, 0],
+        [1, 0],
+        [0, 1],
       ],
-      pale,
+      cream,
     );
   }
-  wall(
-    out,
-    'metal',
-    [
-      wallPoint(0, 2.35, 0.12),
-      wallPoint(1, 2.35, 0.12),
-      wallPoint(1, 2.48, 0.12),
-      wallPoint(0, 2.48, 0.12),
-    ],
-    pale,
-  );
-  for (let i = 0; i < 3; i++) {
-    box(
-      out,
-      'base',
-      [-12 - i * 0.55, 0.29, 17.5 + i * 0.8],
-      [17 + i * 0.45, 0.72 - i * 0.13, 21.1 + i * 0.65],
-      tint(gray, 1.15 - i * 0.061),
-    );
-  }
+  approach(out);
 }
 
 function service(out, tier) {

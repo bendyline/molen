@@ -1,14 +1,16 @@
 # Ray and Maria Stata Center geometry review
 
-Reviewed 2026-12-01 in the offline GLB renderer. The Vassar and campus views show clustered leaning forms with silver and brick sides. Close views show the Gates-side glazed sphere, yellow drum, asymmetric window slots and faceted roof surfaces. The foundation meets local Y=0.
+The fitted Vassar pose, clipped foundation, and representative Gates and Dreyfoos entrances meet the retained streetscape. The scoped cutout preserves adjacent MIT buildings, all mapped route data and the exterior paths beyond the named outline.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 488 | Larger tilted masses, silver and brick contrast and cylindrical forms |
-| District | 1,280 | Window rhythm and finer curved forms |
-| Street | 2,336 | More façade pane divisions and glazed approach trim |
-| Closeup | 5,636 | Finer silver cladding pattern, roof surfaces and irregular glazing |
+Titanium and brick folds use representative medium-fi dimensions. Mapped campus corridors inside the building remain retained semantic data. Native review covers exterior fit.
 
-The master regenerates byte-for-byte. The master and four levels passed import and hash verification. The isolated scene validates and runs for 30 ticks. Brick, stainless steel, concrete and roof membrane reference shared graphs. Browser material evaluation remains open.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 798 |
+| district | 1758 |
+| street | 2814 |
+| closeup | 6114 |
 
-The draft uses the named Building 32 way and the Vassar frontage signs from MIT. Cladding folds, tower heights below the tallest mapped roof and the local plan geometry are photo-based. Precise rotation, footprint subparts and grade remain unverified.
+Source sha256:d1988e26f9fffdaae1a9142b05a14cb18aff369a809d94aa290191d2880a06b5. Runtime sha256:ac169117702b6f9cb2dff6c3b8ea690b3a9d7be4a4ee800447e188147fb9e476.
+
+[Native geographic placement review](native-placement-review.json)

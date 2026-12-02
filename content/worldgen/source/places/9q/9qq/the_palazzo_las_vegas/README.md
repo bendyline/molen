@@ -1,8 +1,8 @@
 # The Palazzo at The Venetian Resort
 
-- Tall pale tan slab with a shallow bowed front
+- Pale tan tower with three independently fitted wings
 - Heavy uninterrupted vertical ribs along the blue-gray glass
-- Broad stone base and a low glass-domed entrance pavilion
+- Stepped crown and continuous pale tower ribs
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

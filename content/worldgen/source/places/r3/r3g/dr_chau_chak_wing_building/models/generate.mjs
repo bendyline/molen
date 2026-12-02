@@ -62,6 +62,8 @@ if (oldMaster && sourceModel.sha256) {
   assert.equal(hashBytes(oldMaster), sourceModel.sha256, 'Preserve artist-edited source');
 }
 sourceModel.sha256 = sha256;
+if (!source.files.definitions.includes('models/access-fit.json'))
+  source.files.definitions.push('models/access-fit.json');
 spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>

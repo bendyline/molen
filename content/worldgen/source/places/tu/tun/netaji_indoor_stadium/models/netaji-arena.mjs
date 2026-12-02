@@ -38,7 +38,8 @@ function cladding(out, bays, tier) {
     const b = a + step;
     const face = (slot, y0, y1, r0, r1, rgb) =>
       panel(out, slot, [edge(a, y0, r0), edge(b, y0, r0), edge(b, y1, r1), edge(a, y1, r1)], rgb);
-    face('wall', 0, 0.95, -2.13, -2.13, ground);
+    // Continue the low concrete wall down to the retained sloping terrain.
+    face('wall', -7.2, 0.95, -2.13, -2.13, ground);
     face('wall', 0.95, 3.02, -2.13, -1.37, tint(blue, 0.72 + (bay % 4) * 0.049));
     face('glass', 3.02, 7.55, -1.37, -1.37, tint(window, 0.85 + (bay % 5) * 0.056));
     face('wall', 7.55, 9.01, -1.37, 0.37, blue);
@@ -86,22 +87,22 @@ function cladding(out, bays, tier) {
 }
 
 function entry(out, tier) {
-  box(out, 'wall', [-11.5, 0, 47], [11.5, 0.51, 57.85], ground);
+  box(out, 'wall', [-11.5, -1.1, 47], [11.5, 0.51, 57.85], ground);
   box(out, 'glass', [-10.8, 0.5, 47.42], [10.8, 5.1, 48.42], window);
   box(out, 'frame', [-12.9, 4.95, 47.8], [12.9, 6.04, 59.11], blue);
   box(out, 'roof', [-12.84, 6.04, 48.1], [12.84, 6.27, 59.02], slate);
   for (const x of [-12, 12]) {
-    box(out, 'frame', [x - 0.38, 0, 57.85], [x + 0.38, 5.02, 58.62], deep);
-    box(out, 'wall', [x - 1.05, 0, 52.3], [x + 1.05, 2.88, 56.4], blue);
+    box(out, 'frame', [x - 0.38, -1.1, 57.85], [x + 0.38, 5.02, 58.62], deep);
+    box(out, 'wall', [x - 1.05, -1.1, 52.3], [x + 1.05, 2.88, 56.4], blue);
   }
   if (tier === 'skyline') return;
   for (const x of [-18.6, 18.6]) {
     for (let step = 0; step < 10; step++) {
       const z = 47.3 + 0.44 * step;
-      box(out, 'wall', [x - 2.15, 0, z], [x + 2.15, (2.62 * (10 - step)) / 10, z + 0.44], concrete);
+      box(out, 'wall', [x - 2.15, -1.1, z], [x + 2.15, (2.62 * (10 - step)) / 10, z + 0.44], concrete);
     }
-    box(out, 'frame', [x - 2.27, 0, 47.1], [x - 2.09, 2.93, 51.71], deep);
-    box(out, 'frame', [x + 2.09, 0, 47.1], [x + 2.27, 2.93, 51.71], deep);
+    box(out, 'frame', [x - 2.27, -1.1, 47.1], [x - 2.09, 2.93, 51.71], deep);
+    box(out, 'frame', [x + 2.09, -1.1, 47.1], [x + 2.27, 2.93, 51.71], deep);
   }
 }
 

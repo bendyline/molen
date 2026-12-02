@@ -1,16 +1,16 @@
 # Mapo Hall geometry review
 
-Reviewed December 1, 2026. Inspected the stair, column spacing, clock pediment, sibling wings, long rear wall and arched windows in opposing WebGL views. The current clock and portico share one documented frontage. Close views confirm the stairs and perimeter plinth touch the flat reference surface.
+The clock pediment, six-column portico and ceremonial stair align with the photographed west-northwest frontage and the broad end of exact building way W82244395. The cutout covers only the named hall and preserves the 310 checked neighboring footprints and the circular drive. The closest mapped service centerline clears the cutout by 4.03 m. The independently named Balogun Oderinlo memorial point is 56.78 m away. The 14 footing controls lie 0.58–3.46 m below ordinary displayed terrain. The foot of the main stair clears displayed terrain by 0.28 m at its center, and the full-width portico landing rises 3.44 m above the adjacent grade.
+
+The stair and veranda are approximate reconstructions from the footprint and exterior photographs. The rear roof pitch and opening spacing are estimated. Retained zoom-15 map and effective zoom-13 elevation support ordinary World Explorer site review. Fine forecourt landscaping and the independent memorial are outside the model scope.
+
+All four runtime levels preserve the clock pediment, columned front, broad stair and deeper hipped-roof hall. Two shared-material views verified plaster, ashlar, standing-seam roof, painted metal and concrete. Every encoded triangle projects within the named hall envelope.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 928 |
-| District | 1,887 |
-| Street | 4,149 |
-| Closeup | 4,713 |
+| skyline | 980 |
+| district | 2159 |
+| street | 4813 |
+| closeup | 5433 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-Way 82244395 supplies the named hall anchor. The field study gives the main body's east–west axis. The signed stair direction and terrace grade require native context. Native map footprints, elevation and overlap review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:f3515d7be990a3d5fff93376d6a5e8babb72d51d3364ed18b458c0834aa2e568`.
+Source sha256:7c6c023c23953f2aff6f5c5b866d70cad254bb7b74edee8fcee73cdbfe1b74ff. Runtime sha256:5d7e0c975726f92b3d8833e4e08b3218ab850a9da756721eeee02ae008ff0450.

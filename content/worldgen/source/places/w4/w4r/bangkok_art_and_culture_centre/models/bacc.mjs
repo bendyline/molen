@@ -1,10 +1,9 @@
 /** Pathum Wan corner drum, open gallery balconies, slit windows and public landing. */
-import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { beam, normalize } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
-  abox,
-  fan,
   fbox,
   lathe,
+  outwardRing,
   rgb,
   tri,
   wallFace,
@@ -28,31 +27,28 @@ const skylight = rgb('78949a');
 const glass = ['587580', '65828a', '759096', '6c888c'].map(rgb);
 const steel = rgb('969e9b');
 const center = [-2.8, 2.4];
+// Retained W48966995 footprint in the signed southeast-front model frame,
+// inset from the mapped polygon to leave corner quantization and routes clear.
 const deck = [
-  [-32, 2],
-  [-22, 15.8],
-  [18, 20],
-  [29, 15],
-  [33, -11],
-  [24, -31],
-  [-19, -34],
-  [-31, -23],
+  [-42.0331, -8.9402],
+  [0.0383, -39.0481],
+  [37.8466, 13.9635],
+  [29.7277, 17.6540],
+  [18.0289, 19.6710],
+  [3.0299, 18.0495],
+  [-5.8524, 15.2233],
+  [-14.9642, 10.1612],
+  [-19.2435, 6.7828],
+  [-27.0891, 12.2143],
 ];
-const upperDeck = [
-  [-30, 0],
-  [-19, 14],
-  [16, 15.4],
-  [27, 14],
-  [31, -12],
-  [23, -28],
-  [-18, -31],
-  [-29, -21],
-];
+const wing = [deck[0], deck[1], [26.9, 0.15], [18, 4], [-13, -3], [-29, 2.5]];
+const foundation = -4.7;
+const deckHeight = 12.2;
 const levels = {
-  skyline: { sides: 12, columns: 5, slits: 3, rampSteps: 5 },
-  district: { sides: 24, columns: 7, slits: 5, rampSteps: 8 },
-  street: { sides: 40, columns: 9, slits: 8, rampSteps: 12 },
-  closeup: { sides: 56, columns: 11, slits: 10, rampSteps: 16 },
+  skyline: { sides: 12, columns: 5, slits: 3 },
+  district: { sides: 24, columns: 7, slits: 5 },
+  street: { sides: 40, columns: 9, slits: 8 },
+  closeup: { sides: 56, columns: 11, slits: 10 },
 };
 
 const tone = (palette, i) => palette[i % palette.length];
@@ -62,66 +58,89 @@ function quad(out, slot, a, b, c, d, color) {
 }
 
 function podium(out, options, fine) {
-  for (let i = 0; i < deck.length; i++) {
-    const j = (i + 1) % deck.length;
-    const F = wallFace(deck[i], deck[j]);
-    const point = (t, y, offset = 0) => {
-      const rise = (y - 0.66) / 31.14;
-      const [x, z] = deck[i].map((a, axis) => {
-        const ground = a + (deck[j][axis] - a) * t;
-        const upper = upperDeck[i][axis] + (upperDeck[j][axis] - upperDeck[i][axis]) * t;
-        return ground + (upper - ground) * rise + F.normal[axis] * offset;
+  const lower = outwardRing(deck);
+  for (let i = 0; i < lower.length; i++) {
+    const F = wallFace(lower[i], lower[(i + 1) % lower.length]);
+    const strip = (slot, x0, x1, y0, y1, color, depth = 0) =>
+      quad(out, slot, F.P(x0, y0, depth), F.P(x1, y0, depth),
+        F.P(x1, y1, depth), F.P(x0, y1, depth), color);
+    const street = i < 7;
+    const landing = i === 0;
+    const sill = landing ? 0.3 : i > 3 && street ? 4.9 : 1.2;
+    const approach = i === lower.length - 1;
+    const top = approach ? deckHeight : landing ? 10.9 : 9.4;
+    strip('base', 0, F.length, foundation, sill, concrete);
+    if (!approach) strip('concrete', 0, F.length, top, deckHeight, tone(pearl, i));
+    if (street) {
+      const setback = landing ? -0.95 : -0.2;
+      const count = Math.max(2, Math.round(F.length * options.columns / 27));
+      for (let bay = 0; bay < count; bay++) {
+        const a = F.length * (bay + 0.025) / count;
+        const b = F.length * (bay + 0.975) / count;
+        strip('glass', a, b, sill, top, tone(glass, bay), setback);
+        if (fine) {
+          const middle = F.length * (bay + 0.5) / count;
+          beam(out, 'trim', F.P(middle, sill, setback + 0.02), F.P(middle, top, setback + 0.02), 0.08, 0.08, steel);
+        }
+      }
+      for (const end of [0, F.length - 0.2])
+        fbox(out,'concrete',F,end,end+0.2,sill,top,setback,0,pearl[1]);
+      for (const y of [sill, top - 0.19])
+        fbox(out,'concrete',F,0.16,F.length-0.16,y,y+0.19,setback,0,pearl[1]);
+      if (landing)
+        fbox(out, 'base', F, 0.16, F.length - 0.7, 9.0, 9.36, setback, 0.20, pearl[1]);
+    } else if (approach) {
+      const start = F.length - 5.4;
+      const threshold = 9.36;
+      strip('concrete', 0, F.length, sill, threshold, pearl[2]);
+      strip('concrete', 0, start, threshold, deckHeight, pearl[2]);
+      strip('concrete', F.length - 0.2, F.length, threshold, deckHeight, pearl[2]);
+      strip('glass', start, F.length - 0.2, threshold, deckHeight, glass[1], -0.54);
+      fbox(out, 'base', F, start, F.length - 0.2, 9.0, threshold, -0.54, 0.28, pearl[1]);
+    } else {
+      strip('concrete', 0, F.length, sill, top, pearl[2]);
+    }
+    tri(out,'roof',[-10,deckHeight,-6],F.P(0,deckHeight),F.P(F.length,deckHeight),gray);
+  }
+  const upper = outwardRing(wing);
+  const roof = upper.map(([x,z]) => [x + (-5 - x)*0.055, z + (-15 - z)*0.055]);
+  for (let i = 0; i < upper.length; i++) {
+    const j = (i + 1) % upper.length;
+    const F = wallFace(upper[i], upper[j]);
+    const point = (u, y, depth = 0) => {
+      const blend = (y - deckHeight) / (31.8 - deckHeight);
+      const [x, z] = upper[i].map((a, axis) => {
+        const lower = a + (upper[j][axis] - a) * u;
+        const higher = roof[i][axis] + (roof[j][axis] - roof[i][axis]) * u;
+        return lower + (higher - lower) * blend + F.normal[axis] * depth;
       });
       return [x, y, z];
     };
-    const strip = (slot, x0, x1, y0, y1, color, depth = 0) =>
-      quad(
-        out,
-        slot,
-        point(x0, y0, depth),
-        point(x1, y0, depth),
-        point(x1, y1, depth),
-        point(x0, y1, depth),
-        color,
-      );
-    fbox(out, 'base', F, 0, F.length, 0, 0.66, -0.19, 0.015, concrete);
-    const color = tone(pearl, i);
-    if (i === 2 || i === 3) {
-      const sill = 3.4;
-      const top = 17.2;
-      strip('concrete', 0, 1, 0.66, sill, color);
-      strip('concrete', 0, 1, top, 31.8, color);
-      const count = options.columns + 2;
-      for (let k = 0; k < count; k++) {
-        const x0 = k / count;
-        const x1 = (k + 1) / count;
-        strip('glass', x0, x1, sill, top, tone(glass, k));
-        if (fine && k > 0) {
-          beam(out, 'trim', point(x0, sill, 0.04), point(x0, top, 0.04), 0.095, 0.11, steel);
-        }
-      }
-      for (const y of [sill, 9.5, 13.5, top]) {
-        strip('concrete', 0, 1, y - 0.12, y + 0.13, pearl[1], 0.075);
-      }
-    } else {
-      strip('concrete', 0, 1, 0.66, 31.8, color);
-    }
-    if (i === 0 || i === 3 || i === 4 || i > 5) {
-      for (let k = 0; k < options.slits; k++) {
-        const t0 = (k + 0.33) / options.slits;
-        const t1 = t0 + 0.4 / options.slits;
-        const y0 = i === 3 ? 20.1 : 10.3 + (k % 3) * 2;
-        const y1 = Math.min(30.5, y0 + (i === 3 ? 10 : 12.1));
-        strip('glass', t0, t1, y0, y1, tone(glass, k + i), 0.034);
+    quad(out, 'concrete', point(0,deckHeight),point(1,deckHeight),point(1,31.8),point(0,31.8),tone(pearl,i));
+    if(i!==1 && i!==2) {
+      const number = Math.max(2, Math.round(F.length * options.slits / 44));
+      for(let k=0;k<number;k++) {
+        const a=(k+0.36)/number, b=(k+0.57)/number, low=15.2+(k%3)*1.25;
+        quad(out,'glass',point(a,low,.028),point(b,low,.028),point(b,29.4,.028),point(a,29.4,.028),tone(glass,k+i));
       }
     }
+    tri(out,'roof',[-8,31.8,-13],point(0,31.8),point(1,31.8),gray);
   }
-  fan(
-    out,
-    'roof',
-    upperDeck.map(([x, z]) => [x, 31.8, z]),
-    gray,
-  );
+}
+
+function galleryFrame(out) {
+  const geometry = {};
+  // A small plan shear aligns the gallery drum with the retained curved frontage.
+  const position = ([x, y, z]) => [
+    -1 + (x - center[0]) * 1.02 + (z - center[1]) * 0.4692,
+    y,
+    -3 + (z - center[1]) * 0.92,
+  ];
+  const normal = ([x, y, z]) => normalize([x / 1.02, y, (z - 0.4692 * x / 1.02) / 0.92]);
+  for (const method of ['addTriangle', 'addQuad', 'addConvexPolygon'])
+    geometry[method] = (slot, ref, points, direction, uv, color) =>
+      out[method](slot, ref, points.map(position), normal(direction), uv, color);
+  return geometry;
 }
 
 function roundedGallery(out, options, fine) {
@@ -322,57 +341,11 @@ function roundedGallery(out, options, fine) {
   }
 }
 
-function arrival(out, options, fine) {
-  abox(out, 'base', [-29, 0, 18], [29, 0.25, 32.6], concrete);
-  abox(out, 'base', [10.5, 0, 23], [26.7, 1.05, 30], gray);
-  abox(out, 'base', [13.8, 8.85, 17.9], [25.9, 9.57, 34.2], pearl[1]);
-  abox(out, 'glass', [14, 9.57, 25.5], [14.2, 10.71, 34.2], glass[3]);
-  abox(out, 'glass', [25.69, 9.57, 25.5], [25.9, 10.71, 34.2], glass[3]);
-  for (const x of [15.1, 24.55]) {
-    lathe(
-      out,
-      'trim',
-      [x, 28.4],
-      [
-        [0.25, 0.25, 0.25],
-        [8.85, 0.26, 0.26],
-      ],
-      fine ? 9 : 5,
-      steel,
-      { capTop: false },
-    );
-  }
-  const count = options.rampSteps;
-  for (let i = 0; i < count; i++) {
-    const z = 37.5 - (i * 14.9) / count;
-    abox(
-      out,
-      'base',
-      [-22.6, 0.25, z - 14.9 / count],
-      [-13.4, 0.25 + (2.89 * (i + 1)) / count, z],
-      concrete,
-    );
-  }
-  if (fine) {
-    for (const x of [14.03, 25.82]) {
-      beam(out, 'trim', [x, 10.75, 24.9], [x, 10.75, 34.2], 0.09, 0.09, steel);
-      for (let j = 0; j < 5; j++) {
-        const z = 25 + j * 2.25;
-        beam(out, 'trim', [x, 9.57, z], [x, 10.77, z], 0.08, 0.08, steel);
-      }
-    }
-    for (const x of [-22.42, -13.52]) {
-      beam(out, 'trim', [x, 1.29, 37.45], [x, 4.11, 22.57], 0.075, 0.075, steel);
-    }
-  }
-}
-
 function build(out, tier) {
   const options = levels[tier];
   const fine = tier === 'street' || tier === 'closeup';
   podium(out, options, fine);
-  roundedGallery(out, options, fine);
-  arrival(out, options, fine);
+  roundedGallery(galleryFrame(out), options, fine);
 }
 
 export const buildSkyline = (out) => build(out, 'skyline');

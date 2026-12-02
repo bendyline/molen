@@ -1,4 +1,4 @@
-// Skyline geometry sha256:5ff225a5f0a14d7a5713351d9d4a67aaa88dae2b17f2c7c126bee3b5524c2ea0
+// Skyline geometry sha256:9d21828ca81bdd0743ed5439e65ff7339ab48768759f9561ffb53d5a742d7866
 import { northModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-north-models.mjs';
 
 const model = northModels.find(({ id }) => id === 'trump_international_hotel_las_vegas');

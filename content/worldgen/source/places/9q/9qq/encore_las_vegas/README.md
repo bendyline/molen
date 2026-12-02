@@ -2,7 +2,7 @@
 
 - Narrower, deeper-bowed bronze slab with a higher crown
 - Cream horizontal lines and the sloping high end
-- Lower cream resort wing with an arcade on the Strip side
+- Cream footing beneath the bronze glazing
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

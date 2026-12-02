@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.estacao_ferroviaria_goiania",
+  "kind": "static-structure",
+  "title": "Antiga Estação Ferroviária de Goiânia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.estacao_ferroviaria_goiania",
+        "output": "assets/places/6v/6vh/estacao_ferroviaria_goiania/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df052fa73acc7229d12457438383252f80babeb934fa7fe168e33ab37193e1a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/estacao-ferroviaria.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

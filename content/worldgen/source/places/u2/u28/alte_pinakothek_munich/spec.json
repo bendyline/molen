@@ -1,0 +1,364 @@
+{
+  "id": "alte_pinakothek_munich",
+  "assetId": "molen.worldgen.structure.alte_pinakothek_munich",
+  "title": "Alte Pinakothek",
+  "category": "art museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.56996,
+    "latitude": 48.14829
+  },
+  "visualBrief": "Leo von Klenze’s long yellow-brick gallery with low gabled end pavilions, dark copper roofs and repeated daylight lanterns. Döllgast’s reddish repaired brick and simpler metal members interrupt the historic southern arcade and mark the entry on the north.",
+  "size": [
+    154.75094604492188,
+    31.179999828338623,
+    59.389482498168945
+  ],
+  "actualBounds": {
+    "min": [
+      -79.28839874267578,
+      -6.179999828338623,
+      -27.1254825592041
+    ],
+    "max": [
+      75.4625473022461,
+      25,
+      32.263999938964844
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Midpoint of the historic gallery at sea level 519.38 m in the native review"
+  },
+  "sourceFacts": [
+    "The Alte Pinakothek opened in 1836. An authoritative Bavarian architectural history gives a height of 25 metres and an overall length of 149.7 metres.",
+    "Yellow exposed brick, grey-green sandstone and a sheet-copper roof belong to Klenze’s building. Skylights sit above the taller central galleries.",
+    "Hans Döllgast rebuilt the damaged north and south façades with salvaged brick. The main entrance moved north. The south retains its approximately 40-metre-wide repair and simplified replacement members.",
+    "The north approach has two stair groups and an adjacent accessible ramp. The separately documented east entrance follows retained Barer Straße steps."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.pinakothek.de/en/alte-pinakothek",
+    "https://www.pinakothek.de/en/news/happy-birthday-alte-pinakothek",
+    "https://www.historisches-lexikon-bayerns.de/Lexikon/Alte_Pinakothek",
+    "https://hdbg.eu/wiederaufbau/gebaeude/detail/altepinakothek/383",
+    "https://www.projekte.kunstgeschichte.uni-muenchen.de/stadtfuehrer/alte_pinakothek/fassade.html",
+    "https://s3.eu-central-1.amazonaws.com/thenetexperts-pinakothek-cms/06/climate-for-collections.pdf#page=222",
+    "https://www.pinakothek.de/en/accessibility",
+    "https://www.kultur-barrierefrei-muenchen.de/alte-pinakothek/",
+    "https://www.staab-architekten.com/de/projects/2291-osteingang-alte-pinakothek-munchen",
+    "https://www.openstreetmap.org/way/4647135",
+    "https://www.openstreetmap.org/way/119747978"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      11.56996,
+      48.14829
+    ],
+    "heading": 2.7515275173239035,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/4647135",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The central public entrance faces Theresienstraße. The east pavilion has the independent Barer Straße steps. The model follows the original shell and native route rather than the park as a whole."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The twelve-point shell follows the retained footprint. Fine stone orders, window detail, roof lantern spacing and the patch edges use representative exterior proportions.",
+    "The side of the north access ramp is represented within the retained approach corridor. Its connections match the normally graded World Explorer scene.",
+    "The exterior keeps the native park, path and street geometry. Interior halls and works of art are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "north-front",
+      "position": [
+        22,
+        34,
+        146
+      ],
+      "lookAt": [
+        0,
+        9,
+        2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "south-repair",
+      "position": [
+        -65,
+        39,
+        -134
+      ],
+      "lookAt": [
+        1,
+        10,
+        -1
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u2/u28/alte_pinakothek_munich/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "graph": "brick_longformat",
+        "slot": "wall",
+        "roughness": 0.9
+      },
+      "stone": {
+        "graph": "stone_sandstone_raw",
+        "slot": "foundation",
+        "roughness": 0.93
+      },
+      "cornice": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.87
+      },
+      "copper": {
+        "graph": "metal_copper",
+        "slot": "roof",
+        "roughness": 0.79,
+        "baseColorFactor": [
+          0.62,
+          0.64,
+          0.62,
+          1
+        ]
+      },
+      "iron": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.82
+      },
+      "glazing": {
+        "localRef": "palette:#566067",
+        "name": "historic dark glazing",
+        "slot": "window",
+        "baseColorFactor": [
+          0.5,
+          0.55,
+          0.58,
+          1
+        ],
+        "roughness": 0.47
+      },
+      "sky": {
+        "localRef": "palette:#86a3ad",
+        "name": "roof lantern glazing",
+        "slot": "window",
+        "baseColorFactor": [
+          0.63,
+          0.76,
+          0.79,
+          1
+        ],
+        "roughness": 0.5
+      },
+      "oak": {
+        "localRef": "palette:#50382a",
+        "name": "wood entrance doors",
+        "slot": "door",
+        "baseColorFactor": [
+          0.57,
+          0.47,
+          0.37,
+          1
+        ],
+        "roughness": 0.83
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.9
+          },
+          "stone": {
+            "graph": "stone_sandstone_raw",
+            "slot": "foundation",
+            "roughness": 0.93
+          },
+          "cornice": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.87
+          },
+          "copper": {
+            "graph": "metal_copper",
+            "slot": "roof",
+            "roughness": 0.79,
+            "baseColorFactor": [
+              0.62,
+              0.64,
+              0.62,
+              1
+            ]
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.82
+          },
+          "glazing": {
+            "localRef": "palette:#566067",
+            "name": "historic dark glazing",
+            "slot": "window",
+            "baseColorFactor": [
+              0.5,
+              0.55,
+              0.58,
+              1
+            ],
+            "roughness": 0.47
+          },
+          "sky": {
+            "localRef": "palette:#86a3ad",
+            "name": "roof lantern glazing",
+            "slot": "window",
+            "baseColorFactor": [
+              0.63,
+              0.76,
+              0.79,
+              1
+            ],
+            "roughness": 0.5
+          },
+          "oak": {
+            "localRef": "palette:#50382a",
+            "name": "wood entrance doors",
+            "slot": "door",
+            "baseColorFactor": [
+              0.57,
+              0.47,
+              0.37,
+              1
+            ],
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.9
+          },
+          "stone": {
+            "graph": "stone_sandstone_raw",
+            "slot": "foundation",
+            "roughness": 0.93
+          },
+          "cornice": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.87
+          },
+          "copper": {
+            "graph": "metal_copper",
+            "slot": "roof",
+            "roughness": 0.79,
+            "baseColorFactor": [
+              0.62,
+              0.64,
+              0.62,
+              1
+            ]
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.82
+          },
+          "glazing": {
+            "localRef": "palette:#566067",
+            "name": "historic dark glazing",
+            "slot": "window",
+            "baseColorFactor": [
+              0.5,
+              0.55,
+              0.58,
+              1
+            ],
+            "roughness": 0.47
+          },
+          "sky": {
+            "localRef": "palette:#86a3ad",
+            "name": "roof lantern glazing",
+            "slot": "window",
+            "baseColorFactor": [
+              0.63,
+              0.76,
+              0.79,
+              1
+            ],
+            "roughness": 0.5
+          },
+          "oak": {
+            "localRef": "palette:#50382a",
+            "name": "wood entrance doors",
+            "slot": "door",
+            "baseColorFactor": [
+              0.57,
+              0.47,
+              0.37,
+              1
+            ],
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7127,
+    "vertices": 17643,
+    "materials": 8,
+    "bytes": 725136,
+    "sha256": "sha256:8d47ad9dedec966d80b99604db14a923bd79f716f98361e5a3d16a53f453b29e"
+  }
+}

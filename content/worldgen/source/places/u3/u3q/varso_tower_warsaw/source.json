@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.varso_tower_warsaw",
+  "kind": "static-structure",
+  "title": "Varso Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.varso_tower_warsaw",
+        "output": "assets/places/u3/u3q/varso_tower_warsaw/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f850293fdfeac8a79fd9896f7d5d8d6fb45f1a66e07880fe4acea9ffed6f886"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "plan",
+        "path": "models/plan.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

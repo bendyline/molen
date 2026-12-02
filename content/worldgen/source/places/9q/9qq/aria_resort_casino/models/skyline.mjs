@@ -1,4 +1,4 @@
-// Skyline geometry sha256:37730703513e601b649bfdd5a67142e9a45c1cf186fb1d0abdaa26df846542a9
+// Skyline geometry sha256:060c99094494790d72c5f8c8bc38d4fde7f9d2f4a34c50924aac056a7678c353
 import { cityCenterModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-citycenter-models.mjs';
 
 const model = cityCenterModels.find(({ id }) => id === 'aria_resort_casino');

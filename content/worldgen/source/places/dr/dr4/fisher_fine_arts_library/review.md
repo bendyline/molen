@@ -1,7 +1,16 @@
 # Geometry review
 
-Reviewed the west porch and tower, north apse and roofs, entrance tracery and east stack wing. All four tiers maintain the crenellated crown, stepped portico, north apse, cross gable and lower stack wing. The skyline tier keeps the broad portal arch. District restores the red sandstone window arches. Street and closeup add the tower tracery, sill bands, roof courses and subdivision. The detailed roof views were checked again after correcting outward roof winding. Skylights, sculpted ornament and fine tracery are simplified.
+The rounded north apse, masonry tower, sandstone porch and adjoining stacks follow the retained campus footprint. Ten treads meet the College Green path. The south door meets the existing Duhring Wing forecourt.
 
-Master SHA-256 `20a8364852b2b6ddb561ef44dbaafce8987ff9bdafe97ed0208bd6652cb53795`. Four imported tiers have 792, 2,202, 4,354 and 5,522 triangles. Local checks use the repeatability generator, CLI import and hash checks, and isolated scene validation and 30-tick simulation.
+Masonry ornament, copper trim, roof heights and the exact side-door dimensions use representative exterior detail. The site uses retained Mapzen relief at its available source resolution.
 
-Penn's plan anchors the signed west porch and north apse. The named OSM feature supplies a representative draft anchor. Exact centering, ground and campus path clearance need native review.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 706 |
+| district | 2938 |
+| street | 7354 |
+| closeup | 7594 |
+
+Source sha256:8d29b393cc04115d128961f14113d695c3c3b1c1a95cbe368800d5a76e4c318b. Runtime sha256:8b721b67be48f11d799af371a9a88fcdfb2c24b95c6ae7a5e8127db6466cc851.
+
+[Native geographic placement review](native-placement-review.json)

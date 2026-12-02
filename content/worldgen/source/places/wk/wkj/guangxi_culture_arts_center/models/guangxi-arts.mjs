@@ -1,6 +1,8 @@
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
-  abox,
+  extrude,
+  facade,
   lathe,
   quad4,
   rgb,
@@ -19,12 +21,70 @@ const pale = rgb('b4b8ad');
 const metal = rgb('9eaaa5');
 const stone = rgb('aaa696');
 const glass = rgb('607985');
-const dark = rgb('6e7b76');
-const hills = [
-  [-51, -19, 50.75],
-  [39, -32, 43.2],
-  [24, 46, 38.5],
+// Local East and South coordinates from the retained venue envelope and upper hall parts.
+export const venueOutline = [
+  [-6.1021, 80.7256],
+  [-21.2432, 77.9727],
+  [-37.4854, 79.6245],
+  [-53.4523, 77.9727],
+  [-74.9251, 70.8151],
+  [-87.0379, 62.5564],
+  [-94.7461, 52.6459],
+  [-101.6284, 37.2296],
+  [-103.5554, 21.8132],
+  [-103.0048, 6.9475],
+  [-85.3861, -34.8969],
+  [-75.4756, -48.6615],
+  [-60.6099, -57.4708],
+  [-22.6196, -63.5272],
+  [-6.6527, -67.3813],
+  [4.9095, -75.0895],
+  [22.5282, -96.0116],
+  [30.787, -100.4163],
+  [41.7986, -102.6186],
+  [75.3842, -91.607],
+  [84.7441, -83.8988],
+  [89.6994, -72.8871],
+  [87.2217, -27.1887],
+  [87.497, -10.1206],
+  [91.3511, 3.644],
+  [102.9134, 37.2296],
+  [104.2898, 48.7918],
+  [102.3628, 60.3541],
+  [88.0476, 87.8832],
+  [77.036, 97.7937],
+  [58.3161, 103.8501],
+  [41.248, 101.6478],
 ];
+const roofCenter = [8.2944, 6.28];
+export const hallCenters = [
+  [-38.028, 6.3024],
+  [53.4476, 48.9266],
+  [47.7704, -50.5848],
+];
+const hills = [
+  [...hallCenters[0], 50.75],
+  [...hallCenters[1], 43.2],
+  [...hallCenters[2], 38.5],
+];
+
+function roofBoundary(direction) {
+  let nearest = Infinity;
+  for (let i = 0; i < venueOutline.length; i++) {
+    const [x, z] = venueOutline[i];
+    const [nextX, nextZ] = venueOutline[(i + 1) % venueOutline.length];
+    const segment = [nextX - x, nextZ - z];
+    const start = [x - roofCenter[0], z - roofCenter[1]];
+    const determinant = direction[0] * segment[1] - direction[1] * segment[0];
+    if (Math.abs(determinant) < 1e-8) continue;
+    const distance = (start[0] * segment[1] - start[1] * segment[0]) / determinant;
+    const edgeFraction = (start[0] * direction[1] - start[1] * direction[0]) / determinant;
+    if (distance > 0 && edgeFraction >= 0 && edgeFraction <= 1)
+      nearest = Math.min(nearest, distance);
+  }
+  return nearest;
+}
+
 function hall(out, detail, shape) {
   const [x, z, rx, rz, top] = shape;
   const n = detail === 'master' ? 28 : detail === 'district' ? 16 : 8;
@@ -69,9 +129,11 @@ function frame(out, detail) {
   const n = detail === 'master' ? 58 : detail === 'district' ? 34 : 14;
   const layers = detail === 'master' ? 22 : detail === 'district' ? 11 : 5;
   function map(u, v) {
-    const a = u * 2 * Math.PI;
-    const x = 107 * v * Math.cos(a),
-      z = 103 * v * Math.sin(a);
+    const angle = u * 2 * Math.PI;
+    const direction = [Math.cos(angle), Math.sin(angle)];
+    const distance = roofBoundary(direction) * v;
+    const x = roofCenter[0] + distance * direction[0];
+    const z = roofCenter[1] + distance * direction[1];
     const hill = (cx, cz, top) =>
       Math.max(0, top - ((x - cx) * (x - cx) + (z - cz) * (z - cz)) * 0.0088);
     const y = Math.max(22.4, hill(...hills[0]), hill(...hills[1]), hill(...hills[2]));
@@ -98,7 +160,11 @@ function frame(out, detail) {
     }
     if (detail !== 'skyline' && i % 2 === 0) {
       const edge = map(a, 0.94);
-      const p = [edge[0] * 0.95, 3.1, edge[2] * 0.95];
+      const p = [
+        roofCenter[0] + (edge[0] - roofCenter[0]) * 0.95,
+        3.43,
+        roofCenter[1] + (edge[2] - roofCenter[1]) * 0.95,
+      ];
       beam(out, 'strut', p, edge, 0.46, 0.42, metal);
     }
   }
@@ -113,14 +179,101 @@ function frame(out, detail) {
   for (let i = 0; i < rim.length; i++)
     tri(out, 'slats', [x, y, z], rim[(i + 1) % 4], rim[i], white[0]);
 }
+export const stairOrigin = venueOutline[5];
+export const stairAlong = venueOutline[3].map(
+  (coordinate, index) => coordinate - stairOrigin[index],
+);
+export const stairWidth = Math.hypot(...stairAlong);
+export const stairDepth = 19;
+
+function operaStairs(out, detail) {
+  const { P } = facade(stairOrigin, stairAlong);
+  const start = 2.3;
+  const end = stairWidth - 2.3;
+  const count = detail === 'master' ? 28 : detail === 'district' ? 15 : 6;
+  const westToe = -2.27;
+  const eastToe = -2.15;
+  const deck = 3.43;
+  const height = (toe, index) => toe + ((deck - toe) * index) / count;
+  for (let i = 0; i < count; i++) {
+    const front = stairDepth * (1 - i / count);
+    const back = stairDepth * (1 - (i + 1) / count);
+    const west = height(westToe, i);
+    const east = height(eastToe, i);
+    const nextWest = height(westToe, i + 1);
+    const nextEast = height(eastToe, i + 1);
+    quad4(
+      out,
+      'plinth',
+      P(start, west, front),
+      P(end, east, front),
+      P(end, east, back),
+      P(start, west, back),
+      stone,
+    );
+    quad4(
+      out,
+      'plinth',
+      P(start, west, back),
+      P(end, east, back),
+      P(end, nextEast, back),
+      P(start, nextWest, back),
+      stone,
+    );
+    quad4(
+      out,
+      'plinth',
+      P(start, west, back),
+      P(start, -6.0, back),
+      P(start, -6.0, front),
+      P(start, west, front),
+      stone,
+    );
+    quad4(
+      out,
+      'plinth',
+      P(end, east, front),
+      P(end, -6.0, front),
+      P(end, -6.0, back),
+      P(end, east, back),
+      stone,
+    );
+  }
+  quad4(
+    out,
+    'plinth',
+    P(start, -6.0, stairDepth),
+    P(end, -6.0, stairDepth),
+    P(end, eastToe, stairDepth),
+    P(start, westToe, stairDepth),
+    stone,
+  );
+}
+
+function podium(out) {
+  const base = -6.0;
+  const deck = 3.43;
+  extrude(out, 'plinth', venueOutline, base, deck, stone, { top: false });
+  const indices = earcut(venueOutline.flat());
+  const flatPoint = ([x, z], y) => [x, y, z];
+  for (let i = 0; i < indices.length; i += 3) {
+    const [a, b, c] = indices.slice(i, i + 3).map((index) => venueOutline[index]);
+    const positive = (b[1] - a[1]) * (c[0] - a[0]) > (b[0] - a[0]) * (c[1] - a[1]);
+    const oriented = positive ? [a, b, c] : [a, c, b];
+    const upper = oriented.map((point) => flatPoint(point, deck));
+    const lower = oriented.map((point) => flatPoint(point, base)).reverse();
+    tri(out, 'plinth', ...upper, stone);
+    tri(out, 'plinth', ...lower, stone);
+  }
+}
+
 function build(out, detail) {
-  abox(out, 'plinth', [-108, 0, -102], [108, 1.4, 103], stone);
-  abox(out, 'wall', [-101, 1.4, -97], [101, 3.43, 97], pale);
-  abox(out, 'glass', [-88, 1.63, 96.75], [88, 3.37, 97.38], dark);
+  podium(out);
+  operaStairs(out, detail);
   for (const h of [
-    [-51, -19, 40, 47, 44],
-    [39, -32, 34, 37, 35],
-    [24, 46, 31, 29, 31],
+    [...hallCenters[0], 46.2, 50.1, 36.5],
+    [...hallCenters[1], 31.4, 35.4, 35],
+    [...hallCenters[2], 24.9, 26.5, 31],
   ])
     hall(out, detail, h);
   frame(out, detail);

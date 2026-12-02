@@ -1,14 +1,16 @@
-# Bangkok Art and Culture Centre exterior review
+# Bangkok Art and Culture Centre geometry review
 
-Reviewed 2026-12-01 against the centre's annual report and geolocated built photographs. The Pathum Wan view shows the white rounded gallery, wide recessed balcony, upper blue bands and gold roof edge. The aerial view exposes the circular skylight. The reverse view shows tapered service walls and varied slit windows. The close view shows the glass entry beside the elevated landing. All four authored detail levels retain the curved and angular volumes and distinct balcony recess.
+The fitted gallery and rear wings stay within retained W48966995. The curved galleries and the recessed west landing face the southeast Pathum Wan approach. The native cutout suppresses the art centre way and retains the sidewalk, elevated public paths, rail and streets. The fitted outer wall clears the nearest mapped ground path centerline by 0.76 m, Rama I Road by 11.15 m and Phaya Thai Road by 18.64 m. The 20 footing checks lie 2.34–10.62 m below the ordinary displayed grade.
 
-| Authored level | Triangles |
-|---|---:|
-| Skyline | 790 |
-| District | 1,306 |
-| Street | 2,724 |
-| Closeup | 3,556 |
+Exterior and landing details are approximate. The standard elevation tile has zoom-13 effective resolution and a steep local west-to-east grade difference, so the buried skirt and partially screened east base reflect the displayed ground. Public skywalk geometry, BTS infrastructure and pedestrian routing remain independent.
 
-Source regeneration reproduced SHA-256 `1efdaa2efe684c08ff387a76191c931570a8d681fa7d67fb665204f107755242`. The staged import verified SHA-256 `c959b9f5f81e1105c529d7db526a6ae09a48d48ff1c0266f813fcd6ed9a9c782`. The scene validated and completed 30 ticks. The GLB retains concrete, bronze and painted-metal graph bindings. Eight offline views were inspected using fallback tints. Molen browser lighting, glaze appearance and terrain remain open.
+All four runtime levels preserve the round gallery, rooftop skylight, slanted rear wall, lower glazing and attached recessed landing. Two WebGL material views verified concrete panel, plain concrete, painted metal and bronze trim. Every encoded triangle projects within the named art centre envelope.
 
-The draft anchor follows OSM way 48966995. Geolocated exterior views and the northwest quadrant of Pathum Wan Intersection place the curved approach toward the southeast. The exact height and fit are provisional. The standard terrain raster and native building tile are absent locally. UNESCO lists no inscribed property at the Pathum Wan site.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 900 |
+| district | 1366 |
+| street | 2578 |
+| closeup | 3384 |
+
+Source sha256:391c6c856bbedf19f1f079a9c2919a668e0f36dc82abdfb41d32bbe3cd6657d1. Runtime sha256:e098bf89b0caea26dc82104689b96686ab2b139dc737d8f3838192bfe8125d4b.

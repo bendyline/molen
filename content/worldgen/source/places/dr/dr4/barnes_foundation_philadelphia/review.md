@@ -1,7 +1,16 @@
 # Geometry review
 
-Reviewed the north approach, roof and light court, reflecting pool and limestone entry. The offset limestone masses, pale Light Box cantilever, dark door recess and long pool remain legible from skyline to closeup. The district and higher tiers add the maple row, graded panel colors and finer entries and soffit. Simplified visible planting stays clear of the entrance bridge. Near-field transparency and limestone texture response await browser review.
+The limestone galleries and western Light Box cantilever follow the retained museum and four built parts. The reflecting pools flank a grade-fitted bridge that meets the mapped north entrance path. The adjoining buildings, driveway, paths and surrounding streets remain visible.
 
-Master SHA-256 `61785327ba761785b4b60812670211bb1ef7e1624b1bccd235fe1990e3c63956`. Four imported tiers have 384, 1,648, 2,728 and 4,848 triangles. Local checks use the repeatability generator, CLI import and hash inspection, and the isolated scene validation and 30-tick simulation.
+The limestone panel patterns, glazing, reflecting-pool contours and tree spacing use representative exterior proportions. The approach preserves the retained paths and uses the published circulation layout.
 
-The named polygon provides the draft anchor. The north pool and west cantilever signed +Z north-northeast within the street grid. Retained Terrarium z15 9541/12409 covers the exact anchor and samples approximately 11.30 m; this is an offline ground estimate. The site building outline, landscape overlap and approach grade need native review.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 453 |
+| district | 701 |
+| street | 1927 |
+| closeup | 3591 |
+
+Source sha256:3b3056c61d81bc089250e1d2eb22faae7839b805447d90f0296ce9fcc5ba6092. Runtime sha256:08d13ff2ff8d47db7e07aa443e1fdb22452f1c66ad66d2f38ab573a674e9d98a.
+
+[Native geographic placement review](native-placement-review.json)

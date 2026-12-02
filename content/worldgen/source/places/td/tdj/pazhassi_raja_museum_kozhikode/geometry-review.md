@@ -1,16 +1,16 @@
 # Pazhassi Raja Archaeological Museum geometry review
 
-Reviewed December 2, 2026. Inspected the two final shared-material WebGL views for the continuous hipped roof, deep shaded veranda, central steps and smaller rear windows. The cream plaster walls and terracotta roof remain distinct and the veranda posts reach the raised plinth.
+Fit the East Hill Bungalow’s west verandah and projecting rear gallery to the museum floor plan and the named map outline. Seat the stone plinth and central arrival steps at the west approach. The surrounding grounds and neighboring art gallery stay native.
+
+Rear gallery and approach elevations follow coarse retained terrain. Architectural heights, veranda details and ground paving remain approximate.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 520 |
-| District | 976 |
-| Street | 1,924 |
-| Closeup | 1,924 |
+| skyline | 636 |
+| district | 1128 |
+| street | 1968 |
+| closeup | 1968 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+Source sha256:a75ee4aec90d0d97a24e0f53422d498f1090b699ad6b0495b36b61481585ed0b. Runtime sha256:e37428ba7c8e6eda5d9b9ada088b0ad8b2bb6614833ba0be32b9910059e6dc04.
 
-The named building polygon identifies the main museum. Its adjacent art gallery and visitor grounds are outside the model. Native surrounding geometry, grade and signed placement still need review. Native map footprints, elevation and overlap review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:45fb2db2ced97218ddb4856a5921eca7f270d6a7c7b89dae49705ba24b61c830`.
+[Native geographic placement review](native-placement-review.json)

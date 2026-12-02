@@ -185,8 +185,22 @@ function inscription(out, text, y, w, h, z, sign) {
     }
   }
 }
+// The inner pier pads define the open ceremonial driveway through the main portal.
+const approachSideBounds = [
+  [-12.15, -3.36],
+  [3.36, 12.15],
+];
+// The southern base follows four corner samples of the retained viewer elevation.
+// Carry the outer fascia below the sampled surface while keeping the cap and driveway fixed.
+const southFooting = [
+  [3.36, -0.52, -4.32],
+  [3.36, -0.78, 4.32],
+  [12.15, -2.15, 4.32],
+  [12.15, -1.9, -4.32],
+];
 function gate(out, detail) {
-  box(out, 'trim', [-12.15, -0.29, -4.32], [12.15, 0.22, 4.32], plinth);
+  box(out, 'trim', [-12.15, -0.29, -4.32], [-3.36, 0.22, 4.32], plinth);
+  loft(out, 'trim', [southFooting, southFooting.map(([x, , z]) => [x, 0.22, z])], plinth);
   for (const [x, w] of [
     [-10.13, 1.15],
     [-4.83, 1.18],
@@ -222,13 +236,15 @@ function gate(out, detail) {
       const steps = [0, 2, 4, 5][detail];
       for (let i = 0; i < steps; i++) {
         const extent = 4.14 - 0.23 * i;
-        box(
-          out,
-          'trim',
-          [-11.44, 0.19 + 0.11 * i, sign * extent - 0.31],
-          [11.44, 0.3 + 0.11 * i, sign * extent + 0.3],
-          plinth,
-        );
+        for (const [minX, maxX] of approachSideBounds) {
+          box(
+            out,
+            'trim',
+            [Math.max(minX, -11.44), 0.19 + 0.11 * i, sign * extent - 0.31],
+            [Math.min(maxX, 11.44), 0.3 + 0.11 * i, sign * extent + 0.3],
+            plinth,
+          );
+        }
       }
     }
   }

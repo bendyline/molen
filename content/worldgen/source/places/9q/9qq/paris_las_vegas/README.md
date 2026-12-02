@@ -1,8 +1,8 @@
 # Paris Las Vegas
 
 - Open half-scale Eiffel lattice
-- Cream Bordeaux tower under blue mansards
-- Freestanding Arc de Triomphe and separate Versailles wing
+- Four broad arched and cross-braced legs
+- Narrow upper viewing deck and spire
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

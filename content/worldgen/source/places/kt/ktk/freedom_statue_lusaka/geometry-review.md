@@ -1,16 +1,16 @@
 # Freedom Statue geometry review
 
-Reviewed December 1, 2026. Inspected the wide-legged stance, paired raised arms, broken chain, plaque and tiered plinth from the stance, eye-level and close views. Front and rear shared-material images preserve the dark bronze silhouette and pale masonry. Visible supports are continuous with the neutral plinth.
+Named N1150426134 anchors the bronze and photo-scaled pedestal. The front faces the retained Independence Avenue axis in the approximate direction shown by the government offices behind the figure. Its 20.58 m² modeled base clears all neighboring footprints, with the nearby museum 112.50 m away. The nearest mapped service centerline clears by 19.30 m and Independence Avenue by 58.55 m. The 13 footing probes sit 0.24–0.91 m below ordinary displayed ground, with the upper footing step 0.22 m above it.
+
+The statue and plinth dimensions and street-facing direction are exterior visualization estimates. Coordinates identify the named point. The retained elevation has native effective zoom-13 resolution.
+
+All four runtime levels retain the modeled bronze in its raised-arm stance and the two-step stone pedestal. Two shared-material views verified the green-brown bronze, sandstone and ashlar. The contextual World Explorer frame includes the independently placed museum.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 812 |
-| District | 1,696 |
-| Street | 2,436 |
-| Closeup | 2,888 |
+| skyline | 812 |
+| district | 1696 |
+| street | 2436 |
+| closeup | 2888 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-Named memorial node identifies the exact site. The bronze’s verified raised arms are modeled in the approximate street-facing direction. Native plinth, threshold grade and signed pose remain pending. Native map footprints, elevation and overlap review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:09b0c1ea04da8514a9dee370f94c9b3468f35ce37e4e88c4b578afbd4cd5a83d`.
+Source sha256:e65b052ce78af6db1682676cc64c6b4fb67fe9dcafe5efafb99bb8f77c47ccb2. Runtime sha256:ba07b50470930f083f0f507224d3aadac85784c720a0862473a3ad980b3eb5e2.

@@ -18,6 +18,7 @@ const clay = [0.46, 0.28, 0.24];
 const plinth = [0.74, 0.64, 0.5];
 const iron = [0.31, 0.3, 0.26];
 const window = [0.23, 0.29, 0.28];
+const footing = -1.72;
 
 function ring(x0, x1, y, z0, z1) {
   return [
@@ -117,9 +118,9 @@ function medallion(out, x, y, z, r, sides, slot, tint) {
 }
 
 function station(out, detail) {
-  box(out, 'plinth', [-26.84, 0, -10.36], [26.84, 0.48, 8.04], plinth);
+  box(out, 'plinth', [-26.84, footing, -10.36], [26.84, 0.48, 8.04], plinth);
   box(out, 'body', [-26.84, 0.48, -10.36], [26.84, 8.86, 8.04], rose);
-  box(out, 'plinth', [-3.36, 0, 8.04], [3.56, 0.48, 10.36], plinth);
+  box(out, 'plinth', [-3.36, footing, 8.04], [3.56, 0.48, 10.36], plinth);
   box(out, 'body', [-3.36, 0.48, 8.04], [3.56, 11.29, 10.36], rose);
   box(out, 'stone', [-27.14, 8.32, -10.58], [27.14, 8.86, 8.38], white);
   for (const [x0, x1] of [
@@ -162,33 +163,35 @@ function station(out, detail) {
   );
   box(out, 'stone', [-1.18, 13.95, 9.25], [1.37, 14.59, 10.46], white);
   box(out, 'stone', [-0.35, 14.59, 9.67], [0.53, 15.49, 10.12], white);
-  medallion(out, 0.11, 12.19, 10.4, 1.06, detail === 2 ? 28 : 10, 'metal', iron);
-  medallion(out, 0.11, 12.19, 10.42, 0.88, detail === 2 ? 28 : 10, 'stone', white);
+  const clockSides = [10, 14, 20, 28][detail];
+  medallion(out, 0.11, 12.19, 10.4, 1.06, clockSides, 'metal', iron);
+  medallion(out, 0.11, 12.19, 10.42, 0.88, clockSides, 'stone', white);
   if (detail > 0) {
     box(out, 'metal', [0.06, 12.18, 10.434], [0.16, 12.81, 10.465], iron);
     box(out, 'metal', [0.11, 12.14, 10.434], [0.53, 12.25, 10.465], iron);
   }
 
-  const n = [5, 8, 12][detail];
+  const n = [5, 8, 10, 12][detail];
   for (const x of [-24, -18.67, -13.34, -8.01, 8.19, 13.52, 18.85, 24.18]) {
-    opening(out, x, 1.35, 8.04, 1.35, 2.86, n, detail === 2);
+    opening(out, x, 1.35, 8.04, 1.35, 2.86, n, detail >= 2);
     if (detail > 0) opening(out, x, 1.78, -10.36, 1.18, 2.45, n, false);
   }
   opening(out, 0.1, 0.48, 10.36, 2.27, 3.7, n, detail > 0);
   for (const x of [-26.4, -5.7, 5.7, 26.4]) {
     box(out, 'stone', [x - 0.31, 0.49, 8.03], [x + 0.31, 8.32, 8.19], white);
-    if (detail === 2) {
+    if (detail === 3) {
       for (const y of [1.12, 2.93, 4.74, 6.55]) {
         box(out, 'stone', [x - 0.37, y, 8.15], [x + 0.37, y + 0.23, 8.25], white);
       }
     }
   }
+  box(out, 'stone', [-7.12, -0.66, 10.3], [7.12, 0.26, 11.25], plinth);
   if (detail > 0) {
     box(out, 'stone', [-26.64, 6.43, 8.05], [26.64, 6.61, 8.2], white);
-    box(out, 'stone', [-7.12, 0, 10.3], [7.12, 0.26, 11.25], plinth);
   }
 }
 
 export const buildSkyline = (out) => station(out, 0);
 export const buildDistrict = (out) => station(out, 1);
-export const buildMaster = (out) => station(out, 2);
+export const buildStreet = (out) => station(out, 2);
+export const buildMaster = (out) => station(out, 3);

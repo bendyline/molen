@@ -11,20 +11,20 @@
   },
   "visualBrief": "Broad blue-glass solid-body guitar tower forming two lobes and an inset waist · A partial exposed steel neck above the body as of November 2026 · The former Mirage’s Y-shaped hotel wings undergoing blue-glass recladding behind the new tower",
   "size": [
-    192.69723510742188,
-    177,
-    285.1041564941406
+    168.58960723876953,
+    179.09999990463257,
+    373.55999755859375
   ],
   "actualBounds": {
     "min": [
-      -107.9000015258789,
-      0,
-      -244.60415649414062
+      -74.98257446289062,
+      -2.0999999046325684,
+      -314.55999755859375
     ],
     "max": [
-      84.79723358154297,
+      93.6070327758789,
       177,
-      40.5
+      59
     ]
   },
   "nativeAxes": {
@@ -35,11 +35,6 @@
   "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
   "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
@@ -63,6 +58,10 @@
   ],
   "referencePages": [
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://klaijubawald.com/projects/hard-rock-hotel-casino-las-vegas",
+    "https://www.fox5vegas.com/2023/08/14/hard-rock-hotels-guitar-shaped-design-take-form-for-las-vegas-strip/",
+    "https://www.openstreetmap.org/way/27727143",
+    "https://www.theb1m.com/video/why-is-vegas-building-a-massive-guitar",
     "https://www.casino.org/news/video-hard-rock-las-vegas-construction-update/",
     "https://mapcarta.com/W1468774558"
   ],
@@ -74,31 +73,135 @@
     ],
     "heading": 1.5707963267948966,
     "groundModelY": 0,
+    "mappedFootprint": "Retained W27727143 former Mirage tower and independently located W1468774558 construction anchor.",
+    "terrainElevation": 641.35,
+    "terrainBasis": "Retained World Explorer terrain and Protomaps vector grade controls.",
     "note": "Construction-era snapshot. The regional preview scene shows approximated current massing."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/9q/9qq/hard_rock_guitar_hotel_las_vegas/models/skyline.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "opaque glazing",
+            "roughness": 0.34,
+            "metallic": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.25,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "opaque glazing",
+            "roughness": 0.34,
+            "metallic": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      }
+    }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The new construction podium and guitar width are representative. The former Mirage tower follows its separate retained outline. This exterior study represents November 2026."
   ],
   "qaCameras": [
     {
       "name": "boulevard",
       "position": [
-        17.35320129394531,
+        34.60067024230957,
         3,
-        75.18550231933594
+        91
       ],
       "lookAt": [
-        -11.551383972167969,
+        9.31222915649414,
         22,
-        -102.05207824707031
+        -127.77999877929688
       ],
       "fov": 52
     }
@@ -107,10 +210,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1606,
-    "vertices": 3116,
-    "materials": 6,
-    "bytes": 135108,
-    "sha256": "sha256:9c737fef801ebe948de277e69b5663304895cbc53494930a184994cf6caefa7e"
+    "triangles": 2792,
+    "vertices": 5670,
+    "materials": 5,
+    "bytes": 240836,
+    "sha256": "sha256:98f961d0e9acae670236ebd17ca270c8b9e6a59a72dd489aafd97ee61bea3ff3"
   }
 }

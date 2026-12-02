@@ -1,0 +1,309 @@
+{
+  "id": "schaerbeek_historic_railway_station_brussels",
+  "assetId": "molen.worldgen.structure.schaerbeek_historic_railway_station_brussels",
+  "title": "Schaerbeek historic railway station",
+  "category": "railway-station",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 4.37941,
+    "latitude": 50.878
+  },
+  "visualBrief": "Two adjoining Flemish Renaissance Revival passenger-building phases in red brick with pale masonry bands, dark bluestone plinth, steep slate roofs, the early square clock turret and a larger concourse with a broad half-round window and pierced roof lantern.",
+  "size": [
+    98.15599822998047,
+    29.65000057220459,
+    25.350000381469727
+  ],
+  "actualBounds": {
+    "min": [
+      -49.821998596191406,
+      -5.300000190734863,
+      -6.329999923706055
+    ],
+    "max": [
+      48.33399963378906,
+      24.350000381469727,
+      19.020000457763672
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Retained historic main station anchor at 15.95 m sea level"
+  },
+  "sourceFacts": [
+    "The national railway museum distinguishes the earlier 1887 design from the later 1913 design and documents the building phases, materials and contrasting façade composition.",
+    "The earlier station has a three-part asymmetric front, a square clock tower with a curved spire and a smaller arched entry. The later concourse has a high roof and roof crown above the broad semicircular window and three pairs of entrance doors.",
+    "The operator identifies dark bluestone, light Gobertange stone, red brick and slate as exterior materials.",
+    "The exact retained passenger building excludes the independent Train World exhibition and rail platform structures."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://trainworld.be/wp-content/uploads/2025/03/Station-Schaarbeek_NL_V1.pdf#page=5",
+    "https://trainworld.be/wp-content/uploads/2025/03/Station-Schaarbeek_NL_V1.pdf#page=6",
+    "https://monument.heritage.brussels/fr/buildings/22282",
+    "https://erfgoed.brussels/fr/liens/jdp/heritage-days-2016/at_download/file#page=95",
+    "https://commons.wikimedia.org/wiki/File:Schaerbeek_station_(DSCF0592).jpg",
+    "https://www.openstreetmap.org/way/228752744",
+    "https://www.openstreetmap.org/way/446709135"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      4.37941,
+      50.878
+    ],
+    "heading": 0.7228097181244719,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/228752744",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The late nineteenth-century tower wing and the larger early twentieth-century concourse face Place Princesse Elisabeth. The retained passenger building alone is modeled. Independent structures, platforms, footways and the surrounding railway and tram network are retained."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof and tower heights, historic window and dormer proportions, and step profiles are representative exterior dimensions.",
+    "The connected west building, museum sheds, rail platforms, tram and public square use the surrounding native map.",
+    "The retained level 15 viewer uses level 13 elevation samples interpolated in the World Explorer."
+  ],
+  "qaCameras": [
+    {
+      "name": "station-square",
+      "position": [
+        18,
+        25,
+        91
+      ],
+      "lookAt": [
+        -1,
+        10,
+        5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "station-platform-side",
+      "position": [
+        -38,
+        32,
+        -83
+      ],
+      "lookAt": [
+        0,
+        9,
+        1
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u15/schaerbeek_historic_railway_station_brussels/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "brick_flemish",
+        "slot": "wall",
+        "roughness": 0.93
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.88
+      },
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.95
+      },
+      "roof": {
+        "graph": "slate",
+        "slot": "roof",
+        "roughness": 0.82
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.71,
+        "metallic": 0.37
+      },
+      "glass": {
+        "localRef": "palette:#414951",
+        "name": "recessed historic glazing",
+        "slot": "window",
+        "roughness": 0.55,
+        "baseColorFactor": [
+          0.28,
+          0.34,
+          0.37,
+          1
+        ]
+      },
+      "door": {
+        "localRef": "palette:#474241",
+        "name": "dark station joinery",
+        "slot": "door",
+        "roughness": 0.77,
+        "baseColorFactor": [
+          0.31,
+          0.28,
+          0.26,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "graph": "brick_flemish",
+            "slot": "wall",
+            "roughness": 0.93
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.88
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.95
+          },
+          "roof": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.82
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.71,
+            "metallic": 0.37
+          },
+          "glass": {
+            "localRef": "palette:#414951",
+            "name": "recessed historic glazing",
+            "slot": "window",
+            "roughness": 0.55,
+            "baseColorFactor": [
+              0.28,
+              0.34,
+              0.37,
+              1
+            ]
+          },
+          "door": {
+            "localRef": "palette:#474241",
+            "name": "dark station joinery",
+            "slot": "door",
+            "roughness": 0.77,
+            "baseColorFactor": [
+              0.31,
+              0.28,
+              0.26,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "graph": "brick_flemish",
+            "slot": "wall",
+            "roughness": 0.93
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.88
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.95
+          },
+          "roof": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.82
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.71,
+            "metallic": 0.37
+          },
+          "glass": {
+            "localRef": "palette:#414951",
+            "name": "recessed historic glazing",
+            "slot": "window",
+            "roughness": 0.55,
+            "baseColorFactor": [
+              0.28,
+              0.34,
+              0.37,
+              1
+            ]
+          },
+          "door": {
+            "localRef": "palette:#474241",
+            "name": "dark station joinery",
+            "slot": "door",
+            "roughness": 0.77,
+            "baseColorFactor": [
+              0.31,
+              0.28,
+              0.26,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9424,
+    "vertices": 20414,
+    "materials": 7,
+    "bytes": 852104,
+    "sha256": "sha256:43ecdd99cf674d4d01fe54c0affe0c6af7d1b070154bd1184acb17fee485b979"
+  }
+}

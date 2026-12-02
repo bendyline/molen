@@ -119,7 +119,7 @@ function hip(out, x, z, halfX, halfZ, y, top, ridgeHalfX) {
 }
 
 function hall(out, detail) {
-  B(out, 'base', -25, 25, -15.3, 15.3, -0.48, 0.62, stone);
+  B(out, 'base', -25, 25, -15.3, 15.3, -2.05, 0.62, stone);
   B(out, 'plaster', -24.6, 24.6, -14.96, 15, 0.52, 3.34, cream);
   B(out, 'cast', -25.07, 25.07, -15.3, 15.38, 3.16, 3.47, pale);
   B(out, 'plaster', -23.54, 23.54, -14.62, 10.91, 3.41, 15.94, cream);
@@ -159,7 +159,7 @@ function hall(out, detail) {
 }
 
 function portico(out, detail) {
-  B(out, 'base', -16.2, 16.2, 8.96, 17.88, 0.18, 3.43, stone);
+  B(out, 'base', -16.2, 16.2, 8.96, 17.88, -2.05, 3.43, stone);
   B(out, 'cast', -16.46, 16.46, 11.02, 18.01, 3.26, 3.56, pale);
   const count = [5, 8, 12, 14][detail];
   for (let step = 0; step < count; step++) {
@@ -167,7 +167,7 @@ function portico(out, detail) {
       high = 18 + ((step + 1) / count) * 6.34;
     const h = 3.4 * (1 - step / count),
       width = 12.2 + (0.6 * step) / count;
-    B(out, 'base', -width, width, low, high, -0.16, h, step % 2 ? stone : bevel);
+    B(out, 'base', -width, width, low, high, -2.05, h, step % 2 ? stone : bevel);
   }
   for (const x of [-13.98, -8.42, -2.82, 2.82, 8.42, 13.98]) column(out, x, 16.46, detail);
   B(out, 'cast', -15.84, 15.84, 12.6, 17.96, 12.58, 13.21, cream);
@@ -233,10 +233,57 @@ function clockPediment(out, detail) {
   beam(out, 'cast', [0, y, z + 0.11], [0.44, y + 0.14, z + 0.11], 0.08, 0.06, trim);
 }
 
+// Preserve the colonnade proportions while fitting the broad retained front block.
+function fittedFront(out, roofOnlyHeight = false) {
+  const planZ = (z) => z < 0
+    ? 9.25 + 0.2 * z
+    : z <= 18 ? 9.25 + 0.311 * z : 9.25 + 0.311 * 18 + 0.722 * (z - 18);
+  const align = ([x,y,z]) => [
+    4.25 + 0.964 * x,
+    roofOnlyHeight && y > 16.1 ? 16.1 + (y - 16.1) * 0.46 : y,
+    planZ(z),
+  ];
+  const face = (method, slot, ref, points, uv, color) => {
+    const placed=points.map(align);
+    out[method](slot,ref,placed,normalFor(placed[0],placed[1],placed[2]),uv,color);
+  };
+  return {
+    addTriangle(slot,ref,points,_normal,uv,color) {
+      face('addTriangle',slot,ref,points,uv,color);
+    },
+    addQuad(slot,ref,points,_normal,uv,color) {
+      face('addQuad',slot,ref,points,uv,color);
+    },
+    addConvexPolygon(slot,ref,points,_normal,uv,color) {
+      face('addConvexPolygon',slot,ref,points,uv,color);
+    },
+  };
+}
+
+function upperHall(out, detail) {
+  B(out,'base',-8.7,16.68,-27.56,6.41,-2.05,.60,stone);
+  B(out,'plaster',-8.57,16.53,-27.43,6.26,.52,16.03,cream);
+  const hipPlan = (height,x,z) => chamferedRectangle(3.99,height,-10.50,x,z,.12);
+  loft(out,'roof',[hipPlan(16.05,25.43,34.0),hipPlan(21.4,1.15,20.4)],roof);
+  if (!detail) return;
+  B(out,'cast',-8.66,16.62,-27.51,6.32,3.16,3.47,pale);
+  B(out,'cast',-8.65,16.61,-27.52,6.33,15.72,16.08,pale);
+  const left = (u,y,d) => [-8.57-d,y,u];
+  const right = (u,y,d) => [16.53+d,y,-u];
+  const rear = (u,y,d) => [-u,y,-27.43-d];
+  for (const level of [-22.5,-16.2,-9.9,-3.6,2.7]) {
+    window(out,left,level,5.75,1.9,4.63,detail);
+    window(out,right,-level,5.75,1.9,4.63,detail);
+  }
+  for (const x of [-12.4,-7.2,-2.0,3.2]) window(out,rear,x,5.75,1.79,4.56,detail);
+}
+
 function build(out, detail) {
-  hall(out, detail);
-  portico(out, detail);
-  clockPediment(out, detail);
+  hall(fittedFront(out,true),detail);
+  const front=fittedFront(out);
+  portico(front,detail);
+  clockPediment(front,detail);
+  upperHall(out,detail);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

@@ -2,7 +2,7 @@
 
 - Tilting silver ellipsoid canopy
 - Two slender supports over an open Strip plaza
-- Low stepped retail blocks
+- Mapped mall and lifted Strip gallery
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

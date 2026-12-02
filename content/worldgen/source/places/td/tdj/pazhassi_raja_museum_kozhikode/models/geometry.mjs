@@ -68,28 +68,37 @@ function window(out, x, z, y, w, d, h, side, detail) {
   }
 }
 function build(out, detail) {
-  B(out, 'base', 0, 0, -0.24, 33.2, 23.35, 0.83, stone);
-  B(out, 'wall', 0, -1.98, 0.55, 30.67, 18.02, 4.16, pale);
-  roof(out, 0, -2.03, 4.79, 33.4, 20.5, 3.29, detail);
-  B(out, 'wall', 0, 8.95, 0.57, 31.45, 5.3, 0.26, cream);
-  roof(out, 0, 9.37, 3.98, 34.2, 7.04, 0.89, detail);
-  for (const x of [-14.6, -9.65, -4.6, 4.6, 9.65, 14.6]) {
-    B(out, 'wall', x, 11.38, 0.61, 0.3, 0.29, 3.37, pale);
-    B(out, 'base', x, 11.38, 0.6, 0.51, 0.51, 0.24, stone);
-    if (detail) B(out, 'wall', x, 11.38, 3.76, 0.47, 0.49, 0.25, cream);
+  B(out, 'base', 0.22, 4.33, -2.1, 24.6, 21.2, 2.69, stone);
+  B(out, 'wall', 0.22, 2.07, 0.55, 22.78, 15.2, 4.16, pale);
+  roof(out, 0.22, 2.05, 4.79, 25.12, 17.48, 3.29, detail);
+
+  // The rear exhibition hall projects beyond the bungalow's main roof.
+  B(out, 'base', -1.1, -11.21, -2.1, 11.52, 10.12, 4.09, stone);
+  B(out, 'wall', -1.1, -10.69, 1.95, 10.63, 10.47, 3.82, pale);
+  roof(out, -1.1, -10.97, 5.8, 12.05, 10.97, 2.04, 0);
+  for (const x of [-3.78, 1.61])
+    window(out, x, -15.95, 3.05, 1.6, 0.13, 1.86, -1, detail);
+
+  B(out, 'wall', 0.22, 12.16, 0.57, 23.34, 5.2, 0.26, cream);
+  roof(out, 0.22, 11.94, 3.98, 25.06, 6.5, 0.89, detail);
+  for (const x of [-10.96, -7.19, -3.36, 3.78, 7.61, 11.42]) {
+    B(out, 'wall', x, 14.02, 0.61, 0.3, 0.29, 3.37, pale);
+    B(out, 'base', x, 14.02, 0.6, 0.51, 0.51, 0.24, stone);
+    if (detail) B(out, 'wall', x, 14.02, 3.76, 0.47, 0.49, 0.25, cream);
   }
-  for (const x of [-11.6, -6, 0, 6, 11.6]) {
-    const h = x === 0 ? 2.95 : 1.78;
-    const y = x === 0 ? 0.57 : 1.8;
-    window(out, x, 7.08, y, x === 0 ? 2.74 : 2.1, 0.14, h, 1, detail);
-    if (detail) window(out, x, -11.03, 1.72, 1.87, 0.13, 1.88, -1, detail > 1);
+  for (const x of [-8.8, -4.35, 0.22, 4.79, 9.24]) {
+    const isDoor = x === 0.22;
+    window(out, x, 9.72, isDoor ? 0.57 : 1.8, isDoor ? 2.22 : 1.63, 0.14, isDoor ? 2.95 : 1.78, 1, detail);
+    if (detail && Math.abs(x) > 7) window(out, x, -5.57, 1.72, 1.62, 0.13, 1.88, -1, detail > 1);
   }
-  for (const x of [-15.36, 15.36]) {
-    B(out, 'base', x, -1.88, 0.6, 0.16, 17.87, 0.52, shade);
-    for (const z of [-8.5, -3.3, 1.7]) window(out, x, z, 1.82, 0.13, 1.8, 1.74, 2, detail);
+  for (const x of [-11.18, 11.62]) {
+    B(out, 'base', x, 2.08, 0.6, 0.16, 15.11, 0.52, shade);
+    for (const z of [-3.7, 1.28, 6.15]) window(out, x, z, 1.82, 0.13, 1.8, 1.74, 2, detail);
   }
-  for (let i = 0; i < 4; i++)
-    B(out, 'base', 0, 11.84 + i * 0.35, -0.1, 5.6 + i * 0.16, 0.38, 0.64 - i * 0.137, stone);
+  for (let i = 0; i < 4; i++) {
+    const bottom = i === 3 ? -0.85 : -0.15;
+    B(out, 'base', 0.22, 15.06 + i * 0.31, bottom, 4.9 + i * 0.13, 0.37, 0.57 - i * 0.15 - bottom, stone);
+  }
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

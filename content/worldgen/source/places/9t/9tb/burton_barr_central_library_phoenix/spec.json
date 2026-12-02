@@ -6,14 +6,14 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -112.07317,
-    "latitude": 33.46248
+    "longitude": -112.07317538398819,
+    "latitude": 33.46247101684669
   },
   "visualBrief": "A long library block frames two broad glazed facades between dark copper-clad curved service masses. Folded white sails shade the north and horizontal solar louvers shade the south.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z is the south glazed facade with solar louvers. Local -Z is the north glazed facade with fabric sails. The east and west entries are cut through copper saddlebags.",
-    "origin": "Provisional building-grade origin"
+    "origin": "Local grade at the east exterior approach in the retained World Explorer terrain."
   },
   "sourceFacts": {
     "overallLengthMeters": 91.44,
@@ -64,6 +64,55 @@
       "district": {
         "export": "buildDistrict",
         "errorMeters": 2.5,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.75,
+            "metallic": 0.11
+          },
+          "copper": {
+            "graph": "metal_copper",
+            "slot": "wall",
+            "roughness": 0.69,
+            "metallic": 0.34
+          },
+          "corrugation": {
+            "graph": "metal_corrugated",
+            "slot": "wall",
+            "roughness": 0.72,
+            "metallic": 0.28
+          },
+          "steel": {
+            "graph": "metal_stainless",
+            "slot": "trim",
+            "roughness": 0.45,
+            "metallic": 0.34
+          },
+          "sail": {
+            "graph": "fabric_canvas",
+            "slot": "trim",
+            "roughness": 0.83,
+            "metallic": 0,
+            "doubleSided": true
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.29,
+            "metallic": 0.2
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
         "surfaces": {
           "concrete": {
             "graph": "concrete_panel",
@@ -180,13 +229,13 @@
   },
   "size": [
     65.97999954223633,
-    30.479999542236328,
+    30.699999541044235,
     95.24536514282227
   ],
   "actualBounds": {
     "min": [
       -32.540000915527344,
-      0,
+      -0.2199999988079071,
       -48.50536346435547
     ],
     "max": [
@@ -228,10 +277,10 @@
     }
   ],
   "mesh": {
-    "triangles": 10242,
-    "vertices": 19572,
+    "triangles": 10658,
+    "vertices": 20220,
     "materials": 7,
-    "bytes": 831696,
-    "sha256": "sha256:dcfeae207167afa1fd8b0f218f8c91d94453280baf75a69be11764e148b9dc05"
+    "bytes": 860036,
+    "sha256": "sha256:3019a4d02b1ee66ae55dc07c6f7cb2f4c9f49d7a2a107a1d4b438a30db6eb40c"
   }
 }

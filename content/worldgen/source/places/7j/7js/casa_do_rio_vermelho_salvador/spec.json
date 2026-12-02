@@ -13,7 +13,7 @@
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z is the modeled street entry on the northern end, with yaw inferred from the mapped long walls.",
-    "origin": "Provisional building-grade origin"
+    "origin": "Reference floor line above a retaining skirt fitted to native relief"
   },
   "sourceFacts": {
     "osmWay": 474260844,
@@ -31,7 +31,7 @@
     "https://antigotransparencia.sefaz.salvador.ba.gov.br/Arquivos/DemoContabeis/RelGestao/2017/Desenvolvimento%20Urbano%20e%20Econ%C3%B4mico.pdf#page=37"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -38.48973925,
       -13.007755
@@ -40,15 +40,8 @@
     "groundModelY": 0,
     "sourceDocument": "site-reference.json",
     "source": "https://www.openstreetmap.org/way/474260844",
-    "terrainReference": {
-      "anchor": [
-        -38.48973925,
-        -13.007755
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "All eight nodes of the mapped museum building were read. The low single-story compound is fitted to the mapped envelope. The doorway position on the northern street-facing end is a draft interpretation."
+    "note": "The tiled entry faces Rua Alagoinhas. The floor follows the native entrance grade and the retaining skirt meets the downhill edge. The exact map mask affects only the museum building.",
+    "elevationMeters": 35.52032
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -109,7 +102,7 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "The house’s envelope follows the mapped outer bounds and its visible domestic roof hierarchy. The decorative tile pattern is simplified, the entrance location is provisional, and garden landscaping is excluded."
+    "The decorative tile pattern, thresholds and garden vegetation are medium-fi interpretations. The house silhouette follows the source footprint."
   ],
   "qaCameras": [
     {
@@ -174,13 +167,13 @@
   },
   "size": [
     23.032999992370605,
-    5.630000114440918,
+    7.797590017318726,
     30.1200008392334
   ],
   "actualBounds": {
     "min": [
       -12.012999534606934,
-      0,
+      -2.1675899028778076,
       -14.8100004196167
     ],
     "max": [
@@ -222,10 +215,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1378,
-    "vertices": 3006,
+    "triangles": 1452,
+    "vertices": 3154,
     "materials": 7,
-    "bytes": 128900,
-    "sha256": "sha256:8642cbadc6fbdd0323539b577914cf07c8336e3a3f91fa5c3d619883d958506f"
+    "bytes": 135132,
+    "sha256": "sha256:9ad8e6df071a33d5ff11d2389fd34fcaaa923944b665cd5624c6f4d5f5081962"
   }
 }

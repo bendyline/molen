@@ -1,16 +1,16 @@
 # Sasol Place geometry review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The street and roof views check the joined rounded office blocks, desaturated glass and dark floor bands above a slate base. Main volumes interconnect around a recessed public frontage. The model omits landscape beyond the immediate apron.
+The 47 m glass office wings follow the contoured upper footprint and the slate podium follows the retained slope. The front steps meet grade at the glazed entrance near the published public visitor point. Katherine Street, neighboring buildings and the mapped crossing remain separate.
 
-RLB reports 47 m overall height and ten office floors. The wall curves, floor bands and service base follow the architect’s typical plan and published exterior photographs.
+The glazed panel rhythm, roof deck slopes and steps use medium-fi exterior proportions. The podium fit follows elevation at the retained viewer resolution.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 692 | 1000 | 1 |
-| district | 3356 | 4000 | 5 |
-| street | 7904 | 16000 | 5 |
-| closeup | 7904 | 64000 | 5 |
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 997 |
+| district | 3033 |
+| street | 6979 |
+| closeup | 6979 |
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:d5961f3caaf8cd2672650b5365cf53866ce7f986986f4756130571004655dd2d. Canonical runtime sha256:8cc1d82582c5fec71ad07d40640e2e016f8e91cf9f030d8cfbcfa1afd6fb220b.
+Source sha256:5294357892c132b80524f3c66b3ea9adaae721989025d1b257e40e30ecd2e0b7. Runtime sha256:a1bdccc4f1f12b3f5463cba5d05174448ea3f7e64b06df44d3ee73cfb4ddbd8a.
 
-The named Sasol building way anchors the draft. The operator’s Katherine Street visitor point lies north-northeast of the building pin and locates the public entrance side. The draft heading is approximate pending mapped outline and street fit. Native placement remains a draft pending footprint, elevation, overlap and live visual review. [Map feature](https://mapcarta.com/W768077061)
+[Native geographic placement review](native-placement-review.json)

@@ -33,6 +33,7 @@ const halfX = 23.5;
 const halfZ = (300 * 0.3048) / 2;
 const wallTop = 25.05;
 const atriumTop = 100 * 0.3048;
+const footing = -0.22;
 
 function polygonFace(out, slot, points, color) {
   quad(out, slot, points, normalFor(...points.slice(0, 3)), color);
@@ -40,7 +41,7 @@ function polygonFace(out, slot, points, color) {
 
 function sideShell(out, sign, detail) {
   const eastNudge = sign > 0 ? 0.9 : 0;
-  const segments = [5, 11, 24][detail];
+  const segments = [5, 11, 17, 24][detail];
   const slotHalf = 4.57;
   const curve = (z) => {
     const u = z / halfZ;
@@ -53,6 +54,7 @@ function sideShell(out, sign, detail) {
     const points = Array.from({ length: segments + 1 }, (_, i) => [curve(lerp(i)), lerp(i)]);
     let footprint = [[sign * (halfX - 0.12), a], ...points, [sign * (halfX - 0.12), b]];
     if (sign < 0) footprint = footprint.reverse();
+    prism(out, 'concrete', footprint, footing, 0.56, concrete);
     prism(out, 'copper', footprint, 0.56, wallTop - 0.37, copper);
     prism(out, 'copper', footprint, wallTop - 0.37, wallTop + 0.19, copperDark);
     if (detail > 0) {
@@ -76,7 +78,7 @@ function sideShell(out, sign, detail) {
           sign > 0 ? panel.reverse() : panel,
           i % 3 === 0 ? copperDark : copper,
         );
-        if (detail === 2)
+        if (detail === 3)
           for (const y of [4.02, 8.38, 12.7, 17.02, 21.25]) {
             beam(out, 'copper', [x0, y, z0], [x1, y, z1], 0.11, 0.03, copperDark);
           }
@@ -133,7 +135,7 @@ function shadeSails(out, detail) {
           sail,
         );
       }
-      if (detail === 2) {
+      if (detail === 3) {
         beam(out, 'steel', left, top, 0.06, 0.08, steel);
         beam(out, 'steel', right, bottom, 0.06, 0.08, steel);
       }
@@ -152,7 +154,7 @@ function facades(out, detail) {
     for (const y of detail === 0 ? [5.32, 14.14, 21.03] : [5.32, 9.62, 13.96, 18.2, 21.03]) {
       box(out, 'steel', [x[0], y, low - 0.14], [x[1], y + 0.13, high + 0.14], darkSteel);
     }
-    const bays = [7, 14, 21][detail];
+    const bays = [7, 14, 18, 21][detail];
     for (let i = 0; i <= bays; i++) {
       const t = x[0] + ((x[1] - x[0]) * i) / bays;
       box(out, 'steel', [t - 0.045, 0.72, low - 0.1], [t + 0.045, wallTop, high + 0.1], darkSteel);
@@ -176,7 +178,7 @@ function facades(out, detail) {
       steel,
     );
   }
-  if (detail === 2)
+  if (detail === 3)
     for (const x of [-20.7, -10.35, 0, 10.35, 20.7])
       beam(out, 'steel', [x, 7.4, z + 0.49], [x, 24.56, z + 0.51], 0.16, 0.17, darkSteel);
 }
@@ -233,7 +235,7 @@ function rooftop(out, detail) {
           [x, wallTop + 0.64, z],
           0.84,
           paleRoof,
-          detail === 2 ? 12 : 8,
+          detail === 3 ? 12 : 8,
         );
         tube(
           out,
@@ -242,19 +244,19 @@ function rooftop(out, detail) {
           [x, wallTop + 0.7, z],
           0.67,
           glass,
-          detail === 2 ? 12 : 8,
+          detail === 3 ? 12 : 8,
         );
       }
     }
 }
 
 function build(out, detail) {
-  box(out, 'concrete', [-halfX, 0, -halfZ + 0.11], [halfX, wallTop, halfZ - 0.11], concrete);
+  box(out, 'concrete', [-halfX, footing, -halfZ + 0.11], [halfX, wallTop, halfZ - 0.11], concrete);
   for (const x of [-22.75, 22.75])
     box(
       out,
       'concrete',
-      [x - 0.78, 0, -halfZ - 0.14],
+      [x - 0.78, footing, -halfZ - 0.14],
       [x + 0.78, wallTop + 0.08, halfZ + 0.14],
       paleConcrete,
     );
@@ -264,6 +266,7 @@ function build(out, detail) {
   rooftop(out, detail);
 }
 
-export const buildMaster = (out) => build(out, 2);
+export const buildMaster = (out) => build(out, 3);
+export const buildStreet = (out) => build(out, 2);
 export const buildDistrict = (out) => build(out, 1);
 export const buildSkyline = (out) => build(out, 0);

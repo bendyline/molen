@@ -1,0 +1,280 @@
+{
+  "id": "ahmed_adnan_saygun_arts_center_izmir",
+  "assetId": "molen.worldgen.structure.ahmed_adnan_saygun_arts_center_izmir",
+  "title": "Ahmed Adnan Saygun Arts Center",
+  "category": "concert hall and arts centre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.07828938961029,
+    "latitude": 38.39785432304208
+  },
+  "visualBrief": "Long connected campus with a round metal entry canopy, curved limestone concert halls, terraced stone levels and dark blue-gray glass.",
+  "size": [
+    64.08200073242188,
+    24.200000762939453,
+    242.84500122070312
+  ],
+  "actualBounds": {
+    "min": [
+      -33.65800094604492,
+      -6,
+      -152.84500122070312
+    ],
+    "max": [
+      30.423999786376953,
+      18.200000762939453,
+      90
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces Mithatpaşa Caddesi through the round street-side canopy.",
+    "origin": "Mapped venue identity anchor, with its hall long axis fitted to the straight north gallery edge."
+  },
+  "sourceFacts": {
+    "opening": "2008-12-27",
+    "architects": [
+      "Tevfik Tozkoparan",
+      "Emre Ulaş"
+    ],
+    "reportedConstructionAreaM2": 29500,
+    "retainedBuildingWay": 875854291,
+    "mainHallSeats": 1130
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.izmir.bel.tr/tr/MekanDetay/35/306",
+    "https://v3.arkitera.com/p432-ahmed-adnan-saygun-sanat-merkezi.html?aID=2885&year=",
+    "https://www.cumhuriyet.com.tr/kultur-sanat/aassm-kurulus-yildonumunu-kutluyor-2148026",
+    "https://www.izmirdesondakika.com.tr/a-1",
+    "https://www.openstreetmap.org/way/875854291",
+    "https://www.openstreetmap.org/way/116774678"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      27.07828938961029,
+      38.39785432304208
+    ],
+    "heading": 3.1222402311795547,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/875854291",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Keep adjoining side streets, the front tram and road corridor and the distinct outbuildings."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exact mapped footprint supplies extent and orientation. External roof and terrace heights are representative dimensions proportioned from the reference photographs. The surrounding tram infrastructure and separate buildings are outside the model scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "Mithatpaşa arrival and round halls",
+      "position": [
+        99,
+        58,
+        145
+      ],
+      "lookAt": [
+        0,
+        6,
+        -26
+      ],
+      "fov": 44
+    },
+    {
+      "name": "Curved terraces and rear court",
+      "position": [
+        -105,
+        69,
+        -189
+      ],
+      "lookAt": [
+        0,
+        7,
+        -49
+      ],
+      "fov": 40
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sw/swg/ahmed_adnan_saygun_arts_center_izmir/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.9
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "roughness": 0.87
+      },
+      "terrace": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.83
+      },
+      "roof": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.56,
+        "metallic": 0.16
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.57,
+        "metallic": 0.1
+      },
+      "glass": {
+        "localRef": "palette:#64838e",
+        "name": "cool daylight foyer glass",
+        "slot": "window",
+        "roughness": 0.28,
+        "metallic": 0.16,
+        "baseColorFactor": [
+          0.3,
+          0.42,
+          0.48,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.87
+          },
+          "terrace": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.83
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.56,
+            "metallic": 0.16
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.57,
+            "metallic": 0.1
+          },
+          "glass": {
+            "localRef": "palette:#64838e",
+            "name": "cool daylight foyer glass",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.16,
+            "baseColorFactor": [
+              0.3,
+              0.42,
+              0.48,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.87
+          },
+          "terrace": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.83
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.56,
+            "metallic": 0.16
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.57,
+            "metallic": 0.1
+          },
+          "glass": {
+            "localRef": "palette:#64838e",
+            "name": "cool daylight foyer glass",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.16,
+            "baseColorFactor": [
+              0.3,
+              0.42,
+              0.48,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4938,
+    "vertices": 10170,
+    "materials": 6,
+    "bytes": 429108,
+    "sha256": "sha256:dcfaca97559cd9ff9a9584a8ef053772f4f776f56a97a57035d1a22fe898ac10"
+  }
+}

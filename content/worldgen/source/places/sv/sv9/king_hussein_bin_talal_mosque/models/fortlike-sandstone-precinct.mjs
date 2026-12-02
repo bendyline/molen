@@ -175,8 +175,36 @@ function vault(out, tier) {
     box(out, 'glass', [x - 0.55, 8.44, 15.62], [x + 0.55, 11.93, 15.77], dark);
   }
 }
+// The lowest treads follow the crossfall of the east approach.
+function approach(out, tier) {
+  const breakpoints = [-25, 0, 25];
+  const toeHeights = [-1.46, -0.86, 0.17];
+  const edge = (at, step) => [breakpoints[at], 0.19 + (toeHeights[at] - 0.19) * step / 6, 41.1 + 1.1 * step];
+  if (tier === 0) {
+    face(out, 'foundation', [edge(0, 0), edge(2, 0), edge(2, 6), edge(0, 6)], [0, 1, 0], paving);
+    return;
+  }
+  for (let step = 0; step < 6; step++) {
+    for (let at = 0; at < 2; at++) {
+      const a = edge(at, step);
+      const b = edge(at + 1, step);
+      const c = edge(at + 1, step + 1);
+      const d = edge(at, step + 1);
+      face(out, 'foundation', [a, b, [c[0], b[1], c[2]], [d[0], a[1], d[2]]], [0, 1, 0], paving);
+      face(out, 'foundation', [step === 5 ? [d[0], -2.15, d[2]] : d, step === 5 ? [c[0], -2.15, c[2]] : c, [c[0], b[1], c[2]], [d[0], a[1], d[2]]], [0, 0, 1], paving);
+    }
+    for (const at of [0, 2]) {
+      const a = edge(at, step);
+      const b = edge(at, step + 1);
+      face(out, 'foundation', [[a[0], -2.15, a[2]], [b[0], -2.15, b[2]], [b[0], a[1], b[2]], a], [at === 0 ? -1 : 1, 0, 0], paving);
+    }
+  }
+}
+
 function courts(out, tier) {
-  box(out, 'foundation', [-44.3, 0, -35.6], [44.3, 1.08, 34.2], paving);
+  approach(out, tier);
+  box(out, 'foundation', [-44.3, -3.4, -35.6], [44.3, 1.08, 34.2], paving);
+  box(out, 'foundation', [-25, -2.15, 33.9], [25, 0.19, 41.1], paving);
   for (let step = 0; step < 5; step++) {
     const width = 25.0 - step * 0.36;
     box(

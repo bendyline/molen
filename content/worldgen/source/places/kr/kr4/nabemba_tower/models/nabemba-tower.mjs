@@ -19,7 +19,13 @@ const stone = rgb('a7a294');
 const quartz = rgb('d4ccba');
 const glass = ['62767b', '6e7e7d', '697575', '76817a'].map(rgb);
 const radius = (y) => 15.7 + 6.7 * Math.pow((y - 53) / 51.2, 2);
-const point = (y, a, r) => [Math.cos(a) * r, y, Math.sin(a) * r * 0.98];
+// W153731486 fixes the outer circular envelope and the mapped path sets +Z.
+const horizontalScale = 0.625;
+const point = (y, a, r) => [
+  horizontalScale * Math.cos(a) * r,
+  y,
+  horizontalScale * Math.sin(a) * r * 0.98,
+];
 
 function course(out, slot, count, y0, y1, r0, r1, paints) {
   for (let i = 0; i < count; i++) {
@@ -46,9 +52,9 @@ function roof(out, count, y, r, color) {
 function make(out, detail) {
   const n = detail === 0 ? 16 : detail === 1 ? 26 : 48;
   const step = detail === 0 ? 5 : detail === 1 ? 2 : 1;
-  abox(out, 'base', [-29, 0, -26], [29, 0.68, 28], stone);
-  course(out, 'wall', n, 0.63, 3.38, 23.06, 22.42, [pale]);
-  course(out, 'glazing', n, 3.33, 10.8, 22.44, 21.4, glass);
+  abox(out, 'base', [-10.8, -1.55, -8.4], [10.8, 1.18, 8.5], stone);
+  abox(out, 'wall', [-8.6, 1.15, -7.4], [8.6, 8.29, 6.9], rgb('946f5c'));
+  course(out, 'trim', n, 8.22, 10.8, 23.06, 21.4, [dark]);
   course(out, 'trim', n, 10.77, 11.42, 21.44, radius(11.42), [tan]);
   for (let i = 0; i < 30; i += step) {
     const y0 = 11.42 + i * 2.99,
@@ -67,11 +73,10 @@ function make(out, detail) {
   course(out, 'trim', n, 104.42, 105.32, 22.63, 22.78, [quartz]);
   course(out, 'roof', n, 105.32, 106, 22.78, 22.5, [pale]);
   roof(out, n, 106, 22.5, stone);
-  abox(out, 'base', [-11.5, 0.63, 18], [11.5, 1.27, 29], quartz);
-  abox(out, 'glazing', [-9.73, 1.23, 18], [9.73, 5.73, 24.73], glass[0]);
-  abox(out, 'trim', [-11.45, 5.62, 18], [11.45, 6.31, 27.44], pale);
-  for (const x of [-9.9, -3.3, 3.3, 9.9]) {
-    abox(out, 'wall', [x - 0.25, 1.21, 25.7], [x + 0.25, 5.7, 26.2], pale);
+  abox(out, 'glazing', [-6.7, 1.14, 6.8], [6.7, 4.8, 7.48], glass[0]);
+  abox(out, 'trim', [-7.05, 4.64, 6.46], [7.05, 5.2, 8.33], pale);
+  for (const x of [-6.6, -2.2, 2.2, 6.6]) {
+    abox(out, 'wall', [x - 0.22, 1.16, 7.43], [x + 0.22, 4.7, 7.81], pale);
   }
 
   const ribCount = detail === 0 ? 12 : detail === 1 ? 26 : 48;

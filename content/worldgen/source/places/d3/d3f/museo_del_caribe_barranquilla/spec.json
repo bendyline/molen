@@ -1,0 +1,251 @@
+{
+  "id": "museo_del_caribe_barranquilla",
+  "assetId": "molen.worldgen.structure.museo_del_caribe_barranquilla",
+  "title": "Museo del Caribe",
+  "category": "regional museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.77841556,
+    "latitude": 10.986312570000004
+  },
+  "visualBrief": "A pale, faceted museum volume with dark glazed cuts and warm horizontal louvers. Broad plaza steps lead to a recessed entrance beneath modest colored steel braces.",
+  "size": [
+    32.09499931335449,
+    31.5,
+    42.33169937133789
+  ],
+  "actualBounds": {
+    "min": [
+      -17.927499771118164,
+      -4.25,
+      -17.871700286865234
+    ],
+    "max": [
+      14.167499542236328,
+      27.25,
+      24.459999084472656
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces Plaza Mario Santo Domingo; −X points toward the southern approach steps.",
+    "origin": "Named museum point near the center of the retained building footprint."
+  },
+  "sourceFacts": [
+    "Museo del Caribe opened in 2009 within Parque Cultural del Caribe, designed by Giancarlo Mazzanti.",
+    "The museum has five exhibition levels and a separate public arrival level.",
+    "The public plaza adjoins the museum on the east. Photographs document warm stone faces, dark glass, horizontal louvers, a wide arrival stair and localized colored structural pieces.",
+    "The retained map shows the separate museum footprint and a transverse footway connecting to steps at the southern end."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.elespectador.com/el-magazin-cultural/inauguran-museo-con-sabor-caribe-article-137091/",
+    "https://cdn.colombia.com/docs/turismo/sitios-turisticos/barranquilla/atlantico.pdf#page=75",
+    "https://commons.wikimedia.org/wiki/File:Facade_of_Museo_del_Caribe_at_Barranquilla_Colombia.jpg",
+    "https://www.elheraldo.co/atlantico/2025/03/16/museo-del-caribe-un-templo-de-la-cultura-que-se-sume-en-el-olvido/",
+    "https://revistes.ub.edu/index.php/waterfront/article/download/31428/31404#page=17",
+    "https://elpais.com/america-colombia/2022-11-28/museo-del-abandono.html",
+    "https://www.openstreetmap.org/way/790712093"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -74.77841556,
+      10.986312570000004
+    ],
+    "heading": 1.386012710769564,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/790712093",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The museum follows W790712093. The stone arrival sill occupies only the immediate front edge and the transect footway remains open below the shell."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Building heights, louver counts and shape breakpoints approximate the photographed exterior.",
+    "The subject is the Museo del Caribe building and its entry structure. The adjacent museum and plaza are separate mapped features."
+  ],
+  "qaCameras": [
+    {
+      "name": "Entrance and plaza",
+      "position": [
+        36,
+        22,
+        65
+      ],
+      "lookAt": [
+        0,
+        9,
+        6
+      ],
+      "fov": 43
+    },
+    {
+      "name": "Rear massing and roof",
+      "position": [
+        -43,
+        34,
+        -45
+      ],
+      "lookAt": [
+        -2,
+        11,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d3/d3f/museo_del_caribe_barranquilla/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "graph": "concrete_panel",
+        "slot": "wall",
+        "roughness": 0.87
+      },
+      "footing": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.86
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.71,
+        "metallic": 0.07
+      },
+      "wood": {
+        "graph": "wood_plain",
+        "slot": "trim",
+        "roughness": 0.84
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.39
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.87
+          },
+          "footing": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.71,
+            "metallic": 0.07
+          },
+          "wood": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.84
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.39
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.87
+          },
+          "footing": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.71,
+            "metallic": 0.07
+          },
+          "wood": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.84
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.39
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1370,
+    "vertices": 3210,
+    "materials": 6,
+    "bytes": 135676,
+    "sha256": "sha256:917bcbef28260f11236c215a37c3eb23f9e2fca2b74f27893a029832f5c4944f"
+  }
+}

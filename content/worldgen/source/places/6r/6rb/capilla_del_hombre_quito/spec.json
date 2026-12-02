@@ -13,7 +13,7 @@
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z follows the mapped projecting southern entry block, perpendicular to the main hall’s long wall.",
-    "origin": "Provisional building-grade origin"
+    "origin": "Representative existing southern entrance stair datum"
   },
   "sourceFacts": {
     "osmWay": 31152844,
@@ -25,7 +25,8 @@
     "publishedWindowSizeMeters": [
       3,
       3
-    ]
+    ],
+    "domeMaterial": "Copper"
   },
   "geometrySource": "Original meter-scale deterministic exterior geometry.",
   "referencePages": [
@@ -36,7 +37,7 @@
     "https://commons.wikimedia.org/wiki/Category:Capilla_del_Hombre,_Quito"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -78.4694608434,
       -0.1908199961
@@ -45,15 +46,8 @@
     "groundModelY": 0,
     "sourceDocument": "site-reference.json",
     "source": "https://www.openstreetmap.org/way/31152844",
-    "terrainReference": {
-      "anchor": [
-        -78.4694608434,
-        -0.1908199961
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "The eight ordered nodes of the named museum way establish a 29.36 m main width, a main hall with approximately 29.8 m depth and a projecting 11.69 m wide southern entrance mass. The façade normal comes from the mapped main hall axis."
+    "note": "The central dome, mapped south vestibule and existing entrance steps stand over the retained hillside. A short paved apron meets the immediate forecourt grade.",
+    "elevationMeters": 2886.2697
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -84,10 +78,10 @@
             "metallic": 0
           },
           "dome": {
-            "graph": "clay_fired",
+            "graph": "metal_copper",
             "slot": "roof",
-            "roughness": 0.9,
-            "metallic": 0
+            "roughness": 0.78,
+            "metallic": 0.17
           },
           "frame": {
             "graph": "metal_painted",
@@ -173,19 +167,19 @@
   },
   "size": [
     29.600000381469727,
-    14.319999694824219,
-    43.97800064086914
+    16.142079710960388,
+    47.44300079345703
   ],
   "actualBounds": {
     "min": [
       -14.800000190734863,
-      0,
+      -1.8220800161361694,
       -21.658000946044922
     ],
     "max": [
       14.800000190734863,
       14.319999694824219,
-      22.31999969482422
+      25.78499984741211
     ]
   },
   "sharedSurfaces": [
@@ -195,7 +189,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -216,10 +210,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1420,
-    "vertices": 2624,
+    "triangles": 1544,
+    "vertices": 2876,
     "materials": 6,
-    "bytes": 115208,
-    "sha256": "sha256:c99fa42547e44de73bb199e592846cc869f2c6f2f6023edeaf2c52aee077e81b"
+    "bytes": 125792,
+    "sha256": "sha256:9336e21e52bd6c713cf4193804e542ab7bf65fc9bc6ee0bbe6a0335b89cafd97"
   }
 }

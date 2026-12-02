@@ -1,3 +1,4 @@
+import { loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
   facade,
@@ -66,7 +67,7 @@ function pillar(out, x, z, detail) {
   box(out, 'wall', x, z, 1.39, 1.37, 13.02, 13.26, trim);
 }
 function make(out, detail) {
-  box(out, 'base', 0, 0, 34.5, 47, 0, 1.55, shadow);
+  box(out, 'base', 0, 0, 34.5, 47, -0.28, 1.55, shadow);
   box(out, 'wall', 0, -1.13, 33.68, 42.22, 1.55, 17.16, cream);
   box(out, 'wall', 0, -8.92, 27.53, 24.65, 17, 22.3, stone);
   gable(out, 0, -9, 28.35, 26.8, 22.13, 27.16, roof, cream);
@@ -76,16 +77,21 @@ function make(out, detail) {
   gable(out, 0, 21.15, 17.55, 8.05, 14.62, 18.72, roof, cream);
   box(out, 'base', 0, 23.55, 18.08, 4.51, 1.42, 1.66, trim);
   for (const x of [-6.24, -2.15, 2.15, 6.24]) pillar(out, x, 23.7, detail);
-  for (let j = 0; j < 5; j++) {
-    box(
+  // The stone treads follow the retained approach crossfall.
+  const halfTread = 9.21;
+  for (const [inner, outer, west, east] of [
+    [27.96, 28.695, 1.00, 1.14],
+    [27.22, 27.96, 1.16, 1.28],
+    [26.50, 27.22, 1.33, 1.43],
+    [25.80, 26.50, 1.50, 1.56],
+  ]) {
+    loft(
       out,
       'base',
-      0,
-      26.37 - 0.4 * j,
-      18.42 - 0.3 * j,
-      4.65 + 0.5 * j,
-      0.29 * j,
-      0.3 * (j + 1),
+      [
+        [[-halfTread, 0.08, outer], [halfTread, 0.08, outer], [halfTread, 0.08, inner], [-halfTread, 0.08, inner]],
+        [[-halfTread, west, outer], [halfTread, east, outer], [halfTread, east, inner], [-halfTread, west, inner]],
+      ],
       stone,
     );
   }
@@ -114,7 +120,7 @@ function make(out, detail) {
       );
   }
   for (const i of [11.93, 16.84, 21.75])
-    opening(out, F, i, 2.37, 2.37, 5.14, {
+    opening(out, F, i, 1.66, 2.37, 5.85, {
       head: 'round',
       glass: glazing,
       frame: trim,

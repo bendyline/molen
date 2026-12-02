@@ -1,0 +1,251 @@
+{
+  "id": "casa_del_carnaval_barranquilla",
+  "assetId": "molen.worldgen.structure.casa_del_carnaval_barranquilla",
+  "title": "Casa del Carnaval",
+  "category": "historic cultural house",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.78765845,
+    "latitude": 10.99283194
+  },
+  "visualBrief": "A low 1929 neocolonial house in Barrio Abajo, with ochre plaster, cream surrounds, dark timber and iron openings, red clay roofs, and a small inner patio.",
+  "size": [
+    20.718106269836426,
+    8.144999742507935,
+    27.078536987304688
+  ],
+  "actualBounds": {
+    "min": [
+      -19.41514015197754,
+      -2.049999952316284,
+      -9.02853775024414
+    ],
+    "max": [
+      1.3029661178588867,
+      6.09499979019165,
+      18.049999237060547
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces Carrera 54",
+    "origin": "Historic Casa del Carnaval anchor at sea level 24.75 m"
+  },
+  "sourceFacts": [
+    "The former Quinta Turín dates to 1929 and was built by Luis Gutiérrez de la Hoz.",
+    "The operator and district identify the historic house at Carrera 54 #49B-39 as a year-round cultural and education venue.",
+    "The documented historic exterior has a single storey, wood openings, clay tiles, and a side mural. The modern museum at #49B-03 is a separate building."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://barranquilla.gov.co/descubre/conoce-a-barranquilla/sitios-de-interes/carnaval-todo-el-ano",
+    "https://carnavaldebarranquilla.org/la-casa-del-carnaval-abre-sus-puertas-a-la-formacion-artistica-con-la-llegada-de-las-casas-distritales-de-cultura/",
+    "https://carnavaldebarranquilla.org/wp-content/uploads/2025/05/Informe-de-Sostenibilidad-GRI-2025.pdf#page=34",
+    "https://www.datos.gov.co/w/2fsd-7enq/dneh-mcp2?cur=5xlcPqrRnkQ",
+    "https://www.uff.travel/informacion-local/barranquilla/atractivos-turisticos",
+    "https://x.com/alcaldiabquilla/status/949739058376466433",
+    "https://visit.barranquilla.gov.co/planes/museo-del-carnaval",
+    "https://museodelcarnavaldebarranquilla.org/nosotros/ubicacion/",
+    "https://www.openstreetmap.org/way/793478595",
+    "https://www.openstreetmap.org/way/793478594",
+    "https://www.openstreetmap.org/way/1004988083"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -74.78765845,
+      10.99283194
+    ],
+    "heading": -2.803269031190586,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/793478595",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Historic Carrera 54 #49B-39 house and clay roof. The central street entrance meets the retained hardscape and the independent modern museum footprint stays separate."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The patio, roof heights, window spacing and abstract side mural use representative dimensions and original detailing.",
+    "The model covers the historic house exterior and the immediate street entrance apron."
+  ],
+  "qaCameras": [
+    {
+      "name": "carrera-54",
+      "position": [
+        -25,
+        10,
+        30
+      ],
+      "lookAt": [
+        -9,
+        2.6,
+        9
+      ],
+      "fov": 44
+    },
+    {
+      "name": "clay-roof-and-patio",
+      "position": [
+        -22,
+        22,
+        -26
+      ],
+      "lookAt": [
+        -7.8,
+        2.15,
+        5
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d3/d3f/casa_del_carnaval_barranquilla/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.89
+      },
+      "cream": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.86
+      },
+      "clay": {
+        "slot": "roof",
+        "graph": "clay_fired",
+        "roughness": 0.88
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.84
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.77
+      },
+      "art": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.89
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "cream": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.88
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.84
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "art": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "cream": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.88
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.84
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "art": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1204,
+    "vertices": 2568,
+    "materials": 6,
+    "bytes": 110592,
+    "sha256": "sha256:d779d3a82d2dc4fd0beacba922b3d63f24966a0c1cf56374f5828be67a206e30"
+  }
+}

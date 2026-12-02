@@ -1,8 +1,8 @@
 # The LINQ Hotel + Experience
 
 - Staggered cream guest wings with blue roof trim
-- Round glazed entry drum
-- Compact red-brick promenade storefront
+- Continuous pearl and charcoal window grid
+- Low blue parapets across the staggered roof line
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

@@ -1,11 +1,13 @@
-/** Don-Arthur's inverted-sword marble forms and the foreground reflection pools. */
+/** Don-Arthur's inverted-sword marble forms and the dry-island stone plinth. */
 import {
   beam,
   loft,
   normalFor,
+  normalize,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   marble: { slot: 'wall', graph: 'stone_granite', roughness: 0.6 },
@@ -17,12 +19,6 @@ export const surfaces = {
     roughness: 0.84,
   },
   dark: { slot: 'trim', graph: 'metal_painted', roughness: 0.66 },
-  water: {
-    slot: 'trim',
-    localRef: 'palette:#6b9495',
-    name: 'Shallow reflecting pool surface',
-    roughness: 0.44,
-  },
 };
 const marble = rgb('a4a5a0'),
   light = rgb('b8b8ac'),
@@ -30,8 +26,7 @@ const marble = rgb('a4a5a0'),
 const dark = rgb('3e423f'),
   black = rgb('31312e'),
   trim = rgb('888982');
-const water = rgb('7c9691'),
-  rim = rgb('aaa99b');
+const rim = rgb('aaa99b');
 function wedges(out, detail) {
   const cross = [
     [0.24, 0.77, 2, 1.32],
@@ -169,33 +164,80 @@ function cap(out, detail) {
     }
   }
 }
-function basin(out, x0, x1, z0, z1, detail) {
-  box(out, 'base', [x0, -0.2, z0], [x1, 0.05, z1], base);
-  box(out, 'water', [x0 + 0.25, 0.045, z0 + 0.23], [x1 - 0.25, 0.099, z1 - 0.23], water);
-  for (const x of [x0, x1 - 0.2]) box(out, 'base', [x, 0, z0], [x + 0.2, 0.23, z1], rim);
-  for (const z of [z0, z1 - 0.21])
-    box(out, 'base', [x0 + 0.2, 0, z], [x1 - 0.2, 0.22, z + 0.21], rim);
-  if (detail)
-    for (let i = 0; i < 4 + detail; i++) {
-      const z = z0 + 1.62 + (i * (z1 - z0 - 3.3)) / (3 + detail);
-      const x = (x0 + x1) / 2;
-      box(out, 'base', [x - 0.44, 0.05, z - 0.42], [x + 0.44, 0.31, z + 0.42], rim);
-      if (detail > 1)
-        box(out, 'dark', [x - 0.067, 0.27, z - 0.07], [x + 0.067, 0.45, z + 0.07], trim);
+const deckHeight = (x) => site.centerDeck + site.slope * x;
+
+function stonePlinth(out) {
+  const inward = 0.98;
+  const deck = ([x, z]) => [x * inward, deckHeight(x * inward), z * inward];
+  const rimTop = ([x, , z], i) => [x, site.rim[i], z];
+  for (const [i, a] of site.wall.entries()) {
+    const next = (i + 1) % site.wall.length;
+    const b = site.wall[next];
+    const outerA = rimTop(a, i);
+    const outerB = rimTop(b, next);
+    const innerA = deck([a[0], a[2]]);
+    const innerB = deck([b[0], b[2]]);
+    quad(out, 'base', [a, b, outerB, outerA], normalize([b[2] - a[2], 0, a[0] - b[0]]), base);
+    for (const points of [
+      [outerB, outerA, innerA],
+      [innerB, outerB, innerA],
+    ]) {
+      let normal = normalFor(...points);
+      if (normal[1] < 0) normal = normal.map((n) => -n);
+      out.addTriangle(
+        'base',
+        'palette:#ffffff',
+        points,
+        normal,
+        points.map(([x, , z]) => [x, z]),
+        rim,
+      );
     }
-}
-function monument(out, detail) {
-  box(out, 'base', [-9.3, -0.3, -8.17], [9.3, 0.36, 8.75], base);
-  box(out, 'marble', [-8.37, 0.35, -7.47], [8.37, 0.77, 7.87], light);
-  for (const x of [-1, 1]) {
-    const a = x < 0 ? -11.25 : 4.12,
-      b = x < 0 ? -4.12 : 11.25;
-    basin(out, a, b, 8.75, 39.6, detail);
   }
-  box(out, 'base', [-3.99, 0.02, 8.74], [3.99, 0.19, 39.6], base);
-  wedges(out, detail);
-  archPiers(out, detail);
-  cap(out, detail);
+  const cap = site.outline.map(deck);
+  out.addConvexPolygon(
+    'base',
+    'palette:#ffffff',
+    cap,
+    normalize([-site.slope, 1, 0]),
+    ([x, , z]) => [x, z],
+    base,
+  );
+}
+
+function fitMarbleChamber(out) {
+  const [sx, sz] = site.baseScale;
+  const deckY = 0.77;
+  const highest = 21;
+  const height = highest - deckY;
+  const at = ([x, y, z]) => {
+    const base = deckHeight(x * sx);
+    return [x * sx, base + ((y - deckY) * (highest - base)) / height, z * sz];
+  };
+  return Object.fromEntries(
+    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((method) => [
+      method,
+      (slot, ref, points, [nx, ny, nz], uv, tint) => {
+        const [x, y] = points[0];
+        const verticalScale = (highest - deckHeight(x * sx)) / height;
+        const transverseGrade = (site.slope * (highest - y)) / height;
+        const normal = normalize([
+          nx / sx - (transverseGrade * ny) / verticalScale,
+          ny / verticalScale,
+          nz / sz,
+        ]);
+        out[method](slot, ref, points.map(at), normal, uv, tint);
+      },
+    ]),
+  );
+}
+
+function monument(out, detail) {
+  stonePlinth(out);
+  const chamber = fitMarbleChamber(out);
+  wedges(chamber, detail);
+  archPiers(chamber, detail);
+  cap(chamber, detail);
 }
 export const buildSkyline = (out) => monument(out, 0);
 export const buildDistrict = (out) => monument(out, 1);

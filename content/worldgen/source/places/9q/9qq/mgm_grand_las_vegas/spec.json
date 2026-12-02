@@ -9,22 +9,22 @@
     "longitude": -115.16985,
     "latitude": 36.10271
   },
-  "visualBrief": "Emerald-glass hotel wings · Recessed and raised wing-end bars · Low resort base with rounded corner entry",
+  "visualBrief": "Emerald-glass hotel wings · Recessed and raised wing-end bars · Four-wing plan with chamfered wing ends and a thin green cornice",
   "size": [
-    205.8000030517578,
-    93,
-    212.5
+    241.31118774414062,
+    95.0080029964447,
+    179.30993938446045
   ],
   "actualBounds": {
     "min": [
-      -102.9000015258789,
-      0,
-      -82.5
+      -89.05418395996094,
+      -3.7079999446868896,
+      -165.60000610351562
     ],
     "max": [
-      102.9000015258789,
-      93,
-      130
+      152.2570037841797,
+      91.30000305175781,
+      13.709933280944824
     ]
   },
   "nativeAxes": {
@@ -35,11 +35,6 @@
   "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
   "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
@@ -54,13 +49,21 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
     "https://mapcarta.com/W116770006",
     "https://mgmgrand.mgmresorts.com/en/contact-us.html",
-    "https://assets.contentstack.io/v3/assets/bltc6ce635bc4868eb2/blt67c0bdb5f16b8094/mgm-grand-property-map.pdf"
+    "https://assets.contentstack.io/v3/assets/bltc6ce635bc4868eb2/blt67c0bdb5f16b8094/mgm-grand-property-map.pdf",
+    "https://www.openstreetmap.org/way/115093734",
+    "https://www.skyscrapercenter.com/building/mgm-grand-resort-casino/14041",
+    "https://www.costar.com/article/1284343659/pent-up-leisure-demand-drives-mgm-resorts-domestic-performance"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -70,6 +73,9 @@
     ],
     "heading": -1.5707963267948966,
     "groundModelY": 0,
+    "mappedFootprint": "Retained W115093734 four-wing hotel core only.",
+    "terrainElevation": 644.82,
+    "terrainBasis": "A 644.82 m placement datum supports the sloped site. The 89.3 m architectural top is referenced to 646.82 m general grade. Standard World Explorer uses native effective zoom-14 relief in the north and zoom-13 relief in the south.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
   },
   "runtimeLodOverlay": {
@@ -81,32 +87,33 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Medium-fi hotel core exterior. Green glazing, façade divisions and roof finish are approximate. The retained surrounding resort and approach network stay in the base map."
   ],
   "qaCameras": [
     {
       "name": "boulevard",
       "position": [
-        30.87000045776367,
-        3,
-        167.04400054931642
+        134,
+        16,
+        195
       ],
       "lookAt": [
-        0,
-        22,
-        23.75
+        30,
+        36,
+        -58
       ],
-      "fov": 52
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 1676,
-    "vertices": 3232,
+    "triangles": 1960,
+    "vertices": 3942,
     "materials": 5,
-    "bytes": 139628,
-    "sha256": "sha256:0a0f2cc1d9c8e8bf3a7850f1b232f14bd029202e1f6f7a87b09e75ab0884130f"
+    "bytes": 168664,
+    "sha256": "sha256:453d04e2dc5486692257e95bb0a735e1fa8668ab25a829bbdd2c0923c76aab15"
   }
 }

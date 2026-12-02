@@ -12,8 +12,8 @@
   "visualBrief": "Three broad curved office wings with silver vertical fins, two glazed atria and horizontal office-floor edges.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
+    "front": "+X crosses the Katherine Street approach. +Z points from the mapped building center to the Katherine Street frontage.",
+    "origin": "World Explorer grade near the Katherine Street forecourt.",
     "note": "Local +Z faces the Katherine Street approach roughly north."
   },
   "sourceFacts": {
@@ -29,19 +29,23 @@
     "https://api.gbcsa.org.za/storage/uploads/5ed5e9efe0a51.pdf#page=1",
     "https://pcma.org.za/wp-content/uploads/2018/01/Discovery_Health_Sandton-map.pdf#page=1",
     "https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15515",
-    "https://whc.unesco.org/en/list/1676/maps/"
+    "https://whc.unesco.org/en/list/1676/maps/",
+    "https://www.openstreetmap.org/way/543529955"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       28.0531444,
       -26.1124722
     ],
-    "heading": 3.141592653589793,
+    "heading": 2.5052635529591307,
     "groundModelY": 0,
-    "source": "https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15515",
+    "source": "https://www.openstreetmap.org/way/543529955",
     "sourceDocument": "site-reference.json",
-    "note": "The published Artefacts architectural inventory locates the headquarters. The property access drawing identifies the street boundaries and the north-facing Katherine Street frontage. Surveyed footprint and exact street alignment remain open."
+    "note": "The curved Discovery Place envelope follows the retained building, with two covered atria and a recessed public-facing approach on the Katherine Street side.",
+    "elevationMeters": 1638.326561,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f27247aa5469db74a5d3978bfc6360737a8886d699344a66f51e2f97a53b73b0"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -83,13 +87,6 @@
             "slot": "window",
             "metallic": 0.17,
             "roughness": 0.23
-          },
-          "garden": {
-            "localRef": "palette:#ffffff",
-            "name": "setback roof band planting",
-            "slot": "roof",
-            "metallic": 0,
-            "roughness": 0.97
           }
         }
       }
@@ -98,8 +95,7 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The glazed panels, fins, skylight profiles and entrance steps use representative proportions based on exterior references. The building model covers the visible exterior, with no basement or interior geometry."
   ],
   "qaCameras": [
     {
@@ -149,20 +145,20 @@
     "optimize": false
   },
   "size": [
-    224.51575469970703,
-    40.52000045776367,
-    84.5191764831543
+    192.54094696044922,
+    48.54523849487305,
+    158.8818588256836
   ],
   "actualBounds": {
     "min": [
-      -108.91829681396484,
-      0,
-      -45.41834259033203
+      -119.83131408691406,
+      -11.05923843383789,
+      -86.58721923828125
     ],
     "max": [
-      115.59745788574219,
-      40.52000045776367,
-      39.100833892822266
+      72.70963287353516,
+      37.486000061035156,
+      72.29463958740234
     ]
   },
   "sharedSurfaces": [
@@ -188,10 +184,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8508,
-    "vertices": 17196,
-    "materials": 6,
-    "bytes": 724768,
-    "sha256": "sha256:61a605dca4ead8d4cdff312ecbfa7e69f86583a9618bea33efbafbd5184d02b6"
+    "triangles": 5181,
+    "vertices": 10555,
+    "materials": 5,
+    "bytes": 445416,
+    "sha256": "sha256:c956664f3a05f8b306c27ea42221735948ece0c59bc489da8c77688330de6d8d"
   }
 }

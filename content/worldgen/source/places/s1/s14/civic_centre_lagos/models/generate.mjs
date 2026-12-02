@@ -17,7 +17,7 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildModel, buildSkyline, surfaces } from './geometry.mjs';
+import { buildDistrict, buildModel, buildSkyline, buildStreet, surfaces } from './geometry.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const profile = JSON.parse(await readFile(resolve(dir, 'authoring.json'), 'utf8'));
@@ -64,6 +64,7 @@ function geometry(build, label, budget) {
 const { mesh, materials } = geometry(buildModel, 'master', 16000);
 const { mesh: skyline } = geometry(buildSkyline, 'skyline', 1000);
 const { mesh: district } = geometry(buildDistrict, 'district', 4000);
+const { mesh: street } = geometry(buildStreet, 'street', 16000);
 const glb = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(glb);
 const gltf = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)));
@@ -84,7 +85,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert(Math.abs(min[1] + 1.6) < 0.01 && max[1] > 29 && max[1] < 30, `${id}: foundation and flying truss bounds`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -121,7 +122,10 @@ await outputJson('spec.json', {
     export: 'buildSkyline',
     errorMeters: 5,
     surfaces,
-    authoredLevels: { district: { export: 'buildDistrict', errorMeters: 2, surfaces } },
+    authoredLevels: {
+      district: { export: 'buildDistrict', errorMeters: 2, surfaces },
+      street: { export: 'buildStreet', errorMeters: 1.2, surfaces },
+    },
   },
   importOptions: { optimize: false },
   mesh: {
@@ -209,5 +213,5 @@ await outputJson('source.json', {
 });
 await emit('models/source.glb', glb);
 console.log(
-  `${id}: ${mesh.triangleCount} master, ${district.triangleCount} district, ${skyline.triangleCount} skyline triangles · ${sha256}`,
+  `${id}: ${mesh.triangleCount} master, ${street.triangleCount} street, ${district.triangleCount} district, ${skyline.triangleCount} skyline triangles · ${sha256}`,
 );

@@ -12,8 +12,8 @@
   "visualBrief": "Interlocking rounded blue-gray office blocks, with dark floor ribbons, large glazed walls and a recessed slate-clad base.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
+    "front": "+X runs transverse to the public frontage. +Z faces the published Katherine Street visitor point.",
+    "origin": "Native grade at the published visitor point, with the model anchored to the identified building.",
     "note": "Local +Z faces the documented Katherine Street approach roughly north-northeast."
   },
   "sourceFacts": {
@@ -28,19 +28,24 @@
     "https://www.archdaily.com/873726/sasol-place-paragon-architects",
     "https://dove-round-y4lb.squarespace.com/projects/sasol-place",
     "https://mapcarta.com/W768077061",
-    "https://whc.unesco.org/en/list/1676/maps/"
+    "https://whc.unesco.org/en/list/1676/maps/",
+    "https://www.openstreetmap.org/way/768077061",
+    "https://www.openstreetmap.org/way/851816370"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       28.05716,
       -26.11195
     ],
-    "heading": 2.58,
+    "heading": 2.636823246317387,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/768077061",
     "sourceDocument": "site-reference.json",
-    "note": "The named Sasol building way anchors the draft. The operator’s Katherine Street visitor point lies north-northeast of the building pin and locates the public entrance side. The draft heading is approximate pending mapped outline and street fit."
+    "note": "The contoured glass office wings sit on the mapped slate podium. The signed front faces the public Katherine Street approach.",
+    "elevationMeters": 1615.234323,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:19305479ff83238f36f6868e7a8aca537382d42561dbd6b5a0d7f5da37d1c9ce"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -90,8 +95,7 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The glazed panel rhythm, roof deck slopes and steps use medium-fi exterior proportions. The podium fit follows elevation at the retained viewer resolution."
   ],
   "qaCameras": [
     {
@@ -141,20 +145,20 @@
     "optimize": false
   },
   "size": [
-    184.015380859375,
-    47,
-    78.54926681518555
+    158.7585678100586,
+    47.8984169960022,
+    157.77488708496094
   ],
   "actualBounds": {
     "min": [
-      -86.37708282470703,
-      0,
-      -39.54926681518555
+      -82.99903869628906,
+      -0.8984169960021973,
+      -92.90435028076172
     ],
     "max": [
-      97.63829803466797,
+      75.75952911376953,
       47,
-      39
+      64.87053680419922
     ]
   },
   "sharedSurfaces": [
@@ -180,10 +184,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7904,
-    "vertices": 15944,
+    "triangles": 6979,
+    "vertices": 15143,
     "materials": 5,
-    "bytes": 672028,
-    "sha256": "sha256:d5961f3caaf8cd2672650b5365cf53866ce7f986986f4756130571004655dd2d"
+    "bytes": 632124,
+    "sha256": "sha256:5294357892c132b80524f3c66b3ea9adaae721989025d1b257e40e30ecd2e0b7"
   }
 }

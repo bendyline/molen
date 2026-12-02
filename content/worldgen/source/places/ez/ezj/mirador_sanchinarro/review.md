@@ -1,9 +1,16 @@
-# Mirador Building review
+# Mirador Building exterior review
 
-Inspected both broad elevations, the roof, the stepped side wall and the red circulation route up to the open garden. The elevated plaza remains a true opening at every distance. Stone and ceramic patches, small side recesses, grouped window proportions and the red paths vary across the facades. Small window positions and the lot grade are interpretations of built views. The last render reframed the roof to keep it within the image.
+The 63.4 m exterior aligns to the retained W890595914 apartment block with its southeast red-circulation façade at 129.4°. The open sky plaza follows the retained bridge span. The graded base and short entrance apron meet the settled ground. The exact mask hides the native shell and its five constituent parts, and the surrounding buildings, footways, named streets and garage approach remain independent.
 
-Skyline, district, street and closeup contain 596, 968, 14,772 and 21,912 triangles. All four passed mesh validation and their CPU renders were visually inspected alongside four master views. The finer tiers add window frames, mullions, and thinner rail members. The offline renders show fallback colours under artificial light.
+Window bays and the entrance surround use representative exterior dimensions. The apron follows the modeled street grade. World Explorer uses exact retained level-15 vectors and retained level-13 heights interpolated to the view.
 
-The generator reproduced source SHA-256 `29b524ea4ba8b15f44be97f9bfca0544f90da372d6212fbf563efbdef62565bd`. Import verification confirmed runtime master SHA-256 `313264f0eaa6c3d980179e272697adb8f5a0f9b450104e6ec8df9446d921cf61` and shared concrete, ceramic and painted metal surfaces. The preview and placement schemas passed. The scene ran 30 ticks with state hash `f5a58e644c966087f23ee48403a5ac7d6e87310e3e711b94c2c5e923239051be`.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 634 |
+| district | 1006 |
+| street | 14810 |
+| closeup | 21950 |
 
-The draft anchor comes from the named mapped apartment building. MVRDV labels the circulation elevation as southeast. The approximate direction is signed accordingly. The raw polyline, surveyed bearing and pavement fit remain for Earth review.
+All four variant hashes reproduced on a second targeted build. Eight normal-grade World Explorer views and two shared-material renders match the staged source.
+
+[Design and placement](design-and-placement.json) · [Site references](reference-rights/sources.json)

@@ -1,6 +1,10 @@
 /** Curved Sandton office wings with daylight atria, layered floors and fins. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import {
+  normalFor,
+  normalize,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   fins: { graph: 'metal_painted', slot: 'trim', metallic: 0.26, roughness: 0.6 },
@@ -14,38 +18,15 @@ export const surfaces = {
     metallic: 0.17,
     roughness: 0.23,
   },
-  garden: {
-    localRef: 'palette:#ffffff',
-    name: 'setback roof band planting',
-    slot: 'roof',
-    metallic: 0,
-    roughness: 0.97,
-  },
 };
-const tau = 2 * Math.PI;
 const silver = [0.66, 0.7, 0.68],
   high = [0.72, 0.76, 0.73],
   stone = [0.54, 0.53, 0.48],
   roof = [0.43, 0.47, 0.43];
 const glass = [0.158, 0.31, 0.34],
   atrium = [0.36, 0.52, 0.52],
-  shade = [0.24, 0.28, 0.27],
-  green = [0.23, 0.38, 0.22];
+  shade = [0.24, 0.28, 0.27];
 const tint = (c, f) => c.map((x) => x * f);
-const wings = [
-  { center: [-58.6, 0], r: [48.8, 37.5], height: 37.2, atrium: true, form: 0.52 },
-  { center: [0.8, -9.7], r: [35.4, 33.5], height: 30.3, atrium: false, form: -0.29 },
-  { center: [59.6, 3.7], r: [49.7, 35.9], height: 39.8, atrium: true, form: 0.95 },
-];
-function trace(w, a, y, scale) {
-  const ab = 1 + 0.045 * Math.sin(3 * a + w.form) + 0.033 * Math.cos(2 * a - w.form);
-  const drift = Math.max(0, y - 4.4) / w.height;
-  return [
-    w.center[0] + Math.cos(a) * w.r[0] * scale * ab + drift * 1.82,
-    y,
-    w.center[1] + Math.sin(a) * w.r[1] * scale * ab - drift * 1.3,
-  ];
-}
 function plate(out, key, points, dir, color) {
   const n = normalFor(...points.slice(0, 3));
   const p = n.reduce((sum, x, i) => sum + x * dir[i], 0) >= 0 ? points : [...points].reverse();
@@ -64,99 +45,183 @@ function plate(out, key, points, dir, color) {
     );
   else quad(out, key, p, normalFor(...p.slice(0, 3)), color);
 }
-function wing(out, w, sections, floors, tier) {
-  const floorHeight = (w.height - 3.7) / floors,
-    detail = tier !== 0;
-  const flareAt = (j) => 1 + 0.012 * Math.sin(j * 0.63 + w.form);
-  for (let i = 0; i < sections; i++) {
-    const a = (i * tau) / sections,
-      b = ((i + 1) * tau) / sections,
-      m = (a + b) / 2;
-    const d = [Math.cos(m), 0, Math.sin(m)];
-    const t = (a, y, r) => trace(w, a, y, r);
-    const strips = (name, y0, y1, x0, x1, c) =>
-      plate(out, name, [t(a, y0, x0), t(b, y0, x0), t(b, y1, x1), t(a, y1, x1)], d, c);
-    strips('podium', 0, 0.52, 0.96, 0.935, stone);
-    strips('glass', 0.52, 3.7, 0.935, flareAt(0), tint(glass, 0.88));
-    for (let j = 0; j < floors; j++) {
-      const y0 = 3.7 + j * floorHeight,
-        y1 = y0 + floorHeight;
-      const flare = flareAt(j);
-      const height = detail ? 0.56 : floorHeight * 0.19;
-      strips(
-        'floorline',
-        y0,
-        y0 + height,
-        flare,
-        flare + 0.008,
-        tint(silver, 0.94 + 0.033 * (j % 4)),
-      );
-      strips(
-        'glass',
-        y0 + height,
-        y1,
-        flare + 0.008,
-        flareAt(j + 1),
-        tint(glass, 0.87 + 0.043 * ((i + j * 5) % 5)),
-      );
-    }
-    if (detail) {
-      const exterior = 1.026 + 0.005 * Math.sin(i * 0.8 + w.form);
-      const interior = 0.982;
-      const tangent = [-Math.sin(a), 0, Math.cos(a)];
+const up = [0, 1, 0];
+const lobbyTop = 6.5;
+
+function podium(out, tier) {
+  const spans = tier === 0 ? site.coarseWalls : site.walls;
+  for (const { a, b, opening } of spans) {
+    const outward = normalize([b.z - a.z, 0, a.x - b.x]);
+    if (opening) {
+      const r = (p, y) => [p.x + outward[0] * -0.52, y, p.z + outward[2] * -0.52];
       plate(
         out,
-        'fins',
-        [
-          t(a, 3.8, interior),
-          t(a, 3.8, exterior),
-          t(a, w.height - 0.1, exterior),
-          t(a, w.height - 0.1, interior),
-        ],
-        tangent,
-        high,
+        'glass',
+        [r(a, a.band - 0.58), r(b, b.band - 0.58), r(b, lobbyTop), r(a, lobbyTop)],
+        outward,
+        tint(glass, 0.55),
       );
+      plate(
+        out,
+        'podium',
+        [[a.x, lobbyTop, a.z], [b.x, lobbyTop, b.z], r(b, lobbyTop), r(a, lobbyTop)],
+        [0, -1, 0],
+        stone,
+      );
+      const center = [(a.x + b.x) / 2, (a.z + b.z) / 2];
+      if (tier > 0) {
+        const width = Math.hypot(b.x - a.x, b.z - a.z);
+        const dx = (b.x - a.x) / width,
+          dz = (b.z - a.z) / width;
+        const point = (d, y) => [
+          center[0] + dx * d - outward[0] * 0.46,
+          y,
+          center[1] + dz * d - outward[2] * 0.46,
+        ];
+        plate(
+          out,
+          'fins',
+          [
+            point(-0.037, a.band - 0.55),
+            point(0.037, b.band - 0.55),
+            point(0.037, lobbyTop),
+            point(-0.037, lobbyTop),
+          ],
+          outward,
+          high,
+        );
+      }
+      continue;
     }
-    const upper = w.height;
-    const span = w.atrium ? 0.49 : 0.28;
+    const closedFloor = (a, b) => [
+      [a.x, a.base, a.z],
+      [b.x, b.base, b.z],
+      [b.x, b.band, b.z],
+      [a.x, a.band, a.z],
+    ];
+    plate(out, 'podium', closedFloor(a, b), outward, tint(stone, 0.97));
     plate(
       out,
-      'floorline',
+      'glass',
       [
-        t(a, upper, flareAt(floors)),
-        t(b, upper, flareAt(floors)),
-        t(b, upper, 0.91),
-        t(a, upper, 0.91),
+        [a.x, a.band, a.z],
+        [b.x, b.band, b.z],
+        [b.x, lobbyTop, b.z],
+        [a.x, lobbyTop, a.z],
       ],
-      [0, 1, 0],
-      silver,
-    );
-    const grass = w.atrium && Math.sin(m) > 0.28 && Math.sin(m) < 0.87;
-    plate(
-      out,
-      grass ? 'garden' : 'roof',
-      [t(a, upper, 0.91), t(b, upper, 0.91), t(b, upper, span), t(a, upper, span)],
-      [0, 1, 0],
-      grass ? tint(green, 0.84 + 0.086 * (i % 4)) : roof,
-    );
-    const peak = [w.center[0], upper + (w.atrium ? 0.72 : 0.18), w.center[1]];
-    plate(
-      out,
-      w.atrium ? 'glass' : 'roof',
-      [peak, t(a, upper, span), t(b, upper, span)],
-      [0, 1, 0],
-      w.atrium ? tint(atrium, 0.87 + 0.088 * (i % 3)) : roof,
+      outward,
+      tint(glass, 0.76),
     );
   }
+  const stepCount = tier === 0 ? 3 : 5;
+  for (const [i, a] of site.stairs.slice(0, -1).entries()) {
+    const b = site.stairs[i + 1];
+    for (let step = 0; step < stepCount; step++) {
+      const depth = (r, j) => r.front + ((r.edge - r.front) * j) / stepCount;
+      const grade = (r, j) => r.first + ((r.landing - r.first) * j) / (stepCount - 1);
+      const p = [a.x, grade(a, step), depth(a, step)],
+        q = [b.x, grade(b, step), depth(b, step)];
+      plate(
+        out,
+        'podium',
+        [p, q, [b.x, q[1], depth(b, step + 1)], [a.x, p[1], depth(a, step + 1)]],
+        up,
+        high,
+      );
+      plate(
+        out,
+        'podium',
+        [
+          [a.x, step ? grade(a, step - 1) : a.base, p[2]],
+          [b.x, step ? grade(b, step - 1) : b.base, q[2]],
+          q,
+          p,
+        ],
+        [0, 0, 1],
+        stone,
+      );
+    }
+  }
 }
+
+function floors(out, tier) {
+  const count = [2, 5, 8][tier];
+  for (const [i, { a, b }] of site.panels.entries()) {
+    const dx = b.x - a.x,
+      dz = b.z - a.z,
+      length = Math.hypot(dx, dz);
+    const outward = [dz / length, 0, -dx / length];
+    const point = (t, y, offset = 0) => [
+      a.x + t * dx + outward[0] * offset,
+      y,
+      a.z + t * dz + outward[2] * offset,
+    ];
+    const height = (p, y) => lobbyTop + ((p.roof - lobbyTop) * y) / count;
+    const panel = (slot, l, r, lo, hi, pigment, offset = 0) => {
+      const at = (t, level, delta) =>
+        point(t, height(a, level) + (height(b, level) - height(a, level)) * t + delta, offset);
+      plate(
+        out,
+        slot,
+        [at(l, lo[0], lo[1]), at(r, lo[0], lo[1]), at(r, hi[0], hi[1]), at(l, hi[0], hi[1])],
+        outward,
+        pigment,
+      );
+    };
+    const bays = tier === 0 ? 1 : Math.max(1, Math.round(length / (tier === 1 ? 9 : 4.35)));
+    for (let floor = 0; floor < count; floor++) {
+      const band = tier === 0 ? 0.94 : 0.62;
+      panel(
+        'floorline',
+        0,
+        1,
+        [floor, 0],
+        [floor, band],
+        tint(silver, 0.92 + 0.085 * (i % 3)),
+        0.045,
+      );
+      for (let j = 0; j < bays; j++) {
+        panel(
+          'glass',
+          j / bays,
+          (j + 1) / bays,
+          [floor, band],
+          [floor + 1, 0],
+          tint(glass, 0.87 + 0.063 * ((j + i + floor) % 5)),
+        );
+      }
+    }
+    if (tier > 0 && length > 1.5)
+      for (let j = 0; j < bays; j++) {
+        const width = 0.083 / length,
+          t = (j + 0.5) / bays;
+        panel('fins', t - width, t + width, [0, 0.05], [count, -0.04], high, 0.21);
+      }
+  }
+}
+
+function roofline(out) {
+  const { vertices, indices } = site.deck;
+  for (let i = 0; i < indices.length; i += 3) {
+    plate(
+      out,
+      'roof',
+      indices.slice(i, i + 3).map((j) => vertices[j]),
+      up,
+      roof,
+    );
+  }
+  for (const { ring, center } of site.skylights)
+    for (const [i, a] of ring.entries()) {
+      const b = ring[(i + 1) % ring.length];
+      plate(out, 'glass', [center, a, b], up, tint(atrium, 0.85 + 0.07 * (i % 4)));
+    }
+}
+
 function build(out, tier) {
-  const cells = tier === 0 ? 12 : tier === 1 ? 32 : 60,
-    floors = tier === 0 ? 3 : tier === 1 ? 7 : 9;
-  for (const w of wings) wing(out, w, cells, floors, tier);
-  box(out, 'podium', [-79, 0, 12], [78, 0.47, 35], stone);
-  box(out, 'glass', [-33, 0.47, 17], [37, 6.28, 34], glass);
-  box(out, 'floorline', [-35, 6.28, 16.5], [38, 6.84, 36.1], silver);
-  box(out, 'fins', [-28, 3.3, 34.2], [31, 3.45, 34.42], shade);
+  podium(out, tier);
+  floors(out, tier);
+  roofline(out);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

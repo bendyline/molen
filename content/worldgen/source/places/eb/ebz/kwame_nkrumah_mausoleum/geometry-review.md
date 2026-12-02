@@ -1,16 +1,16 @@
 # Kwame Nkrumah Mausoleum geometry review
 
-Reviewed December 1, 2026. Inspected seven offline views. Four tapering marble fins, clear arch, black star and paired reflective basins read in the frontage and oblique views. Pools and the porosity of the upper body are approximated, and no statue or detached building is included. The named mausoleum and High Street direction are documented. Exact directed axis, native water and grade, and browser captures remain pending.
+The four marble blades and black star stand on the dry island within the exact mausoleum footprint. The front faces the High Street reflecting-pool axis. The existing footbridge approaches, water and museum-side building retain their separate map features.
+
+The slab, marble courses and arch proportions use a medium-fi exterior approximation. World Explorer supplies the footbridge decks and parapets from the retained map routes.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 692 |
-| District | 1,832 |
-| Street | 2,768 |
-| Closeup | 2,888 |
+| skyline | 642 |
+| district | 1662 |
+| street | 2430 |
+| closeup | 2502 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+Source sha256:32fc96f715bd742d4fbbfac0a3ecfd70fa8b4cae030a03b888c2d8763817e660. Runtime sha256:5915ab332626056b88bee9594b0f15f64144373c7c1e7104f18d5cde828978b1.
 
-The mapped mausoleum building anchors the draft. Government renovation plans and operator identify the pool approach on the High Street side. The ceremonial centerline azimuth and grade require further checks. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:f65ad98d5341a0873a72e4b794a7c54b31f409b4b45ad9b4a01abece7ef93af1`.
+[Native geographic placement review](native-placement-review.json)

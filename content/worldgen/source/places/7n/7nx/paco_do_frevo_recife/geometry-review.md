@@ -1,11 +1,16 @@
 # Paço do Frevo exterior review
 
-The ivory corner elevation, repeated vertical windows, continuous belt courses and modeled parapet survive at the four detail levels. Temporary event banners are excluded. The four visible tiers are tied to the municipality’s floor-count record.
+Paço do Frevo follows its independent mapped corner shell and keeps the joined historic parcel visible. The main facade faces the documented public square approach. The limestone entry ramp meets the drawn sidewalk, with the main facade, pavement and neighboring roof edges visible in ordinary World Explorer.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The exterior window moldings, colors, parapet and compact entrance ramp are approximate. The retained z15 viewer uses interpolated z13 elevation. The scope covers the historic museum shell and its short entry approach.
 
-Source hash sha256:1ee295a45639687e49fa2a0bbba056511e0ed404eb4104124cece892b7a35bf3
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 382 |
+| district | 964 |
+| street | 1255 |
+| closeup | 1255 |
 
-Staged runtime hash sha256:360fd2177c3d6fd9e373d7a38a13072f2152049b676f49a22afc357dbcfb749d
+Source sha256:0974c7ad662ef4f2cb752b951cf8e8b900ec8fe6fbe20df230fec8448632efe8. Runtime sha256:9f61499106f08a04d04cfbee605dff4b28eeb88f674a5d25773761f1a4e4f0d9.
 
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+[Native geographic placement review](native-placement-review.json)

@@ -1,0 +1,243 @@
+{
+  "id": "hamburg_planetarium",
+  "assetId": "molen.worldgen.structure.hamburg_planetarium",
+  "title": "Hamburg Planetarium",
+  "category": "planetarium",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.00897005200386,
+    "latitude": 53.59731781353067
+  },
+  "visualBrief": "Monumental red-brick water tower with park-facing twin stairs, a columned rotunda, viewing terrace and low domed tank roof.",
+  "size": [
+    49.15755081176758,
+    65.94000005722046,
+    42.79968070983887
+  ],
+  "actualBounds": {
+    "min": [
+      -24.447589874267578,
+      -1.440000057220459,
+      -25.768590927124023
+    ],
+    "max": [
+      24.7099609375,
+      64.5,
+      17.031089782714844
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the mapped front stair axes toward the park",
+    "origin": "Center of the retained upper drum envelope at sea-level datum 28.95 m"
+  },
+  "sourceFacts": [
+    "The industrial heritage inventory gives 64.5 m overall and a 23 m former water tank. The city gives a 42 m viewing terrace. The 70 m figure on the English visitor page is a broad descriptive figure and does not control the model.",
+    "The planetarium occupies the west end of the Stadtpark axis. Original built form is attributed to Oscar Menzel. The 2017 renovation added park-level entrance access in the existing lower plinth.",
+    "Retained W316456276 and its component polygons support the plinth, rotunda, shaft and upper circular envelope. Two mapped stairs set the signed approach heading."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://metropolregion.hamburg.de/natur-und-kultur-erleben/industriekultur-am-wasser/wassertechnik/wasserturm-stadtpark-hh-11190",
+    "https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/themen/hamburgs-gruen/parkanlagen/planetarium-276592",
+    "https://www.hamburg.com/visitors/sights/architecture/planetarium-19402",
+    "https://www.planetarium-hamburg.com/de/ueber-uns/planetarium-hamburg/geschichte",
+    "https://www.akademie-der-kuenste.de/wp-content/uploads/2021/05/weiterbauen13-1.pdf#page=4",
+    "https://www.openstreetmap.org/way/316456276",
+    "https://whc.unesco.org/en/list/1467/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      10.00897005200386,
+      53.59731781353067
+    ],
+    "heading": 1.1773456886457014,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/316456276",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Park-facing stairs establish the east-southeast entrance axis. The exact W316456276 tower mask preserves external Stadtpark paths and independent park structures."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Copper roof tone, narrow upper windows, masonry ornament, railings and 2017 glazed doors are exterior interpretations. Interiors and independent park landscape structures are outside scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-end",
+      "position": [
+        49,
+        44,
+        94
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rotunda",
+      "position": [
+        -40,
+        19,
+        79
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rear",
+      "position": [
+        54,
+        43,
+        -87
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u1x/hamburg_planetarium/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.85
+      },
+      "apron": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.91
+      },
+      "cap": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.76
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#596260",
+        "name": "Recessed tinted glazing",
+        "roughness": 0.68
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.85
+          },
+          "apron": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.91
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.76
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#596260",
+            "name": "Recessed tinted glazing",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.85
+          },
+          "apron": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.91
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.76
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#596260",
+            "name": "Recessed tinted glazing",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3680,
+    "vertices": 7674,
+    "materials": 5,
+    "bytes": 323668,
+    "sha256": "sha256:8c171050c280433a93eb1406ed9ea13f97603ecde631f703092c0d08e045ecd5"
+  }
+}

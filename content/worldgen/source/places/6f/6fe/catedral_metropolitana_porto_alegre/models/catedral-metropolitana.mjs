@@ -6,6 +6,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import site from './site-grade.json' with { type: 'json' };
 
 const controls = {
   419053911: {
@@ -636,6 +637,85 @@ function mass(out, id, y0, y1, slot, tint, level) {
     t(out, slot, normalFor(...face)[1] > 0 ? face : face.reverse(), tint);
   }
 }
+function foundation(out, level) {
+  const profile = level === 'skyline' ? site.skylineFoundation : site.foundation;
+  const upper = ([x, z]) => [x, site.foundationTop, z];
+  const lower = ([x, z, y]) => [x, y, z];
+  for (const [index, point] of profile.entries()) {
+    const next = profile[(index + 1) % profile.length];
+    q(out, 'base', [lower(next), lower(point), upper(point), upper(next)], base);
+  }
+  const plan = loop('419053911', level);
+  const triangles = earcut(plan.flat());
+  for (let i = 0; i < triangles.length; i += 3) {
+    const face = triangles.slice(i, i + 3).map((index) => upper(plan[index]));
+    t(out, 'base', normalFor(...face)[1] > 0 ? face : face.reverse(), base);
+  }
+}
+
+function approach(out, level) {
+  const { x, innerZ, landingEndZ, toeZ, landingY, toeY, treads } = site.stairs;
+  const xs = level === 'skyline' ? [0, 3, 6] : [0, 1, 2, 3, 4, 5, 6];
+  const count = level === 'skyline' ? 3 : treads;
+  const point = (index, tier, z) => [
+    x[index],
+    toeY[index] + ((landingY - toeY[index]) * tier) / count,
+    z,
+  ];
+  const walk = (a, b, tier, front, back) => {
+    q(
+      out,
+      'trim',
+      [point(a, tier, front), point(b, tier, front), point(b, tier, back), point(a, tier, back)],
+      tan,
+    );
+  };
+  const returnPoint = (index, tier, z) => {
+    const vertex = point(index, tier, z);
+    return [vertex[0], Math.min(toeY[index], vertex[1]) - 0.2, z];
+  };
+  for (let i = 1; i <= count; i++) {
+    const front = toeZ + ((landingEndZ - toeZ) * (i - 1)) / count;
+    const back = toeZ + ((landingEndZ - toeZ) * i) / count;
+    for (let j = 1; j < xs.length; j++) {
+      const a = xs[j - 1],
+        b = xs[j];
+      q(
+        out,
+        'base',
+        [point(a, i - 1, front), point(b, i - 1, front), point(b, i, front), point(a, i, front)],
+        base,
+      );
+      walk(a, b, i, front, back);
+    }
+    const left = xs[0],
+      right = xs.at(-1);
+    q(
+      out,
+      'base',
+      [
+        returnPoint(left, i, back),
+        returnPoint(left, i, front),
+        point(left, i, front),
+        point(left, i, back),
+      ],
+      base,
+    );
+    q(
+      out,
+      'base',
+      [
+        returnPoint(right, i, front),
+        returnPoint(right, i, back),
+        point(right, i, back),
+        point(right, i, front),
+      ],
+      base,
+    );
+  }
+  for (let i = 1; i < xs.length; i++) walk(xs[i - 1], xs[i], count, landingEndZ, innerZ);
+}
+
 function frame(cx, cz, y, x, z = x) {
   return [
     [cx - x, y, cz - z],
@@ -754,7 +834,7 @@ function entrance(out, level) {
 }
 function dome(out, level) {
   mass(out, '419053907', 25, 42, 'trim', walls, level);
-  const n = level === 'master' ? 48 : level === 'district' ? 28 : 12;
+  const n = { master: 48, street: 36, district: 28, skyline: 12 }[level];
   const yv = [
     [42, 10.74],
     [45, 10.38],
@@ -769,7 +849,7 @@ function dome(out, level) {
     yv.map(([y, r]) => radialRing(y, r, r, n)),
     copper,
   );
-  const ribsCount = level === 'master' ? 18 : level === 'district' ? 10 : 4;
+  const ribsCount = { master: 18, street: 14, district: 10, skyline: 4 }[level];
   for (let i = 0; i < ribsCount; i++) {
     const angle = (2 * Math.PI * i) / ribsCount;
     const p = ([y, r], d) => [
@@ -790,7 +870,8 @@ function dome(out, level) {
   slab(out, 'roof', [x - 0.46, 64.34, z - 0.08], [x + 0.46, 64.49, z + 0.08], ribs);
 }
 function build(out, level) {
-  mass(out, '419053911', 0, 2, 'base', base, level);
+  foundation(out, level);
+  approach(out, level);
   mass(out, '419053909', 2, 14, 'wall', walls, level);
   mass(out, '419053899', 14, 25, 'wall', walls, level);
   roof(out, '430123304', 24.6, 30, 'tile', terracotta, level);
@@ -803,5 +884,6 @@ function build(out, level) {
   entrance(out, level);
 }
 export const buildMaster = (out) => build(out, 'master');
+export const buildStreet = (out) => build(out, 'street');
 export const buildDistrict = (out) => build(out, 'district');
 export const buildSkyline = (out) => build(out, 'skyline');

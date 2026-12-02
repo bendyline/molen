@@ -6,6 +6,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'stucco', roughness: 0.87 },
@@ -142,67 +143,110 @@ function clocks(out, detail, z) {
     }
 }
 function mainEntry(out, detail) {
-  box(out, 'wall', [-6.35, 0.7, 6.5], [6.35, 20.21, 13.66], warm);
+  box(out, 'wall', [-6.35, 0.7, 7.05], [6.35, 20.21, 13.66], warm);
   box(out, 'wall', [-6.36, 0.39, 13.62], [-2.84, 8.83, 16.4], pale);
   box(out, 'wall', [2.84, 0.39, 13.62], [6.36, 8.83, 16.4], pale);
   box(out, 'wall', [-6.35, 6.73, 13.62], [6.35, 20.85, 16.4], warm);
-  box(out, 'trim', [-6.65, 20.47, 6.18], [6.65, 21.18, 16.77], pale);
+  box(out, 'trim', [-6.65, 20.47, 7.01], [6.65, 21.18, 16.77], pale);
   aperture(out, 0, 16.52, 0.71, 5.63, 6.2, detail, true);
   aperture(out, 0, 16.42, 9.05, 2.36, 4.13, detail);
   box(out, 'trim', [-6.61, 7.02, 16.27], [6.61, 7.31, 16.63], stone);
-  box(out, 'trim', [-5.36, 0.06, 16.32], [5.36, 0.45, 18.22], stone);
+  box(out, 'trim', [-5.36, site.entryApronBottom, 16.32], [5.36, site.entryTread, 20], stone);
+  box(out, 'trim', [-5.01, site.entryTread, 16.32], [5.01, 0.17, 18.85], pale);
+  box(out, 'trim', [-4.81, 0.17, 16.32], [4.81, 0.45, 18.03], stone);
   box(out, 'trim', [-4.48, 0.44, 16.3], [4.48, 0.72, 17.42], pale);
-  hip(out, 0, 11.48, 21.18, 6.8, 5.71, 3.49, red);
+  hip(out, 0, 11.82, 21.18, 6.8, 4.77, 3.49, red);
   loft(
     out,
     'metal',
-    [radialRing(24.45, 0.29, 0.29, 6, [0, 11.48]), radialRing(25.8, 0.055, 0.055, 6, [0, 11.48])],
+    [radialRing(24.45, 0.29, 0.29, 6, [0, 11.82]), radialRing(25.8, 0.055, 0.055, 6, [0, 11.82])],
     dark,
   );
   clocks(out, detail, 16.45);
 }
-function wings(out, detail) {
-  for (const sign of [-1, 1]) {
-    const x = sign * 20.5;
-    box(out, 'wall', [x - 15.3, -0.34, -13.3], [x + 15.3, 9.42, 10.68], warm);
-    box(out, 'trim', [x - 15.7, 9.18, -13.7], [x + 15.7, 9.54, 11.04], pale);
-    hip(out, x, -1.4, 9.52, 15.98, 12.6, 4.17, roof);
-    const center = sign * 42;
-    box(out, 'wall', [center - 7.4, -0.32, -20.1], [center + 7.4, 6.96, 7.82], warm);
-    hip(out, center, -6.14, 6.92, 8.15, 14.7, 3.38, red);
-    box(out, 'trim', [x - 15.4, 0, 9.91], [x + 15.4, 0.53, 11.46], stone);
-    const repeat = [4, 6, 8, 8][detail];
-    for (let i = 0; i < repeat; i++) {
-      const b = x - 13.52 + (27.04 * i) / (repeat - 1);
-      aperture(out, b, 10.7, 0.75, 2.05, 4.06, detail);
-      box(out, 'glass', [b - 1.06, 6.19, 10.675], [b + 1.06, 8.54, 10.764], glass);
-      if (detail > 1) {
-        box(out, 'trim', [b - 1.27, 5.96, 10.65], [b + 1.27, 6.15, 10.83], pale);
-        box(out, 'metal', [b - 0.045, 6.17, 10.76], [b + 0.045, 8.54, 10.803], dark);
-      }
-    }
-    if (detail) {
-      const endX = center + sign * 7.4;
-      for (let i = 0; i < 6; i++) {
-        const z = -17.76 + i * 4.15;
-        box(out, 'glass', [endX - 0.08, 1.0, z - 1.15], [endX + 0.08, 5.28, z + 1.15], shade);
-      }
-    }
+const eaveHeight = 8.35;
+const glazedBay = (out, point, normal, first, last, low, high, detail, darkGlass) => {
+  const panel = (slot, a, b, lo, hi, lift, color) =>
+    quad(
+      out,
+      slot,
+      [point(a, lo, lift), point(b, lo, lift), point(b, hi, lift), point(a, hi, lift)],
+      normal,
+      color,
+    );
+  panel('glass', first, last, low, high, 0.022, darkGlass ? shade : glass);
+  if (detail > 1) {
+    const center = (first + last) / 2;
+    panel('trim', first - 0.12, last + 0.12, low - 0.13, low, 0.06, stone);
+    panel('metal', center - 0.055, center + 0.055, low, high, 0.042, dark);
   }
-  box(out, 'wall', [-12, -0.32, -15.21], [12, 10.85, 6.82], warm);
-  hip(out, 0, -4.29, 10.82, 12.4, 11.5, 4.75, red);
-  if (detail) {
-    for (let ix = -5; ix <= 5; ix++) {
-      if (Math.abs(ix) < 3) {
-        box(out, 'glass', [ix * 4 - 0.8, 2.2, -15.24], [ix * 4 + 0.8, 7.71, -15.17], shade);
-      } else {
-        box(out, 'glass', [ix * 4 - 0.8, 2.2, -13.35], [ix * 4 + 0.8, 7.71, -13.24], shade);
-      }
-    }
+};
+
+function roofRanges(out) {
+  const { vertices, indices } = site.roofDeck;
+  for (let i = 0; i < indices.length; i += 3) {
+    const points = indices.slice(i, i + 3).map((index) => {
+      const [x, z] = vertices[index];
+      return [x, eaveHeight, z];
+    });
+    out.addTriangle(
+      'roof',
+      'palette:#ffffff',
+      points,
+      [0, 1, 0],
+      points.map(([x, , z]) => [x, z]),
+      red,
+    );
+  }
+  for (const [x0, x1, z0, z1, rise] of site.roofs) {
+    hip(
+      out,
+      (x0 + x1) / 2,
+      (z0 + z1) / 2,
+      eaveHeight + 0.02,
+      (x1 - x0) / 2,
+      (z1 - z0) / 2,
+      rise,
+      roof,
+    );
   }
 }
+
+function facade(out, a, b, inner, portal, detail) {
+  const x = b[0] - a[0],
+    z = b[1] - a[1],
+    length = Math.hypot(x, z);
+  if (length < 4.25) return;
+  const normal = [z / length, 0, -x / length];
+  const point = (t, y, lift) => [
+    a[0] + x * t + normal[0] * lift,
+    y,
+    a[1] + z * t + normal[2] * lift,
+  ];
+  const count = Math.max(1, Math.floor(length / [7.8, 5.2, 4.1, 3.8][detail]));
+  const width = [0.24, 0.28, 0.31, 0.31][detail] / count;
+  for (let i = 0; i < count; i++) {
+    const at = (i + 0.5) / count;
+    if (portal && Math.abs(point(at, 0, 0)[0]) < 7.1) continue;
+    glazedBay(out, point, normal, at - width, at + width, 4.82, 7.16, detail, !inner);
+    if (detail > 0) glazedBay(out, point, normal, at - width, at + width, 1.12, 3.6, detail, inner);
+  }
+}
+
 function library(out, detail) {
-  wings(out, detail);
+  roofRanges(out);
+  const spans = detail ? site.walls : site.coarseWalls;
+  for (const { a, b, portal } of spans) {
+    const dx = b[0] - a[0],
+      dz = b[2] - a[2],
+      length = Math.hypot(dx, dz);
+    const normal = [dz / length, 0, -dx / length];
+    const edge = ([x, , z], y) => [x, y, z];
+    const aBase = portal ? edge(a, 6.42) : a;
+    const bBase = portal ? edge(b, 6.42) : b;
+    quad(out, 'wall', [aBase, bBase, edge(b, eaveHeight), edge(a, eaveHeight)], normal, warm);
+  }
+  for (const { a, b, inner, portal } of site.edges) facade(out, a, b, inner, portal, detail);
   mainEntry(out, detail);
 }
 export const buildSkyline = (out) => library(out, 0);

@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alte_pinakothek_munich",
+  "kind": "static-structure",
+  "title": "Alte Pinakothek",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/exterior-fit.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alte_pinakothek_munich",
+        "output": "assets/places/u2/u28/alte_pinakothek_munich/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d47ad9dedec966d80b99604db14a923bd79f716f98361e5a3d16a53f453b29e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

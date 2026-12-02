@@ -1,8 +1,8 @@
 # Circus Circus and Adventuredome
 
 - Broad faceted pink Adventuredome
-- Striped casino big top
-- Pale linear hotel wings
+- Broad tapered west shell and smaller tapered east shell
+- Rose glazing with low deck band and structural ribs
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

@@ -9,22 +9,22 @@
     "longitude": -115.1708289,
     "latitude": 36.1065322
   },
-  "visualBrief": "Three connected tan hotel volumes · Rounded stacked balcony bays · Shallow flat terrace roofs and covered entry",
+  "visualBrief": "Three connected tan hotel volumes · Rounded stacked balcony bays · Flat deck and stepped mechanical crowns",
   "size": [
-    89.80000305175781,
-    68.5,
-    83.4000015258789
+    64.15399932861328,
+    68.92899751663208,
+    86.83100128173828
   ],
   "actualBounds": {
     "min": [
-      -44.900001525878906,
-      0,
-      -44.400001525878906
+      -31.069000244140625,
+      -1.86899995803833,
+      -41.6510009765625
     ],
     "max": [
-      44.900001525878906,
-      68.5,
-      39
+      33.084999084472656,
+      67.05999755859375,
+      45.18000030517578
     ]
   },
   "nativeAxes": {
@@ -60,7 +60,10 @@
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
     "https://www.hiltongrandvacations.com/en/resorts-and-destinations/las-vegas",
     "https://skyscraperpage.com/b1536/las-vegas/polo-towers",
-    "https://www.coordinatesfinder.com/coordinates/4759-polo-towers-by-diamond-resorts"
+    "https://www.coordinatesfinder.com/coordinates/4759-polo-towers-by-diamond-resorts",
+    "https://www.openstreetmap.org/way/27897911",
+    "https://www.hilton.com/en/hotels/lasptgv-hilton-vacation-club-polo-towers-las-vegas/gallery/",
+    "https://www.hilton.com/en/hotels/lasptgv-hilton-vacation-club-polo-towers-las-vegas/"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -70,31 +73,42 @@
     ],
     "heading": -1.5707963267948966,
     "groundModelY": 0,
+    "mappedFootprint": "Named retained H-shaped hotel W27897911, independently mapped from neighboring retail, garage and roads.",
+    "terrainElevation": 646.3,
+    "terrainBasis": "Standard World Explorer grade from retained original effective zoom-14 elevation.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/9q/9qq/polo_towers/models/skyline.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6
+    "errorMeters": 6,
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 1.5,
+        "prune": true
+      }
+    }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Rounded balcony profiles, terrace layout and mechanical crown placements approximate the exterior. The main deck and elevator penthouse use published height dimensions."
   ],
   "qaCameras": [
     {
       "name": "boulevard",
       "position": [
-        13.470000457763671,
+        10.631099319458007,
         3,
-        71
+        77.18000030517578
       ],
       "lookAt": [
-        0,
+        1.0079994201660156,
         22,
-        -2.700000762939453
+        1.7644996643066406
       ],
       "fov": 52
     }
@@ -103,10 +117,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2028,
-    "vertices": 3984,
+    "triangles": 6640,
+    "vertices": 13260,
     "materials": 5,
-    "bytes": 170940,
-    "sha256": "sha256:fe0a76892d6a65f4d8761620a50fb37849ba16feada555ac34c6a5a12721bc32"
+    "bytes": 560272,
+    "sha256": "sha256:287fc773af2145a07ecb229639286c3a0e06ee5edd59d1853570ac93eb6ce3b6"
   }
 }

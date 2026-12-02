@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_bell_tower_perth",
+  "kind": "static-structure",
+  "title": "The Bell Tower, Perth",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_bell_tower_perth",
+        "output": "assets/places/qd/qd6/the_bell_tower_perth/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17b43e7614c6283564c66ec04471221e88df0ef044f96428a4c295cf61f6e8ba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

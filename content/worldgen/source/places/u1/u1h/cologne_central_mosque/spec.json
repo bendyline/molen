@@ -1,0 +1,233 @@
+{
+  "id": "cologne_central_mosque",
+  "assetId": "molen.worldgen.structure.cologne_central_mosque",
+  "title": "Cologne Central Mosque",
+  "category": "mosque",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.9283,
+    "latitude": 50.94573
+  },
+  "sourceFacts": {
+    "opened": 2017,
+    "concretePetals": 6,
+    "operatorGlazedCrownMeters": 36.5,
+    "structuralShellMeters": 34.5,
+    "maxAdministrativeWingMeters": 17.4,
+    "plazaModelY": 5.83,
+    "publishedMinaretsMeters": 55,
+    "towerWays": [
+      341634317,
+      365824268
+    ],
+    "modelTopMeters": 55,
+    "baseMinMeters": -1.318,
+    "buildingWay": 151467218
+  },
+  "visualBrief": "Pale curved concrete petals with blue-gray glazed seams, two pencil-thin minarets, an elevated public courtyard and protective wings with oak mullions.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points along the Fuchsstraße frontage toward the Venloer Straße public approach.",
+    "origin": "Retained reference in the cultural centre."
+  },
+  "geometrySource": "Original medium-fi architectural mesh based on both published design geometry and exact retained native map coverage.",
+  "referencePages": [
+    "https://www.zentralmoschee-koeln.de/wp-content/uploads/2017/04/Ausstellungsbroschuere_zur_Innenraumgestaltung.pdf#page=1",
+    "https://boehmarchitektur.de/projekt/zentralmoschee-koeln",
+    "https://www.kevee.com/projekt/zentralmoschee/",
+    "https://eumiesawards.com/heritageobject/islamic-cultural-centre-cologne/",
+    "https://www.nuhabau.de/bauprojekte/moschee-koeln/",
+    "https://www.ifkom.de/kln/aktuelles/detailseite-aktuelles/02032024-moschee-in-koeln",
+    "https://www.openstreetmap.org/way/151467218",
+    "https://whc.unesco.org/en/list/0292/maps/",
+    "https://whc.unesco.org/en/list/1631/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      6.9283,
+      50.94573
+    ],
+    "heading": -0.46365,
+    "elevation": 51.946143841632875,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/151467218",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u1h/cologne_central_mosque/models/cologne-mosque.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.23,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.91
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "paved": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "oak": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.87
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.06,
+            "roughness": 0.73
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.47
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.91
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "paved": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "oak": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.87
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.06,
+            "roughness": 0.73
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.47
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original medium-fi exterior of the named cultural centre, entry stairs, six concrete shells, glazed dome and both minarets.",
+    "The original exterior roof and façade details are visually approximated. The two public stair runs meet the regional retained terrain and the common architectural podium."
+  ],
+  "qaCameras": [
+    {
+      "name": "domes-and-venloer",
+      "position": [
+        65,
+        23,
+        105
+      ],
+      "lookAt": [
+        5,
+        21,
+        7
+      ],
+      "fov": 45
+    },
+    {
+      "name": "courtyard-and-wing",
+      "position": [
+        -83,
+        58,
+        -79
+      ],
+      "lookAt": [
+        0,
+        18,
+        6
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    65.10456657409668,
+    56.317999958992004,
+    83.70011138916016
+  ],
+  "actualBounds": {
+    "min": [
+      -27.614999771118164,
+      -1.3179999589920044,
+      -37.81407165527344
+    ],
+    "max": [
+      37.489566802978516,
+      55,
+      45.88603973388672
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 21823,
+    "vertices": 43659,
+    "materials": 6,
+    "bytes": 1837364,
+    "sha256": "sha256:57ef3b644f7108a81f6c84bf66157ce8ba386441cd16ef9c41a62463978313a7"
+  }
+}

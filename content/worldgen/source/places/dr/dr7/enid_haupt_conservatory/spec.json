@@ -21,7 +21,9 @@
     "mainHouseDiameterFeet": 100,
     "mainHouseHeightFeet": 90,
     "totalSpanFeet": 512,
-    "publishedPalmHouseMainBays": 20
+    "publishedPalmHouseMainBays": 20,
+    "baseMinMeters": -1.87,
+    "modelTopMeters": 27.43
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
@@ -32,19 +34,21 @@
     "https://www.nybg.org/join-support/donate-today/",
     "https://mapcarta.com/W284835739",
     "https://en.wikipedia.org/wiki/Enid_A._Haupt_Conservatory",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://whc.unesco.org/en/statesparties/us/",
+    "https://www.nybg.org/content/uploads/2026/06/2025-NYBG-Accessibility-Guide-ADA.pdf#page=2"
   ],
   "geographicProposal": {
-    "status": "draft",
     "anchor": [
-      -73.88194,
-      40.86389
+      -73.88193677897618,
+      40.86393541752364
     ],
-    "heading": 0.79,
+    "heading": 2.133,
+    "elevation": 31.63155464567069,
+    "datum": "sea-level",
+    "status": "draft",
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W284835739",
-    "sourceDocument": "site-reference.json",
-    "note": "The draft Palm House anchor uses the published conservatory coordinate within the named greenhouse location. Site plans and the southeast oblique restoration photograph inform the approximate front bearing. The 11 individual greenhouse outlines and ground level remain to be checked against standard map data."
+    "source": "https://www.openstreetmap.org/way/284835739",
+    "sourceDocument": "site-reference.json"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,6 +59,37 @@
       "district": {
         "export": "buildDistrict",
         "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.56,
+            "metallic": 0.12
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.14,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.72
+            ]
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
         "surfaces": {
           "stone": {
             "graph": "concrete_plain",
@@ -93,80 +128,52 @@
   ],
   "qaCameras": [
     {
-      "name": "formal-lawn",
+      "name": "lawn",
       "position": [
-        62,
-        62,
-        116
+        30,
+        20,
+        113
       ],
       "lookAt": [
         0,
-        7,
-        -12
-      ],
-      "fov": 48
-    },
-    {
-      "name": "c-shaped-plan",
-      "position": [
-        39,
-        198,
-        24
-      ],
-      "lookAt": [
-        0,
-        7,
-        -21
+        8,
+        -8
       ],
       "fov": 52
     },
     {
-      "name": "palm-dome-porch",
+      "name": "pools",
       "position": [
-        32,
-        7,
-        56
+        -65,
+        45,
+        -112
       ],
       "lookAt": [
         0,
-        12,
-        0
+        8,
+        -12
       ],
-      "fov": 55
-    },
-    {
-      "name": "within-the-court",
-      "position": [
-        28,
-        10,
-        -54
-      ],
-      "lookAt": [
-        10,
-        9,
-        -9
-      ],
-      "fov": 74
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    153.0399932861328,
-    27.43000030517578,
-    75.67999839782715
+    164.63199615478516,
+    29.300000309944153,
+    69.57993507385254
   ],
   "actualBounds": {
     "min": [
-      -76.5199966430664,
-      0,
-      -56.5099983215332
+      -79.39299774169922,
+      -1.8700000047683716,
+      -53.20993423461914
     ],
     "max": [
-      76.5199966430664,
+      85.23899841308594,
       27.43000030517578,
-      19.170000076293945
+      16.3700008392334
     ]
   },
   "sharedSurfaces": [
@@ -182,10 +189,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7628,
-    "vertices": 15172,
+    "triangles": 10625,
+    "vertices": 23263,
     "materials": 3,
-    "bytes": 640072,
-    "sha256": "sha256:f96eeb55074945e425174ee5e3f69bdf0626d8a0f209525549ec6a612bdf739c"
+    "bytes": 967332,
+    "sha256": "sha256:a67702d16889ba6497d168066626b467d5695eb485731141167f88e72d5cbae5"
   }
 }

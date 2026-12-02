@@ -1,0 +1,231 @@
+{
+  "id": "handan_grand_theatre",
+  "assetId": "molen.worldgen.structure.handan_grand_theatre",
+  "title": "Handan Grand Theatre",
+  "category": "theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.51844543218613,
+    "latitude": 36.60980934138033
+  },
+  "visualBrief": "An elongated independently mapped silver oval rises above a warm gray stone terrace. Radial seams articulate the rounded metal shell over a recessed curved glazed foyer. Broad southern steps connect the theatre to the public forecourt.",
+  "size": [
+    126,
+    46.5,
+    154.85127639770508
+  ],
+  "actualBounds": {
+    "min": [
+      -63,
+      -2,
+      -61.38187789916992
+    ],
+    "max": [
+      63,
+      44.5,
+      93.46939849853516
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X east, +Z south toward the documented Renmin East Road forecourt.",
+    "origin": "Named theatre anchor at the approximate southern plaza datum."
+  },
+  "sourceFacts": [
+    "The independent performance volume reads as jade above a substantial plinth.",
+    "Wind engineering and contractor reports put the main shell at approximately 44–45 metres with radial framing.",
+    "The public approach faces Renmin East Road. The library, museum and reflecting pool remain independently mapped."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.dfyanyi.com/dfyyjt/hddjy/dfyx.shtml",
+    "https://www.windeng.org/object_detail.asp?id=2",
+    "https://www.bucg.com/xwxx/qydt/20111020/1823-m.shtml",
+    "https://commons.wikimedia.org/wiki/File:%E9%82%AF%E9%83%B8%E5%A4%A7%E5%89%A7%E9%99%A2_1.jpg",
+    "https://www.c-e-a.org.cn/Public/uploads/2025-05-27/1748316214612372043.pdf",
+    "https://www.openstreetmap.org/way/1337305947"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.51844543218613,
+      36.60980934138033
+    ],
+    "heading": 0,
+    "groundModelY": 0.18,
+    "source": "https://www.openstreetmap.org/way/1337305947",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The central aluminium auditorium sits on the raised southern terrace aligned to the named theatre and the Renmin East Road forecourt. Museum, library and western water are independent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Shell and foyer panel details, platform interpolation and west and east connections are medium-fi approximations.",
+    "The retained elevation under the terrain and paving interpolates its parent grid. The lower terrace treads fit 168 rendered ground controls."
+  ],
+  "qaCameras": [
+    {
+      "name": "South terrace",
+      "position": [
+        -90,
+        48,
+        174
+      ],
+      "lookAt": [
+        0,
+        15,
+        9
+      ],
+      "fov": 43
+    },
+    {
+      "name": "North shell",
+      "position": [
+        102,
+        66,
+        -147
+      ],
+      "lookAt": [
+        0,
+        15,
+        -9
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/ww9/handan_grand_theatre/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.68
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.79
+      },
+      "glazing": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.68
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.98
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.68
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.68
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7470,
+    "vertices": 15126,
+    "materials": 5,
+    "bytes": 637492,
+    "sha256": "sha256:03daf984778ce1c68900667ee08115ad05297fd2b21014e44a54a72bb08f2b66"
+  }
+}

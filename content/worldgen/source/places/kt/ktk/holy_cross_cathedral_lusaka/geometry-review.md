@@ -1,16 +1,16 @@
 # Cathedral of the Holy Cross geometry review
 
-Reviewed December 1, 2026. Inspected the roof pitch and copper seams, cylindrical entrance tower, tall pale piers and colored clerestory in the neutral geometry sheet and the front and rear shared-material WebGL views. The continuous roof and exterior walls close in all four tiers.
+The paired retained nave walls fix the west-facing axis, with the original copper roof, ribbed glazing and cylindrical tower retained. The exact W1422882767 cutout contains the fitted nave, portal and low attached rear wings. The closest mapped service lane clears the outline by 26.85 m and Independence Avenue by 48.81 m. The 18 perimeter controls lie 1.22–4.48 m below ordinary displayed terrain. The top of the entrance stair is 0.84 m above that grade.
+
+The red brick and copper exterior, annex elevations and concrete entrance steps are approximate medium-fi shapes based on the retained footprint and exterior references. Elevation retains its native effective zoom-13 resolution across Cathedral Hill.
+
+All four runtime levels preserve the steep copper nave, coloured facade glazing, cylindrical brick tower, sheltered west entrance and low rear wings. Two shared-material views verified the brick, ribbed copper, painted frames and concrete surfaces. Every encoded triangle projects within the named cathedral envelope.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 760 |
-| District | 1,864 |
-| Street | 3,000 |
-| Closeup | 3,368 |
+| skyline | 988 |
+| district | 2220 |
+| street | 3356 |
+| closeup | 3724 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-Named building way anchors the draft. Heading approximates the reversed 76.4 degree west-approach photo ray. Exact roof and threshold grade, signed placement fit and neighboring overlaps need native review. Native map footprints, elevation and overlap review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:fad0612ff743703f0fd4ef19b5233db2abde0afd61747895c661ca326e6cae81`.
+Source sha256:d0d0ff5add192145e62f4cd404ad532c64321c9eba4bd8ffa4c241d2db396c91. Runtime sha256:24a07942cfb2ef5a470153aa5ce211b90dfcdaeb23f9f7732e75ed6f40b3571c.

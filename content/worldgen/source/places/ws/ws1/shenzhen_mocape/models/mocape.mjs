@@ -98,22 +98,40 @@ function raisedApproach(out, detail) {
   abox(out, 'deck', [-67, 0, -52], [67, 7.6, 22], plinth);
   abox(out, 'deck', [-66, 0, 22], [-20, 7.6, 53], plinth);
   abox(out, 'deck', [23, 0, 22], [64, 7.6, 47], plinth);
-  abox(out, 'deck', [-24, 7.2, 5], [24, 10, 44], plinth);
-  const count = detail === 'closeup' || detail === 'street' ? 30 : 7;
+  // The basement and stair stringers reach the retained local depression. Keep the
+  // upper civic deck at +10 m and bring the lower riser to the south approach grade.
+  const toe = -2.8;
+  const footing = -15.5;
+  abox(out, 'deck', [-24, footing, 5], [24, 10, 44], plinth);
+  abox(out, 'deck', [-17, footing, 44], [18, toe, 84], plinth);
+  const count = detail === 'closeup' || detail === 'street' ? 48 : 8;
   for (let i = 0; i < count; i++) {
-    const height = ((i + 1) / count) * 10;
+    const height = toe + ((i + 1) / count) * (10 - toe);
     const front = 84 - (i / count) * 40;
-    abox(out, 'deck', [-17, 0, front - 40 / count], [18, height, front], plinth);
+    abox(out, 'deck', [-17, toe, front - 40 / count], [18, height, front], plinth);
   }
   if (detail === 'closeup' || detail === 'street') {
     for (const x of [-16.5, 17.5]) {
-      beam(out, 'mullion', [x, 1.1, 83], [x, 11.1, 44], 0.15, 0.17, edge);
+      beam(out, 'mullion', [x, toe + 1.1, 83], [x, 11.1, 44], 0.15, 0.17, edge);
       for (let i = 0; i <= 10; i++) {
         const z = 83 - (i / 10) * 39;
-        const y = i + 0.34;
+        const y = toe + (i / 10) * (10 - toe) + 0.48;
         beam(out, 'mullion', [x, y, z], [x, y + 0.8, z], 0.12, 0.12, edge);
       }
     }
+  }
+}
+function westFoyer(out) {
+  // The mapped west public entrance lies in the recess off the pedestrian plaza.
+  // Use an exterior threshold and framed glazing to mark the separate entry.
+  abox(out, 'deck', [-74.42, -3.6, -21.4], [-70, -2.1, -11.5], plinth);
+  abox(out, 'atrium', [-73.42, -2.1, -20.3], [-73.29, 2.5, -12.6], rgb('8c9e9d'));
+  for (const z of [-21.4, -12.05]) {
+    abox(out, 'mullion', [-74.42, -2.1, z], [-69.94, 3.25, z + 0.55], charcoal);
+  }
+  abox(out, 'roof', [-74.42, 2.75, -21.4], [-69.94, 3.25, -11.5], silver[0]);
+  for (const z of [-20.3, -18.4, -16.45, -14.55, -12.6]) {
+    abox(out, 'mullion', [-73.59, -2.1, z - 0.08], [-73.26, 2.75, z + 0.08], edge);
   }
 }
 function canopy(out, detail) {
@@ -204,6 +222,7 @@ function canopy(out, detail) {
 
 function build(out, detail) {
   raisedApproach(out, detail);
+  westFoyer(out);
   canopy(out, detail);
 }
 export const buildSkyline = (out) => build(out, 'skyline');

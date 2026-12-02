@@ -1,16 +1,16 @@
 # Mother of God Cathedral geometry review
 
-Reviewed December 2, 2026. Inspected the twin towers and crosses, projecting four-column portico, arched front panels and continuous nave roof in both viewpoints. The pink walls, pale molding and dark openings remain distinct with the shared materials loaded. The distant model uses rectangular window recesses beneath the same twin tower silhouette.
+The twin towers and three portal arches face the west-southwest forecourt. The nave, low rear wings, sandstone plinth and shallow entrance steps match the retained plan and grade. The independent diocesan buildings, Convent Road and North Court Road remain visible and clear.
+
+The rear roof, plaster detailing and entrance steps use medium-fi exterior proportions. The model omits interior features, statues and the independent diocesan grounds.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 988 |
-| District | 2,524 |
-| Street | 2,524 |
-| Closeup | 2,524 |
+| skyline | 982 |
+| district | 2810 |
+| street | 3482 |
+| closeup | 3482 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+Source sha256:2033d67683ee345b46f1d9ae81b3d5c4c063eaad7a0d55ed1ccf429d9a4b96b5. Runtime sha256:7dd324a3bb7b241a47debdb261b3e4b9c987e623691ce3fb589b37e1b41f50a0.
 
-The mapped building way identifies the cathedral shell near Beach Road. Approach heading remains approximate and the separate diocesan grounds are outside this model. Native surrounding geometry, grade and signed placement still need review. Native map footprints, elevation and overlap review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:2e02b4ea1250512d14ca993c531b1b60e35e1489fe384388db71482ea2c58464`.
+[Native geographic placement review](native-placement-review.json)

@@ -1,8 +1,8 @@
 # Sky Las Vegas
 
-- Narrow blue glass slab
-- Silver vertical corner blades
+- Blue glass tower with light horizontal bands
 - Projected residential balcony stacks
+- Integrated low glazed podium and separate street approaches
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

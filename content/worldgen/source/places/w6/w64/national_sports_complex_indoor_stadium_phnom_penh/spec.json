@@ -1,0 +1,258 @@
+{
+  "id": "national_sports_complex_indoor_stadium_phnom_penh",
+  "assetId": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
+  "title": "National Sports Complex Indoor Stadium",
+  "category": "indoor arena",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 104.9110571,
+    "latitude": 11.5583012
+  },
+  "sourceFacts": {
+    "architect": "Vann Molyvann and the National Sports Complex design team",
+    "completed": 1964,
+    "indoorDesignCapacity": 8000,
+    "roofUmbrellas": 4,
+    "umbrellaSideMeters": 34,
+    "documentedColumnCrossSectionMeters": 2,
+    "documentedColumnHeightMeters": 20,
+    "baseMinMeters": -5.7,
+    "exactOutdoorBowlWay": 51360738
+  },
+  "visualBrief": "Four cast-concrete umbrella roofs around a cruciform skylight, folded ventilation screens, and a raised public concourse with a broad west stair and two ramps.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the wide west entrance and plaza. Local −Z faces the separately mapped outdoor bowl.",
+    "origin": "At the retained mapped indoor-stadium point and sampled ground."
+  },
+  "geometrySource": "Original metre-scale exterior based on Vann Molyvann’s published building description, site photos and exact W72858196 footprint.",
+  "referencePages": [
+    "https://www.vannmolyvannproject.org/the-national-sports-complex",
+    "https://angkordatabase.asia/publications/complexe-olympique-nsc-architecture-daujourdhui",
+    "https://www.mplus.org.hk/en/collection/objects/ground-to-second-floor-plans-indoor-stadium-national-sports-complex-19621964-phnom-penh-cambodia-ca57-3-4/",
+    "https://theideaconsultants.com/blogeng/introducing-the-stadium-regeneration-project",
+    "https://www.sosbrutalism.org/cms/15889163",
+    "https://www.openstreetmap.org/way/72858196",
+    "https://whc.unesco.org/en/list/1748/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      104.9110571,
+      11.5583012
+    ],
+    "heading": -1.549841310682628,
+    "elevation": 19.012571269751106,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/72858196",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w6/w64/national_sports_complex_indoor_stadium_phnom_penh/models/national-sports-indoor.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.64,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.23,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.92
+          },
+          "precast": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "apron": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.32,
+            "roughness": 0.57
+          },
+          "eave": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "metallic": 0.3,
+            "roughness": 0.71
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.48
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.92
+          },
+          "precast": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "apron": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "metallic": 0.32,
+            "roughness": 0.57
+          },
+          "eave": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "metallic": 0.3,
+            "roughness": 0.71
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.48
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Medium-fi exterior of the four-roof Indoor Stadium, its own east apron, and three west approaches. Roof detail, folded screens, public ramps and thresholds are reconstructed from documents and appearance.",
+    "The adjacent outdoor bowl, interior seating and exhibits, pools, tracks, paths, and other independent facilities remain part of the ordinary world. The regional grade approximates the exterior transitions."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-approach",
+      "position": [
+        -72,
+        23,
+        145
+      ],
+      "lookAt": [
+        0,
+        10,
+        7
+      ],
+      "fov": 47
+    },
+    {
+      "name": "four-umbrellas",
+      "position": [
+        96,
+        61,
+        -101
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    93.0999984741211,
+    28.3100004196167,
+    96.61999893188477
+  ],
+  "actualBounds": {
+    "min": [
+      -46.54999923706055,
+      -5.699999809265137,
+      -46.52000045776367
+    ],
+    "max": [
+      46.54999923706055,
+      22.610000610351562,
+      50.099998474121094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9112,
+    "vertices": 18372,
+    "materials": 8,
+    "bytes": 775456,
+    "sha256": "sha256:1eea8d830ca9e7f02e3da9bb24815eeb9b5b30b20c57a43b5bd4c75b7e616f77"
+  }
+}

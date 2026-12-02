@@ -1,16 +1,18 @@
 # Black Star Gate geometry review
 
-Reviewed December 1, 2026. Inspected seven offline views. The open center and paired side portals, pale attic, five-point black star and shallow plinth all read at each distance. Lettering and pier treatment are simplified. The nearby separate Independence Arch supplies the draft axis and remains outside the model. Exact native axis, footprint, grade and browser captures remain pending.
+The pale attic, four upper piers and black star frame the open central drive. The repaired gate follows the signed axis of its own mapped footprint.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 236 |
-| District | 380 |
-| Street | 2,492 |
-| Closeup | 2,516 |
+| Runtime level | Triangles | Draw calls |
+| --- | ---: | ---: |
+| skyline | 248 | 3 |
+| district | 440 | 3 |
+| street | 2600 | 3 |
+| closeup | 2648 | 3 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+The corrected plinth leaves the ceremonial drive open at every detail level. The stepped south footing follows the retained terrain. The mask targets the gate and its mapped parts while retaining the surrounding traffic ring.
 
-The mapped Black Star Gate sits in the northern roundabout, on a draft south-southeast ceremonial axis toward the separate Independence Arch. Exact facade normal and grade remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
+The medium-fi exterior uses approximate pad and driveway heights from retained viewer terrain.
 
-Master hash `sha256:0d07e255904aa88f643743006dff2904bc8f59a8d3f919403fd280ef607aeebe`.
+Deterministic source sha256:798742f9a2170658d0786ca5764ba0cc11ad550f6998e539cfd5cf2278107d50 and canonical runtime sha256:241e3f6b7baf19ffb0b337a765f21469394968f1e83bdc3059276d8cdfbfd94b. All four detail levels and two shared-material views passed.
+
+[Native geographic review](native-placement-review.json)

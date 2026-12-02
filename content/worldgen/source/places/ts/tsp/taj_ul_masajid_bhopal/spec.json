@@ -1,0 +1,355 @@
+{
+  "id": "taj_ul_masajid_bhopal",
+  "assetId": "molen.worldgen.structure.taj_ul_masajid_bhopal",
+  "title": "Taj-ul-Masajid",
+  "category": "mosque",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 77.39281564950943,
+    "latitude": 23.262953525973373
+  },
+  "visualBrief": "Pink sandstone prayer-hall façades, three white domes, slender octagonal minarets and a square open courtyard with broad entrance gates and low arcaded galleries.",
+  "size": [
+    112.29800033569336,
+    89.1399974822998,
+    134.10700225830078
+  ],
+  "actualBounds": {
+    "min": [
+      -54.14500045776367,
+      -19.649999618530273,
+      -65.10700225830078
+    ],
+    "max": [
+      58.15299987792969,
+      69.48999786376953,
+      69
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Mosque campus datum at 538.05 m sea level"
+  },
+  "sourceFacts": [
+    "The mosque operator records an approximately 78.6 m by 25.0 m prayer-hall roof, a 99 m square court, minarets about 69.5 m tall, and a central dome rising 19.05 m above the hall roof.",
+    "The 1960s archival elevation and present photographs distinguish the main portal and six smaller arches, three light domes and two tower minarets.",
+    "The retained archived geometry independently identifies the prayer hall, open perimeter gallery, and footprints of the three principal domes.",
+    "The owner documents a raised square ablution basin in the courtyard and three approaches."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://darululoomtajulmasajid.in/language/en/about-the-masjid/",
+    "https://ignca.gov.in/Asi_data/88960.pdf#page=63",
+    "https://ignca.gov.in/Asi_data/88960.pdf#page=64",
+    "https://www.mptourism.com/pdf/Discovering-MP-Final-Book.pdf#page=190",
+    "https://imp-art.org/articles/taj-ul-masajid-bhopal/",
+    "https://commons.wikimedia.org/wiki/File:Aerial_vie_of_Tajul_Masajid,_Bhopal.jpg",
+    "https://bhopal.nic.in/en/gallery/taj-ul-masajid/entrance-gate-of-taj-ul-masajid/",
+    "https://www.openstreetmap.org/way/257035895",
+    "https://www.openstreetmap.org/way/257035897",
+    "https://www.openstreetmap.org/way/415192051"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      77.39281564950943,
+      23.262953525973373
+    ],
+    "heading": 1.605625,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/845701962",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The original raised sandstone prayer hall and domes address the open east courtyard. The mapped surrounding gallery, adjacent paths, lake and independent buildings remain spatially distinct."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Ornamental pavilions, thresholds, stair runs, dome detailing and intermediate gallery grades use representative exterior measurements.",
+    "The site retains level 13 terrain interpolated at level 15. Footings and the courtyard grade follow the retained terrain.",
+    "The on-site prayer interiors and independent institutional buildings are outside the authored scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "court-front",
+      "position": [
+        -19,
+        65,
+        178
+      ],
+      "lookAt": [
+        2,
+        23,
+        -16
+      ],
+      "fov": 49
+    },
+    {
+      "name": "west-ridge",
+      "position": [
+        104,
+        67,
+        -179
+      ],
+      "lookAt": [
+        4,
+        24,
+        -9
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsp/taj_ul_masajid_bhopal/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "stone_sandstone",
+        "slot": "wall",
+        "roughness": 0.92
+      },
+      "ashlar": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "white": {
+        "graph": "stone_marble",
+        "slot": "roof",
+        "roughness": 0.79
+      },
+      "ornament": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.84
+      },
+      "deck": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.89
+      },
+      "trim": {
+        "graph": "stone_sandstone",
+        "slot": "trim",
+        "roughness": 0.89
+      },
+      "glass": {
+        "localRef": "palette:#4a322b",
+        "name": "shaded masonry openings",
+        "slot": "window",
+        "roughness": 0.89,
+        "baseColorFactor": [
+          0.39,
+          0.27,
+          0.24,
+          1
+        ]
+      },
+      "water": {
+        "localRef": "palette:#40706f",
+        "name": "reflective ablution basin",
+        "slot": "trim",
+        "roughness": 0.38,
+        "metallic": 0.12,
+        "baseColorFactor": [
+          0.3,
+          0.43,
+          0.4,
+          1
+        ]
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.64,
+        "metallic": 0.32
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "graph": "stone_sandstone",
+            "slot": "wall",
+            "roughness": 0.92
+          },
+          "ashlar": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "white": {
+            "graph": "stone_marble",
+            "slot": "roof",
+            "roughness": 0.79
+          },
+          "ornament": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.84
+          },
+          "deck": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.89
+          },
+          "trim": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.89
+          },
+          "glass": {
+            "localRef": "palette:#4a322b",
+            "name": "shaded masonry openings",
+            "slot": "window",
+            "roughness": 0.89,
+            "baseColorFactor": [
+              0.39,
+              0.27,
+              0.24,
+              1
+            ]
+          },
+          "water": {
+            "localRef": "palette:#40706f",
+            "name": "reflective ablution basin",
+            "slot": "trim",
+            "roughness": 0.38,
+            "metallic": 0.12,
+            "baseColorFactor": [
+              0.3,
+              0.43,
+              0.4,
+              1
+            ]
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.64,
+            "metallic": 0.32
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "graph": "stone_sandstone",
+            "slot": "wall",
+            "roughness": 0.92
+          },
+          "ashlar": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "white": {
+            "graph": "stone_marble",
+            "slot": "roof",
+            "roughness": 0.79
+          },
+          "ornament": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.84
+          },
+          "deck": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.89
+          },
+          "trim": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.89
+          },
+          "glass": {
+            "localRef": "palette:#4a322b",
+            "name": "shaded masonry openings",
+            "slot": "window",
+            "roughness": 0.89,
+            "baseColorFactor": [
+              0.39,
+              0.27,
+              0.24,
+              1
+            ]
+          },
+          "water": {
+            "localRef": "palette:#40706f",
+            "name": "reflective ablution basin",
+            "slot": "trim",
+            "roughness": 0.38,
+            "metallic": 0.12,
+            "baseColorFactor": [
+              0.3,
+              0.43,
+              0.4,
+              1
+            ]
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.64,
+            "metallic": 0.32
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 23112,
+    "vertices": 49258,
+    "materials": 9,
+    "bytes": 2055676,
+    "sha256": "sha256:f0546e43a99da56572151a53d481b322407b0239594a9247b741b1b15dd6d9db"
+  }
+}

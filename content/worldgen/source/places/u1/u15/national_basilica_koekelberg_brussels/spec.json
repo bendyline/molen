@@ -1,0 +1,233 @@
+{
+  "id": "national_basilica_koekelberg_brussels",
+  "assetId": "molen.worldgen.structure.national_basilica_koekelberg_brussels",
+  "title": "National Basilica of the Sacred Heart, Koekelberg",
+  "category": "basilica",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 4.31705,
+    "latitude": 50.86708
+  },
+  "sourceFacts": {
+    "architect": "Albert Van Huffel",
+    "engineer": "Paul Rome",
+    "style": "Art Deco",
+    "completed": 1970,
+    "domeSpanMeters": 33,
+    "panoramaLevelMeters": 52.8,
+    "frontTowersMeters": 65,
+    "mappedHeightMeters": 89,
+    "modelTopMeters": 89,
+    "baseMinMeters": -5.636,
+    "exactWay": 30163817
+  },
+  "visualBrief": "The large copper dome and stepped twin towers rise above the brick radial chapels, gabled nave and five-arched stone park entrance.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces east-southeast toward Parc Élisabeth. Local −Z faces the western approach and apse.",
+    "origin": "Fixed anchor within W30163817. The centerline of the basilica lies about 3.42 m to local −X."
+  },
+  "geometrySource": "Original metre-scale interpretation of both retained W30163817 fragments with Brussels-Capital exterior, floor plan and dome controls, and the operator’s panoramic gallery datum.",
+  "referencePages": [
+    "https://www.basilicakoekelberg.be/about-the-basilica/?lang=en",
+    "https://www.basilicakoekelberg.be/panorama/?lang=en",
+    "https://monument.heritage.brussels/fr/Koekelberg/Parvis_de_la_Basilique/1/23601",
+    "https://erfgoed.brussels/links/digitale-publicaties/pdf-versies/a-la-carte/koekelberg#page=13",
+    "https://patrimoine.brussels/liens/publications-numeriques/etudes/urban-research-001#page=134",
+    "https://patrimoine.brussels/nl/links/pdf-dce-urban/JEP_Prog_2019_EN_WEB.pdf#page=102",
+    "https://www.visit.brussels/en/visitors/plan-your-trip/architecture-walks/architecture-in-ganshoren-and-koekelberg",
+    "https://commons.wikimedia.org/wiki/File:1001_Basilica_of_the_Sacred_Heart_in_Brussels_Photo_by_Giles_Laurent.jpg",
+    "https://www.openstreetmap.org/way/30163817",
+    "https://whc.unesco.org/en/statesparties/BE/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      4.31705,
+      50.86708
+    ],
+    "heading": 1.1496,
+    "elevation": 66.55355187704254,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/30163817",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u15/national_basilica_koekelberg_brussels/models/koekelberg-basilica.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.15,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.26,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.9
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "metallic": 0.26,
+            "roughness": 0.73
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "metallic": 0.4,
+            "roughness": 0.59
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.43
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.9
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "metallic": 0.26,
+            "roughness": 0.73
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "metallic": 0.4,
+            "roughness": 0.59
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.43
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Approximate medium-fi public exterior of the basilica and its three attached entrance stair flights.",
+    "The retained regional terrain determines the foundation and immediate stair anchors. Wall sections and built grades are visual estimates. The separate park stairs, roads, parking and landscaped areas remain outside the authored scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-entrance",
+      "position": [
+        -50,
+        25,
+        146
+      ],
+      "lookAt": [
+        -3.4,
+        32,
+        13
+      ],
+      "fov": 52
+    },
+    {
+      "name": "apse-and-copper-dome",
+      "position": [
+        100,
+        66,
+        -127
+      ],
+      "lookAt": [
+        -3.4,
+        34,
+        -3
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    107.79800033569336,
+    94.63600015640259,
+    164.20899963378906
+  ],
+  "actualBounds": {
+    "min": [
+      -57.189998626708984,
+      -5.636000156402588,
+      -75.5989990234375
+    ],
+    "max": [
+      50.608001708984375,
+      89,
+      88.61000061035156
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 13781,
+    "vertices": 27373,
+    "materials": 6,
+    "bytes": 1154568,
+    "sha256": "sha256:a3dcf2837633aaaee826163e20ac6057b55fb0f5a7095c6d5dde855d2a91ec19"
+  }
+}

@@ -7,8 +7,8 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -51.2455,
-    "latitude": -30.0778
+    "longitude": -51.24558380737309,
+    "latitude": -30.077852988745743
   },
   "sourceFacts": {
     "opened": 2008,
@@ -18,74 +18,112 @@
   "visualBrief": "White concrete gallery block against the hillside. Enclosed cantilevered ramps with asymmetric return bends. Sparse openings and a recessed low entrance.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the waterfront and Avenida Padre Cacique. The polygon indexes the museum campus; confirm the exact gallery building origin and hillside profile.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "Local +Z faces the Guaíba waterfront and Avenida Padre Cacique.",
+    "origin": "Main visitor platform above the modeled excavation."
   },
   "referencePages": [
-    "https://iberecamargo.org.br/programa/visita-arquitetonica-aberta/",
-    "https://mdc.arq.br/2010/12/07/fundacao-ibere-camargo-porto-alegre-rs/",
-    "https://mapcarta.com/pt/W285776281",
-    "https://mapcarta.com/pt/W285776281",
-    "https://whc.unesco.org/en/statesparties/br/"
+    "https://iberecamargo.org.br/visite/",
+    "https://www.archdaily.com/560676/ibere-camargo-foundation-standards-and-variations",
+    "https://vitruvius.com.br/index.php/revistas/read/projetos/08.093/2924",
+    "https://livros01.livrosgratis.com.br/cp134119.pdf#page=158",
+    "https://www.openstreetmap.org/relation/6781092",
+    "https://www.openstreetmap.org/way/112422908"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original deterministic exterior, with the main platform following the retained museum relation and a short rising access apron.",
   "limitations": [
-    "Ramp paths and wall offsets approximate the published exterior and section. The basement parking and hillside rock cuts are outside the model.",
-    "The campus reference point needs exact gallery control before final anchoring."
+    "Entrance facade, curved concrete envelope and cantilever details use medium-fi interpretation.",
+    "Public terrace and quarry placement follow retained terrain and the architect’s documented geography."
   ],
   "qaCameras": [
     {
-      "name": "white museum ramp returns",
+      "name": "riverfront silhouette",
       "position": [
-        48,
-        33,
-        67
+        52,
+        32,
+        85
       ],
       "lookAt": [
         0,
         12,
-        2
+        4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear escarpment edge",
+      "position": [
+        -43,
+        38,
+        -65
+      ],
+      "lookAt": [
+        0,
+        12,
+        -2
+      ],
+      "fov": 45
+    },
+    {
+      "name": "low entry and elevated ramps",
+      "position": [
+        0,
+        7.5,
+        40
+      ],
+      "lookAt": [
+        0,
+        6,
+        5
       ],
       "fov": 47
-    },
-    {
-      "name": "ramp cantilevers and solid gallery volume",
-      "position": [
-        -49,
-        45,
-        45
-      ],
-      "lookAt": [
-        0,
-        14,
-        1
-      ],
-      "fov": 46
-    },
-    {
-      "name": "raised ramp junction and entrance recess",
-      "position": [
-        8,
-        7,
-        37
-      ],
-      "lookAt": [
-        0,
-        10,
-        9
-      ],
-      "fov": 49
     }
   ],
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/6f/6fe/fundacao_ibere_camargo_porto_alegre/models/fundacao-ibere.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 2.2,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 0.85,
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_boardformed",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.54,
+            "metallic": 0.1
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "sparse gallery glazing",
+            "slot": "window",
+            "roughness": 0.36,
+            "metallic": 0.06
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.35,
         "surfaces": {
           "wall": {
             "graph": "concrete_plain",
@@ -120,21 +158,54 @@
           }
         }
       }
+    },
+    "surfaces": {
+      "wall": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "concrete_boardformed",
+        "slot": "foundation",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.54,
+        "metallic": 0.1
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "sparse gallery glazing",
+        "slot": "window",
+        "roughness": 0.36,
+        "metallic": 0.06
+      }
     }
   },
   "size": [
-    39.70000076293945,
-    26.56999969482422,
+    43.59869956970215,
+    27.379999697208405,
     33.89999961853027
   ],
   "actualBounds": {
     "min": [
       -23,
-      0,
+      -0.8100000023841858,
       -13
     ],
     "max": [
-      16.700000762939453,
+      20.59869956970215,
       26.56999969482422,
       20.899999618530273
     ]
@@ -162,10 +233,10 @@
     }
   ],
   "mesh": {
-    "triangles": 290,
-    "vertices": 566,
+    "triangles": 579,
+    "vertices": 1159,
     "materials": 5,
-    "bytes": 27060,
-    "sha256": "sha256:a4b46bd84faae10f66bbb08382ee306b1b5e98e5c61462d0f191f3a4150e34c2"
+    "bytes": 51900,
+    "sha256": "sha256:089d4548a0474737f10949dd41cd75a8d2444ec1f84865b0d2ac3249d48ee45d"
   }
 }

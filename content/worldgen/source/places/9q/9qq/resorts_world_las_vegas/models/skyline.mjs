@@ -1,4 +1,4 @@
-// Skyline geometry sha256:42d033a628eb7f81a5c651af1ceb55b7ec7983bad45f964bcaf03f9efb25dd5f
+// Skyline geometry sha256:17bcd30c1b036859cd5154c76dcdc02a643af6621b6856d4a59bf85c3250fd5a
 import { northModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-north-models.mjs';
 
 const model = northModels.find(({ id }) => id === 'resorts_world_las_vegas');

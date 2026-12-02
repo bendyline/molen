@@ -1,0 +1,258 @@
+{
+  "id": "bostanli_footbridge_izmir",
+  "assetId": "molen.worldgen.structure.bostanli_footbridge_izmir",
+  "title": "Bostanlı Footbridge",
+  "category": "pedestrian bridge",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.093089818954468,
+    "latitude": 38.45536568508712
+  },
+  "visualBrief": "A low pale steel bow crossing with a warm ash promenade and cascading bay-side timber seating.",
+  "size": [
+    58.1200008392334,
+    6.149121522903442,
+    9.132054805755615
+  ],
+  "actualBounds": {
+    "min": [
+      -25.899999618530273,
+      -3.25,
+      -6.3020548820495605
+    ],
+    "max": [
+      32.220001220703125,
+      2.8991215229034424,
+      2.8299999237060547
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Model +X follows the east-southeast footway. Local +Z faces the bay and terraced seating.",
+    "origin": "Midpoint of original central bridge footway endpoints at the representative promenade datum."
+  },
+  "sourceFacts": {
+    "opened": 2016,
+    "architect": "Studio Evren Başbuğ",
+    "publishedGirderSpanMetres": 35,
+    "nominalDeckWidthMetres": 9.5,
+    "deckMaterial": "Thermally modified American ash"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.studioevrenbasbug.com/post/bostanl%C4%B1-footbridge-sunset-lounge",
+    "https://www.archdaily.com/866903/bostanli-footbridge-and-sunset-lounge-steb",
+    "https://odr.chalmers.se/server/api/core/bitstreams/7469bbf0-2c9e-4bee-808f-c1caa2b31428/content#page=108",
+    "https://www.openstreetmap.org/way/975443262",
+    "https://www.openstreetmap.org/way/451350454",
+    "https://www.openstreetmap.org/way/37246462"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      27.093089818954468,
+      38.45536568508712
+    ],
+    "heading": -0.41914260292879824,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/975443262",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Steel crosses the channel between two dry-bank abutments. Ramps connect the coastal route, separately from the adjacent Sunset Lounge."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Deck outline and bridge axis follow the retained way and adjoining paths. The central 35 m span, bow profile and platform proportions are architectural visualizations fitted to the normal native grades."
+  ],
+  "qaCameras": [
+    {
+      "name": "bay side structural bow",
+      "position": [
+        39,
+        21,
+        39
+      ],
+      "lookAt": [
+        0,
+        0.1,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "city side and approaches",
+      "position": [
+        -39,
+        19,
+        -37
+      ],
+      "lookAt": [
+        0,
+        0.4,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sw/swg/bostanli_footbridge_izmir/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wood": {
+        "graph": "wood_plain",
+        "slot": "roof",
+        "roughness": 0.87
+      },
+      "fascia": {
+        "graph": "wood_plain",
+        "slot": "trim",
+        "roughness": 0.83
+      },
+      "beam": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.49,
+        "metallic": 0.24
+      },
+      "metal": {
+        "graph": "metal_stainless",
+        "slot": "trim",
+        "roughness": 0.55,
+        "metallic": 0.35
+      },
+      "footing": {
+        "graph": "concrete_panel",
+        "slot": "foundation",
+        "roughness": 0.93
+      },
+      "ramp": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.86
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wood": {
+            "graph": "wood_plain",
+            "slot": "roof",
+            "roughness": 0.87
+          },
+          "fascia": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.83
+          },
+          "beam": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.49,
+            "metallic": 0.24
+          },
+          "metal": {
+            "graph": "metal_stainless",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.35
+          },
+          "footing": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.93
+          },
+          "ramp": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wood": {
+            "graph": "wood_plain",
+            "slot": "roof",
+            "roughness": 0.87
+          },
+          "fascia": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.83
+          },
+          "beam": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.49,
+            "metallic": 0.24
+          },
+          "metal": {
+            "graph": "metal_stainless",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.35
+          },
+          "footing": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.93
+          },
+          "ramp": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6334,
+    "vertices": 11994,
+    "materials": 6,
+    "bytes": 511620,
+    "sha256": "sha256:6c483e76833f32a18070a20da2b6e0a3ed2db0a728f4c758f9ba180776b8a59b"
+  }
+}

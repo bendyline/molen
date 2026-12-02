@@ -1,0 +1,269 @@
+{
+  "id": "mercado_sao_bras_belem",
+  "assetId": "molen.worldgen.structure.mercado_sao_bras_belem",
+  "title": "Mercado de São Brás",
+  "category": "historic market",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -48.4683644772,
+    "latitude": -1.4514160295
+  },
+  "visualBrief": "The restored 1911 market has a cream neoclassical façade and green arched bays, an ornate clock over the west entrance, two dark-patterned end vaults and a glazed central market roof.",
+  "size": [
+    95.78287124633789,
+    20.100000381469727,
+    39.64405632019043
+  ],
+  "actualBounds": {
+    "min": [
+      -46.98163986206055,
+      -4.5,
+      -20.39405632019043
+    ],
+    "max": [
+      48.801231384277344,
+      15.600000381469727,
+      19.25
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces Floriano Peixoto",
+    "origin": "Centre of historic market at sea level 16.50 m"
+  },
+  "sourceFacts": [
+    "The municipality dates the opening to 21 May 1911 and attributes the design to Filinto Santoro.",
+    "The three joined blocks, Ionic details and Roman entrance arch are documented in the municipal heritage description.",
+    "The photographs after the 2024–2025 rehabilitation show the pale façades, dark patterned vaults, restored green fittings and rooftop solar panels.",
+    "The historical and current public frontage faces the Floriano Peixoto forecourt."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://agencia.belem.pa.gov.br/mercado-de-sao-bras-celebra-115-anos-como-hub-de-sucesso-da-capital/",
+    "https://agencia.belem.pa.gov.br/mercado-de-sao-bras-e-primeira-grande-obra-concluida-para-a-cop-30-em-belem/",
+    "https://agencia.belem.pa.gov.br/mercado-de-sao-bras-ganha-novo-polo-gastronomico-apos-reforma/",
+    "https://www.ipatrimonio.org/belem-conjunto-arquitetonico-e-paisagistico-do-mercado-de-sao-braz/",
+    "https://periodicos.ufal.br/ritur/article/download/10508/7816/41945#page=10",
+    "https://editorarealize.com.br/editora/anais/ciap/2024/TRABALHO_COMPLETO_EV202_MD1_ID441_TB114_01042024104749.pdf#page=4",
+    "https://www.portalcultura.com.br/index.php/pt-br/inauguracao-do-novo-mercado-de-sao-bras-acontece-nesta-quarta-feira-18",
+    "https://www.openstreetmap.org/way/265878422",
+    "https://www.openstreetmap.org/way/428833208",
+    "https://www.openstreetmap.org/way/265878429"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -48.4683644772,
+      -1.4514160295
+    ],
+    "heading": -1.5417347437000462,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/265878422",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The historic central clock and arcade face the western Floriano Peixoto forecourt. The foundation matches the three-block market outline and the entrance joins the retained graded approach."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof heights, window spacing and ornamental mouldings use representative exterior dimensions.",
+    "The entrance fits the retained graded paving. Separate extensions and site furnishings remain native map context."
+  ],
+  "qaCameras": [
+    {
+      "name": "historic-front",
+      "position": [
+        -31,
+        25,
+        118
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "rear-and-vaults",
+      "position": [
+        47,
+        34,
+        -100
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6z/6zt/mercado_sao_bras_belem/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.88
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.84
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#52686a",
+        "roughness": 0.47,
+        "baseColorFactor": [
+          0.4,
+          0.53,
+          0.53,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.84
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#52686a",
+            "roughness": 0.47,
+            "baseColorFactor": [
+              0.4,
+              0.53,
+              0.53,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.84
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#52686a",
+            "roughness": 0.47,
+            "baseColorFactor": [
+              0.4,
+              0.53,
+              0.53,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 12147,
+    "vertices": 26877,
+    "materials": 6,
+    "bytes": 1117044,
+    "sha256": "sha256:d54de5b12d752d173c920a14c2fe9c4543fa859f27d778641cc7eb69eec01866"
+  }
+}

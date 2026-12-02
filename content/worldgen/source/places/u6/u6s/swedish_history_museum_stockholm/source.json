@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.swedish_history_museum_stockholm",
+  "kind": "static-structure",
+  "title": "Swedish History Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/exterior-fit.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.swedish_history_museum_stockholm",
+        "output": "assets/places/u6/u6s/swedish_history_museum_stockholm/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb013269df6deaa462b6b136753cccd4c3518cb524adfe61bfb999797f3e23c0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

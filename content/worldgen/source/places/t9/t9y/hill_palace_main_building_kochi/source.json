@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hill_palace_main_building_kochi",
+  "kind": "static-structure",
+  "title": "Hill Palace Main Museum, Kochi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hill_palace_main_building_kochi",
+        "output": "assets/places/t9/t9y/hill_palace_main_building_kochi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:674347e4a4a778aa722376d4f7efe0c4651e522dbf52fb330be2abfdb06e50ba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "plan",
+        "path": "models/plan.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

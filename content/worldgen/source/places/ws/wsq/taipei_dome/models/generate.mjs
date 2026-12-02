@@ -79,7 +79,10 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(
+  min[1] < 0 && min[1] > -1,
+  'The fitted plinth underside extends slightly below the exterior datum',
+);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -120,7 +123,7 @@ await json('spec.json', {
   nativeAxes: {
     up: '+Y',
     front: '+Z faces the Zhongxiao East Road side of the dome',
-    origin: 'Ground datum at the geographic anchor',
+    origin: 'Representative terrain datum at the geographic anchor, with a fitted lower plinth',
   },
   geometrySource:
     'Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.',
@@ -211,7 +214,12 @@ await json('source.json', {
   kind: 'static-structure',
   title,
   files: {
-    definitions: ['spec.json', 'scene.json', 'design-and-placement.json'],
+    definitions: [
+      'spec.json',
+      'scene.json',
+      'design-and-placement.json',
+      'models/retained-grade.json',
+    ],
     models: [
       {
         path: master,

@@ -17,6 +17,7 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
+import { minFooting } from './site-outline.mjs';
 import { buildCloseup, buildDistrict, buildSkyline, buildStreet, surfaces } from './williams.mjs';
 
 const dir = fileURLToPath(new URL('../', import.meta.url));
@@ -74,7 +75,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(Math.abs(min[1]-minFooting)<.002, 'The authored footings must retain their verified local minimum.');
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -219,6 +220,7 @@ await json('source.json', {
     generators: [
       { id: 'master', path: 'models/generate.mjs' },
       { id: 'geometry', path: `models/${module}` },
+      { id: 'site-outline', path: 'models/site-outline.mjs' },
     ],
     scripts: [],
     textures: [],

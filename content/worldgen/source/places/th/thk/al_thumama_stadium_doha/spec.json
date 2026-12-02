@@ -1,0 +1,291 @@
+{
+  "id": "al_thumama_stadium_doha",
+  "assetId": "molen.worldgen.structure.al_thumama_stadium_doha",
+  "title": "Al Thumama Stadium",
+  "category": "football stadium",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 51.53206944465638,
+    "latitude": 25.23531043903994
+  },
+  "visualBrief": "A broad rounded white gahfiya-inspired roof, patterned perforated sidewall, ochre base and open blue seating bowl.",
+  "size": [
+    244.95880126953125,
+    44.34999990463257,
+    244.9588623046875
+  ],
+  "actualBounds": {
+    "min": [
+      -119.77847290039062,
+      -5.849999904632568,
+      -122.88450622558594
+    ],
+    "max": [
+      125.18032836914062,
+      38.5,
+      122.07435607910156
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z runs along the pitch towards its southern goal, +X runs east across the field.",
+    "origin": "Center of retained stadium roof aperture, grade datum measured above sea level."
+  },
+  "sourceFacts": {
+    "architect": "Ibrahim M. Jaidah",
+    "architecturePractice": "Arab Engineering Bureau",
+    "opened": 2021,
+    "exterior": "White patterned envelope based on the gahfiya"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.openstreetmap.org/relation/13417595",
+    "https://www.qfa.qa/en/stadium-venue/al-thumama-stadium",
+    "https://inside.fifa.com/tournaments/mens/worldcup/qatar2022/news/spectacular-al-thumama-stadium-becomes-sixth-tournament-ready-venue-for-qatar-2022",
+    "https://aeb-qatar.com/design-for-aebs-al-thumama-world-cup-2022-stadium-revealed/",
+    "https://www.nikabim-dc.com/al-thumama-stadium.html",
+    "https://www.sbp.de/en/project/al-thumama-stadium/",
+    "https://doi.org/10.1680/jstbu.22.00137",
+    "https://whc.unesco.org/en/list/1402/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      51.53206944465638,
+      25.23531043903994
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "elevationMeters": 13.2,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:afed04c557bd4e1bc4c9abd27fe94c98d4845443de60f08acbb70e497e07fef3",
+    "source": "https://www.openstreetmap.org/relation/13417595",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The projection follows the mapped stadium annulus and roof opening. The geographic anchor follows the aperture and independently retained pitch axis. The named stadium POI is east of this model origin. The exterior plaza, surrounding routes and football field remain separate."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The native annulus locates the roof and stadium edge. Cladding details, rows and entrance widths are representative exterior dimensions. The field grade is fitted within the low retained terrain samples."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-lobby",
+      "position": [
+        -94,
+        35,
+        192
+      ],
+      "lookAt": [
+        0,
+        20,
+        9
+      ],
+      "fov": 45
+    },
+    {
+      "name": "oculus-and-open-bowl",
+      "position": [
+        132,
+        152,
+        143
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "woven-shell",
+      "position": [
+        163,
+        22,
+        45
+      ],
+      "lookAt": [
+        100,
+        19,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/thk/al_thumama_stadium_doha/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.89
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.86
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.66
+      },
+      "seats": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.73
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.51
+      },
+      "cloth": {
+        "slot": "wall",
+        "localRef": "palette:#f4f3ef",
+        "name": "White stadium textile cladding",
+        "roughness": 0.83,
+        "metallic": 0.02
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66
+          },
+          "seats": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.51
+          },
+          "cloth": {
+            "slot": "wall",
+            "localRef": "palette:#f4f3ef",
+            "name": "White stadium textile cladding",
+            "roughness": 0.83,
+            "metallic": 0.02
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66
+          },
+          "seats": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.51
+          },
+          "cloth": {
+            "slot": "wall",
+            "localRef": "palette:#f4f3ef",
+            "name": "White stadium textile cladding",
+            "roughness": 0.83,
+            "metallic": 0.02
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 24840,
+    "vertices": 74520,
+    "materials": 7,
+    "bytes": 2985024,
+    "sha256": "sha256:f0412c923e76729a979ede4b7121e8bee4f1cffff55b0395bd74c59d22984664"
+  }
+}

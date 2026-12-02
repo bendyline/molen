@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.expo_xxi_warsaw",
+  "kind": "static-structure",
+  "title": "EXPO XXI Warszawa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.expo_xxi_warsaw",
+        "output": "assets/places/u3/u3q/expo_xxi_warsaw/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3ee4bdb050c56bde5e6286fe555ab862dd48f69e7f364f0d40cd1093326969eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "plan",
+        "path": "models/retained-plan.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/expo-exterior.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

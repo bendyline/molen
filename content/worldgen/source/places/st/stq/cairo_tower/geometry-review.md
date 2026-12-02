@@ -4,13 +4,17 @@ Reviewed offline from three exterior angles and at all four runtime detail level
 
 Cairo and CVU give 187 m maximum height. The body diameter, lattice cadence and observation crown widths are estimated from exterior photographs.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 642 | 1000 | 1 |
-| district | 3782 | 4000 | 5 |
-| street | 15462 | 16000 | 5 |
-| closeup | 15462 | 64000 | 5 |
+| Runtime level | Triangles | Draw calls |
+| --- | ---: | ---: |
+| skyline | 642 | 1 |
+| district | 3782 | 5 |
+| street | 15462 | 5 |
+| closeup | 15462 | 5 |
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:5c2f9b658ffa7744271deb9757805e4ab9d716f9fb0c870716d3e51ba29531bd. Canonical runtime sha256:7d6ed312cce86140636532336d777c8f9d665e83db532ba0fefa4c2d66ea64f5.
+The 21.6 m plinth fits the named tower footprint and clears the four neighboring buildings. The retained terrain meets the lower ring. The exact mask removes the generated tower and its three contained parts while preserving neighboring buildings and the north footway and steps.
 
-The named OSM building way supplies the draft point. An independent location at [31.224290, 30.045915] lies about 13 m south. The actual shaft center, paving and terrain still require map validation. Native placement remains a draft pending footprint, elevation, overlap and live visual review. [Map feature](https://mapcarta.com/28191976)
+The placement covers the medium-fi tower exterior. The plinth is approximate. The visitor entrance and interior are outside this model.
+
+Deterministic source sha256:bf3a9360d688fa6e09dbe4ccf617ecdce6832a87fa972113b85ddbb4c8d399ad and canonical runtime sha256:40454e642b573be9b98e4f988d7c68c2dfc98ee72677113d03c666624c9450b3. All four detail levels and two shared-material views passed.
+
+[Native geographic review](native-placement-review.json)

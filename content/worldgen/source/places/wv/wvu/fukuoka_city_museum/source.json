@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fukuoka_city_museum",
+  "kind": "static-structure",
+  "title": "Fukuoka City Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fukuoka_city_museum",
+        "output": "assets/places/wv/wvu/fukuoka_city_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d86807c5d84bd61f3f3ae5a05d4d9c11789570e3702160d53d4826ae0bd0b55e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

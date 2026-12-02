@@ -1,5 +1,8 @@
 /** Henry Cobb's uninterrupted glass prism and two narrow vertical end reveals. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  loft,
+  normalFor,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -14,19 +17,18 @@ export const surfaces = {
   stone: { graph: 'stone_granite', slot: 'foundation', roughness: 0.82, metallic: 0 },
   roof: { graph: 'membrane', slot: 'roof', roughness: 0.83, metallic: 0 },
 };
+// Exact retained shaft, with each signed end reveal preserved.
 const outline = [
-  [-28, -39],
-  [-10, -39],
-  [-9.4, -36.2],
-  [-5.2, -36.2],
-  [-4.6, -39],
-  [13, -39],
-  [28, 39],
-  [10, 39],
-  [9.4, 36.2],
-  [5.2, 36.2],
-  [4.6, 39],
-  [-13, 39],
+  [-4.7201, -33.5412],
+  [35.3818, 45.3553],
+  [23.9372, 45.2678],
+  [20.8137, 40.8785],
+  [17.7921, 45.425],
+  [-0.0795, 45.6287],
+  [-40.3154, -33.5496],
+  [-28.515, -33.804],
+  [-25.9414, -29.8444],
+  [-22.4439, -33.7533],
 ];
 const faceTones = [
   [0.37, 0.52, 0.61],
@@ -35,11 +37,9 @@ const faceTones = [
   [0.3, 0.42, 0.5],
   [0.36, 0.5, 0.58],
   [0.42, 0.6, 0.7],
-  [0.36, 0.48, 0.56],
   [0.29, 0.41, 0.5],
   [0.23, 0.35, 0.42],
   [0.29, 0.4, 0.49],
-  [0.36, 0.5, 0.57],
   [0.44, 0.6, 0.67],
 ];
 const dark = [0.3, 0.34, 0.37];
@@ -82,8 +82,8 @@ function section(out, edge, level) {
     out,
     'stone',
     [
-      mix(a, b, 1, 0, 0.963),
-      mix(a, b, 0, 0, 0.963),
+      mix(a, b, 1, -0.8, 0.963),
+      mix(a, b, 0, -0.8, 0.963),
       mix(a, b, 0, 0.65, 0.963),
       mix(a, b, 1, 0.65, 0.963),
     ],
@@ -128,10 +128,71 @@ function section(out, edge, level) {
   );
   tri(out, 'roof', [[0, 241, 0], mix(a, b, 1, 241), mix(a, b, 0, 241)], [0.41, 0.46, 0.47]);
 }
+// Mapped metal canopy over the public Clarendon entrance. Its underside stays open.
+const canopyOutline = [
+  [-34.0957, -2.2976],
+  [-14.5645, 36.9659],
+  [-6.5991, 33.0061],
+  [-26.2042, -6.0495],
+];
+const canopyColumns = [
+  [-30.5707, 3.9846],
+  [-24.3207, 16.5489],
+  [-17.8754, 29.5058],
+];
+
+function westCanopy(out, level) {
+  const ring = (height) => canopyOutline.map(([x, z]) => [x, height, z]);
+  const pewter = [0.65, 0.68, 0.68];
+  loft(out, 'trim', [ring(4.72), ring(5.0)], pewter);
+  if (level === 'skyline') return;
+  for (const [x, z] of canopyColumns)
+    box(out, 'trim', [x - 0.18, -0.38, z - 0.18], [x + 0.18, 4.73, z + 0.18], dark);
+}
+
+function streetEntrance(out) {
+  const a = outline[5];
+  const b = outline[6];
+  const dx = b[0] - a[0];
+  const dz = b[1] - a[1];
+  const span = Math.hypot(dx, dz);
+  const center = (15.6 - a[1]) / dz;
+  const point = (offset, height, relief) => {
+    const [x, y, z] = mix(a, b, center + offset / span, height, 0.963);
+    return [x + (dz * relief) / span, y, z - (dx * relief) / span];
+  };
+  face(
+    out,
+    'trim',
+    [
+      point(3.5, 0.65, 0.045),
+      point(-3.5, 0.65, 0.045),
+      point(-3.5, 4.03, 0.045),
+      point(3.5, 4.03, 0.045),
+    ],
+    dark,
+  );
+  for (let index = 0; index < 5; index++) {
+    const left = -3.36 + 1.344 * index;
+    const right = left + 1.275;
+    face(
+      out,
+      'glass',
+      [
+        point(right, 0.77, 0.065),
+        point(left, 0.77, 0.065),
+        point(left, 3.9, 0.065),
+        point(right, 3.9, 0.065),
+      ],
+      index === 2 ? [0.42, 0.52, 0.57] : [0.29, 0.4, 0.46],
+    );
+  }
+}
+
 function clarendon(out, level) {
   for (let i = 0; i < outline.length; i++) section(out, i, level);
-  box(out, 'stone', [-4.4, 0, 36.3], [4.4, 0.23, 39.65], stone);
-  if (level !== 'skyline') box(out, 'trim', [-4.4, 2.72, 36.15], [4.4, 2.9, 37.18], dark);
+  westCanopy(out, level);
+  if (level !== 'skyline') streetEntrance(out);
 }
 export const buildMaster = (out) => clarendon(out, 'master');
 export const buildDistrict = (out) => clarendon(out, 'district');

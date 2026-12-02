@@ -1,0 +1,268 @@
+{
+  "id": "museum_brandhorst_munich",
+  "assetId": "molen.worldgen.structure.museum_brandhorst_munich",
+  "title": "Museum Brandhorst",
+  "category": "art museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.573924347758295,
+    "latitude": 48.1477967249683
+  },
+  "visualBrief": "A slim two-storey gallery wing joins a 23 m trapezoidal head. Vertical ceramic rods blend into three complementary color groups. A ribbon of glazing and a tall corner opening define the public entrance.",
+  "size": [
+    34.394532203674316,
+    25.75,
+    100.0458984375
+  ],
+  "actualBounds": {
+    "min": [
+      -14.268548011779785,
+      -2.75,
+      -48.825897216796875
+    ],
+    "max": [
+      20.12598419189453,
+      23,
+      51.220001220703125
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z toward Theresienstraße. Local +X toward the northwestern glazed corner.",
+    "origin": "Center between the two end facades at the public floor datum."
+  },
+  "sourceFacts": [
+    "The 98 m long gallery has an approximately 18 m width and a 17 m roof.",
+    "The 34 by 17 m head rises to 23 m.",
+    "Sauerbruch Hutton arranged 36,000 rods in 23 glazes and three optical exterior groups.",
+    "The main public approach meets Türkenstraße and Theresienstraße."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.museum-brandhorst.de/en/architecture/",
+    "https://www.museum-brandhorst.de/imgs/Architektenstatement.pdf#page=2",
+    "https://www.museum-brandhorst.de/imgs/Architektenstatement.pdf#page=5",
+    "https://www.usmodernist.org/AN/AN-CA-2014-04.pdf#page=16",
+    "https://www.openstreetmap.org/way/28026817",
+    "https://www.openstreetmap.org/node/11099726845",
+    "https://www.pinakothek.de/en/visit/museum-brandhorst"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      11.573924347758295,
+      48.1477967249683
+    ],
+    "heading": 2.73458257163311,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/28026817",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The retained footprint anchors a long wing with a 23 m corner head and 17 m gallery. The arrival from Theresienstraße keeps the plaza edge and city street frontage."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The authored glazed and ceramic panels approximate the exterior. Individual rods, perforations and interior furnishings are simplified."
+  ],
+  "qaCameras": [
+    {
+      "name": "Theresienstraße corner",
+      "position": [
+        63,
+        28,
+        92
+      ],
+      "lookAt": [
+        1,
+        11,
+        17
+      ],
+      "fov": 43
+    },
+    {
+      "name": "Gallery wing",
+      "position": [
+        -76,
+        41,
+        -87
+      ],
+      "lookAt": [
+        0,
+        10,
+        1
+      ],
+      "fov": 42
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u2/u28/museum_brandhorst_munich/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "ceramic": {
+        "graph": "tile_glazed",
+        "slot": "wall",
+        "roughness": 0.51,
+        "metallic": 0
+      },
+      "backing": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.72,
+        "metallic": 0.16
+      },
+      "ribbon": {
+        "graph": "window_grid",
+        "slot": "window",
+        "roughness": 0.25,
+        "metallic": 0.15
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "Muted reflective entrance glazing",
+        "slot": "window",
+        "roughness": 0.29,
+        "metallic": 0.24
+      },
+      "base": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.72,
+        "metallic": 0.08
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ceramic": {
+            "graph": "tile_glazed",
+            "slot": "wall",
+            "roughness": 0.51,
+            "metallic": 0
+          },
+          "backing": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.72,
+            "metallic": 0.16
+          },
+          "ribbon": {
+            "graph": "window_grid",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.15
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Muted reflective entrance glazing",
+            "slot": "window",
+            "roughness": 0.29,
+            "metallic": 0.24
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.72,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ceramic": {
+            "graph": "tile_glazed",
+            "slot": "wall",
+            "roughness": 0.51,
+            "metallic": 0
+          },
+          "backing": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.72,
+            "metallic": 0.16
+          },
+          "ribbon": {
+            "graph": "window_grid",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.15
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Muted reflective entrance glazing",
+            "slot": "window",
+            "roughness": 0.29,
+            "metallic": 0.24
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.72,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10372,
+    "vertices": 20750,
+    "materials": 6,
+    "bytes": 875192,
+    "sha256": "sha256:03e367217393f1ae788c56a6f3120e9e42fe7eb84ac8e006284b58dda8051790"
+  }
+}

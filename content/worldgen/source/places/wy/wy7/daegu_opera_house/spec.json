@@ -1,0 +1,247 @@
+{
+  "id": "daegu_opera_house",
+  "assetId": "molen.worldgen.structure.daegu_opera_house",
+  "title": "Daegu Opera House",
+  "category": "opera house",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 128.5921,
+    "latitude": 35.88344
+  },
+  "visualBrief": "A piano-shaped theater with a thin rounded metal roof, blue-gray glass lobby, rear fly tower and separately retained forecourt.",
+  "size": [
+    82.00896835327148,
+    39.69999837875366,
+    69.67133712768555
+  ],
+  "actualBounds": {
+    "min": [
+      -41.3006591796875,
+      -5.599999904632568,
+      -34.503658294677734
+    ],
+    "max": [
+      40.708309173583984,
+      34.099998474121094,
+      35.16767883300781
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local X points east. The main forecourt is south of the curved glazed shell and east of Hoam-ro.",
+    "origin": "Named retained Daegu Opera House point."
+  },
+  "sourceFacts": [
+    "The operator depicts a glazed public foyer and a curved grand-piano silhouette.",
+    "The official fact sheet reports 34.1 m maximum height with four levels above grade.",
+    "The mapped footprint supplies the primary back edge, bowed public lobby and southwest forecourt edge."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://daeguoperahouse.org/eng/contents/03_facility/page.html?mid=179194196",
+    "https://www.daeguoperahouse.org/board/download.php?board_id=board_epds2&file=factsheet.pdf",
+    "https://www.buk.daegu.kr/tour/index.do?menu_id=00001002",
+    "https://www.openstreetmap.org/way/55052954",
+    "https://whc.unesco.org/en/list/1498/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      128.5921,
+      35.88344
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/55052954",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The geographic exterior replaces the separately mapped performance hall on W55052954."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Visible exterior bays, stage roof forms, and stair dimensions are representative."
+  ],
+  "qaCameras": [
+    {
+      "name": "glazed arrival at Hoam-ro",
+      "position": [
+        -85,
+        29,
+        100
+      ],
+      "lookAt": [
+        1,
+        9,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "curved foyer and opera roof",
+      "position": [
+        99,
+        32,
+        72
+      ],
+      "lookAt": [
+        6,
+        12,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "stage house and service edge",
+      "position": [
+        -79,
+        42,
+        -83
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wy/wy7/daegu_opera_house/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.93
+      },
+      "wall": {
+        "graph": "concrete_boardformed",
+        "slot": "wall",
+        "roughness": 0.88
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.69,
+        "metallic": 0.31
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.65,
+        "metallic": 0.22
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.23,
+        "metallic": 0.23
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.93
+          },
+          "wall": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.88
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.69,
+            "metallic": 0.31
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.23,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.93
+          },
+          "wall": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.88
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.69,
+            "metallic": 0.31
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.23,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1331,
+    "vertices": 2671,
+    "materials": 5,
+    "bytes": 115416,
+    "sha256": "sha256:c906c7ad5b7dd4f562ab86ba47809e148e40f729d98d9e122ed1a7a40be228c8"
+  }
+}

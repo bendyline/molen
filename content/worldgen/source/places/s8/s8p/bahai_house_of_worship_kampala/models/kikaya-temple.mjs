@@ -1,8 +1,10 @@
 /** Nine repeat bays beneath the Kikaya Hill sanctuary's ribbed dome. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import terraceGrade from './retained-terrace-grade.json' with { type: 'json' };
 
 export const surfaces = {
+  lawn: { localRef: 'palette:#ffffff', slot: 'foundation', roughness: 0.98, metallic: 0 },
   masonry: { graph: 'concrete_plain', slot: 'wall', roughness: 0.84, metallic: 0 },
   terrace: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
   tile: { graph: 'tile_ceramic', slot: 'roof', roughness: 0.63, metallic: 0 },
@@ -57,7 +59,25 @@ function bayPanel(out, slot, y0, y1, r0, r1, width, angle, shade) {
   );
 }
 
+function gardenApproach(out, skyline) {
+  const count = skyline ? 9 : 18;
+  const inner = ring(18.7, -0.023, count, -Math.PI / bays);
+  const lawnEdge = ring(22.7, -0.035, count, -Math.PI / bays);
+  const slopeToe = terraceGrade.toe.filter((_, i) => !skyline || i % 2 === 0);
+  for (let i = 0; i < count; i++) {
+    const next = (i + 1) % count;
+    face(out, 'lawn', [inner[i], lawnEdge[i], lawnEdge[next], inner[next]], [0.218, 0.316, 0.126]);
+    face(
+      out,
+      'lawn',
+      [lawnEdge[i], slopeToe[i], slopeToe[next], lawnEdge[next]],
+      [0.199, 0.292, 0.11],
+    );
+  }
+}
+
 function sanctuary(out, tier) {
+  gardenApproach(out, tier === 'skyline');
   const many = tier === 'master';
   const details = tier !== 'skyline';
   const centerShift = -Math.PI / bays;

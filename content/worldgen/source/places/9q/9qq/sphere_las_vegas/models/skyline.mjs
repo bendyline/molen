@@ -1,4 +1,4 @@
-// Skyline geometry sha256:52811556b54cbd076e7cf7900e797dfc481636a95dee5950fcf05d658eff18aa
+// Skyline geometry sha256:c608d702dcf1a26822d7314afb8844312df28e2d026ce1cec0db84d38bdf0eb6
 import { venueModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-venues-models.mjs';
 
 const model = venueModels.find(({ id }) => id === 'sphere_las_vegas');

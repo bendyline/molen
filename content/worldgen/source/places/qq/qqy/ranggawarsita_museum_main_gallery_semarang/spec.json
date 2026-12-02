@@ -1,0 +1,226 @@
+{
+  "id": "ranggawarsita_museum_main_gallery_semarang",
+  "assetId": "molen.worldgen.structure.ranggawarsita_museum_main_gallery_semarang",
+  "title": "Ranggawarsita Museum main gallery",
+  "category": "museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 110.38394629955292,
+    "latitude": -6.986036776790229
+  },
+  "visualBrief": "Two-storey gallery block in the western Semarang museum complex, with a warm joglo-derived tiled roof and sheltered arrival.",
+  "size": [
+    38.82166290283203,
+    15.700000286102295,
+    23.062000274658203
+  ],
+  "actualBounds": {
+    "min": [
+      -21.927587509155273,
+      -4.349999904632568,
+      -9.932000160217285
+    ],
+    "max": [
+      16.894075393676758,
+      11.350000381469727,
+      13.130000114440918
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is the southwest-facing model elevation.",
+    "origin": "Retained named gallery control point."
+  },
+  "sourceFacts": [
+    "The national museum registry describes the building scheme as modern joglo. The city visitor guide identifies the joglo at the front of the museum and double-storey exhibition galleries.",
+    "The campus plan distinguishes four exhibit buildings, the entrance hall and the other detached institutional structures.",
+    "The retained W558671846 marks the exact named two-storey gallery outline."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://museum.kemenbud.go.id/museum/profile/museum%2Bjawa%2Btengah%2Branggawarsita",
+    "https://pariwisata.semarangkota.go.id/frontend/web/index.php?id=70&r=site%2Fdaya-tarik-wisata-description",
+    "https://eprints2.undip.ac.id/id/eprint/20969/1/TA_Syafiqa%20Nur%20Amira_JEPANG.pdf#page=26",
+    "https://www.openstreetmap.org/way/558671846"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      110.38394629955292,
+      -6.986036776790229
+    ],
+    "heading": -0.9129077217035207,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/558671846",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named gallery block follows its retained outline, with a joglo-derived folded roof and fitted southwest access."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The facade bays and roof profiles are interpreted at medium-fi scale. The geographic file covers this named gallery shell and its doorstep."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach",
+      "position": [
+        35,
+        18,
+        45
+      ],
+      "lookAt": [
+        -3,
+        4,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "other gallery context",
+      "position": [
+        -38,
+        18,
+        -37
+      ],
+      "lookAt": [
+        -2,
+        4,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qq/qqy/ranggawarsita_museum_main_gallery_semarang/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "graph": "stone_sandstone",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "plaster": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.89
+      },
+      "tile": {
+        "graph": "slate",
+        "slot": "roof",
+        "roughness": 0.85
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.67,
+        "metallic": 0.13
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.32
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.89
+          },
+          "tile": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.85
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.67,
+            "metallic": 0.13
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.32
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.89
+          },
+          "tile": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.85
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.67,
+            "metallic": 0.13
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.32
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 520,
+    "vertices": 1064,
+    "materials": 5,
+    "bytes": 47800,
+    "sha256": "sha256:461e071b1b57a5470c1dce9e4d5febcc84bd61247e4c3c477d342df7d863765b"
+  }
+}

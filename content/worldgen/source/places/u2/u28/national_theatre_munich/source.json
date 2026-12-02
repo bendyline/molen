@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_theatre_munich",
+  "kind": "static-structure",
+  "title": "National Theatre Munich",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_theatre_munich",
+        "output": "assets/places/u2/u28/national_theatre_munich/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0b33b7a90705c23f38a248cf7a73cbecc8e1df951c4d91ff9902586722a1c83"
+      }
+    ],
+    "generators": [
+      {
+        "id": "outline",
+        "path": "models/site-outline.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/national-theatre.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

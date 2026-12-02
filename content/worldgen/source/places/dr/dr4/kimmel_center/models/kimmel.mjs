@@ -102,19 +102,23 @@ function roofVault(out, detail) {
 }
 
 function perimeter(out, detail) {
-  box(out, 'base', [-38.98, 0, -59.1], [38.95, 0.63, 58.85], base);
+  // Seat the slab into the viewer terrain and leave the Spruce Street sidewalk clear.
+  box(out, 'base', [-38.98, -0.92, -59.1], [34.16, 0.63, -49.9], base);
+  box(out, 'base', [-38.98, -0.92, -49.9], [37.64, 0.63, 58.85], base);
   for (const side of [-1, 1]) {
     const a = side < 0 ? -38.01 : 25.98;
-    const b = side < 0 ? -25.97 : 38.0;
+    const b = side < 0 ? -25.97 : 37.3;
     const t = side < 0 ? 16.78 : 17.6;
-    box(out, 'brick', [a, 0.59, -58.22], [b, t, 57.56], side > 0 ? brick[1] : brick[0]);
-    box(out, 'base', [a - 0.07, t - 0.43, -58.27], [b + 0.08, t + 0.25, 57.64], base);
-    box(out, 'brick', [a - 0.12, 3.0, -58.35], [b + 0.12, 3.37, 57.67], brick[2]);
-    box(out, 'roof', [a + 0.23, t + 0.18, -57.71], [b - 0.21, t + 0.55, 57.13], floor);
+    const rear = side < 0 ? -58.22 : -49.76;
+    box(out, 'brick', [a, 0.59, rear], [b, t, 57.56], side > 0 ? brick[1] : brick[0]);
+    box(out, 'base', [a - 0.07, t - 0.43, rear - 0.05], [b + 0.08, t + 0.25, 57.64], base);
+    box(out, 'brick', [a - 0.12, 3.0, rear - 0.13], [b + 0.12, 3.37, 57.67], brick[2]);
+    box(out, 'roof', [a + 0.23, t + 0.18, rear + 0.51], [b - 0.21, t + 0.55, 57.13], floor);
     if (detail.arch < 10) continue;
     const x = side < 0 ? a - 0.025 : b - 0.02;
     for (let i = 0; i < detail.facade; i++) {
-      const z = -54.3 + (i * 106.1) / detail.facade;
+      const first = Math.max(-54.3, rear + 0.45);
+      const z = first + (i * (51.8 - first)) / detail.facade;
       const y = i % 3 !== 0 ? 8.5 : 5.21;
       box(
         out,
@@ -125,11 +129,12 @@ function perimeter(out, detail) {
       );
     }
   }
-  box(out, 'brick', [-38.11, 0.62, -58.16], [38.13, 17.48, -53.07], brick[0]);
+  box(out, 'brick', [-38.11, 0.62, -58.16], [33.95, 17.48, -53.07], brick[0]);
+  box(out, 'brick', [25.98, 0.59, -53.07], [33.95, 17.48, -49.76], brick[1]);
   box(out, 'glazing', [-25.9, 0.65, 53.12], [25.89, spring + 0.12, 53.4], glass[1]);
   box(out, 'base', [-29.65, 4.73, 53.22], [29.61, 5.45, 57.18], base);
   box(out, 'brick', [-38.13, 0.6, 54.88], [-25.4, 15.25, 57.83], brick[1]);
-  box(out, 'brick', [25.4, 0.6, 55.01], [38.12, 16.4, 57.84], brick[0]);
+  box(out, 'brick', [25.4, 0.6, 55.01], [37.42, 16.4, 57.84], brick[0]);
   if (detail.arch < 10) return;
   for (let i = 0; i <= detail.facade; i++) {
     const x = -25.7 + (i * 51.4) / detail.facade;

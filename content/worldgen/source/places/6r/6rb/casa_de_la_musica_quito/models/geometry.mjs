@@ -4,7 +4,9 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   plinth: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.91, metallic: 0 },
@@ -47,6 +49,67 @@ function face(out, slot, p, shade) {
   quad(out, slot, p, normalFor(...p.slice(0, 3)), shade);
 }
 
+const at = (a,b,t) => [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+
+function entryRanges(a,b) {
+  const bounds = [site.entry.x0,site.entry.x1].map(x=>(x-a[0])/(b[0]-a[0])).sort((u,v)=>u-v);
+  return [[0,bounds[0]],[bounds[1],1]];
+}
+
+function addFoyerMullions(out, a, b, detail, bottom, point) {
+  const count = Math.ceil(Math.hypot(a[0]-b[0], a[1]-b[1]) / (detail===2 ? 2.44 : 4.98));
+  for (let j=0;j<count;j++) {
+    const p=at(a,b,j/count);
+    beam(out,'trim',point(p,bottom),point(p,9.1),.12,.14,trim);
+  }
+  const u=[a[0],a[1]+.027];
+  const v=[b[0],b[1]+.027];
+  face(out,'trim',[point(u,5.78),point(v,5.78),point(v,5.91),point(u,5.91)],trim);
+}
+
+function hillsideFoundation(out) {
+  const p=site.foundation;
+  for (const [i,a] of p.entries()) {
+    const b=p[(i+1)%p.length];
+    face(out,'plinth',[[a[0],a[2],a[1]],[a[0],.038,a[1]],[b[0],.038,b[1]],[b[0],b[2],b[1]]],gray);
+  }
+}
+
+function publicStair(out, detail) {
+  const e=site.entry;
+  const xs = [e.x0, (e.x0 + e.x1) / 2, e.x1];
+  const lead = [e.front[0], (e.front[0] + e.front[1]) / 2, e.front[1]];
+  const point = (side, y, depth) => [xs[side], y, lead[side] - depth];
+  let last = e.toeFoot;
+  for (let j = 0; j < e.treads; j++) {
+    const front = e.depth * j / e.treads;
+    const back = e.depth * (j + 1) / e.treads + .015;
+    const top = e.toe.map(y => y + (e.landing - y) * j / (e.treads - 1));
+    for (let k = 0; k < 2; k++) {
+      face(out, 'plinth', [point(k, top[k], back), point(k, top[k], front), point(k+1, top[k+1], front), point(k+1, top[k+1], back)], pale);
+      face(out, 'plinth', [point(k, last[k], front), point(k+1, last[k+1], front), point(k+1, top[k+1], front), point(k, top[k], front)], gray);
+    }
+    for (const side of [0, 2]) {
+      const floor = e.toeFoot[side];
+      const wall = [point(side,floor,front),point(side,top[side],front),point(side,top[side],back),point(side,floor,back)];
+      face(out, 'plinth', side===0 ? wall.reverse() : wall, gray);
+    }
+    last=top;
+  }
+  face(out, 'plinth', [point(0,e.landing,e.depth+.88),point(0,e.landing,e.depth-.03),point(2,e.landing,e.depth-.03),point(2,e.landing,e.depth+.88)], pale);
+  const door=(side,h)=>point(side,h,e.depth+.87);
+  face(out,'glass',[door(0,e.landing),door(2,e.landing),door(2,e.jambTop),door(0,e.jambTop)],tinted);
+  for(const side of [0,2]){
+    const reveal=[point(side,-.28,-.03),point(side,-.28,e.depth+.87),point(side,e.jambTop,e.depth+.87),point(side,e.jambTop,-.03)];
+    face(out,'plinth',side===0?reveal:reveal.reverse(),gray);
+    if(detail) beam(out,'trim',door(side,e.landing),door(side,e.jambTop),.125,.175,trim);
+  }
+  if(detail>1){
+    const x=(e.x0+e.x1)/2,z=(e.front[0]+e.front[1])/2-e.depth-.862;
+    beam(out,'trim',[x,e.landing,z],[x,e.jambTop,z],.14,.13,trim);
+  }
+}
+
 function bottom(out, detail) {
   const area = footprint.reduce((sum, a, i) => {
     const b = footprint[(i + 1) % footprint.length];
@@ -57,29 +120,21 @@ function bottom(out, detail) {
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i],
       b = ring[(i + 1) % ring.length];
-    face(out, 'plinth', [w(a, 0), w(b, 0), w(b, 2.32), w(a, 2.32)], gray);
     const front = Math.min(a[1], b[1]) > 1 && Math.max(a[0], b[0]) < 31;
-    const wall = front ? 'glass' : 'brick';
-    face(out, wall, [w(a, 2.32), w(b, 2.32), w(b, 9.1), w(a, 9.1)], front ? tinted : warm);
-    if (front && detail > 0) {
-      const count = Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1]) / (detail === 2 ? 2.44 : 4.98));
-      for (let j = 0; j < count; j++) {
-        const t = j / count;
-        const x = a[0] + (b[0] - a[0]) * t,
-          z = a[1] + (b[1] - a[1]) * t;
-        beam(out, 'trim', [x, 2.31, z], [x, 9.1, z], 0.12, 0.14, trim);
-      }
-      face(
-        out,
-        'trim',
-        [
-          w([a[0], a[1] + 0.027], 5.78),
-          w([b[0], b[1] + 0.027], 5.78),
-          w([b[0], b[1] + 0.027], 5.91),
-          w([a[0], a[1] + 0.027], 5.91),
-        ],
-        trim,
-      );
+    const entry = Math.min(a[0],b[0]) === -25.5 && Math.max(a[0],b[0]) === -6.68;
+    const ranges = entry ? entryRanges(a, b) : [[0, 1]];
+    for (const [from, to] of ranges) {
+      const u = at(a, b, from);
+      const v = at(a, b, to);
+      face(out, 'plinth', [w(u, 0), w(v, 0), w(v, 2.32), w(u, 2.32)], gray);
+      face(out, front ? 'glass' : 'brick', [w(u, 2.32), w(v, 2.32), w(v, 9.1), w(u, 9.1)], front ? tinted : warm);
+      if (front && detail > 0) addFoyerMullions(out, u, v, detail, 2.31, w);
+    }
+    if (entry) {
+      const u = at(a, b, ranges[0][1]);
+      const v = at(a, b, ranges[1][0]);
+      face(out, 'glass', [w(u,site.entry.jambTop), w(v,site.entry.jambTop), w(v,9.1), w(u,9.1)], tinted);
+      if (detail > 0) addFoyerMullions(out, u, v, detail, site.entry.jambTop, w);
     }
     face(out, 'body', [w(a, 9.1), w(b, 9.1), w(b, 10.92), w(a, 10.92)], pale);
   }
@@ -162,18 +217,8 @@ function performanceHall(out, detail) {
   bottom(out, detail);
   shell(out, detail, -29.15, 37.81, 31.58, 13.2, 21.6, true);
   shell(out, detail, -36.1, 20.37, 19.32, 12.35, 16.34, false);
-  box(out, 'plinth', [-34.7, 0, 18.61], [-12.2, 0.7, 23.07], gray);
-  box(out, 'plinth', [-34.1, 0.7, 18.61], [-12.57, 1.22, 22.41], gray);
-  box(out, 'trim', [-37.3, 7.87, 17.1], [-14.11, 8.21, 23.12], trim);
-  for (const x of [-36.9, -15]) {
-    box(
-      out,
-      'trim',
-      [x - 0.16, 0, x === -15 ? 22.48 : 20.75],
-      [x + 0.16, 7.9, x === -15 ? 22.79 : 21.06],
-      trim,
-    );
-  }
+  hillsideFoundation(out);
+  publicStair(out, detail);
 }
 
 export const buildSkyline = (out) => performanceHall(out, 0);

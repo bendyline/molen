@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
+  "kind": "static-structure",
+  "title": "National Sports Complex Indoor Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_sports_complex_indoor_stadium_phnom_penh",
+        "output": "assets/places/w6/w64/national_sports_complex_indoor_stadium_phnom_penh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1eea8d830ca9e7f02e3da9bb24815eeb9b5b30b20c57a43b5bd4c75b7e616f77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "outline",
+        "path": "models/site-outline.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/national-sports-indoor.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

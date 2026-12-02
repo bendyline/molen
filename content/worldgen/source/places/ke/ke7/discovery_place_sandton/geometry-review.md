@@ -1,16 +1,16 @@
 # 1 Discovery Place geometry review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The street and elevated views check connected curved glazed wings, both roof-lit atria, layered horizontal floor edges and vertical fins. The independent wing forms read through the public podium. Surrounding parking and terrace fixtures are outside scope.
+The retained outline carries three connected curved wings, a sloped grade wall and two contrasting skylights. The recessed frontage and its steps face Katherine Street. All 18 independent mapped building shapes and surrounding street corridors remain in World Explorer.
 
-Paragon describes a nine-level three-building headquarters. Wing spans and roof heights are visual estimates. The model includes two daylight atria and an abbreviated podium.
+The glazed panels, fins, skylight profiles and entrance steps use representative proportions based on exterior references. The building model covers the visible exterior, with no basement or interior geometry.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 804 | 1000 | 1 |
-| district | 3792 | 4000 | 6 |
-| street | 8508 | 16000 | 6 |
-| closeup | 8508 | 64000 | 6 |
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 981 |
+| district | 3033 |
+| street | 5181 |
+| closeup | 5181 |
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:61a605dca4ead8d4cdff312ecbfa7e69f86583a9618bea33efbafbd5184d02b6. Canonical runtime sha256:e51ba686bde6f0502aa2a665daf43bcf50a9c12cf91f71f0107606192276dd9e.
+Source sha256:c956664f3a05f8b306c27ea42221735948ece0c59bc489da8c77688330de6d8d. Runtime sha256:1578581d73cedabec152505b251b7938534e1a11dc1c490dcded6029447be350.
 
-The published Artefacts architectural inventory locates the headquarters. The property access drawing identifies the street boundaries and the north-facing Katherine Street frontage. Surveyed footprint and exact street alignment remain open. Native placement remains a draft pending footprint, elevation, overlap and live visual review. [Map feature](https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15515)
+[Native geographic placement review](native-placement-review.json)

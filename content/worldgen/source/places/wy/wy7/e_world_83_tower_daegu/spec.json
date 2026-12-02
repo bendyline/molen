@@ -1,0 +1,213 @@
+{
+  "id": "e_world_83_tower_daegu",
+  "assetId": "molen.worldgen.structure.e_world_83_tower_daegu",
+  "title": "E-World 83 Tower",
+  "category": "observation tower",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 128.56642,
+    "latitude": 35.85316
+  },
+  "sourceFacts": {
+    "opened": 1992,
+    "bodyMeters": 153,
+    "mastMeters": 49,
+    "modelTopMeters": 202,
+    "baseMinMeters": -2.797,
+    "shaftFootprint": 583267795,
+    "hostPodium": 670838626
+  },
+  "visualBrief": "A long warm concrete octagonal shaft carries a wider, triple-banded observation head and slender steel antenna on Duryu Hill.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points south-southwest toward the mapped pedestrian approach on the near side of the podium.",
+    "origin": "Retained W583267795 tower footprint anchor, with source centroid control derived from both exact fragments."
+  },
+  "geometrySource": "Original metre-scale exterior based on the retained W583267795 tower centroid and envelope, published 153 m plus 49 m structural dimensions, and daylight public photos.",
+  "referencePages": [
+    "https://www.daegutour.or.kr/bbs/board.php?bo_table=place&wr_id=10",
+    "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?menuSn=351&vcontsId=77261",
+    "https://eworld.kr/file/guideMap.pdf#page=1",
+    "https://www.kukinews.com/article/view/kuk201802010311",
+    "https://www.skydb.net/building/284190397/83-tower/",
+    "https://www.civitatis.com/en/daegu/tourist-bus/",
+    "https://www.openstreetmap.org/way/583267795",
+    "https://www.openstreetmap.org/way/670838626",
+    "https://whc.unesco.org/en/list/1498/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      128.56642,
+      35.85316
+    ],
+    "heading": -0.27085,
+    "elevation": 118.01756636077687,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/583267795",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wy/wy7/e_world_83_tower_daegu/models/tower-83.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.15,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.26,
+        "surfaces": {
+          "shaft": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.91
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "cladding": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "metallic": 0.11,
+            "roughness": 0.78
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.16,
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.43,
+            "metallic": 0.22
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "shaft": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.91
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "cladding": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "metallic": 0.11,
+            "roughness": 0.78
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.16,
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.43,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Tower-only exterior, including the structural shaft, observation head and mast above the attached independently mapped podium.",
+    "The exact upper height uses the published structural dimension. Relative contact uses retained regional terrain and the ordinary viewer podium. Observation band and detailed fabrication heights are proportional estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "duryu-hill-tower",
+      "position": [
+        133,
+        63,
+        250
+      ],
+      "lookAt": [
+        0,
+        97,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "octagonal-observation-head",
+      "position": [
+        31,
+        134,
+        -63
+      ],
+      "lookAt": [
+        0,
+        137,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    32.90854454040527,
+    204.79699993133545,
+    32.90854454040527
+  ],
+  "actualBounds": {
+    "min": [
+      -16.36627197265625,
+      -2.796999931335449,
+      -16.68827247619629
+    ],
+    "max": [
+      16.542272567749023,
+      202,
+      16.220272064208984
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8678,
+    "vertices": 17326,
+    "materials": 5,
+    "bytes": 731160,
+    "sha256": "sha256:ab3a35a960456dac647226eaa9cd892530ee89daa8ca07b48a94e96638b80020"
+  }
+}

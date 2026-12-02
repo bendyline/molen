@@ -1,0 +1,227 @@
+{
+  "id": "torre_de_cali",
+  "assetId": "molen.worldgen.structure.torre_de_cali",
+  "title": "Torre de Cali",
+  "category": "hotel tower",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.52862936258316,
+    "latitude": 3.458446472784999
+  },
+  "sourceFacts": {
+    "floors": 44,
+    "podiumFloors": 3,
+    "architecturalRoofMeters": 183,
+    "rooftopServiceMeters": 185.48,
+    "modelTopMeters": 211,
+    "heightIncludesTechnicalMast": true,
+    "mastEstimated": true,
+    "constructionCompletedAccordingToOwner": 1984,
+    "style": "Tiered sawtooth concrete and glass high-rise"
+  },
+  "visualBrief": "Tall sawtooth-edged concrete and glass mixed-use tower, pale vertical ribs, three podium levels, and a narrow mechanical top and mast.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is the Avenida 2 Norte side at the south-facing podium.",
+    "origin": "Retained podium approach within the public avenue context."
+  },
+  "geometrySource": "Original metre-scale exterior from the exact retained W308976770 tower outline, supported by the building owner and public exterior records.",
+  "referencePages": [
+    "https://edificiotorredecali.com/timeline_slider_post/3-diseno/",
+    "https://edificiotorredecali.com/nosotros/",
+    "https://www.skyscrapercenter.com/building/torre-de-cali/2212",
+    "https://es.wikipedia.org/wiki/Torre_de_Cali",
+    "https://pub-mediabox-storage.rxweb-prd.com/exhibitor/document/exh-5ebc5b97-54de-4ac5-bcff-002f7faa82af/14929416-02f9-4e7e-8a16-c4ce93c97125.pdf#page=19",
+    "https://commons.wikimedia.org/wiki/File:Torre_de_Cali%2B.jpg",
+    "https://www.openstreetmap.org/way/308976770",
+    "https://whc.unesco.org/en/statesparties/co/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -76.52862936258316,
+      3.458446472784999
+    ],
+    "heading": 0.592427353436253,
+    "datum": "sea-level",
+    "elevation": 986.031,
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/308976770",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d2/d29/torre_de_cali/models/torre-de-cali.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.6,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "rim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.76
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.46,
+            "roughness": 0.63
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.37
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "rim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.76
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.46,
+            "roughness": 0.63
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.37
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Medium-fi exterior. The three-level commercial podium and steps belong to the tower footprint, with adjacent map buildings left independent.",
+    "The ordinary regional viewer terrain has a deep cross-slope along the shaft’s rear. The modeled foundation follows that viewer grade, which is an exterior approximation."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-river-skyline",
+      "position": [
+        113,
+        91,
+        229
+      ],
+      "lookAt": [
+        0,
+        96,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "street-level",
+      "position": [
+        14,
+        7,
+        49
+      ],
+      "lookAt": [
+        0.48,
+        6.2,
+        15.4
+      ],
+      "fov": 44
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    37.36367225646973,
+    228.05999946594238,
+    38.91687202453613
+  ],
+  "actualBounds": {
+    "min": [
+      -15.669059753417969,
+      -17.059999465942383,
+      -18.006872177124023
+    ],
+    "max": [
+      21.694612503051758,
+      211,
+      20.90999984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4218,
+    "vertices": 8372,
+    "materials": 6,
+    "bytes": 355728,
+    "sha256": "sha256:d538b38ee466a7106ddb1f7acc60c32fae831ede526902cde93932a7a0c06903"
+  }
+}

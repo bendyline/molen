@@ -14,7 +14,7 @@
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the square in the study draft. Set the final entrance face and ring against the named building outline."
+    "note": "Local +Z faces the west belfry entrance. Local -Z points to the rounded east apse."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 53.35,
@@ -35,11 +35,11 @@
       126.62129,
       45.76819
     ],
-    "heading": 0,
+    "heading": -1.2655731929502145,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/338425563",
     "sourceDocument": "site-reference.json",
-    "note": "Named OSM cathedral footprint, now a museum, distinct from other same-name structures in the corpus. Corpus search used the exact Wikidata identity and OSM way."
+    "note": "Exact retained church perimeter and west entrance verified with geotag and typical native viewer terrain."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -76,6 +76,12 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "roughness": 0.38
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "dark timber",
+            "roughness": 0.84
           }
         }
       }
@@ -84,8 +90,7 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Representative brick exterior. Dome profiles, windows and stone steps are approximate. Five independent plaza buildings and neighboring roads remain outside the footprint mask."
   ],
   "qaCameras": [
     {
@@ -135,20 +140,20 @@
     "optimize": false
   },
   "size": [
-    36.04594039916992,
-    53.349998474121094,
-    39
+    23.620673179626465,
+    57.349998474121094,
+    45.326486587524414
   ],
   "actualBounds": {
     "min": [
-      -18.02297019958496,
-      0,
-      -18.350000381469727
+      -11.892755508422852,
+      -4,
+      -22.12648582458496
     ],
     "max": [
-      18.02297019958496,
+      11.727917671203613,
       53.349998474121094,
-      20.649999618530273
+      23.200000762939453
     ]
   },
   "sharedSurfaces": [
@@ -174,10 +179,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4212,
-    "vertices": 8580,
-    "materials": 5,
-    "bytes": 362680,
-    "sha256": "sha256:491a905e7bc421230af7118759e7625c2356531f078736de98b42dec9c79d951"
+    "triangles": 6224,
+    "vertices": 12836,
+    "materials": 6,
+    "bytes": 540396,
+    "sha256": "sha256:c2d86ba987f445e6dfab7a076690d63c787da4f9710b11138e85455f863159f8"
   }
 }

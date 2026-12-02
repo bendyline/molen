@@ -1,413 +1,970 @@
 /** Original center Strip exteriors in meter-scale, street-facing local frames. */
-import { beam, beamPath, loft, sphere } from './authored-structure-mesh.mjs';
-import { block, color, curvedSlab, pavilion, ringTower } from './las-vegas-geometry.mjs';
+import earcut from 'earcut';
+import { beam, beamPath, loft, normalFor, sphere } from './authored-structure-mesh.mjs';
+import { block, color, ringTower } from './las-vegas-geometry.mjs';
 import { quad, tube } from './structure-mesh.mjs';
 
 const west = -Math.PI / 2;
-const cream = '#e0cfb1';
-const limestone = '#e6d7bb';
-const slate = '#576a80';
 const glazing = '#547186';
 const nickel = '#a2a8aa';
 const iron = '#8d674c';
 const wheelWhite = '#e4e2d8';
 
-function hippedRoof(out, x, z, width, depth, base, height, hex = slate) {
-  const ring = (y, w, d) => [
-    [x - w / 2, y, z + d / 2],
-    [x + w / 2, y, z + d / 2],
-    [x + w / 2, y, z - d / 2],
-    [x - w / 2, y, z - d / 2],
-  ];
-  loft(
-    out,
-    'roof',
-    [
-      ring(base, width, depth),
-      ring(base + height * 0.75, width * 0.86, depth * 0.64),
-      ring(base + height, width * 0.65, depth * 0.45),
+// The retained W27831699 leg pockets are metres east and south of the Paris anchor.
+const parisEiffelCenter = [-2.336, -4.185];
+const parisEiffelFootings = [
+  {
+    center: [-39.503, -4.448],
+    outline: [
+      [-41.27, -6.241, -1.117],
+      [-37.71, -6.215, -1.134],
+      [-37.736, -2.655, -1.1],
+      [-41.296, -2.681, -1.073],
     ],
-    color(hex),
+  },
+  {
+    center: [-0.125, 25.033],
+    outline: [
+      [-1.766, 26.942, -1.139],
+      [-2.034, 23.392, -1.133],
+      [1.516, 23.124, -1.149],
+      [1.784, 26.674, -1.149],
+    ],
+  },
+  {
+    center: [29.777, -4.659],
+    outline: [
+      [31.583, -2.905, -1.596],
+      [28.023, -2.853, -1.562],
+      [27.971, -6.413, -1.594],
+      [31.531, -6.465, -1.607],
+    ],
+  },
+  {
+    center: [0.507, -32.666],
+    outline: [
+      [2.455, -34.26, -1.592],
+      [2.101, -30.718, -1.53],
+      [-1.441, -31.072, -1.53],
+      [-1.087, -34.614, -1.533],
+    ],
+  },
+];
+
+function parisEiffelLocal([eastMetres, southMetres], y) {
+  return [southMetres, y, -eastMetres];
+}
+
+function parisEiffelPoint(i, y, radius) {
+  const origin = parisEiffelCenter;
+  const [e, s] = parisEiffelFootings[i].center;
+  return parisEiffelLocal(
+    [origin[0] + (e - origin[0]) * radius, origin[1] + (s - origin[1]) * radius],
+    y,
   );
 }
 
-/** One glazed surface with continuous piers and floor strips, in front of a wall volume. */
-function glazedBays(out, x, z, width, bottom, top, bays, floors, glass, frame, turn = 0) {
-  const [c, a] = [
-    [1, 0],
-    [0, 1],
-    [-1, 0],
-    [0, -1],
-  ][turn];
-  const point = ([u, y, depth]) => [u * c + depth * a, y, depth * c - u * a];
-  const panel = (slot, westX, eastX, low, high, depth, tint) =>
-    quad(
-      out,
-      slot,
-      [
-        [westX, low, depth],
-        [eastX, low, depth],
-        [eastX, high, depth],
-        [westX, high, depth],
-      ].map(point),
-      [a, 0, c],
-      tint,
-    );
-  const start = x - width / 2;
-  const end = x + width / 2;
-  const frameTint = color(frame);
-  panel('glass', start, end, bottom, top, z, color(glass));
-  if (!floors) return;
-  for (let i = 1; i < floors; i++) {
-    const y = bottom + ((top - bottom) * i) / floors;
-    panel('trim', start, end, y - 0.24, y + 0.24, z + 0.035, frameTint);
+function parisEiffelDeck(out, y, radius, rise, slot, hex) {
+  const lower = parisEiffelFootings.map((_, i) => parisEiffelPoint(i, y, radius));
+  const upper = parisEiffelFootings.map((_, i) => parisEiffelPoint(i, y + rise, radius));
+  for (let i = 0; i < upper.length; i++) {
+    const j = (i + 1) % upper.length;
+    const points = [lower[i], lower[j], upper[j], upper[i]];
+    quad(out, slot, points, normalFor(...points), color(hex));
   }
-  const halfPier = Math.min(0.42, width / bays / 5);
-  for (let i = 1; i < bays; i++) {
-    const px = start + (width * i) / bays;
-    panel('trim', px - halfPier, px + halfPier, bottom, top, z + 0.075, frameTint);
-  }
+  quad(out, 'roof', upper, [0, 1, 0], color(hex));
 }
 
-function longGuestroomSides(out, x, z, width, depth, bottom, top, floors, glass, frame) {
-  if (width >= depth) {
-    glazedBays(
-      out,
-      -x,
-      -z + depth / 2 + 0.08,
-      width - 6,
-      bottom,
-      top,
-      Math.round(width / 4.3),
-      floors,
-      glass,
-      frame,
-      2,
-    );
-    return;
-  }
-  for (const side of [-1, 1]) {
-    glazedBays(
-      out,
-      -side * z,
-      side * x + width / 2 + 0.08,
-      depth - 6,
-      bottom,
-      top,
-      Math.round(depth / 4.3),
-      floors,
-      glass,
-      frame,
-      side > 0 ? 1 : 3,
-    );
-  }
-}
-
-function eiffelTower(out, detail) {
-  const tint = color(iron);
-  const levels = [
-    [1.2, 31],
-    [15, 25.5],
-    [31, 19.5],
-    [59, 11.7],
-    [87, 7.7],
-    [115, 4.8],
-    [137, 3.6],
-    [145, 3.4],
+function paris(out, detail) {
+  const bronze = color('#876b53');
+  const darkBronze = color('#735d49');
+  const stations = [
+    [1.35, 1],
+    [13, 0.81],
+    [29.0, 0.61],
+    [59, 0.37],
+    [87, 0.25],
+    [115, 0.157],
+    [137, 0.117],
+    [145, 0.103],
   ];
-  const corners = [
-    [-1, 1],
-    [1, 1],
-    [1, -1],
-    [-1, -1],
-  ];
-  const node = ([y, r], [x, z]) => [x * r, y, z * r];
-  const legs = detail ? levels : [levels[0], levels[1], levels[2], levels[4], levels[6], levels[7]];
-  for (const corner of corners) {
-    const [x, , z] = node(levels[0], corner);
-    block(out, x, z, 4.7, 4.7, 0, 1.4, '#b2a28c', { slot: 'foundation' });
+  const railStations = detail
+    ? stations
+    : [stations[0], stations[1], stations[2], stations[4], stations[7]];
+  const crossStations = detail ? stations.slice(2) : [stations[2], stations[4], stations[7]];
+  for (const [i, footing] of parisEiffelFootings.entries()) {
+    const corners = footing.outline.toReversed();
+    for (const [j, a] of corners.entries()) {
+      const b = corners[(j + 1) % corners.length];
+      const points = [
+        parisEiffelLocal(a, a[2]),
+        parisEiffelLocal(b, b[2]),
+        parisEiffelLocal(b, 1.5),
+        parisEiffelLocal(a, 1.5),
+      ];
+      quad(out, 'foundation', points, normalFor(...points), color('#a3917d'));
+    }
+    const top = corners.map((p) => parisEiffelLocal(p, 1.5));
+    quad(out, 'foundation', top, [0, 1, 0], color('#a3917d'));
     beamPath(
       out,
       'trim',
-      legs.map((level) => node(level, corner)),
-      detail ? 1.8 : 2.4,
-      detail ? 1.8 : 2.4,
-      tint,
+      railStations.map(([y, radius]) => parisEiffelPoint(i, y, radius)),
+      detail ? 1.7 : 2.15,
+      detail ? 1.7 : 2.15,
+      bronze,
     );
-  }
 
-  const spans = detail ? levels.slice(2) : [levels[2], levels[4], levels[7]];
-  for (let side = 0; side < corners.length; side++) {
-    const a = corners[side];
-    const b = corners[(side + 1) % corners.length];
-    const ribStations = detail ? 8 : 4;
-    const rib = Array.from({ length: ribStations + 1 }, (_, i) => {
-      const t = i / ribStations;
-      const inset = 1 - 0.24 * Math.sin(t * Math.PI);
-      return [
-        24.6 * (a[0] + (b[0] - a[0]) * t) * inset,
-        13 + 15.4 * Math.sin(t * Math.PI),
-        24.6 * (a[1] + (b[1] - a[1]) * t) * inset,
-      ];
+    const j = (i + 1) % parisEiffelFootings.length;
+    const archCount = detail ? 10 : 4;
+    const arch = Array.from({ length: archCount + 1 }, (_, k) => {
+      const t = k / archCount;
+      const middle = Math.sin(t * Math.PI);
+      const height = 12.8 + middle * 12.2;
+      const radius = 0.79 - middle * 0.22;
+      const a = parisEiffelPoint(i, height, radius);
+      const b = parisEiffelPoint(j, height, radius);
+      return a.map((v, l) => v + (b[l] - v) * t);
     });
-    beamPath(out, 'trim', rib, detail ? 1.25 : 1.9, detail ? 1.25 : 1.9, tint);
-    for (let i = 1; i < spans.length; i++) {
-      const lo = spans[i - 1];
-      const hi = spans[i];
-      const thickness = detail ? 0.68 : 1.25;
-      beam(out, 'trim', node(lo, a), node(hi, b), thickness, thickness, tint);
+    beamPath(out, 'trim', arch, detail ? 1.0 : 1.38, detail ? 1.0 : 1.38, bronze);
+
+    for (let k = 1; k < crossStations.length; k++) {
+      const low = crossStations[k - 1];
+      const high = crossStations[k];
+      const thickness = detail ? 0.72 : 1.04;
+      beam(
+        out,
+        'trim',
+        parisEiffelPoint(i, ...low),
+        parisEiffelPoint(j, ...high),
+        thickness,
+        thickness,
+        darkBronze,
+      );
       if (detail) {
-        beam(out, 'trim', node(lo, b), node(hi, a), thickness, thickness, tint);
-        beam(out, 'trim', node(hi, a), node(hi, b), 0.75, 0.75, tint);
+        beam(
+          out,
+          'trim',
+          parisEiffelPoint(j, ...low),
+          parisEiffelPoint(i, ...high),
+          0.69,
+          0.69,
+          bronze,
+        );
+        beam(
+          out,
+          'trim',
+          parisEiffelPoint(i, ...high),
+          parisEiffelPoint(j, ...high),
+          0.67,
+          0.67,
+          bronze,
+        );
       }
     }
   }
 
-  for (const [y, span, depth] of [
-    [30, 45, 4.2],
-    [58, 27, 3.3],
-    [143, 9.6, 5],
-  ]) {
-    block(out, 0, 0, span, span, y, y + depth, iron, { slot: 'trim' });
-    if (detail) {
-      block(out, 0, 0, span + 0.8, span + 0.8, y + depth - 0.5, y + depth + 0.15, '#b1916d', {
-        slot: 'trim',
-      });
-    }
-  }
+  parisEiffelDeck(out, 29.5, 0.68, 3.0, 'trim', '#8a6d53');
+  parisEiffelDeck(out, 32.5, 0.615, 2.0, 'glass', '#6b645e');
+  parisEiffelDeck(out, 58, 0.4, 2.6, 'trim', '#96765a');
+  parisEiffelDeck(out, 143, 0.145, 3.9, 'glass', '#6e5e51');
+  parisEiffelDeck(out, 146.8, 0.158, 1.6, 'trim', '#891f21');
+  const [e, s] = parisEiffelCenter;
   ringTower(
     out,
-    0,
-    0,
+    s,
+    -e,
     [
-      [148, 3.6, 3.6],
+      [148.4, 3.6, 3.6],
       [152, 2.45, 2.45, 'trim', iron],
       [160, 1.15, 1.15, 'trim', iron],
-      [165, 0.42, 0.42, 'trim', iron],
+      [164.8968, 0.42, 0.42, 'trim', iron],
     ],
     detail ? 10 : 6,
   );
 }
 
-function triumphalArch(out, x, z, detail) {
-  for (const side of [-1, 1]) {
-    block(out, x + side * 10.1, z, 5.8, 14, 0, 23, limestone, { slot: 'stone' });
-    block(out, x + side * 10.1, z, 6.5, 14.7, 0, 1.7, cream, { slot: 'stone' });
-    if (detail) {
-      block(out, x + side * 10.1, z + 7.18, 3.15, 0.42, 4.4, 13.4, cream, { slot: 'stone' });
-    }
-  }
-  // Extrude the masonry ring in separate voussoir spans, leaving a true through opening.
-  const cuts = detail ? 12 : 4;
-  for (let i = 0; i < cuts; i++) {
-    const angle = (j) => (Math.PI * j) / cuts;
-    const inner = (j) => [x + Math.cos(angle(j)) * 7.4, 10.2 + Math.sin(angle(j)) * 7.4];
-    const outer = (j) => [x + Math.cos(angle(j)) * 10.4, 10.2 + Math.sin(angle(j)) * 10.4];
-    const face = [outer(i + 1), inner(i + 1), inner(i), outer(i)];
-    const rings = [-7, 7].map((offset) => face.map(([px, y]) => [px, y, z + offset]));
-    loft(out, 'stone', rings, color(limestone));
-  }
-  block(out, x, z, 27.2, 14.6, 20.3, 26.5, limestone, { slot: 'stone' });
-  block(out, x, z, 28.5, 15.6, 26.5, 28.2, cream, { slot: 'stone' });
-  block(out, x, z, 25.5, 13.4, 28.2, 31.2, limestone, { slot: 'stone' });
+// Retained W27897922 Resort Tower footprint, in metres east and south of Horseshoe.
+const horseshoeFooting = [
+  [-113.887, -82.638, -0.442],
+  [-113.669, -85.472, -0.473],
+  [-108.596, -87.887, -0.5],
+  [-108.358, -96.233, -0.564],
+  [-69.455, -95.184, -0.943],
+  [-69.484, -93.215, -0.908],
+  [-65.285, -93.153, -0.956],
+  [-65.256, -95.071, -0.957],
+  [96.908, -90.698, -3.475],
+  [97.147, -82.116, -3.479],
+  [102.208, -78.983, -3.537],
+  [102.208, -75.903, -3.503],
+  [96.669, -73.254, -3.47],
+  [96.192, -64.425, -3.461],
+  [8.867, -67.078, -1.935],
+  [6.696, 16.382, -1.31],
+  [-2.621, 16.143, -1.126],
+  [-5.517, 21.936, -0.992],
+  [-8.329, 21.936, -0.936],
+  [-10.739, 15.911, -0.965],
+  [-18.372, 15.672, -0.814],
+  [-15.96, -68.752, -1.495],
+  [-109.067, -71.405, -0.383],
+  [-108.829, -79.747, -0.471],
+];
+
+function horseshoeLocal([east, south], y) {
+  return [south, y, -east];
 }
 
-function paris(out, detail) {
-  // The Bordeaux sits east of the Eiffel replica. The separate Versailles wing is north.
-  pavilion(out, 20, -107, 157, 106, 0, 13, cream);
-  pavilion(out, -44, -55, 65, 67, 0, 15, limestone);
-  for (const [x, z, w, d, height] of [
-    [23, -133, 105, 30, 112],
-    [-22, -139, 30, 67, 107],
-    [70, -138, 30, 59, 106],
-  ]) {
-    block(out, x, z, w, d, 0, height - 14, limestone, { slot: 'stone' });
-    block(out, x, z, w + 1.1, d + 1.1, height - 15.4, height - 14, cream, { slot: 'stone' });
-    hippedRoof(out, x, z, w + 1.1, d + 1.1, height - 14, 14);
-    if (detail) {
-      glazedBays(
-        out,
-        x,
-        z + d / 2 + 0.08,
-        w - 5,
-        16,
-        height - 17,
-        Math.round(w / 4.6),
-        25,
-        '#65727f',
-        limestone,
-      );
-      longGuestroomSides(out, x, z, w, d, 16, height - 17, 25, '#65727f', limestone);
-      for (const part of [-0.29, 0, 0.29]) {
-        const dormerX = x + part * w;
-        block(out, dormerX, z + d * 0.31, 3.5, 3.2, height - 10.3, height - 6.5, limestone, {
-          slot: 'stone',
-        });
-        hippedRoof(out, dormerX, z + d * 0.31, 4.2, 3.7, height - 6.5, 1.9);
-      }
-    }
+function horseshoeWall(out, a, b, lowA, lowB, high, slot, hex) {
+  const points = [
+    horseshoeLocal(a, lowA),
+    horseshoeLocal(b, lowB),
+    horseshoeLocal(b, high),
+    horseshoeLocal(a, high),
+  ];
+  const normal = normalFor(...points);
+  quad(out, slot, points, normal, color(hex));
+  return normal;
+}
+
+function horseshoeWindows(out, a, b, normal, detail) {
+  const width = Math.hypot(a[0] - b[0], a[1] - b[1]);
+  if (width < 11) return;
+
+  const inset = Math.min(0.24, 2.2 / width);
+  const bottom = 14.2;
+  const top = 76.2;
+  const floors = 22;
+  const bays = Math.max(2, Math.round(width / 4.1));
+  const position = (fraction, y, relief) => {
+    const point = a.map((v, i) => v + (b[i] - v) * fraction);
+    const [x, , z] = horseshoeLocal(point, y);
+    return [x + normal[0] * relief, y, z + normal[2] * relief];
+  };
+  function panel(slot, start, end, low, high, relief, hex) {
+    const points = [
+      position(start, low, relief),
+      position(end, low, relief),
+      position(end, high, relief),
+      position(start, high, relief),
+    ];
+    quad(out, slot, points, normal, color(hex));
   }
-  block(out, -96, -126, 100, 30, 0, 96, '#d3c4b0');
-  block(out, -96, -109.95, 97, 2.2, 15, 94, '#6d8295', { slot: 'glass' });
-  block(out, -96, -126, 102, 32, 96, 100, '#696c74', { slot: 'roof' });
-  if (detail) {
-    glazedBays(out, -96, -108.82, 95, 17, 94, 23, 24, '#6d8295', '#c3b9ad');
-    longGuestroomSides(out, -96, -126, 100, 30, 17, 94, 24, '#6d8295', '#c3b9ad');
-    block(out, -53, -111, 15, 6.2, 9, 14, '#8794a1', { slot: 'glass' });
+
+  panel('glass', inset, 1 - inset, bottom, top, 0.023, '#485456');
+  for (let floor = 1; floor < floors; floor += detail ? 1 : 4) {
+    const y = bottom + ((top - bottom) * floor) / floors;
+    panel('trim', inset, 1 - inset, y - 0.32, y + 0.37, 0.048, '#a49b89');
   }
-  eiffelTower(out, detail);
-  triumphalArch(out, 84, -44, detail);
+  for (let bay = 1; bay < bays; bay += detail ? 1 : 2) {
+    const x = inset + ((1 - 2 * inset) * bay) / bays;
+    const half = (bay % 5 === 0 ? 0.45 : 0.14) / width;
+    panel('wall', x - half, x + half, bottom, top, 0.069, '#d6c9ae');
+  }
 }
 
 function horseshoe(out, detail) {
-  pavilion(out, 3, 18, 117, 112, 0, 14, '#c8b9a7');
-  block(out, -3, -12, 127, 33, 0, 100, '#c6b7a2');
-  for (const x of [-38, 32]) {
-    block(out, x, 5.35, 57, 1.6, 14, 93, '#676d6f', { slot: 'glass' });
-    if (detail) glazedBays(out, x, 6.18, 55.5, 16, 93, 13, 22, '#657072', '#bcb09e');
+  const outline = horseshoeFooting.toReversed();
+  for (const [index, a] of outline.entries()) {
+    const b = outline[(index + 1) % outline.length];
+    horseshoeWall(out, a, b, a[2], b[2], 3.4, 'foundation', '#998d7b');
+    horseshoeWall(out, a, b, 3.4, 3.4, 12.0, 'wall', '#b9a88d');
+    const normal = horseshoeWall(out, a, b, 12.0, 12.0, 77.3, 'wall', '#d9c9ad');
+    horseshoeWindows(out, a, b, normal, detail);
+    horseshoeWall(out, a, b, 77.3, 77.3, 82, 'trim', '#b9ac93');
   }
-  block(out, -3, 5.6, 10.5, 2.3, 11, 96, '#d8c8af');
-  block(out, -3, -12, 131, 36, 97, 102, '#bfb099');
-  block(out, -4, 76, 80, 23, 7.8, 10.1, '#8c7767', { slot: 'trim' });
-  block(out, -4, 74.24, 71, 0.55, 2.8, 7.8, '#555f64', { slot: 'glass' });
-  for (const x of [-33, -13, 7, 27]) {
-    block(out, x, 84, 1.25, 1.25, 0, 8, '#b19b85', { slot: 'stone' });
+  const roof = outline.map((point) => horseshoeLocal(point, 82));
+  const triangles = earcut(roof.flatMap(([x, , z]) => [x, z]));
+  for (let i = 0; i < triangles.length; i += 3) {
+    const triangle = triangles.slice(i, i + 3).map((j) => roof[j]);
+    if (normalFor(...triangle)[1] < 0) triangle.reverse();
+    out.addTriangle(
+      'roof',
+      'palette:#ffffff',
+      triangle,
+      [0, 1, 0],
+      triangle.map(([x, , z]) => [x, z]),
+      color('#aaa395'),
+    );
+  }
+}
+
+// Retained hotel plan in metres east and south, with distinct route apertures below the podium.
+const vanderpumpGround = [
+  [
+    [-63.692, 2.857, -0.517],
+    [-63.46, -0.163, -0.535],
+    [-63.137, -1.131, -0.542],
+    [-60.41, -1.225, -0.592],
+    [-58.287, -1.246, -0.603],
+    [-58.287, -1.298, -0.603],
+    [-58.235, -1.3, -0.604],
+    [-58.308, -3.422, -0.629],
+    [-58.548, -27.335, -0.633],
+    [-58.088, -30.207, -0.642],
+    [-56.169, -31.742, -0.669],
+    [-53.653, -32.657, -0.692],
+    [-50.46, -32.391, -0.725],
+    [-50.218, -35.54, -0.751],
+    [-20.545, -34.092, -1.155],
+    [-20.303, -37.955, -1.192],
+    [-7.978, -37.472, -1.404],
+    [-7.978, -43.442, -1.394],
+    [7.614, -43.794, -1.559],
+    [34.425, -43.045, -1.964],
+    [33.943, -29.053, -1.944],
+    [47.187, -28.762, -2.113],
+    [47.125, -28.5, -2.112],
+    [49.68, -27.891, -2.116],
+    [51.866, -26.434, -2.143],
+    [52.405, -27.243, -2.14],
+    [53.076, -27.083, -2.155],
+    [53.162, -26.177, -2.165],
+    [55.791, -26.427, -2.193],
+    [55.647, -23.269, -2.193],
+    [98.156, -21.812, -2.46],
+    [102.585, -19.521, -2.522],
+    [101.085, -19.06, -2.506],
+    [100.185, -19.96, -2.495],
+    [98.484, -18.259, -2.504],
+    [96.185, -17.552, -2.485],
+    [96.56, -16.335, -2.494],
+    [95.868, -15.644, -2.498],
+    [94.589, -16.002, -2.493],
+    [93.952, -13.728, -2.501],
+    [92.282, -12.058, -2.498],
+    [93.222, -11.118, -2.51],
+    [92.586, -8.85, -2.54],
+    [91.437, -8.658, -2.524],
+    [91.846, -6.204, -2.554],
+    [91.175, -3.809, -2.58],
+    [91.928, -3.598, -2.584],
+    [92.466, -1.806, -2.619],
+    [91.716, 0.171, -2.65],
+    [92.989, 0.654, -2.65],
+    [93.213, 1.997, -2.65],
+    [93.588, 1.934, -2.65],
+    [94.473, 4.883, -2.691],
+    [93.522, 6.098, -2.699],
+    [95.241, 7.444, -2.757],
+    [95.868, 9.535, -2.811],
+    [97.346, 9.091, -2.831],
+    [99.508, 10.783, -2.868],
+    [98.197, 11.2, -2.876],
+    [64.625, 10.962, -2.458],
+    [64.625, 10.247, -2.458],
+    [56.774, 10.009, -2.302],
+    [56.778, 9.703, -2.302],
+    [56.747, 9.703, -2.302],
+    [56.747, 9.672, -2.302],
+    [54.613, 9.672, -2.269],
+    [40.345, 9.462, -2.116],
+    [40.345, 9.43, -2.116],
+    [38.211, 9.43, -2.088],
+    [37.18, 9.415, -2.068],
+    [32.026, 9.259, -1.966],
+    [32.026, 9.974, -1.966],
+    [18.577, 9.266, -1.624],
+    [16.108, 10.501, -1.575],
+    [13.232, 11.306, -1.518],
+    [0.495, 10.91, -1.342],
+    [-4.404, 8.551, -1.277],
+    [-19.93, 7.904, -1.048],
+    [-19.912, 7.064, -1.053],
+    [-21.525, 7.03, -1.049],
+    [-22.932, 6.242, -1.032],
+    [-23.352, 6.992, -1.024],
+    [-45.186, 6.537, -0.743],
+    [-47.302, 6.431, -0.703],
+    [-47.305, 6.493, -0.703],
+    [-47.367, 6.492, -0.701],
+    [-47.411, 8.61, -0.7],
+    [-47.457, 9.526, -0.7],
+    [-48.254, 9.51, -0.684],
+    [-48.959, 9.913, -0.67],
+    [-59.485, 9.913, -0.538],
+    [-59.605, 9.885, -0.536],
+    [-59.749, 9.819, -0.533],
+    [-62.531, 6.805, -0.514],
+  ],
+  [
+    [98.393, -5.851, -2.574],
+    [99.663, -10.388, -2.574],
+    [101.885, -12.61, -2.574],
+    [106.907, -14.155, -2.587],
+    [108.977, -14.115, -2.604],
+    [109.97, -13.075, -2.625],
+    [111.617, -6.251, -2.65],
+    [110.886, -1.281, -2.706],
+    [103.609, -2.163, -2.634],
+    [98.697, -4.026, -2.575],
+  ],
+];
+const vanderpumpPodium = [
+  [-63.692, 2.857],
+  [-63.46, -0.163],
+  [-62.769, -2.235],
+  [-61.53, -3.969],
+  [-60.576, -27.115],
+  [-59.991, -27.115],
+  [-58.473, -29.899],
+  [-56.169, -31.742],
+  [-53.653, -32.657],
+  [-50.46, -32.391],
+  [-50.218, -35.54],
+  [-20.545, -34.092],
+  [-20.303, -37.955],
+  [-7.978, -37.472],
+  [-7.978, -44.23],
+  [34.425, -43.045],
+  [33.943, -29.053],
+  [55.888, -28.571],
+  [55.647, -23.269],
+  [98.156, -21.812],
+  [105.019, -18.262],
+  [109.97, -13.075],
+  [111.617, -6.251],
+  [110.434, 1.792],
+  [106.666, 7.444],
+  [103.398, 9.545],
+  [98.197, 11.2],
+  [64.625, 10.962],
+  [64.625, 10.247],
+  [32.026, 9.259],
+  [32.026, 9.974],
+  [18.577, 9.266],
+  [16.108, 10.501],
+  [10.163, 12.165],
+  [5.179, 12.165],
+  [2.128, 11.696],
+  [-4.404, 8.551],
+  [-21.485, 7.839],
+  [-21.485, 7.341],
+  [-36.167, 7.341],
+  [-36.648, 9.747],
+  [-48.254, 9.51],
+  [-50.005, 10.511],
+  [-52.565, 11.442],
+  [-55.346, 11.442],
+  [-57.197, 10.979],
+  [-59.749, 9.819],
+  [-62.531, 6.805],
+];
+const vanderpumpHotel = [
+  [-63.692, 2.857],
+  [-63.46, -0.163],
+  [-62.769, -2.235],
+  [-61.53, -3.969],
+  [-60.576, -27.115],
+  [-59.991, -27.115],
+  [-58.473, -29.899],
+  [-56.169, -31.742],
+  [-53.653, -32.657],
+  [-50.46, -32.391],
+  [-50.218, -35.54],
+  [-20.545, -34.092],
+  [-20.303, -37.955],
+  [-7.978, -37.472],
+  [-7.978, -44.23],
+  [34.425, -43.045],
+  [33.943, -29.053],
+  [41, -28.898],
+  [41, 9.531],
+  [32.026, 9.259],
+  [32.026, 9.974],
+  [18.577, 9.266],
+  [16.108, 10.501],
+  [10.163, 12.165],
+  [5.179, 12.165],
+  [2.128, 11.696],
+  [-4.404, 8.551],
+  [-21.485, 7.839],
+  [-21.485, 7.341],
+  [-36.167, 7.341],
+  [-36.648, 9.747],
+  [-48.254, 9.51],
+  [-50.005, 10.511],
+  [-52.565, 11.442],
+  [-55.346, 11.442],
+  [-57.197, 10.979],
+  [-59.749, 9.819],
+  [-62.531, 6.805],
+];
+const vanderpumpLocal = ([east, south], y) => [south, y, -east];
+const vanderpumpSoffit = 5.65;
+const vanderpumpDeck = 36.9;
+
+function vanderpumpWall(out, a, b, lowA, lowB, top, slot, tint) {
+  const points = [
+    vanderpumpLocal(a, lowA),
+    vanderpumpLocal(b, lowB),
+    vanderpumpLocal(b, top),
+    vanderpumpLocal(a, top),
+  ];
+  const normal = normalFor(...points);
+  quad(out, slot, points, normal, color(tint));
+  return normal;
+}
+
+function vanderpumpCap(out, ring, y, tint, down = false) {
+  const indices = earcut(ring.flatMap(([e, s]) => [e, s]));
+  const normal = [0, down ? -1 : 1, 0];
+  for (let i = 0; i < indices.length; i += 3) {
+    const points = indices.slice(i, i + 3).map((j) => vanderpumpLocal(ring[j], y));
+    if (normalFor(...points)[1] * normal[1] < 0) points.reverse();
+    out.addTriangle(
+      'roof',
+      'palette:#ffffff',
+      points,
+      normal,
+      points.map(([x, , z]) => [x, z]),
+      color(tint),
+    );
+  }
+}
+
+function vanderpumpBays(out, a, b, normal, low, high, detail, rows) {
+  const length = Math.hypot(a[0] - b[0], a[1] - b[1]);
+  if (length < 3.4) return;
+  const span = Math.min(0.1, 0.67 / length);
+  const at = (t, y, offset) => {
+    const [x, , z] = vanderpumpLocal([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], y);
+    return [x + normal[0] * offset, y, z + normal[2] * offset];
+  };
+  const panel = (start, end, bottom, top, offset, slot, tint) => {
+    const p = [
+      at(start, bottom, offset),
+      at(end, bottom, offset),
+      at(end, top, offset),
+      at(start, top, offset),
+    ];
+    quad(out, slot, p, normal, color(tint));
+  };
+  panel(span, 1 - span, low, high, 0.043, 'glass', rows === 1 ? '#687b78' : '#65706b');
+  for (let row = 1; row < rows; row += detail ? 1 : 3) {
+    const y = low + ((high - low) * row) / rows;
+    panel(span, 1 - span, y, y + 0.47, 0.092, 'trim', '#9a8976');
   }
   if (detail) {
-    for (const x of [-38, 32]) {
-      glazedBays(out, -x, 28.6, 55.5, 16, 93, 13, 22, '#657072', '#bcb09e', 2);
+    const bays = Math.max(1, Math.round(length / 4.6));
+    for (let bay = 1; bay < bays; bay++) {
+      const t = span + ((1 - 2 * span) * bay) / bays;
+      panel(t - 0.11 / length, t + 0.11 / length, low, high, 0.069, 'trim', '#8d7d6c');
     }
   }
 }
 
 function vanderpump(out, detail) {
-  pavilion(out, 0, 0, 87, 66, 0, 10, '#4c4b49');
-  block(out, 0, -6, 85, 57, 10, 37, '#595550', { chamfer: 4 });
-  block(out, -10, -13, 45, 26, 37, 43, '#666260', { chamfer: 2 });
-  block(out, 0, 21.9, 82, 1.2, 14, 35, '#474645');
-  block(out, 0, -6, 88, 60.5, 35.2, 37.1, '#77736c', { chamfer: 4, slot: 'trim' });
-  block(out, 6, 26.8, 70, 9.8, 4.8, 11, '#67787a', { chamfer: 2.4, slot: 'glass' });
-  block(out, 6, 26.8, 70.6, 10.5, 10.7, 11.8, '#63594b', { chamfer: 2.4, slot: 'trim' });
-  if (detail) {
-    glazedBays(out, 0, 22.55, 80, 14.7, 34.2, 16, 7, '#535b5d', '#847568');
-    longGuestroomSides(out, 0, -6, 85, 57, 14.7, 34.2, 7, '#535b5d', '#847568');
-    for (let i = 0; i < 7; i++) {
-      const y = 14 + i * 3.04;
-      block(out, 0, 23.2, 82, 1.85, y, y + 0.34, '#756556', { slot: 'trim' });
+  for (const plan of vanderpumpGround) {
+    const ring = plan.toReversed();
+    for (const [i, a] of ring.entries()) {
+      const b = ring[(i + 1) % ring.length];
+      if (detail) {
+        vanderpumpWall(out, a, b, a[2], b[2], 0.75, 'foundation', '#8f8172');
+        vanderpumpWall(out, a, b, 0.75, 0.75, vanderpumpSoffit, 'wall', '#837971');
+      } else vanderpumpWall(out, a, b, a[2], b[2], vanderpumpSoffit, 'foundation', '#85796d');
     }
-    block(out, 21, 9, 36, 19, 37.1, 39.1, '#716b63', { slot: 'roof' });
-    block(out, 21, 9, 31, 13, 39.11, 39.4, '#647e7f', { slot: 'glass' });
+  }
+  const podium = vanderpumpPodium.toReversed();
+  for (const [i, a] of podium.entries()) {
+    const b = podium[(i + 1) % podium.length];
+    const westRestaurant = (a[0] + b[0]) / 2 < -22 && (a[1] + b[1]) / 2 > -13;
+    const n = vanderpumpWall(
+      out,
+      a,
+      b,
+      vanderpumpSoffit,
+      vanderpumpSoffit,
+      15.65,
+      'wall',
+      westRestaurant ? '#938477' : '#a29889',
+    );
+    if (westRestaurant) vanderpumpBays(out, a, b, n, 6.3, 14.25, detail, 1);
+    vanderpumpWall(out, a, b, 15.65, 15.65, 17, 'trim', '#aa9886');
+  }
+  vanderpumpCap(out, podium, 17, '#a49a8c');
+  if (detail) vanderpumpCap(out, podium, vanderpumpSoffit, '#8d8175', true);
+
+  const hotel = vanderpumpHotel.toReversed();
+  for (const [i, a] of hotel.entries()) {
+    const b = hotel[(i + 1) % hotel.length];
+    const n = vanderpumpWall(out, a, b, 17, 17, 35.4, 'wall', '#80766d');
+    vanderpumpBays(out, a, b, n, 17.8, 34.4, detail, 6);
+    vanderpumpWall(out, a, b, 35.4, 35.4, vanderpumpDeck, 'trim', '#b5a289');
+  }
+  vanderpumpCap(out, hotel, vanderpumpDeck, '#988b78');
+  block(out, -15, -7, 16.4, 25, vanderpumpDeck, 42.3, '#a39480', { slot: 'roof', chamfer: 1.7 });
+  if (detail) {
+    block(out, -14, 25, 17.5, 20, vanderpumpDeck, 37.09, '#c3b5a5', {
+      slot: 'roof',
+      chamfer: 1.38,
+    });
+    block(out, -14, 25, 12.9, 15, 37.09, 37.18, '#629696', { slot: 'glass', chamfer: 1.12 });
+  }
+}
+
+// Retained W115766962 Flamingo hotel wing in metres east and south of the Flamingo anchor.
+const flamingoFooting = [
+  [-121.694, -20.633, -0.416],
+  [-112.292, -21.574, -0.492],
+  [-100.912, -20.862, -0.636],
+  [-99.762, -16.724, -0.659],
+  [-99.6714, -5.5716, -0.646],
+  [-99.5807, 5.5808, -0.586],
+  [-99.4901, 16.7331, -0.536],
+  [-99.3995, 27.8855, -0.514],
+  [-99.3089, 39.0379, -0.439],
+  [-99.2183, 50.1903, -0.416],
+  [-99.1276, 61.3426, -0.416],
+  [-99.037, 72.495, -0.416],
+  [-87.1988, 72.4348, -0.526],
+  [-75.3605, 72.3745, -0.684],
+  [-63.5223, 72.3143, -0.797],
+  [-51.684, 72.254, -0.874],
+  [-39.8458, 72.1938, -0.949],
+  [-28.0075, 72.1335, -1.16],
+  [-16.1693, 72.0733, -1.255],
+  [-4.331, 72.013, -1.401],
+  [7.5072, 71.9528, -1.484],
+  [19.3455, 71.8925, -1.637],
+  [31.1837, 71.8323, -1.722],
+  [43.022, 71.772, -1.865],
+  [42.787, 81.652, -1.865],
+  [42.552, 91.532, -1.865],
+  [30.5733, 91.5922, -1.713],
+  [18.5947, 91.6523, -1.625],
+  [6.616, 91.7125, -1.484],
+  [-5.3627, 91.7727, -1.381],
+  [-17.3413, 91.8328, -1.255],
+  [-29.32, 91.893, -1.136],
+  [-41.2987, 91.9532, -0.984],
+  [-53.2773, 92.0133, -0.95],
+  [-65.256, 92.0735, -0.807],
+  [-77.2347, 92.1337, -0.721],
+  [-89.2133, 92.1938, -0.585],
+  [-101.192, 92.254, -0.478],
+  [-101.192, 84.533, -0.416],
+  [-111.323, 84.654, -0.322],
+  [-121.454, 84.775, -0.154],
+  [-121.4804, 73.2102, -0.176],
+  [-121.5068, 61.6454, -0.187],
+  [-121.5332, 50.0806, -0.187],
+  [-121.5596, 38.5158, -0.187],
+  [-121.586, 26.951, -0.227],
+  [-121.162, 15.8295, -0.29],
+  [-120.738, 4.708, -0.34],
+  [-120.738, -4.096, -0.397],
+  [-120.738, -12.9, -0.416],
+  [-121.691, -19.186, -0.416],
+];
+const flamingoExterior = [
+  [-121.694, -20.633],
+  [-112.292, -21.574],
+  [-100.912, -20.862],
+  [-99.762, -16.724],
+  [-99.037, 72.495],
+  [43.022, 71.772],
+  [42.552, 91.532],
+  [-101.192, 92.254],
+  [-101.192, 84.533],
+  [-121.454, 84.775],
+  [-121.586, 26.951],
+  [-120.738, 4.708],
+  [-120.738, -12.9],
+  [-121.691, -19.186],
+];
+
+function flamingoLocal([eastMetres, southMetres], y) {
+  return [southMetres, y, -eastMetres];
+}
+
+function flamingoWall(out, a, b, lowA, lowB, high, slot, tint) {
+  const points = [
+    flamingoLocal(a, lowA),
+    flamingoLocal(b, lowB),
+    flamingoLocal(b, high),
+    flamingoLocal(a, high),
+  ];
+  const n = normalFor(...points);
+  quad(out, slot, points, n, color(tint));
+  return n;
+}
+
+function flamingoGlass(out, a, b, n, detail) {
+  const width = Math.hypot(a[0] - b[0], a[1] - b[1]);
+  if (width < 5.5) return;
+  const bays = Math.max(1, Math.round(width / 4.15));
+  const inset = Math.min(0.16, 1.22 / width);
+  const lower = 12.2;
+  const upper = 77.6;
+  const point = (t, y, relief) => {
+    const en = a[0] + (b[0] - a[0]) * t;
+    const so = a[1] + (b[1] - a[1]) * t;
+    return [so + n[0] * relief, y, -en + n[2] * relief];
+  };
+  function panel(start, end, low, high, relief, slot, tint) {
+    quad(
+      out,
+      slot,
+      [
+        point(start, low, relief),
+        point(end, low, relief),
+        point(end, high, relief),
+        point(start, high, relief),
+      ],
+      n,
+      color(tint),
+    );
+  }
+
+  panel(inset, 1 - inset, lower, upper, 0.029, 'glass', '#78838c');
+  for (let floor = 1; floor < 24; floor += detail ? 1 : 4) {
+    const y = lower + ((upper - lower) * floor) / 24;
+    panel(inset, 1 - inset, y - 0.55, y + 0.55, 0.047, 'wall', '#eee2dc');
+  }
+  for (let bay = 1; bay < bays; bay += detail ? 1 : 2) {
+    const center = inset + ((1 - 2 * inset) * bay) / bays;
+    const half = (bay % 5 === 0 ? 0.48 : 0.33) / width;
+    panel(center - half, center + half, lower, upper, 0.062, 'wall', '#dfcad0');
   }
 }
 
 function flamingo(out, detail) {
-  const rose = '#c18eaa';
-  const blush = '#e0bfc0';
-  const sageBlue = '#64747e';
-  // A shallow U around the resort court, with staggered guest-room wings.
-  pavilion(out, -11, -8, 98, 146, 0, 13.5, '#ccb9ac');
-  for (const [x, z, w, d, h] of [
-    [-54, -8, 28, 123, 82.9],
-    [48, -14, 31, 115, 81.5],
-    [-1, -69, 107, 27, 83],
-    [-21, 31, 57, 27, 78.2],
-  ]) {
-    block(out, x, z, w, d, 0, h - 4.5, blush);
-    block(out, x, z, w + 0.9, d + 0.9, h - 4.5, h, rose, { slot: 'trim' });
-    block(out, x, z + d / 2 + 0.4, w - 5, 1, 14, h - 5, '#8b8292', { slot: 'glass' });
-    if (detail) {
-      longGuestroomSides(out, x, z, w, d, 15, h - 5, 23, sageBlue, '#c2a1a4');
-      glazedBays(
-        out,
-        x,
-        z + d / 2 + 0.93,
-        w - 6,
-        15,
-        h - 5,
-        Math.max(4, Math.round(w / 4)),
-        23,
-        sageBlue,
-        '#c2a1a4',
-      );
-    }
+  const footing = flamingoFooting.toReversed();
+  for (const [i, a] of footing.entries()) {
+    const b = footing[(i + 1) % footing.length];
+    flamingoWall(out, a, b, a[2], b[2], 3.65, 'foundation', '#aaa198');
   }
-  for (const x of [-56, -10]) {
-    block(out, x, 69.8, 1.6, 1.6, 0, 5, '#aa8f8d', { slot: 'stone' });
+  const ring = flamingoExterior.toReversed();
+  for (const [i, a] of ring.entries()) {
+    const b = ring[(i + 1) % ring.length];
+    flamingoWall(out, a, b, 3.65, 3.65, 10.8, 'wall', '#cbc0b6');
+    const normal = flamingoWall(out, a, b, 10.8, 10.8, 79.25, 'wall', '#e6d4d2');
+    flamingoGlass(out, a, b, normal, detail);
+    flamingoWall(out, a, b, 79.25, 79.25, 82.9056, 'trim', '#b38398');
   }
-  curvedSlab(out, {
-    x: -32,
-    z: 64,
-    width: 63,
-    depth: 14,
-    bow: 4,
-    bottom: 4.8,
-    top: 10.6,
-    color: '#665f65',
-    segments: detail ? 8 : 4,
-  });
-  curvedSlab(out, {
-    x: -32,
-    z: 64,
-    width: 65,
-    depth: 15.5,
-    bow: 4,
-    bottom: 10.6,
-    top: 12.3,
-    color: rose,
-    segments: detail ? 8 : 4,
-  });
+  const roof = ring.map((p) => flamingoLocal(p, 82.9056));
+  const triangles = earcut(roof.flatMap(([x, , z]) => [x, z]));
+  for (let i = 0; i < triangles.length; i += 3) {
+    const points = triangles.slice(i, i + 3).map((j) => roof[j]);
+    if (normalFor(...points)[1] < 0) points.reverse();
+    out.addTriangle(
+      'roof',
+      'palette:#ffffff',
+      points,
+      [0, 1, 0],
+      points.map(([x, , z]) => [x, z]),
+      color('#a39a99'),
+    );
+  }
+}
+
+// Independently mapped LINQ hotel footprint, in metres east and south of the site anchor.
+const linqFootings = [
+  [
+    [-85.757, 10.618, -1.305],
+    [-85.53, -1.652, -1.218],
+    [-82.396, -1.652, -1.218],
+    [-82.327, -4.619, -1.159],
+    [-60.056, -4.459, -1.238],
+    [-60.223, 1.436, -1.305],
+    [-68.907, 1.195, -1.274],
+    [-69.148, 10.848, -1.305],
+  ],
+  [
+    [-83.819, -44.139, -0.848],
+    [-83.367, -55.427, -0.841],
+    [-68.434, -54.968, -0.924],
+    [-68.434, -53.76, -0.924],
+    [-22.33, -52.534, -1.298],
+    [-22.33, -55.188, -1.283],
+    [-4.518, -54.725, -1.461],
+    [-4.518, -52.313, -1.477],
+    [22.496, -51.59, -1.789],
+    [22.496, -49.908, -1.789],
+    [27.793, -49.667, -1.862],
+    [27.4, -35.163, -1.878],
+    [11.94, -31.655, -1.687],
+    [-3.543, -32.09, -1.534],
+    [-3.647, -28.126, -1.534],
+    [-3.915, -28.059, -1.534],
+    [-7.001, -27.359, -1.511],
+    [-6.991, -27.314, -1.511],
+    [-25.191, -22.908, -1.331],
+    [-24.974, -31.83, -1.308],
+    [-59.258, -32.57, -1.066],
+    [-59.677, -17.804, -1.155],
+    [-62.341, -17.989, -1.153],
+    [-62.356, -17.774, -1.153],
+    [-81.983, -17.774, -1.052],
+    [-82.023, -17.788, -1.051],
+    [-81.413, -44.139, -0.848],
+  ],
+  [
+    [-26.903, 47.515, -1.077],
+    [-25.549, -8.183, -1.382],
+    [-5.99, -11.392, -1.433],
+    [-5.978, -11.328, -1.432],
+    [-4.08, -11.679, -1.439],
+    [-4.286, -3.832, -1.36],
+    [86.162, -1.662, -2.59],
+    [84.736, 50.835, -2.299],
+    [83.036, 50.592, -2.27],
+    [83.036, 53.043, -2.223],
+    [82.09, 53.768, -2.204],
+    [83.036, 55.002, -2.223],
+    [83.036, 55.463, -2.223],
+    [67.897, 55.004, -1.924],
+    [68.139, 50.409, -1.929],
+    [65.956, 50.409, -1.885],
+    [66.68, 17.616, -2.131],
+    [-4.509, 15.91, -1.229],
+    [-5.233, 48.239, -1.077],
+    [-6.671, 48.239, -1.077],
+    [-6.911, 53.294, -1.075],
+    [-24.742, 52.831, -1.003],
+    [-24.742, 47.515, -1.077],
+  ],
+  [
+    [-25.391, -14.695, -1.379],
+    [-25.352, -16.284, -1.377],
+    [-3.822, -21.496, -1.534],
+    [-3.908, -18.22, -1.534],
+    [-3.964, -18.209, -1.534],
+  ],
+];
+const linqShell = [
+  [-85.757, 10.618],
+  [-85.53, -1.652],
+  [-82.396, -1.652],
+  [-81.413, -44.139],
+  [-83.819, -44.139],
+  [-83.367, -55.427],
+  [-68.434, -54.968],
+  [-68.434, -53.76],
+  [-22.33, -52.534],
+  [-22.33, -55.188],
+  [-4.518, -54.725],
+  [-4.518, -52.313],
+  [22.496, -51.59],
+  [22.496, -49.908],
+  [27.793, -49.667],
+  [27.33, -32.562],
+  [22.255, -32.562],
+  [22.255, -31.366],
+  [-3.543, -32.09],
+  [-4.286, -3.832],
+  [86.162, -1.662],
+  [84.736, 50.835],
+  [83.036, 50.592],
+  [83.036, 55.463],
+  [67.897, 55.004],
+  [68.139, 50.409],
+  [65.956, 50.409],
+  [66.68, 17.616],
+  [-4.509, 15.91],
+  [-5.233, 48.239],
+  [-6.671, 48.239],
+  [-6.911, 53.294],
+  [-24.742, 52.831],
+  [-24.742, 47.515],
+  [-26.903, 47.515],
+  [-24.974, -31.83],
+  [-59.258, -32.57],
+  [-60.223, 1.436],
+  [-68.907, 1.195],
+  [-69.148, 10.848],
+];
+const linqLocal = ([east, south], y) => [south, y, -east];
+const linqSoffit = 5.7;
+
+function linqWall(out, a, b, lowA, lowB, top, slot, tint) {
+  const points = [linqLocal(a, lowA), linqLocal(b, lowB), linqLocal(b, top), linqLocal(a, top)];
+  const normal = normalFor(...points);
+  quad(out, slot, points, normal, color(tint));
+  return normal;
+}
+
+function linqGrid(out, a, b, n, detail) {
+  const length = Math.hypot(a[0] - b[0], a[1] - b[1]);
+  if (length < 3.65) return;
+  const at = (u, y, offset) => {
+    const [x, , z] = linqLocal([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], y);
+    return [x + offset * n[0], y, z + offset * n[2]];
+  };
+  const face = (u, v, low, high, offset, slot, tint) =>
+    quad(
+      out,
+      slot,
+      [at(u, low, offset), at(v, low, offset), at(v, high, offset), at(u, high, offset)],
+      n,
+      color(tint),
+    );
+  const paneRows = 14;
+  const bays = Math.max(1, Math.round(length / 3.7));
+  const border = Math.min(0.52 / length, 0.1);
+  const low = 18.2,
+    high = 58.3;
+  face(border, 1 - border, low, high, 0.027, 'glass', '#738b97');
+  for (let i = 1; i < paneRows; i += detail ? 1 : 4) {
+    const y = low + ((high - low) * i) / paneRows;
+    face(
+      border,
+      1 - border,
+      y - 0.18,
+      y + 0.34,
+      0.061,
+      'trim',
+      i % 4 === 0 ? '#b6c6ca' : '#c8cbca',
+    );
+  }
+  for (let i = 1; i < bays; i += detail ? 1 : 3) {
+    const t = border + ((1 - 2 * border) * i) / bays;
+    const width = (i % 4 === 0 ? 0.3 : 0.104) / length;
+    face(t - width, t + width, low, high, 0.092, 'wall', '#ced4d5');
+  }
+}
+
+function linqCap(out, ring, y, tint, down = false) {
+  const triangles = earcut(ring.flatMap(([e, s]) => [e, s]));
+  const normal = [0, down ? -1 : 1, 0];
+  for (let i = 0; i < triangles.length; i += 3) {
+    const points = triangles.slice(i, i + 3).map((j) => linqLocal(ring[j], y));
+    if (normal[1] * normalFor(...points)[1] < 0) points.reverse();
+    out.addTriangle(
+      'roof',
+      'palette:#ffffff',
+      points,
+      normal,
+      points.map(([x, , z]) => [x, z]),
+      color(tint),
+    );
+  }
 }
 
 function linq(out, detail) {
-  const blue = '#598999';
-  const pearl = '#d4d7d4';
-  pavilion(out, 0, 7, 73, 132, 0, 14.5, pearl);
-  for (const [x, z, w, d, h] of [
-    [-19, -22, 34, 98, 68],
-    [17, -39, 26, 62, 62.5],
-    [21, 13, 27, 44, 54],
-  ]) {
-    block(out, x, z, w, d, 0, h - 3, pearl);
-    block(out, x, z, w + 1.1, d + 1.1, h - 3, h, blue, { slot: 'trim' });
-    block(out, x, z + d / 2 + 0.34, w - 4, 0.8, 16, h - 4, '#748c91', { slot: 'glass' });
-    if (detail) {
-      glazedBays(
-        out,
-        x,
-        z + d / 2 + 0.78,
-        w - 5,
-        17,
-        h - 4,
-        Math.round(w / 3.1),
-        Math.round(h / 3.2) - 5,
-        '#637d86',
-        '#bdc6c5',
-      );
-      longGuestroomSides(out, x, z, w, d, 17, h - 4, Math.round(h / 3.2) - 5, '#637d86', '#bdc6c5');
+  for (const plan of linqFootings) {
+    const ring = plan.toReversed();
+    for (const [i, a] of ring.entries()) {
+      const b = ring[(i + 1) % ring.length];
+      if (detail) {
+        linqWall(out, a, b, a[2], b[2], 1.2, 'foundation', '#a19c96');
+        linqWall(out, a, b, 1.2, 1.2, linqSoffit, 'wall', '#c0c3c0');
+      } else linqWall(out, a, b, a[2], b[2], linqSoffit, 'foundation', '#b0b1ab');
     }
   }
-  ringTower(
-    out,
-    -19,
-    64,
-    [
-      [0, 14, 15],
-      [4, 14, 15, 'stone', '#b5b0a4'],
-      [5.4, 15.2, 15.5, 'trim', '#779199'],
-      [14, 15.2, 15.5, 'glass', '#6a8790'],
-      [15, 15.2, 15.5, 'trim', blue],
-      [18, 11.5, 12.3, 'glass', '#6d8c94'],
-      [18.8, 12, 12.8, 'trim', '#78878a'],
-    ],
-    detail ? 16 : 10,
-  );
-  block(out, 15, 60, 28, 21, 0, 15, '#9f6552', { slot: 'brick' });
-  block(out, 15, 70.65, 23, 0.5, 3, 11, '#5d7468', { slot: 'glass' });
-  if (detail) {
-    for (const x of [7, 15, 23]) {
-      block(out, x, 70.9, 0.65, 0.6, 3, 11, '#beaa88', { slot: 'stone' });
-    }
+  const shaft = linqShell.toReversed();
+  for (const [i, a] of shaft.entries()) {
+    const b = shaft[(i + 1) % shaft.length];
+    linqWall(out, a, b, linqSoffit, linqSoffit, 17.0, 'wall', '#c7cac8');
+    const n = linqWall(out, a, b, 17, 17, 58.8, 'wall', '#d5d7d5');
+    linqGrid(out, a, b, n, detail);
+    linqWall(out, a, b, 58.8, 58.8, 60.1, 'trim', '#7f9ca6');
   }
+  linqCap(out, shaft, 60.1, '#c0c2bd');
+  if (detail) linqCap(out, shaft, linqSoffit, '#a5a7a3', true);
+  block(out, -18, 13.8, 13.8, 10.0, 60.1, 62, '#b9c2c2', { slot: 'roof', chamfer: 0.9 });
 }
 
 function highRoller(out, detail) {
@@ -432,32 +989,112 @@ function highRoller(out, detail) {
   loft(out, 'trim', ringSections, color(wheelWhite), { cap: false });
 
   const painted = color(wheelWhite);
+  const supports = [
+    {
+      name: 'northwest',
+      x: -35.909,
+      z: 9.503,
+      width: 5.15,
+      bottom: -1.069,
+      top: 1.731,
+      head: [-2.05, 89, 16.8],
+    },
+    {
+      name: 'northeast',
+      x: -35.909,
+      z: -10.097,
+      width: 5.15,
+      bottom: -1.264,
+      top: 1.534,
+      head: [-2.05, 89, -16.8],
+    },
+    {
+      name: 'southwest',
+      x: 40.091,
+      z: 3.203,
+      width: 5.35,
+      bottom: -0.733,
+      top: 2.032,
+      head: [2.05, 89, 16.8],
+    },
+    {
+      name: 'southeast',
+      x: 40.091,
+      z: -12.197,
+      width: 4.6,
+      bottom: -0.883,
+      top: 1.913,
+      head: [2.05, 89, -16.8],
+    },
+    {
+      name: 'east brace',
+      x: 0,
+      z: -49.447,
+      width: 6.5,
+      bottom: -1.416,
+      top: 1.334,
+      head: [0, 89, -17.6],
+    },
+    {
+      name: 'west platform north foot',
+      x: -16.409,
+      z: 7.203,
+      width: 1.8,
+      bottom: -0.958,
+      top: 0.692,
+    },
+    {
+      name: 'east platform north foot',
+      x: -16.409,
+      z: -6.897,
+      width: 1.8,
+      bottom: -1.132,
+      top: 0.536,
+    },
+    {
+      name: 'west platform south foot',
+      x: 16.591,
+      z: 7.203,
+      width: 1.8,
+      bottom: -0.809,
+      top: 0.852,
+    },
+    {
+      name: 'east platform south foot',
+      x: 16.591,
+      z: -6.897,
+      width: 1.8,
+      bottom: -0.96,
+      top: 0.704,
+    },
+  ];
+  const decks = [
+    { x: -3.409, z: -0.047, depth: 51, width: 9.3, bottom: 10.7, top: 12.1, slot: 'trim' },
+    { x: -3.409, z: 7.353, depth: 51, width: 4, bottom: 6.6, top: 13.4, slot: 'glass' },
+    { x: -3.409, z: -7.197, depth: 51, width: 4.5, bottom: 6.6, top: 13.4, slot: 'glass' },
+    { x: 10.591, z: 10.093, depth: 5.6, width: 1.95, bottom: 10.7, top: 12.1, slot: 'trim' },
+  ];
   tube(out, 'trim', [0, hubY, -19], [0, hubY, 19], 2.1, painted, detail ? 12 : 6);
-  for (const [a, b] of [
-    [
-      [-26, 0.8, 23],
-      [-2.0, hubY - 1, 16],
-    ],
-    [
-      [26, 0.8, 23],
-      [2.0, hubY - 1, 16],
-    ],
-    [
-      [-25, 0.8, -23],
-      [-2.0, hubY - 1, -16],
-    ],
-    [
-      [25, 0.8, -23],
-      [2.0, hubY - 1, -16],
-    ],
-  ]) {
-    tube(out, 'trim', a, b, 2.05, painted, detail ? 10 : 5);
-    block(out, a[0], a[2], 6, 6, 0, 2.1, '#a8a499', { slot: 'foundation' });
+  for (const { name, x, z, width, bottom, top, head } of supports) {
+    block(out, x, z, width, width, bottom, top, '#b1ac9e', { slot: 'foundation' });
+    if (head) {
+      const brace = name === 'east brace';
+      tube(out, 'trim', [x, top - 0.18, z], head, brace ? 1.75 : 1.92, painted, detail ? 10 : 5);
+    } else block(out, x, z, width * 0.8, width * 0.8, top, 6.7, '#cbc6ba', { slot: 'stone' });
   }
-  tube(out, 'trim', [0, 1, -49], [0, hubY - 1, -17], 1.75, painted, detail ? 10 : 5);
-  block(out, 0, -49, 6.7, 6.7, 0, 2, '#a8a499', { slot: 'foundation' });
-  pavilion(out, 11, 4, 58, 32, 0, 12, '#bdb6a8');
-  block(out, -10, 4, 48, 9, 11.2, 13.4, '#959491', { slot: 'trim' });
+  for (const { x, z, depth, width, bottom, top, slot } of decks) {
+    const glaze = slot === 'glass';
+    block(out, x, z, depth, width, bottom, top, glaze ? '#7f939b' : '#a4aba6', {
+      slot,
+      floors: glaze && detail ? 2 : 0,
+      mullions: glaze && detail ? 13 : 0,
+      trim: '#b4c0bd',
+    });
+    if (glaze) block(out, x, z, depth, width, top - 0.42, top, '#aaa99e', { slot: 'roof' });
+  }
+  for (const x of [-19, -3.4, 12.4]) {
+    block(out, x, 0.2, 0.8, 17.8, 9.85, 10.72, '#b1b4aa', { slot: 'trim' });
+  }
 
   const cable = color(nickel);
   for (let i = 0; i < 28; i++) {
@@ -482,57 +1119,406 @@ function highRoller(out, detail) {
   }
 }
 
+// Independently mapped Harrah’s Carnaval hotel footprint, in metres east and south of the site anchor.
+const harrahsFootings = [
+  [
+    [109.656, 1.232, 1.599],
+    [109.7148, -6.2965, 1.573],
+    [109.7735, -13.825, 1.573],
+    [109.8323, -21.3535, 1.573],
+    [109.891, -28.882, 1.499],
+    [113.3287, -28.8218, 1.464],
+    [116.7665, -28.7615, 1.379],
+    [120.2043, -28.7012, 1.294],
+    [123.642, -28.641, 1.225],
+    [123.642, -30.577, 1.217],
+    [126.262, -30.577, 1.15],
+    [126.503, -33.23, 1.169],
+    [129.189, -33.23, 1.11],
+    [129.189, -35.884, 1.132],
+    [131.842, -35.884, 1.103],
+    [131.842, -38.537, 1.109],
+    [134.463, -38.537, 1.077],
+    [134.704, -41.19, 1.051],
+    [137.39, -41.19, 1.038],
+    [137.39, -43.843, 1.052],
+    [140.043, -43.843, 0.996],
+    [140.043, -46.46, 0.989],
+    [142.696, -46.219, 0.939],
+    [142.696, -49.149, 0.938],
+    [145.316, -49.149, 0.884],
+    [145.557, -51.802, 0.878],
+    [147.969, -51.802, 0.826],
+    [148.211, -54.455, 0.808],
+    [150.897, -54.455, 0.761],
+    [150.897, -57.108, 0.752],
+    [153.55, -57.108, 0.723],
+    [153.55, -60.211, 0.708],
+    [156.444, -59.97, 0.616],
+    [156.444, -62.656, 0.664],
+    [159.37, -62.656, 0.581],
+    [161.129, -64.635, 0.579],
+    [163.042, -62.482, 0.437],
+    [164.988, -64.428, 0.397],
+    [166.918, -62.498, 0.291],
+    [168.812, -64.392, 0.295],
+    [170.485, -62.241, 0.183],
+    [171.887, -63.487, 0.185],
+    [171.862, -62.064, 0.139],
+    [171.887, -62.064, 0.138],
+    [171.84, -57.264, 0.205],
+    [171.793, -52.464, 0.437],
+    [171.746, -47.664, 0.652],
+    [171.699, -42.864, 0.79],
+    [170.474, -44.362, 0.799],
+    [166.055, -44.362, 0.793],
+    [166.055, -41.5, 0.814],
+    [163.161, -41.742, 0.829],
+    [163.161, -39.055, 0.854],
+    [160.508, -39.055, 0.881],
+    [160.508, -36.402, 0.911],
+    [157.855, -36.402, 0.904],
+    [157.855, -33.749, 0.939],
+    [155.202, -33.749, 0.956],
+    [155.202, -31.096, 0.986],
+    [152.307, -31.096, 1.001],
+    [152.307, -28.202, 1.011],
+    [149.654, -28.202, 1.02],
+    [149.654, -25.585, 1.008],
+    [147.001, -25.826, 1.012],
+    [147.001, -22.932, 1.004],
+    [144.381, -23.17, 1.001],
+    [144.14, -20.276, 0.999],
+    [141.454, -20.52, 1.006],
+    [141.454, -17.589, 0.991],
+    [138.801, -17.589, 0.997],
+    [138.801, -14.936, 0.985],
+    [136.164, -14.936, 1.027],
+    [136.0952, -13.3592, 1.026],
+    [136.0265, -11.7825, 1.034],
+    [135.9578, -10.2058, 1.042],
+    [135.889, -8.629, 1.05],
+    [138.559, -8.629, 1.005],
+    [138.559, -5.976, 1.018],
+    [141.213, -5.976, 1.016],
+    [141.213, -3.323, 1.03],
+    [143.866, -3.323, 1.014],
+    [143.866, -0.428, 1.01],
+    [146.519, -0.428, 1.011],
+    [146.519, 2.225, 1.002],
+    [149.377, 2.225, 0.968],
+    [149.136, 4.878, 0.928],
+    [152.066, 4.878, 0.922],
+    [152.066, 7.531, 0.859],
+    [154.478, 7.531, 0.823],
+    [154.478, 10.184, 0.743],
+    [157.372, 10.184, 0.652],
+    [157.372, 13.284, 0.537],
+    [159.784, 13.525, 0.597],
+    [159.784, 15.701, 0.531],
+    [162.646, 15.94, 0.596],
+    [162.404, 18.599, 0.271],
+    [166.027, 18.841, 0.437],
+    [165.802, 21.768, 0.045],
+    [167.586, 23.552, 0.075],
+    [164.404, 26.734, -0.879],
+    [161.222, 29.916, -2.197],
+    [158.04, 33.098, -3.818],
+    [154.858, 36.28, -3.628],
+    [152.845, 34.267, -2.624],
+    [149.45, 34.267, -1.434],
+    [149.45, 31.373, -1.138],
+    [146.796, 31.373, -0.261],
+    [146.796, 28.752, -0.043],
+    [144.143, 28.511, 0.674],
+    [144.143, 26.099, 0.72],
+    [141.49, 25.858, 1.233],
+    [141.49, 23.172, 1.196],
+    [138.837, 23.172, 1.248],
+    [138.837, 20.519, 1.21],
+    [136.217, 20.519, 1.233],
+    [136.458, 17.625, 1.167],
+    [133.531, 17.625, 1.228],
+    [133.531, 15.246, 1.213],
+    [130.878, 15.005, 1.272],
+    [130.878, 12.351, 1.241],
+    [128.261, 12.114, 1.262],
+    [128.506, 9.665, 1.216],
+    [125.608, 9.665, 1.282],
+    [125.846, 7.045, 1.255],
+    [122.918, 6.801, 1.348],
+    [122.918, 4.118, 1.307],
+    [120.301, 4.118, 1.363],
+    [120.542, 1.474, 1.321],
+    [117.8205, 1.4135, 1.414],
+    [115.099, 1.353, 1.507],
+    [112.3775, 1.2925, 1.552],
+  ],
+  [
+    [178.112, -44.172, 0.756],
+    [178.1565, -48.7022, 0.623],
+    [178.201, -53.2325, 0.474],
+    [178.2455, -57.7627, 0.325],
+    [178.29, -62.293, 0.278],
+    [180.183, -64.187, 0.373],
+    [181.706, -62.664, 0.397],
+    [186.315, -62.433, 0.527],
+    [186.315, -57.7998, 0.529],
+    [186.315, -53.1665, 0.585],
+    [186.315, -48.5332, 0.642],
+    [186.315, -43.9, 0.689],
+    [181.938, -44.13, 0.719],
+    [180.183, -41.937, 0.723],
+    [178.254, -44.349, 0.753],
+  ],
+];
+const harrahsShell = [
+  [109.656, 1.232],
+  [109.891, -28.882],
+  [123.642, -28.641],
+  [123.642, -30.577],
+  [126.262, -30.577],
+  [126.503, -33.23],
+  [129.189, -33.23],
+  [129.189, -35.884],
+  [131.842, -35.884],
+  [131.842, -38.537],
+  [134.463, -38.537],
+  [134.704, -41.19],
+  [137.39, -41.19],
+  [137.39, -43.843],
+  [140.043, -43.843],
+  [140.043, -46.46],
+  [142.696, -46.219],
+  [142.696, -49.149],
+  [145.316, -49.149],
+  [145.557, -51.802],
+  [147.969, -51.802],
+  [148.211, -54.455],
+  [150.897, -54.455],
+  [150.897, -57.108],
+  [153.55, -57.108],
+  [153.55, -60.211],
+  [156.444, -59.97],
+  [156.444, -62.656],
+  [159.37, -62.656],
+  [161.129, -64.635],
+  [163.042, -62.482],
+  [164.988, -64.428],
+  [166.918, -62.498],
+  [168.812, -64.392],
+  [170.485, -62.241],
+  [172.691, -64.202],
+  [174.377, -62.516],
+  [176.307, -64.204],
+  [178.254, -62.257],
+  [180.183, -64.187],
+  [181.706, -62.664],
+  [186.315, -62.433],
+  [186.315, -43.9],
+  [181.938, -44.13],
+  [180.183, -41.937],
+  [178.254, -44.349],
+  [176.339, -41.955],
+  [174.395, -44.628],
+  [172.447, -41.95],
+  [170.474, -44.362],
+  [166.055, -44.362],
+  [166.055, -41.5],
+  [163.161, -41.742],
+  [163.161, -39.055],
+  [160.508, -39.055],
+  [160.508, -36.402],
+  [157.855, -36.402],
+  [157.855, -33.749],
+  [155.202, -33.749],
+  [155.202, -31.096],
+  [152.307, -31.096],
+  [152.307, -28.202],
+  [149.654, -28.202],
+  [149.654, -25.585],
+  [147.001, -25.826],
+  [147.001, -22.932],
+  [144.381, -23.17],
+  [144.14, -20.276],
+  [141.454, -20.52],
+  [141.454, -17.589],
+  [138.801, -17.589],
+  [138.801, -14.936],
+  [136.164, -14.936],
+  [135.889, -8.629],
+  [138.559, -8.629],
+  [138.559, -5.976],
+  [141.213, -5.976],
+  [141.213, -3.323],
+  [143.866, -3.323],
+  [143.866, -0.428],
+  [146.519, -0.428],
+  [146.519, 2.225],
+  [149.377, 2.225],
+  [149.136, 4.878],
+  [152.066, 4.878],
+  [152.066, 7.531],
+  [154.478, 7.531],
+  [154.478, 10.184],
+  [157.372, 10.184],
+  [157.372, 13.284],
+  [159.784, 13.525],
+  [159.784, 15.701],
+  [162.646, 15.94],
+  [162.404, 18.599],
+  [166.027, 18.841],
+  [165.802, 21.768],
+  [167.586, 23.552],
+  [154.858, 36.28],
+  [152.845, 34.267],
+  [149.45, 34.267],
+  [149.45, 31.373],
+  [146.796, 31.373],
+  [146.796, 28.752],
+  [144.143, 28.511],
+  [144.143, 26.099],
+  [141.49, 25.858],
+  [141.49, 23.172],
+  [138.837, 23.172],
+  [138.837, 20.519],
+  [136.217, 20.519],
+  [136.458, 17.625],
+  [133.531, 17.625],
+  [133.531, 15.246],
+  [130.878, 15.005],
+  [130.878, 12.351],
+  [128.261, 12.114],
+  [128.506, 9.665],
+  [125.608, 9.665],
+  [125.846, 7.045],
+  [122.918, 6.801],
+  [122.918, 4.118],
+  [120.301, 4.118],
+  [120.542, 1.474],
+];
+const harrahsDatumShift = 2.12;
+const harrahsLocal = ([east, south], y) => [south, y + harrahsDatumShift, -east];
+const harrahsSoffit = 5.55;
+
+function harrahsWall(out, a, b, lowA, lowB, top, slot, tint) {
+  const points = [
+    harrahsLocal(a, lowA),
+    harrahsLocal(b, lowB),
+    harrahsLocal(b, top),
+    harrahsLocal(a, top),
+  ];
+  const normal = normalFor(...points);
+  quad(out, slot, points, normal, color(tint));
+  return normal;
+}
+
+function harrahsGrid(out, a, b, n, detail) {
+  const length = Math.hypot(a[0] - b[0], a[1] - b[1]);
+  if (length < 1.8) return;
+  const at = (u, y, offset) => {
+    const [x, , z] = harrahsLocal([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], y);
+    return [x + offset * n[0], y, z + offset * n[2]];
+  };
+  const face = (u, v, low, high, offset, slot, tint) =>
+    quad(
+      out,
+      slot,
+      [at(u, low, offset), at(v, low, offset), at(v, high, offset), at(u, high, offset)],
+      n,
+      color(tint),
+    );
+  const paneRows = length < 3.65 ? 8 : 24;
+  const bays = Math.max(1, Math.round(length / 4.5));
+  const border = Math.min(0.52 / length, 0.1);
+  const low = 18.6,
+    high = 101.4;
+  face(border, 1 - border, low, high, 0.027, 'glass', '#777c79');
+  for (let i = 1; i < paneRows; i += detail ? 1 : 4) {
+    const y = low + ((high - low) * i) / paneRows;
+    face(
+      border,
+      1 - border,
+      y - 0.22,
+      y + 0.61,
+      0.061,
+      'trim',
+      i % 4 === 0 ? '#d3c5b6' : '#dbd0c3',
+    );
+  }
+  for (let i = 1; i < bays; i += detail ? 1 : 3) {
+    const t = border + ((1 - 2 * border) * i) / bays;
+    const width = (i % 4 === 0 ? 0.34 : 0.19) / length;
+    face(t - width, t + width, low, high, 0.092, 'wall', '#e1d6c6');
+  }
+}
+
+function harrahsCap(out, ring, y, tint, down = false) {
+  const triangles = earcut(ring.flatMap(([e, s]) => [e, s]));
+  const normal = [0, down ? -1 : 1, 0];
+  for (let i = 0; i < triangles.length; i += 3) {
+    const points = triangles.slice(i, i + 3).map((j) => harrahsLocal(ring[j], y));
+    if (normal[1] * normalFor(...points)[1] < 0) points.reverse();
+    out.addTriangle(
+      'roof',
+      'palette:#ffffff',
+      points,
+      normal,
+      points.map(([x, , z]) => [x, z]),
+      color(tint),
+    );
+  }
+}
+
 function harrahs(out, detail) {
-  const neutral = '#d5c5ad';
-  const violet = '#8b7995';
-  pavilion(out, -12, 22, 118, 107, 0, 15, '#c8b6a4');
-  for (const [x, z, w, d, h] of [
-    [-37, -13, 68, 37, 88],
-    [40, -24, 76, 33, 105],
-    [36, -51, 33, 54, 101],
-  ]) {
-    block(out, x, z, w, d, 0, h - 4, neutral);
-    block(out, x, z, w + 2, d + 2, h - 4, h, '#ae9c87', { slot: 'roof' });
-    block(out, x, z + d / 2 + 0.35, w - 6, 0.9, 16, h - 13, '#72818c', { slot: 'glass' });
-    for (const side of [-1, 1]) {
-      block(out, x + side * (w / 2 - 1.9), z + d / 2 + 0.75, 3.5, 1.55, 15, h - 4, violet, {
-        slot: 'trim',
-      });
+  for (const plan of harrahsFootings) {
+    const ring = plan.toReversed();
+    for (const [i, a] of ring.entries()) {
+      const b = ring[(i + 1) % ring.length];
+      if (detail) {
+        harrahsWall(
+          out,
+          a,
+          b,
+          a[2] - harrahsDatumShift,
+          b[2] - harrahsDatumShift,
+          1.2,
+          'foundation',
+          '#a2998c',
+        );
+        harrahsWall(out, a, b, 1.2, 1.2, harrahsSoffit, 'wall', '#d0c4b3');
+      } else
+        harrahsWall(
+          out,
+          a,
+          b,
+          a[2] - harrahsDatumShift,
+          b[2] - harrahsDatumShift,
+          harrahsSoffit,
+          'foundation',
+          '#b7ac9b',
+        );
     }
+  }
+  const shaft = harrahsShell.toReversed();
+  for (const [i, a] of shaft.entries()) {
+    const b = shaft[(i + 1) % shaft.length];
     if (detail) {
-      glazedBays(
-        out,
-        x,
-        z + d / 2 + 0.83,
-        w - 7,
-        17,
-        h - 13,
-        Math.round(w / 5),
-        Math.round(h / 4.4) - 5,
-        '#667884',
-        '#bab0a5',
-      );
-      longGuestroomSides(
-        out,
-        x,
-        z,
-        w,
-        d,
-        17,
-        h - 13,
-        Math.round(h / 4.4) - 5,
-        '#667884',
-        '#bab0a5',
-      );
+      harrahsWall(out, a, b, harrahsSoffit, harrahsSoffit, 18.0, 'wall', '#d2c6b7');
+      const n = harrahsWall(out, a, b, 18, 18, 102.6, 'wall', '#ddd0be');
+      harrahsGrid(out, a, b, n, true);
+      harrahsWall(out, a, b, 102.6, 102.6, 104, 'trim', '#a89489');
+    } else {
+      const n = harrahsWall(out, a, b, harrahsSoffit, harrahsSoffit, 104, 'wall', '#ddcfbd');
+      if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 9.5) harrahsGrid(out, a, b, n, false);
     }
   }
-  block(out, -23, 70, 91, 24, 5.8, 9.8, violet, { slot: 'trim', chamfer: 4 });
-  block(out, -23, 70, 91.5, 25, 9.8, 11.5, '#969197', { slot: 'roof', chamfer: 4 });
-  if (detail) {
-    for (const x of [-60, -36, -12, 12]) {
-      block(out, x, 78, 1.8, 1.8, 0, 6, '#c2b4a3', { slot: 'stone' });
-    }
-  }
+  harrahsCap(out, shaft, 104, '#bbb1a2');
+  if (detail) harrahsCap(out, shaft, harrahsSoffit, '#a9a092', true);
+  block(out, -13, -122, 15.0, 12.1, 104 + harrahsDatumShift, 106 + harrahsDatumShift, '#c1b4a7', {
+    slot: 'roof',
+    chamfer: 0.9,
+  });
 }
 
 export const centerModels = [
@@ -543,8 +1529,8 @@ export const centerModels = [
     heading: west,
     identity: [
       'Open half-scale Eiffel lattice',
-      'Cream Bordeaux tower under blue mansards',
-      'Freestanding Arc de Triomphe and separate Versailles wing',
+      'Four broad arched and cross-braced legs',
+      'Narrow upper viewing deck and spire',
     ],
     references: [
       {
@@ -570,8 +1556,29 @@ export const centerModels = [
         facts:
           'The separate arch sits southeast of the Eiffel replica at the Paris Drive entrance.',
       },
+      {
+        url: 'https://www.openstreetmap.org/way/27831699',
+        license: 'OpenStreetMap contributors, ODbL-1.0',
+        facts: 'Retained named Eiffel Tower footprint with four leg pockets.',
+      },
+      {
+        url: 'https://www.tutorperini.com/projects/hospitality-gaming/paris-las-vegas/',
+        license: 'Tutor Perini project record, reference only',
+        facts:
+          'Three tower legs pass inside the casino and the fourth sits outside along the Strip.',
+      },
+      {
+        url: 'https://newsroom.caesars.com/files/doc_downloads/2025/04/Paris-Las-Vegas-Fact-Sheet_April-2025-FINAL.pdf',
+        license: 'Caesars Entertainment press material, reference only',
+        facts: 'The operator gives the steel replica height as 541 feet, including the spire.',
+      },
     ],
-    streetCamera: { position: [46, 5, 84], lookAt: [-23, 33, -13], fov: 52 },
+    streetCamera: { position: [34, 5, 103], lookAt: [-5, 53, 2], fov: 53 },
+    mappedFootprint: 'Retained W27831699 Eiffel Tower replica only, with four individual supports.',
+    terrainElevation: 643.33,
+    terrainBasis: 'Standard World Explorer grade from original effective zoom-14 relief.',
+    limitations:
+      'Approximate exterior lattice and decks. Paris casino, Bordeaux and Versailles towers, and the freestanding arch remain in the base map.',
     build: paris,
   },
   {
@@ -580,9 +1587,9 @@ export const centerModels = [
     anchor: [-115.16891, 36.11348],
     heading: west,
     identity: [
-      'Broad slab tower with pale chassis',
+      'T-plan Resort Tower with pale concrete frames',
       'Dark paired guestroom facade grids',
-      'Long low porte-cochère over casino podium',
+      'Beige cornice above regular guestroom grids',
     ],
     references: [
       {
@@ -602,7 +1609,32 @@ export const centerModels = [
         license: 'Hearst photo, reference only',
         facts: 'Daytime photograph of beige concrete fins and tower glazing.',
       },
+      {
+        url: 'https://www.openstreetmap.org/way/27897922',
+        license: 'OpenStreetMap contributors, ODbL-1.0',
+        facts:
+          'Retained T-plan hotel building part. Independently mapped casino and Versailles tower remain native.',
+      },
+      {
+        url: 'https://www.skyscrapercenter.com/building/horseshoe-las-vegas/14164',
+        license: 'CTBUH building record, reference only',
+        facts: 'Architectural height 82 m, 26 floors, original tower opened in 1973.',
+      },
+      {
+        url: 'https://www.westernenergyboard.org/wp-content/uploads/2025-NTSF-Conference-Program-5.5-x-8.5-in.pdf-6.pdf',
+        license: 'Operator property map, reference only',
+        facts:
+          'Property map lists the original Resort Tower separately from the Versailles Tower and marks arrivals.',
+      },
     ],
+    streetCamera: { position: [28, 8, 180], lookAt: [-28, 35, 0], fov: 52 },
+    mappedFootprint:
+      'Retained T-plan Resort Tower W27897922 with the separate casino and Versailles Tower preserved.',
+    terrainElevation: 640.01,
+    terrainBasis:
+      'Standard World Explorer grade from original effective zoom-14 Mapzen elevations.',
+    limitations:
+      'Medium-fi exterior of the original Resort Tower. Glazing, concrete joints and roof details are approximate.',
     build: horseshoe,
   },
   {
@@ -611,7 +1643,7 @@ export const centerModels = [
     anchor: [-115.171921, 36.11496],
     heading: west,
     identity: [
-      'Low dark corner hotel',
+      'Low hotel at the Flamingo and Strip corner',
       'Banded guest-room balconies behind a broad cornice',
       'Glazed restaurant volume below the set-back rooftop terrace',
     ],
@@ -633,7 +1665,26 @@ export const centerModels = [
         license: 'LatLong.net, reference only',
         facts: 'Former Cromwell building reference point.',
       },
+      {
+        url: 'https://www.openstreetmap.org/way/61239326',
+        facts:
+          'Named hotel envelope retained from the Cromwell site. The 17 m map extrusion corresponds to the podium scale.',
+        license: 'OpenStreetMap contributors, ODbL 1.0',
+      },
+      {
+        url: 'https://s202.q4cdn.com/508919455/files/doc_downloads/2026/10/The-Vanderpump-Hotel-Fact-Sheet.pdf',
+        facts:
+          'Current operator fact sheet gives the reopened property identity and 11-story rooftop pool.',
+        license: 'Caesars Entertainment, fact reference only',
+      },
     ],
+    mappedFootprint:
+      'Retained W61239326 hotel. The ground shell reserves the adjacent sidewalks, separately mapped pedestrian approaches, and the lower eastern service routes.',
+    terrainElevation: 642.39,
+    terrainBasis:
+      'Standard World Explorer grade from retained original effective zoom-14 elevation.',
+    limitations:
+      'Room windows, restaurant glazing, the upper guestroom outline and terrace amenities are medium-fi approximations. The eastern service passage remains open beneath the podium.',
     build: vanderpump,
   },
   {
@@ -642,9 +1693,9 @@ export const centerModels = [
     anchor: [-115.170792, 36.116441],
     heading: west,
     identity: [
-      'Shallow guest tower U with an open resort court',
+      'L-shaped guest-room wing beside the hotel garden',
       'Pink parapets and warm neutral wings',
-      'Low curved arrival canopy',
+      'Closely spaced window grids and vertical pink framing',
     ],
     references: [
       {
@@ -664,7 +1715,31 @@ export const centerModels = [
         facts:
           'Color treatment and curved Strip frontage. Lettered and ornamental branded signage omitted.',
       },
+      {
+        url: 'https://www.openstreetmap.org/way/115766962',
+        license: 'OpenStreetMap contributors, ODbL-1.0',
+        facts: 'Retained L-shaped guestroom wing mapped at 83 m.',
+      },
+      {
+        url: 'https://newsroom.caesars.com/Property-Fact-Sheets/Flamingo-Las-Vegas/default.aspx',
+        license: 'Caesars Entertainment, reference only',
+        facts:
+          'Separate guestrooms, wildlife habitat and pool areas retained as independent site features.',
+      },
+      {
+        url: 'https://wsogr.com/wp-content/uploads/Flamingo_Hotel_Map.pdf',
+        license: 'Property map, reference only',
+        facts:
+          'Hotel floor map distinguishes the Strip, LINQ entrance, garden, casino and monorail approaches.',
+      },
     ],
+    streetCamera: { position: [142, 10, 220], lookAt: [37, 34, 61], fov: 49 },
+    mappedFootprint:
+      'Retained W115766962 L-shaped guestroom wing only, with independent casino edges recessed.',
+    terrainElevation: 641.3,
+    terrainBasis: 'Standard World Explorer grade from original effective zoom-14 terrain.',
+    limitations:
+      'Medium-fi L-shaped hotel wing only. Glazing and roof treatment are approximate. The other hotel wings, casino, wildlife habitat and gardens use the base map.',
     build: flamingo,
   },
   {
@@ -674,8 +1749,8 @@ export const centerModels = [
     heading: west,
     identity: [
       'Staggered cream guest wings with blue roof trim',
-      'Round glazed entry drum',
-      'Compact red-brick promenade storefront',
+      'Continuous pearl and charcoal window grid',
+      'Low blue parapets across the staggered roof line',
     ],
     references: [
       {
@@ -694,13 +1769,35 @@ export const centerModels = [
         license: 'Caesars Entertainment exterior imagery, reference only',
         facts: 'Blue-illuminated glazed entry and upper trim at the current LINQ frontage.',
       },
+      {
+        url: 'https://www.openstreetmap.org/way/115773426',
+        facts: 'Independent hotel shell with a 20-level listing and retained 62 m extrusion.',
+        license: 'OpenStreetMap contributors, ODbL 1.0',
+      },
+      {
+        url: 'https://www.openstreetmap.org/way/115771295',
+        facts: 'Separate 17 m casino and entry envelope remains native.',
+        license: 'OpenStreetMap contributors, ODbL 1.0',
+      },
+      {
+        url: 'https://www.elkus-manfredi.com/project/linq-hotel-casino/',
+        facts: 'Architect documents renovation materials and floor-to-ceiling guestroom windows.',
+        license: 'Elkus Manfredi, factual and visual reference only',
+      },
     ],
+    mappedFootprint:
+      'Retained W115773426 hotel wings only. The separate W115771295 casino, the LINQ Promenade, and neighboring High Roller remain native.',
+    terrainElevation: 640.74,
+    terrainBasis:
+      'Standard World Explorer grade from retained original effective zoom-14 elevation at the hotel.',
+    limitations:
+      'The panel grid, individual rooftop enclosures and service-passage soffit are medium-fi approximations. The separate casino, promenade storefronts and ride remain native.',
     build: linq,
   },
   {
     id: 'high_roller_las_vegas',
     title: 'High Roller',
-    anchor: [-115.16816, 36.11756],
+    anchor: [-115.16816497, 36.11760124],
     heading: west,
     identity: [
       'Single circular tubular rim',
@@ -724,8 +1821,31 @@ export const centerModels = [
         license: 'OpenStreetMap ODbL-1.0 through Mapcarta',
         facts: 'Observation-wheel site reference; wheel-plane facing is a visual approximation.',
       },
+      {
+        url: 'https://www.openstreetmap.org/way/402543930',
+        license: 'OpenStreetMap contributors, ODbL 1.0',
+        facts: 'Named observation wheel used as the anchor.',
+      },
+      {
+        url: 'https://www.openstreetmap.org/way/402543933',
+        license: 'OpenStreetMap contributors, ODbL 1.0',
+        facts: 'Mapped boarding and observation deck boundaries.',
+      },
+      {
+        url: 'https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2014-issue-2.pdf#page=7',
+        license: 'Arup project material, reference only',
+        facts:
+          'Original engineer describes inward-canted north-south A-frames and the separate east brace across the road.',
+      },
     ],
     streetCamera: { position: [64, 8, 160], lookAt: [0, 74, 0], fov: 50 },
+    mappedFootprint:
+      'Wheel center W402543930 and boarding platform W402543933. The support pads leave the monorail, neighboring buildings, and mapped approach routes in place.',
+    terrainElevation: 637.8,
+    terrainBasis:
+      'Standard World Explorer surface grading over retained original effective zoom-14 elevation.',
+    limitations:
+      'Medium-fi exterior. The support and platform dimensions approximate the above-grade structure within its mapped surroundings.',
     build: highRoller,
   },
   {
@@ -734,9 +1854,9 @@ export const centerModels = [
     anchor: [-115.17177, 36.11931],
     heading: west,
     identity: [
-      'Offset Valley and Mountain guest-room slab towers',
-      'Pale cladding and violet end fins',
-      'Broad projecting arrival canopy',
+      'White concrete Carnaval hotel tower',
+      'Pale wall grid and horizontal guestroom bands',
+      'Irregular mapped eastern tower above the casino',
     ],
     references: [
       {
@@ -749,7 +1869,32 @@ export const centerModels = [
         license: 'UNLV Special Collections, reference only',
         facts: 'Holiday/Harrah’s property reference location and architectural history.',
       },
+      {
+        url: 'https://www.openstreetmap.org/way/111367828',
+        facts:
+          'Named and independently retained eastern hotel tower. The retained map lists a 109 m extrusion.',
+        license: 'OpenStreetMap contributors, ODbL 1.0',
+      },
+      {
+        url: 'https://www.skyscrapercenter.com/building/harrahs-las-vegas-carnaval-tower/32406',
+        facts:
+          'CVU gives the named Carnaval Tower an architectural top of 106 m and 35 floors with white concrete cladding.',
+        license: 'CVU, factual and visual reference only',
+      },
+      {
+        url: 'https://www.caesars.com/content/dam/las/Property/Maps/harrahs-las-vegas-map.pdf',
+        facts:
+          'Operator map distinguishes casino, tower entries, monorail walkway, parking garage and arrival. Other masses retain their independent representations.',
+        license: 'Caesars Entertainment, factual reference only',
+      },
     ],
+    mappedFootprint:
+      'W111367828 hotel tower only. Separately mapped W128622185 casino, other hotel buildings, garage, and monorail facilities remain native.',
+    terrainElevation: 637.98,
+    terrainBasis:
+      'Standard World Explorer grade with rendered service-ramp cuts from retained original effective zoom-14 elevation.',
+    limitations:
+      'The facade grid, crown and raised service recess approximate the verified tower envelope. The casino and other towers retain native geometry.',
     build: harrahs,
   },
 ];

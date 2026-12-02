@@ -1,0 +1,183 @@
+{
+  "id": "beetham_tower_manchester",
+  "assetId": "molen.worldgen.structure.beetham_tower_manchester",
+  "title": "Beetham Tower",
+  "category": "mixed-use tower",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.2503331303596497,
+    "latitude": 53.47550398556605
+  },
+  "visualBrief": "A slender two-part glazed residential and hotel tower with a projecting upper shaft, sharply edged roof fin, and low Deansgate podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "-X",
+    "origin": "Local grade below the lower shaft center",
+    "note": "The Deansgate entrance is in the low podium on the negative X side. The source heading aligns the recorded shaft and podium."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 169,
+    "floors": 47,
+    "upperCantileverMeters": 4
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.simpsonhaugh.com/index.php/projects/beetham-hilton-tower",
+    "https://www.skyscrapercenter.com/building/beetham-tower/2800",
+    "https://commons.wikimedia.org/wiki/File:Beetham_Tower,_2011_SW_view.jpg",
+    "https://www.onthemarket.com/details/15860107/",
+    "https://www.openstreetmap.org/way/29461262",
+    "https://whc.unesco.org/en/list/1594/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -2.2503331303596497,
+      53.47550398556605
+    ],
+    "heading": -0.3179958786899902,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/29461262",
+    "sourceDocument": "site-reference.json",
+    "note": "Tower and connected podium derived from the retained registered footprint and height parts. West-facing hotel arrival meets Deansgate sidewalk."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/gc/gcw/beetham_tower_manchester/models/beetham-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86
+          },
+          "podium": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "tower-and-deansgate-podium",
+      "position": [
+        -155,
+        93,
+        198
+      ],
+      "lookAt": [
+        -8,
+        82,
+        11
+      ],
+      "fov": 44
+    },
+    {
+      "name": "blade-and-cantilever",
+      "position": [
+        128,
+        114,
+        -175
+      ],
+      "lookAt": [
+        0,
+        111,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "deansgate-arrival",
+      "position": [
+        -73,
+        9,
+        34
+      ],
+      "lookAt": [
+        -40,
+        4,
+        26
+      ],
+      "fov": 59
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    68.05046272277832,
+    171.40000009536743,
+    54.37181282043457
+  ],
+  "actualBounds": {
+    "min": [
+      -45.46163558959961,
+      -2.4000000953674316,
+      -12.122072219848633
+    ],
+    "max": [
+      22.58882713317871,
+      169,
+      42.24974060058594
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9555,
+    "vertices": 19151,
+    "materials": 5,
+    "bytes": 807360,
+    "sha256": "sha256:0ef9a8bc0abe6aeb29de639c76e585faee1d1cc98075149adad534be2f8ad04a"
+  }
+}

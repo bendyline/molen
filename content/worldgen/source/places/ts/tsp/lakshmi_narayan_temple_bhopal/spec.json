@@ -1,0 +1,294 @@
+{
+  "id": "lakshmi_narayan_temple_bhopal",
+  "assetId": "molen.worldgen.structure.lakshmi_narayan_temple_bhopal",
+  "title": "Lakshmi Narayan Temple",
+  "category": "Hindu temple",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 77.40855485200882,
+    "latitude": 23.238267843980523
+  },
+  "visualBrief": "Ochre temple on the Arera Hills with vermilion cornices and cream pilasters, raised garden-facing entry steps, four square pinnacles around the elongated hall and a tapering main shikhara over the western shrine.",
+  "size": [
+    33.49899864196777,
+    29.28000020980835,
+    48.96799850463867
+  ],
+  "actualBounds": {
+    "min": [
+      -16.799999237060547,
+      -4.099999904632568,
+      -23.49799919128418
+    ],
+    "max": [
+      16.698999404907227,
+      25.18000030517578,
+      25.469999313354492
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Main temple anchor at 565.1 m above sea level"
+  },
+  "sourceFacts": [
+    "Madhya Pradesh Tourism identifies the hilltop Birla Mandir in Bhopal.",
+    "The published 2015 fieldwork identifies the raised site plan, garden approach, small front portico, two side entrances, four square hall pinnacles and main shrine shikhara.",
+    "Historic and contemporary documentation shows an ochre, cream and brick-red exterior with patterned horizontal ornament and tiered capstones.",
+    "The model follows exact retained hall footprint W468731595 and preserves its independent detached garden pavilions."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.mptourism.com/destination-bhopal.php",
+    "https://www.mptourism.com/pdf/Discovering-MP-Final-Book.pdf#page=191",
+    "https://www.academia.edu/108308145/Birla_Mandirs_The_contemporary_Hindu_temple_complexes_as_anexample_of_modernization_by_going_back_to_tradition_2015_fieldworkreport",
+    "https://api.pageplace.de/preview/DT0400.9788323399865_A42799131/preview-9788323399865_A42799131.pdf#page=29",
+    "https://commons.wikimedia.org/wiki/File:Lakshmi_Narayan_Temple_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Birla_Temple,Bhopal.jpg",
+    "https://www.openstreetmap.org/way/468731595",
+    "https://www.openstreetmap.org/way/468731573"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      77.40855485200882,
+      23.238267843980523
+    ],
+    "heading": 1.5472712558145003,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/468731595",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The documented hall and shikhara face the signed hilltop garden approach between independent ways 468731593 and 468731594. This model follows the exact main building footprint. The garden, detached pavilion structures and paths remain mapped."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Spire heights, ornament and portico roof profiles are representative exterior dimensions.",
+    "The native placement review uses retained level 13 elevation interpolated at level 15.",
+    "The temple gardens, approach walks, nearby water and independent pavilions remain supplied by the native scene."
+  ],
+  "qaCameras": [
+    {
+      "name": "garden-front",
+      "position": [
+        -30,
+        23,
+        61
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "shrine-rear",
+      "position": [
+        31,
+        27,
+        -53
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsp/lakshmi_narayan_temple_bhopal/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "ochre": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.91
+      },
+      "red": {
+        "graph": "stone_sandstone",
+        "slot": "trim",
+        "roughness": 0.87
+      },
+      "cream": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.85
+      },
+      "footing": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.94
+      },
+      "stair": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.91
+      },
+      "recess": {
+        "localRef": "palette:#4c382b",
+        "name": "shaded openings",
+        "slot": "window",
+        "roughness": 0.87,
+        "baseColorFactor": [
+          0.36,
+          0.28,
+          0.22,
+          1
+        ]
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.68,
+        "metallic": 0.28
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ochre": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.91
+          },
+          "red": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.87
+          },
+          "cream": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.85
+          },
+          "footing": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "stair": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.91
+          },
+          "recess": {
+            "localRef": "palette:#4c382b",
+            "name": "shaded openings",
+            "slot": "window",
+            "roughness": 0.87,
+            "baseColorFactor": [
+              0.36,
+              0.28,
+              0.22,
+              1
+            ]
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.28
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ochre": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.91
+          },
+          "red": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.87
+          },
+          "cream": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.85
+          },
+          "footing": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "stair": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.91
+          },
+          "recess": {
+            "localRef": "palette:#4c382b",
+            "name": "shaded openings",
+            "slot": "window",
+            "roughness": 0.87,
+            "baseColorFactor": [
+              0.36,
+              0.28,
+              0.22,
+              1
+            ]
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.28
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5424,
+    "vertices": 11486,
+    "materials": 7,
+    "bytes": 482792,
+    "sha256": "sha256:123f4dca7bad99b185d782138b3e14e20bed00c2480e810b065ca2ff679b7915"
+  }
+}

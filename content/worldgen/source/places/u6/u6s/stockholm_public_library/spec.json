@@ -1,0 +1,305 @@
+{
+  "id": "stockholm_public_library",
+  "assetId": "molen.worldgen.structure.stockholm_public_library",
+  "title": "Stockholm Public Library",
+  "category": "public library",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.05478,
+    "latitude": 59.34335
+  },
+  "visualBrief": "Asplund’s cubic warm ochre library with four lower wings, the prominent cylindrical rotunda, rectangular clerestory windows, tapered stone entrances and the main Sveavägen staircase.",
+  "size": [
+    59.10000038146973,
+    27.450000047683716,
+    83.34400177001953
+  ],
+  "actualBounds": {
+    "min": [
+      -29.649999618530273,
+      -3.450000047683716,
+      -26.694000244140625
+    ],
+    "max": [
+      29.450000762939453,
+      24,
+      56.650001525878906
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Exact retained main block anchor at 28.30 m sea level"
+  },
+  "sourceFacts": [
+    "The library opened in 1928 and is documented by Stockholms stadsbibliotek and the city archive.",
+    "The official description identifies a rotunda around 24 metres tall, four rectangular lower wings, lime-plastered brick, a figurative stucco band and the tapering main portal.",
+    "The retained map independently identifies the 30 m-wide cylinder, exact eight-corner main block and adjacent two retail arcades.",
+    "The documented park, Odengatan and Sveavägen entrances use separate retained approach geometry."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://biblioteket.stockholm.se/about-the-stockholm-public-library-by-gunnar-asplund",
+    "https://stockholmskallan.stockholm.se/post/35589",
+    "https://doi.org/10.1017/S1359135523000179",
+    "https://visitsweden.com/what-to-do/design-architecture/architecture/",
+    "https://commons.wikimedia.org/wiki/File:Stockholms_stadsbibliotek,_entr%C3%A9.jpg",
+    "https://www.openstreetmap.org/way/31990167",
+    "https://www.openstreetmap.org/way/101343771",
+    "https://www.openstreetmap.org/way/4968801"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      18.05478,
+      59.34335
+    ],
+    "heading": 1.9507141224520572,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/31990167",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Asplund’s main building faces Sveavägen. The retained main block, cylindrical reading room and perimeter wings share one authored exterior. The two retail arcades, park, independent paths and ponds remain native."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The shell follows the retained building rings. Cornice reliefs, glazing, stairs and off-level landings use representative exterior proportions.",
+    "The model covers the main library and its attached approaches. The separate shops and observatory park remain native context.",
+    "The retained level 15 viewer uses interpolated level 13 elevation."
+  ],
+  "qaCameras": [
+    {
+      "name": "sveavagen-front",
+      "position": [
+        -24,
+        31,
+        80
+      ],
+      "lookAt": [
+        1,
+        10,
+        10
+      ],
+      "fov": 44
+    },
+    {
+      "name": "park-and-rear",
+      "position": [
+        -48,
+        29,
+        -61
+      ],
+      "lookAt": [
+        0,
+        9,
+        1
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u6/u6s/stockholm_public_library/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.91
+      },
+      "stone": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.94
+      },
+      "trim": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.86
+      },
+      "roof": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.9
+      },
+      "steps": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.91
+      },
+      "glass": {
+        "localRef": "palette:#484443",
+        "name": "recessed bronze-framed glazing",
+        "slot": "window",
+        "roughness": 0.56,
+        "baseColorFactor": [
+          0.34,
+          0.32,
+          0.3,
+          1
+        ]
+      },
+      "bronze": {
+        "localRef": "palette:#433b35",
+        "name": "dark bronze joinery",
+        "slot": "door",
+        "roughness": 0.67,
+        "metallic": 0.18,
+        "baseColorFactor": [
+          0.36,
+          0.31,
+          0.27,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.91
+          },
+          "stone": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.9
+          },
+          "steps": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.91
+          },
+          "glass": {
+            "localRef": "palette:#484443",
+            "name": "recessed bronze-framed glazing",
+            "slot": "window",
+            "roughness": 0.56,
+            "baseColorFactor": [
+              0.34,
+              0.32,
+              0.3,
+              1
+            ]
+          },
+          "bronze": {
+            "localRef": "palette:#433b35",
+            "name": "dark bronze joinery",
+            "slot": "door",
+            "roughness": 0.67,
+            "metallic": 0.18,
+            "baseColorFactor": [
+              0.36,
+              0.31,
+              0.27,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.91
+          },
+          "stone": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.9
+          },
+          "steps": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.91
+          },
+          "glass": {
+            "localRef": "palette:#484443",
+            "name": "recessed bronze-framed glazing",
+            "slot": "window",
+            "roughness": 0.56,
+            "baseColorFactor": [
+              0.34,
+              0.32,
+              0.3,
+              1
+            ]
+          },
+          "bronze": {
+            "localRef": "palette:#433b35",
+            "name": "dark bronze joinery",
+            "slot": "door",
+            "roughness": 0.67,
+            "metallic": 0.18,
+            "baseColorFactor": [
+              0.36,
+              0.31,
+              0.27,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3558,
+    "vertices": 7422,
+    "materials": 6,
+    "bytes": 313520,
+    "sha256": "sha256:c7549c9eef61198b9074e6ef135b8b78057440885bd80faeddd97eccd56ad152"
+  }
+}

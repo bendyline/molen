@@ -1,0 +1,242 @@
+{
+  "id": "hangar_centro_convencoes_belem",
+  "assetId": "molen.worldgen.structure.hangar_centro_convencoes_belem",
+  "title": "Hangar Centro de Convenções da Amazônia",
+  "category": "convention center",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -48.45675,
+    "latitude": -1.42175
+  },
+  "visualBrief": "Two pale steel barrel roofs above cool glazed curtain walls, grounded by a lower stepped connector and open central court.",
+  "size": [
+    163.60780334472656,
+    31.899999141693115,
+    147.96808624267578
+  ],
+  "actualBounds": {
+    "min": [
+      -88.1240005493164,
+      -4.349999904632568,
+      -44.694923400878906
+    ],
+    "max": [
+      75.48380279541016,
+      27.549999237060547,
+      103.27316284179688
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local −X faces the western exhibition entrance; local +Z faces the basin-side façade of Hangar 2.",
+    "origin": "Geographic origin within the southern edge of the long exhibition hall."
+  },
+  "sourceFacts": [
+    "The 2007 convention center reused a former Belém Aeronautics Park hangar and added a connecting sector and another hall.",
+    "The construction report gives the Hangar 1 façade 51 m width and 17 m maximum height.",
+    "The Hangar 2 façade spans 60 m. Its roof eaves reach 11 m and its crown reaches 21 m above the adjacent hall grade.",
+    "Pale barrel roofs, curved glazed enclosures, slender steel uprights and entrance braces identify the exterior.",
+    "The state site plan separates the connecting sector, Salão A and B, reflecting basins and outdoor approaches."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://hangarpa.com.br/",
+    "https://www.secult.pa.gov.br/midias/anexos/33_planta_inl.pdf#page=1",
+    "https://www.abcem.org.br/lib/php/_download.php?arq=produtos%2FRCM94.pdf&now=0#page=9",
+    "https://www.abcem.org.br/lib/php/_download.php?arq=downloads%2FRCM89.pdf&now=0#page=54",
+    "https://grupogaltier.com.br/news/2018/6/4/centro-de-convenes-e-feiras-da-amaznia",
+    "https://dol.com.br/noticias/para/806174/realizacao-da-cop-30-deve-deixar-legado-para-belem?d=1",
+    "https://www.openstreetmap.org/relation/15986845"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -48.45675,
+      -1.42175
+    ],
+    "heading": 0.9789252705929506,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/15986845",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Connected venue limit derived from R15986845. The roof and façade leave the mapped inner court open. A small mapped water overlap is trimmed from the mesh."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof divisions, glass hues, mullion repetition and primary braces are medium-fi approximations.",
+    "The exterior follows the retained general footprint and separate local hall grades. No exact local survey is implied.",
+    "The building excludes its interiors, branding, parking lots and reflecting pools."
+  ],
+  "qaCameras": [
+    {
+      "name": "West exhibition entrance",
+      "position": [
+        -220,
+        59,
+        116
+      ],
+      "lookAt": [
+        -20,
+        9,
+        20
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Pond-side conference hall",
+      "position": [
+        133,
+        73,
+        204
+      ],
+      "lookAt": [
+        -2,
+        12,
+        28
+      ],
+      "fov": 43
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6z/6zt/hangar_centro_convencoes_belem/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plinth": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.86
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.73,
+        "metallic": 0.12
+      },
+      "steel": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.62,
+        "metallic": 0.12
+      },
+      "siding": {
+        "graph": "concrete_panel",
+        "slot": "wall",
+        "roughness": 0.82
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "Tinted curtain wall glass",
+        "slot": "window",
+        "roughness": 0.39,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.73,
+            "metallic": 0.12
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0.12
+          },
+          "siding": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.82
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Tinted curtain wall glass",
+            "slot": "window",
+            "roughness": 0.39,
+            "metallic": 0.13
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.73,
+            "metallic": 0.12
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0.12
+          },
+          "siding": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.82
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Tinted curtain wall glass",
+            "slot": "window",
+            "roughness": 0.39,
+            "metallic": 0.13
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1448,
+    "vertices": 4344,
+    "materials": 5,
+    "bytes": 177064,
+    "sha256": "sha256:b664393f1ccba317b105372b6cc55086d7cf782c985026124f5eb449307bc68d"
+  }
+}

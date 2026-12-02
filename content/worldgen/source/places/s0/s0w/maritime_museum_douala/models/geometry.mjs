@@ -2,6 +2,7 @@
 import {
   beam,
   loft,
+  normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
@@ -61,12 +62,12 @@ function rail(out, y, w, d, shift, detail) {
   }
 }
 
-function build(out, detail) {
+function stern(out, detail) {
   const n = [12, 20, 30, 40][detail];
   deck(
     out,
     [
-      [8, 7.29, -1.15, -1.02],
+      [8, 7.29, -1.75, -1.02],
       [8.3, 7.56, 0.48, -1.02],
     ],
     'base',
@@ -179,6 +180,48 @@ function build(out, detail) {
     }
   }
 }
+// The rounded terraces occupy the bulge in W322262590, ahead of the lower wing.
+function fittedStern(out) {
+  const align = ([x, y, z]) => [5.8 + 0.9 * x, y, 2.7 + 0.87 * z];
+  const face = (method, slot, ref, points, uv, color) => {
+    const fitted = points.map(align);
+    out[method](slot, ref, fitted, normalFor(fitted[0], fitted[1], fitted[2]), uv, color);
+  };
+  return {
+    addTriangle(slot, ref, points, _normal, uv, color) {
+      face('addTriangle', slot, ref, points, uv, color);
+    },
+    addQuad(slot, ref, points, _normal, uv, color) {
+      face('addQuad', slot, ref, points, uv, color);
+    },
+    addConvexPolygon(slot, ref, points, _normal, uv, color) {
+      face('addConvexPolygon', slot, ref, points, uv, color);
+    },
+  };
+}
+
+function sideWing(out, detail) {
+  box(out, 'base', [-14.35,-1.75,-4.70], [4.2,0.45,4.72], cream);
+  box(out, 'wall', [-14.16,0.35,-4.58], [4.0,8.62,4.58], ivory);
+  box(out, 'roof', [-14.23,8.60,-4.66], [4.18,8.91,4.68], roof);
+  box(out, 'wall', [-14.19,4.27,-4.6], [3.8,4.55,4.65], cream);
+  for (const x of [-11.24,-7.83,-4.43]) {
+    box(out, 'glass', [x - 1.32,5.44,4.58], [x + 1.32,7.06,4.65], glass);
+    if (detail) {
+      box(out, 'glass', [x - 1.29,1.92,4.57], [x + 1.29,3.45,4.64], dark);
+      box(out, 'trim', [x - 0.03,5.43,4.64], [x + 0.03,7.08,4.68], cream);
+    }
+  }
+}
+
+function build(out, detail) {
+  stern(fittedStern(out),detail);
+  sideWing(out,detail);
+  // Keep the two short treads on the building side of the mapped street drain.
+  box(out, 'base', [3.12,-1.75,8.31], [6.62,0.22,9.03], cream);
+  box(out, 'base', [3.12,-1.75,9.03], [6.62,-0.02,9.36], trim);
+}
+
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);
 export const buildStreet = (out) => build(out, 2);

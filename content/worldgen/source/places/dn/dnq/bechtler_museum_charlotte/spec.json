@@ -1,0 +1,262 @@
+{
+  "id": "bechtler_museum_charlotte",
+  "assetId": "molen.worldgen.structure.bechtler_museum_charlotte",
+  "title": "Bechtler Museum of Modern Art",
+  "category": "art museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -80.8474,
+    "latitude": 35.22459
+  },
+  "visualBrief": "Botta’s terracotta fourth-floor block opens over the broad plaza through a single swelling column and recessed glass atrium.",
+  "size": [
+    28.831209182739258,
+    26.5730801820755,
+    34.39326095581055
+  ],
+  "actualBounds": {
+    "min": [
+      -14.73342227935791,
+      -1.2590810060501099,
+      -17.420869827270508
+    ],
+    "max": [
+      14.097786903381348,
+      25.31399917602539,
+      16.97239112854004
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces South Tryon Street. -X opens toward Levine Avenue of the Arts.",
+    "origin": "Mapped gallery envelope at the public plaza grade"
+  },
+  "sourceFacts": {
+    "architect": "Mario Botta",
+    "opened": 2010,
+    "levels": 4,
+    "structuralColumnHeightMeters": 14.3256,
+    "columnCentralDiameterMeters": 2.4384,
+    "columnEndDiameterMeters": 1.2192,
+    "fourthGallerySquareMeters": 999.821
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.openstreetmap.org/way/131139728",
+    "https://www.archdaily.com/522034/bechtler-museum-of-modern-art-mario-botta",
+    "https://www.usmodernist.org/AJ/A-2010-07.pdf#page=24",
+    "https://bostonvalley.com/portfolio-item/the-bechtler-museum-of-modern-art/",
+    "https://www.rodgersbuilders.com/projects/bechtler-museum-of-modern-art/",
+    "https://www.bechtler.org/aboutus",
+    "https://whc.unesco.org/en/list/259/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -80.8474,
+      35.22459
+    ],
+    "heading": 0.6747409421640537,
+    "groundModelY": 0,
+    "elevationMeters": 225.728,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1fd72006cd4faac7bea7d36f125273a8d9b21348c059b49118a80d5951b4c03d",
+    "source": "https://www.openstreetmap.org/way/131139728",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The terracotta gallery follows the retained outline above a plaza that opens toward South Tryon Street and Levine Avenue of the Arts. The plaza landmark, planted areas and neighboring theater stay separate."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The lower enclosure, window rhythm, roof and skylight volumes use representative exterior proportions. The adjoining theater and sculpture remain separate map features."
+  ],
+  "qaCameras": [
+    {
+      "name": "tryon-corner",
+      "position": [
+        -51,
+        30,
+        63
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "roof-skylights",
+      "position": [
+        49,
+        47,
+        53
+      ],
+      "lookAt": [
+        3,
+        15,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "under-cantilever",
+      "position": [
+        -24,
+        5,
+        22
+      ],
+      "lookAt": [
+        2,
+        8,
+        -3
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dn/dnq/bechtler_museum_charlotte/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "clay": {
+        "slot": "wall",
+        "graph": "clay_fired",
+        "roughness": 0.77,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.58,
+        "metallic": 0.36
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.18,
+        "metallic": 0.19
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "clay": {
+            "slot": "wall",
+            "graph": "clay_fired",
+            "roughness": 0.77,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.36
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.18,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "clay": {
+            "slot": "wall",
+            "graph": "clay_fired",
+            "roughness": 0.77,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.36
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.18,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5570,
+    "vertices": 11080,
+    "materials": 5,
+    "bytes": 468980,
+    "sha256": "sha256:1e9abede16d92d55dc687878ef4b93a1d18fdc9e9e8a9fae0d37b893704854a4"
+  }
+}

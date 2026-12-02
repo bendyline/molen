@@ -1,0 +1,244 @@
+{
+  "id": "gyesan_cathedral_daegu",
+  "assetId": "molen.worldgen.structure.gyesan_cathedral_daegu",
+  "title": "Gyesan Cathedral, Daegu",
+  "category": "cathedral",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 128.58785,
+    "latitude": 35.86793
+  },
+  "visualBrief": "Twin red-brick spires over a Romanesque nave, with stone base, dark masonry detail, rose window, and transepts.",
+  "size": [
+    22.016679763793945,
+    36.64999866485596,
+    68.79748344421387
+  ],
+  "actualBounds": {
+    "min": [
+      -11.48114013671875,
+      -4.550000190734863,
+      -29.845800399780273
+    ],
+    "max": [
+      10.535539627075195,
+      32.099998474121094,
+      38.951683044433594
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the west entry plaza, with the tapered apse to the east.",
+    "origin": "Named retained W674235975 cathedral center."
+  },
+  "sourceFacts": [
+    "The national heritage record describes granite foundations, red brick and darker Gothic accents.",
+    "The city visitor record locates a main front stair and a separate approach from the left.",
+    "The named retained cathedral traces the paired tower frontage, transepts and tapered apse."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://digital.khs.go.kr/heri/heriDetail.do?ctptNo=1332202900000&ctptUid=13898859676451300907",
+    "https://encykorea.aks.ac.kr/Article/E0014060",
+    "https://tour.daegu.go.kr/file/d23e2a2b167e4ce6b10b3f8f31ffefec.pdf#page=25",
+    "https://www.openstreetmap.org/way/674235975",
+    "https://whc.unesco.org/en/list/1498/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      128.58785,
+      35.86793
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/674235975",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The occupied cathedral outline stays separate from its parish buildings, parks, and the adjacent road."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Spire and roof grades, glazing and exterior masonry details are representative."
+  ],
+  "qaCameras": [
+    {
+      "name": "west entry plaza",
+      "position": [
+        31,
+        19,
+        78
+      ],
+      "lookAt": [
+        0,
+        10,
+        7
+      ],
+      "fov": 50
+    },
+    {
+      "name": "transept and apse",
+      "position": [
+        -40,
+        21,
+        -70
+      ],
+      "lookAt": [
+        0,
+        10,
+        -2
+      ],
+      "fov": 52
+    },
+    {
+      "name": "front doors",
+      "position": [
+        0,
+        5.9,
+        58
+      ],
+      "lookAt": [
+        -1,
+        5,
+        29
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wy/wy7/gyesan_cathedral_daegu/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "brick": {
+        "graph": "brick_flemish",
+        "slot": "wall",
+        "roughness": 0.86
+      },
+      "trim": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.86
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.73,
+        "metallic": 0.12
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.26,
+        "metallic": 0.16
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "brick": {
+            "graph": "brick_flemish",
+            "slot": "wall",
+            "roughness": 0.86
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.73,
+            "metallic": 0.12
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.16
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "brick": {
+            "graph": "brick_flemish",
+            "slot": "wall",
+            "roughness": 0.86
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.73,
+            "metallic": 0.12
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.16
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1234,
+    "vertices": 2482,
+    "materials": 5,
+    "bytes": 107440,
+    "sha256": "sha256:abc6f04506999596b09c1f12163cb663b19a781cacc52514dbf6b2f6d351f1cf"
+  }
+}

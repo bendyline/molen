@@ -39,8 +39,90 @@ Inspected the 47 structures in WebGL from the front and rear using the Molen lan
 
 ## Earth placement status
 
-The Strip scene contains all 47 structures at their reference coordinates. Bellagio, Luxor and the STRAT have active World Explorer preview placements. The 44 new placement records are drafts.
+The Strip scene contains all 47 structures at their reference coordinates. Bellagio, Luxor, the STRAT, the Cosmopolitan, W Las Vegas, Vdara, Veer Towers, T-Mobile Arena, Waldorf Astoria, Park MGM, The Shops at Crystals, Allegiant Stadium, ARIA, Elara, Mandalay Bay, Sky Las Vegas, Excalibur, the High Roller, Trump International Hotel, Westgate, the Convention Center West Hall, the Signature at MGM Grand, Polo Towers, Marriott’s Grand Chateau, the Sphere, Encore, the Vanderpump Hotel, the Palazzo, Wynn, the LINQ, Harrah’s Carnaval Tower, SAHARA’s Alexandria Tower, Horseshoe’s Resort Tower, Resorts World, the MGM Grand hotel core, the Paris Las Vegas Eiffel Tower replica, Flamingo’s L-shaped guestroom wing, New York–New York’s Empire Tower, Circus Circus’s Adventuredome, Fashion Show Las Vegas, Planet Hollywood, Treasure Island, the Venetian, Hilton Grand Vacations on the Boulevard, Fontainebleau and the Hard Rock Guitar Hotel construction study have active World Explorer preview placements. The other 1 geographic records remain drafts.
 
-The retained standard map extracts cover the authored footprints of Vdara and the Cosmopolitan. Native World Explorer reviews confirmed that the Cosmopolitan's sampled foundations reach the terrain and exposed a podium face that hid the boulevard glazing. The glazing now sits on the exterior face. The three Vdara porte-cochère posts now reach 0.25–0.43 m below the retained terrain. Their reviews record open questions about the Harmon garage and arrival approach and the Vdara elevated walkway. [Cosmopolitan review](cosmopolitan_of_las_vegas/native-placement-diagnostic.json) · [Vdara review](vdara_hotel_spa/native-placement-diagnostic.json)
+The retained standard map extracts cover the authored footprints of Vdara and the Cosmopolitan. Three settled World Explorer views confirm the Cosmopolitan foundation, street glazing and bounded replacement of the mapped podium and tower shapes. Vdara’s revised podium keeps the mapped pedestrian connector clear. The north connector and south canopy passed native placement review. [Cosmopolitan placement review](cosmopolitan_of_las_vegas/native-placement-review.json) · [Vdara placement review](vdara_hotel_spa/native-placement-review.json)
 
-Separate native draft views of T-Mobile Arena and Park MGM establish partial terrain contact. Exact occupied outlines and approach lines are still needed. At Caesars Palace, the Augustus and Octavius shafts now follow their retained mapped outlines. The full complex still needs a site review of the remaining towers, Forum Shops, and surrounding approaches before activation.
+Veer Towers keeps the two mapped pedestrian passages open. The bounded cutout follows the tower envelopes and preserves the surrounding Crystals podium. [Veer Towers placement review](veer_towers/native-placement-review.json)
+
+The rebuilt W Las Vegas podium follows its mapped outline beside Mandalay Bay. Two settled native views and twelve grade controls verified the exterior fit. [W Las Vegas placement review](w_las_vegas/native-placement-review.json)
+
+T-Mobile Arena’s east-facing shell follows its retained footprint. The plaza and aerial reviews confirmed terrain contact, an open forecourt and clear surrounding routes. [T-Mobile Arena placement review](t_mobile_arena/native-placement-review.json)
+
+The Waldorf Astoria podium follows the retained hotel footprint and leaves the Harmon Place tunnel open. Three native views confirmed its approach, upper massing and tunnel clearances. [Waldorf Astoria placement review](waldorf_astoria_las_vegas/native-placement-review.json)
+
+Park MGM’s tower and podium follow the mapped complex. The west arrival lane and sidewalks pass below the podium, and all 134 foundation checks pass at retained grade. [Park MGM placement review](park_mgm/native-placement-review.json)
+
+The Shops at Crystals podium clears the retained tram station and the mapped Skybridge and stairs. The station and its rail approach retain their own geometry. [The Shops at Crystals placement review](the_shops_at_crystals/native-placement-review.json)
+
+Allegiant Stadium’s fitted bowl follows the mapped stadium and clears the surrounding buildings, streets and paths. The dedicated scene uses the same corrected center. [Allegiant Stadium placement review](allegiant_stadium/native-placement-review.json)
+
+ARIA’s fitted podium and hotel wings follow the retained site and clear the tram and delivery corridors. [ARIA placement review](aria_resort_casino/native-placement-review.json)
+
+Elara’s tower follows the mapped hotel outline. Its base clears Miracle Mile Shops, and the upper tower spans the mapped shared corner at the proper level. [Elara placement review](elara_las_vegas/native-placement-review.json)
+
+Mandalay Bay’s fitted tower and podium preserve the tram, tunnels and surrounding service routes. [Mandalay Bay placement review](mandalay_bay/native-placement-review.json)
+
+Sky Las Vegas follows the mapped tower and podium and clears the named private drive, sidewalks and stairs. Its updated heading also appears in the dedicated scene. [Sky Las Vegas placement review](sky_las_vegas/native-placement-review.json)
+
+The fitted Excalibur towers and podium follow the retained resort outline. The drawbridge approach, sidewalk and tram link remain clear. [Excalibur placement review](excalibur_hotel_casino/native-placement-review.json)
+
+The High Roller uses the mapped wheel center and boarding platform. Its fitted braces clear LINQ Lane, the rail alignment and pedestrian approaches. [High Roller placement review](high_roller_las_vegas/native-placement-review.json)
+
+Trump International Hotel follows the separate mapped hotel tower and podium. The fitted canopy keeps the south valet drive open. [Trump International Hotel placement review](trump_international_hotel_las_vegas/native-placement-review.json)
+
+Westgate’s fitted tower and podium follow their distinct mapped envelopes. The monorail, station canopy and pedestrian connector remain visible and clear. [Westgate placement review](westgate_las_vegas/native-placement-review.json)
+
+The Convention Center West Hall follows the mapped hall and canopy. Its covered arrival drives and the separate East Connector stay clear. [West Hall placement review](las_vegas_convention_center_west_hall/native-placement-review.json)
+
+The Signature at MGM Grand preserves the resort’s separate lobbies, walks and drives. Its three towers fit the retained envelopes. [Signature placement review](signature_at_mgm_grand/native-placement-review.json)
+
+Polo Towers follows the mapped H-plan hotel body. The service road and separate east tower retain their own geometry. [Polo Towers placement review](polo_towers/native-placement-review.json)
+
+Marriott’s Grand Chateau follows the mapped three-wing hotel and podium. The adjacent casino, sidewalks and drives retain their own map geometry. [Grand Chateau placement review](marriott_grand_chateau/native-placement-review.json)
+
+The Sphere’s entrance threshold meets the separate bridge at its rendered deck grade. Its map replacement covers the venue footprint and preserves the neighboring roads and bridge. [Sphere placement review](sphere_las_vegas/native-placement-review.json)
+
+Encore’s 192 m tower follows the retained curved footprint. The separate casino and nearby drives retain their own map geometry. [Encore placement review](encore_las_vegas/native-placement-review.json)
+
+The Vanderpump Hotel keeps the mapped pedestrian bridges and eastern service passages clear beneath its modeled shell. [Vanderpump placement review](the_vanderpump_hotel_las_vegas/native-placement-review.json)
+
+The Palazzo’s tower follows the exact retained hotel outline, with the adjoining casino, Venetian buildings and approach routes preserved. [The Palazzo placement review](the_palazzo_las_vegas/native-placement-review.json)
+
+Wynn follows the independently mapped tower shell. The casino, mapped esplanades and Lake of Dreams remain separate in World Explorer. [Wynn placement review](wynn_las_vegas/native-placement-review.json)
+
+The LINQ’s tower follows its mapped envelope, with the casino, Promenade and monorail separate. [The LINQ placement review](the_linq_las_vegas/native-placement-review.json)
+
+Harrah’s Carnaval Tower follows the exact retained hotel outline. The casino, other tower envelopes, drives and pedestrian bridges remain independent. [Harrah’s placement review](harrahs_las_vegas/native-placement-review.json)
+
+SAHARA’s Alexandria Tower follows the retained named footprint, with the casino, access routes and monorail walkway preserved. [SAHARA placement review](sahara_las_vegas/native-placement-review.json)
+
+Horseshoe’s original Resort Tower keeps the neighboring Versailles Tower and Flamingo Road approach separate. [Horseshoe placement review](horseshoe_las_vegas/native-placement-review.json)
+
+Resorts World’s connected hotel towers fit their own mapped envelope and retain the casino, theatre and District corridor. [Resorts World placement review](resorts_world_las_vegas/native-placement-review.json)
+
+The four-wing MGM Grand hotel core follows its independent mapped envelope and preserves the casino, arena, monorail and separately mapped adjoining hotel parts. [MGM Grand placement review](mgm_grand_las_vegas/native-placement-review.json)
+
+The Paris Las Vegas Eiffel Tower replica follows its independent plan and keeps the casino, hotel blocks, Arc de Triomphe and sidewalk approaches. [Paris Las Vegas placement review](paris_las_vegas/native-placement-review.json)
+
+Flamingo’s main guestroom wing follows its independent mapped envelope. The other hotel wings, casino, habitat ponds and surrounding paths retain their mapped geometry. [Flamingo placement review](flamingo_las_vegas/native-placement-review.json)
+
+New York–New York’s Empire Tower preserves its independently mapped casino, neighboring towers and pedestrian bridge. The review covers the tower, and the coaster route is still pending. [New York–New York placement review](new_york_new_york_las_vegas/native-placement-review.json)
+
+The Adventuredome matches its named shell and preserves the separately mapped Circus Circus podium, hotel towers, garage and valet ramp. [Adventuredome placement review](circus_circus_las_vegas/native-placement-review.json)
+
+Fashion Show replaces the retained mall, attached retail gallery and independently mapped Cloud roof as a single reviewed exterior. Both support shafts are fitted to their mapped locations and sit below the visible plaza grade. The nearby Strip footways and adjoining buildings are preserved. [Fashion Show placement review](fashion_show_las_vegas/native-placement-review.json)
+
+Planet Hollywood and the Miracle Mile Shops follow the retained podium, three hotel wings and open rear court. Four mapped service routes pass through openings below the podium, and the revised court footings reach the lower ground. The nearby Elara remains independent. [Planet Hollywood placement review](planet_hollywood_las_vegas/native-placement-review.json)
+
+Treasure Island follows the mapped casino, three-wing hotel, and Sirens’ Cove. The Song Ship sits within the retained shoreline and clears the independently mapped footbridge. The covered south arrival remains open for its mapped road, sidewalk and crossings. [Treasure Island placement review](treasure_island_las_vegas/native-placement-review.json)
+
+The Venetian and Venezia towers and casino fit their retained envelopes. The Campanile and Rialto frontage align with the outdoor canal and public routes. The separate Palazzo and Expo remain in place, and the mapped south service approaches remain open. [Venetian placement review](the_venetian_las_vegas/native-placement-review.json)
+
+Hilton Grand Vacations on the Boulevard uses its two separately located towers and the connecting lobby. The eastern approach and neighboring buildings remain independent. [Hilton placement review](hilton_grand_vacations_las_vegas_strip/native-placement-review.json)
+
+Fontainebleau follows the mapped resort podium, hotel tower and separate operator-owned garage. The tower meets the podium and garage roofs, and the nine mapped access lanes and independently mapped neighbor remain clear. [Fontainebleau placement review](fontainebleau_las_vegas/native-placement-review.json)
+
+The Hard Rock Guitar Hotel shows the November 2026 construction stage. The new tower rests on its podium at the documented construction coordinate. The former Mirage follows its separately mapped Y plan, and the existing low casino and public sidewalk stay clear. [Hard Rock placement review](hard_rock_guitar_hotel_las_vegas/native-placement-review.json)
+
+At Caesars Palace, the Augustus and Octavius shafts now follow their retained mapped outlines. The full complex still needs a site review of the remaining towers, Forum Shops, and surrounding approaches before activation.

@@ -1,16 +1,16 @@
 # Gedung Sate geometry review
 
-Reviewed December 1, 2026. The frontal and oblique views verify the linked white arcades, hipped wing roofs and three stepped roofs on the central turret. Closer levels show the six-part skewer finial and the recessed sashes. Rear views verify the paired returns within the governor’s-office building scope.
+The official building follows its independently mapped T-shaped exterior and straight northern frontage. The revised grade carries the entrance steps into the existing approach and gives the centered rear wing an embedded foundation. The assembly, postal museum, street, service approaches and Gasibu field remain separate.
+
+Representative exterior. Roof height, bays and stair detailing use visual and retained terrain evidence. West Java reported courtyard work in August 2026. Its modern site layout is represented only where the retained map and terrain cover it.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 754 |
-| District | 2,266 |
-| Street | 2,990 |
-| Closeup | 3,642 |
+| skyline | 762 |
+| district | 2268 |
+| street | 3786 |
+| closeup | 4238 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+Source sha256:5c13c2195aa25c2dc2b351b91cf99d24d653d73ab2fe0d52e0a51698bf7dbfee. Runtime sha256:fa56f3c884bbaec1f256174e74cf406aac4a711aa98e6da3c50eab0326057abb.
 
-Mapped governor’s-office building way and the north public viewpoint establish a draft bearing. Exact footprint, tower center and garden-to-sill grade remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:bcbfaee51dad4b63c2b0c19a3a40a770f70e541a4f505f544cda97e032b7594c`.
+[Native geographic review](native-placement-review.json)

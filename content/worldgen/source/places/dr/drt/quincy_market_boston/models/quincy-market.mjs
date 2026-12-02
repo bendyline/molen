@@ -1,10 +1,12 @@
 /** Quincy Market's long granite frame, twin Doric porches and copper central dome. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import {
   box,
   quad,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import sitePlan from './canopy-plan.json' with { type: 'json' };
 
 export const surfaces = {
   stone: { graph: 'stone_granite', slot: 'wall', roughness: 0.83, metallic: 0 },
@@ -19,6 +21,23 @@ export const surfaces = {
     roughness: 0.3,
     metallic: 0.02,
     doubleSided: true,
+  },
+  canopyGlass: {
+    localRef: 'palette:#b5c6c2',
+    name: 'pale canopy glazing',
+    slot: 'window',
+    roughness: 0.25,
+    metallic: 0.02,
+    doubleSided: true,
+    baseColorFactor: [0.71, 0.78, 0.76, 0.28],
+    alphaMode: 'BLEND',
+  },
+  canopyMetal: {
+    localRef: 'palette:#596360',
+    name: 'painted canopy metal',
+    slot: 'trim',
+    roughness: 0.42,
+    metallic: 0.32,
   },
 };
 
@@ -105,10 +124,41 @@ function gable(out, x0, x1, radius, eave, peak) {
 function wing(out, level, sign) {
   const x0 = sign < 0 ? -76.9 : pavilionHalf;
   const x1 = sign < 0 ? -pavilionHalf : 76.9;
-  fill(out, 'stone', x0, -width, x1, width, 0.69, 7.63, stone);
+  if (level !== 'master') fill(out, 'stone', x0, -width, x1, width, 0.69, 7.63, stone);
+  else {
+    fill(
+      out,
+      'stone',
+      x0 + (sign < 0 ? 0.42 : 0),
+      -width,
+      x1 - (sign > 0 ? 0.42 : 0),
+      width,
+      0.69,
+      7.63,
+      stone,
+    );
+    entrance(out, sign);
+  }
+  if (level === 'district') {
+    const x = sign * 76.915;
+    for (const [z0, z1, y0, y1] of [
+      [-1.43, 1.43, 0.73, 3.71],
+      [-5.3, -3.72, 1.13, 4.1],
+      [3.72, 5.3, 1.13, 4.1],
+    ]) {
+      const pane = [
+        [x, y0, z0],
+        [x, y0, z1],
+        [x, y1, z1],
+        [x, y1, z0],
+      ];
+      if (sign > 0) pane.reverse();
+      face(out, 'glazing', pane, window);
+    }
+  }
   fill(out, 'trim', x0, -width - 0.25, x1, width + 0.25, 7.53, 8.03, pale);
   gable(out, x0, x1, width + 0.22, 8.02, 10.35);
-  const bays = level === 'master' ? 27 : level === 'district' ? 14 : 7;
+  const bays = level === 'master' ? 27 : level === 'district' ? 11 : 7;
   const step = (x1 - x0) / bays;
   for (let i = 0; i < bays; i++) {
     const x = x0 + step * i + 0.18;
@@ -135,6 +185,106 @@ function wing(out, level, sign) {
       if (level === 'master') {
         fill(out, 'trim', x + step * 0.47, z0, x + step * 0.47 + 0.065, z1, 0.95, 3.83, granite);
         fill(out, 'trim', x + 0.28, z0, x + step - 0.72, z1, 4.4, 4.53, pale);
+      }
+    }
+  }
+}
+
+function entrance(out, sign) {
+  const outer = sign * 76.91;
+  const recessed = sign * 76.49;
+  const faceX = sign * 76.93;
+  const stonework = (z0, z1, y0, y1, color = stone) =>
+    fill(out, 'stone', Math.min(outer, recessed), z0, Math.max(outer, recessed), z1, y0, y1, color);
+  const frame = (z0, z1, y0, y1) =>
+    fill(out, 'trim', Math.min(faceX, outer), z0, Math.max(faceX, outer), z1, y0, y1, pale);
+  const centralHalf = 1.43;
+  const header = 3.71;
+  stonework(-width, -5.3, 0.69, 7.63);
+  stonework(-3.72, -centralHalf, 0.69, 7.63);
+  stonework(centralHalf, 3.72, 0.69, 7.63);
+  stonework(5.3, width, 0.69, 7.63);
+  stonework(-centralHalf, centralHalf, header, 7.63);
+  for (const side of [-1, 1]) {
+    const z0 = side < 0 ? -5.3 : 3.72;
+    const z1 = side < 0 ? -3.72 : 5.3;
+    stonework(z0, z1, 0.69, 1.13);
+    stonework(z0, z1, 4.15, 7.63);
+    const points = [];
+    const middle = (z0 + z1) / 2;
+    for (let step = 0; step <= 6; step++) {
+      const angle = (step * Math.PI) / 6;
+      points.push([faceX, 3.31 + 0.79 * Math.sin(angle), middle + 0.79 * Math.cos(angle)]);
+    }
+    const pane = [
+      [faceX, 1.13, z0],
+      [faceX, 1.13, z1],
+      [faceX, 3.31, z1],
+      [faceX, 3.31, z0],
+    ];
+    if (sign > 0) pane.reverse();
+    face(out, 'glazing', pane, window);
+    for (let step = 0; step < points.length - 1; step++) {
+      const fanlight = [[faceX, 3.31, middle], points[step], points[step + 1]];
+      if (sign > 0) fanlight.reverse();
+      tri(out, 'glazing', fanlight, window);
+    }
+    tubePath(out, 'trim', points, 0.075, pale, 4);
+    frame(z0 - 0.08, z0 + 0.04, 1.11, 3.35);
+    frame(z1 - 0.04, z1 + 0.08, 1.11, 3.35);
+  }
+  fill(
+    out,
+    'glazing',
+    Math.min(recessed, sign * 76.55),
+    -centralHalf,
+    Math.max(recessed, sign * 76.55),
+    centralHalf,
+    0.73,
+    header,
+    [0.2, 0.27, 0.25],
+  );
+  for (const z of [-centralHalf, 0, centralHalf]) frame(z - 0.067, z + 0.067, 0.69, header + 0.1);
+  frame(-centralHalf - 0.1, centralHalf + 0.1, header, header + 0.14);
+}
+
+function sideCanopies(out, level) {
+  const tint = [0.75, 0.81, 0.79];
+  const edge = [0.36, 0.39, 0.38];
+  for (const { outline } of sitePlan.canopies) {
+    const roof = ([x, z]) => [x, 4.78 - (Math.abs(z) - 7.62) * 0.175, z];
+    const roofVertices = outline.map(roof);
+    const triangles = triangulate(outline.flat());
+    for (let i = 0; i < triangles.length; i += 3) {
+      const points = triangles.slice(i, i + 3).map((j) => roofVertices[j]);
+      if (normalFor(...points)[1] < 0) points.reverse();
+      tri(out, 'canopyGlass', points, tint);
+    }
+    if (level !== 'master') continue;
+    for (let i = 0; i < outline.length; i++) {
+      const a = outline[i],
+        b = outline[(i + 1) % outline.length];
+      const y0 = roof(a),
+        y1 = roof(b);
+      tubePath(out, 'canopyMetal', [y0, y1], 0.065, edge, 4);
+      if (
+        Math.min(Math.abs(a[1]), Math.abs(b[1])) < 9.1 ||
+        Math.hypot(b[0] - a[0], b[1] - a[1]) < 1.1
+      )
+        continue;
+      const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4.57));
+      for (let j = 0; j < n; j++) {
+        const part = j / n;
+        const x = a[0] + (b[0] - a[0]) * part,
+          z = a[1] + (b[1] - a[1]) * part;
+        const top = roof([x, z]);
+        fill(out, 'canopyMetal', x - 0.06, z - 0.06, x + 0.06, z + 0.06, 0, top[1], edge);
+        if (j % 3 !== 0 && n > 2) {
+          const next = (j + 1) / n;
+          const nx = a[0] + (b[0] - a[0]) * next,
+            nz = a[1] + (b[1] - a[1]) * next;
+          face(out, 'canopyGlass', [[x, 0.38, z], [nx, 0.38, nz], roof([nx, nz]), top], tint);
+        }
       }
     }
   }
@@ -391,6 +541,7 @@ function market(authoring, level) {
     portico(out, level, side);
   }
   pavilion(out, level);
+  sideCanopies(out, level);
 }
 
 export const buildMaster = (out) => market(out, 'master');

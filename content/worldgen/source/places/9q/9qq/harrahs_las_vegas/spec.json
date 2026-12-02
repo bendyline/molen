@@ -9,22 +9,22 @@
     "longitude": -115.17177,
     "latitude": 36.11931
   },
-  "visualBrief": "Offset Valley and Mountain guest-room slab towers · Pale cladding and violet end fins · Broad projecting arrival canopy",
+  "visualBrief": "White concrete Carnaval hotel tower · Pale wall grid and horizontal guestroom bands · Irregular mapped eastern tower above the casino",
   "size": [
-    151,
-    105,
-    161.5
+    100.91500091552734,
+    111.93800282478333,
+    76.8080062866211
   ],
   "actualBounds": {
     "min": [
-      -72,
-      0,
-      -79
+      -64.63500213623047,
+      -3.818000078201294,
+      -186.40699768066406
     ],
     "max": [
-      79,
-      105,
-      82.5
+      36.279998779296875,
+      108.12000274658203,
+      -109.59899139404297
     ]
   },
   "nativeAxes": {
@@ -35,11 +35,6 @@
   "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
   "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
@@ -54,12 +49,20 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
     "https://newsroom.caesars.com/Property-Fact-Sheets/Harrahs-Las-Vegas/",
-    "https://special.library.unlv.edu/skyline/survey"
+    "https://special.library.unlv.edu/skyline/survey",
+    "https://www.openstreetmap.org/way/111367828",
+    "https://www.skyscrapercenter.com/building/harrahs-las-vegas-carnaval-tower/32406",
+    "https://www.caesars.com/content/dam/las/Property/Maps/harrahs-las-vegas-map.pdf"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -69,6 +72,9 @@
     ],
     "heading": -1.5707963267948966,
     "groundModelY": 0,
+    "mappedFootprint": "W111367828 hotel tower only. Separately mapped W128622185 casino, other hotel buildings, garage, and monorail facilities remain native.",
+    "terrainElevation": 637.98,
+    "terrainBasis": "Standard World Explorer grade with rendered service-ramp cuts from retained original effective zoom-14 elevation.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
   },
   "runtimeLodOverlay": {
@@ -80,20 +86,21 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The facade grid, crown and raised service recess approximate the verified tower envelope. The casino and other towers retain native geometry."
   ],
   "qaCameras": [
     {
       "name": "boulevard",
       "position": [
-        26.15,
+        0.959748458862304,
         3,
-        114.5
+        -77.59899139404297
       ],
       "lookAt": [
-        3.5,
+        -14.177501678466797,
         22,
-        1.75
+        -148.00299453735352
       ],
       "fov": 52
     }
@@ -102,10 +109,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 762,
-    "vertices": 1492,
+    "triangles": 3878,
+    "vertices": 7990,
     "materials": 5,
-    "bytes": 65984,
-    "sha256": "sha256:f9a9b744f38a4ca5af979dbee78fbc3ad94c321c0c256eec22bf3b4d6da7705d"
+    "bytes": 337412,
+    "sha256": "sha256:a2e0abdf33cd55297d5a414f4e0b082451209a18ad711835a5ec4325e9b923e5"
   }
 }

@@ -1,16 +1,16 @@
 # Emerson College Los Angeles Center geometry review
 
-Reviewed December 1, 2026. I inspected the Sunset Boulevard approach, the central void and exterior terraces, the upper bridge from the rear and all detail variants. The paired screened housing bays, suspended upper connection and asymmetric metal academic volume remain separate in the model silhouette. The north facade is identified by the city planning record.
+Coordinates follow the independent mapped main shell, which is 54 m from the municipal draft road point. The two housing legs, upper bridge and separately founded academic infill are fitted inside the main site with a clear passage beside the infill. The lowest stair nose meets the forecourt cross-slope. The cutout preserves surrounding buildings and the Sunset Boulevard and Gordon Street routes.
+
+Representative medium-fi exterior with simplified screen, terraces and glazed infill. The City plan controls the north-facing composition and use of the frame; retained terrain defines the visible stair grade.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 736 |
-| District | 1,552 |
-| Street | 1,936 |
-| Closeup | 2,488 |
+| skyline | 772 |
+| district | 1612 |
+| street | 2032 |
+| closeup | 2608 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+Source sha256:01c5d2be37a68a33c9945e253a2a28e5760d161329f51ee4b24bd7273b107559. Runtime sha256:58fb26f4f4f837d69fe782df19ef0fd20fbf739778c26d02c233b82b04549c8c.
 
-The municipal site point and north elevation provide a draft pose. Native outline, surveyed ground and live exterior review remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:ea7cb530be7d762cd1a3ace700dad9f7a8d8af88fe136476fcc97e8898872890`.
+[Native geographic placement review](native-placement-review.json)

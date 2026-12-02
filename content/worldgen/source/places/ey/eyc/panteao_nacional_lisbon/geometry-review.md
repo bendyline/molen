@@ -1,9 +1,16 @@
 # Panteão Nacional geometry review
 
-The national pantheon has a Baroque cross mass, curved stone elevations, squared corner turrets around a tapering octagonal drum, and a ribbed dome with lantern.
+The three-portal front faces Campo de Santa Clara. The repaired plinth follows the curved mapped shell, and the exterior stair toe meets the retained paved approach. The owned shell and its dome and lantern parts are replaced within the exact building cutout. Both perimeter pedestrian branches, the separate outer stairs and named streets remain open.
 
-The drum faces align with the taper. Shared-material views preserve the stone relief, rooftop massing, and doorway grouping from skyline to close camera.
+The rendered exterior grade comes from retained z13 Mapzen elevation interpolated for the z15 view. The medium-fi stair and footing use that grade. The archived 55 m dome and 60 m lantern tags constrain the massing. The operator’s 80 m figure supplies no reference datum.
 
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:d126ec807a55a6feabd60c48e0aa0d1bfd853ccab0b3da07a49592baf9bf061d`.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 940 |
+| district | 1855 |
+| street | 3043 |
+| closeup | 3043 |
 
-The proposed placement remains a draft. Retrieve the exact chamber and upper plinth outlines, the entry stair and Campo de Santa Clara local height. Verify the center-to-entrance heading and reconcile the reported dome datum.
+Source sha256:eb37c3aee9c341ff77cffab5b085202fd5eecda4554eb027bf63e4ff55af0fed. Runtime sha256:a71844f879b6ad8d3f9a0ecbdeb6be1df073b187cfbf32f0f4e2f2db61d9fadb.
+
+[Native geographic placement review](native-placement-review.json)

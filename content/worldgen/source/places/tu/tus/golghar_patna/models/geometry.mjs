@@ -113,7 +113,7 @@ function granary(out, detail) {
   loft(
     out,
     'step',
-    [ring(0, 20.53, count), ring(0.36, 20.52, count), ring(0.65, 19.76, count)],
+    [ring(-1.85, 20.53, count), ring(0.36, 20.52, count), ring(0.65, 19.76, count)],
     foot,
   );
   const profile =

@@ -6,8 +6,8 @@
     31.22431,
     30.04603
   ],
-  "status": "draft",
-  "datum": "terrain",
+  "status": "preview",
+  "datum": "sea-level",
   "replaceFootprint": false,
   "mapIdentity": {
     "osmFeature": "way/767933342",
@@ -18,5 +18,37 @@
     "wikidata": "Q614684"
   },
   "source": "https://www.openstreetmap.org/way/767933342",
-  "note": "The named OSM building way supplies the draft point. An independent location at [31.224290, 30.045915] lies about 13 m south. The actual shaft center, paving and terrain still require map validation."
+  "note": "The 21.6 m plinth fits the named tower footprint and clears the four neighboring buildings. The retained terrain meets the lower ring. The exact mask removes the generated tower and its three contained parts while preserving neighboring buildings and the north footway and steps.",
+  "bounds": [
+    31.224143957274766,
+    30.04588626942123,
+    31.224476042725236,
+    30.046173730370207
+  ],
+  "buildingCutout": {
+    "outline": [
+      [
+        -11.76463,
+        -12.11828
+      ],
+      [
+        11.7552,
+        -12.37674
+      ],
+      [
+        12.27212,
+        11.91846
+      ],
+      [
+        -11.24771,
+        12.43538
+      ]
+    ],
+    "minimumCoverage": 0.95,
+    "basis": "Retained Cairo Tower W767933342 outline. Whole footprint removal requires 95% covered area."
+  },
+  "minLevel": 15,
+  "elevation": 36.44844582616031,
+  "heading": 0,
+  "orientation": "fixed"
 }

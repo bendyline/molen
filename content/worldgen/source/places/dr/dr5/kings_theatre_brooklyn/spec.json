@@ -14,37 +14,43 @@
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Named theatre feature center at provisional street grade",
-    "note": "+Z southwest toward Flatbush Avenue; +X along the facade"
+    "origin": "World Explorer grade at the mapped Flatbush facade",
+    "note": "+Z faces Flatbush Avenue. +X follows the frontage toward Duryea Place."
   },
   "sourceFacts": {
     "constructedYear": 1929,
     "rehabilitatedYear": 2015,
-    "buildingHeightMetersApproximately": 25,
     "streetFacade": "Flatbush Avenue",
-    "floors": 3
+    "floors": 3,
+    "historicBuildingHeightMetersApproximately": 25,
+    "stagehouseDesignHeightMeters": 29.568
   },
   "referencePages": [
     "https://edc.nyc/project/kings-theatre",
     "https://www.nyc.gov/html/oec/downloads/pdf/dme_projects/11DME003K/11DME003K_FEIS.pdf#page=46",
-    "https://mapcarta.com/W250132955"
+    "https://mapcarta.com/W250132955",
+    "https://www.openstreetmap.org/way/250132955",
+    "https://www.nyc.gov/html/oec/downloads/pdf/dme_projects/11DME003K/11DME003K_FEIS.pdf#page=33",
+    "https://www.nyc.gov/html/oec/downloads/pdf/dme_projects/11DME003K/11DME003K_FEIS.pdf#page=14"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -73.95742,
       40.64602
     ],
-    "heading": -1.24,
+    "heading": -1.522446940137126,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W250132955",
-    "note": "The named OSM theatre footprint point anchors the draft and +Z faces approximately southwest toward Flatbush Avenue. The front door approach, grade, rear footprint and surrounding blocks require native review."
+    "source": "https://www.openstreetmap.org/way/250132955",
+    "note": "The retained Kings Theatre front wall faces Flatbush Avenue. The building shell follows the diagonal auditorium and stagehouse.",
+    "elevationMeters": 10.811,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:487e02c4678c9566314fee040ce4d4f1e7176ef66eabc63b20a6b257d0aef17d"
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The outside massing and frontage follow preservation photos and the city impact report. Architectural dimensions beyond approximate total height are reconstructed. The model omits interiors and sign lettering.",
-    "The named building is available as a map point. Its source polygon, entrance direction and street grade still need native verification."
+    "The terracotta ornament, marquee and service doors use representative exterior detail. Stagehouse height follows the city project section. The site uses retained Mapzen relief at its available source resolution."
   ],
   "qaCameras": [
     {
@@ -144,20 +150,20 @@
     "optimize": false
   },
   "size": [
-    56,
-    24.993799209594727,
-    93.44200134277344
+    68.96548843383789,
+    30.548000812530518,
+    91.96807861328125
   ],
   "actualBounds": {
     "min": [
-      -26,
-      0,
-      -42
+      -33.694801330566406,
+      -0.9800000190734863,
+      -44.33983612060547
     ],
     "max": [
-      30,
-      24.993799209594727,
-      51.44200134277344
+      35.270687103271484,
+      29.56800079345703,
+      47.62824249267578
     ]
   },
   "sharedSurfaces": [
@@ -188,10 +194,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1608,
-    "vertices": 3272,
+    "triangles": 1654,
+    "vertices": 3376,
     "materials": 6,
-    "bytes": 140744,
-    "sha256": "sha256:c7cc389455203b3671beb012110dc10989b563af3c0d1d3dae21516e3225439b"
+    "bytes": 145104,
+    "sha256": "sha256:0ff8e8e15ef6ed4261d92adeeb1866b4adf595935347a6a69513a7f66c71a006"
   }
 }

@@ -1,0 +1,181 @@
+{
+  "id": "rizal_memorial_library_cebu",
+  "assetId": "molen.worldgen.structure.rizal_memorial_library_cebu",
+  "title": "Rizal Memorial Library and Museum",
+  "category": "Cultural and civic buildings",
+  "collectionName": "Urban areas ranked 201–401",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 123.89202452342168,
+    "latitude": 10.312059629392428
+  },
+  "visualBrief": "Pale Neoclassical library with a recessed green-arched street façade, paired stairs, balcony and small seated figure.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z is the front on Osmeña Boulevard.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Juan M. Arellano",
+    "openingYear": 1939,
+    "storeys": 3,
+    "architecturalHeightMeters": 11,
+    "heightBasis": "Retained OSM building height rounded to the nearest metre."
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://pia.gov.ph/news/nhcp-unveils-rizal-memorial-library-and-museum-historical-marker/",
+    "https://commons.wikimedia.org/wiki/File:Rizal_Memorial_Library_and_Museum_in_Cebu_City%2C_Cebu%2C_Philippines.jpg",
+    "https://www.sunstar.com.ph/cebu/a-legacy-of-learning-the-story-of-cebu-city-public-library",
+    "https://www.openstreetmap.org/way/230288049",
+    "https://www.openstreetmap.org/way/1289547125",
+    "https://whc.unesco.org/en/statesparties/ph"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      123.89202452342168,
+      10.312059629392428
+    ],
+    "heading": 1.8925469910027657,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/230288049",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z faces Osmeña Boulevard, perpendicular to the parallel observed rear and front walls. The selected location matches the separate public library subject and its attached balcony/covered passage."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wc/wcb/rizal_memorial_library_cebu/models/library.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.81
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.83
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.49,
+            "metallic": 0.16
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative entrance, relief, fenestration, seated figure and roof details. Source photograph pixels and sign lettering are excluded. Exterior only."
+  ],
+  "qaCameras": [
+    {
+      "name": "blvd-front",
+      "position": [
+        30,
+        13,
+        43
+      ],
+      "lookAt": [
+        0,
+        4.5,
+        1
+      ],
+      "fov": 41
+    },
+    {
+      "name": "rear",
+      "position": [
+        -26,
+        17,
+        -34
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    30.8881893157959,
+    12.669999957084656,
+    21.8274507522583
+  ],
+  "actualBounds": {
+    "min": [
+      -15.34391975402832,
+      -1.6699999570846558,
+      -8.437450408935547
+    ],
+    "max": [
+      15.544269561767578,
+      11,
+      13.390000343322754
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2370,
+    "vertices": 4812,
+    "materials": 6,
+    "bytes": 205376,
+    "sha256": "sha256:37d7839e69e68e6a4746623a40f14e39028540589ad354b218b6d1193fd4cec8"
+  }
+}

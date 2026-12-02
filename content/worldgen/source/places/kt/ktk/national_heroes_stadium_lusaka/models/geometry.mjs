@@ -34,7 +34,7 @@ function panel(out, slot, points, color) {
   quad(out, slot, points, normalFor(...points), color);
 }
 function field(out, n, detail) {
-  loft(out, 'concrete', [radialRing(-0.45, 116, 136, n), radialRing(0.02, 116, 136, n)], shadow);
+  loft(out, 'concrete', [radialRing(-12.4, 116, 136, n), radialRing(0.02, 116, 136, n)], shadow);
   loft(out, 'field', [radialRing(0.04, 59, 87, n), radialRing(0.11, 59, 87, n)], track);
   loft(out, 'field', [radialRing(0.14, 48, 75, n), radialRing(0.18, 48, 75, n)], verge);
   if (!detail) return;
@@ -43,29 +43,31 @@ function field(out, n, detail) {
     beamPath(
       out,
       'field',
-      radialRing(0.17, 49.5 + (i * 8) / stripes, 76 + (i * 9) / stripes, n),
-      0.13,
+      radialRing(0.20, 49.5 + (i * 8) / stripes, 76 + (i * 9) / stripes, n),
+      0.18,
       0.028,
       line,
       true,
     );
-  box(out, 'field', [-34, 0.19, -52.5], [34, 0.23, 52.5], verge);
+  const pitchX = 32.33;
+  const pitchZ = 51.95;
+  box(out, 'field', [-pitchX, 0.19, -pitchZ], [pitchX, 0.23, pitchZ], verge);
   beamPath(
     out,
     'field',
     [
-      [-34, 0.24, -52.5],
-      [34, 0.24, -52.5],
-      [34, 0.24, 52.5],
-      [-34, 0.24, 52.5],
+      [-pitchX, 0.285, -pitchZ],
+      [pitchX, 0.285, -pitchZ],
+      [pitchX, 0.285, pitchZ],
+      [-pitchX, 0.285, pitchZ],
     ],
-    0.15,
+    0.245,
     0.015,
     line,
     true,
   );
-  beam(out, 'field', [-34, 0.24, 0], [34, 0.24, 0], 0.15, 0.015, line);
-  beamPath(out, 'field', radialRing(0.24, 9.15, 9.15, 14), 0.13, 0.015, line, true);
+  beam(out, 'field', [-pitchX, 0.285, 0], [pitchX, 0.285, 0], 0.245, 0.015, line);
+  beamPath(out, 'field', radialRing(0.24, 9.15 / 1.02, 9.15 / 1.04, 14), 0.21, 0.015, line, true);
 }
 function seating(out, n, detail) {
   const rows = [3, 6, 10, 15][detail];
@@ -133,10 +135,12 @@ function portals(out, detail) {
     for (const x of detail ? [-21, 0, 21] : [0]) {
       const z = end * (137.1 - Math.abs(x) * 0.034);
       const width = x === 0 ? 13.8 : 11.6;
-      const top = x === 0 ? 13.8 : 10.6;
+      // Lower the independent gate frames to the retained north and south approach grades.
+      const floor = end < 0 ? -11.42 : x < 0 ? -2.20 : x > 0 ? -3.73 : -3.30;
+      const top = floor + (x === 0 ? 13.8 : 10.6);
       for (const side of [-1, 1]) {
         const postX = x + (side * width) / 2;
-        beam(out, 'trim', [postX, 0.04, z], [postX, top, z], 1.06, 1.02, gold);
+        beam(out, 'trim', [postX, floor - 0.42, z], [postX, top, z], 1.06, 1.02, gold);
         beam(out, 'trim', [postX, top, z], [postX, top, z - end * 4.2], 0.75, 0.72, gold);
       }
       beam(out, 'trim', [x - width / 2, top, z], [x + width / 2, top, z], 1.07, 1.04, gold);
@@ -181,13 +185,34 @@ function canopy(out, n, detail) {
     }
   }
 }
+// Match the retained R9099651 oval around the independently mapped football pitch.
+function fitted(out) {
+  const align = ([x, y, z]) => [1.02 * x, y, 1.04 * z];
+  const face = (method, slot, ref, points, uv, color) => {
+    const placed = points.map(align);
+    out[method](slot, ref, placed, normalFor(placed[0], placed[1], placed[2]), uv, color);
+  };
+  return {
+    addTriangle(slot, ref, points, _normal, uv, color) {
+      face('addTriangle', slot, ref, points, uv, color);
+    },
+    addQuad(slot, ref, points, _normal, uv, color) {
+      face('addQuad', slot, ref, points, uv, color);
+    },
+    addConvexPolygon(slot, ref, points, _normal, uv, color) {
+      face('addConvexPolygon', slot, ref, points, uv, color);
+    },
+  };
+}
+
 function build(out, detail) {
   const n = [16, 28, 44, 60][detail];
-  field(out, n, detail);
-  seating(out, n, detail);
-  gallery(out, n, detail);
-  portals(out, detail);
-  canopy(out, n, detail);
+  const shell = fitted(out);
+  field(shell, n, detail);
+  seating(shell, n, detail);
+  gallery(shell, n, detail);
+  portals(shell, detail);
+  canopy(shell, n, detail);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

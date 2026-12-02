@@ -1,9 +1,16 @@
 # Rosalie Sharp Centre for Design review
 
-Inspected the McCaul elevation, Grange Park side, underside and roof. The separated studio slab, black and white panel pattern and twelve tapered, angled steel supports remain recognizable at all four detail levels. The attached older campus volume is shown at working exterior scale. Individual cladding patches and leg locations are original photo-based interpretations.
+The pixelated tabletop faces McCaul Street and remains elevated above the original OCAD building and Grange Park approach. The original campus block is visible independently. Ten grade supports and two rooftop supports meet their surfaces, and the open public path under the raised volume stays clear.
 
-Skyline, district, street and closeup contain 990, 1,474, 2,956 and 4,020 triangles. All four passed mesh validation. Their CPU renders and four master views were visually inspected under artificial light with fallback colours.
+The facade pattern, colored steel geometry and roof junctions remain medium-fi exterior approximations. The grade uses retained terrain and mapped paths, and the host renders the original OCAD campus and city surroundings.
 
-Deterministic regeneration reproduced source SHA-256 `33f69408e5490a441a09abcf77d405384d70bb2c98e17241acebe8f71a8be62d`. Verified import produced master SHA-256 `223b8c4bbb5a1c6531e0c4c5650ac3d2648e303ac601b364c2ed098c12835f72` and preserved the shared concrete, brick and painted metal surfaces. Scene and placement validation passed. The scene ran 30 ticks with state hash `75fd9fee9ddb9f28b68e0726091f8fa403fba299e36132f814781675cc97586e`.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 798 |
+| district | 1222 |
+| street | 2554 |
+| closeup | 3498 |
 
-The draft anchor is the mapped university building, and its +Z axis faces the McCaul side identified in architectural coverage. Its downtown-grid azimuth, campus fit and ground levels still require native Earth review.
+Source sha256:cadb83fc252cf84d53fbaf8b76ae8edc0399a652a48f9ff44a295f04df017842. Runtime sha256:1c844e7b19b813f36973695ee7b6d0e1ea7fe1d8f00432ef15448339241ff55e.
+
+[Native geographic placement review](native-placement-review.json)

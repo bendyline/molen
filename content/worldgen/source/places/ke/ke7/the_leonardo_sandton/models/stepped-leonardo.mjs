@@ -1,6 +1,10 @@
 /** Co-Arc's stepped Sandton tower with vertical concrete frame and recessed lobby. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  normalFor,
+  normalize,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   frame: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.84 },
@@ -48,7 +52,7 @@ function stories(out, section, mode) {
     [[-1, 0, 0], (u, y, d) => [x0 + d, y, z0 + (z1 - z0) * u]],
   ];
   for (const [i, [direction, point]] of sides.entries()) {
-    const n = mode === 2 ? (i < 2 ? 12 : 8) : mode === 1 ? (i < 2 ? 6 : 4) : 2;
+    const n = mode === 2 ? (i < 2 ? 12 : 8) : mode === 1 ? (i < 2 ? 5 : 3) : 2;
     for (let v = 0; v < elevations; v++) {
       const floor = y0 + v * elevationsStep,
         ceiling = floor + elevationsStep;
@@ -118,31 +122,141 @@ function stories(out, section, mode) {
   box(out, 'roof', [x0, y1 - 0.14, z0], [x1, y1, z1], gray);
 }
 function podium(out, mode) {
-  box(out, 'plinth', [-25, 0, -19.4], [25.3, 0.52, 24], concrete);
-  box(out, 'frame', [-20.7, 0.52, -18.4], [24.4, 17.2, -8.2], warm);
-  box(out, 'frame', [-21.3, 8.8, -18.2], [23.7, 22.5, 12.4], warm);
-  box(out, 'roof', [-21.7, 22.2, -18.7], [24.1, 22.6, 12.9], gray);
-  box(out, 'glass', [-16.8, 0.52, -8.3], [16.6, 17.5, 14.45], tint(window, 0.91));
+  for (const { a, b, lobby } of mode === 0 ? site.coarseWalls : site.walls) {
+    const [x, y, z] = a,
+      [u, v, w] = b;
+    const direction = normalize([w - z, 0, x - u]);
+    const low = lobby ? 17.86 : y;
+    const high = lobby ? 17.86 : v;
+    panel(
+      out,
+      'plinth',
+      [
+        [x, low, z],
+        [u, high, w],
+        [u, 22.59, w],
+        [x, 22.59, z],
+      ],
+      direction,
+      tint(warm, 1.04),
+    );
+    if (!lobby) {
+      const faces = mode === 0 ? [14.84] : [10.21, 13.63, 17.02];
+      for (const yf of faces) {
+        const edge = (t, h) => [
+          x + (u - x) * t + direction[0] * 0.05,
+          h,
+          z + (w - z) * t + direction[2] * 0.05,
+        ];
+        panel(
+          out,
+          'glass',
+          [edge(0.12, yf), edge(0.88, yf), edge(0.88, yf + 1.62), edge(0.12, yf + 1.62)],
+          direction,
+          window,
+        );
+      }
+    }
+  }
+  const slab = site.footprint.map(([x, z]) => [x, 22.59, z]);
+  out.addConvexPolygon('roof', 'palette:#ffffff', slab, [0, 1, 0], ([x, , z]) => [x, z], gray);
+  const steps = mode === 0 ? 3 : 5;
+  for (const [i, a] of site.steps.slice(0, -1).entries()) {
+    const b = site.steps[i + 1],
+      wall = 41.170767;
+    const t = (row, j) => row.first + ((row.landing - row.first) * j) / (steps - 1);
+    for (let j = 0; j < steps; j++) {
+      const front = a.front + ((wall - a.front) * j) / steps;
+      const rear = a.front + ((wall - a.front) * (j + 1)) / steps;
+      const left = [a.x, t(a, j), front],
+        right = [b.x, t(b, j), front];
+      panel(
+        out,
+        'plinth',
+        [left, right, [b.x, t(b, j), rear], [a.x, t(a, j), rear]],
+        [0, 1, 0],
+        concrete,
+      );
+      panel(
+        out,
+        'plinth',
+        [
+          [a.x, j === 0 ? a.base : t(a, j - 1), front],
+          [b.x, j === 0 ? b.base : t(b, j - 1), front],
+          right,
+          left,
+        ],
+        [0, 0, 1],
+        pale,
+      );
+    }
+    panel(
+      out,
+      'plinth',
+      [
+        [a.x, a.landing, wall],
+        [b.x, b.landing, wall],
+        [b.x, b.landing, 36.4],
+        [a.x, a.landing, 36.4],
+      ],
+      [0, 1, 0],
+      concrete,
+    );
+    panel(
+      out,
+      'glass',
+      [
+        [a.x, a.landing, 36.4],
+        [b.x, b.landing, 36.4],
+        [b.x, 17.9, 36.4],
+        [a.x, 17.9, 36.4],
+      ],
+      [0, 0, 1],
+      tint(shadow, 1.38),
+    );
+    const n = mode === 0 ? 3 : 8;
+    for (let j = 0; j <= n; j++) {
+      const x = a.x + ((b.x - a.x) * j) / n;
+      const y = a.landing + ((b.landing - a.landing) * j) / n;
+      box(out, 'reveal', [x - 0.07, y, 36.45], [x + 0.07, 17.9, 36.61], steel);
+    }
+  }
   for (const side of [-1, 1]) {
-    const x = side * 20;
-    box(out, 'plinth', [x - 2.8, 0.52, -8.4], [x + 2.8, 18.35, 15.52], pale);
+    const x = side < 0 ? -8 : 16;
+    box(out, 'frame', [x - 0.29, -0.2, 36.38], [x + 0.29, 17.9, 41.17], pale);
   }
-  box(out, 'reveal', [-17.5, 8.52, 14.52], [17.5, 8.86, 18.4], steel);
-  box(out, 'roof', [-17.5, 17.65, 13.45], [17.5, 18.23, 18.4], gray);
-  const bars = mode === 2 ? 21 : mode === 1 ? 12 : 6;
-  for (let j = 0; j <= bars; j++) {
-    const x = -16.8 + (j * 33.4) / bars;
-    box(out, 'reveal', [x - 0.1, 0.59, 14.47], [x + 0.1, 17.52, 14.65], steel);
-  }
+  box(out, 'frame', [-8, 17.63, 36.35], [16, 17.91, 41.170767], warm);
+  box(out, 'reveal', [-2.8, 1.01, 36.53], [3.7, 5.08, 36.71], steel);
+  box(out, 'glass', [-2.57, 1.05, 36.66], [3.44, 4.9, 36.77], tint(shadow, 0.82));
+  box(out, 'reveal', [0.34, 1.05, 36.78], [0.5, 4.9, 36.89], pale);
+}
+function fittedTower(out) {
+  const [leftFront, leftBack, rightBack, rightFront] = site.shaft;
+  const at = ([x, y, z]) => {
+    const u = (x + 17.5) / 35.3,
+      v = (z + 13.8) / 28.6;
+    const coord = (k) =>
+      (1 - v) * ((1 - u) * leftBack[k] + u * rightBack[k]) +
+      v * ((1 - u) * leftFront[k] + u * rightFront[k]);
+    return [coord(0), y, coord(1)];
+  };
+  return Object.fromEntries(
+    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((method) => [
+      method,
+      (slot, ref, points, [nx, ny, nz], uv, color) =>
+        out[method](slot, ref, points.map(at), normalize([nx / 1.553, ny, nz * 1.004]), uv, color),
+    ]),
+  );
 }
 function build(out, mode) {
   podium(out, mode);
-  for (const section of shafts) stories(out, section, mode);
-  box(out, 'frame', [-7.15, 226.76, -7.31], [6.95, 227.9, 6.39], pale);
+  const tower = fittedTower(out);
+  for (const section of shafts) stories(tower, section, mode);
+  box(tower, 'frame', [-7.15, 226.76, -7.31], [6.95, 227.9, 6.39], pale);
   const x = -17.7;
-  box(out, 'frame', [x - 0.57, 22.5, -11.8], [x + 0.57, 159.9, -8.2], pale);
-  box(out, 'frame', [16.7, 22.5, 10.8], [18.24, 159.9, 13.3], pale);
-  box(out, 'frame', [-16.94, 158.2, -9.4], [-15.84, 183.9, -5.9], pale);
+  box(tower, 'frame', [x - 0.57, 22.5, -11.8], [x + 0.57, 159.9, -8.2], pale);
+  box(tower, 'frame', [16.7, 22.5, 10.8], [18.24, 159.9, 13.3], pale);
+  box(tower, 'frame', [-16.94, 158.2, -9.4], [-15.84, 183.9, -5.9], pale);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

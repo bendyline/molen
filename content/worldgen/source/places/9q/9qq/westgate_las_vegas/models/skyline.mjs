@@ -1,4 +1,4 @@
-// Skyline geometry sha256:9aa4c83b166c23129e9683cb185cc7bb75892c430a6b72ecfaee7457f5855d98
+// Skyline geometry sha256:02cf9d0dfb25c92245a902e7b008faba9fb0423a5e3faa5628d7f2264d156d34
 import { northModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-north-models.mjs';
 
 const model = northModels.find(({ id }) => id === 'westgate_las_vegas');

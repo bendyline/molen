@@ -127,7 +127,7 @@ function gable(out, part, detail) {
 
 function shaft(out, part, detail) {
   const { x, w, z0, z1, eave } = part;
-  box(out, 'stone', [x - w, 0, z0], [x + w, eave + 0.05, z1], granite);
+  box(out, 'stone', [x - w, -1.6, z0], [x + w, eave + 0.05, z1], granite);
   const count = detail.bays;
   const grid = (extent) =>
     Array.from({ length: count }, (_, i) => ((2 * (i + 1)) / (count + 1) - 1) * extent);
@@ -188,9 +188,89 @@ function shaft(out, part, detail) {
   gable(out, part, detail);
 }
 
+function entryArch(out, detail, { z, facing, r, base, rise, sill }) {
+  const entryFace = (out, slot, points, tint) =>
+    face(out, slot, facing > 0 ? points : [...points].reverse(), tint);
+  const n = Math.max(4, detail.bays);
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * i) / n;
+    const b = (Math.PI * (i + 1)) / n;
+    const path = (t, inset) => [-Math.cos(t) * (r + inset), base + Math.sin(t) * (rise + inset)];
+    const [p, q, s, t] = [path(a, 0), path(b, 0), path(b, 0.88), path(a, 0.88)];
+    entryFace(
+      out,
+      'trim',
+      [
+        [...p, z + facing * 0.23],
+        [...q, z + facing * 0.23],
+        [...s, z + facing * 0.24],
+        [...t, z + facing * 0.24],
+      ],
+      edge,
+    );
+    entryFace(
+      out,
+      'glass',
+      [
+        [p[0], base - 0.14, z + facing * 0.05],
+        [q[0], base - 0.14, z + facing * 0.05],
+        [...q, z + facing * 0.05],
+        [...p, z + facing * 0.05],
+      ],
+      dark,
+    );
+  }
+  frontPanel(out, 'glass', [-r, sill, z + facing * 0.085], [r, base - 0.05], dark, facing);
+  for (const side of [-1, 1]) {
+    const c = side * (r + 0.43);
+    const outer = z + facing * 0.28;
+    const inner = z - facing * 0.95;
+    box(
+      out,
+      'trim',
+      [c - 0.47, sill, Math.min(inner, outer)],
+      [c + 0.47, base + 0.1, Math.max(inner, outer)],
+      edge,
+    );
+  }
+  if (detail.bays > 4)
+    for (const u of [-3.3, -1.64, 0, 1.64, 3.3]) {
+      frontPanel(
+        out,
+        'trim',
+        [u - 0.05, sill, z + facing * 0.15],
+        [u + 0.05, base + 2.55],
+        cap,
+        facing,
+      );
+    }
+  for (const x of [-0.86, 0.86]) {
+    frontPanel(
+      out,
+      'trim',
+      [x - 0.045, sill, z + facing * 0.18],
+      [x + 0.045, sill + 2.55],
+      edge,
+      facing,
+    );
+  }
+  frontPanel(
+    out,
+    'trim',
+    [-1.78, sill + 2.48, z + facing * 0.182],
+    [1.78, sill + 2.55],
+    edge,
+    facing,
+  );
+}
+
 function bankingHall(out, detail) {
   const hall = { x: 1.0, w: 35.35, z0: 5.62, z1: 33.7, eave: 29.24, peak: 35.6 };
-  box(out, 'stone', [-40.8, 0, 5.21], [39.48, 1.21, 34.08], granite);
+  // The entrance landing meets the public granite approach at the floor of the arch.
+  box(out, 'stone', [-40.8, -1.6, 5.21], [-6.65, 1.21, 34.08], granite);
+  box(out, 'stone', [6.65, -1.6, 5.21], [39.48, 1.21, 34.08], granite);
+  box(out, 'stone', [-6.65, -1.6, 5.21], [6.65, 1.21, 33.57], granite);
+  box(out, 'stone', [-6.65, -1.6, 33.57], [6.65, 0.24, 34.08], granite);
   box(out, 'stone', [-34.35, 0.86, hall.z0], [36.35, hall.eave + 0.05, hall.z1], granite);
   gable(out, hall, { ...detail, bays: 3 });
   const z = hall.z1;
@@ -201,51 +281,13 @@ function bankingHall(out, detail) {
     if (detail.bays > 4)
       frontPanel(out, 'trim', [x - 2.35, 10.11, z + 0.2], [x + 2.35, 10.37], edge);
   }
-  const r = 5.53;
-  const base = 16.36;
-  const n = Math.max(4, detail.bays);
-  for (let i = 0; i < n; i++) {
-    const a = (Math.PI * i) / n;
-    const b = (Math.PI * (i + 1)) / n;
-    const path = (t, inset) => [-Math.cos(t) * (r + inset), base + Math.sin(t) * (6.5 + inset)];
-    const [p, q, s, t] = [path(a, 0), path(b, 0), path(b, 0.88), path(a, 0.88)];
-    face(
-      out,
-      'trim',
-      [
-        [...p, z + 0.23],
-        [...q, z + 0.23],
-        [...s, z + 0.24],
-        [...t, z + 0.24],
-      ],
-      edge,
-    );
-    face(
-      out,
-      'glass',
-      [
-        [p[0], base - 0.14, z + 0.05],
-        [q[0], base - 0.14, z + 0.05],
-        [...q, z + 0.05],
-        [...p, z + 0.05],
-      ],
-      dark,
-    );
-  }
-  frontPanel(out, 'glass', [-r, 0.81, z + 0.085], [r, base - 0.05], dark);
-  for (const side of [-1, 1]) {
-    const c = side * (r + 0.43);
-    box(out, 'trim', [c - 0.47, 0.86, z - 0.95], [c + 0.47, base + 0.1, z + 0.28], edge);
-  }
-  if (detail.bays > 4)
-    for (const u of [-3.3, -1.64, 0, 1.64, 3.3]) {
-      frontPanel(out, 'trim', [u - 0.05, 0.84, z + 0.15], [u + 0.05, 19.1], cap);
-    }
+  entryArch(out, detail, { z, facing: 1, r: 5.53, base: 16.36, rise: 6.5, sill: 0.24 });
 }
 
 function build(out, detail) {
   for (const part of towerParts) shaft(out, part, detail);
   bankingHall(out, detail);
+  entryArch(out, detail, { z: -29.91, facing: -1, r: 4.95, base: 13.85, rise: 5.72, sill: -0.12 });
 }
 
 export const buildSkyline = (out) => build(out, { bays: 3, floorSpacing: 38 });

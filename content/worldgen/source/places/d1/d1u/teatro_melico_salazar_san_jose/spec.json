@@ -1,0 +1,281 @@
+{
+  "id": "teatro_melico_salazar_san_jose",
+  "assetId": "molen.worldgen.structure.teatro_melico_salazar_san_jose",
+  "title": "Teatro Popular Melico Salazar",
+  "category": "historic civic theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.07939374446869,
+    "latitude": 9.933473511698907
+  },
+  "visualBrief": "The three-storey neoclassical corner theatre, with an ivory giant Corinthian order, arched windows and the restored south entrance.",
+  "size": [
+    52.46748161315918,
+    17.049999952316284,
+    38.25741958618164
+  ],
+  "actualBounds": {
+    "min": [
+      -26.255155563354492,
+      -3.049999952316284,
+      -18.450471878051758
+    ],
+    "max": [
+      26.212326049804688,
+      14,
+      19.806947708129883
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z fronts Avenida Segunda and Parque Central. +X fronts Calle Central.",
+    "origin": "Local grade datum at the primary entrance"
+  },
+  "sourceFacts": {
+    "retainedHeightMeters": 14,
+    "architect": "José Fabio Garnier",
+    "beganOperation": 1928,
+    "originalName": "Teatro Raventós"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.openstreetmap.org/way/199579719",
+    "https://si.cultura.cr/infraestructura/teatro-popular-melico-salazar-costa-rica",
+    "https://www.mcj.go.cr/sala-de-prensa/noticias/teatro-popular-melico-salazar-abrio-dos-importantes-convocatorias-de",
+    "https://www.patrimonio.go.cr/GetFile.aspx?action=getfile&file=%2FDocumentos%2F437%2F437-1200.pdf#page=1",
+    "https://www.asamblea.go.cr/sd/Memoriasgobierno/Memoria%201994-1998.pdf#page=31",
+    "https://whc.unesco.org/en/statesparties/cr"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -84.07939374446869,
+      9.933473511698907
+    ],
+    "heading": -0.09629218808360207,
+    "groundModelY": 0,
+    "elevationMeters": 1165.34,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:fff07d5e71c62093fe2d5205eb0050eabef2c0e2ce00d29a7fced28d152a33da",
+    "source": "https://www.openstreetmap.org/way/199579719",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The independent theatre fronts Avenida Segunda and Calle Central. The retained adjoining building, Parque Central and Teatro Nacional remain separate."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The retained height and building envelope govern scale. Door, capital, plaster, balcony and service roof dimensions use representative exterior proportions."
+  ],
+  "qaCameras": [
+    {
+      "name": "avenida-segunda",
+      "position": [
+        -13,
+        12,
+        78
+      ],
+      "lookAt": [
+        -1,
+        6,
+        13
+      ],
+      "fov": 43
+    },
+    {
+      "name": "calle-central-corner",
+      "position": [
+        58,
+        30,
+        47
+      ],
+      "lookAt": [
+        3,
+        6,
+        5
+      ],
+      "fov": 42
+    },
+    {
+      "name": "entrances-and-parapet",
+      "position": [
+        2,
+        5,
+        46
+      ],
+      "lookAt": [
+        0,
+        7,
+        18
+      ],
+      "fov": 36
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d1/d1u/teatro_melico_salazar_san_jose/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "facade": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "limestone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.73,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.56,
+        "metallic": 0.28
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.23,
+        "metallic": 0.15
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "facade": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "limestone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.73,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.28
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "facade": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "limestone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.73,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.28
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4848,
+    "vertices": 10026,
+    "materials": 6,
+    "bytes": 422828,
+    "sha256": "sha256:dcde5981728151d116bf54a73badb896511930caaff57fd7e6d9824f104be420"
+  }
+}

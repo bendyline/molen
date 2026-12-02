@@ -1,0 +1,278 @@
+{
+  "id": "bolshoi_opera_ballet_theatre_minsk",
+  "assetId": "molen.worldgen.structure.bolshoi_opera_ballet_theatre_minsk",
+  "title": "Bolshoi Theatre of Belarus",
+  "category": "opera and ballet theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.561564445495605,
+    "latitude": 53.91051147774121
+  },
+  "visualBrief": "Langbard's pale stepped semicircular theatre on Trinity Hill with a wide granite stair toward the fountain, strong vertical bays, parallel flat terraces and angular stage wings.",
+  "size": [
+    110.22379684448242,
+    49.80000019073486,
+    120.33587265014648
+  ],
+  "actualBounds": {
+    "min": [
+      -48.11667251586914,
+      -7.800000190734863,
+      -57.1558723449707
+    ],
+    "max": [
+      62.10712432861328,
+      42,
+      63.18000030517578
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces southwest toward the public fountain and forecourt",
+    "origin": "Retained theatre anchor at 216.2 m above sea level"
+  },
+  "sourceFacts": [
+    "The 1939 theatre by Iosif Langbard has a broad stone stair and concentric semicircular volumes toward the southwest entrance.",
+    "The branching rear and transverse podium follow the archived building geometry. Twelve retained owned polygons give the 9, 20, 25, 31, 38 and 42 m heights.",
+    "Restoration sources document pale wall finishes, the flat roof, sculptural accents and the reinstated formal entry."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://t.me/s/bolshoibelarus?before=29175",
+    "https://www.ais.by/story/1427",
+    "https://www.ais.by/story/673",
+    "https://www.ais.by/story/2412",
+    "https://www.caparol.by/obekty/pamjatniki-arkhitektury/nacionalnyi-akademicheskii-bolshoi-teatr-opery-i-baleta-respubliki-belarus-g-minsk-2008-g",
+    "https://hellominsk.by/attraction/bolshoi-theatre",
+    "https://www.openstreetmap.org/way/25327478",
+    "https://www.openstreetmap.org/way/352529534",
+    "https://www.openstreetmap.org/way/1476605452"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      27.561564445495605,
+      53.91051147774121
+    ],
+    "heading": -0.5572955351346958,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/25327478",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The southwest stair aligns with the independently mapped plaza and axial fountain. The published plaza approaches, fountain, theatre park and cathedral keep their native geography."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior medium-fi model uses the archived site outline and representative bays and artworks.",
+    "Public entry tread dimensions follow the mapped stair footprint and settled terrain. The retained elevation originated at z13 and does not resolve individual treads."
+  ],
+  "qaCameras": [
+    {
+      "position": [
+        92,
+        50,
+        154
+      ],
+      "lookAt": [
+        7,
+        15,
+        1
+      ],
+      "fov": 43
+    },
+    {
+      "position": [
+        -89,
+        31,
+        -121
+      ],
+      "lookAt": [
+        6,
+        15,
+        1
+      ],
+      "fov": 43
+    },
+    {
+      "position": [
+        17,
+        9,
+        91
+      ],
+      "lookAt": [
+        7.8,
+        6,
+        38
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u9/u9e/bolshoi_opera_ballet_theatre_minsk/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "limestone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.88
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "zinc": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.85
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.73
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#657573",
+        "roughness": 0.43,
+        "baseColorFactor": [
+          0.55,
+          0.68,
+          0.67,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#657573",
+            "roughness": 0.43,
+            "baseColorFactor": [
+              0.55,
+              0.68,
+              0.67,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#657573",
+            "roughness": 0.43,
+            "baseColorFactor": [
+              0.55,
+              0.68,
+              0.67,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 12761,
+    "vertices": 25763,
+    "materials": 6,
+    "bytes": 1084336,
+    "sha256": "sha256:aca023124912193785e74ac01631fb650d92b2babc1c1f9ebddfc428adb58792"
+  }
+}

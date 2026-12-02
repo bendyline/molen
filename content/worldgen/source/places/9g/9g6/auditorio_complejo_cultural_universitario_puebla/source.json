@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auditorio_complejo_cultural_universitario_puebla",
+  "kind": "static-structure",
+  "title": "Auditorio del Complejo Cultural Universitario",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auditorio_complejo_cultural_universitario_puebla",
+        "output": "assets/places/9g/9g6/auditorio_complejo_cultural_universitario_puebla/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cbc4b3d1ac71583519d9d875a7509dfa76177416e56f3b3009898e7b5ac73102"
+      }
+    ],
+    "generators": [
+      {
+        "id": "plan",
+        "path": "models/retained-plan.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/ccu-exterior.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

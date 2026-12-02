@@ -6,14 +6,14 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 47.5237266358,
-    "latitude": -18.9052399739
+    "longitude": 47.52372663580001,
+    "latitude": -18.905239973900002
   },
   "visualBrief": "Rebuilt Art Deco city hall with a cream three-storey façade and taller red-roofed end pavilions. Shallow arched windows, a raised central entry and repeated facade pilasters.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the civic plaza to the northeast, perpendicular to the long axis measured on the building outline.",
-    "origin": "Provisional building-grade origin"
+    "front": "Local +Z faces southwest toward the retained fountain and the Avenue de l’Indépendance civic plaza.",
+    "origin": "Retained viewer elevation adjusted 0.27 m at the outside step."
   },
   "sourceFacts": {
     "currentOpeningYear": 2010,
@@ -30,15 +30,16 @@
     "https://www.openstreetmap.org/way/315568540",
     "https://whc.unesco.org/en/statesparties/mg",
     "https://french.xinhuanet.com/20260125/a8c2fd0b575a4babbab20b4f52c0db0f/c.html",
-    "https://whc.unesco.org/en/tentativelists/6078"
+    "https://whc.unesco.org/en/tentativelists/6078",
+    "https://commons.wikimedia.org/wiki/File:Antananarivo_City_Hall_on_Avenue_de_l%27Ind%C3%A9pendance_street.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      47.5237266358,
-      -18.9052399739
+      47.52372663580001,
+      -18.905239973900002
     ],
-    "heading": 2.294166807943184,
+    "heading": -0.8449258456466091,
     "groundModelY": 0,
     "sourceDocument": "site-reference.json",
     "source": "https://www.openstreetmap.org/way/315568540",
@@ -50,7 +51,14 @@
       "modelHeight": 0,
       "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
     },
-    "note": "Mapped civic outline W315568540 has 16 unique ordered nodes. Local projection yields an approximately 74 m by 29 m envelope, consistent with the published 70 m by 30 m building. Front end pavilion edges face the Avenue de l’Indépendance plaza; rear annex differs."
+    "note": "The projecting city hall entrance faces southwest toward the retained fountain and sign in the Avenue de l’Indépendance civic plaza. The stair and foundation follow the retained local elevation.",
+    "scale": [
+      0.995,
+      1,
+      1
+    ],
+    "elevation": 1257.435,
+    "datum": "sea-level"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -61,6 +69,48 @@
       "district": {
         "export": "buildDistrict",
         "errorMeters": 2.5,
+        "surfaces": {
+          "body": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "clay_fired",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "joinery": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.69,
+            "metallic": 0.21
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.43,
+            "metallic": 0.12
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
         "surfaces": {
           "body": {
             "graph": "plaster_lime",
@@ -170,19 +220,19 @@
   },
   "size": [
     74.5199966430664,
-    17.75,
-    29.610000610351562
+    21.549999952316284,
+    31.780000686645508
   ],
   "actualBounds": {
     "min": [
       -37.2599983215332,
-      0,
-      -14.850000381469727
+      -3.799999952316284,
+      -14.760000228881836
     ],
     "max": [
       37.2599983215332,
       17.75,
-      14.760000228881836
+      17.020000457763672
     ]
   },
   "sharedSurfaces": [
@@ -213,10 +263,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3724,
-    "vertices": 7798,
+    "triangles": 3772,
+    "vertices": 7894,
     "materials": 6,
-    "bytes": 329116,
-    "sha256": "sha256:f2d7e8e0d8044b5457027b0246cbf0d26a0c9b0b773f5b4576e356159c055503"
+    "bytes": 333164,
+    "sha256": "sha256:15806ddded7aca73f92836bef65330205c19c76bd537c7f1597d853fe01465c3"
   }
 }

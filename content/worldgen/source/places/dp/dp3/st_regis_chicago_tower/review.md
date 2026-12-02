@@ -1,14 +1,16 @@
 # The St. Regis Chicago geometry review
 
-Reviewed 2026-12-01 in the offline GLB renderer. Both skyline views show three offset masses, alternating frustums and a blue-to-green range in the glazing. The river view puts the highest stem at right, which is west. Lower and upper detail views verify the open passage beneath the central volume and the two-story opening high in the western tower. The outer plinths meet local Y=0.
+The three stems fit their mapped tower locations. The repaired lower bay leaves North Field Boulevard open at every detail level. The scoped mask preserves the eastern annex.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 792 | All three stepped heights, graded frustums and upper opening |
-| District | 3,660 | Indicated facade divisions, base and pass-through details |
-| Street | 10,380 | Finer glazing subdivisions, roof rims and opening columns |
-| Closeup | 19,276 | Full authored curtain-wall rhythm, terrace crowns and lifted center |
+The surrounding roadway, podium and riverside approach are representative exterior details using retained viewer grade.
 
-The master regenerates byte-for-byte. The master and all four levels passed import and hash verification. The isolated scene validates and runs for 30 ticks. Painted metal, concrete and roof membrane reference shared graphs. Browser material evaluation remains open.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 792 |
+| district | 3660 |
+| street | 10380 |
+| closeup | 19276 |
 
-The draft uses the named building way and the sourced north and west signs. Cached standard Terrarium samples near the footprint range from 176.918 to 177.015 m. The lower stem heights and small plan offsets are approximate. Street-deck and riverwalk elevations, native footprint fit and exact rotation remain open.
+Source sha256:276ed5798f275d90d6371f444c67437cde6e66ed135b64fbd09e9c48cef7e0db. Runtime sha256:5c323efbcf7a5971aa09256284713ac1366336a13a0424b3feb42970e0f53c9b.
+
+[Native geographic placement review](native-placement-review.json)

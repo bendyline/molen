@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palacio_das_esmeraldas_goiania",
+  "kind": "static-structure",
+  "title": "Palácio das Esmeraldas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palacio_das_esmeraldas_goiania",
+        "output": "assets/places/6v/6vh/palacio_das_esmeraldas_goiania/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8fd45683b63d9f2814c0ce0e930edba2d493671a9e3ddc0101a1fafa5ccdb3bd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "outline",
+        "path": "models/site-outline.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/palacio-das-esmeraldas.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

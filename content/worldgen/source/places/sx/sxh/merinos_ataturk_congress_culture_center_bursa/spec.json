@@ -1,0 +1,238 @@
+{
+  "id": "merinos_ataturk_congress_culture_center_bursa",
+  "assetId": "molen.worldgen.structure.merinos_ataturk_congress_culture_center_bursa",
+  "title": "Merinos Atatürk Congress and Culture Center",
+  "category": "cultural_center",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 29.05053377,
+    "latitude": 40.19946001
+  },
+  "visualBrief": "Former Bursa fibre factory converted into public exhibition and museum space. Retain broad repeating grey industrial roof bays and warm low masonry beside a taller silver congress wing with a glazed curved foyer and cream columns.",
+  "size": [
+    300.54117584228516,
+    37.5,
+    187.1453628540039
+  ],
+  "actualBounds": {
+    "min": [
+      -194.44937133789062,
+      -9.5,
+      -61.145362854003906
+    ],
+    "max": [
+      106.09180450439453,
+      28,
+      126
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ministry destination inside the west factory hall, 130 m sea level"
+  },
+  "sourceFacts": [
+    "The congress project retained the former Merinos fibre factory and added purpose-built auditorium and opera spaces beside it.",
+    "The former factory and congress centre share the Merinos operation. The cultural venue opened in June 2010.",
+    "The documented modern wing and the historic factory occupy separate large retained footprints. The attached curved foyer is mapped independently.",
+    "The exact plan excludes the former electrical plant and the separately retained park structures."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.merinosakkm.com/kurumsal/merinos-akkm",
+    "https://www.gintas.com.tr/images/katalog/Merinos_Ataturk_Congrees_And_Cultural_Centre.pdf#page=2",
+    "https://www.cba-ist.com/en/projects/ataturk-kultur-merkezi",
+    "https://okuldisiogrenme.eba.gov.tr/mekan-detay/akkm-merinos-ataturk-kongre-ve-kultur-merkezi-2919",
+    "https://www.yapikatalogu.com/proje/kultur-sanat-yapilari-bursa-ataturk-kultur-merkezi_1290",
+    "https://www.teknotasmarble.com/en/projects/merinos-cultural-center",
+    "https://www.openstreetmap.org/way/530848681",
+    "https://www.openstreetmap.org/way/530848702",
+    "https://www.openstreetmap.org/way/530848694"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      29.05053377,
+      40.19946001
+    ],
+    "heading": -3.059220126696294,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/530848681",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The Turkish Ministry destination fixes the west facility. The contractor identifies adjacent independent factory and congress hall footprints and north opening toward the park entrance."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Height, roof rib spacing, glazing divisions and finish variation are representative exterior values.",
+    "The scene retains the mapped service roads, walkways, vegetation, adjacent museums and slopes.",
+    "The retained elevation samples the available level 13 terrain source in the level 15 scene."
+  ],
+  "qaCameras": [
+    {
+      "name": "north-east",
+      "position": [
+        -285,
+        162,
+        249
+      ],
+      "lookAt": [
+        -45,
+        7,
+        28
+      ],
+      "fov": 48
+    },
+    {
+      "name": "west-rear",
+      "position": [
+        221,
+        140,
+        -218
+      ],
+      "lookAt": [
+        -48,
+        8,
+        22
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sx/sxh/merinos_ataturk_congress_culture_center_bursa/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.86
+      },
+      "finish": {
+        "graph": "stone_ashlar",
+        "slot": "wall",
+        "roughness": 0.83
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.55,
+        "metallic": 0.22
+      },
+      "glass": {
+        "localRef": "palette:#597276",
+        "name": "blue grey glazing",
+        "slot": "window",
+        "roughness": 0.34,
+        "metallic": 0.16,
+        "baseColorFactor": [
+          0.31,
+          0.4,
+          0.43,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.86
+          },
+          "finish": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.83
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.55,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#597276",
+            "name": "blue grey glazing",
+            "slot": "window",
+            "roughness": 0.34,
+            "metallic": 0.16,
+            "baseColorFactor": [
+              0.31,
+              0.4,
+              0.43,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.86
+          },
+          "finish": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.83
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.55,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#597276",
+            "name": "blue grey glazing",
+            "slot": "window",
+            "roughness": 0.34,
+            "metallic": 0.16,
+            "baseColorFactor": [
+              0.31,
+              0.4,
+              0.43,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2332,
+    "vertices": 4464,
+    "materials": 4,
+    "bytes": 191476,
+    "sha256": "sha256:a425feda9e055fc20fcc19713ca5b7ae0dd3811b381eda085257bc5a4933cce8"
+  }
+}

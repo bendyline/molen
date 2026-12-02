@@ -1,0 +1,238 @@
+{
+  "id": "mangueirinho_arena_belem",
+  "assetId": "molen.worldgen.structure.mangueirinho_arena_belem",
+  "title": "Arena Guilherme Paraense (Mangueirinho)",
+  "category": "indoor sports arena",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -48.43945563,
+    "latitude": -1.38267595
+  },
+  "sourceFacts": {
+    "modelTopMeters": 29,
+    "baseMinMeters": -1.728,
+    "roofAreaSquareMetersApproximate": 10000,
+    "retainedWay": 463946654
+  },
+  "visualBrief": "An enclosed pale oval roof, white upper band and repeated yellow concrete radial supports, with recessed red entrances and sheltered concrete approach.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the western venue forecourt; local +X points south.",
+    "origin": "Centre of the indoor arena at retained viewer terrain."
+  },
+  "geometrySource": "Original deterministic exterior fitted to the retained indoor arena footprint and contractor elevations.",
+  "referencePages": [
+    "https://sh.com.br/wp-content/uploads/2025/12/Catalogo-2025-SH-Digital_V4-1_compressed-2.pdf#page=61",
+    "https://www.agenciapara.com.br/noticia/64707/delegacao-do-volei-renata-chega-a-belem-para-partida-da-super-liga-no-mangueirinho",
+    "https://www.agenciapara.com.br/noticia/76384/mangueirinho-recebe-2a-edicao-do-the-king-fight-com-grandes-nomes-do-boxe-e-mma",
+    "https://agencia.belem.pa.gov.br/parque-olimpico-mangueirao-belem-e-inaugurado/",
+    "https://dol.com.br/noticias/para/921117/oficinas-de-esporte-e-lazer-abrem-500-vagas-gratuitas?d=1",
+    "https://www.openstreetmap.org/way/463946654",
+    "https://whc.unesco.org/en/list/1774/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -48.43945563,
+      -1.38267595
+    ],
+    "heading": -1.5707963267948966,
+    "elevation": 12.850974931282622,
+    "datum": "sea-level",
+    "status": "draft",
+    "source": "https://www.openstreetmap.org/way/463946654",
+    "groundModelY": 0
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6z/6zv/mangueirinho_arena_belem/models/arena-exterior.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.5,
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "fascia": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "support": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.69
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "metallic": 0.14,
+            "roughness": 0.76
+          },
+          "recessed": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.12,
+            "roughness": 0.5
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "fascia": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "support": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.69
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "metallic": 0.14,
+            "roughness": 0.76
+          },
+          "recessed": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.93
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.12,
+            "roughness": 0.5
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original medium-fi exterior of the indoor arena. The separately mapped football stadium, Olympic Park and their routes retain their own map geometry.",
+    "Roof underside, panel divisions, door positions and support profiles are approximated from contractor and current exterior references.",
+    "The foundation and entrance grades use retained interpolated terrain and approximate the venue’s public access levels."
+  ],
+  "qaCameras": [
+    {
+      "name": "western-arrival",
+      "position": [
+        -74,
+        39,
+        137
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-east-roof",
+      "position": [
+        -111,
+        73,
+        -158
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    98.00759506225586,
+    30.728000044822693,
+    119.1592025756836
+  ],
+  "actualBounds": {
+    "min": [
+      -47.365081787109375,
+      -1.7280000448226929,
+      -59.5796012878418
+    ],
+    "max": [
+      50.642513275146484,
+      29,
+      59.5796012878418
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7779,
+    "vertices": 16163,
+    "materials": 7,
+    "bytes": 679420,
+    "sha256": "sha256:e6c97641715f137d736fb0d330c32a7e394af55459a89efba948c27e95c47628"
+  }
+}

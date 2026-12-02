@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anand_bhavan_allahabad",
+  "kind": "static-structure",
+  "title": "Anand Bhavan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/exterior-fit.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anand_bhavan_allahabad",
+        "output": "assets/places/tu/tud/anand_bhavan_allahabad/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c1e252cebcea6f5ac2bc86f58e4db9ae2d5506d0fd3467a436db94a1dfcaa18"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "id": "palais_des_congres_lome",
+  "assetId": "molen.worldgen.structure.palais_des_congres_lome",
+  "title": "Palais des congrès de Lomé",
+  "category": "convention-centre",
+  "collectionName": "Urban areas 201–400",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 1.217534,
+    "latitude": 6.13065
+  },
+  "visualBrief": "Curved glazed modernist hall with a low angular rooftop silhouette, pale structural piers and a projecting sculptural entrance canopy.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the concave civic forecourt west of the retained mapped assembly hall.",
+    "origin": "Main public entrance datum"
+  },
+  "sourceFacts": {
+    "osmWay": 112412981,
+    "architecturalAuthorship": "The government-published contemporary article credits Agapitos as architect. Mabetex led the 2024–2025 exterior and interior rehabilitation.",
+    "floorAreaApproximateSquareMeters": 16000,
+    "historicFormerParliament": true
+  },
+  "geometrySource": "Original deterministic geometry with an OSM-derived exterior perimeter and visually interpreted architectural detail.",
+  "referencePages": [
+    "https://www.republicoftogo.com/content/download/114239/2941732/1#page=11",
+    "https://www.mabetex.com/project/palais-des-congres-de-lome/",
+    "https://commons.wikimedia.org/wiki/File:2025-10-19_palais_des_congres_de_Lome_au_Togo_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palais_des_congr%C3%A8s_de_Lom%C3%A93.jpg",
+    "https://www.openstreetmap.org/way/112412981",
+    "https://mapcarta.com/W112412981",
+    "https://mapcarta.com/fr/N8362720114",
+    "https://whc.unesco.org/en/statesparties/tg/",
+    "https://www.republicoftogo.com/toutes-les-rubriques/societe/enfin-un-palais-des-congres-digne-de-ce-nom"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      1.217534,
+      6.13065
+    ],
+    "heading": -1.68,
+    "groundModelY": 0,
+    "elevationMeters": 7.53531,
+    "note": "Fitted to the exact retained civic building outline. The glazed concave façade, entrance apron and canopy face the public forecourt. Rue des Congrès and neighboring buildings remain clear.",
+    "source": "https://www.openstreetmap.org/way/112412981",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s10/palais_des_congres_lome/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_boardformed",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.64,
+            "metallic": 0.12
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.72,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.36,
+            "metallic": 0.24
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Representative exterior heights and roof folds are derived from visual comparisons. Interior layouts are excluded."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        30,
+        46,
+        180
+      ],
+      "lookAt": [
+        27,
+        8,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        39,
+        124,
+        82
+      ],
+      "lookAt": [
+        26,
+        1,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "front-entrance",
+      "position": [
+        48,
+        17,
+        88
+      ],
+      "lookAt": [
+        37,
+        7,
+        18
+      ],
+      "fov": 45
+    },
+    {
+      "name": "rear-overview",
+      "position": [
+        1,
+        25,
+        -136
+      ],
+      "lookAt": [
+        31,
+        5,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "size": [
+    123.84174728393555,
+    20.694610834121704,
+    125.18091201782227
+  ],
+  "actualBounds": {
+    "min": [
+      -33.330806732177734,
+      -3.994610071182251,
+      -63.198490142822266
+    ],
+    "max": [
+      90.51094055175781,
+      16.700000762939453,
+      61.982421875
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1493,
+    "vertices": 3143,
+    "materials": 5,
+    "bytes": 134364,
+    "sha256": "sha256:73cdb58823e271f2daa622634c96bdfd485484bc6ae089bc1a8826d01fafa055"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "id": "wat_phnom_main_sanctuary",
+  "assetId": "molen.worldgen.structure.wat_phnom_main_sanctuary",
+  "title": "Wat Phnom main sanctuary",
+  "category": "Buddhist pagoda",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 104.92333553731441,
+    "latitude": 11.576142154320184
+  },
+  "visualBrief": "Khmer sanctuary with stepped vermilion roof, carved gable profiles and a cream columned porch above the hilltop.",
+  "size": [
+    15.540000438690186,
+    13.729999899864197,
+    30.340001106262207
+  ],
+  "actualBounds": {
+    "min": [
+      -7.760000228881836,
+      -1.8200000524520874,
+      -12.550000190734863
+    ],
+    "max": [
+      7.78000020980835,
+      11.90999984741211,
+      17.790000915527344
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points to the east public approach.",
+    "origin": "Center of the retained sanctuary outline."
+  },
+  "sourceFacts": [
+    "The tourist authority identifies the sanctuary and the east entrance and distinguishes the separate western stupa.",
+    "Dated exterior views show the cream porch, warm red roof and gold gable accents.",
+    "The retained main building outline establishes the orientation and building size."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://tourismcambodia.org/provinces/search/detail/126/wat-phnom-phnom-penh",
+    "https://commons.wikimedia.org/wiki/File:Wat_Phnom_Entrance.jpg",
+    "https://www.lonelyplanet.com/points-of-interest/wat-phnom/441644",
+    "https://www.openstreetmap.org/way/269798573"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      104.92333553731441,
+      11.576142154320184
+    ],
+    "heading": 1.7234456552522723,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/269798573",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The main sanctuary follows the retained hilltop footprint and east approach. The park, western stupa and adjacent shrines retain separate scope."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The roof height, roof pitches and architectural detailing are interpreted outside views. The wider hill and long public stair remain retained site context."
+  ],
+  "qaCameras": [
+    {
+      "name": "east approach",
+      "position": [
+        22,
+        15,
+        38
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "west exterior",
+      "position": [
+        -30,
+        18,
+        -38
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w6/w64/wat_phnom_main_sanctuary/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "lime": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "roughness": 0.88
+      },
+      "stone": {
+        "graph": "stone_sandstone",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "tile": {
+        "graph": "slate",
+        "slot": "roof",
+        "roughness": 0.87
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.68,
+        "metallic": 0.18
+      },
+      "opening": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.88
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.88
+          },
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "tile": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.87
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.18
+          },
+          "opening": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.88
+          },
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "tile": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.87
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.18
+          },
+          "opening": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1708,
+    "vertices": 3368,
+    "materials": 5,
+    "bytes": 145000,
+    "sha256": "sha256:7c0764f6fbbf66f69c8721da4081566ce050c6b30a41de27612c2ef99099701b"
+  }
+}

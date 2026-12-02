@@ -1,22 +1,16 @@
 # Museo Fortabat (Colección de Arte Amalia Lacroze de Fortabat) geometry review
 
-The dock view shows the exposed glass and ribs below the grouped roof shades. The roof camera separates the twelve shade modules and the concrete spine. The esplanade view checks the raised terraces and glazed lower frontage.
+The revised dockside apron grounds the gallery and keeps the lower glazing visible. The retained shoreline and public paving remain clear.
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometry shading. Molen browser lighting and native Earth grade remain pending.
+The southern approach and apron grade are approximate exterior fit controls.
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 4,538 triangles. Byte-exact regeneration passed. `sha256:413cb9bf36c729071da6ec70f7e85ed1dd4f70beefb35d995502bcc1e8c07e30`. |
-| Imported model | Molen hash verification passed. `sha256:5db2b2b7c6fbec30300ed9cd82c10c6feb8d01baa92c9d9831107a0e36409cec`. |
-| Skyline | 482 triangles. File hash and budget verified. `sha256:09b24b322c93b25758e6fb0da655d36293aa9ad75863fa9ec4cc3f726ae7b8e2`. |
-| District | 2,208 triangles. File hash and budget verified. `sha256:3143b1bfb6632e55a6686dd479e49db3aa9cd03b479090bd93862c8df614581c`. |
-| Street | 4,538 triangles. File hash and budget verified. `sha256:e4c9593751dceb1b49cea6855400937844bdb1f3f51b9cc4ae65e603d4966119`. |
-| Closeup | 4,538 triangles. File hash and budget verified. `sha256:e4c9593751dceb1b49cea6855400937844bdb1f3f51b9cc4ae65e603d4966119`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:1cd1a1210bacfa49559d7b8141ce12162863c88b464909a4962d3cdc90ddf6ec`. |
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 482 |
+| district | 2208 |
+| street | 4538 |
+| closeup | 4538 |
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+Source sha256:50c8238d344a139a35381da4b06ce10055471fcdd41215fc723a9b0a2916e036. Runtime sha256:deaca89c1dd9c8a91e8b24d95b71eb183248440c0c0a7d8d9b0aca313de892cf.
 
-The named OpenStreetMap museum way supplies the draft anchor. The municipal Dock 4 east-bank plan and the architect’s description identify the vault’s water side and the opposite service spine. The heading approximately follows the dock edge and awaits a footprint and grade fit.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+[Native geographic placement review](native-placement-review.json)

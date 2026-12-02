@@ -10,6 +10,7 @@ import {
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { hashEvidenceText } from '../../../../../../../../packages/worldgen/scripts/evidence-text-hash.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import { structureAssetPathFromSource } from '../../../../../../../../packages/worldgen/scripts/structure-asset-paths.mjs';
 import {
@@ -27,7 +28,8 @@ const sourcePath = `content/worldgen/source/places/eb/ebz/${id}`;
 const assetId = `molen.worldgen.structure.${id}`;
 const modelPath = 'models/source.glb';
 const source = await readOptionalJson(resolve(dir, 'source.json'));
-const frame = await readOptionalJson(resolve(dir, 'map-frame.json'));
+const frameText = await readFile(resolve(dir, 'map-frame.json'), 'utf8');
+const frame = JSON.parse(frameText);
 const rights = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
 const check = process.argv.includes('--check');
 
@@ -98,12 +100,17 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.placementReviewed ? 'preview' : 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
+    ...(frame.sourceElevationMeters === undefined
+      ? {}
+      : { elevationMeters: frame.sourceElevationMeters }),
     source: frame.sourceUrl,
     orientationPolicy: 'approximate-visualization',
+    mapGeometrySource: 'map-frame.json',
+    mapGeometryHash: hashEvidenceText(frameText),
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
@@ -171,7 +178,7 @@ await emit('source.json', {
   kind: 'static-structure',
   title,
   files: {
-    definitions: ['spec.json', 'scene.json'],
+    definitions: ['spec.json', 'scene.json', 'models/site-controls.json'],
     models: [
       {
         path: modelPath,

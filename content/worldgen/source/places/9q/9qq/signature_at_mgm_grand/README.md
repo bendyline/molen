@@ -1,7 +1,7 @@
 # The Signature at MGM Grand
 
 - Three matching towers in a diagonal row
-- Warm curved balcony fronts
+- Bronze glazing and warm balcony bands
 - Setback rectangular penthouse crowns
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.

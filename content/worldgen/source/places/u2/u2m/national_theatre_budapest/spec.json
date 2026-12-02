@@ -1,0 +1,205 @@
+{
+  "id": "national_theatre_budapest",
+  "assetId": "molen.worldgen.structure.national_theatre_budapest",
+  "title": "National Theatre",
+  "category": "theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.07086,
+    "latitude": 47.47084
+  },
+  "visualBrief": "Mária Siklós’s National Theatre in Ferencváros, with a curved glazed bow, pale limestone arcades, a layered roof and theatre-stage fly tower.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate terrain below the stage and foyer",
+    "note": "Local +Z aims toward the curved foyer and the theatre park pond."
+  },
+  "sourceFacts": {
+    "architect": "Mária Siklós",
+    "opened": 2002,
+    "mappedHeightMeters": 23,
+    "architecturalHeightMeters": 28,
+    "architecturalHeightBasis": "Official operator published main-stage enclosure height",
+    "principalStageFootprintMetres": [
+      24,
+      17.9
+    ]
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://nemzetiszinhaz.hu/latogatas-epulet",
+    "https://nemzetiszinhaz.hu/en/about-us",
+    "https://www.duna-drava.hu/hu/muveszetek-palotaja-es-nemzeti-szinhaz",
+    "https://www.modlar.com/photos/10141/national-theatre-budapest-front-exterior/",
+    "https://www.openstreetmap.org/way/127065014",
+    "https://whc.unesco.org/en/list/400/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      19.07086,
+      47.47084
+    ],
+    "heading": -2.6557675352555745,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/127065014",
+    "sourceDocument": "site-reference.json",
+    "note": "The signed bow and public approach face the retained forecourt. The independent Müpa, theatre park pond, memorials, ziggurat and all mapped routes remain."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u2/u2m/national_theatre_budapest/models/national-theatre-budapest.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "pale": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.67
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ede0aa",
+            "name": "medallion patina",
+            "roughness": 0.56,
+            "metallic": 0.32
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative exterior. Sculpture accents and technical roof equipment are selectively modeled. The independent ziggurat, memorials and pond remain site context."
+  ],
+  "qaCameras": [
+    {
+      "name": "bow-and-forecourt",
+      "position": [
+        96,
+        49,
+        142
+      ],
+      "lookAt": [
+        0,
+        12,
+        10
+      ],
+      "fov": 44
+    },
+    {
+      "name": "stage-and-river-wing",
+      "position": [
+        -120,
+        51,
+        -94
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "theatre-arrival",
+      "position": [
+        -15,
+        7.8,
+        69
+      ],
+      "lookAt": [
+        5,
+        6,
+        43
+      ],
+      "fov": 56
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    52.29646873474121,
+    30.950000047683716,
+    92.2279281616211
+  ],
+  "actualBounds": {
+    "min": [
+      -25.452011108398438,
+      -2.950000047683716,
+      -38.46792984008789
+    ],
+    "max": [
+      26.844457626342773,
+      28,
+      53.7599983215332
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9417,
+    "vertices": 18755,
+    "materials": 7,
+    "bytes": 792272,
+    "sha256": "sha256:33f17c23c7a14a8b38ef0c9a935cdfe3c4dfb67a77d1d7f813f6a6c969df2686"
+  }
+}

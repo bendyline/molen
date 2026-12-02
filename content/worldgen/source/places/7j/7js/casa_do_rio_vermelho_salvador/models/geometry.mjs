@@ -2,7 +2,8 @@ import {
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import footing from './footing-profile.json' with { type: 'json' };
 
 export const surfaces = {
   wall: { graph: 'plaster_lime', slot: 'wall', roughness: 0.85, metallic: 0 },
@@ -118,7 +119,19 @@ function diamond(out, x, y) {
   }
 }
 
+function retainingSkirt(out) {
+  const points = footing.perimeter;
+  const bottom = ([x, z, y]) => [x, y, z];
+  const sill = ([x, z]) => [x, 0, z];
+  for (const [index, point] of points.entries()) {
+    const next = points[(index + 1) % points.length];
+    const corners = [bottom(next), bottom(point), sill(point), sill(next)];
+    quad(out, 'stone', corners, normalFor(...corners.slice(0, 3)), paving);
+  }
+}
+
 function house(out, detail) {
+  retainingSkirt(out);
   box(out, 'stone', [-11.91, 0, -1.37], [10.79, 0.32, 14.51], paving);
   box(out, 'stone', [-3.25, 0, -14.57], [10.79, 0.32, -1.19], paving);
   box(out, 'wall', [-11.91, 0.3, -1.37], [10.79, 3.69, 14.5], plaster);

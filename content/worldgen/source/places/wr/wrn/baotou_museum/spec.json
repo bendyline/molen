@@ -1,0 +1,255 @@
+{
+  "id": "baotou_museum",
+  "assetId": "molen.worldgen.structure.baotou_museum",
+  "title": "Baotou Museum",
+  "category": "municipal museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 109.83500808477402,
+    "latitude": 40.640674969498065
+  },
+  "visualBrief": "Xing Tonghe’s low asymmetrical museum reads as grouped pale stone volumes. Long roof planes break at different heights. Subtle wave reliefs frame the broad raised west entrance terrace and glazed hall.",
+  "size": [
+    104.66819763183594,
+    22.898253679275513,
+    87.51149940490723
+  ],
+  "actualBounds": {
+    "min": [
+      -57.224098205566406,
+      -1.4500000476837158,
+      -27.601499557495117
+    ],
+    "max": [
+      47.44409942626953,
+      21.448253631591797,
+      59.90999984741211
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X south along the west frontage. +Z west toward A’erding Avenue.",
+    "origin": "Retained museum POI. Vertical datum near the drawn west stair toe."
+  },
+  "sourceFacts": [
+    "Baotou Municipality identifies the museum on A’erding Avenue.",
+    "The official address, the opposite hospital and the exact five mapped building parts establish the west presentation and the separate eastern bureau.",
+    "Published entrance photos show shallow formal steps, glazing and pale undulating facade lines.",
+    "The exterior traces the documented rock-inspired massing. Heights, roof contours and entrance rise are medium-fi estimates."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.baotou.gov.cn/zfxxgk/fdzdgknr/fd_jyta/bm/swhlvgdj/rxjy/202505/t20250530_529831.html",
+    "https://wlgd.baotou.gov.cn/ztzl/ggwhcphfw/202208/t20220818_76239.html",
+    "https://ditu.amap.com/place/B01D801TK1",
+    "https://www.nmtravel.net/xw_nrytongye.asp?cid=6&id=715",
+    "https://you.ctrip.com/sight/baotou347/144732.html",
+    "https://www.365135.com/lygl/42208.shtml",
+    "https://www.archina.com/index.php?a=show&g=works&id=7161&m=index",
+    "https://www.openstreetmap.org/way/1244101811",
+    "https://www.openstreetmap.org/way/1244101812"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      109.83500808477402,
+      40.640674969498065
+    ],
+    "heading": -1.6332151368765386,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1244101811",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The open west wing aligns with the entrance photographs and the documented address. Distinct five structure parts bound the volumes. W1244101812 is preserved."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The source footprint and nearby vector features are exact to the retained fifteenth level. Heights and architectural surfaces follow exterior references at medium-fi.",
+    "Entrance steps and side grades are approximate visualization geometry. The site fit follows conventional retained map terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "west entrance",
+      "position": [
+        73,
+        28,
+        124
+      ],
+      "lookAt": [
+        2,
+        9,
+        10
+      ],
+      "fov": 42
+    },
+    {
+      "name": "east and roof",
+      "position": [
+        36,
+        35,
+        -122
+      ],
+      "lookAt": [
+        0,
+        8,
+        -4
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wr/wrn/baotou_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.98
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.88
+      },
+      "paleWave": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "glazing": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.58
+      },
+      "mullion": {
+        "slot": "trim",
+        "graph": "metal_copper",
+        "roughness": 0.76
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.98
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.88
+          },
+          "paleWave": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.98
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.88
+          },
+          "paleWave": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1453,
+    "vertices": 2933,
+    "materials": 6,
+    "bytes": 126844,
+    "sha256": "sha256:06f7e2e5e2479f0d853751ad9772678f52ff2de1ae3bbdfe90de525060aa0482"
+  }
+}

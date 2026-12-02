@@ -1,16 +1,16 @@
 # Britam Tower geometry review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The full and crown views check the faceted taper and tall narrow mast. The ground view checks the recessed prism above the lower entrance atrium.
+Britam Tower and its south-facing glazed atrium fit the W1413935255 outline. The exact mask covers the tower and its 15 contained parts. The mapped parkade remains independent and clears the fitted structure by at least 4.73 m. The service drive centerline clears the model by 8.44 m and Hospital Road by 32.25 m. All 25 footing checks lie 1.26–7.36 m below standard rendered grade.
 
-The tall-building registry reports 200.1 m to the tip and 120.4 m highest occupied floor. GAPP describes the 31-storey prism, 67 m architectural mast and six-level atrium. The sloping planes and mast attachment are proportioned from photographs.
+The tapered shaft, helical mast and tower-side atrium are medium-fi exterior approximations. The parkade, link structures and exact entrance levels remain separate. Native grade retains effective original zoom-13 resolution.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 336 | 1000 | 1 |
-| district | 1250 | 4000 | 4 |
-| street | 4618 | 16000 | 4 |
-| closeup | 4618 | 64000 | 4 |
+All four runtime levels preserve the tapered prism and 200.1 m mast tip. Two WebGL material views verified painted metal and concrete. Every encoded triangle projects within the mapped tower envelope.
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:3ae811ec8ae0d423812aca69cff27de6da876a2896049873feecabcb547aa9bf. Canonical runtime sha256:cb32dcfab841b8cd755214568678a0c1709fffd99eada7c2c35f9b9411fa2dae.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 336 |
+| district | 1238 |
+| street | 4606 |
+| closeup | 4606 |
 
-The named Upper Hill building polygon and the Mara–Ragati Road leasing plan identify Britam Tower. A geotagged southeast photograph gives the signed face direction. The adjoining car park is represented only at the base. Exact polygon fit and surveyed grade remain open. Native placement remains a draft pending footprint, elevation, overlap and live clearance review. [Map feature](https://mapcarta.com/W1413935255)
+Source sha256:95514f14a495a272069d53997e0f59e90a95ad5e71c033f5b765a24c57e95e31. Runtime sha256:529ec51691682d70f2c5ea409d570c5d0246925acf99dd71de3173ed78e214b5.

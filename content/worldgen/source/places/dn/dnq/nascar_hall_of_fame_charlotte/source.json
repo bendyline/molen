@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nascar_hall_of_fame_charlotte",
+  "kind": "static-structure",
+  "title": "NASCAR Hall of Fame",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nascar_hall_of_fame_charlotte",
+        "output": "assets/places/dn/dnq/nascar_hall_of_fame_charlotte/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b60852155f6eaad63fff155248f5b6bc5bac7a08bd7c7ed906d0d903fa11de21"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

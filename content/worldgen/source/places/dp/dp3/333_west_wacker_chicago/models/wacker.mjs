@@ -27,7 +27,7 @@ const height = 148.6;
 const topBase = 16.4;
 
 function arcZ(x) {
-  return Math.sqrt(75 * 75 - x * x) - 51.3;
+  return Math.sqrt(75 * 75 - x * x) - 53.1;
 }
 
 function outline(y, segments, scale = 1, upper = 0) {
@@ -48,7 +48,14 @@ function outline(y, segments, scale = 1, upper = 0) {
     [-39.6 + upper, -14.1],
     [-45.1 + upper, -8.6],
   ];
-  return [...arc, ...back.map(([x, z]) => [x * scale, y, z * scale])];
+  return [
+    ...arc,
+    ...back.map(([x, z]) => {
+      // Keep the angular returns inside the mapped downtown sidewalk.
+      const fittedZ = z < -12 ? -12 + ((z + 12) * 16) / 38.2 : z;
+      return [x * scale, y, fittedZ * scale];
+    }),
+  ];
 }
 
 function cap(out, slot, ring, tint, reverse = false) {
@@ -79,7 +86,7 @@ function band(out, slot, low, high, segments, scale, tint, topScale = scale, clo
 }
 
 function podium(out, detail) {
-  band(out, 'granite', 0, 1.1, detail.sides, 1.005, granite, 1.005, true);
+  band(out, 'granite', -2.4, 1.1, detail.sides, 1.005, granite, 1.005, true);
   band(out, 'glass', 0.9, 9.35, detail.sides, 0.976, dark);
   band(out, 'granite', 9.25, 16.25, detail.sides, 1.005, granite);
   band(out, 'granite', 15.92, topBase, detail.sides, 1.014, granite);
@@ -105,18 +112,72 @@ function podium(out, detail) {
         green,
       );
   }
-  for (let i = 0; i < detail.steps; i++) {
-    const depth = 11 - (3 * i) / detail.steps;
-    const y = 0.09 + (i * 1.24) / detail.steps;
+  downtownEntrance(out, detail);
+}
+
+function downtownEntrance(out, detail) {
+  const west = -3.5;
+  const east = 6.1;
+  // Follow the visible sidewalk crossfall at the toe, then reduce it toward the doors.
+  for (const [front, back, high, low] of [
+    [-29.2, -28.66, 1.275, 1.005],
+    [-28.66, -28.12, 1.445, 1.215],
+    [-28.12, -27.58, 1.615, 1.425],
+    [-27.58, -26.3, 1.785, 1.635],
+  ]) {
     loft(
       out,
       'granite',
       [
-        radialRing(y, 11.9 - (i * 2.2) / detail.steps, depth, 16, [0, -43.4]),
-        radialRing(y + 1.26 / detail.steps, 11.9 - (i * 2.2) / detail.steps, depth, 16, [0, -43.4]),
+        [
+          [west, 0.25, back],
+          [east, 0.25, back],
+          [east, 0.25, front],
+          [west, 0.25, front],
+        ],
+        [
+          [west, high, back],
+          [east, low, back],
+          [east, low, front],
+          [west, high, front],
+        ],
       ],
       granite,
     );
+  }
+  if (detail.sides < 13) return;
+
+  const face = -27.6;
+  const sill = (x) => 1.8 - (0.15 * (x - west)) / (east - west);
+  box(out, 'steel', [west + 0.26, 1.57, face], [east - 0.26, 5.74, -24.2], dark);
+  box(out, 'granite', [west, 1.6, face - 0.08], [west + 0.32, 6.0, -24.2], granite);
+  box(out, 'granite', [east - 0.32, 1.6, face - 0.08], [east, 6.0, -24.2], granite);
+  box(out, 'granite', [west, 5.74, face - 0.12], [east, 6.0, -24.2], granite);
+  for (let index = 0; index < 6; index++) {
+    const left = west + 0.34 + ((east - west - 0.68) * index) / 6;
+    const right = left + (east - west - 0.68) / 6 - 0.075;
+    quad(
+      out,
+      'glass',
+      [
+        [right, sill(right), face - 0.025],
+        [left, sill(left), face - 0.025],
+        [left, 5.53, face - 0.025],
+        [right, 5.53, face - 0.025],
+      ],
+      [0, 0, -1],
+      index === 2 || index === 3 ? glass[3] : glass[0],
+    );
+    if (index === 2 || index === 3) {
+      const center = (left + right) / 2;
+      box(
+        out,
+        'steel',
+        [center - 0.025, 2.86, face - 0.095],
+        [center + 0.025, 3.34, face - 0.025],
+        metal,
+      );
+    }
   }
 }
 
@@ -158,7 +219,7 @@ function build(out, detail) {
   shaft(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, { sides: 7, rows: 6, steps: 1 });
-export const buildDistrict = (out) => build(out, { sides: 13, rows: 13, steps: 2 });
-export const buildStreet = (out) => build(out, { sides: 18, rows: 22, steps: 4 });
-export const buildCloseup = (out) => build(out, { sides: 30, rows: 32, steps: 6 });
+export const buildSkyline = (out) => build(out, { sides: 7, rows: 6 });
+export const buildDistrict = (out) => build(out, { sides: 13, rows: 13 });
+export const buildStreet = (out) => build(out, { sides: 18, rows: 22 });
+export const buildCloseup = (out) => build(out, { sides: 30, rows: 32 });

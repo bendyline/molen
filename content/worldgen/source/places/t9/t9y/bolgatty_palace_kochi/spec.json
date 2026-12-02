@@ -1,0 +1,258 @@
+{
+  "id": "bolgatty_palace_kochi",
+  "assetId": "molen.worldgen.structure.bolgatty_palace_kochi",
+  "title": "Bolgatty Palace, Kochi",
+  "category": "historic residence",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.26758337020874,
+    "latitude": 9.985120513011921
+  },
+  "visualBrief": "The 1744 Dutch mansion with two pale storeys, timber-framed windows, a hipped terracotta roof and a white-columned verandah.",
+  "size": [
+    30.239999771118164,
+    13.100000262260437,
+    22.429999351501465
+  ],
+  "actualBounds": {
+    "min": [
+      -16.65999984741211,
+      -1.840000033378601,
+      -10.949999809265137
+    ],
+    "max": [
+      13.579999923706055,
+      11.260000228881836,
+      11.479999542236328
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the western court and projected verandah.",
+    "origin": "Approximate western entrance grade"
+  },
+  "sourceFacts": [
+    "KTDC distinguishes the historic palace mansion block from the separate main hotel and marina blocks.",
+    "Kerala Tourism documents strong pillars, tiled roofs and wood-framed glass windows.",
+    "The exact named retained footprint has a 29.5 m main block and a projecting western porch."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.keralatourism.org/kochi/bolgatty-palace-kochi.php",
+    "https://www.ktdc.com/bolgatty_palace/",
+    "https://www.incredibleindia.gov.in/en/kerala/kochi/bolgatty-island",
+    "https://www.openstreetmap.org/way/612914491",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      76.26758337020874,
+      9.985120513011921
+    ],
+    "heading": -1.318,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/612914491",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named OSM mansion and attraction are the same feature. The resort block, pier and marina are separate native objects."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior uses approximate wall heights, windows and verandah ornament from published photographs. The modern hotel, marina structures and landscaped grounds are separate."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-verandah",
+      "position": [
+        10,
+        8,
+        38
+      ],
+      "lookAt": [
+        -2,
+        4,
+        2
+      ],
+      "fov": 51
+    },
+    {
+      "name": "island-setting",
+      "position": [
+        42,
+        24,
+        45
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "harbor-wall",
+      "position": [
+        -34,
+        16,
+        -42
+      ],
+      "lookAt": [
+        0,
+        4,
+        -3
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t9/t9y/bolgatty_palace_kochi/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "moulding": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "clay": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.86
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.78
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#526256",
+        "roughness": 0.5
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "moulding": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#526256",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "moulding": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#526256",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3100,
+    "vertices": 6148,
+    "materials": 6,
+    "bytes": 262244,
+    "sha256": "sha256:c910a76af0ad21f70010a0fd299c2144e625187b4ae40a36dae1bcc040b93caf"
+  }
+}

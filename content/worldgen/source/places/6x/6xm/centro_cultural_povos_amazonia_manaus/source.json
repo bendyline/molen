@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.centro_cultural_povos_amazonia_manaus",
+  "kind": "static-structure",
+  "title": "Centro Cultural dos Povos da Amazônia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.centro_cultural_povos_amazonia_manaus",
+        "output": "assets/places/6x/6xm/centro_cultural_povos_amazonia_manaus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b0b19ec15ea64697caed162037cad741415a178750812336cc53f903629f7314"
+      }
+    ],
+    "generators": [
+      {
+        "id": "outline",
+        "path": "models/site-outline.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/centro-cultural-povos.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

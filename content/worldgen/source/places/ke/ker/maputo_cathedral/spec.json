@@ -6,35 +6,35 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 32.57445,
-    "latitude": -25.96892
+    "longitude": 32.574433177147554,
+    "latitude": -25.96891018530871
   },
-  "visualBrief": "Single tall white tapered tower crowned by a cross. Stepped concrete ribs above a wide central entrance. Long nave with regularly spaced side buttresses.",
+  "visualBrief": "White tapered Art Deco tower above broad steps with ribs and tall glazing. The long nave has a shallow concrete vault, rear wings and rounded apse.",
   "size": [
-    36.099998474121094,
-    61.44999998807907,
-    65.20000076293945
+    45.119998931884766,
+    62.62000000476837,
+    69.66999816894531
   ],
   "actualBounds": {
     "min": [
-      -18.049999237060547,
-      -0.44999998807907104,
-      -33.20000076293945
+      -21.56999969482422,
+      -1.6200000047683716,
+      -30.049999237060547
     ],
     "max": [
-      18.049999237060547,
+      23.549999237060547,
       61,
-      32
+      39.619998931884766
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the nominal primary entry",
-    "origin": "Building center at assumed grade"
+    "front": "+Z follows the southwest photographed nave axis",
+    "origin": "Centerline of the mapped entrance stair and nave"
   },
   "sourceFacts": [
     "The municipal record gives an Art Deco and modernist reinforced-concrete cathedral designed by Marcial Simões de Freitas e Costa and built from 1936 to 1944.",
-    "The commonly published 61 m total sets the exterior cross height."
+    "Visit Mozambique gives a 61 m tower and reports a 66 m long nave with a 16 m interior height. The mapped plan records the narrow nave, rear wings and apsidal profile."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -44,7 +44,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -62,6 +62,8 @@
   "referencePages": [
     "https://acmm.co.mz/local-cultural/catedral-de-nossa-senhora-da-imaculada-conceicao-maputo?lang=en",
     "https://hpip.org/en/Heritage/Details/108",
+    "https://www.visitmozambique.gov.mz/quiosque-digital-maputo-o-que-fazer/",
+    "https://commons.wikimedia.org/wiki/File:Catedral_de_Maputo_Front_View.jpg",
     "https://mapcarta.com/W226884919",
     "https://whc.unesco.org/en/statesparties/mz",
     "https://whc.unesco.org/document/221036#page=45",
@@ -70,19 +72,19 @@
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      32.57445,
-      -25.96892
+      32.574433177147554,
+      -25.96891018530871
     ],
-    "heading": -2.12,
+    "heading": -0.5756269977649251,
     "groundModelY": 0,
     "source": "https://mapcarta.com/W226884919",
     "orientationPolicy": "approximate-visualization",
-    "note": "OpenStreetMap way 226884919 identifies the mapped site. Verify the historic shell polygon, square-facing tower orientation, forecourt floor level and clearance from City Hall and the hotel."
+    "note": "The southwest nave axis points toward the photographed front steps and Praça da Independência. The exact church mask preserves the adjacent streets, independent façades, gardens and square."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The nave mass, buttress dimensions, glazing and small reliefs are photo-scaled. Interior and the wider square are outside scope."
+    "The crest, wall details and concrete vault profile are exterior approximations. Interiors, garden sculpture, gates, walls and the independent surrounding buildings are outside the model scope."
   ],
   "qaCameras": [
     {
@@ -146,7 +148,7 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "tile_ceramic",
+        "graph": "concrete_plain",
         "roughness": 0.86
       },
       "cross": {
@@ -177,7 +179,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "tile_ceramic",
+            "graph": "concrete_plain",
             "roughness": 0.86
           },
           "cross": {
@@ -209,7 +211,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "tile_ceramic",
+            "graph": "concrete_plain",
             "roughness": 0.86
           },
           "cross": {
@@ -232,10 +234,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1210,
-    "vertices": 2590,
+    "triangles": 1650,
+    "vertices": 3454,
     "materials": 5,
-    "bytes": 111020,
-    "sha256": "sha256:f78f263ea8d49be777bcd7ed760d80c2057c7a53346a404d4ae3b9b3e65d0b23"
+    "bytes": 147428,
+    "sha256": "sha256:f212ac8f763d207aa7e76c3b114459b5fe307ed12e01db5c8151f059a6708b47"
   }
 }

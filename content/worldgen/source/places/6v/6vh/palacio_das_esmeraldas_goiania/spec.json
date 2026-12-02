@@ -1,0 +1,226 @@
+{
+  "id": "palacio_das_esmeraldas_goiania",
+  "assetId": "molen.worldgen.structure.palacio_das_esmeraldas_goiania",
+  "wikidataId": "Q10344009",
+  "title": "Palácio das Esmeraldas",
+  "category": "government palace",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -49.256221,
+    "latitude": -16.681148
+  },
+  "sourceFacts": {
+    "architect": "Attílio Corrêa Lima",
+    "constructionStarted": 1933,
+    "opened": 1938,
+    "style": "Art Deco",
+    "levels": 3,
+    "primaryApproach": "Praça Cívica toward Monumento às Três Raças",
+    "material": "Green mineral exterior finish, regular dark framed windows, central baluster balcony",
+    "architecturalHeightMeters": 13.68,
+    "heightEstimated": true
+  },
+  "visualBrief": "Emerald-green Art Deco civic palace with a central balconied frontage, flat roof setbacks and a small open courtyard.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces north-northwest toward Praça Cívica and the Monumento às Três Raças.",
+    "origin": "Retained terrain at the principal exterior stair."
+  },
+  "geometrySource": "Original metre-scale model from the retained viewer-map main palace footprint and the published exterior.",
+  "referencePages": [
+    "https://goias.gov.br/cultura/wp-content/uploads/sites/25/2023/01/AnexoXI_Autorizacao_IPHAN-ea3.pdf#page=2",
+    "https://goias.gov.br/cultura/wp-content/uploads/sites/25/2025/06/RELATORIO_GESTAO_2024.pdf#page=114",
+    "https://ohoje.com/2025/04/22/governo-entrega-restauracao-do-palacio-das-esmeraldas-nesta-quarta-23/",
+    "https://www.openstreetmap.org/relation/7086480",
+    "https://www.wikidata.org/wiki/Q10344009",
+    "https://whc.unesco.org/en/list/0993/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -49.256221,
+      -16.681148
+    ],
+    "heading": -2.8480036661134753,
+    "datum": "sea-level",
+    "elevation": 771.98,
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/7086480",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6v/6vh/palacio_das_esmeraldas_goiania/models/palacio-das-esmeraldas.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.25,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.65,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.14,
+            "roughness": 0.37
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.46,
+            "roughness": 0.72
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.14,
+            "roughness": 0.37
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.46,
+            "roughness": 0.72
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Medium-fi public exterior with regional viewer terrain. Rear and courtyard wall rhythms, canopy heights and main approach treads are simplified.",
+    "The palace is a single member of the protected ensemble. The civic park and the mapped components of the flanking buildings have independent placement scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "civic-front",
+      "position": [
+        14,
+        12,
+        74
+      ],
+      "lookAt": [
+        -3,
+        5.6,
+        13
+      ],
+      "fov": 48
+    },
+    {
+      "name": "courtyard",
+      "position": [
+        65,
+        34,
+        -50
+      ],
+      "lookAt": [
+        -3,
+        6,
+        5
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    85.7402114868164,
+    16.230000257492065,
+    40.49615001678467
+  ],
+  "actualBounds": {
+    "min": [
+      -33.20396041870117,
+      -2.549999952316284,
+      -11.113842964172363
+    ],
+    "max": [
+      52.536251068115234,
+      13.680000305175781,
+      29.382307052612305
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 12109,
+    "vertices": 24313,
+    "materials": 6,
+    "bytes": 1024320,
+    "sha256": "sha256:8fd45683b63d9f2814c0ce0e930edba2d493671a9e3ddc0101a1fafa5ccdb3bd"
+  }
+}

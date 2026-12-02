@@ -7,6 +7,8 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_limestone', metallic: 0, roughness: 0.86 },
@@ -32,134 +34,207 @@ const deck = rgb('a7a391');
 const shade = rgb('686d65');
 const grass = rgb('7d8966');
 const dark = rgb('536463');
-const teal = rgb('608785');
+const teal = rgb('4e6966');
 const pale = ['c6ccc2', 'c8ccbd', 'c2c7be', 'c6c9c2'].map(rgb);
-const crown = ['8f6b56', '8e705a', '8d5d51'].map(rgb);
+const up = [0, 1, 0];
 
-function face(out, slot, points, color) {
-  quad(out, slot, points, normalFor(...points.slice(0, 3)), color);
+function face(out, slot, points, color, direction) {
+  const normal = normalFor(...points.slice(0, 3));
+  const reverse =
+    direction && normal.reduce((sum, value, axis) => sum + value * direction[axis], 0) < 0;
+  const order = reverse ? [...points].reverse() : points;
+  quad(out, slot, order, reverse ? normalFor(...order.slice(0, 3)) : normal, color);
 }
 
-function plates(out, block, divisions, rows) {
-  const [x0, z0, x1, z1, top] = block;
-  box(out, 'base', [x0 - 0.12, 0, z0 - 0.11], [x1 + 0.12, 0.62, z1 + 0.13], deck);
-  box(out, 'stone', [x0, 0.5, z0], [x1, top, z1], stone[1]);
-  box(
-    out,
-    'roof',
-    [x0 + 0.31, top - 0.08, z0 + 0.23],
-    [x1 - 0.31, top + 0.024, z1 - 0.23],
-    z0 > 2 ? grass : shade,
-  );
-  const sides = [
-    [x0, x1, z0, -1, true],
-    [x0, x1, z1, 1, true],
-    [z0, z1, x0, -1, false],
-    [z0, z1, x1, 1, false],
-  ];
-  for (const [lo, hi, edge, side, alongX] of sides) {
-    const count = Math.max(3, Math.round((divisions * (hi - lo)) / 72));
-    for (let row = 0; row < rows; row++) {
-      const y0 = 0.61 + ((top - 0.61) * row) / rows;
-      const y1 = 0.61 + ((top - 0.61) * (row + 1)) / rows;
-      for (let i = 0; i < count; i++) {
-        const offset = (r) => (Math.sin(r * 1.7 + row * 1.6) * 0.21) / count;
-        const a = lo + (hi - lo) * (i / count + (i === 0 ? 0 : offset(i)));
-        const b = lo + (hi - lo) * ((i + 1) / count + (i + 1 === count ? 0 : offset(i + 1)));
-        const p = (u, y) => (alongX ? [u, y, edge + side * 0.024] : [edge + side * 0.024, y, u]);
-        const points = [
-          p(a + 0.024, y0 + 0.02),
-          p(b - 0.024, y0 + 0.02),
-          p(b - 0.024, y1 - 0.025),
-          p(a + 0.024, y1 - 0.025),
-        ];
-        if (alongX !== side > 0) points.reverse();
-        face(out, 'stone', points, stone[(i * 3 + row + 2 * side + 4) % stone.length]);
+function cap(out, slot, ring, y, color) {
+  const triangles = earcut(ring.flat(), null, 2);
+  for (let i = 0; i < triangles.length; i += 3) {
+    const points = triangles.slice(i, i + 3).map((index) => [ring[index][0], y, ring[index][1]]);
+    if (normalFor(...points)[1] < 0) points.reverse();
+    out.addTriangle(
+      slot,
+      'palette:#ffffff',
+      points,
+      up,
+      [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+      ],
+      color,
+    );
+  }
+}
+
+function walls(out, ring, low, high, surface, colors, details, entry = undefined) {
+  for (const [i, a] of ring.entries()) {
+    const b = ring[(i + 1) % ring.length];
+    const width = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (width < 0.001) continue;
+    const dir = [(b[1] - a[1]) / width, 0, (a[0] - b[0]) / width];
+    const point = (f, y, offset = 0) => [
+      a[0] + (b[0] - a[0]) * f + dir[0] * offset,
+      y,
+      a[1] + (b[1] - a[1]) * f + dir[2] * offset,
+    ];
+    const panel = (key, lo, hi, y0, y1, color, offset = 0) => {
+      if (hi <= lo || y1 <= y0) return;
+      face(
+        out,
+        key,
+        [
+          point(lo, y0, offset),
+          point(hi, y0, offset),
+          point(hi, y1, offset),
+          point(lo, y1, offset),
+        ],
+        color,
+        dir,
+      );
+    };
+    const door =
+      entry &&
+      a[1] > 18.15 &&
+      b[1] > 18.15 &&
+      Math.min(a[0], b[0]) < entry.start &&
+      Math.max(a[0], b[0]) > entry.end;
+    if (door) {
+      const ends = [entry.start, entry.end]
+        .map((x) => (x - a[0]) / (b[0] - a[0]))
+        .sort((x, y) => x - y);
+      panel(surface, 0, ends[0], low, high, colors[0]);
+      panel(surface, ends[1], 1, low, high, colors[0]);
+      panel(surface, ends[0], ends[1], 7.1, high, colors[1]);
+      panel('glass', ends[0], ends[1], entry.y, 7.1, dark, -0.19);
+      for (const f of [0, 0.25, 0.5, 0.75, 1]) {
+        const offset = ends[0] + (ends[1] - ends[0]) * f;
+        panel('trim', offset - 0.038 / width, offset + 0.038 / width, entry.y, 7.1, seam, -0.175);
+      }
+      panel('trim', ends[0], ends[1], 3.0, 3.07, seam, -0.175);
+    } else {
+      panel(surface, 0, 1, low, high, colors[0]);
+    }
+    if (!details || colors.length < 2 || width < 0.3) continue;
+    const count = Math.max(1, Math.ceil(width / details.spacing));
+    const rowHeight = (high - low) / details.rows;
+    for (let y = 0; y < details.rows; y++) {
+      for (let j = 0; j < count; j++) {
+        const baseline = j / count;
+        const stagger = j === 0 ? 0 : (Math.sin((j + 2 * y) * 1.7) * 0.16) / count;
+        const end =
+          (j + 1) / count +
+          (j + 1 === count ? 0 : (Math.sin((j + 1 + 2 * y) * 1.7) * 0.16) / count);
+        const lo = baseline + stagger + 0.026 / width;
+        const hi = end - 0.026 / width;
+        const z = low + y * rowHeight;
+        if (
+          door &&
+          z < 7.13 &&
+          Math.max(point(lo, 0)[0], point(hi, 0)[0]) >= entry.start &&
+          Math.min(point(lo, 0)[0], point(hi, 0)[0]) <= entry.end
+        )
+          continue;
+        panel(
+          surface,
+          lo,
+          hi,
+          z + 0.024,
+          z + rowHeight - 0.024,
+          colors[(i + j * 3 + y) % colors.length],
+          0.009,
+        );
       }
     }
   }
 }
 
+function gallery(out, ring, top, roof, details, entry) {
+  walls(out, ring, 0, top, 'stone', stone, details, entry);
+  cap(out, 'roof', ring, top, roof);
+}
+
 function lightbox(out, detail) {
-  const a = [-35.8, 12.61, -5.77];
-  const b = [49.544, 18.5928, 8.047];
-  box(out, 'lightbox', a, b, pale[0]);
-  box(out, 'roof', [-35.53, 18.46, -5.52], [49.29, 18.5828, 7.81], shade);
-  box(out, 'trim', [-35.86, 12.54, -5.81], [49.57, 12.77, 8.09], pale[2]);
-  const panes = detail.divisions > 10 ? detail.divisions : 10;
-  for (const z of [a[2], b[2]]) {
-    const s = Math.sign(z);
-    for (let i = 0; i < panes; i++) {
-      const x0 = a[0] + ((b[0] - a[0]) * i) / panes;
-      const x1 = a[0] + ((b[0] - a[0]) * (i + 1)) / panes;
-      const p = [
-        [x0 + 0.034, a[1] + 0.19, z + s * 0.029],
-        [x1 - 0.034, a[1] + 0.19, z + s * 0.029],
-        [x1 - 0.034, b[1] - 0.06, z + s * 0.029],
-        [x0 + 0.034, b[1] - 0.06, z + s * 0.029],
-      ];
-      if (s < 0) p.reverse();
-      face(out, 'lightbox', p, pale[i % pale.length]);
-      if (detail.divisions > 10)
-        box(
-          out,
-          'trim',
-          [x1 - 0.027, a[1] + 0.15, z - 0.04],
-          [x1 + 0.027, b[1] - 0.04, z + 0.04],
-          seam,
-        );
+  const minX = Math.max(...site.lit.map(([x]) => x)) - 85.344;
+  const minZ = -9.52;
+  const maxX = minX + 85.344;
+  const maxZ = minZ + 13.817;
+  const ring = [
+    [minX, minZ],
+    [maxX, minZ],
+    [maxX, maxZ],
+    [minX, maxZ],
+  ];
+  walls(out, ring, 12.61, 18.5928, 'lightbox', pale, { spacing: detail.spacing, rows: 1 });
+  walls(out, ring, 12.38, 12.61, 'trim', [pale[1]]);
+  cap(out, 'roof', ring, 18.5928, pale[0]);
+  cap(out, 'trim', ring, 12.38, pale[2]);
+}
+
+function entryCourt(out) {
+  for (const {
+    lo,
+    hi,
+    z: [back, front],
+    deck: top,
+    base,
+  } of site.pools) {
+    box(out, 'base', [lo, base, back], [hi, top - 0.14, front], dark);
+    box(
+      out,
+      'garden',
+      [lo + 0.24, top - 0.13, back + 0.23],
+      [hi - 0.24, top - 0.105, front - 0.23],
+      teal,
+    );
+    for (const x of [lo, hi - 0.24])
+      box(out, 'base', [x, top - 0.14, back], [x + 0.24, top, front], shade);
+    for (const z of [back, front - 0.23])
+      box(out, 'base', [lo + 0.24, top - 0.14, z], [hi - 0.24, top, z + 0.23], shade);
+  }
+  for (const [i, a] of site.bridge.slice(0, -1).entries()) {
+    const b = site.bridge[i + 1];
+    for (let j = 0; j < a.length - 1; j++) {
+      face(out, 'base', [a[j], a[j + 1], b[j + 1], b[j]], deck, up);
+    }
+    const lower = (point) => [point[0], point[1] - 0.48, point[2]];
+    for (const j of [0, a.length - 1]) {
+      face(out, 'base', [a[j], b[j], lower(b[j]), lower(a[j])], deck, [j ? 1 : -1, 0, 0]);
     }
   }
 }
 
-function entry(out, detail) {
-  box(out, 'glass', [-25.6, 0.65, 21.85], [-8.7, 7.8, 22.3], dark);
-  box(out, 'stone', [-26.9, 6.75, 21.8], [-7.3, 7.26, 28.4], stone[2]);
-  box(out, 'glass', [-26.8, 0.64, 22.19], [-8.0, 6.92, 22.35], dark);
-  box(out, 'base', [-34.0, 0, 26.05], [33.9, 0.45, 40.2], deck);
-  box(out, 'garden', [-30.8, 0.435, 28.93], [28.9, 0.52, 34.77], teal);
-  for (const z of [28.62, 34.8]) box(out, 'base', [-31.25, 0.45, z], [29.31, 0.71, z + 0.25], deck);
-  box(out, 'base', [-24.45, 0.48, 21.75], [-11.7, 0.91, 37.28], deck);
-  if (detail.divisions < 10) return;
-  for (let i = 1; i <= 8; i++) {
-    const x = -26.47 + i * 2.02;
-    box(out, 'trim', [x - 0.047, 0.68, 22.29], [x + 0.047, 6.9, 22.43], shade);
-  }
-}
-
-function trees(out, detail) {
-  if (detail.divisions < 10) return;
-  const n = detail.divisions > 20 ? 9 : 6;
-  for (let i = 0; i < 8; i++) {
-    const x = -2.6 + i * 3.97;
-    const z = 38.58 + Math.sin(i * 1.25) * 0.13;
-    const h = 2.38 + Math.sin(i * 2.16) * 0.33;
-    beam(out, 'trim', [x, 0.52, z], [x + 0.05, h + 1.62, z], 0.16, 0.15, shade);
+function mapleRow(out, detail) {
+  if (detail.rows < 4) return;
+  for (const [i, [x, y, z]] of site.treeSites.entries()) {
+    const height = 2.05 + (i % 3) * 0.18;
+    beam(out, 'trim', [x, y, z], [x + 0.03, y + height + 0.7, z], 0.12, 0.12, shade);
     loft(
       out,
       'garden',
       [
-        [h, 0.67],
-        [h + 1.04, 1.42],
-        [h + 1.84, 0.87],
-        [h + 2.05, 0.18],
-      ].map(([y, r]) => radialRing(y, r, r * 0.72, n, [x + Math.sin(i) * 0.28, z])),
-      crown[i % crown.length],
+        [height * 0.7, 0.54],
+        [height, 0.98],
+        [height + 0.54, 0.73],
+        [height + 0.91, 0.16],
+      ].map(([h, r]) => radialRing(y + h, r, r * 0.83, 7, [x, z])),
+      rgb(['8b5556', '95604d', '975954'][i % 3]),
     );
   }
 }
 
 function build(out, detail) {
-  plates(out, [-47.2, -28.16, 39.3, -6.21, 13.93], detail.divisions, detail.rows);
-  plates(out, [-46.5, 7.65, 32.3, 21.96, 12.89], detail.divisions, detail.rows);
-  plates(out, [-48.7, -12.9, -36.0, 20.1, 12.89], detail.divisions, detail.rows);
-  box(out, 'glass', [-35.54, 0.52, -6.3], [37.43, 12.66, 7.8], dark);
+  walls(out, site.outline, site.foundationY, 0, 'base', [deck]);
+  cap(out, 'base', site.outline, 0, deck);
+  gallery(out, site.north, 12.89, grass, detail, site.entry);
+  gallery(out, site.south, 13.93, shade, detail);
+  walls(out, site.hall, 0, 12.62, 'glass', [dark], detail);
+  cap(out, 'roof', site.hall, 12.62, shade);
   lightbox(out, detail);
-  entry(out, detail);
-  trees(out, detail);
+  entryCourt(out);
+  mapleRow(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, { divisions: 5, rows: 1 });
-export const buildDistrict = (out) => build(out, { divisions: 12, rows: 3 });
-export const buildStreet = (out) => build(out, { divisions: 21, rows: 4 });
-export const buildCloseup = (out) => build(out, { divisions: 35, rows: 6 });
+export const buildSkyline = (out) => build(out, { spacing: 11, rows: 1 });
+export const buildDistrict = (out) => build(out, { spacing: 5.7, rows: 2 });
+export const buildStreet = (out) => build(out, { spacing: 3.3, rows: 4 });
+export const buildCloseup = (out) => build(out, { spacing: 1.9, rows: 6 });

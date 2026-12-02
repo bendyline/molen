@@ -20,6 +20,7 @@ import { buildDistrict, buildMaster, buildSkyline, surfaces } from './geometry.m
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/7j/7js/casa_do_rio_vermelho_salvador';
 const check = process.argv.includes('--check');
+const stage = process.argv.includes('--stage-lods');
 const read = (name) => readFile(resolve(dir, name));
 const [spec, source] = await Promise.all(
   ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
@@ -39,7 +40,7 @@ const meshFor = (build, maxTriangles) => {
 };
 const { mesh, materials } = meshFor(buildMaster, 16000);
 const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
-const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
+const district = meshFor(buildDistrict, 4000);
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
 const sha256 = hashBytes(master);
 const gltf = JSON.parse(master.toString('utf8', 20, 20 + master.readUInt32LE(12)));
@@ -85,10 +86,37 @@ const outputs = [
     await read('source.json'),
   ],
 ];
+if (stage) {
+  const flat = new MeshBufferBuilder();
+  const monochrome = Object.fromEntries(
+    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((name) => [
+      name,
+      (_slot, _ref, ...args) => flat[name]('wall', 'palette:#ffffff', ...args),
+    ]),
+  );
+  buildSkyline(monochrome);
+  const palettes = [
+    [
+      'skyline',
+      flat.finalize(),
+      [{ name: 'source-skyline', roughness: 0.85, metallic: 0 }],
+      spec.assetId,
+    ],
+    ['district', district.mesh, district.materials, 'source-district'],
+  ];
+  for (const [level, mesh, mats, name] of palettes) {
+    const path = `models/stage-${level}.glb`;
+    const bytes = Buffer.from(encodeGlb(mesh, mats, name));
+    const old = await read(path).catch((error) => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+    outputs.push([path, bytes, old]);
+  }
+}
 for (const [name, bytes, old] of outputs) {
   if (check) assert(old?.equals(bytes), `${name} differs from the deterministic build`);
   else if (!old?.equals(bytes)) await writeIndex(resolve(dir, name), bytes);
 }
 console.log(
-  `${spec.id}: ${mesh.triangleCount} master, ${district} district, ${skyline} skyline triangles. ${sha256}`,
+  `${spec.id}: ${mesh.triangleCount} master, ${district.mesh.triangleCount} district, ${skyline} skyline triangles. ${sha256}`,
 );

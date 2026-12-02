@@ -1,7 +1,6 @@
 /** The Haupt Conservatory's double-domed Palm House and ten attached galleries. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { beam, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
-  box,
   profile,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
@@ -19,6 +18,9 @@ export const surfaces = {
   },
 };
 
+import {facade,fan,fbox,quad4,tri,wallFace} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import {entryGrades,foundation,houses} from './retained-plan.mjs';
+
 const tau = 2 * Math.PI;
 const ref = 'palette:#ffffff';
 const limestone = [0.69, 0.665, 0.62];
@@ -35,9 +37,9 @@ function dome(out, center, rings, sides, ribs) {
   function point(theta, layer, offset = 0) {
     const [y, radius] = rings[layer];
     return [
-      center[0] + (radius + offset) * Math.cos(theta),
+      center[0] + (radius + offset)*.955 * Math.cos(theta),
       y + offset * (layer > 4 ? 0.33 : 0),
-      center[1] + (radius + offset) * Math.sin(theta),
+      center[1] + (radius + offset)*.955 * Math.sin(theta),
     ];
   }
   const step = -tau / sides;
@@ -125,163 +127,123 @@ function palmHouse(out, tier) {
   );
 }
 
-function greenhouse(out, house, tier) {
-  const { center, span, width, eaves, rise, turn = false, hip = 0 } = house;
-  const half = span / 2;
-  const across = width / 2;
-  const detail = tier !== 'skyline';
-  const bays =
-    tier === 'master'
-      ? Math.max(5, Math.round(span / 2.1))
-      : detail
-        ? Math.max(3, Math.round(span / 3.5))
-        : 1;
-  const arc = tier === 'master' ? 12 : detail ? 6 : 4;
-  const world = (x, y, z) => [center[0] + (turn ? -z : x), y, center[1] + (turn ? x : z)];
-  const position = (u, a, raise = 0) => {
-    const lift = Math.sin(a);
-    return world(u * (half - hip * lift), eaves + rise * lift + raise, across * Math.cos(a));
-  };
-  const surface = (slot, points, color) =>
-    panel(
-      out,
-      slot,
-      points.map((point) => world(...point)),
-      color,
-    );
-  for (const side of [-1, 1]) {
-    const z = side * across;
-    const wall = (slot, lo, hi, y0, y1, faceZ, color) => {
-      const points = [
-        [lo, y0, faceZ],
-        [hi, y0, faceZ],
-        [hi, y1, faceZ],
-        [lo, y1, faceZ],
-      ];
-      surface(slot, side === -1 ? points.reverse() : points, color);
-    };
-    wall('stone', -half, half, 0, 0.87, z, limestone);
-    wall('glass', -half, half, 0.87, eaves, z, glaze);
-    const rail = side * (across + 0.05);
-    wall('frame', -half, half, eaves - 0.13, eaves + 0.08, rail, white);
-    if (detail) {
-      wall('frame', -half, half, 0.86, 0.96, rail, white);
-      wall('frame', -half, half, eaves - 1.02, eaves - 0.96, rail, white);
-      for (let bay = 0; bay <= bays; bay++) {
-        const x = -half + span * (bay / bays);
-        wall('frame', x - 0.055, x + 0.055, 0.9, eaves, rail, white);
+function lowerWalls(out,tier){
+  const stations=tier===0?foundation.filter((_,i)=>i%6===0):foundation;
+  for(const [i,a] of stations.entries()){
+    const b=stations[(i+1)%stations.length];
+    const P=([x,y,z],dy)=>[x,y+dy,z];
+    quad4(out,'stone',P(a,-.48),P(b,-.48),P(b,.63),P(a,.63),limestone);
+  }
+}
+function heightAt(part,[x,z]){
+  const {eaves,rise,extent:[wide,xx,zz],axis,center,roofType,roofCenter:[cx,cz]}=part;
+  const limit=v=>Math.max(0,1-v*v);
+  if(roofType==='dome'){
+    const rSquared=((x-cx)/xx)**2+((z-cz)/zz)**2;
+    return eaves+rise*Math.sqrt(Math.max(.055,1-rSquared));
+  }
+  const d=((axis==='x'?z:x)-center)/wide;
+  return eaves+rise*Math.sqrt(limit(d));
+}
+const glassTint=[[.483,.611,.601],[.478,.595,.591],[.495,.617,.608],[.465,.589,.580]];
+function mappedRoof(out,house,tier){
+  const opaque=house.roofType==='service';
+  for(const [i,triangle] of house.tiers[tier].entries()){
+    const ps=triangle.map(p=>[p[0],heightAt(house,p),p[1]]);
+    tri(out,opaque?'frame':'glass',...ps,opaque?[.592,.61,.58]:glassTint[Math.floor(i/[6,8,10,14][tier])%4]);
+  }
+  for(const ring of house.ring){
+    for(const [i,a] of ring.entries()){
+      const b=ring[(i+1)%ring.length];
+      if(Math.hypot(b[0]-a[0],b[1]-a[1])<.055)continue;
+      const highA=heightAt(house,a),highB=heightAt(house,b);
+      quad4(out,opaque?'stone':'glass',[a[0],-1.43,a[1]],[b[0],-1.43,b[1]],[b[0],highB,b[1]],[a[0],highA,a[1]],opaque?limestone:glaze);
+      if(tier===0||opaque)continue;
+      const F=wallFace(a,b);
+      if(tier===1&&F.length<1.8)continue;
+      const lowA=Math.max(.74,house.eaves-3.25),lowB=Math.max(.74,house.eaves-2.36);
+      quad4(out,'frame',F.P(0,lowA,.045),F.P(F.length,lowA,.045),F.P(F.length,lowA+.092,.045),F.P(0,lowA+.092,.045),white);
+      quad4(out,'frame',F.P(0,highA-.12,.055),F.P(F.length,highB-.12,.055),F.P(F.length,highB+.045,.055),F.P(0,highA+.045,.055),white);
+      const subdivisions=Math.max(1,Math.round(F.length/[100,4.4,2.66,1.93][tier]));
+      for(let j=0;j<subdivisions;j++){
+        const u=F.length*(j+.16)/subdivisions,w=.042;
+        const h=highA+(highB-highA)*u/F.length;
+        if(u+w>F.length)continue;
+        quad4(out,'frame',F.P(u-w,lowA,.055),F.P(u+w,lowA,.055),F.P(u+w,h,.055),F.P(u-w,h,.055),white);
+      }
+      if(tier>=2)
+        quad4(out,'frame',F.P(0,lowB,.051),F.P(F.length,lowB,.051),F.P(F.length,lowB+.069,.051),F.P(0,lowB+.069,.051),white);
+      if(tier===3){
+        const end=F.length;
+        const intervals=Math.max(1,Math.round(end/2.3));
+        for(let j=1;j<intervals;j++){
+          const u=j*end/intervals;
+          const eave=F.P(u,0,-.025);
+          const center=[house.roofCenter[0],house.roofCenter[1]];
+          const direction=house.axis==='x'?[0,center[1]-eave[2]]:[center[0]-eave[0],0];
+          if(Math.hypot(...direction)<2.4)continue;
+          const increment=[direction[0]*.22,direction[1]*.22];
+          const start=[eave[0],eave[2]],finish=[start[0]+increment[0],start[1]+increment[1]];
+          if(Math.hypot(...increment)<.69)continue;
+          beam(out,'frame',[start[0],heightAt(house,start)+.12,start[1]],[finish[0],heightAt(house,finish)+.12,finish[1]],.059,.052,white);
+        }
       }
     }
   }
-
-  for (let i = 0; i < arc; i++) {
-    const a = (Math.PI * i) / arc;
-    const b = (Math.PI * (i + 1)) / arc;
-    panel(
-      out,
-      'glass',
-      [position(-1, a), position(1, a), position(1, b), position(-1, b)],
-      tint(roofGlass, 0.94 + (i % 3) * 0.038),
-    );
-    for (const side of [-1, 1]) {
-      const pa = position(side, a);
-      const pb = position(side, b);
-      const base = ([x, , z]) => [x, 0, z];
-      const end = [base(pa), base(pb), pb, pa];
-      panel(out, 'glass', side === -1 ? end.reverse() : end, glaze);
-    }
-    if (!detail) continue;
-    for (let bay = 0; bay <= bays; bay++) {
-      const u = -1 + (2 * bay) / bays;
-      const w = 0.07 / half;
-      panel(
-        out,
-        'frame',
-        [
-          position(u - w, a, 0.065),
-          position(u + w, a, 0.065),
-          position(u + w, b, 0.065),
-          position(u - w, b, 0.065),
-        ],
-        white,
-      );
-    }
-  }
-  if (!detail) return;
-  for (const a of [Math.PI * 0.24, Math.PI * 0.5, Math.PI * 0.76]) {
-    panel(
-      out,
-      'frame',
-      [
-        position(-1, a - 0.009, 0.07),
-        position(1, a - 0.009, 0.07),
-        position(1, a + 0.009, 0.07),
-        position(-1, a + 0.009, 0.07),
-      ],
-      white,
-    );
-  }
 }
 
-function complex(out, tier) {
-  palmHouse(out, tier);
-  const count = tier === 'master' ? 24 : tier === 'district' ? 16 : 10;
-  const bones = [
-    [0, 7.8, 'stone'],
-    [1, 7.8, 'stone'],
-    [4.72, 7.8, 'glass'],
-    [4.95, 7.95, 'frame'],
-    [7.9, 6.1, 'glass'],
-    [8.68, 4.16, 'frame'],
-    [10.52, 3.53, 'glass'],
-    [11.34, 1.42, 'glass'],
-    [11.64, 0.6, 'frame'],
-  ];
-  for (const side of [-1, 1]) {
-    greenhouse(
-      out,
-      { center: [side * 32.2, 0], span: 36, width: 10.8, eaves: 4.85, rise: 3.08 },
-      tier,
-    );
-    greenhouse(
-      out,
-      { center: [side * 62.9, 0], span: 27.1, width: 20, eaves: 5.68, rise: 4.52, hip: 5.3 },
-      tier,
-    );
-    greenhouse(
-      out,
-      { center: [side * 66, -18.35], span: 25.6, width: 10.8, eaves: 4.7, rise: 3.1, turn: true },
-      tier,
-    );
-    dome(
-      out,
-      [side * 66, -36.2],
-      tier === 'skyline' ? bones.filter((_, i) => i !== 6 && i !== 7) : bones,
-      count,
-      tier !== 'skyline',
-    );
-    greenhouse(
-      out,
-      {
-        center: [side * 66, -49.2],
-        span: 14.48,
-        width: 10.3,
-        eaves: 4.56,
-        rise: 2.75,
-        turn: true,
-        hip: 1.85,
-      },
-      tier,
-    );
+function entry(out,tier){
+  const f=facade([0,14.67],[1,0]);
+  const threshold=entryGrades[0][1]+.155;
+  fbox(out,'glass',f,-2.73,2.73,threshold,3.68,-.31,.80,glaze);
+  fbox(out,'frame',f,-2.88,2.88,3.58,3.79,-.33,.88,white);
+  fbox(out,'frame',f,-2.88,-2.70,threshold,3.62,-.33,.88,white);
+  fbox(out,'frame',f,2.70,2.88,threshold,3.62,-.33,.88,white);
+  if(tier>=1){
+    for(const u of [-1.92,-.94,0,.94,1.92])fbox(out,'frame',f,u-.047,u+.047,threshold,3.61,.804,.862,white);
+    fbox(out,'frame',f,-2.74,2.74,2.56,2.65,.804,.866,white);
   }
-  box(out, 'stone', [-3.58, 0, 13.5], [3.58, 0.85, 17.83], limestone);
-  greenhouse(
-    out,
-    { center: [0, 16.6], span: 5, width: 6.75, eaves: 3.62, rise: 1.2, turn: true, hip: 0.85 },
-    tier,
-  );
+  if(tier>=2){
+    const radius=2.74,arcRise=1.04,spring=3.68,segments=tier===3?13:8;
+    const arc=Array.from({length:segments+1},(_,j)=>{
+      const a=j*Math.PI/segments;
+      return [radius*Math.cos(a),spring+arcRise*Math.sin(a)];
+    });
+    fan(out,'glass',arc.map(([u,y])=>f.P(u,y,.82)),glaze);
+    for(let i=0;i<segments;i++){
+      const [u,y]=arc[i],[v,h]=arc[i+1];
+      beam(out,'frame',f.P(u,y,.87),f.P(v,h,.87),.094,.084,white);
+    }
+    for(let i=1;i<=5;i++){
+      const u=-radius+2*radius*i/6;
+      const h=spring+arcRise*Math.sqrt(1-(u/radius)**2);
+      beam(out,'frame',f.P(u,spring,.87),f.P(u,h,.87),.068,.054,white);
+    }
+  }
+  const [,,toeZ]=entryGrades[2];
+  const toe=entryGrades[2][1]+.04;
+  const gap=toeZ-14.67;
+  quad4(out,'stone',f.P(-2.94,toe,gap),f.P(2.94,toe,gap),f.P(2.94,threshold,.54),f.P(-2.94,threshold,.54),limestone);
+  quad4(out,'stone',f.P(-2.94,toe-.18,gap),f.P(2.94,toe-.18,gap),f.P(2.94,toe,gap),f.P(-2.94,toe,gap),limestone);
 }
 
-export const buildMaster = (out) => complex(out, 'master');
-export const buildDistrict = (out) => complex(out, 'district');
-export const buildSkyline = (out) => complex(out, 'skyline');
+function complex(out,tier){
+  lowerWalls(out,tier);
+  palmHouse(out,['skyline','district','district','master'][tier]);
+  for(const house of houses){
+    mappedRoof(out,house,tier);
+    if(tier===0||house.roofType!=='dome')continue;
+    const floor=heightAt(house,house.roofCenter)-.63;
+    const subordinate=[
+      [floor,2.75,'glass'],[floor+.74,2.75,'glass'],[floor+.9,2.8,'frame'],
+      [floor+1.56,2.26,'glass'],[floor+2.21,1.14,'glass'],[floor+2.34,.25,'frame'],
+    ];
+    const profile=tier===1?subordinate.filter((_,i)=>i!==1&&i!==4):subordinate;
+    dome(out,house.roofCenter,profile,[0,8,12,16][tier],tier>=2);
+  }
+  entry(out,tier);
+}
+export const buildSkyline=out=>complex(out,0);
+export const buildDistrict=out=>complex(out,1);
+export const buildStreet=out=>complex(out,2);
+export const buildMaster=out=>complex(out,3);

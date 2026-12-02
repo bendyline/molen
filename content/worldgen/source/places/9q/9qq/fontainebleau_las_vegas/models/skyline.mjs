@@ -1,4 +1,4 @@
-// Skyline geometry sha256:ba02bcecd4431e219076bc7ecb420c277da627d8ce5565a7fcf9e3bea0e8f0a3
+// Skyline geometry sha256:237ffe48e26f34d03776d2bd53f9ab37e33cfbebf51ef8c071e68fb3d71c4612
 import { northModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-north-models.mjs';
 
 const model = northModels.find(({ id }) => id === 'fontainebleau_las_vegas');

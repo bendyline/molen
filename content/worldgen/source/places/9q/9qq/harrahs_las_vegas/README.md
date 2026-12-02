@@ -1,8 +1,8 @@
 # Harrah's Las Vegas
 
-- Offset Valley and Mountain guest-room slab towers
-- Pale cladding and violet end fins
-- Broad projecting arrival canopy
+- White concrete Carnaval hotel tower
+- Pale wall grid and horizontal guestroom bands
+- Irregular mapped eastern tower above the casino
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

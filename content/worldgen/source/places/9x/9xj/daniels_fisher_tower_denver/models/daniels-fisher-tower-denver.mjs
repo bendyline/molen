@@ -2,6 +2,7 @@ import { beam } from '../../../../../../../../packages/worldgen/scripts/authored
 import {
   abox,
   facade,
+  fbox,
   opening,
   quad4,
   rgb,
@@ -55,7 +56,7 @@ const pale = rgb('dad0b7'),
   dial = rgb('526c62');
 function make(out, detail) {
   const baseDepth = 11.2;
-  box(out, 'base', 0, 0, 11.8, baseDepth, 0, 1.14, pale);
+  box(out, 'base', 0, 0, 11.8, baseDepth, -0.12, 1.14, pale);
   box(out, 'stone', 0, 0, 10.8, 10.8, 1.14, 13.22, rgb('c4baa3'));
   box(out, 'stone', 0, 0, 9.7536, 9.7536, 13.22, 74.2, shaft);
   box(out, 'stone', 0, 0, 10.47, 10.47, 74.2, 75.23, pale);
@@ -64,6 +65,34 @@ function make(out, detail) {
   box(out, 'stone', 0, 0, 8.9, 8.9, 86.42, 89.25, pale);
   hip(out, 'roof', 0, 0, 10.37, 10.37, 89, 96.9, black);
   box(out, 'trim', 0, 0, 0.67, 0.67, 96.35, 99.1, black);
+  if (detail) {
+    // The restored public portal opens from the 16th Street Mall.
+    // Align the bronze lower doors with the existing arched transom.
+    const mallPortal = facade([-5.9, -1.24], [0, 1]);
+    const bronze = rgb('80684b');
+    const highlight = rgb('ad8d60');
+    fbox(out, 'trim', mallPortal, 0, 2.48, 0, 2.48, 0, 0.13, bronze);
+    fbox(out, 'trim', mallPortal, 0, 2.48, 2.31, 2.48, 0.13, 0.16, highlight);
+    for (const [left, right] of [
+      [0.1, 1.18],
+      [1.3, 2.38],
+    ]) {
+      fbox(out, 'glass', mallPortal, left, right, 0.27, 2.22, 0.13, 0.14, glass);
+      const center = (left + right) / 2;
+      fbox(
+        out,
+        'trim',
+        mallPortal,
+        center - 0.024,
+        center + 0.024,
+        0.26,
+        2.23,
+        0.14,
+        0.17,
+        highlight,
+      );
+    }
+  }
   const front = [
     facade([-4.8768, 4.8768], [1, 0]),
     facade([4.8768, -4.8768], [-1, 0]),

@@ -1,7 +1,16 @@
 # Geometry review
 
-Reviewed the Broad Street arch, opposite roof and brick elevation, entry close view and Spruce Street frontage. The long steel-and-glass vault and tall glazed arch remain identifiable in each of the four tiers. The brick flank reads as a continuous base. The street and closeup tiers keep individual glass panel colors, finer ribs and facade openings. The offline views show tinted surfaces. Browser review of alpha ordering and interior mass visibility is pending.
+The model's glazed vault matches the retained roof part at 99.98% outline overlap by intersection over union. A localized rear setback follows the mapped building corner and clears the Spruce Street sidewalk. The six new footing controls meet the retained surface. Both native views and both standalone material views were personally inspected.
 
-Master SHA-256 `4615248e7ea991e31aaddafeb278a853e8a299c80964dea342e533ee339680df`. Four imported tiers have 640, 3,932, 9,880 and 21,184 triangles. Local checks use the repeatability generator, CLI import and hash inspection, and the isolated scene validation and 30-tick simulation. The published height is above the sidewalk survey datum.
+The main body uses a simplified outline with 89.27% intersection over union. Broad Street entrance details and local grades are approximate at the standard medium-fi viewer scale.
 
-The named building map anchor and the Broad Street entrance sign the draft model +Z east-southeast. Retained City Hall Terrarium z14 4771/6205 covers the point and samples approximately 11.79 m, which is an offline ground estimate. Standard local vector fit, finished floor and facade-to-street contact require native review.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 664 |
+| district | 3956 |
+| street | 9904 |
+| closeup | 21208 |
+
+Source sha256:46ad6d88b117c400a0fa46894293f169e845f78f251018066cf640b10b8a0179. Runtime sha256:4983e0c4d2562b5fb0cea80ac50ecefb123cc0afba61fd4c8f97ea56653e479c.
+
+[Native geographic placement review](native-placement-review.json)

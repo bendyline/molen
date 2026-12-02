@@ -130,16 +130,17 @@ function mast(out, tier) {
   }
 }
 function plinth(out, tier) {
-  box(out, 'base', [-25.6, 0, -24.9], [27.9, 1.15, 22.7], ground);
-  box(out, 'glass', [-17.75, 1.15, -14.98], [17.84, 13.78, 20.7], glass);
-  box(out, 'roof', [-20.88, 13.76, -17.46], [20.51, 14.63, 22.14], gray);
-  box(out, 'glass', [-15.62, 1.19, 18.9], [17.44, 7.95, 24.17], tint(green, 0.91));
-  box(out, 'roof', [-18.71, 8.03, 20.73], [20.8, 8.48, 27.2], light);
+  // The sloping grade crosses the low podium. Keep every surface within the
+  // retained tower outline and let the independently mapped parkade stand apart.
+  box(out, 'base', [-19.55, -3.6, -19.55], [19.55, 0.25, 19.55], ground);
+  box(out, 'glass', [-17.75, 0.25, -16.65], [17.84, 13.78, 18.9], glass);
+  box(out, 'roof', [-19.35, 13.76, -18.83], [19.35, 14.63, 19.45], gray);
+  box(out, 'glass', [-15.2, 0.25, 17.5], [16.22, 8.18, 19.58], tint(green, 0.91));
+  box(out, 'roof', [-16.4, 8.13, 18.45], [17.2, 8.58, 19.92], light);
   if (tier === 0) return;
-  for (const x of [-15.1, -8.5, -1.8, 5.65, 12.65, 18.43]) {
-    box(out, 'trim', [x - 0.21, 1.13, 24.18], [x + 0.21, 8.06, 24.6], gray);
+  for (const x of [-14.5, -8.45, -1.95, 4.74, 11.1, 15.6]) {
+    box(out, 'trim', [x - 0.21, 0.25, 19.58], [x + 0.21, 8.15, 19.78], gray);
   }
-  box(out, 'base', [-25.1, 0, -28.13], [-16.2, 9.35, -15.1], ground);
 }
 function build(out, tier) {
   plinth(out, tier);

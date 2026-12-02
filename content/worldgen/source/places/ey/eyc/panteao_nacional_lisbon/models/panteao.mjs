@@ -64,39 +64,38 @@ function ring(out, slot, rows, n, color) {
     color,
   );
 }
-function arm(out, angle, detail) {
-  const n = detail === 2 ? 10 : 5;
-  for (let i = 0; i < n; i++) {
-    const x = -14.4 + (28.8 * i) / n,
-      x2 = -14.4 + (28.8 * (i + 1)) / n;
-    const z = 20.5 - 2.52 * (1 - (x / 14.4) * (x / 14.4));
-    const z2 = 20.5 - 2.52 * (1 - (x2 / 14.4) * (x2 / 14.4));
-    face(
-      out,
-      'stone',
-      [
-        [x, 1.82, z],
-        [x2, 1.82, z2],
-        [x2, 26.0, z2],
-        [x, 26.0, z],
-      ],
-      beige,
-      angle,
-    );
-    for (const y of [5.2, 19.5, 24.4]) {
-      face(
-        out,
-        'edges',
-        [
-          [x, y, z + 0.12],
-          [x2, y, z2 + 0.12],
-          [x2, y + 0.62, z2 + 0.12],
-          [x, y + 0.62, z + 0.12],
-        ],
-        light,
-        angle,
-      );
-    }
+// Rendered exterior at the center of the Campo approach is about 44.40 m.
+// Local Y zero meets that toe. Retaining masonry continues below the downhill side.
+const foundationBottom = -3.85;
+const floor = 1.82;
+const towerEdge = 23.4;
+const towerJoint = 12.14;
+const sideWall = [
+  [-12.2, 21.05], [-10.1, 19.25], [-7.6, 20.2], [-5.2, 21.9],
+  [-2.65, 22.98], [0, 23.31], [2.65, 22.98], [5.2, 21.9],
+  [7.6, 20.2], [10.1, 19.25], [12.2, 21.05],
+];
+const rearWall = [
+  [-12.2, 21.25], [-10.2, 19.52], [-8.8, 21.95], [-6.7, 24.62],
+  [-4.6, 25.77], [-2.35, 26.54], [0, 26.91], [2.35, 26.54],
+  [4.6, 25.77], [6.7, 24.62], [8.8, 21.95], [10.2, 19.52], [12.2, 21.25],
+];
+const frontWall = [
+  [-12.2, 22.07], [-10.45, 20.36], [-9.0, 21.28], [-7.5, 23.55],
+  [0, 24.18], [7.5, 23.55], [9.0, 21.28], [10.45, 20.36], [12.2, 22.07],
+];
+function arm(out, profile, angle, detail) {
+  for (let i = 1; i < profile.length; i++) {
+    const [x, z] = profile[i - 1];
+    const [nextX, nextZ] = profile[i];
+    const frontStrip = (slot, low, high, offset, color) =>
+      face(out, slot, [[x, low, z + offset], [nextX, low, nextZ + offset],
+        [nextX, high, nextZ + offset], [x, high, z + offset]], color, angle);
+    frontStrip('plinth', foundationBottom, floor, 0.035, paving);
+    frontStrip('stone', floor, 26, 0, beige);
+    face(out, 'stone', [[x, 26, z], [nextX, 26, nextZ],
+      [nextX, 26, 16.7], [x, 26, 16.7]], beige, angle);
+    if (detail) for (const y of [5.2, 19.5, 24.4]) frontStrip('edges', y, y + 0.62, 0.12, light);
   }
 }
 function portal(out, x, y, w, h, z, detail, angle, taper = 0) {
@@ -141,18 +140,24 @@ function portal(out, x, y, w, h, z, detail, angle, taper = 0) {
   }
 }
 function pantheon(out, detail) {
-  box(out, 'plinth', [-27.4, 0, -24.2], [27.4, 1.82, 26.25], paving);
-  box(out, 'stone', [-16.8, 1.8, -16.8], [16.8, 26.0, 16.8], beige);
-  for (let i = 0; i < 4; i++) arm(out, (i * Math.PI) / 2, detail);
+  box(out, 'stone', [-16.8, floor, -16.8], [16.8, 26.0, 16.8], beige);
+  arm(out, frontWall, 0, detail);
+  arm(out, sideWall, Math.PI / 2, detail);
+  arm(out, rearWall, Math.PI, detail);
+  arm(out, sideWall, (Math.PI * 3) / 2, detail);
   box(out, 'stone', [-21.2, 25.8, -21.2], [21.2, 26.34, 21.2], light);
   box(out, 'edges', [-21.38, 25.38, -21.38], [21.38, 26.14, 21.38], light);
-  for (const x of [-18.3, 18.3])
-    for (const z of [-18.3, 18.3]) {
-      box(out, 'stone', [x - 3.82, 1.8, z - 3.82], [x + 3.82, 25.98, z + 3.82], beige);
-      box(out, 'edges', [x - 4.02, 24.57, z - 4.02], [x + 4.02, 26.46, z + 4.02], light);
-      box(out, 'stone', [x - 3.56, 26.2, z - 3.56], [x + 3.56, 28.33, z + 3.56], beige);
-      box(out, 'edges', [x - 3.68, 28.1, z - 3.68], [x + 3.68, 28.61, z + 3.68], light);
+  for (const sideX of [-1, 1]) {
+    for (const sideZ of [-1, 1]) {
+      const [x0, x1] = sideX < 0 ? [-towerEdge, -towerJoint] : [towerJoint, towerEdge];
+      const [z0, z1] = sideZ < 0 ? [-22.9, -towerJoint] : [towerJoint, 23.61];
+      box(out, 'plinth', [x0, foundationBottom, z0], [x1, floor, z1], paving);
+      box(out, 'stone', [x0, floor, z0], [x1, 25.98, z1], beige);
+      box(out, 'edges', [x0 - 0.16, 24.57, z0 - 0.16], [x1 + 0.16, 26.46, z1 + 0.16], light);
+      box(out, 'stone', [x0 + 0.42, 26.2, z0 + 0.42], [x1 - 0.42, 28.33, z1 - 0.42], beige);
+      box(out, 'edges', [x0 + 0.32, 28.1, z0 + 0.32], [x1 - 0.32, 28.61, z1 - 0.32], light);
     }
+  }
   ring(
     out,
     'stone',
@@ -226,24 +231,23 @@ function pantheon(out, detail) {
         }
     }
   }
-  box(out, 'edges', [-11.4, 1.8, 17.8], [11.4, 12.67, 24.43], beige);
-  box(out, 'edges', [-12.06, 11.93, 23.9], [12.06, 12.7, 24.96], light);
-  const steps = detail === 2 ? 8 : 3;
+  // The portico and its stair occupy the central approach only. Native perimeter paths and
+  // the separate public stairs across the forecourt stay in the vector scene.
+  box(out, 'plinth', [-11.46, foundationBottom, 23.15], [11.46, floor, 28.76], paving);
+  box(out, 'edges', [-10.4, floor, 22.8], [10.4, 12.67, 26.1], beige);
+  box(out, 'edges', [-11.4, 11.93, 24.5], [11.4, 12.7, 28.2], light);
+  const steps = detail === 2 ? 8 : detail === 1 ? 5 : 3;
+  const stepDepth = 4.42 / steps;
   for (let i = 0; i < steps; i++) {
-    const z = 26.11 + (i * 4.73) / steps;
-    box(
-      out,
-      'plinth',
-      [-12.6, 0, z],
-      [12.6, (1.82 * (steps - i)) / steps, z + 4.73 / steps],
-      paving,
-    );
+    const z = 28.73 + i * stepDepth;
+    const rise = (floor * (steps - i - 1)) / steps;
+    box(out, 'plinth', [-11.58, foundationBottom, z], [11.58, 0.08 + rise, z + stepDepth], paving);
   }
   if (detail) {
-    for (const x of [-7.2, 0, 7.2])
-      portal(out, x, 1.83, x === 0 ? 4.2 : 2.9, x === 0 ? 8.7 : 6.9, 24.47, detail, 0);
-    for (const x of [-10.1, -3.78, 3.78, 10.1]) {
-      tube(out, 'edges', [x, 1.85, 24.56], [x, 11.94, 24.56], 0.36, light, detail === 2 ? 9 : 6);
+    for (const x of [-6.85, 0, 6.85])
+      portal(out, x, 1.83, x === 0 ? 4.2 : 2.9, x === 0 ? 8.7 : 6.9, 26.14, detail, 0);
+    for (const x of [-9.5, -3.55, 3.55, 9.5]) {
+      tube(out, 'edges', [x, 1.85, 27.24], [x, 11.94, 27.24], 0.4, light, detail === 2 ? 9 : 6);
     }
   }
 }

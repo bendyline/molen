@@ -12,13 +12,13 @@
   "visualBrief": "Four diminishing levels of timber and deep terracotta eaves. Carved entry bays, with no dome or minaret. Raised plinth and shaded street-facing porch.",
   "size": [
     24.100000381469727,
-    16.74999961256981,
+    19.149999618530273,
     26.04485034942627
   ],
   "actualBounds": {
     "min": [
       -12.050000190734863,
-      -0.3499999940395355,
+      -2.75,
       -12.394850730895996
     ],
     "max": [
@@ -29,7 +29,7 @@
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z follows the south-facing porch",
+    "front": "+Z faces the east public porch.",
     "origin": "Building center at assumed grade"
   },
   "sourceFacts": [
@@ -37,6 +37,11 @@
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "wall",
@@ -62,7 +67,9 @@
     "https://www.keralatourism.org/malabar/mishkal-mosque/79",
     "https://commons.wikimedia.org/wiki/File:Mishkal_mosque_calicut.jpg",
     "https://mapcarta.com/W362581916",
-    "https://whc.unesco.org/en/statesparties/IN"
+    "https://whc.unesco.org/en/statesparties/IN",
+    "https://link.springer.com/article/10.1186/s43238-026-00272-w",
+    "https://digitalarchiveproject.co/documentation/mishkal-mosque-kozhikode-kerala"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -70,11 +77,11 @@
       75.77612,
       11.24562
     ],
-    "heading": -0.09,
+    "heading": 1.557,
     "groundModelY": 0,
     "source": "https://mapcarta.com/W362581916",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named local building way and a dated approach photo agree. The Commons camera lies about 42 m south of the way center and anchors the provisional front direction. Native surrounding geometry, grade and signed placement still need review."
+    "note": "Architectural documentation records entry from the east and gives the historic main volume as approximately 30 by 20 m. The published south camera is a side view across the pond."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
@@ -141,6 +148,11 @@
         "graph": "wood_plain",
         "roughness": 0.83
       },
+      "masonry": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.89
+      },
       "trim": {
         "slot": "trim",
         "graph": "wood_plain",
@@ -171,6 +183,11 @@
             "slot": "wall",
             "graph": "wood_plain",
             "roughness": 0.83
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
           },
           "trim": {
             "slot": "trim",
@@ -204,6 +221,11 @@
             "graph": "wood_plain",
             "roughness": 0.83
           },
+          "masonry": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
           "trim": {
             "slot": "trim",
             "graph": "wood_plain",
@@ -229,10 +251,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3632,
-    "vertices": 7368,
-    "materials": 5,
-    "bytes": 312072,
-    "sha256": "sha256:587c66a9136f2233e5b678e4e806add93f23855bfa48b49d6aa081a2d2657d81"
+    "triangles": 3668,
+    "vertices": 7440,
+    "materials": 6,
+    "bytes": 315536,
+    "sha256": "sha256:c06100fc3588133253c83208af5ea7b0fd90f1b33e8081ae8de4b7a5ae5875f8"
   }
 }

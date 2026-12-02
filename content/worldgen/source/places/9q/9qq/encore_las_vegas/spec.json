@@ -9,22 +9,22 @@
     "longitude": -115.1647,
     "latitude": 36.129556
   },
-  "visualBrief": "Narrower, deeper-bowed bronze slab with a higher crown · Cream horizontal lines and the sloping high end · Lower cream resort wing with an arcade on the Strip side",
+  "visualBrief": "Narrower, deeper-bowed bronze slab with a higher crown · Cream horizontal lines and the sloping high end · Cream footing beneath the bronze glazing",
   "size": [
-    163.8000030517578,
-    192,
-    151.4000015258789
+    120.14021682739258,
+    194.4430000782013,
+    148.03805541992188
   ],
   "actualBounds": {
     "min": [
-      -81.9000015258789,
-      0,
-      -77.4000015258789
+      -48.83663558959961,
+      -2.443000078201294,
+      -71.75391387939453
     ],
     "max": [
-      81.9000015258789,
+      71.30358123779297,
       192,
-      74
+      76.28414154052734
     ]
   },
   "nativeAxes": {
@@ -35,11 +35,6 @@
   "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
   "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
@@ -65,7 +60,9 @@
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
     "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
     "https://www.dfinsolutions.com/sites/default/files/documents/2020-07/882700%20Wynn%20Resorts%20Limited.PDF#page=2",
-    "https://www.sec.gov/Archives/edgar/data/1174922/000119312524072696/d812056dars.pdf#page=1"
+    "https://www.sec.gov/Archives/edgar/data/1174922/000119312524072696/d812056dars.pdf#page=1",
+    "https://www.openstreetmap.org/way/27910891",
+    "https://www.openstreetmap.org/way/135291730"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -75,6 +72,9 @@
     ],
     "heading": -1.5707963267948966,
     "groundModelY": 0,
+    "mappedFootprint": "Retained W27910891 tower only. The larger W135291730 gaming levels, forecourt and service drives remain native.",
+    "terrainElevation": 631.84,
+    "terrainBasis": "Standard World Explorer grade from retained original effective zoom-13 elevation.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
   },
   "runtimeLodOverlay": {
@@ -86,20 +86,21 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The glazing rhythm and swept rooftop are medium-fi exterior approximations. The low casino and its distinct connected amenities remain native."
   ],
   "qaCameras": [
     {
       "name": "boulevard",
       "position": [
-        24.570000457763673,
+        29.254505348205566,
         3,
-        106
+        108.28414154052734
       ],
       "lookAt": [
-        0,
+        11.23347282409668,
         22,
-        -1.7000007629394531
+        2.2651138305664062
       ],
       "fov": 52
     }
@@ -108,10 +109,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3392,
-    "vertices": 6736,
-    "materials": 6,
-    "bytes": 286844,
-    "sha256": "sha256:9112687c10d3ecd0f7e9e234239427180158684c168708eccb58189819c0ba63"
+    "triangles": 2612,
+    "vertices": 5248,
+    "materials": 5,
+    "bytes": 223484,
+    "sha256": "sha256:ccd4ead9371f490bd808a70127461b426229add983f1d12faed4880983dc746a"
   }
 }

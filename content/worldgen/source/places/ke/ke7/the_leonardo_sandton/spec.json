@@ -12,8 +12,8 @@
   "visualBrief": "Tall rectangular glass-and-stone tower with a vertically framed lower shaft, pronounced upper setbacks and a glazed street podium.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
+    "front": "+X follows the Maude Street facade. +Z faces the public recessed lobby and Maude Street.",
+    "origin": "Native grade near the public lobby and the center of the mapped podium.",
     "note": "Local +Z faces the modeled Maude Street lobby. The exact building axis remains open."
   },
   "sourceFacts": {
@@ -30,10 +30,13 @@
     "https://static1.squarespace.com/static/5d5565a412cb0d0001034fbe/t/68ca9218725f441f6891ecda/1758106136913/Leonardo_digital.pdf#page=1",
     "https://wa-uploads.profitroom.com/theleonardo/17254377941164_Leonardo_artworks.pdf#page=1",
     "https://mapcarta.com/W851854196",
-    "https://whc.unesco.org/en/list/1676/maps/"
+    "https://whc.unesco.org/en/list/1676/maps/",
+    "https://www.openstreetmap.org/way/851854196",
+    "https://www.openstreetmap.org/way/851854197",
+    "https://www.openstreetmap.org/way/851854195"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       28.05554,
       -26.1042
@@ -41,7 +44,11 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/851854196",
     "sourceDocument": "site-reference.json",
-    "note": "The named 75 Maude Street tower way anchors the draft. Architect and operator images identify the recessed lobby and vertical structure. Exact street-facing rotation and terrain grade await native review."
+    "note": "The stepped tower and podium follow the two retained Leonardo building records. The recessed public-facing lobby looks toward Maude Street, while the adjacent complex and paths retain their viewer geometry.",
+    "heading": 0.429399763233967,
+    "elevationMeters": 1622.093301,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0d2c54838459d93cf7d43598aaa74a403b93826dfd474eab7501e5a8e1fb6288"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -91,8 +98,7 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The facade, glazing and stair proportions use medium-fi exterior detail. The model uses the 227.9 m architectural height listed by the Skyscraper Center. The operator and glazing supplier also report 234 m."
   ],
   "qaCameras": [
     {
@@ -142,20 +148,20 @@
     "optimize": false
   },
   "size": [
-    50.29999923706055,
-    227.89999389648438,
-    43.39999961853027
+    67.26049041748047,
+    228.60905891656876,
+    83.40194320678711
   ],
   "actualBounds": {
     "min": [
-      -25,
-      0,
-      -19.399999618530273
+      -33.61423110961914,
+      -0.7090650200843811,
+      -37.701942443847656
     ],
     "max": [
-      25.299999237060547,
+      33.64625930786133,
       227.89999389648438,
-      24
+      45.70000076293945
     ]
   },
   "sharedSurfaces": [
@@ -181,10 +187,10 @@
     }
   ],
   "mesh": {
-    "triangles": 9320,
-    "vertices": 18640,
+    "triangles": 10058,
+    "vertices": 20116,
     "materials": 5,
-    "bytes": 786088,
-    "sha256": "sha256:83d4546e61ca4deb0fb05a32f1300229de1f1d6cde034d9e9a6b34f189093f70"
+    "bytes": 848128,
+    "sha256": "sha256:ff74201c4ac9c616ab5356ab956ec47e8e99e302fab2edd63967ab50a761dcd4"
   }
 }

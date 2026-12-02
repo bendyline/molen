@@ -171,7 +171,7 @@ await emit('source.json', {
   kind: 'static-structure',
   title,
   files: {
-    definitions: ['spec.json', 'scene.json'],
+    definitions: ['spec.json', 'scene.json', 'models/site-controls.json'],
     models: [
       {
         path: modelPath,

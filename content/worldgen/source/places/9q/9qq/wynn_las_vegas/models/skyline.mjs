@@ -1,4 +1,4 @@
-// Skyline geometry sha256:f099315238e27c77d3e936cd972132146a56a512420530d206f25f281960949d
+// Skyline geometry sha256:fb8e21fc5cfc315aa75c240d9b02f0c8e8cbdbb27825c6b52c079fb366218c2d
 import { venueModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-venues-models.mjs';
 
 const model = venueModels.find(({ id }) => id === 'wynn_las_vegas');

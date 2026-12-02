@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.regional_science_centre_bhopal",
+  "kind": "static-structure",
+  "title": "Regional Science Centre, Bhopal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/exterior-fit.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.regional_science_centre_bhopal",
+        "output": "assets/places/ts/tsp/regional_science_centre_bhopal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d3dc0023b8fc89027dcb164a43eebe302ff8b8268a644504b6a2d6b6a4cc1b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

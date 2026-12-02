@@ -1,0 +1,236 @@
+{
+  "id": "museo_de_arte_costarricense_san_jose",
+  "assetId": "molen.worldgen.structure.museo_de_arte_costarricense_san_jose",
+  "title": "Museo de Arte Costarricense",
+  "category": "museum and former airport terminal",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.09901946783066,
+    "latitude": 9.93549463488175
+  },
+  "sourceFacts": {
+    "modelTopMeters": 17.82,
+    "baseMinMeters": -2.399,
+    "retainedHeightMeters": 8,
+    "museumOpened": 1978,
+    "terminalOpened": 1940
+  },
+  "visualBrief": "The former La Sabana terminal’s white neocolonial plaster, rounded ends, copper-red clay roofs, round arches, balconies, and restored airport tower.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the western park and sculpture garden, nearly normal to the long terminal façades.",
+    "origin": "Retained museum POI sampled against northern La Sabana terrain."
+  },
+  "geometrySource": "Original deterministic exterior fitted to the exact retained former airport terminal and its independent museum identity.",
+  "referencePages": [
+    "https://www.mac.go.cr/es/arte-arquitectura/historia-edificio",
+    "https://www.mac.go.cr/es/informacion-institucional/perfil-museo/resena-historica",
+    "https://www.mac.go.cr/es/visita/ubicacion-horarios",
+    "https://www.mac.go.cr/es/visita/como-llegar",
+    "https://sub.dgac.go.cr/acerca_/aviacion-en-costa-rica/",
+    "https://www.hyatt.com/hyatt-centric/sjoct-hyatt-centric-san-jose-escazu/gallery",
+    "https://www.openstreetmap.org/way/38934051",
+    "https://whc.unesco.org/en/statesparties/cr/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -84.09901946783066,
+      9.93549463488175
+    ],
+    "heading": -1.60727,
+    "elevation": 1145.0130939482576,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/38934051"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d1/d1u/museo_de_arte_costarricense_san_jose/models/la-sabana-terminal.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.25,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "whitewash": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "creamTrim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.13
+          },
+          "carvedOak": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84
+          },
+          "casement": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.53
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "whitewash": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "creamTrim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.13
+          },
+          "carvedOak": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84
+          },
+          "casement": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.53
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Medium-fi exterior of the former terminal. The separate sculpture artworks, La Sabana park paths and adjacent buildings retain their own scope.",
+    "Tower height of 17.82 m and positions of individual ornaments and courtyard thresholds are visual estimates. The native source height tag of 8 m informs the low two-storey terminal roof.",
+    "Site grades follow ordinary retained viewer terrain. They approximate the entrance apron and local wall foundations."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-and-tower",
+      "position": [
+        -22,
+        15,
+        74
+      ],
+      "lookAt": [
+        5,
+        7,
+        3
+      ],
+      "fov": 47
+    },
+    {
+      "name": "museums-east-side",
+      "position": [
+        53,
+        22,
+        -57
+      ],
+      "lookAt": [
+        10,
+        8,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    61.21430969238281,
+    20.21899962425232,
+    29.0310001373291
+  ],
+  "actualBounds": {
+    "min": [
+      -22.99823760986328,
+      -2.3989999294281006,
+      -10.940999984741211
+    ],
+    "max": [
+      38.21607208251953,
+      17.81999969482422,
+      18.09000015258789
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 13077,
+    "vertices": 26359,
+    "materials": 7,
+    "bytes": 1110048,
+    "sha256": "sha256:69c9d66550bcdcde8e3e1b79f91577b81609b60f034cc1601945a467027c3abe"
+  }
+}

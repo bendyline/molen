@@ -1,0 +1,239 @@
+{
+  "id": "national_ecumenical_centre_abuja",
+  "assetId": "molen.worldgen.structure.national_ecumenical_centre_abuja",
+  "title": "National Ecumenical Centre, Abuja",
+  "category": "church",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.494858,
+    "latitude": 9.051425
+  },
+  "visualBrief": "Modern pointed concrete church with a copper-colored folded roof, repeated flying buttresses, colored glass and a separate tall cross bell tower.",
+  "size": [
+    97.5099983215332,
+    58.40000009536743,
+    138.79000091552734
+  ],
+  "actualBounds": {
+    "min": [
+      -58.189998626708984,
+      -3.4000000953674316,
+      -59.75
+    ],
+    "max": [
+      39.31999969482422,
+      55,
+      79.04000091552734
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the long nave toward the northwest forecourt.",
+    "origin": "Approximate mean forecourt grade"
+  },
+  "sourceFacts": [
+    "The Christian Association of Nigeria identifies the National Christian Centre and National Ecumenical Centre as the same church.",
+    "Published architectural documentation describes pointed concrete arches, stained glass and copper roofing.",
+    "The retained map records the main envelope at 25 m and the separate cross-shaped bell tower at 55 m."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://christianassociationofnigeria.org/national-christian-centre/",
+    "https://commons.wikimedia.org/wiki/File:National_Christian_Centre.jpg",
+    "https://www.granthaalayahpublication.org/journals/granthaalayah/article/download/4626/4880/27237#page=10",
+    "https://bibliopen.org/p/bopen/9781478090106/pdf#page=93",
+    "https://www.openstreetmap.org/way/175587960",
+    "https://whc.unesco.org/en/statesparties/ng/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      7.494858,
+      9.051425
+    ],
+    "heading": -2.554,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/175587960",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Retained OSM main church and separate bell tower polygons set the geographic plan. The nearest National Christian Centre compound POI is not used as the building anchor."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior uses the exact retained site outline with simplified folded roof heights, stained glazing and bell tower detailing. Interior and inscriptions are outside scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "northwest-forecourt",
+      "position": [
+        -108,
+        42,
+        155
+      ],
+      "lookAt": [
+        -3,
+        15,
+        22
+      ],
+      "fov": 51
+    },
+    {
+      "name": "long-elevation",
+      "position": [
+        112,
+        31,
+        33
+      ],
+      "lookAt": [
+        1,
+        12,
+        13
+      ],
+      "fov": 52
+    },
+    {
+      "name": "roof-and-detached-tower",
+      "position": [
+        93,
+        100,
+        -142
+      ],
+      "lookAt": [
+        -7,
+        11,
+        18
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s1t/national_ecumenical_centre_abuja/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.9
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.8
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.64
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#587875",
+        "roughness": 0.5
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#587875",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#587875",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1664,
+    "vertices": 4100,
+    "materials": 5,
+    "bytes": 170816,
+    "sha256": "sha256:3820b6ae51cc1f790b08b518939110ce6ca8fa5dfd99551cfafd4873adbb53cc"
+  }
+}

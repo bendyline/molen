@@ -1,8 +1,8 @@
 # New York-New York Hotel & Casino
 
-- Stepped Empire State and ribbed Chrysler towers above a miniature skyline
-- Patinated Statue of Liberty and paired Brooklyn Bridge arches
-- Red roller coaster with its elevated Tropicana turn
+- Stepped pale Empire Tower with an octagonal mast
+- Tall vertical guestroom bays with inset dark glazing
+- Warm masonry, slim cornices and dark inset windows
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

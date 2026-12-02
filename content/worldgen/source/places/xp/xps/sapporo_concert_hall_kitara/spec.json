@@ -1,0 +1,246 @@
+{
+  "id": "sapporo_concert_hall_kitara",
+  "assetId": "molen.worldgen.structure.sapporo_concert_hall_kitara",
+  "title": "Sapporo Concert Hall Kitara",
+  "category": "concert hall",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 141.35228366,
+    "latitude": 43.04431732
+  },
+  "visualBrief": "Low sculpted concert-hall complex with a curved glazed park facade, pale stone piers, two distinct roof masses, and an open inner courtyard.",
+  "size": [
+    134.8017578125,
+    30.15000033378601,
+    95.17070770263672
+  ],
+  "actualBounds": {
+    "min": [
+      -80.69137573242188,
+      -2.549999952316284,
+      -31.39449691772461
+    ],
+    "max": [
+      54.110382080078125,
+      27.600000381469727,
+      63.77621078491211
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces outward toward the mapped forecourt approach",
+    "origin": "Named Kitara anchor at 33.05 m sea-level datum"
+  },
+  "sourceFacts": [
+    "Sapporo records an 8,383 m² building area, 20,746 m² gross floor area, and three above-ground levels. The retained two-piece building relation supplies an exterior outline and the central courtyard.",
+    "The 1997 hall was designed by Hokkaido Engineering Consultants with Nagata Acoustics. The main arena hall and smaller rectangular chamber hall are independently massed.",
+    "The main auditorium has a published 20 m stage clearance. The 27.6 m highest modeled roof and 16 m chamber mass are medium-fi exterior estimates."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.kitara-sapporo.or.jp/facility/entrance.html",
+    "https://www.kitara-sapporo.or.jp/rental/dl/use_guide_2507.pdf#page=16",
+    "https://www.city.sapporo.jp/shimin/bunka/gaiyo/documents/r4bunkagyousei3.pdf#page=8",
+    "https://www.nagata-i.com/wp-content/uploads/2019/06/Sapporo_NAGATA.pdf#page=2",
+    "https://www.iwatachizaki.jp/result/detail/51.html",
+    "https://www.zenkoubun.jp/search/hall_0010060.html",
+    "https://www.openstreetmap.org/relation/8385417",
+    "https://www.sapporo.travel/spot/facility/concert_hall_kitara/",
+    "https://whc.unesco.org/en/list/1632/maps/",
+    "https://whc.unesco.org/en/list/1193/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      141.35228366,
+      43.04431732
+    ],
+    "heading": 1.9343934605117326,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/8385417",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The glazed public frontage faces the retained park plaza. The common exact mask covers R8385417 and its duplicate shell. The modeled courtyard remains open."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior masses, masonry piers, glass, canopies and shallow vaulted roof are geometrical approximations. Interior fittings, landscape, and the separate artworks remain outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-approach",
+      "position": [
+        66,
+        48,
+        163
+      ],
+      "lookAt": [
+        0,
+        9,
+        11
+      ],
+      "fov": 50
+    },
+    {
+      "name": "public-foyer",
+      "position": [
+        -18,
+        13,
+        105
+      ],
+      "lookAt": [
+        0,
+        7,
+        38
+      ],
+      "fov": 48
+    },
+    {
+      "name": "park-and-courtyard",
+      "position": [
+        -48,
+        73,
+        -164
+      ],
+      "lookAt": [
+        0,
+        9,
+        20
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xp/xps/sapporo_concert_hall_kitara/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "apron": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.89
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "mullion": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#769b9f",
+        "name": "Blue-green park curtain wall",
+        "roughness": 0.68
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "apron": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#769b9f",
+            "name": "Blue-green park curtain wall",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "apron": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#769b9f",
+            "name": "Blue-green park curtain wall",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2360,
+    "vertices": 4912,
+    "materials": 5,
+    "bytes": 208436,
+    "sha256": "sha256:bae4d72dd7c56f0d517dfe1bcdecb91caf574e3043dc560281372d05da6206b3"
+  }
+}

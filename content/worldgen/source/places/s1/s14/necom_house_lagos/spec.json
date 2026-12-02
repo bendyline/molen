@@ -6,32 +6,32 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 3.3975961,
-    "latitude": 6.4462161
+    "longitude": 3.39759158,
+    "latitude": 6.446234066
   },
   "visualBrief": "Tall concrete slab with repetitive shadowed openings, pale service bands, a flat top and the slender telecommunications mast over Lagos Marina.",
   "size": [
-    54,
-    160.3000030517578,
-    56.079999923706055
+    41.13999938964844,
+    172.40000343322754,
+    73.80000305175781
   ],
   "actualBounds": {
     "min": [
-      -26,
-      0,
-      -36
+      -20.559999465942383,
+      -12.100000381469727,
+      -65.05000305175781
     ],
     "max": [
-      28,
+      20.579999923706055,
       160.3000030517578,
-      20.079999923706055
+      8.75
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
     "longitudinal": "+X along the main elevation",
-    "front": "+Z approximately southwest toward Old Marina Street and the harbor side",
-    "origin": "Ground at the provisional tower shaft center"
+    "front": "+Z follows the southwest Old Marina Street side",
+    "origin": "Main Old Marina-side lobby datum below the mapped tower shaft"
   },
   "sourceFacts": {
     "completedYear": 1979,
@@ -72,25 +72,27 @@
     "https://commons.wikimedia.org/wiki/File:NItel_or_Necom_House.jpg",
     "https://en.wikipedia.org/wiki/NECOM_House",
     "https://mapcarta.com/W10561268",
-    "https://whc.unesco.org/en/statesparties/ng/"
+    "https://whc.unesco.org/en/statesparties/ng/",
+    "https://www.openstreetmap.org/way/482032592",
+    "https://www.openstreetmap.org/way/482032593"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      3.3975961,
-      6.4462161
+      3.39759158,
+      6.446234066
     ],
-    "heading": -0.82,
+    "heading": -0.5820620793319712,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/NECOM_House",
-    "note": "Published tower point used as provisional shaft center. The named OSM way has two mapped levels and a center about 36 m away, so it is treated as adjacent low complex evidence. Marina-facing heading, full shaft geometry and ground contact remain pending."
+    "source": "https://www.openstreetmap.org/way/10561268",
+    "note": "The long side of the 160 m shaft W482032592 establishes the southwest Old Marina elevation. The named low podium W10561268 and crown equipment W482032593 are separately fitted in the same model. Retained adjacent buildings and circulation remain independent."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
     "The CTBUH 160.3 m height sets total model height. The flat roof height, podium and mast dimensions are estimated from reference views. Sources label the published height differently.",
     "Reconstruction includes the communications mast, concrete slab and adjacent low base, without the equipment interior, signage or nearby standalone infrastructure.",
-    "Standard-viewer terrain tile 15/16693/15796 is absent from the local cache. The exact footprint and height split await native review."
+    "Authentic effective zoom-13 elevation has substantial local grade change. The separate high lobby and lower L-shaped podium are approximated from the standard displayed terrain and retained building outlines."
   ],
   "qaCameras": [
     {
@@ -225,6 +227,50 @@
             "metallic": 0.18
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.59,
+            "metallic": 0.13
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6d8080",
+            "name": "shaded repetitive office windows",
+            "roughness": 0.34,
+            "metallic": 0.11
+          },
+          "mast": {
+            "slot": "trim",
+            "localRef": "palette:#a2705f",
+            "name": "weathered communications mast paint",
+            "roughness": 0.71,
+            "metallic": 0.18
+          }
+        }
       }
     }
   },
@@ -232,10 +278,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3716,
-    "vertices": 7384,
+    "triangles": 3832,
+    "vertices": 7616,
     "materials": 6,
-    "bytes": 313980,
-    "sha256": "sha256:f06ed3c78d40e0610aefab3c428599c6b88374429ec6069e13cd9add2e8f143a"
+    "bytes": 323776,
+    "sha256": "sha256:7dab9046a0e90fa5762fb885e80e16c53d96946d1df44021dfdbeb74dca21b4d"
   }
 }

@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ahmed_adnan_saygun_arts_center_izmir",
+  "kind": "static-structure",
+  "title": "Ahmed Adnan Saygun Arts Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/exterior-fit.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ahmed_adnan_saygun_arts_center_izmir",
+        "output": "assets/places/sw/swg/ahmed_adnan_saygun_arts_center_izmir/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dcfaca97559cd9ff9a9584a8ef053772f4f776f56a97a57035d1a22fe898ac10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

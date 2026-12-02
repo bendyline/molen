@@ -21,7 +21,7 @@ const tint = (rgb, n) => rgb.map((v) => v * n);
 const quadFace = (out, slot, p, c) => quad(out, slot, p, normalFor(...p.slice(0, 3)), c);
 
 function core(out, tier) {
-  box(out, 'ground', [-22, 0, -22], [22, 0.18, 22], mineral);
+  box(out, 'ground', [-22, -0.55, -22], [22, 0.18, 22], mineral);
   box(out, 'wall', [-18.25, 0.18, -17.8], [-12.15, 9, -8.7], tint(mineral, 0.89));
   box(out, 'wall', [12.3, 0.18, -17.65], [18.25, 9, -8.85], tint(mineral, 0.92));
   box(out, 'glass', [-14, 0.18, -18], [13, 7.5, -10.8], tint(dark, 0.74));

@@ -6,14 +6,14 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 47.5211572653,
-    "latitude": -18.9033103505
+    "longitude": 47.521157265300005,
+    "latitude": -18.903310350500004
   },
   "visualBrief": "Low rose-buff neoclassical railway frontage with a central clock gable. Regular arched openings and limestone trim under terra-cotta hip roofs.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the avenue, along the southeast normal of the measured station façade.",
-    "origin": "Provisional building-grade origin"
+    "origin": "Retained terrain at the avenue step."
   },
   "sourceFacts": {
     "openingYear": 1910,
@@ -34,8 +34,8 @@
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      47.5211572653,
-      -18.9033103505
+      47.521157265300005,
+      -18.903310350500004
     ],
     "heading": 0.718756305486945,
     "groundModelY": 0,
@@ -49,7 +49,14 @@
       "modelHeight": 0,
       "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
     },
-    "note": "W53260159 is tagged building=train_station and currently named for the Orange Digital Center tenant. Its eight ordered outline nodes resolve the train station shell and central entrance projection. The separate rail node N335803824 sits behind the building."
+    "note": "W53260159 is tagged building=train_station and currently named for the Orange Digital Center tenant. Its eight ordered outline nodes resolve the train station shell and central entrance projection. The separate rail node N335803824 sits behind the building.",
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "elevation": 1254.819,
+    "datum": "sea-level"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -60,6 +67,48 @@
       "district": {
         "export": "buildDistrict",
         "errorMeters": 2.5,
+        "surfaces": {
+          "body": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "tiles": {
+            "graph": "clay_fired",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "plinth": {
+            "graph": "stone_sandstone",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.69,
+            "metallic": 0.29
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.43,
+            "metallic": 0.14
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
         "surfaces": {
           "body": {
             "graph": "plaster_lime",
@@ -169,13 +218,13 @@
   },
   "size": [
     54.35999870300293,
-    15.489999771118164,
+    17.209999799728394,
     21.90999984741211
   ],
   "actualBounds": {
     "min": [
       -27.139999389648438,
-      0,
+      -1.7200000286102295,
       -10.65999984741211
     ],
     "max": [
@@ -215,7 +264,7 @@
     "triangles": 1374,
     "vertices": 3008,
     "materials": 6,
-    "bytes": 128460,
-    "sha256": "sha256:5e395a043c1d49e8c743d5f2fa1695e0463ab5558178a739ebc15cf915dcd650"
+    "bytes": 128476,
+    "sha256": "sha256:5b682f9cccf5c30f45f3fc0ddcfca7bb2e2b533c3742130e4a9fb884c9fc4b53"
   }
 }

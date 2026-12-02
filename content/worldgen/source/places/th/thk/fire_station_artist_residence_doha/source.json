@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fire_station_artist_residence_doha",
+  "kind": "static-structure",
+  "title": "Fire Station: Artist in Residence",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fire_station_artist_residence_doha",
+        "output": "assets/places/th/thk/fire_station_artist_residence_doha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40e9c9565491acefa68a579e0a533aa3b42fc34d2303a53129ee528132153170"
+      }
+    ],
+    "generators": [
+      {
+        "id": "plan",
+        "path": "models/retained-plan.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/fire-station-exterior.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

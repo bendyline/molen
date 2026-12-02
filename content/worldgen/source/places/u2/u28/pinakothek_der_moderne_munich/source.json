@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pinakothek_der_moderne_munich",
+  "kind": "static-structure",
+  "title": "Pinakothek der Moderne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pinakothek_der_moderne_munich",
+        "output": "assets/places/u2/u28/pinakothek_der_moderne_munich/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4fb7cd3d774218de9fcf04e0fb8d1f4023c0216ecb9712bbf15a868239d79d57"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

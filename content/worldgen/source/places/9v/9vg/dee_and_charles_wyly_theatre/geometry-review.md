@@ -1,16 +1,16 @@
 # Dee and Charles Wyly Theatre geometry review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The full and close views check the tall silver box, intermittent lengths of tubing and the recessed glazed lower floors.
+The corrected auditorium and annex follow their separate retained outlines. The modeled zigzag plaza opens a bounded section of terrain in front of the below-grade entrance, with turning pads and a side stair. The upper ramp and stair meet retained paving within 4–20 cm. All eight building foundation probes are embedded, and the independent arts venues and adjacent public routes remain visible.
 
-SAH records twelve stacked levels. Architectural engineering coursework identifies a 125 ft structural element. The model uses approximately that above-grade envelope, an inferred compact footprint and suspended-looking tube skin.
+The stair tread count, slope and retaining walls represent the public exterior at medium-fi scale. A few procedural grass tufts remain near one edge of the glazed lower façade.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 650 | 1000 | 1 |
-| district | 2302 | 4000 | 4 |
-| street | 6462 | 16000 | 4 |
-| closeup | 6462 | 64000 | 4 |
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 954 |
+| district | 3638 |
+| street | 7798 |
+| closeup | 7798 |
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:f7aa3a93525524f02b6b87600577bcafaf6567ac10355a61b7a07b8e5064b8be. Canonical runtime sha256:e815efaa08052a7ae880c91bca6652c5e717b262be51fa2c57bbdddbc431b450.
+Source sha256:86b2f4986bcf28b1b0270b43e431a4eda7145f10cb110c60c391793248b15fa5. Runtime sha256:55452b50ca8517d5aa4f6ea321dcd97c0c65c67d554bced05dcb39ec7aaa3897.
 
-The individually named Dallas Arts District building way is distinct from the Winspear Opera House northwest of the site. The public site plan places Wyly south of Flora, and a geotagged northwest view supplies the approximate signed model face. Actual sloping grade and entrances remain to review. Native placement remains a draft pending footprint, elevation, overlap and live clearance review. [Map feature](https://mapcarta.com/W361449421)
+[Native geographic placement review](native-placement-review.json)

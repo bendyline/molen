@@ -2,7 +2,7 @@
 
 - Emerald-glass hotel wings
 - Recessed and raised wing-end bars
-- Low resort base with rounded corner entry
+- Four-wing plan with chamfered wing ends and a thin green cornice
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

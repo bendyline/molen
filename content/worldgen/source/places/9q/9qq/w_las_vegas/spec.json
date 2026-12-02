@@ -9,22 +9,22 @@
     "longitude": -115.1773806,
     "latitude": 36.0929278
   },
-  "visualBrief": "Two shallow-V gold slabs · Stepped central crown · Recessed canopy and cream base",
+  "visualBrief": "L-shaped gold curtain-wall wings · Stepped central crown · Recessed canopy and cream base",
   "size": [
-    99.91947937011719,
-    148,
-    64.93329429626465
+    79.9000015258789,
+    148.89999997615814,
+    83.60000228881836
   ],
   "actualBounds": {
     "min": [
-      -50.01947784423828,
-      0,
-      -23.033292770385742
+      -21.200000762939453,
+      -0.8999999761581421,
+      -37.400001525878906
     ],
     "max": [
-      49.900001525878906,
+      58.70000076293945,
       148,
-      41.900001525878906
+      46.20000076293945
     ]
   },
   "nativeAxes": {
@@ -36,7 +36,7 @@
   "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stucco",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -49,12 +49,20 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
     "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
-    "https://www.skyscrapercenter.com/building/delano-las-vegas/4119"
+    "https://www.skyscrapercenter.com/building/delano-las-vegas/4119",
+    "https://www.openstreetmap.org/way/118347176",
+    "https://assets.contentstack.io/v3/assets/bltc6ce635bc4868eb2/blt4bf72b696d73d0fe/mandalay-bay-w-las-vegas-property-map.pdf",
+    "https://assets.contentstack.io/v3/assets/bltc6ce635bc4868eb2/blt277425f1e7cc596b/mgm-resorts-meetings-portfolio-overview.pdf#page=9"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -64,6 +72,9 @@
     ],
     "heading": 1.5707963267948966,
     "groundModelY": 0,
+    "mappedFootprint": "OpenStreetMap way 118347176, retained World Explorer z15 vector tiles.",
+    "terrainElevation": 659.35,
+    "terrainBasis": "Standard World Explorer Mapzen relief at the W Las Vegas site; effective source zoom 13.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
   },
   "runtimeLodOverlay": {
@@ -75,20 +86,21 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Exterior model fitted to the mapped W wing and podium. The entry canopy and rooftop setback dimensions are approximate."
   ],
   "qaCameras": [
     {
       "name": "boulevard",
       "position": [
-        14.92818374633789,
+        30.735000228881837,
         3,
-        73.9000015258789
+        78.20000076293945
       ],
       "lookAt": [
-        -0.0597381591796875,
+        18.75,
         22,
-        9.433354377746582
+        4.399999618530273
       ],
       "fov": 52
     }
@@ -97,10 +109,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1452,
-    "vertices": 2832,
-    "materials": 4,
-    "bytes": 122100,
-    "sha256": "sha256:d99f83a0ce72d0729e1f37cef9e1a252754b88c8dc5f6047e930e489129e6e24"
+    "triangles": 878,
+    "vertices": 1862,
+    "materials": 5,
+    "bytes": 80792,
+    "sha256": "sha256:55e28bf1a8ea3de0765ec3d4077d2ab0dd2b5be2bbe5224cf3f1f9c7a6622292"
   }
 }

@@ -1,5 +1,5 @@
 /** Paired light-well recesses within a silver loop raised from the retail podium. */
-import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { beam, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
   rgb,
@@ -7,7 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
-  silver: { slot: 'wall', graph: 'metal_stainless_beadblasted', roughness: 0.58, metallic: 0.24 },
+  silver: { slot: 'wall', graph: 'metal_painted', roughness: 0.64, metallic: 0.12 },
   trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.55, metallic: 0.18 },
   paving: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.91, metallic: 0 },
   roof: { slot: 'roof', graph: 'concrete_plain', roughness: 0.86, metallic: 0 },
@@ -99,6 +99,11 @@ const hotel = [
     inset: 7.6,
   },
 ];
+
+// Separate plan sections for the retail podium and the much shallower mapped tower.
+// Values are signed metres in the retained W244115004 and W536840064 model frame.
+const fitPodium = [[-92,-20.3],[87,-22.1],[86,0.8],[77.1,21.3],[44.9,22.2],[-18,31.6],[-76.6,31.6],[-84.5,24.1],[-85.9,8.8]];
+const fitTower = [[31,0.35],[88.4,2.8],[79.5,22.9],[52.2,22.3],[34.8,19.7]];
 
 const levels = {
   skyline: { sides: 16, storey: 20, tile: false },
@@ -304,12 +309,84 @@ function wellTerraces(out, options) {
   }
 }
 
+// Keep each authored sector's proportion between the two mapped facade lines.
+function planPosition([x, y, z], ring, original, targetRange) {
+  const [oldWest, oldEast, oldNorth, oldSouth] = original;
+  const [west, east] = targetRange;
+  const xRatio = (x - oldWest) / (oldEast - oldWest);
+  const plannedX = west + xRatio * (east - west);
+  const section = ring.flatMap(([a, b], i) => {
+    const [c, d] = ring[(i + 1) % ring.length];
+    if (plannedX < Math.min(a, c) || plannedX > Math.max(a, c) || a === c) return [];
+    return [b + ((plannedX - a) / (c - a)) * (d - b)];
+  });
+  const north = Math.min(...section);
+  const south = Math.max(...section);
+  const depth = (z - oldNorth) / (oldSouth - oldNorth);
+  return [plannedX, y, north + depth * (south - north)];
+}
+
+const retailPoint = (point) => planPosition(point, fitPodium, [-96, 93.5, -32, 37], [-91, 86.3]);
+const shaftPoint = (point) => planPosition(point, fitTower, [-3, 93.5, -33, 33], [31.4, 87.9]);
+
+function flaredPoint(point) {
+  const retail = retailPoint(point);
+  if (point[1] < 41) return retail;
+  const shaft = shaftPoint(point);
+  const progress = Math.min(1, (point[1] - 41) / 48);
+  return blend(retail, shaft, progress);
+}
+
+function fitted(out, transform) {
+  const face = (slot, ref, points, color) => {
+    out.addTriangle(slot, ref, points, normalFor(...points), undefined, color);
+  };
+  return {
+    addTriangle(slot, ref, points, _normal, _uv, color) {
+      face(slot, ref, points.map(transform), color);
+    },
+    addQuad(slot, ref, points, _normal, _uv, color) {
+      const [a, b, c, d] = points.map(transform);
+      face(slot, ref, [a, b, c], color);
+      face(slot, ref, [a, c, d], color);
+    },
+    addConvexPolygon(slot, ref, points, _normal, _uv, color) {
+      const vertices = points.map(transform);
+      for (let i = 1; i + 1 < vertices.length; i++) {
+        face(slot, ref, [vertices[0], vertices[i], vertices[i + 1]], color);
+      }
+    },
+  };
+}
+
+function foundation(out, options) {
+  for (let i = 0; i < options.sides; i++) {
+    const p = podiumPoint(podium[0], angular(i, options.sides));
+    const q = podiumPoint(podium[0], angular(i + 1, options.sides));
+    quad(out, 'paving', raised(p, -5.25), raised(q, -5.25), q, p, cement);
+  }
+}
+
+function bridgeLandings(out) {
+  // Only the short enclosed tips inside the podium. The two external paths remain mapped.
+  abox(out, 'paving', [-96.05, 7.5, -8.46], [-82.3, 7.92, -4.55], cement);
+  abox(out, 'glazing', [-96.05, 7.92, -8.46], [-82.3, 10.55, -4.55], shop[0]);
+  abox(out, 'silver', [-96.05, 10.55, -8.46], [-82.3, 10.92, -4.55], silver[1]);
+  abox(out, 'paving', [65.7, 7.5, 17.4], [71.0, 7.92, 22.84], cement);
+  abox(out, 'glazing', [65.7, 7.92, 17.4], [71.0, 10.72, 22.84], shop[1]);
+  abox(out, 'silver', [65.7, 10.72, 17.4], [71.0, 10.98, 22.84], silver[1]);
+}
+
 function build(out, tier) {
   const options = levels[tier];
-  mall(out, options);
-  tower(out, options);
-  loopFlare(out, options);
-  wellTerraces(out, options);
+  const retail = fitted(out, retailPoint);
+  const shaft = fitted(out, shaftPoint);
+  mall(retail, options);
+  foundation(retail, options);
+  tower(shaft, options);
+  loopFlare(fitted(out, flaredPoint), options);
+  wellTerraces(shaft, options);
+  bridgeLandings(out);
 }
 
 export const buildSkyline = (out) => build(out, 'skyline');

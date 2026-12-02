@@ -1,6 +1,7 @@
 /** Concentric layered stadium with a faceted spherical roof and circular glazed rooflight. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import siteReference from '../site-reference.json' with { type: 'json' };
+import { quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   base: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.89, metallic: 0 },
@@ -16,7 +17,9 @@ const silver = [0.722, 0.755, 0.735];
 const glass = [0.405, 0.556, 0.571];
 const dark = [0.292, 0.401, 0.413];
 const tint = (color, m) => color.map((v) => v * m);
-const polar = (r, y, a) => [r * Math.sin(a), y, r * Math.cos(a)];
+const { center, deck, gate, contactY } = siteReference.site;
+const polar = (r, y, a) => [center[0] + r * Math.sin(a), y, center[1] + r * Math.cos(a)];
+export const deckOutline = deck.outer.map(([x, , z]) => [x, z]);
 function face(out, slot, p, color) {
   quad(out, slot, p, normalFor(...p.slice(0, 3)), color);
 }
@@ -39,6 +42,7 @@ function band(out, n, lo, hi, slot, color) {
 function concourses(out, tier) {
   const n = tier === 'skyline' ? 24 : tier === 'district' ? 48 : 72;
   const rings = [
+    [103.8, contactY, 'base', wall],
     [103.8, 0, 'base', wall],
     [106.0, 5.08, 'base', wall],
     [115, 5.58, 'base', pale],
@@ -73,21 +77,6 @@ function concourses(out, tier) {
         [polar(r, lo, a), polar(r, lo, b), polar(r - 1.4, hi, b), polar(r - 1.4, hi, a)],
         pale,
       );
-    }
-  }
-  const steps = tier === 'skyline' ? 3 : tier === 'district' ? 7 : 14;
-  for (let i = 0; i < steps; i++) {
-    const z0 = 115 + (i * 15.7) / steps;
-    const z1 = 115 + ((i + 1) * 15.7) / steps;
-    const y = 6.02 * (1 - i / steps);
-    box(out, 'base', [-15.8, 0, z0], [15.8, y, z1], pale);
-  }
-  box(out, 'base', [-16.55, 5.31, 108.4], [16.55, 6.02, 115.03], pale);
-  if (tier === 'skyline') return;
-  for (const x of [-11.7, 11.7]) {
-    for (const z of [116.34, 119.44, 122.54]) {
-      const y = 6.02 * (1 - (z - 115) / 15.7);
-      box(out, 'metal', [x - 0.072, y - 0.25, z - 0.068], [x + 0.072, y + 1.1, z + 0.068], lines);
     }
   }
 }
@@ -149,8 +138,112 @@ function dome(out, tier) {
   }
 }
 
+function platform(out, tier) {
+  const low = tier === 'skyline';
+  const thickness = deck.girder;
+  const lower = ([x, y, z]) => [x, y - thickness, z];
+  const areas = low ? [deck.simple] : deck.slabs;
+  for (const { positions, triangles } of areas) {
+    for (const indices of triangles) {
+      const [a, b, c] = indices.map((i) => positions[i].map(Math.fround));
+      const sign = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);
+      if (Math.abs(sign) < 0.00002) continue;
+      const ring = sign > 0 ? [a, b, c] : [a, c, b];
+      out.addTriangle('base', 'palette:#ffffff', ring, normalFor(...ring), uv, pale);
+      if (!low) {
+        const floor = ring.slice().reverse().map(lower);
+        out.addTriangle('base', 'palette:#ffffff', floor, normalFor(...floor), uv, wall);
+      }
+    }
+  }
+  const list = low ? [deck.outer] : areas.map((area) => area.positions);
+  const edges = new Map();
+  for (const positions of list) {
+    const negative =
+      positions.reduce(
+        (sum, p, i) =>
+          sum +
+          p[0] * positions[(i + 1) % positions.length][2] -
+          p[2] * positions[(i + 1) % positions.length][0],
+        0,
+      ) < 0;
+    const ring = negative ? positions : positions.slice().reverse();
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i],
+        b = ring[(i + 1) % ring.length];
+      const key = [a[0] + '/' + a[2], b[0] + '/' + b[2]].sort().join(':');
+      if (edges.has(key)) edges.delete(key);
+      else edges.set(key, [a, b]);
+    }
+  }
+  for (const [a, b] of edges.values()) {
+    if (Math.hypot(a[0] - b[0], a[2] - b[2]) < 0.000025) continue;
+    face(out, 'base', [lower(a), lower(b), b, a], wall);
+  }
+  if (!low) {
+    for (const {
+      point: [x, z],
+      top,
+      foot,
+    } of deck.supports)
+      tube(out, 'base', [x, foot, z], [x, top, z], 0.76, pale, tier === 'district' ? 6 : 9);
+  }
+}
+function westGate(out, tier) {
+  const { angle, grade } = gate;
+  const sin = Math.sin(angle),
+    cos = Math.cos(angle);
+  const panel = (u, y, r) => [center[0] + r * sin + u * cos, y, center[1] + r * cos - u * sin];
+  const landing = [
+    panel(-5.5, grade, 108.5),
+    panel(5.5, grade, 108.5),
+    panel(5.5, grade, 113.34),
+    panel(-5.5, grade, 113.34),
+  ];
+  face(out, 'base', landing.slice().reverse(), pale);
+  const skirt = (p) => [p[0], p[1] - 0.55, p[2]];
+  face(out, 'base', [skirt(landing[3]), skirt(landing[2]), landing[2], landing[3]], wall);
+  face(
+    out,
+    'glass',
+    [
+      panel(-4.6, grade + 0.05, 108.86),
+      panel(4.6, grade + 0.05, 108.86),
+      panel(4.6, grade + 3.36, 108.93),
+      panel(-4.6, grade + 3.36, 108.93),
+    ],
+    dark,
+  );
+  if (tier !== 'skyline') {
+    for (const u of [-4.35, -2.17, 0, 2.17, 4.35])
+      face(
+        out,
+        'metal',
+        [
+          panel(u - 0.085, grade + 0.06, 109.0),
+          panel(u + 0.085, grade + 0.06, 109.0),
+          panel(u + 0.085, grade + 3.39, 109.0),
+          panel(u - 0.085, grade + 3.39, 109.0),
+        ],
+        silver,
+      );
+    face(
+      out,
+      'metal',
+      [
+        panel(-4.76, grade + 3.4, 109.05),
+        panel(4.76, grade + 3.4, 109.05),
+        panel(4.76, grade + 3.76, 109.09),
+        panel(-4.76, grade + 3.76, 109.09),
+      ],
+      glass,
+    );
+  }
+}
 function stadium(out, tier) {
   concourses(out, tier);
+  platform(out, tier);
+  westGate(out, tier);
   dome(out, tier);
 }
 export const buildMaster = (out) => stadium(out, 'master');

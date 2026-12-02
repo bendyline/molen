@@ -1,3 +1,9 @@
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import {
+  extrude,
+  quad4,
+  tri,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import {
   box,
   profile,
@@ -40,7 +46,7 @@ function section(out, side) {
 }
 
 function doric(out, x, z, roof, base, detail) {
-  const radius = 0.49;
+  const radius = 0.63;
   if (!detail) {
     box(out, 'trim', [x - radius, base, z - radius], [x + radius, roof, z + radius], pale);
     return;
@@ -59,110 +65,321 @@ function doric(out, x, z, roof, base, detail) {
   box(out, 'trim', [x - 0.63, roof - 0.43, z - 0.63], [x + 0.63, roof, z + 0.63], pale);
 }
 
-function portal(out, side, detail) {
+// Retained building and structural column centers in the aligned geographic frame.
+export const palaceOutline = [
+  [-45.1854, 19.5271],
+  [-58.9926, 19.3753],
+  [-59.0268, -19.7628],
+  [-44.8406, -19.7404],
+  [-44.7019, -18.0948],
+  [-21.3956, -18.0127],
+  [-21.5344, -19.6583],
+  [21.4033, -19.7205],
+  [21.4172, -17.8207],
+  [45.611, -17.6185],
+  [45.7265, -19.1392],
+  [59.0252, -19.237],
+  [58.9347, 20.1553],
+  [45.7608, 19.9988],
+  [45.7421, 17.4657],
+  [21.4236, 17.5177],
+  [21.3128, 19.6718],
+  [-21.8791, 19.6092],
+  [-21.8931, 17.7094],
+  [-45.1994, 17.6273],
+];
+const columnCenters = [
+  [-58.2591, 14.7697],
+  [-58.1855, 3.6211],
+  [-58.1785, 7.0349],
+  [-58.1674, -3.7615],
+  [-58.1575, -7.5253],
+  [-58.144, 18.5035],
+  [-58.1426, -15.1673],
+  [-58.1127, 11.0634],
+  [-58.0803, -0.1178],
+  [-58.0795, -11.4946],
+  [-58.0495, -18.9028],
+  [-54.3801, 18.4349],
+  [-54.2623, -18.921],
+  [-50.5805, 18.4069],
+  [-50.5651, -18.7906],
+  [-46.785, 18.5316],
+  [-46.7254, 16.7941],
+  [-46.6711, -18.9036],
+  [-43.095, 16.7252],
+  [-43.0066, -17.2206],
+  [-39.3595, 16.7574],
+  [-39.2291, -17.1639],
+  [-35.8088, 16.771],
+  [-35.7864, -17.147],
+  [-31.97, 16.7068],
+  [-31.9382, -17.1331],
+  [-28.3396, 16.8031],
+  [-28.2281, -17.0337],
+  [-24.6465, 16.7237],
+  [-24.4285, -17.0616],
+  [-20.7963, 18.6302],
+  [-20.7403, 16.5926],
+  [-20.5773, -16.9632],
+  [-20.4051, -18.7818],
+  [-17.2013, 18.4349],
+  [-17.1364, -18.6968],
+  [-13.3521, 18.3644],
+  [-13.2076, -18.7261],
+  [-9.5158, 18.371],
+  [-9.4747, -18.6492],
+  [-5.8321, 18.6258],
+  [-5.8068, -18.7252],
+  [-2.1276, 18.5774],
+  [-1.9584, -18.7255],
+  [1.5235, 18.4415],
+  [1.5452, -18.6035],
+  [5.2431, 18.6225],
+  [5.4155, -18.6742],
+  [9.1666, -18.7439],
+  [9.206, 18.7276],
+  [12.6423, 18.6378],
+  [12.7669, -18.6944],
+  [16.4419, 18.6099],
+  [16.5564, -18.5644],
+  [20.2707, 18.6345],
+  [20.362, 16.6935],
+  [20.4406, -18.5735],
+  [20.5208, -16.5053],
+  [24.0788, 16.6263],
+  [24.1175, -16.5373],
+  [27.834, 16.5478],
+  [27.8445, -16.4941],
+  [31.6441, -16.522],
+  [31.6761, 16.5558],
+  [35.3579, -16.7409],
+  [35.3793, 16.4385],
+  [39.1575, -16.7689],
+  [39.1688, 16.5852],
+  [42.6813, 16.6034],
+  [42.9195, -16.6707],
+  [46.2906, 16.5931],
+  [46.62, 19.0825],
+  [46.6921, -16.5063],
+  [46.8723, -18.3455],
+  [50.2713, 19.0428],
+  [50.3117, -18.3285],
+  [54.0925, -18.2719],
+  [54.1154, 19.0655],
+  [57.8635, 19.0655],
+  [57.9352, -18.1795],
+  [57.9983, 7.6422],
+  [58.0012, -14.9425],
+  [58.0099, 14.969],
+  [58.0292, -11.1428],
+  [58.0323, -3.529],
+  [58.0334, 11.2647],
+  [58.0773, 0.1069],
+  [58.0799, -7.3198],
+  [58.1633, 3.6932],
+];
+const foot = -4.65;
+const deck = 1.1;
+export const entrances = [
+  {
+    side: 0,
+    back: 19.45,
+    front: 22.0,
+    half: 16.4,
+    low: 0.46,
+    mid: -0.21,
+    high: -0.8,
+    landing: deck,
+  },
+  {
+    side: 1,
+    back: 58.82,
+    front: 62.1,
+    half: 13.0,
+    low: -2.23,
+    mid: -1.37,
+    high: -0.34,
+    landing: deck,
+  },
+  {
+    side: 2,
+    back: 19.45,
+    front: 22.1,
+    half: 16.4,
+    low: 0.205,
+    mid: 0.8,
+    high: 1.55,
+    landing: 2.05,
+  },
+  { side: 3, back: 58.8, front: 62.2, half: 13.0, low: 3.016, mid: 2.2, high: 1.1, landing: 3.45 },
+];
+
+function cap(out, slot, y, color, facingUp = true) {
+  const indices = earcut(palaceOutline.flat());
+  for (let i = 0; i < indices.length; i += 3) {
+    const [a, b, c] = indices.slice(i, i + 3).map((n) => palaceOutline[n]);
+    const up = (b[1] - a[1]) * (c[0] - a[0]) > (b[0] - a[0]) * (c[1] - a[1]);
+    const ring = up === facingUp ? [a, b, c] : [a, c, b];
+    const points = ring.map(([x, z]) => [x, y, z]);
+    tri(out, slot, ...points, color);
+  }
+}
+
+function platform(out, slot, low, high, color) {
+  extrude(out, slot, palaceOutline, low, high, color, { top: false });
+  cap(out, slot, low, color, false);
+  cap(out, slot, high, color);
+}
+
+function stairs(out, detail, entry) {
+  const { side, back, front, half, low, mid, high, landing } = entry;
   const shaped = section(out, side);
-  const z = side % 2 === 0 ? 26.85 : 43.18;
-  const half = side % 2 === 0 ? 13.1 : 10.1;
-  const front = z + 4.35;
-  box(shaped, 'base', [-half - 1, 0, z - 1.3], [half + 1, 1.04, front + 1.72], limestone);
-  box(shaped, 'trim', [-half - 0.8, 11.67, z - 0.38], [half + 0.8, 13.89, front + 0.38], pale);
-  box(shaped, 'paint', [-half - 0.95, 13.89, z - 0.57], [half + 0.95, 14.35, front + 0.54], silver);
-  const peak = [0, 19.08, front + 0.48];
-  const left = [-half - 0.84, 14.3, front + 0.48],
-    right = [half + 0.84, 14.3, front + 0.48];
-  shaped.addTriangle(
-    'wall',
-    'palette:#ffffff',
-    [left, right, peak],
-    [0, 0, 1],
-    [
-      [0, 0],
-      [1, 0],
-      [0.5, 1],
-    ],
-    ivory,
-  );
-  const slopeBack = peak.map((v, i) => (i === 2 ? z - 0.34 : v));
-  quad(
-    shaped,
-    'paint',
-    [left, peak, slopeBack, [-half - 0.84, 14.3, z - 0.34]],
-    [-0.28, 0.94, 0],
-    silver,
-  );
-  quad(
-    shaped,
-    'paint',
-    [peak, right, [half + 0.84, 14.3, z - 0.34], slopeBack],
-    [0.28, 0.94, 0],
-    silver,
-  );
-  const columns = side % 2 === 0 ? 8 : 6;
-  for (let i = 0; i < columns; i++)
-    doric(
-      shaped,
-      -half + 0.7 + ((2 * half - 1.4) * i) / (columns - 1),
-      front - 0.62,
-      11.68,
-      1.16,
-      detail,
-    );
-  for (let step = 0; step < 5; step += detail ? 1 : 3)
-    box(
+  const rows = detail > 1 ? 13 : detail ? 9 : 3;
+  const height = (toe, index) => toe + ((landing - toe) * index) / rows;
+  const profile = [
+    [-half, low],
+    [0, mid],
+    [half, high],
+  ];
+  for (let i = 0; i < rows; i++) {
+    const z0 = front - ((front - back) * i) / rows;
+    const z1 = front - ((front - back) * (i + 1)) / rows;
+    for (let j = 1; j < profile.length; j++) {
+      const [x0, toe0] = profile[j - 1];
+      const [x1, toe1] = profile[j];
+      const a = [x0, height(toe0, i), z0];
+      const b = [x1, height(toe1, i), z0];
+      const c = [x1, height(toe1, i), z1];
+      const d = [x0, height(toe0, i), z1];
+      quad4(shaped, 'base', a, b, c, d, limestone);
+      quad4(
+        shaped,
+        'base',
+        d,
+        c,
+        [x1, height(toe1, i + 1), z1],
+        [x0, height(toe0, i + 1), z1],
+        limestone,
+      );
+    }
+    quad4(
       shaped,
       'base',
-      [-half + 0.3 + step * 0.07, 0, front - 0.35],
-      [half - 0.3 - step * 0.07, 0.19 + step * 0.19, front + 3.1 - step * 0.44],
+      [-half, height(low, i), z0],
+      [-half, height(low, i), z1],
+      [-half, foot, z1],
+      [-half, foot, z0],
       limestone,
     );
+    quad4(
+      shaped,
+      'base',
+      [half, height(high, i), z1],
+      [half, height(high, i), z0],
+      [half, foot, z0],
+      [half, foot, z1],
+      limestone,
+    );
+  }
+  for (let j = 1; j < profile.length; j++) {
+    const [x0, y0] = profile[j - 1];
+    const [x1, y1] = profile[j];
+    quad4(
+      shaped,
+      'base',
+      [x0, foot, front],
+      [x1, foot, front],
+      [x1, y1, front],
+      [x0, y0, front],
+      limestone,
+    );
+  }
+  if (landing > deck) {
+    box(shaped, 'base', [-half, deck, back - 4.2], [half, landing, back], limestone);
+  }
+  const wall = side % 2 === 0 ? 13.48 : 54.38;
+  for (const offset of detail ? [-4.7, 0, 4.7] : [0]) {
+    box(
+      shaped,
+      'windows',
+      [offset - 1.05, landing, wall],
+      [offset + 1.05, 5.85, wall + 0.16],
+      dark,
+    );
+  }
+}
+
+function pediment(out, side) {
+  const shaped = section(out, side);
+  const z = side % 2 === 0 ? 19.54 : 58.7;
+  const back = z - 7.5;
+  const half = side % 2 === 0 ? 21.05 : 18.53;
+  const left = [-half, 9.05, z],
+    right = [half, 9.05, z],
+    peak = [0, 13.9, z];
+  box(shaped, 'trim', [-half, 8.67, back], [half, 9.07, z], pale);
+  tri(shaped, 'wall', left, right, peak, ivory);
+  tri(shaped, 'wall', [half, 9.05, back], [-half, 9.05, back], [0, 13.9, back], ivory);
+  quad4(shaped, 'paint', left, peak, [0, 13.9, back], [-half, 9.05, back], silver);
+  quad4(shaped, 'paint', peak, right, [half, 9.05, back], [0, 13.9, back], silver);
 }
 
 function arts(out, detail) {
-  box(out, 'base', [-44.8, 0, -27.9], [44.8, 1.1, 28], limestone);
-  box(out, 'wall', [-42.76, 1.1, -26.75], [42.76, 12.9, 26.75], ivory);
-  box(out, 'wall', [-17.6, 12.9, -21.05], [17.6, 16.54, 21.05], body);
-  box(out, 'trim', [-43.11, 12.69, -27.05], [43.11, 13.38, 27.06], pale);
-  box(out, 'paint', [-42.9, 13.37, -27.08], [42.9, 13.72, 27.08], silver);
+  platform(out, 'base', foot, deck, limestone);
+  box(out, 'wall', [-54.38, deck, -13.48], [54.38, 8.05, 13.48], ivory);
+  box(out, 'wall', [-56.15, deck, -15.75], [-43.4, 8.05, 15.75], ivory);
+  box(out, 'wall', [44.5, deck, -15.75], [56.1, 8.05, 15.75], ivory);
+  platform(out, 'trim', 7.95, 8.7, pale);
+  box(out, 'paint', [-55.5, 8.7, -13.2], [55.5, 10.7, 13.2], silver);
   profile(
     out,
     [
-      [16.38, 11.86, 11.86, 'trim', pale],
-      [17.1, 11.86, 11.86, 'trim', pale],
-      [21.36, 10.78, 10.78, 'wall', ivory],
-      [21.88, 10.82, 10.82, 'trim', pale],
+      [10.65, 11.52, 11.52, 'trim', pale],
+      [11.42, 11.52, 11.52, 'trim', pale],
+      [14.65, 9.51, 9.51, 'wall', ivory],
+      [15.1, 9.51, 9.51, 'trim', pale],
     ],
-    detail > 1 ? 40 : detail ? 24 : 12,
+    detail > 1 ? 36 : detail ? 20 : 12,
   );
-  const layers = [
-    [21.88, 10.73, 10.73, 'dome', silver],
-    [23.68, 10.48, 10.48, 'dome', silver],
-    [25.67, 9.32, 9.32, 'dome', silver],
-    [27.76, 7.15, 7.15, 'dome', silver],
-    [29.5, 4.26, 4.26, 'dome', silver],
-    [30.32, 1.28, 1.28, 'dome', silver],
-    [30.44, 0.54, 0.54, 'dome', silver],
-  ];
-  profile(out, layers, detail > 1 ? 36 : detail ? 24 : 12);
-  for (let side = 0; side < 4; side++) portal(out, side, detail);
+  profile(
+    out,
+    [
+      [15.1, 8.43, 8.43, 'dome', silver],
+      [16.27, 8.27, 8.27, 'dome', silver],
+      [17.72, 7.4, 7.4, 'dome', silver],
+      [18.94, 5.67, 5.67, 'dome', silver],
+      [19.66, 3.33, 3.33, 'dome', silver],
+      [20.03, 1.1, 1.1, 'dome', silver],
+    ],
+    detail > 1 ? 36 : detail ? 22 : 12,
+  );
+  box(out, 'trim', [-0.88, 19.98, -0.88], [0.88, 20.52, 0.88], frieze);
+  for (const entry of entrances) {
+    stairs(out, detail, entry);
+    pediment(out, entry.side);
+  }
+  for (let index = 0; index < columnCenters.length; index++) {
+    const [x, z] = columnCenters[index];
+    if (!detail && index % 6 !== 0) continue;
+    const columnDetail = detail > 1 ? 2 : 0;
+    const bottom =
+      x < -57 && Math.abs(z) < 13
+        ? entrances[3].landing
+        : z < -18 && Math.abs(x) < 16.4
+          ? entrances[2].landing
+          : deck;
+    doric(out, x, z, 8.1, bottom, columnDetail);
+  }
   if (detail) {
     for (const side of [0, 2]) {
       const actor = section(out, side);
-      for (let i = 0; i < 20; i++) {
-        const x = -41.5 + i * 4.37;
-        if (Math.abs(x) < 14.4) continue;
-        box(actor, 'windows', [x - 0.62, 3.34, 26.73], [x + 0.62, 8.56, 26.87], dark);
-        if (detail > 1) doric(actor, x + 1.86, 27.17, 12.3, 1.28, detail);
+      for (const x of [-52, -44.3, -36.6, -28.9, -21.2, 21.2, 28.9, 36.6, 44.3, 52]) {
+        const wall = Math.abs(x) > 44.5 ? 15.75 : 13.48;
+        box(actor, 'windows', [x - 0.76, 2.3, wall], [x + 0.76, 6.53, wall + 0.11], dark);
       }
     }
-    for (let j = 0; j < 12; j++) {
-      const a = (j * 2 * Math.PI) / 12,
-        b = a + 0.1;
-      const p = (t, y) => [11.14 * Math.cos(t), y, 11.14 * Math.sin(t)];
-      const q = [p(a, 18), p(b, 18), p(b, 20.84), p(a, 20.84)];
-      quad(out, 'windows', q, [Math.cos((a + b) / 2), 0, Math.sin((a + b) / 2)], dark);
-    }
   }
-  box(out, 'trim', [-1.17, 30.35, -1.17], [1.17, 31.04, 1.17], frieze);
 }
 
 export const buildSkyline = (out) => arts(out, 0);

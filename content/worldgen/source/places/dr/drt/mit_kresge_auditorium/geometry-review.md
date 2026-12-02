@@ -1,9 +1,16 @@
 # Kresge Auditorium geometry review
 
-The three-corner octant shell follows the 50 ft roof height and three bearing points published by MIT. The copper skin, glazed wall and pale concrete skirt are reviewed at each runtime scale. The plaza-facing shell segment and stepped entrance follow the published chapel relationship.
+The fitted copper shell and three supports align to the retained Kresge outline. The east doors meet the sloping concrete threshold. Both approaches and the independent chapel passed settled normal-grade review.
 
-The curved copper roof, three descending tips and glazing read from the master street and overhead views. The roof and supports survive as the street and district models simplify façade members. The skyline retains the roof silhouette and base.
+The entrance is representative exterior geometry. The standard viewer interpolates the retained parent terrain.
 
-The portable scene validated and reached tick 30 with hash `sha256:4fc00c79d056bc9a0498430d31384a057fc7c5521fa92287a026c237cf16cc5a`. The deterministic master and four runtime files passed independent byte and hash verification. The named shared surface bindings match the world material catalog.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 297 |
+| district | 2418 |
+| street | 5724 |
+| closeup | 5724 |
 
-The site is a draft. Acquire complete OSM W24494029 and current W16 building, chapel, pavement and elevation context. A mapped datum, glass frontage orientation and approach clearances need verification before activation.
+Source sha256:ddd17e3d89d9860409650f586592fcbbd50ac75d977b4ada45549d3619722248. Runtime sha256:e8cd3b8e58ad34eac61980b456edbbed6c12046089526d837634d11e1245d84e.
+
+[Native geographic placement review](native-placement-review.json)

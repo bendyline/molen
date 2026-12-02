@@ -1,9 +1,16 @@
 # Taipei Dome review
 
-Inspected four exterior views for the elongated titanium shape, the continuous glass concourse, and the low south entrance canopy and steps. The first render had a high-contrast shell pattern and no visible entrance structure. The updated geometry uses quieter alternating titanium courses and shows the covered threshold and doors from eye height.
+The graded plinth meets the retained site around the arena. The shortened south stairs meet the forecourt inside the mapped stadium shell. The name-specific mask keeps the adjacent structures and public routes.
 
-Skyline, district, street and closeup contain 518, 1,754, 7,930 and 16,336 triangles. All four passed the mesh validator and were rendered and inspected. The low tiers keep the asymmetric roof and glass ring. The higher tiers add finer shell seams and local concourse details. The CPU renderer displays fallback material colors. Host shading, neighboring assets and native terrain still need Earth review.
+Original z13 provider height samples are resampled to the z15 native renderer. This checks representative exterior grade and preserves the authentic z15 access geometry. Engineering grade, actual curb height and internal vehicle or MRT access geometry are outside the exterior model.
 
-The source generator reproduced SHA-256 `d189bca3c2b4da69e75bfee31fa98a5dd714bb7d9b89cbbf44711c695c5c7016`. Canonical import verified runtime master SHA-256 `7d1b55b4cad14d000bf7834c0c238800d85effd1f7dee5c94cc38b0510894db5` and preserved stainless-steel, painted-metal and concrete bindings. The isolated preview passed scene validation and 30 deterministic ticks with hash `923820ae81d565d487d500af1c11b0527de83e13a67b6b25f4ee8c11fa0c555b`.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 518 |
+| district | 1754 |
+| street | 7930 |
+| closeup | 16336 |
 
-The schema-checked draft uses the mapped main stadium and a signed east–west chord, with local +Z oriented toward the Zhongxiao underground public connection. Native grade, concourse street interfaces and the links to adjoining buildings remain draft. The local Terrarium tile z15/27448/14028 was unavailable.
+Source sha256:024b15d65310ce47625c3f8bf1bf6df992a0369edae62726cda73f9d081cba94. Runtime sha256:67f8d185ca9718398858ca84e39d09cc131561a22f78cbe7fee9d138e0bc59f0.
+
+[Native geographic placement review](native-placement-review.json)

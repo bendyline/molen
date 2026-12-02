@@ -15,7 +15,13 @@ import {
   hashBytes,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './casa-cultura-quintana.mjs';
+import {
+  buildDistrict,
+  buildMaster,
+  buildSkyline,
+  buildStreet,
+  surfaces,
+} from './casa-cultura-quintana.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath =
@@ -39,8 +45,11 @@ const meshFor = (build, maxTriangles) => {
   return { mesh, materials: authoring.materials(mesh.groups) };
 };
 const { mesh, materials } = meshFor(buildMaster, 16000);
-const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
-const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
+const authored = [
+  ['skyline', meshFor(buildSkyline, 1000)],
+  ['district', meshFor(buildDistrict, 4000)],
+  ['street', meshFor(buildStreet, 16000)],
+];
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
 const sha256 = hashBytes(master);
 const gltf = JSON.parse(master.toString('utf8', 20, 20 + master.readUInt32LE(12)));
@@ -68,7 +77,9 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
-spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+spec.runtimeLodOverlay.surfaces = surfaces;
+for (const detail of Object.values(spec.runtimeLodOverlay.authoredLevels))
+  detail.surfaces = surfaces;
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,
@@ -91,5 +102,5 @@ for (const [name, bytes, old] of outputs) {
   else if (!old?.equals(bytes)) await writeIndex(resolve(dir, name), bytes);
 }
 console.log(
-  `${spec.id}: ${mesh.triangleCount} master, ${district} district, ${skyline} skyline triangles. ${sha256}`,
+  `${spec.id}: ${mesh.triangleCount} master, ${authored.map(([name, level]) => `${level.mesh.triangleCount} ${name}`).join(', ')} triangles. ${sha256}`,
 );

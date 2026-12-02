@@ -1,6 +1,6 @@
 # The Vanderpump Hotel
 
-- Low dark corner hotel
+- Low hotel at the Flamingo and Strip corner
 - Banded guest-room balconies behind a broad cornice
 - Glazed restaurant volume below the set-back rooftop terrace
 

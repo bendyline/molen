@@ -1,7 +1,16 @@
 # Geometry review
 
-Reviewed the Logan Square front, opposite roof, stairs and side approach. The six portico columns, broad granite steps and triangular pediment read at all four tiers. The district tier restores the regular wing and portal openings. Street and closeup sharpen the column capitals, cornice blocks, window divisions and side-window rhythm. The sampled intent is the original public building. Later wings, inscription lettering, and rooftop assemblies are simplified.
+The six-column portico faces North 20th Street. The exact outline covers the connected museum wings and preserves the surrounding streets. The side entrance meets the retained step-free path and a short paved apron connects the retained rear driveway to the garage door.
 
-Master SHA-256 `9a0274383c5e684769f5a6ba3c206c64628d65f6c5d23d93e104bbad24d5e20d`. Four imported tiers have 726, 1,682, 5,250 and 6,462 triangles. Local checks passed the repeatability generator, CLI import and hash inspection, and the isolated scene validation and 30-tick simulation. The 31.65 m exterior roof estimate is derived from proportions and the published internal rotunda dimensions.
+The decorative stonework, stair proportions and wing roofs use representative exterior dimensions. The site uses retained Mapzen relief at its available source resolution.
 
-The 20th Street entrance and Logan Square sign the draft +Z east-southeast. The named building supplies the reference anchor, with exact grade and outline pending. The nearest retained z15 tile ends north of the center.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 922 |
+| district | 1728 |
+| street | 4676 |
+| closeup | 5636 |
+
+Source sha256:25a7283fd75e422862a3b816c9217c4d19f84ca7329aa2185ef5883d7e5cb556. Runtime sha256:a110ef1d4f12eff0dc73d3cc621843eab05d7f68388d7b2e0c3d545d6f0ecf1b.
+
+[Native geographic placement review](native-placement-review.json)

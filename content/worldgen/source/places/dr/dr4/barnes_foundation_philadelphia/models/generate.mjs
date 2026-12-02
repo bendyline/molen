@@ -37,6 +37,9 @@ const {
   limits,
   cameras,
   mapSource,
+  elevationMeters,
+  placementStatus = 'draft',
+  mapGeometryHash,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
@@ -74,7 +77,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(Math.abs(min[1] + 2.85) < 0.001);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -124,11 +127,13 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: placementStatus,
     anchor,
     heading,
     groundModelY: 0,
     source: mapSource,
+    elevationMeters,
+    ...(mapGeometryHash ? { mapGeometrySource: 'map-frame.json', mapGeometryHash } : {}),
     note: headingBasis,
   },
   runtimeLodOverlay: {
@@ -206,7 +211,12 @@ await json('source.json', {
   kind: 'static-structure',
   title,
   files: {
-    definitions: ['spec.json', 'scene.json', 'design-and-placement.json'],
+    definitions: [
+      'spec.json',
+      'scene.json',
+      'design-and-placement.json',
+      'models/site-controls.json',
+    ],
     models: [
       {
         path: master,

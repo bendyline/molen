@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.panteon_nacional_de_venezuela_caracas",
+  "kind": "static-structure",
+  "title": "Panteón Nacional de Venezuela",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.panteon_nacional_de_venezuela_caracas",
+        "output": "assets/places/d9/d9b/panteon_nacional_de_venezuela_caracas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:478fc3dbb86463bec6ade610014c6244affe5bb1e9d3e44768179e0a0606a0b4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/panteon-nacional.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

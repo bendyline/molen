@@ -12,6 +12,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import grade from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   granite: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.9, metallic: 0 },
@@ -35,10 +36,10 @@ const dark = rgb('4b5551');
 const wood = rgb('776252');
 const rose = ['68786d', '728275', '778174', '677171', '867c6b'].map(rgb);
 const detail = {
-  skyline: { windows: 3, roseSides: 16, stonework: false, stairs: 4 },
-  district: { windows: 5, roseSides: 24, stonework: false, stairs: 6 },
-  street: { windows: 8, roseSides: 36, stonework: true, stairs: 9 },
-  closeup: { windows: 10, roseSides: 48, stonework: true, stairs: 12 },
+  skyline: { windows: 3, roseSides: 16, stonework: false, stairs: 5 },
+  district: { windows: 5, roseSides: 24, stonework: false, stairs: 8 },
+  street: { windows: 8, roseSides: 36, stonework: true, stairs: 12 },
+  closeup: { windows: 10, roseSides: 48, stonework: true, stairs: 14 },
 };
 const front = facade([-15, 33.6], [1, 0]);
 
@@ -183,13 +184,49 @@ function frontispiece(out, options) {
     });
 }
 
-function build(out, options) {
+function foundation(out, options) {
   abox(out, 'paving', [-16.8, 0, -33.03], [16.9, 1.34, 35.45], sand);
-  for (let i = 0; i < options.stairs; i++) {
-    const y = 1.33 - (1.29 * i) / options.stairs;
-    const z = 35.4 + (4.65 * i) / options.stairs;
-    abox(out, 'step', [-15.8, 0, z], [15.8, y, z + 4.76 / options.stairs], stair);
+  const contour = options.roseSides === 16
+    ? grade.foundation.filter(([x, , z]) => (x === -16.8 || x === 16.9) && (z === -33.03 || z === 35.45))
+    : grade.foundation;
+  for (let i = 0; i < contour.length; i++) {
+    const a = contour[i], b = contour[(i + 1) % contour.length];
+    quad4(out, 'paving', a, [a[0], .05, a[2]], [b[0], .05, b[2]], b, sand);
   }
+}
+
+function entranceSteps(out, count) {
+  const toe = grade.lowestTread;
+  const end = toe[0][2];
+  const start = 35.4;
+  const station = (i) => start + ((end - start) * i) / count;
+  const rise = (i, point) => 1.33 + ((point[1] - 1.33) * i) / (count - 1);
+  for (let i = 0; i < count; i++) {
+    const near = station(i), far = station(i + 1);
+    for (const [side, a] of toe.slice(0, -1).entries()) {
+      const b = toe[side + 1];
+      const ya = rise(i, a), yb = rise(i, b);
+      const lowerA = i + 1 < count ? rise(i + 1, a) : grade.lowerLanding[side][1] - .5;
+      const lowerB = i + 1 < count ? rise(i + 1, b) : grade.lowerLanding[side + 1][1] - .5;
+      quad4(out, 'step', [a[0], ya, near], [a[0], ya, far], [b[0], yb, far], [b[0], yb, near], stair);
+      quad4(out, 'step', [a[0], lowerA, far], [b[0], lowerB, far], [b[0], yb, far], [a[0], ya, far], stair);
+    }
+    for (const index of [0, toe.length - 1]) {
+      const p = toe[index];
+      const y = rise(i, p);
+      const v = [[p[0], p[1] - .6, near], [p[0], p[1] - .6, far], [p[0], y, far], [p[0], y, near]];
+      quad4(out, 'paving', ...(index === 0 ? v : v.reverse()), sand);
+    }
+  }
+  for (let i = 0; i < toe.length - 1; i++) {
+    const a = toe[i], b = toe[i + 1], l = grade.lowerLanding[i], r = grade.lowerLanding[i + 1];
+    quad4(out, 'paving', [a[0], a[1] - .12, end], l, r, [b[0], b[1] - .12, end], sand);
+  }
+}
+
+function build(out, options) {
+  foundation(out, options);
+  entranceSteps(out, options.stairs);
   frontispiece(out, options);
   aisles(out, options);
   apse(out, options);

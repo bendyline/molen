@@ -1,8 +1,8 @@
 # Sahara Las Vegas
 
-- Three staggered hotel slabs
+- Tall rectangular Alexandria hotel slab
 - Pale walls with inset dark window bands
-- Wide low porte-cochère over the entrance
+- Low stepped rooftop enclosure
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

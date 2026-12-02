@@ -141,6 +141,72 @@ function cableRoof(out, sides, rings) {
   }
 }
 
+// The West Hall meets the plaza through the first-floor entrance. Keep the apron
+// narrow, inside the canopy projection, and fit its lower edge to the retained grade.
+const westApron = [
+  [-86.0, -0.42, -0.11],
+  [-82.0, 0.05, 0.39],
+  [-80.0, 0.22, 0.78],
+  [-77.0, 0.25, 0.88],
+  [-73.0, 0.58, 1.1],
+  [-69.2, 1.5, 1.5],
+  [-67.8, 1.5, 1.5],
+];
+
+function westEntry(out, detail) {
+  const paved = [0.5, 0.52, 0.53];
+  const halfWidth = 4.5;
+  for (let i = 1; i < westApron.length; i++) {
+    const [x0, low0, high0] = westApron[i - 1];
+    const [x1, low1, high1] = westApron[i];
+    const a = [x0, low0, -halfWidth];
+    const b = [x0, high0, halfWidth];
+    const c = [x1, high1, halfWidth];
+    const d = [x1, low1, -halfWidth];
+    panel(out, 'base', [a, b, c, d], paved);
+    panel(out, 'base', [a, d, [x1, -2.3, -halfWidth], [x0, -2.3, -halfWidth]], paved);
+    panel(out, 'base', [c, b, [x0, -2.3, halfWidth], [x1, -2.3, halfWidth]], paved);
+  }
+  const [toe, toeLow, toeHigh] = westApron[0];
+  panel(
+    out,
+    'base',
+    [
+      [toe, -2.3, -halfWidth],
+      [toe, -2.3, halfWidth],
+      [toe, toeHigh, halfWidth],
+      [toe, toeLow, -halfWidth],
+    ],
+    paved,
+  );
+  const entrance = [0.16, 0.26, 0.33];
+  panel(
+    out,
+    'glass',
+    [
+      [-69.25, 1.5, -4],
+      [-69.25, 1.5, 4],
+      [-70.2, 3.92, 4],
+      [-70.2, 3.92, -4],
+    ],
+    entrance,
+  );
+  if (!detail) return;
+  for (const z of [-4, -2, 0, 2, 4]) {
+    panel(
+      out,
+      'ribbon',
+      [
+        [-69.29, 1.5, z - 0.055],
+        [-69.29, 1.5, z + 0.055],
+        [-70.24, 3.92, z + 0.055],
+        [-70.24, 3.92, z - 0.055],
+      ],
+      skirt,
+    );
+  }
+}
+
 function venue(out, tier) {
   const master = tier === 'master';
   const district = tier === 'district';
@@ -150,12 +216,13 @@ function venue(out, tier) {
   profile(
     out,
     [
-      [0, 69, 107, 'base', concrete],
+      [-5.75, 69, 107, 'base', concrete],
       [0.5, 69, 107, 'base', concrete],
       [2.2, 67.3, 104.9, 'base', concrete],
     ],
     sides,
   );
+  westEntry(out, master || district);
 }
 
 export const buildMaster = (out) => venue(out, 'master');

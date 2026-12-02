@@ -120,7 +120,8 @@ function roofSurface(out, tier) {
 }
 
 function dockside(out, tier) {
-  box(out, 'stone', [-45.7, 0, -13.18], [48.3, 0.29, 13.82], base);
+  // Extend the concrete apron into the retained dockside grade.
+  box(out, 'stone', [-45.7, -1.45, -13.18], [48.3, 0.29, 13.82], base);
   box(out, 'stone', [-43.2, 0.29, -13.12], [42.3, 14.9, -6.2], concrete);
   box(out, 'roof', [-43.35, 14.87, -13.23], [42.4, 15.12, -6.05], base);
   for (const [left, right] of [

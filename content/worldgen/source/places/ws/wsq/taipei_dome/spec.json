@@ -21,24 +21,24 @@
   "actualBounds": {
     "min": [
       -108.04057312011719,
-      0,
+      -0.560699999332428,
       -79.23123931884766
     ],
     "max": [
       114.92083740234375,
       64,
-      84.28593444824219
+      82.5999984741211
     ]
   },
   "size": [
     222.96141052246094,
-    64,
-    163.51717376708984
+    64.56069999933243,
+    161.83123779296875
   ],
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the Zhongxiao East Road side of the dome",
-    "origin": "Ground datum at the geographic anchor"
+    "origin": "Representative terrain datum at the geographic anchor, with a fitted lower plinth"
   },
   "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
@@ -66,7 +66,8 @@
     "https://opentaipei.org/house/2025TaipeiDome",
     "https://www.farglorydome.com.tw/park-detail/map/",
     "https://www.openstreetmap.org/way/442195153",
-    "https://whc.unesco.org/en/list/"
+    "https://whc.unesco.org/en/list/",
+    "https://data.taipei/dataset/detail?id=42cd537d-6788-4bd9-99e8-8e7a9db4f6f5"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -77,7 +78,7 @@
     "heading": 0.10025690141397349,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/442195153",
-    "note": "OpenStreetMap way 442195153 establishes the stadium outline. The west/east endpoint chord from node 12078626837 to 12078626874 fixes local +X. Local +Z points toward Zhongxiao East Road at 174.26 degrees compass, independently signed by the underground public passage attached to mapped node 11372677901 on the southeast frontage."
+    "note": "The exact mapped stadium footprint and the south Zhongxiao East Road frontage constrain the signed plan. The lower plinth fits retained terrain."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -206,9 +207,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The city records a 64 m building above grade. The model uses the roughly 225 m mapped stadium outline chord for its length and original freeform roof panels. Exact roof offsets and edge conditions are estimates.",
-    "The model represents the visible standalone stadium, including the entrance apron. The surrounding independently mapped retail, hotel and office buildings and playing field are outside the recipe.",
-    "Horizontal fit follows the public stadium outline. Entrance grade, podium overlaps and underground connections need native Earth review."
+    "Exterior only. Main shell, canopy and concourse represent the completed building at medium-fi scale.",
+    "The lower skirt and front stair give representative terrain contact. Interior access, vehicle ramps and detailed curb levels are outside the model."
   ],
   "qaCameras": [
     {
@@ -275,7 +275,7 @@
     "triangles": 16336,
     "vertices": 37572,
     "materials": 4,
-    "bytes": 1551440,
-    "sha256": "sha256:d189bca3c2b4da69e75bfee31fa98a5dd714bb7d9b89cbbf44711c695c5c7016"
+    "bytes": 1551456,
+    "sha256": "sha256:024b15d65310ce47625c3f8bf1bf6df992a0369edae62726cda73f9d081cba94"
   }
 }

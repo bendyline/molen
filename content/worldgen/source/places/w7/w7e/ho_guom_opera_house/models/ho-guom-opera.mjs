@@ -4,6 +4,8 @@ import {
   normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outline, stair } from './plan.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -22,6 +24,48 @@ const copper = [0.54, 0.369, 0.252],
   bronze = [0.413, 0.324, 0.225];
 const tint = (rgb, v) => rgb.map((x) => x * v);
 const face = (out, slot, v, c) => quad(out, slot, v, normalFor(...v.slice(0, 3)), c);
+
+function prism(out, slot, plan, lo, hi, color) {
+  for (const [i, a] of plan.entries()) {
+    const b = plan[(i + 1) % plan.length];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const normal = [(b[1] - a[1]) / length, 0, (a[0] - b[0]) / length];
+    quad(
+      out,
+      slot,
+      [
+        [a[0], lo, a[1]],
+        [b[0], lo, b[1]],
+        [b[0], hi, b[1]],
+        [a[0], hi, a[1]],
+      ],
+      normal,
+      color,
+    );
+  }
+  const indices = earcut(plan.flat());
+  for (const [y, sign] of [
+    [lo, -1],
+    [hi, 1],
+  ]) {
+    for (let i = 0; i < indices.length; i += 3) {
+      const points = indices.slice(i, i + 3).map((index) => [plan[index][0], y, plan[index][1]]);
+      const winding = sign * normalFor(...points)[1] > 0 ? points : points.toReversed();
+      out.addTriangle(
+        slot,
+        'palette:#ffffff',
+        winding,
+        [0, sign, 0],
+        [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+        ],
+        color,
+      );
+    }
+  }
+}
 
 function facade(out, coord, tier) {
   const [x0, z0, x1, z1] = coord;
@@ -66,11 +110,24 @@ function facade(out, coord, tier) {
 
 function colonnade(out, tier) {
   const positions = [];
-  for (let i = 0; i < 15; i++) positions.push([-29.1 + (58.2 * i) / 14, 33]);
-  for (let i = 0; i < 11; i++) positions.push([-29.1 + (58.2 * i) / 10, -34]);
+  const front = 46.1;
+  const rear = -46.5;
+  const frontSide = [-21.4, 21.4];
+  const rearSide = [-17.75, 16.12];
+  for (let i = 0; i < 15; i++)
+    positions.push([frontSide[0] + ((frontSide[1] - frontSide[0]) * i) / 14, front]);
+  for (let i = 0; i < 11; i++)
+    positions.push([rearSide[0] + ((rearSide[1] - rearSide[0]) * i) / 10, rear]);
   for (let i = 1; i <= 13; i++) {
-    const z = -34 + (67 * i) / 14;
-    positions.push([-29.1, z], [29.1, z]);
+    const z = rear + ((front - rear) * i) / 14;
+    const cross = outline
+      .flatMap(([x0, z0], j) => {
+        const [x1, z1] = outline[(j + 1) % outline.length];
+        if (z0 > z === z1 > z) return [];
+        return [x0 + ((x1 - x0) * (z - z0)) / (z1 - z0)];
+      })
+      .sort((a, b) => a - b);
+    positions.push([cross[0] + 2.7, z], [cross.at(-1) - 2.7, z]);
   }
   const n = tier === 'master' ? 12 : tier === 'district' ? 7 : 5;
   for (const [i, [x, z]] of positions.entries()) {
@@ -96,77 +153,126 @@ function colonnade(out, tier) {
       tint(top, 0.95),
     );
   }
-  box(out, 'stone', [-32, 18.84, -36.6], [32, 20.37, 35.9], top);
-  box(out, 'copper', [-32.64, 20.35, -37.1], [32.64, 20.88, 36.55], rim);
+  prism(out, 'stone', outline, 18.84, 20.37, top);
+  prism(out, 'copper', outline, 20.33, 20.85, rim);
 }
 
 function roof(out, tier) {
   const n = tier === 'master' ? 24 : tier === 'district' ? 15 : 8;
-  const profile = (x, z) =>
-    19.95 +
-    9.25 * Math.sqrt(Math.max(0, 1 - (x / 32.36) * (x / 32.36))) +
-    1.78 * (1 - (z / 34.5) * (z / 34.5));
-  for (let i = 0; i < n; i++) {
-    const x = -32.36 + (64.72 * i) / n,
-      b = -32.36 + (64.72 * (i + 1)) / n;
-    for (const [z0, z1] of [
-      [-34.5, -17.4],
-      [-17.4, 0],
-      [0, 17.4],
-      [17.4, 34.5],
-    ]) {
-      const p = [x, profile(x, z1), z1],
-        q = [b, profile(b, z1), z1],
-        r = [b, profile(b, z0), z0],
-        s = [x, profile(x, z0), z0];
-      face(out, 'copper', [p, q, r, s], tint(copper, 0.83 + (i % 8) * 0.035));
-    }
-    const a = [x, 20.57, 34.48],
-      c = [b, 20.57, 34.48];
-    if (profile(x, 34.5) > 20.6 && profile(b, 34.5) > 20.6) {
-      face(
-        out,
-        'stone',
-        [a, c, [b, profile(b, 34.5), 34.5], [x, profile(x, 34.5), 34.5]],
-        tint(top, 0.94),
-      );
-      face(
-        out,
-        'stone',
-        [
-          [b, 20.57, -34.49],
-          [x, 20.57, -34.49],
-          [x, profile(x, -34.5), -34.5],
-          [b, profile(b, -34.5), -34.5],
-        ],
-        stone,
-      );
+  const segments = [
+    [-47.7, -26.2, 17.1],
+    [-26.2, -9.19, 16.85],
+    [-9.14, 13.5, 23.55],
+    [13.5, 32.8, 23.55],
+    [32.8, 48.9, 23.55],
+  ];
+  const arch = (u, z) =>
+    20.45 + 8.73 * Math.sqrt(Math.max(0, 1 - u * u)) + 1.42 * (1 - (z / 48.9) * (z / 48.9));
+  for (const [z0, z1, half] of segments) {
+    for (let i = 0; i < n; i++) {
+      const u = -1 + (2 * i) / n,
+        v = -1 + (2 * (i + 1)) / n;
+      const topFace = [
+        [u * half, arch(u, z1), z1],
+        [v * half, arch(v, z1), z1],
+        [v * half, arch(v, z0), z0],
+        [u * half, arch(u, z0), z0],
+      ];
+      face(out, 'copper', topFace, tint(copper, 0.84 + (i % 8) * 0.035));
+      if (z1 === 48.9 && i > 0 && i < n - 1)
+        face(
+          out,
+          'stone',
+          [[u * half, 20.83, z1], [v * half, 20.83, z1], topFace[1], topFace[0]],
+          tint(top, 0.94),
+        );
+      if ((z0 === -47.7 || z0 === -9.14) && i > 0 && i < n - 1) {
+        face(
+          out,
+          'stone',
+          [[v * half, 20.83, z0], [u * half, 20.83, z0], topFace[3], topFace[2]],
+          stone,
+        );
+      }
     }
   }
-  box(out, 'copper', [-15.2, 29.8, -22.4], [18.77, 32.56, -4.2], tint(copper, 0.86));
-  box(out, 'trim', [-16, 31.9, -22.9], [19.42, 32.61, -3.4], rim);
+  box(out, 'copper', [-11.2, 29.8, -19.2], [13.62, 32.56, -3.1], tint(copper, 0.86));
+  box(out, 'trim', [-12, 31.9, -19.6], [14.4, 32.61, -2.5], rim);
 }
 
 function arrival(out, tier) {
-  box(out, 'base', [-32.84, 0, -37.38], [32.84, 0.56, 36.61], base);
-  box(out, 'stone', [-28.2, 0.56, -31.9], [28.2, 18.84, 19.15], tint(stone, 0.94));
-  facade(out, [-26.2, 18.91, 26.2, 28.3], tier);
-  const steps = tier === 'master' ? 9 : tier === 'district' ? 7 : 4;
-  for (let i = 0; i < steps; i++) {
-    const z = 32.36 + (7.55 * i) / steps;
-    box(
-      out,
-      'base',
-      [-26.58, 0, z],
-      [26.58, 0.78 * (1 - i / steps), z + 7.66 / steps],
-      tint(base, 0.92 + (i % 3) * 0.035),
-    );
+  const rear = [...outline.slice(0, 3), [24.45, 28.4], [-24.42, 28.4], ...outline.slice(5)];
+  const [left, right] = [stair.xs[0], stair.xs.at(-1)];
+  const notch = [
+    ...outline.slice(0, 4),
+    [right, 49.45],
+    [right, stair.deckZ],
+    [left, stair.deckZ],
+    [left, 49.45],
+    ...outline.slice(4),
+  ];
+  prism(out, 'base', outline, -2.15, -1.18, base);
+  prism(out, 'base', notch, -1.18, 0.6, base);
+  prism(out, 'stone', rear, 0.6, 18.84, tint(stone, 0.94));
+  facade(out, [-20.6, 22.6, 20.6, 41.42], tier);
+  const risers = tier === 'master' ? 8 : tier === 'district' ? 6 : 4;
+  const { xs, deckZ, edgeZ, deck, toes } = stair;
+  for (let row = 0; row < risers; row++) {
+    const s0 = row / risers,
+      s1 = (row + 1) / risers;
+    const z0 = deckZ + (edgeZ - deckZ) * s0,
+      z1 = deckZ + (edgeZ - deckZ) * s1;
+    for (let i = 0; i < xs.length - 1; i++) {
+      const left = xs[i],
+        right = xs[i + 1];
+      const t = row / (risers - 1),
+        yL = deck + (toes[i] - deck) * t,
+        yR = deck + (toes[i + 1] - deck) * t;
+      const stoneColor = tint(base, 0.92 + (row % 3) * 0.035);
+      face(
+        out,
+        'base',
+        [
+          [left, yL, z1],
+          [right, yR, z1],
+          [right, yR, z0],
+          [left, yL, z0],
+        ],
+        stoneColor,
+      );
+      face(
+        out,
+        'base',
+        [
+          [left, -1.12, z1],
+          [right, -1.12, z1],
+          [right, yR, z1],
+          [left, yL, z1],
+        ],
+        stoneColor,
+      );
+    }
   }
   if (tier === 'skyline') return;
-  for (const x of [-22.85, -16.32, -9.81, -3.23, 3.2, 9.74, 16.25, 22.77]) {
-    box(out, 'trim', [x - 0.056, 0.58, 28.32], [x + 0.056, 5.5, 28.41], bronze);
+  for (const x of [-17.6, -12.55, -7.54, -2.48, 2.45, 7.48, 12.51, 17.5]) {
+    box(out, 'trim', [x - 0.056, 0.58, 41.44], [x + 0.056, 5.5, 41.53], bronze);
   }
-  box(out, 'trim', [-25.3, 3.41, 28.31], [25.3, 3.5, 28.42], rim);
+  box(out, 'trim', [-20.2, 3.41, 41.43], [20.2, 3.5, 41.54], rim);
+  for (const x of [-9.9, 0, 9.9]) {
+    const z = 41.51;
+    face(
+      out,
+      'glazing',
+      [
+        [x - 1.62, 0.601, z],
+        [x + 1.62, 0.601, z],
+        [x + 1.62, 3.34, z],
+        [x - 1.62, 3.34, z],
+      ],
+      tint(glass, 0.78),
+    );
+    box(out, 'trim', [x - 0.037, 0.601, z], [x + 0.037, 3.34, z + 0.042], bronze);
+  }
 }
 function opera(out, tier) {
   arrival(out, tier);

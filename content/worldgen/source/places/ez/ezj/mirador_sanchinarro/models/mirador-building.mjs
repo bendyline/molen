@@ -1,13 +1,15 @@
 /** Apartment clusters arranged around Mirador's open, elevated garden. */
 
-import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { beam, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
   facade,
   fbox,
   opening,
+  quad4,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import native from './native-frame.json' with { type: 'json' };
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'concrete_panel', roughness: 0.84, metallic: 0 },
@@ -169,11 +171,87 @@ function circulation(out, options) {
   fbox(out, 'red', rear, -7.42, 4.74, 17.35, 18.36, -0.61, 0.3, brickRed);
 }
 
+function foundationHeight(x, z) {
+  const { front, rear } = native.foundation;
+  const u = (x + 30) / 60;
+  const v = (z + 8) / 17;
+  return mix(mix(...rear, u), mix(...front, u), v);
+}
+
+function mix(a, b, t) {
+  return a + (b - a) * t;
+}
+
+function mapX(x) {
+  const source = [-22.8, -15.15, 10.35, 23.8];
+  const target = native.plan.x;
+  const i = x <= source[1] ? 0 : x <= source[2] ? 1 : 2;
+  return mix(target[i], target[i + 1], (x - source[i]) / (source[i + 1] - source[i]));
+}
+
+function mappedGeometry(out) {
+  const { sz, tz } = native.plan;
+  function pointsInFootprint(points) {
+    return points.map(([x, y, z]) => {
+      const mappedX = mapX(x);
+      const mappedZ = z * sz + tz;
+      const footingWeight = Math.max(0, Math.min(1, (5.44 - y) / 5));
+      return [mappedX, y + footingWeight * (foundationHeight(mappedX, mappedZ) - .44), mappedZ];
+    });
+  }
+  function write(method) {
+    return (slot, ref, points, _, uv, color) => {
+      const fitted = pointsInFootprint(points);
+      out[method](slot, ref, fitted, normalFor(...fitted.slice(0, 3)), uv, color);
+    };
+  }
+  return {
+    addQuad: write('addQuad'),
+    addTriangle: write('addTriangle'),
+    addConvexPolygon: write('addConvexPolygon'),
+  };
+}
+
+function base(out) {
+  const ring = native.ring;
+  const at = ([x, z], y) => [x, y, z];
+  for (const [i, a] of ring.entries()) {
+    const b = ring[(i + 1) % ring.length];
+    quad4(out, 'paving', at(b, native.foundation.bottom), at(a, native.foundation.bottom),
+      at(a, foundationHeight(...a)), at(b, foundationHeight(...b)), sand);
+  }
+  const top = ring.toReversed().map(p => at(p, foundationHeight(...p)));
+  quad4(out, 'paving', ...top, sand);
+  const bottom = ring.map(p => at(p, native.foundation.bottom));
+  quad4(out, 'paving', ...bottom, sand);
+}
+
+function entrance(out) {
+  const { portalX, facadeZ, threshold, toe } = native.entry;
+  const face = facade([portalX, facadeZ], [1, 0]);
+  fbox(out, 'red', face, -1.42, 1.42, threshold, threshold + 2.78, 0, .195, brickRed);
+  for (const offset of [-.65, .65]) {
+    fbox(out, 'glass', face, offset - .57, offset + .57, threshold + .06, threshold + 2.55, .191, .226, windowTint);
+  }
+  const back = toe.map(([x]) => [x, threshold, 7.69]);
+  const front = toe.map(([x, z, ground]) => [x, ground + .035, z]);
+  for (let i = 1; i < front.length; i++) {
+    quad4(out, 'paving', back[i], back[i - 1], front[i - 1], front[i], sand);
+  }
+  for (const i of [0, 2]) {
+    const a = back[i], b = front[i];
+    const edge = [[a[0], a[1] - .48, a[2]], [b[0], b[1] - .48, b[2]], b, a];
+    quad4(out, 'paving', ...(i === 0 ? edge.toReversed() : edge), sand);
+  }
+}
+
 function build(out, options) {
-  abox(out, 'paving', [-24.6, 0, -10.55], [25.1, 0.44, 11.15], sand);
-  apartments(out, options);
-  circulation(out, options);
-  plaza(out, options);
+  const fit = mappedGeometry(out);
+  base(out);
+  apartments(fit, options);
+  circulation(fit, options);
+  plaza(fit, options);
+  entrance(out);
 }
 
 export const buildSkyline = (out) => build(out, levels.skyline);

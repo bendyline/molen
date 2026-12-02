@@ -1,7 +1,7 @@
 # Cairo Opera House (Gezira)
 
-Stepped pale limestone theatre wings and arcades around a shadowed, tall entrance bay.
+Nikken Sekkei’s theatre is modeled with two domes, a northeastern entry and the open internal courtyard. The envelope follows the retained opera building relation on Gezira Island.
 
-The venue describes a main hall with four seating levels. All exterior plan and detailed elevations are estimated from the national portal and published ground and aerial views.
+Regenerate with `node content/worldgen/source/places/st/stq/cairo_opera_house/models/generate.mjs`. Add `--check` to compare generated model bytes.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [map-frame.json](map-frame.json) and [geometry-review.md](geometry-review.md) for the site and model evidence.

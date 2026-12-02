@@ -1,6 +1,6 @@
 # W Las Vegas
 
-- Two shallow-V gold slabs
+- L-shaped gold curtain-wall wings
 - Stepped central crown
 - Recessed canopy and cream base
 

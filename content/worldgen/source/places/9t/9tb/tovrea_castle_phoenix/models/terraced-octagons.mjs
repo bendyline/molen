@@ -35,10 +35,10 @@ const glass = [0.18, 0.24, 0.21];
 const zinc = [0.78, 0.77, 0.65];
 const mint = [0.38, 0.59, 0.49];
 const tierDims = [
-  [8.55, 5.75, 1.63, 0.48, 3.8],
-  [6.45, 4.35, 1.42, 3.8, 6.8],
-  [4.18, 3.02, 1.1, 6.8, 9.48],
-  [2.2, 1.8, 0.63, 9.48, 11.05],
+  [5.62, 7.98, 2.24, 0.48, 3.8],
+  [4.26, 6.02, 1.82, 3.8, 6.8],
+  [2.96, 3.93, 1.32, 6.8, 9.48],
+  [1.76, 2.06, 0.73, 9.48, 11.05],
 ];
 
 function octagon(x, z, chamfer) {
@@ -232,17 +232,26 @@ function dome(out, detail) {
 }
 
 function build(out, detail) {
-  prism(out, 'grade', octagon(10.46, 8.03, 1.84), 0, 0.2, grade);
-  prism(out, 'terrace', octagon(10.22, 7.76, 1.7), 0.19, 0.35, terrace);
-  prism(out, 'grade', octagon(8.64, 5.87, 1.7), 0.27, 0.48, grade);
+  // The narrow terrace runs around the elongated mapped octagon on the rocky knoll.
+  prism(out, 'grade', octagon(6.48, 9.18, 2.26), -2.2, 0.2, grade);
+  prism(out, 'terrace', octagon(6.46, 9.17, 2.26), 0.19, 0.35, terrace);
+  prism(out, 'grade', octagon(5.7, 8.04, 2.27), 0.27, 0.48, grade);
   for (let i = 0; i < 3; i++)
     box(
       out,
       'terrace',
-      [-1.36, 0.31 + i * 0.06, 5.73],
-      [1.36, 0.37 + i * 0.06, 7.11 - i * 0.34],
+      [-1.36, 0.31 + i * 0.06, 7.97],
+      [1.36, 0.37 + i * 0.06, 9.11 - i * 0.34],
       terrace,
     );
+  if (detail > 0) {
+    // The north terrace sits above the hill. Continue the centered approach down its stone edge.
+    for (let step = 0; step < 8; step++) {
+      const front = 9.16 + step * 0.275;
+      const top = 0.35 - step * 0.18;
+      box(out, 'terrace', [-1.36, -2.2, front], [1.36, top, front + 0.275], terrace);
+    }
+  }
   tower(out, detail);
   dome(out, detail);
 }

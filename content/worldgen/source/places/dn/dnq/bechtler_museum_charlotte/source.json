@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bechtler_museum_charlotte",
+  "kind": "static-structure",
+  "title": "Bechtler Museum of Modern Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bechtler_museum_charlotte",
+        "output": "assets/places/dn/dnq/bechtler_museum_charlotte/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e9abede16d92d55dc687878ef4b93a1d18fdc9e9e8a9fae0d37b893704854a4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

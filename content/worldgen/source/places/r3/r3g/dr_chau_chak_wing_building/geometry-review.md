@@ -1,7 +1,16 @@
 # Dr Chau Chak Wing Building review
 
-The east, west, near-path and roof views were inspected. The revised exterior follows the retained building outline and differentiates the bent buff-brick surface from the darker west curtain wall. Projecting glazing modules follow the modeled folds. The skyline and district levels retain the stepped silhouette, while street and close-up carry the window and frame geometry. The architect section supplies the vertical controls and the modeled contours between them are medium-fi interpretations. The brick, foundation, roof and frame bind shared materials. The dark glazing uses a local tint. [UTS architect section](https://www.uts.edu.au/globalassets/sites/default/files/dr-chau-chak-wing-building-cross-section_credit-gehry-partners-llp.pdf) · [Arup facade description](https://www.arup.com/projects/dr-chau-chak-wing-building/)
+The folded brick and glazed façades match the signed map and all 48 footing stations meet authentic NSW terrain. Three entrances connect to the retained approaches. The raised connector joins the named promenade at its normal rendered grade. The narrow duplicate mask leaves adjacent buildings and named routes intact.
 
-Two deterministic generation passes reproduced source GLB `sha256:4bfc00c3ec891e0f443d025d2e7ac14bb55e63f9f2ae063a5c438d98479ef06e`. Imported master `sha256:3aa12052c0959f1f7cd91cefd34d4cbf721322e035b06210c508cafa424465bd` and its four verified runtime tiers contain 58, 538, 4,306 and 4,306 triangles. The preview scene validated and ran for 30 ticks.
+Approximate glazing jambs, rail profiles and lower transition paving are medium-fi. Campus marker distances are in the fit input. An adjacent procedural shrub is visible beside the Mary Ann approach. This review measures exterior placement, with public access represented as exterior geometry.
 
-The original Sydney World Explorer view visibly draws the folded east facade and the section of the Goods Line beside it. Layer loading remained in progress, and the bare-earth +5 m model datum was more than 3 m below the composite terrain at the center. The retained independent 5 m AHD raster puts the site center at 4.872 m, with measurements of 3.955–5.213 m in and around the perimeter. The Goods Line entrance is on Level 3 at +9.600 m and an independent path-height check is required. The placement stays draft pending an AHD terrain view and the raised path and street access joins.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 90 |
+| district | 978 |
+| street | 4720 |
+| closeup | 4720 |
+
+Source sha256:b04a2c81e0e31b55ad2911cbbd4f7e848361b1c5afdded177028b12f684eebf3. Runtime sha256:79946c7731271a06ae90a4282394b77a70fbf253bec2f3ab6757501917b4a299.
+
+[Native geographic placement review](native-placement-review.json)

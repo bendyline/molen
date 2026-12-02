@@ -5,6 +5,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outwardRing } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 export const surfaces = {
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.88 },
@@ -33,7 +34,7 @@ function panel(out, slot, pts, tint) {
   quad(out, slot, pts, normalFor(...pts), tint);
 }
 function nave(out, detail) {
-  block(out, 'concrete', -18, 18, -0.5, 0.43, -28, 30, gray);
+  block(out, 'concrete', -18, 18, -1.85, 0.43, -28, 30, gray);
   block(out, 'wall', -16.4, 16.4, 0.4, 6.8, -26, 25.5, brick);
   const bays = [5, 8, 10, 10][detail];
   const bayLength = 50.5 / bays;
@@ -145,9 +146,63 @@ function tower(out, detail) {
   block(out, 'trim', x - 0.11, x + 0.11, 21.17, 22.6, z - 0.1, z + 0.1, roofDark);
   block(out, 'trim', x - 0.45, x + 0.45, 22.07, 22.26, z - 0.1, z + 0.1, roofDark);
 }
+// Keep the authored nave and tower profiles while using the measured plan proportions.
+function placed(out, transform) {
+  const committedFace = (method, slot, ref, points, uv, color) => {
+    const aligned = points.map(transform);
+    out[method](slot, ref, aligned, normalFor(aligned[0], aligned[1], aligned[2]), uv, color);
+  };
+  return {
+    addTriangle(slot, ref, points, _normal, uv, color) {
+      committedFace('addTriangle', slot, ref, points, uv, color);
+    },
+    addQuad(slot, ref, points, _normal, uv, color) {
+      committedFace('addQuad', slot, ref, points, uv, color);
+    },
+    addConvexPolygon(slot, ref, points, _normal, uv, color) {
+      committedFace('addConvexPolygon', slot, ref, points, uv, color);
+    },
+  };
+}
+
+function porch(out, detail) {
+  block(out, 'concrete', -5.42, 10.1, -1.85, 0.43, 23.6, 40.7, gray);
+  if (detail) {
+    block(out, 'concrete', 4.2, 9.58, -0.65, 0.25, 40.7, 41.56, cream);
+    block(out, 'concrete', 4.2, 9.58, -0.65, 0.10, 41.56, 42.28, cream);
+  }
+  for (const z of detail ? [26.0, 32.3, 38.9] : [26.0, 38.9]) {
+    for (const x of [-4.61, 9.16])
+      block(out, 'concrete', x - 0.37, x + 0.37, 0.42, 10.42, z - 0.24, z + 0.24, cream);
+  }
+  const left = [[-5.35,10.39,24.0],[2.25,11.52,24.0],[2.25,11.52,40.16],[-5.35,10.39,40.16]];
+  const right = [[2.25,11.52,24.0],[9.93,10.38,24.0],[9.93,10.38,40.16],[2.25,11.52,40.16]];
+  for (const face of [left, right]) {
+    panel(out, 'roof', [...face].reverse(), roof);
+    panel(out, 'concrete', face.map(([x,y,z])=>[x,y-0.31,z]), cream);
+  }
+}
+
+function rearWing(out, footprint, height, detail) {
+  const plan = outwardRing(footprint);
+  const ring = (y) => plan.map(([x, z]) => [x, y, z]);
+  if (detail) loft(out, 'concrete', [ring(-1.85), ring(0.42)], gray);
+  loft(out, 'wall', [ring(detail ? 0.41 : -1.85), ring(height)], brick);
+  const [x,z] = plan.reduce(([x,z],[a,b])=>[x+a/plan.length,z+b/plan.length],[0,0]);
+  const hip = plan.map(([a,b])=>[a+(x-a)*0.15,height+0.72,b+(z-b)*0.15]);
+  loft(out, 'roof', [ring(height), hip], roofDark);
+}
+
 function build(out, detail) {
-  nave(out, detail);
-  tower(out, detail);
+  nave(placed(out, ([x, y, z]) => [0.9 + 0.735 * x, y, 5.30 + 0.613 * z]), detail);
+  tower(placed(out, ([x, y, z]) => [12.55 + x, y, 15.45 + z]), detail);
+  porch(out, detail);
+  rearWing(out, [[-12.6,-10.5],[14.05,-10.5],[13.8,-19.8],[-12.6,-19.8]], 6.5, detail);
+  rearWing(out, [[-12.62,-12.93],[-19.65,-16.72],[-14.31,-20.82],[-10.43,-20.75],[-6.28,-14.5]], 4.9, detail);
+  rearWing(out, [[-13.61,-20.45],[-13.61,-26.64],[-6.28,-27.05],[-6.28,-20.2]], 4.9, detail);
+  rearWing(out, [[11.0,-20.80],[22.7,-17.69],[14.0,-12.03],[10.8,-13.0]], 5.2, detail);
+  rearWing(out, [[-6.02,-19.5],[10.7,-19.5],[10.43,-29.75],[-5.61,-29.0]], 5.5, detail);
+  rearWing(out, [[-4.10,-28.7],[-4.32,-42.15],[3.51,-45.3],[9.89,-43.57],[10.27,-28.8]], 5.4, detail);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

@@ -1,0 +1,256 @@
+{
+  "id": "museo_de_los_ninos_san_jose",
+  "assetId": "molen.worldgen.structure.museo_de_los_ninos_san_jose",
+  "title": "Museo de los Niños",
+  "category": "children’s museum and former penitentiary",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.07967537641525,
+    "latitude": 9.941357142448453
+  },
+  "visualBrief": "Radial cultural complex on a hill. Yellow neogothic administration building, twin round towers with dark red battlements, pointed granite arches, radial pavilion roofs and a low axial forecourt approached from the south.",
+  "size": [
+    145.41403007507324,
+    22.5,
+    131.40733337402344
+  ],
+  "actualBounds": {
+    "min": [
+      -127.7064437866211,
+      -8.100000381469727,
+      -42.478790283203125
+    ],
+    "max": [
+      17.70758628845215,
+      14.399999618530273,
+      88.92854309082031
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the southern Calle 4 and Avenida 9 entrance.",
+    "origin": "Named museum point in the eastern wing. Elevation 1,153 metres sea level."
+  },
+  "sourceFacts": {
+    "mainBuildingCompleted": 1907,
+    "compoundCompleted": 1910,
+    "childrenMuseumOpened": 1994,
+    "formerUse": "Central Penitentiary of San José",
+    "architecturalPlan": "Radial pavilions converging at the former observation rotunda",
+    "mappedCompoundWay": 16814316
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://adminsi.cultura.cr/infraestructura/centro-costarricense-de-ciencia-y-cultura-museo-de-los-ninos",
+    "https://www.patrimonio.go.cr/biblioteca_digital/publicaciones/2011/circuito_paseo_colon.pdf#page=54",
+    "https://repositoriotec.tec.ac.cr/server/api/core/bitstreams/76cb8b3a-5d07-4ffa-a67b-c46e25d905b8/content#page=41",
+    "https://correos.go.cr/filatelia-costarricense-rinde-homenaje-al-museo-de-los-ninos-en-su-30-aniversario/",
+    "https://archivodigital.go.cr/index.php/fotografia-de-vista-panoramica-de-san-jose-se-observa-en-puente-que-conduce-a-la-entrada-de-la-penitenciaria-san-jose-hoy-museo-de-los-ninos",
+    "https://commons.wikimedia.org/wiki/File:Museo_de_los_Ni%C3%B1os%2C_San_Jos%C3%A9%2C_Costa_Rica.JPG",
+    "https://www.openstreetmap.org/way/16814316"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -84.07967537641525,
+      9.941357142448453
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/16814316",
+    "orientationPolicy": "approximate-visualization",
+    "note": "All actual mapped geometry is in the local site frame. The curved towers and radial shoulders are approximated within the retained envelopes. The axial entrance follows the scope in the historical south view."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Representative public exterior. Roof profiles, masonry bay counts and approach steps are visual and retained-terrain approximations. Halls linked inside the original complex are modeled as distinct masses. No interiors or surrounding buildings are authored.",
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -65,
+        54,
+        160
+      ],
+      "lookAt": [
+        -58,
+        10,
+        28
+      ],
+      "fov": 43
+    },
+    {
+      "name": "rear",
+      "position": [
+        36,
+        63,
+        -117
+      ],
+      "lookAt": [
+        -53,
+        13,
+        16
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d1/d1u/museo_de_los_ninos_san_jose/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "brick_flemish",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.86,
+        "metallic": 0.03
+      },
+      "accents": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.12
+      },
+      "openings": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.42,
+        "metallic": 0.1
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick_flemish",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86,
+            "metallic": 0.03
+          },
+          "accents": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.12
+          },
+          "openings": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick_flemish",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86,
+            "metallic": 0.03
+          },
+          "accents": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.12
+          },
+          "openings": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 15510,
+    "vertices": 33722,
+    "materials": 6,
+    "bytes": 1403852,
+    "sha256": "sha256:0f9490c90cb77161d8fbb40a8edf8b0b7a74d70ff0e997131d9d25a98b9578b0"
+  }
+}

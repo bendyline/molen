@@ -1,5 +1,7 @@
 # Futurium
 
-Richter Musikowski with JUCA landscape architecture designed Futurium in Kapelle-Ufer, Mitte, Berlin. The model follows faceted low block clad in patterned cast glass, recessed tall windows facing the Spree and the city, walkable roof with a raised public terrace.
+Richter Musikowski’s pentagonal glass museum has two recessed entrances at its Spree and Stadtbahn forecourts. The sloping solar fields and Skywalk follow the mapped roof outline.
 
-Overall outline, rise and site paving are approximated from architectural views and published scale references. The modeled cassettes group the original 0.7 m units at medium detail. Exact site footprint, nearby bridges, pavement and entrance levels remain unverified.
+Regenerate with `node content/worldgen/source/places/u3/u33/berlin_futurium/models/generate.mjs`. Add `--check` to compare generated model bytes.
+
+See [map-frame.json](map-frame.json) and [geometry-review.md](geometry-review.md) for the site and model evidence.

@@ -1,0 +1,265 @@
+{
+  "id": "radio_house_flagey_brussels",
+  "assetId": "molen.worldgen.structure.radio_house_flagey_brussels",
+  "title": "Flagey Radio House",
+  "category": "performing arts centre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 4.37314,
+    "latitude": 50.82696
+  },
+  "visualBrief": "Former Brussels national broadcasting studios with beige brick Streamline Moderne wings, ribbon windows, paired curved corners, and an elevated rooftop drum.",
+  "size": [
+    86.58971405029297,
+    41.79999828338623,
+    92.60430145263672
+  ],
+  "actualBounds": {
+    "min": [
+      -44.843101501464844,
+      -6.199999809265137,
+      -45.464500427246094
+    ],
+    "max": [
+      41.746612548828125,
+      35.599998474121094,
+      47.139801025390625
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X points east, and +Z points south toward the ponds. The Sainte-Croix public facade faces southwest.",
+    "origin": "Retained named former radio building in Ixelles."
+  },
+  "sourceFacts": [
+    "Flagey identifies the 1935–1938 broadcasting building as Joseph Diongre’s work and the main public entry as the side facing Sainte-Croix Square and the ponds.",
+    "The protected building inventory and archival photographs document parallel horizontal glazing and the stepped rounded corner detail.",
+    "The retained site separates the former Radio House exterior from mixed-use surrounding blocks, Saint Croix and the squares."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.flagey.be/en/the-flagey-building-jg6y",
+    "https://patrimoine.brussels/liens/publications-numeriques/versions-pdf/a-la-carte/ixelles/at_download/file#page=13",
+    "https://commons.wikimedia.org/wiki/File:Bruxelles_-_Flagey_(1).jpg",
+    "https://www.openstreetmap.org/way/150276000",
+    "https://whc.unesco.org/en/list/1005/maps/",
+    "https://monument.heritage.brussels/fr/buildings/19447"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      4.37314,
+      50.82696
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/150276000",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Independently mapped W150276000, assembled from four retained tiles."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The upper roof distribution, tower heights and fenestration are representative exteriors."
+  ],
+  "qaCameras": [
+    {
+      "name": "Sainte-Croix public square",
+      "position": [
+        49,
+        19,
+        96
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "Flagey square and long façade",
+      "position": [
+        77,
+        25,
+        32
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "Belvédère roof and alley context",
+      "position": [
+        -64,
+        39,
+        -63
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u15/radio_house_flagey_brussels/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "brick": {
+        "graph": "brick_longformat",
+        "slot": "wall",
+        "roughness": 0.86
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.93
+      },
+      "coping": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.85
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.65,
+        "metallic": 0.22
+      },
+      "window": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.28,
+        "metallic": 0.21
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foundation": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.93
+          },
+          "coping": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.85
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.22
+          },
+          "window": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.21
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foundation": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.93
+          },
+          "coping": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.85
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.22
+          },
+          "window": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.21
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7498,
+    "vertices": 15188,
+    "materials": 6,
+    "bytes": 640488,
+    "sha256": "sha256:5c38dcee45af60e9c376307d9758ed2beee8a32fa76601633555c047e4dd0491"
+  }
+}

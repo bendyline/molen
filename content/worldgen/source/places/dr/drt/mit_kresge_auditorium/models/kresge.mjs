@@ -1,5 +1,5 @@
 /** Three-point octant shell and glazed entrance of Saarinen's auditorium at MIT. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { loft, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   box,
   quad,
@@ -97,20 +97,42 @@ function perimeter(out, level) {
       const topStart = edge(start, start[1] - 0.12),
         topEnd = edge(end, end[1] - 0.12);
       face(out, 'glass', [bottomStart, bottomEnd, topEnd, topStart], glass);
-      face(out, 'brick', [edge(end, 0), edge(start, 0), bottomStart, bottomEnd], brick);
+      face(out, 'brick', [edge(end, -0.47), edge(start, -0.47), bottomStart, bottomEnd], brick);
       triangle(out, 'concrete', [[0, 0.285, 0], bottomStart, bottomEnd], light, true);
       if (level !== 'skyline' && i > 0)
         tubePath(out, 'trim', [bottomStart, topStart], 0.058, mullion, 4);
     }
   }
   for (const [x, , z] of [boundary(0, 0), boundary(0, 1), boundary(1, 0)]) {
-    box(out, 'concrete', [x - 0.58, 0, z - 0.57], [x + 0.58, 0.54, z + 0.57], light);
+    box(out, 'concrete', [x - 0.58, -0.47, z - 0.57], [x + 0.58, 0.54, z + 0.57], light);
   }
-  const front = boundary(0, 0.5)[2];
-  box(out, 'concrete', [-6.65, 0, front - 1.5], [6.65, 0.18, front + 1.35], light);
-  if (level !== 'skyline')
-    box(out, 'trim', [-5.9, 2.65, front - 0.085], [5.9, 2.77, front + 0.08], mullion);
+  eastEntrance(out, level);
 }
+
+function eastEntrance(out, level) {
+  const front = boundary(0, 0.5)[2];
+  const width = 6.65;
+  const inside = front - 1.5;
+  const outside = front + 1.35;
+  const sill = (x) => 0.1 + (0.13 * (x + width)) / (2 * width);
+  loft(
+    out,
+    'concrete',
+    [
+      [[-width, -0.47, outside], [width, -0.47, outside], [width, -0.47, inside], [-width, -0.47, inside]],
+      [[-width, sill(-width), outside], [width, sill(width), outside], [width, sill(width), inside], [-width, sill(-width), inside]],
+    ],
+    light,
+  );
+  if (level === 'skyline') return;
+  for (const x of [-4.86, -2.43, 0, 2.43, 4.86]) {
+    box(out, 'trim', [x - 0.045, sill(x), front + 0.058], [x + 0.045, 2.75, front + 0.18], mullion);
+  }
+  box(out, 'trim', [-4.905, 2.66, front + 0.058], [4.905, 2.75, front + 0.18], mullion);
+  for (const x of [-3.6, -1.2, 1.2, 3.6])
+    box(out, 'trim', [x - 0.55, 0.91, front + 0.07], [x + 0.55, 1.03, front + 0.14], mullion);
+}
+
 function kresge(out, level) {
   perimeter(out, level);
   roof(out, level);

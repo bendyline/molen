@@ -77,32 +77,77 @@ function pedestal(out, detail) {
     ],
     concrete,
   );
-  const entry = [4.8, 5.35];
-  if (detail > 0) {
-    for (const sign of [-1, 1]) {
-      const z = -1.14 + sign * 10.64;
-      const lo = Math.min(z, z - sign * 0.35),
-        hi = Math.max(z, z - sign * 0.35);
+  fifthAvenueEntry(out, detail);
+}
+
+function fifthAvenueEntry(out, detail) {
+  const south = -5.1;
+  const north = 2.7;
+  const stone = [0.73, 0.72, 0.68];
+  // Match the retained plaza crossfall at the approach and keep the risers even.
+  for (const [inner, outer, height] of [
+    [9.76, 12.2, 1.97],
+    [12.2, 12.9, 1.79],
+    [12.9, 13.6, 1.61],
+    [13.6, 14.32, 1.43],
+  ]) {
+    loft(
+      out,
+      'concrete',
+      [
+        [
+          [inner, 0.5, north],
+          [outer, 0.5, north],
+          [outer, 0.5, south],
+          [inner, 0.5, south],
+        ],
+        [
+          [inner, height + 0.4, north],
+          [outer, height + 0.4, north],
+          [outer, height, south],
+          [inner, height, south],
+        ],
+      ],
+      stone,
+    );
+  }
+  if (detail === 0) return;
+
+  // The public glass lobby faces Fifth Avenue under the pedestal's east side.
+  const threshold = 2.3;
+  const head = 6.37;
+  const face = 10.49;
+  box(out, 'metal', [9.48, 1.98, south], [face, head, north], dark);
+  box(out, 'concrete', [9.42, head, south - 0.16], [10.88, head + 0.32, north + 0.16], stone);
+  for (let i = 0; i < 6; i++) {
+    const left = south + ((north - south) * i) / 6 + 0.045;
+    const right = left + (north - south) / 6 - 0.09;
+    for (const [bottom, top] of [
+      [threshold, 4.94],
+      [5.06, head - 0.12],
+    ]) {
+      quad(
+        out,
+        'glazing',
+        [
+          [face + 0.02, bottom, right],
+          [face + 0.02, bottom, left],
+          [face + 0.02, top, left],
+          [face + 0.02, top, right],
+        ],
+        [1, 0, 0],
+        i === 2 || i === 3 ? lightGlass : glass,
+      );
+    }
+    if (i === 2 || i === 3) {
+      const middle = (left + right) / 2;
       box(
         out,
         'metal',
-        [-0.83 - entry[0] - 0.24, 0.43, lo],
-        [-0.83 + entry[0] + 0.24, entry[1] + 0.25, hi],
-        dark,
+        [face, 3.52, middle - 0.018],
+        [face + 0.12, 3.59, middle + 0.018],
+        aluminum,
       );
-      const glassZ = z + sign * 0.019;
-      for (let i = 0; i < 6; i++) {
-        const a = -0.83 - entry[0] + (i / 6) * entry[0] * 2;
-        const b = a + (entry[0] * 2) / 6;
-        const points = [
-          [a + 0.04, 0.53, glassZ],
-          [b - 0.04, 0.53, glassZ],
-          [b - 0.04, entry[1], glassZ],
-          [a + 0.04, entry[1], glassZ],
-        ];
-        if (sign < 0) points.reverse();
-        quad(out, 'glazing', points, [0, 0, sign], lightGlass);
-      }
     }
   }
 }

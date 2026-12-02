@@ -1,0 +1,244 @@
+{
+  "id": "museum_der_arbeit_hamburg",
+  "assetId": "molen.worldgen.structure.museum_der_arbeit_hamburg",
+  "title": "Museum der Arbeit",
+  "category": "industrial history museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.04563,
+    "latitude": 53.58591
+  },
+  "sourceFacts": {
+    "completedFactory": 1908,
+    "adapted": 1996,
+    "publicMuseumOpened": 1997,
+    "originalBrickLevels": 4,
+    "modelTopMeters": 20.43,
+    "modelHeightBasis": "Visual estimate from operator’s contemporary exterior photographs.",
+    "baseMinMeters": -0.827,
+    "buildingWay": 24062815,
+    "independentAlteFabrikWay": 27470852
+  },
+  "visualBrief": "A red-brick industrial exhibition building with closely spaced arched windows, a glazed roof enclosure, stone base and courtyard-facing lobby.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z opens into the public yard and faces Wiesendamm.",
+    "origin": "Retained anchor under the 1908 exhibition building."
+  },
+  "geometrySource": "Original deterministic exterior aligned to the complete retained Neue Fabrik shell and the museum’s current photographs.",
+  "referencePages": [
+    "https://www.shmh.de/en/museum-of-work/about-the-museum-of-work/",
+    "https://www.shmh.de/museum-der-arbeit/ueber-das-museum/",
+    "https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-kultur-und-medien/aktuelles/pressemeldungen/torhaus-mda-sanierung-520466",
+    "https://metropolregion.hamburg.de/natur-und-kultur-erleben/industriekultur-am-wasser/museen/museum-der-arbeit-hamburg-11436",
+    "https://www.architektur-bildarchiv.de/image/Museum-der-Arbeit-%28neue-Fabrik%29-Hamburg-129524.html",
+    "https://www.openstreetmap.org/way/24062815",
+    "https://www.openstreetmap.org/way/27470852",
+    "https://whc.unesco.org/en/list/1467/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      10.04563,
+      53.58591
+    ],
+    "heading": 2.9363,
+    "elevation": 10.041109480816601,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/24062815",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u1x/museum_der_arbeit_hamburg/models/neue-fabrik.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 1.82,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.23,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "moldedBrick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "metallic": 0.08,
+            "roughness": 0.8
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.12,
+            "roughness": 0.72
+          },
+          "banner": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.11,
+            "roughness": 0.47
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "moldedBrick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "metallic": 0.08,
+            "roughness": 0.8
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.12,
+            "roughness": 0.72
+          },
+          "banner": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.11,
+            "roughness": 0.47
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original medium-fi exterior covers the Neue Fabrik exhibition building. The Torhaus, Alte Fabrik, factory chimney, yards and TRUDE remain separately attributed.",
+    "Roof elevation, brick window details and the entrance apron are estimated from photographs and retained ordinary terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "court-and-roof",
+      "position": [
+        37,
+        26,
+        69
+      ],
+      "lookAt": [
+        0,
+        8,
+        1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "canal-side-rear",
+      "position": [
+        -49,
+        28,
+        -57
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    57.19593620300293,
+    21.25700032711029,
+    22.548429489135742
+  ],
+  "actualBounds": {
+    "min": [
+      -28.67424201965332,
+      -0.8270000219345093,
+      -11.138309478759766
+    ],
+    "max": [
+      28.52169418334961,
+      20.43000030517578,
+      11.410120010375977
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 21713,
+    "vertices": 42203,
+    "materials": 7,
+    "bytes": 1784048,
+    "sha256": "sha256:f6d6b56276ae28adf2c00788f8be25e5c364949d2d643895c88d1c4154e6ffec"
+  }
+}

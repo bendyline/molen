@@ -11,6 +11,7 @@ import {
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
+import { hashEvidenceText } from '../../../../../../../../packages/worldgen/scripts/evidence-text-hash.mjs';
 import { structureAssetPathFromSource } from '../../../../../../../../packages/worldgen/scripts/structure-asset-paths.mjs';
 import {
   hashBytes,
@@ -28,6 +29,7 @@ const assetId = `molen.worldgen.structure.${id}`;
 const modelPath = 'models/source.glb';
 const source = await readOptionalJson(resolve(dir, 'source.json'));
 const frame = await readOptionalJson(resolve(dir, 'map-frame.json'));
+const frameText = await readFile(resolve(dir, 'map-frame.json'), 'utf8');
 const rights = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
 const check = process.argv.includes('--check');
 
@@ -98,12 +100,14 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.placementStatus ?? 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
+    elevationMeters: frame.elevationMeters,
     groundModelY: frame.reviewGradeModelY ?? 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
+    mapGeometrySource: 'map-frame.json',
+    mapGeometryHash: hashEvidenceText(frameText),
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
@@ -171,7 +175,7 @@ await emit('source.json', {
   kind: 'static-structure',
   title,
   files: {
-    definitions: ['spec.json', 'scene.json'],
+    definitions: ['spec.json', 'scene.json', 'models/site-controls.json'],
     models: [
       {
         path: modelPath,

@@ -2,7 +2,7 @@
 
 - Wide sweeping bronze-glass tower
 - Fine champagne-colored bands across the facades and a shallow falling crown
-- Pale curved low-rise pavilion in front of the tower
+- Pale tower footing beside the independent casino and lake
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

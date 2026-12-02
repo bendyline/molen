@@ -1,8 +1,8 @@
 # Flamingo Las Vegas
 
-- Shallow guest tower U with an open resort court
+- L-shaped guest-room wing beside the hotel garden
 - Pink parapets and warm neutral wings
-- Low curved arrival canopy
+- Closely spaced window grids and vertical pink framing
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

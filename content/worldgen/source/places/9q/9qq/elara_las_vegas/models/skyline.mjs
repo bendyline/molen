@@ -1,4 +1,4 @@
-// Skyline geometry sha256:2cea82b936cebdca6862676410de748f5d6344e9f73271f7d32cb98513d6cada
+// Skyline geometry sha256:bf79c7f2832469671de36c0f8e0260264ad3bc6aa64d37485d0519ee9ce618c3
 import { cityCenterModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-citycenter-models.mjs';
 
 const model = cityCenterModels.find(({ id }) => id === 'elara_las_vegas');

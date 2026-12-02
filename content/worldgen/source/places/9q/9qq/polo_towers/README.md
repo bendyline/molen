@@ -2,7 +2,7 @@
 
 - Three connected tan hotel volumes
 - Rounded stacked balcony bays
-- Shallow flat terrace roofs and covered entry
+- Flat deck and stepped mechanical crowns
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

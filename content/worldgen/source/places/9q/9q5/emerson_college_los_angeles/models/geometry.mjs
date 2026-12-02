@@ -1,11 +1,11 @@
 /** Original Los Angeles Center geometry focused on the Morphosis housing frame and public void. */
 import {
-  beam,
+  beam as meshBeam,
   chamferedRectangle,
   loft,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { box as meshBox } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.83 },
@@ -27,11 +27,22 @@ const roof = rgb('777e78');
 const amber = rgb('a78b6c');
 const tints = ['839193', 'a1a8a3', '8b9693', 'b4b7ab', '788589'].map(rgb);
 
+// The architectural draft used a wider illustration frame. Keep its facade rhythm and
+// use the compact measured Gordon/Sunset site frame for every plan coordinate.
+const sitePoint = ([x,y,z]) => [x*.820+.24,y,z*1.075-.06];
+function box(out,slot,low,high,tint) {
+  meshBox(out,slot,sitePoint(low),sitePoint(high),tint);
+}
+function beam(out,slot,start,end,width,depth,tint) {
+  meshBeam(out,slot,sitePoint(start),sitePoint(end),width*.94,depth*.94,tint);
+}
+
 function housing(out, detail) {
   const floors = [2, 5, 8, 10][detail];
   const bays = [3, 5, 7, 8][detail];
   for (const side of [-1, 1]) {
     const cx = side * 24.0;
+    box(out,'wall',[cx-5.84,-3.1,-23.08],[cx+5.84,.78,22.82],gray);
     box(out, 'wall', [cx - 5.9, 0.67, -22.35], [cx + 5.9, 37.89, 22.4], plaster);
     box(out, 'frame', [cx - 6.18, 3.72, 22.35], [cx + 6.18, 35.93, 22.66], gray);
     box(out, 'glass', [cx - 5.27, 3.78, 22.55], [cx + 5.27, 35.42, 22.88], dark);
@@ -102,7 +113,7 @@ function form(out, slot, profiles, tint) {
   loft(
     out,
     slot,
-    profiles.map(([x, y, z, w, d, chamfer]) => chamferedRectangle(x, y, z, w, d, chamfer)),
+    profiles.map(([x,y,z,w,d,chamfer])=>chamferedRectangle(x,y,z,w,d,chamfer).map(sitePoint)),
     tint,
   );
 }
@@ -167,11 +178,12 @@ function classroom(out, detail) {
 }
 
 function buildEmerson(out, detail) {
-  box(out, 'wall', [-30.15, -0.51, -23.37], [30.15, 0.79, 24.67], gray);
-  box(out, 'wall', [-29.7, 0.72, -22.8], [29.7, 3.39, 14.98], plaster);
+  // The central academic form has its own footing. Keep the public-side void between
+  // that form and the housing leg free of an enclosing cross-lot podium.
+  box(out,'wall',[-16.15,-3.1,-17.98],[2.33,.89,8.78],gray);
   housing(out, detail);
-  box(out, 'wall', [-30.21, 34.6, -6.1], [30.1, 39.56, 16.35], silver);
-  box(out, 'roof', [-30.16, 39.52, -6.21], [30.12, 40.2336, 16.58], roof);
+  box(out, 'wall', [-30.21, 34.6, .32], [30.1, 39.56, 16.35], silver);
+  box(out, 'roof', [-30.16, 39.52, .21], [30.12, 40.2336, 16.58], roof);
   box(out, 'glass', [-17.85, 35.03, 16.24], [17.85, 38.72, 16.55], dark);
   const n = [6, 9, 14, 20][detail];
   for (let i = 0; i < n; i++) {
@@ -179,7 +191,7 @@ function buildEmerson(out, detail) {
     beam(out, 'frame', [x, 34.62, 16.72], [x, 39.16, 16.72], 0.19, 0.31, tints[i % tints.length]);
   }
   box(out, 'frame', [-22.48, 35.14, 15.83], [23.6, 35.35, 22.9], silver);
-  box(out, 'frame', [-30.23, 38.91, 21.6], [30.18, 39.56, 23.31], pale);
+  box(out, 'frame', [-30.23, 38.91, 21.6], [30.18, 39.56, 23.05], pale);
   classroom(out, detail);
   for (const [x, y, z, w, d] of [
     [-7.2, 5.7, 17.1, 28.9, 7.25],
@@ -190,16 +202,22 @@ function buildEmerson(out, detail) {
     box(out, 'wall', [x - w / 2, y - 0.48, z - d / 2], [x + w / 2, y, z + d / 2], pale);
     box(out, 'glass', [x - w / 2, y, z + d / 2 - 0.14], [x + w / 2, y + 0.78, z + d / 2], gray);
   }
-  box(out, 'glass', [-13.6, 0.82, 15.01], [12.1, 3.08, 15.28], dark);
-  const s = [3, 5, 8, 10][detail];
-  for (let i = 0; i < s; i++)
-    box(
-      out,
-      'wall',
-      [-12.9 + i * 0.17, -0.22, 13.3],
-      [14.73 - i * 0.22, 0.76 + (2.61 * (i + 1)) / s, 23.7 - i * 0.72],
-      i % 3 ? pale : plaster,
-    );
+  box(out,'glass',[-9.1,.82,8.8],[2.18,3.08,9.05],dark);
+  const steps=[4,8,14,18][detail];
+  for(let i=0;i<steps;i++){
+    const nose=22.82-i*9.7/steps;
+    const inside=nose-9.7/steps;
+    const plan=[[6.65,inside],[6.65,nose],[16.78,nose],[16.78,inside]];
+    const skirt=plan.map(([x,z])=>sitePoint([x,-2.72,z]));
+    const tread=plan.map(([x,z])=>{
+      const X=sitePoint([x,0,z])[0];
+      const first=1.45-.026*X;
+      return sitePoint([x,first+(3.04-first)*i/(steps-1),z]);
+    });
+    loft(out,'wall',[skirt,tread],i%3?pale:plaster);
+  }
+  box(out,'wall',[6.65,-2.72,10.96],[18.12,3.04,13.12],pale);
+
 }
 
 export const buildSkyline = (out) => buildEmerson(out, 0);

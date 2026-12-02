@@ -9,22 +9,22 @@
     "longitude": -115.16469,
     "latitude": 36.13755
   },
-  "visualBrief": "Broad faceted pink Adventuredome · Striped casino big top · Pale linear hotel wings",
+  "visualBrief": "Broad faceted pink Adventuredome · Broad tapered west shell and smaller tapered east shell · Rose glazing with low deck band and structural ribs",
   "size": [
-    236.79999542236328,
-    97,
-    304.2999954223633
+    185.45330047607422,
+    52.53700125217438,
+    157.92479705810547
   ],
   "actualBounds": {
     "min": [
-      -107.4000015258789,
-      0,
-      -203.39999389648438
+      -49.58769989013672,
+      -1.8170000314712524,
+      -231.6168975830078
     ],
     "max": [
-      129.39999389648438,
-      97,
-      100.9000015258789
+      135.8656005859375,
+      50.720001220703125,
+      -73.69210052490234
     ]
   },
   "nativeAxes": {
@@ -36,11 +36,6 @@
   "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stucco",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
@@ -49,6 +44,11 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
@@ -56,7 +56,11 @@
     "https://special.library.unlv.edu/skyline/survey",
     "https://en.wikipedia.org/wiki/Adventuredome",
     "https://www.circuscircus.com/attractions/adventuredome/",
-    "https://lasvegassun.com/news/1968/oct/18/15-million-circus-circus-opens-tonight/"
+    "https://lasvegassun.com/news/1968/oct/18/15-million-circus-circus-opens-tonight/",
+    "https://www.openstreetmap.org/way/135448016",
+    "https://www.over-view.com/overviews/adventuredome",
+    "https://www.reviewjournal.com/rj-magazine/how-sports-redrew-the-city-2779633/",
+    "https://www.vegasunzipped.com/wp-content/uploads/2023/04/circus-circus-map.pdf"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -66,6 +70,9 @@
     ],
     "heading": 1.5707963267948966,
     "groundModelY": 0,
+    "mappedFootprint": "Adventuredome W135448016 shell and nested roof W135448011 only.",
+    "terrainElevation": 625.9,
+    "terrainBasis": "The 625.90 m datum accommodates the observed below-grade ramps. The modeled roof stays 45.72 m above the 630.90 m general site grade.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
   },
   "runtimeLodOverlay": {
@@ -77,32 +84,33 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Medium-fi dome exterior. Glazing subdivisions, lobe join, roof curvature and support details are approximate. Other parts of Circus Circus stay in the base map."
   ],
   "qaCameras": [
     {
       "name": "boulevard",
       "position": [
-        46.519995498657224,
-        3,
-        143.5240007019043
+        -5,
+        12,
+        -360
       ],
       "lookAt": [
-        10.999996185302734,
-        22,
-        -51.249996185302734
+        46,
+        18,
+        -144
       ],
-      "fov": 52
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 2112,
-    "vertices": 4080,
+    "triangles": 3618,
+    "vertices": 9544,
     "materials": 4,
-    "bytes": 174964,
-    "sha256": "sha256:77c291737eee69540fc179021f20807733ae0de195435b036d756a805080f7e3"
+    "bytes": 389796,
+    "sha256": "sha256:6db756d83b13879b43bea37b945656c69134f11b937f402b2328ecbd53d90f54"
   }
 }

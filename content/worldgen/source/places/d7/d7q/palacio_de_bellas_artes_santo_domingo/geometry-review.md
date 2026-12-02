@@ -1,11 +1,16 @@
 # Palacio de Bellas Artes exterior review
 
-The silver dome, pediments and open Doric columns are visible across distances. The layout retains four fronts and flanking wings. The column count and footprints represent the visible exterior approximately.
+The palace aligns to the exact retained axis. Its central dome, four pediments and measured Doric column positions follow the mapped envelope. The four stone approaches meet the normal terrain grades and preserve the front court and service circuit. The mask removes only the palace and its documented mapped building parts.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+Representative exterior. The individual stair dimensions, finishes, and door details are simplified to fit retained grades. The roof height follows the retained map’s approximate building-part height.
 
-Source hash sha256:2f9d961e9e5db8470a22329d4f13c46ce02a535759ef7b246588f3aed88cfb34
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 928 |
+| district | 2624 |
+| street | 10232 |
+| closeup | 10232 |
 
-Staged runtime hash sha256:f009672d34787b8a733639ee52f901767e9ec97468a02a60f0f7f077f10e2cf2
+Source sha256:2fa78d6e243aa125d246e18e4b0f4680b4b23f82a47bd240c73dc78d7a364855. Runtime sha256:bf0bd92da7c3456b5bb5ea7486eb8af59b4533dc664d8fb474c258b08c872688.
 
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+[Native geographic placement review](native-placement-review.json)

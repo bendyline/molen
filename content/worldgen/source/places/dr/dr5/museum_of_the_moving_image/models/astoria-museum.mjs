@@ -1,6 +1,11 @@
 /** The Astoria studio loft and Leeser's folded addition, oriented from 35th Avenue. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  normalFor,
+  normalize,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   plaster: { graph: 'concrete_plain', slot: 'wall', roughness: 0.89, metallic: 0 },
@@ -39,6 +44,59 @@ function triangle(out, points, color, shrink) {
   );
 }
 
+function panelToward(out, slot, p, n, color) {
+  const normal = normalFor(...p);
+  panel(
+    out,
+    slot,
+    normal.reduce((sum, x, i) => sum + x * n[i], 0) > 0 ? p : [...p].reverse(),
+    color,
+  );
+}
+
+function walls(out, slot, ring, bottom, top, color) {
+  for (const [i, [x, z]] of ring.entries()) {
+    const [u, v] = ring[(i + 1) % ring.length];
+    if (Math.hypot(u - x, v - z) < 0.002) continue;
+    panelToward(
+      out,
+      slot,
+      [
+        [x, bottom, z],
+        [u, bottom, v],
+        [u, top, v],
+        [x, top, z],
+      ],
+      [v - z, 0, x - u],
+      color,
+    );
+  }
+}
+
+function cap(out, ring, y, color) {
+  const idx = triangulate(ring.flat());
+  for (let i = 0; i < idx.length; i += 3) {
+    const points = idx.slice(i, i + 3).map((j) => [ring[j][0], y, ring[j][1]]);
+    let n = normalFor(...points);
+    if (n[1] < 0) {
+      points.reverse();
+      n = normalFor(...points);
+    }
+    out.addTriangle(
+      'roof',
+      ref,
+      points,
+      n,
+      [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+      ],
+      color,
+    );
+  }
+}
+
 function streetWindow(out, x, y, width, detail) {
   box(out, 'glass', [x, y, 24.99], [x + width, y + 2.78, 25.04], glaze);
   box(out, 'plaster', [x - 0.13, y - 0.14, 25], [x + width + 0.13, y + 0.09, 25.24], ivory);
@@ -52,11 +110,8 @@ function streetWindow(out, x, y, width, detail) {
 
 function studio(out, tier) {
   const detail = tier === 'master';
-  box(out, 'plaster', [-24, 0, -2], [23, 15.25, 25], ivory);
-  box(out, 'plaster', [-24.35, 15.13, -2.26], [23.35, 15.48, 25.35], shade);
-  box(out, 'roof', [-23.8, 15.46, -1.9], [22.8, 15.79, 24.85], gray);
-  box(out, 'plaster', [-24.25, 0.06, -2.05], [23.25, 0.72, 25.19], shade);
-  box(out, 'glass', [-20, 0.62, 25.01], [9.6, 4.77, 25.32], glaze);
+  box(out, 'plaster', [-24, 15.11, 24.89], [23, 15.45, 25.15], shade);
+  box(out, 'glass', [-20, 0.025, 25.01], [9.6, 4.77, 25.175], glaze);
   box(out, 'aluminum', [-20.2, 4.7, 25.25], [9.8, 4.89, 25.48], gutter);
   for (let bay = 0; bay < 9; bay++) {
     const x = -21.7 + bay * 4.85;
@@ -79,14 +134,33 @@ function studio(out, tier) {
   }
 }
 
+const left = site.front.left + 0.095;
+const right = site.front.right - 0.095;
+const rearDepth = (x) => {
+  const intersections = site.addition.flatMap(([a, b], i) => {
+    const [c, d] = site.addition[(i + 1) % site.addition.length];
+    return ((a <= x && c >= x) || (c <= x && a >= x)) && Math.abs(c - a) > 0.001
+      ? [b + ((x - a) / (c - a)) * (d - b)]
+      : [];
+  });
+  return Math.min(...intersections);
+};
 function roofPoint(t) {
-  const bend = Math.max(0, 1 - Math.abs(t - 0.69) / 0.31);
-  return [-26 + 51 * t, 14.2 + 5.1 * bend + 2.1 * t, -28.7 + 4.3 * Math.sin(Math.PI * t)];
+  const x = left + (right - left) * t;
+  const fold = Math.max(0, 1 - Math.abs(t - 0.67) / 0.34);
+  const plane = Math.max(0, 1 - Math.abs(t - 0.47) / 0.26);
+  return [x, 15.43 + 3.72 * fold + 0.86 * t, rearDepth(x) + 0.07 + 1.38 * plane];
 }
 
 function rearPoint(t, elevation, offset = 0) {
   const [x, y, z] = roofPoint(t);
-  return [x, 4.02 + (y - 4.02) * elevation, z + (1 - elevation) * (0.7 + 2.3 * t) + offset];
+  const floorZ = rearDepth(x) + 0.05;
+  const lean = (1 - elevation) * Math.max(0.09, 0.54 + 1.04 * t);
+  return [
+    x,
+    0.27 + 4.04 + (y - 4.31) * elevation,
+    z * elevation + floorZ * (1 - elevation) + lean + offset,
+  ];
 }
 
 function cladding(out, cols, rows) {
@@ -135,11 +209,11 @@ function annex(out, tier) {
     const b = (col + 1) / cols;
     const frontA = roofPoint(a);
     const frontB = roofPoint(b);
-    const back = (p) => [p[0], 15.5, 0.1];
+    const back = (p) => [p[0], 15.56, site.front.back];
     panel(out, 'roof', [frontA, frontB, back(frontB), back(frontA)].reverse(), gray);
     const bottomA = rearPoint(a, 0, 0.08);
     const bottomB = rearPoint(b, 0, 0.08);
-    const bottom = (p) => [p[0], 0.18, p[2] + 0.32];
+    const bottom = (p) => [p[0], 0.28, rearDepth(p[0]) + 0.07];
     panel(
       out,
       'glass',
@@ -152,27 +226,47 @@ function annex(out, tier) {
     panel(
       out,
       'aluminum',
-      [right, left, [left[0], 0.18, left[2] + 0.27], [right[0], 0.18, right[2] + 0.27]],
+      [
+        right,
+        left,
+        [left[0], 0.28, rearDepth(left[0]) + 0.055],
+        [right[0], 0.28, rearDepth(right[0]) + 0.055],
+      ],
       gutter,
     );
   }
+  const back = site.front.back;
   for (const t of [0, 1]) {
     const [x, y, z] = roofPoint(t);
-    const points = [
-      [x, 0, z + 2],
-      [x, 0, 0.1],
-      [x, 15.5, 0.1],
-      [x, y, z],
-    ];
-    panel(out, 'aluminum', t === 0 ? points : points.reverse(), tone(fin, 0.89));
+    const edge = [x, 0.28, rearDepth(x) + 0.04];
+    const points = [edge, [x, 0.28, back], [x, 15.56, back], [x, y, z]];
+    panelToward(out, 'aluminum', points, [t === 0 ? -1 : 1, 0, 0], tone(fin, 0.89));
   }
-  box(out, 'plaster', [-26, 0, -26.45], [24.7, 0.18, 0], shade);
 }
 
 const model = (out, tier) => {
-  studio(out, tier);
+  walls(out, 'plaster', site.outline, site.foundationY, 0.29, shade);
+  walls(out, 'plaster', site.studio, 0.28, 15.6, ivory);
+  cap(out, site.studio, 15.6, gray);
+  const sx = (site.front.right - site.front.left) / 47,
+    sz = (site.front.z - site.front.back) / 27;
+  const point = ([x, y, z]) => [site.front.left + (x + 24) * sx, y, site.front.z + (z - 25) * sz];
+  const direction = ([x, y, z]) => normalize([x / sx, y, z / sz]);
+  const fitted = {
+    addQuad(slot, mat, p, n, uv, c) {
+      out.addQuad(slot, mat, p.map(point), direction(n), uv, c);
+    },
+    addTriangle(slot, mat, p, n, uv, c) {
+      out.addTriangle(slot, mat, p.map(point), direction(n), uv, c);
+    },
+    addConvexPolygon(slot, mat, p, n, uv, c) {
+      out.addConvexPolygon(slot, mat, p.map(point), direction(n), uv, c);
+    },
+  };
+  studio(fitted, tier);
   annex(out, tier);
 };
+
 export const buildMaster = (out) => model(out, 'master');
 export const buildDistrict = (out) => model(out, 'district');
 export const buildSkyline = (out) => model(out, 'skyline');

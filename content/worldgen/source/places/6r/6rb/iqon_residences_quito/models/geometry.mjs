@@ -5,6 +5,8 @@ import {
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
+import site from './site-controls.json' with { type: 'json' };
+
 export const surfaces = {
   body: { graph: 'concrete_boardformed', slot: 'wall', roughness: 0.88, metallic: 0 },
   terrace: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.89, metallic: 0 },
@@ -19,18 +21,6 @@ const glass = [0.26, 0.33, 0.34];
 const iron = [0.47, 0.5, 0.47];
 const green = [0.36, 0.45, 0.28];
 const darkGreen = [0.29, 0.36, 0.22];
-const podiumOutline = [
-  [-23.84, 31.93],
-  [-17.03, 0.28],
-  [-5.38, 2.45],
-  [-1.15, -0.08],
-  [6.85, -34.45],
-  [23.84, -30.93],
-  [11.53, 23.59],
-  [3.69, 31.93],
-  [-8.67, 34.45],
-];
-
 function planRing(origin, width, depth, angle, y) {
   const c = Math.cos(angle),
     s = Math.sin(angle);
@@ -42,61 +32,91 @@ function planRing(origin, width, depth, angle, y) {
   ].map(([x, z]) => [origin[0] + x * c + z * s, y, origin[1] - x * s + z * c]);
 }
 
+function surface(out, slot, points, shade, top = false) {
+  if (top && normalFor(points[0], points[1], points[2])[1] < 0) points = [...points].reverse();
+  const normal = normalFor(points[0], points[1], points[2]);
+  if (points.length === 4) quad(out, slot, points, normal, shade);
+  else out.addTriangle(slot, 'palette:#ffffff', points, normal, [[0, 0], [1, 0], [0, 1]], shade);
+}
+
+function shell(out, outline, y0, y1, slot, shade, subdivide = false) {
+  const point = ([x,z],y) => [x,y,z];
+  for (const [i,a] of outline.entries()) {
+    const b = outline[(i + 1) % outline.length];
+    surface(out, slot, [point(a,y0),point(a,y1),point(b,y1),point(b,y0)], shade);
+    if (!subdivide) continue;
+    const n = Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/5.1);
+    for (let j=0;j<n;j++) {
+      const x=a[0]+(b[0]-a[0])*j/n;
+      const z=a[1]+(b[1]-a[1])*j/n;
+      box(out,'body',[x-.18,y0,z-.19],[x+.18,y1,z+.19],pale);
+    }
+  }
+}
+
+function cap(out, outline, y, upper) {
+  const faces=earcut(outline.flat());
+  for(let i=0;i<faces.length;i+=3){
+    const p=faces.slice(i,i+3).map(k=>[outline[k][0],y,outline[k][1]]);
+    if(normalFor(...p)[1]>0!==upper)p.reverse();
+    surface(out,'terrace',p,floor);
+  }
+}
+
+function arcadeFloor(out, detail) {
+  const under = p => [p[0],p[1]-.43,p[2]];
+  const section = detail === 0
+    ? site.floor.filter(([p],i) => i === 0 || i === site.floor.length-1 || site.arcadeOuter.some(([x,z])=>p[0]===x&&p[2]===z))
+    : site.floor;
+  for(const [i,a] of section.slice(0,-1).entries()){
+    const b=section[i+1];
+    surface(out,'terrace',[a[0],a[1],b[0]],floor,true);
+    surface(out,'terrace',[a[1],b[1],b[0]],floor,true);
+    surface(out,'terrace',[a[0],b[0],under(b[0]),under(a[0])],concrete);
+    surface(out,'terrace',[b[1],a[1],under(a[1]),under(b[1])],concrete);
+  }
+  for (const k of [0,site.floor.length-1]){
+    const [a,b]=site.floor[k];
+    const front=[a,b,under(b),under(a)];
+    surface(out,'terrace',k===0?front:front.reverse(),concrete);
+  }
+  const positions=site.arcadeOuter;
+  for (const [i,a] of positions.slice(0,-1).entries()){
+    const b=positions[i+1];
+    const n=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/(detail===0 ? 15 : 9));
+    for(let j=0;j<n;j++){
+      const t=(j+.6)/n;
+      const x=a[0]+(b[0]-a[0])*t-.34;
+      const z=a[1]+(b[1]-a[1])*t;
+      const bottom=site.floor.reduce((best,v)=>
+        Math.abs(v[0][2]-z)<Math.abs(best[0][2]-z)?v:best)[0][1]-.44;
+      box(out,'body',[x-.25,bottom,z-.25],[x+.25,5.45,z+.25],concrete);
+    }
+  }
+}
+
 function podium(out, detail) {
-  const area = podiumOutline.reduce((sum, a, i) => {
-    const b = podiumOutline[(i + 1) % podiumOutline.length];
-    return sum + a[0] * b[1] - b[0] * a[1];
-  }, 0);
-  const plan = area > 0 ? [...podiumOutline].reverse() : podiumOutline;
-  const point = (i, y) => [plan[i][0], y, plan[i][1]];
-  for (let i = 0; i < plan.length; i++) {
-    const j = (i + 1) % plan.length;
-    for (const [low, high, slot, tint] of [
-      [0, 0.63, 'terrace', floor],
-      [0.63, 5.4, 'glass', glass],
-      [5.4, 6.24, 'body', pale],
-      [6.24, 9.43, 'body', concrete],
-    ]) {
-      const p = [point(i, low), point(j, low), point(j, high), point(i, high)];
-      quad(out, slot, p, normalFor(...p.slice(0, 3)), tint);
-    }
-    if (detail > 0) {
-      const a = plan[i],
-        b = plan[j];
-      const count = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5.1);
-      for (let k = 0; k < count; k++) {
-        const x = a[0] + ((b[0] - a[0]) * k) / count;
-        const z = a[1] + ((b[1] - a[1]) * k) / count;
-        box(out, 'body', [x - 0.25, 0.62, z - 0.27], [x + 0.25, 5.39, z + 0.27], pale);
-      }
-    }
+  const walls=site.occupied;
+  const full=site.outline;
+  const contour=detail===0 ? site.foundation.filter(([x,z])=>walls.some(([u,v])=>x===u&&z===v)) : site.foundation;
+  for(const [i,a] of contour.entries()){
+    const b=contour[(i+1)%contour.length];
+    surface(out,'terrace',[[a[0],a[2],a[1]],[a[0],.04,a[1]],[b[0],.04,b[1]],[b[0],b[2],b[1]]],floor);
   }
-  const cap = earcut(plan.flat(), [], 2);
-  for (const y of [0, 9.43]) {
-    for (let i = 0; i < cap.length; i += 3) {
-      const p = cap.slice(i, i + 3).map((k) => point(k, y));
-      if (normalFor(...p)[1] > 0 !== y > 0) p.reverse();
-      out.addTriangle(
-        'terrace',
-        'palette:#ffffff',
-        p,
-        [0, y > 0 ? 1 : -1, 0],
-        [
-          [0, 0],
-          [1, 0],
-          [1, 1],
-        ],
-        floor,
-      );
-    }
-  }
+  shell(out,walls,0,.63,'terrace',floor);
+  shell(out,walls,.63,5.4,'glass',glass,detail>0);
+  shell(out,full,5.40,6.24,'body',pale);
+  shell(out,full,6.24,9.43,'body',concrete);
+  cap(out,full,5.40,false);
+  cap(out,full,9.43,true);
+  arcadeFloor(out,detail);
 }
 
 function core(out, detail) {
   const profile = [
     [-15.51, 21.4],
-    [-15.51, -10.63],
-    [10.73, -10.63],
+    [-15.51, site.rearCoreZ],
+    [10.73, site.rearCoreZ],
     [12.13, 7.8],
     [11.18, 17.23],
     [6.31, 23.23],
@@ -112,19 +132,19 @@ function core(out, detail) {
   for (let i = 0; i < count; i++) {
     const y = 9.53 + i * (123 / count);
     for (const [x0, x1, z] of [
-      [-15.63, -12.4, -10.68],
-      [-7.7, -4.9, -10.68],
-      [0.94, 3.7, -10.68],
-      [8.2, 10.74, -10.68],
+      [-15.63, -12.4, site.rearCoreZ - .05],
+      [-7.7, -4.9, site.rearCoreZ - .05],
+      [0.94, 3.7, site.rearCoreZ - .05],
+      [8.2, 10.74, site.rearCoreZ - .05],
     ]) {
       box(out, 'body', [x0, y, z - 0.11], [x1, y + 0.72, z + 0.04], i % 5 === 0 ? pale : concrete);
     }
     if (detail > 0) {
       const y1 = y + 0.28;
-      box(out, 'body', [-15.54, y, -10.78], [10.8, y1, -10.54], pale);
+      box(out, 'body', [-15.54, y, site.rearCoreZ - .15], [10.8, y1, site.rearCoreZ + .09], pale);
       if (detail === 2) {
         for (const x of [-11.1, -8.2, -5.2, -2.2, 0.7, 3.7, 6.65, 9.5]) {
-          box(out, 'metal', [x - 0.036, y1, -10.73], [x + 0.036, y + 3.49, -10.58], iron);
+          box(out, 'metal', [x - 0.036, y1, site.rearCoreZ - .10], [x + 0.036, y + 3.49, site.rearCoreZ + .05], iron);
         }
       }
     }
@@ -204,7 +224,7 @@ function residence(out, detail) {
     wrapCorner(out, i, y, detail);
   }
   if (detail > 0) {
-    box(out, 'body', [-5.19, 129.64, -9.12], [4.23, 132.42, -5.4], concrete);
+    box(out, 'body', [-5.19, 129.64, -5.70], [4.23, 132.42, -1.98], concrete);
     box(out, 'terrace', [-13.14, 131.07, 11.41], [-5.33, 132.2, 19.14], floor);
   }
 }

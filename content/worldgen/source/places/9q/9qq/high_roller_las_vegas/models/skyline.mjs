@@ -1,4 +1,4 @@
-// Skyline geometry sha256:b2a26cb787574bee386a3ae911d29f4140d43a0af45cdbe4d3954e049b766ebd
+// Skyline geometry sha256:0bb2848712e3bdb067f0e642b90308efc69b9c5b0c9e5747b5ef7b2820e306ed
 import { centerModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-center-models.mjs';
 
 const model = centerModels.find(({ id }) => id === 'high_roller_las_vegas');

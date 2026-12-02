@@ -40,7 +40,7 @@ function block(out, x, z, w, d, h, col) {
   loft(out, 'roof', [parapet(h - 0.07), parapet(h + 0.27)], roof);
 }
 function shell(out, detail) {
-  B(out, 'base', -35.3, 35.3, -24.36, 23.24, -0.44, 0.55, base);
+  B(out, 'base', -35.3, 35.3, -24.36, 23.24, -2.2, 0.55, base);
   block(out, 0, -8.3, 69.8, 31.72, 11.45, buff);
   block(out, -25.95, 11.6, 17.73, 22.76, 12.26, pale);
   block(out, 25.95, 11.6, 17.73, 22.76, 12.26, pale);
@@ -79,7 +79,7 @@ function shell(out, detail) {
 }
 
 function entrance(out, detail) {
-  B(out, 'base', -18.01, 18.01, 16, 27.57, 0.12, 1.84, base);
+  B(out, 'base', -18.01, 18.01, 16, 27.57, -2.2, 1.84, base);
   const n = [4, 6, 8, 9][detail];
   for (let i = 0; i < n; i++) {
     const z = 27.53 + (i * 3.37) / n;
@@ -90,7 +90,7 @@ function entrance(out, detail) {
       15.3,
       z,
       z + 3.38 / n,
-      -0.065,
+      -2.2,
       1.78 - (i * 1.68) / n,
       i % 2 ? base : stone,
     );
@@ -129,9 +129,30 @@ function entrance(out, detail) {
       B(out, 'trim', a, b, 16.32, 16.42, 4.49, 4.64, dark);
     }
 }
+// Fit the original façade and roof bands to the retained W288801150 axes.
+function fitted(out) {
+  const align = ([x, y, z]) => [-4.25 + 0.64 * x, y, -6 + 0.884 * z];
+  const face = (method, slot, ref, points, uv, color) => {
+    const placed = points.map(align);
+    out[method](slot, ref, placed, normalFor(placed[0], placed[1], placed[2]), uv, color);
+  };
+  return {
+    addTriangle(slot, ref, points, _normal, uv, color) {
+      face('addTriangle', slot, ref, points, uv, color);
+    },
+    addQuad(slot, ref, points, _normal, uv, color) {
+      face('addQuad', slot, ref, points, uv, color);
+    },
+    addConvexPolygon(slot, ref, points, _normal, uv, color) {
+      face('addConvexPolygon', slot, ref, points, uv, color);
+    },
+  };
+}
+
 function build(out, detail) {
-  shell(out, detail);
-  entrance(out, detail);
+  const fit = fitted(out);
+  shell(fit, detail);
+  entrance(fit, detail);
 }
 
 export const buildSkyline = (out) => build(out, 0);

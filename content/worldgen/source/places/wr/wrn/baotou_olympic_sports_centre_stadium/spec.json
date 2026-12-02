@@ -1,0 +1,252 @@
+{
+  "id": "baotou_olympic_sports_centre_stadium",
+  "assetId": "molen.worldgen.structure.baotou_olympic_sports_centre_stadium",
+  "title": "Baotou Olympic Sports Centre Stadium",
+  "category": "outdoor athletics stadium",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 109.91447657346725,
+    "latitude": 40.62684530256353
+  },
+  "visualBrief": "Open oval athletics stadium with asymmetric rising silver east and west crescent canopies, a two-tier concrete bowl with the renewed red and blue seating and an oval athletics track around the retained marked playing field.",
+  "size": [
+    217.77369689941406,
+    54.82600021362305,
+    278.50559997558594
+  ],
+  "actualBounds": {
+    "min": [
+      -109.22679901123047,
+      -2,
+      -137.610107421875
+    ],
+    "max": [
+      108.5468978881836,
+      52.82600021362305,
+      140.89549255371094
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X east and +Z south along the exact mapped north–south pitch.",
+    "origin": "Retained pitch corner-centroid at the PMTiles ground datum."
+  },
+  "sourceFacts": [
+    "The official venue identifies two asymmetric crescents rising inward from the east and west sides, an open oval, two seating decks and a 52.826 m canopy crest.",
+    "Contractor and city reports document the 400 m athletics track around the field.",
+    "Exact map outline and named pitch fix the separate placement. The radial indoor arena occupies an independent building to the northwest."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.nmgesports.com/venue/118/8/1/order.shtml",
+    "https://www.nfty.com.cn/index.php?a=index&aid=711&c=View&m=home",
+    "https://www.baotounews.com.cn/445807/445798/2026/04/43194467.html",
+    "https://www.baotounews.com.cn/443566/2026/07/44336850.html",
+    "https://mousoukai-shenzhen.hatenablog.com/entry/2023/06/24/191108",
+    "https://www.openstreetmap.org/way/479470073",
+    "https://www.openstreetmap.org/relation/9090858"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      109.91447657346725,
+      40.62684530256353
+    ],
+    "heading": 0,
+    "groundModelY": 0.18,
+    "source": "https://www.openstreetmap.org/relation/9090858",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Exact retained annulus for the stadium and distinct paired crescents. The separate marked pitch remains native, with an independently fitted athletics track around it."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The seating sections, concourse slots, external supports and particular track curves are medium-fi approximations.",
+    "Retained elevation interpolates the parent grid. Track follows the rendered site at 600 exact surface controls and the native marked pitch is drawn by World Explorer."
+  ],
+  "qaCameras": [
+    {
+      "name": "west wing and southern opening",
+      "position": [
+        -207,
+        101,
+        190
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "east wing and north opening",
+      "position": [
+        225,
+        121,
+        -188
+      ],
+      "lookAt": [
+        6,
+        17,
+        5
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wr/wrn/baotou_olympic_sports_centre_stadium/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.93
+      },
+      "seat": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.69
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.79
+      },
+      "glazing": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.65
+      },
+      "track": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.96
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.93
+          },
+          "seat": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.69
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.65
+          },
+          "track": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.93
+          },
+          "seat": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.69
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.65
+          },
+          "track": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 15504,
+    "vertices": 31008,
+    "materials": 6,
+    "bytes": 1306196,
+    "sha256": "sha256:13dbd63db35ccdf1d272546d8fdc5c7c3c4dd62838fb4c60812ecfd8e988370d"
+  }
+}

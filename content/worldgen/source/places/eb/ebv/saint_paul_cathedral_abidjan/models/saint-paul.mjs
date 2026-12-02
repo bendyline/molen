@@ -4,11 +4,9 @@ import {
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import {
-  box,
-  quad,
-  tube,
-} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   stone: { graph: 'concrete_plain', slot: 'wall', roughness: 0.85, metallic: 0 },
@@ -140,8 +138,9 @@ function ring(x, y, z, w, d) {
 }
 
 function pylon(out, tier) {
+  const axisShift = site.pylonFeet[0][2] + 46.5;
+  const shifted = ([x, y, z, w, d]) => [x + 0.3, y, z + axisShift, w, d];
   const stem = [
-    [0, 0.45, -46.5, 3.35, 4.55],
     [0, 10.1, -47.5, 3.05, 3.72],
     [0, 23.9, -48.6, 2.51, 2.88],
     [0, 38.5, -47.8, 1.92, 2.24],
@@ -152,7 +151,7 @@ function pylon(out, tier) {
   loft(
     out,
     'stone',
-    stem.map((r) => ring(...r)),
+    [site.pylonFeet[0], ...stem.map(shifted)].map((r) => ring(...r)),
     light,
   );
   const arms = [
@@ -166,15 +165,15 @@ function pylon(out, tier) {
     loft(
       out,
       'stone',
-      arms.map(([x, y, z, w, d]) => ring(s * x, y, z, w, d)),
+      arms.map(([x, y, z, w, d]) => ring(...shifted([s * x, y, z, w, d]))),
       tint(white, s === 1 ? 1 : 0.95),
     );
     const sweep = [
-      [s * 15, 0.51, -39.2, 1.85, 2.08],
-      [s * 14.1, 6.5, -40.5, 1.75, 1.7],
-      [s * 9.5, 16.8, -44.6, 1.34, 1.44],
-      [s * 4.2, 27.6, -47.2, 0.93, 1.11],
-      [s * 1.7, 38.4, -47.6, 0.63, 0.85],
+      site.pylonFeet[s === -1 ? 1 : 2],
+      [s * 10.1, 6.5, -73.1, 1.2, 1.55],
+      [s * 8.2, 16.8, -68.8, 1.18, 1.44],
+      [s * 4.2 + 0.3, 27.6, -61.9, 0.93, 1.11],
+      [s * 1.7 + 0.3, 38.4, -47.6 + axisShift, 0.63, 0.85],
     ];
     loft(
       out,
@@ -193,25 +192,55 @@ function pylon(out, tier) {
     const finish = edge.map(
       (value, axis) => value + (mid[axis] - value) * t + (axis === 1 ? 0.12 : 0),
     );
-    const start = [(i - 3) * 0.34, 58.6 + Math.abs(3 - i) * 0.65, -41.73];
+    const start = [0.3 + (i - 3) * 0.34, 58.6 + Math.abs(3 - i) * 0.65, -41.73 + axisShift];
     const radius = tier === 'skyline' ? 0.115 : 0.074;
     tube(out, 'steel', start, finish, radius, tint(shaded, 0.58), n);
   }
 }
 
-function forecourt(out, tier) {
-  box(out, 'base', [-42, 0, -47], [42, 0.52, 33], paving);
-  for (let i = 0; i < 5; i++) {
-    const s = i * 0.72,
-      y = 0.54 - i * 0.101;
-    box(
-      out,
+function deck(out, tier) {
+  const vertices =
+    tier === 'skyline' ? site.coarseSamples.map((i) => site.foundation[i]) : site.foundation;
+  for (let i = 0; i < vertices.length; i++) {
+    const a = vertices[i],
+      b = vertices[(i + 1) % vertices.length];
+    face(out, 'base', [a, [a[0], floor, a[2]], [b[0], floor, b[2]], b], paving);
+  }
+  const indices = earcut(site.outline.flat());
+  for (let i = 0; i < indices.length; i += 3) {
+    const p = indices.slice(i, i + 3).map((j) => [site.outline[j][0], floor, site.outline[j][1]]);
+    out.addTriangle(
       'base',
-      [-38 - s * 0.45, 0, 24 + s],
-      [38 + s * 0.45, y, 32 + s],
-      tint(paving, 0.91 + (i % 3) * 0.055),
+      'palette:#ffffff',
+      p,
+      [0, 1, 0],
+      [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+      ],
+      paving,
     );
   }
+  for (let i = 0; i < site.steps.length - 1; i++) {
+    const near = site.steps[i],
+      far = site.steps[i + 1];
+    for (let j = 0; j < near.length - 1; j++) {
+      const a = near[j],
+        b = near[j + 1];
+      const c = [far[j][0], a[1], far[j][2]],
+        d = [far[j + 1][0], b[1], far[j + 1][2]];
+      face(out, 'base', [a, c, d, b], tint(paving, 1.08));
+      const bottom = i === site.steps.length - 2 ? 0.37 : 0;
+      const lowC = [c[0], far[j][1] - bottom, c[2]];
+      const lowD = [d[0], far[j + 1][1] - bottom, d[2]];
+      face(out, 'base', [lowC, lowD, d, c], paving);
+    }
+  }
+}
+
+function forecourt(out, tier) {
+  deck(out, tier);
   if (tier === 'skyline') return;
   for (const x of [-28, -16, 16, 28]) {
     beam(

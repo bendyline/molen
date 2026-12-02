@@ -62,5 +62,38 @@
     "frame": "sha256:946547708ceab4d3bab61f55aec38274ab36c83729af14bb217ee1661def345f",
     "receipt": ".artifacts/next-100-landmarks/seattle-native-pacific/native-views/rainier_tower_seattle-trial/corner-grade-absolute.json",
     "hold": "One human-feature tile reported a degenerate building outer ring in several cutout captures. A paired downhill capture settled with no pending retries. Resolve the intermittent cutout-context retry before activation."
+  },
+  "gradedExactSiteReview": {
+    "reviewedOn": "2026-12-01",
+    "status": "draft-review",
+    "evidence": ".artifacts/next-100-landmarks/seattle-final-placement-pacific/rainier-candidate-review.json",
+    "evidenceSha256": "sha256:14f9d61f475f4a05f385c0a252120a4d39cf9fdc6993ffa18aadb67bd87af735",
+    "verified": [
+      "The installed model submits visible street geometry and both World Explorer frames settle with default road grading and street fit.",
+      "The exact replacement is limited to the tower and two attached mapped parts at z15, with protected buildings and routes preserved.",
+      "All eight footing vertices contact the retained scene terrain. Both views show the installed lower apron meeting grade."
+    ],
+    "blocker": "The University Street-facing model mouth is visibly intersected by the rising site surface. Its authored metal bottom is 0.863 m below ground and its glass bottom is about 0.763 m below ground. The opposite mouth uses a repeated symmetric mesh and has a +0.044 m center clearance. The documented public entrance faces 5th Avenue, a third facade for which this model has no opening. An exact placed site approach or documented arcade and threshold dimensions are needed before revising the pedestrian interface.",
+    "orientationControls": {
+      "retainedRoadFeatures": {
+        "path": ".artifacts/next-100-landmarks/parallel-seattle/rainier_tower_seattle-map.json",
+        "sha256": "sha256:aa2d399a579fe25cdc41a8d0b98d0f0dcdf6d0990966755715a2cd4b1e68fd3c"
+      },
+      "universityStreet": {
+        "featureId": 35184434501520,
+        "modelSide": "+Z",
+        "approximateCentreLineAtModelOriginMeters": 36.3
+      },
+      "fifthAvenue": {
+        "featureId": 35184800336930,
+        "modelSide": "+X",
+        "approximateCentreLineAtModelOriginMeters": 30.2
+      },
+      "modeledGlazingSides": [
+        "+Z",
+        "-Z"
+      ],
+      "sourceRecipe": "content/worldgen/source/places/c2/c23/rainier_tower_seattle/models/curved-concrete-pedestal.mjs"
+    }
   }
 }

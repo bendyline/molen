@@ -1,4 +1,4 @@
-// Skyline geometry sha256:5a80f8e86ab20cc16e4a3fbbea185feb8514f64c8312a248668bcdc76cb867c8
+// Skyline geometry sha256:2a105e356dbdfadfb11a607805f78f66e1c6da7f751cdc112d5a97a5639492ee
 import { cityCenterModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-citycenter-models.mjs';
 
 const model = cityCenterModels.find(({ id }) => id === 'planet_hollywood_las_vegas');

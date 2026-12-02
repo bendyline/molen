@@ -1,0 +1,224 @@
+{
+  "id": "expo_xxi_warsaw",
+  "assetId": "molen.worldgen.structure.expo_xxi_warsaw",
+  "title": "EXPO XXI Warszawa",
+  "category": "exhibition and trade centre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.96179336309433,
+    "latitude": 52.22530211581096
+  },
+  "sourceFacts": {
+    "modelTopMeters": 12.8,
+    "baseMinMeters": -2.072,
+    "hallOneClearWidthMeters": 42,
+    "hallOneClearLengthMeters": 125,
+    "hallOneUsableHeightMeters": 8
+  },
+  "visualBrief": "Bow-fronted red brick foyer with arched bays and deep blue glass, connected to the diagonal and eastern exhibition sheds.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces toward the Prądzyńskiego exhibition approach",
+    "origin": "Named independent Centrum Expo XXI POI at native ground datum."
+  },
+  "geometrySource": "Original exterior from retained Hall 1–3 parts and published operator plans.",
+  "referencePages": [
+    "https://warsawconvention.pl/Obiekt/expo-xxi-warszawa/",
+    "https://wot.waw.pl/wp-content/uploads/2015/03/EXPO-XXI-Presentation-general_en_sm.pdf#page=3",
+    "https://wot.waw.pl/wp-content/uploads/2015/03/EXPO-XXI-Presentation-general_en_sm.pdf#page=5",
+    "https://expoxxi.pl/wp-content/uploads/2022/08/HALL_1.pdf#page=1",
+    "https://expoxxi.pl/wp-content/uploads/2022/08/HALA_1.pdf#page=2",
+    "https://www.salebiznesowe.pl/warszawa/warszawskie-centrum-expo-xxi-sp-z-oo",
+    "https://www.openstreetmap.org/way/124742982",
+    "https://whc.unesco.org/en/list/030/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      20.96179336309433,
+      52.22530211581096
+    ],
+    "heading": 0,
+    "elevation": 108.82065445184708,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/124742982"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u3/u3q/expo_xxi_warsaw/models/expo-exterior.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.15,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.38,
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.59,
+            "metallic": 0.17
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.27
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.59,
+            "metallic": 0.17
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.27
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Panel rhythm, roof profiles, brick window positions and door geometry are approximate exterior reconstructions from public references.",
+    "Retained viewer grade establishes approximate foundation, entry and loading thresholds."
+  ],
+  "qaCameras": [
+    {
+      "name": "entry-and-halls",
+      "position": [
+        57,
+        40,
+        176
+      ],
+      "lookAt": [
+        24,
+        6,
+        4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "roof-and-service",
+      "position": [
+        -78,
+        44,
+        -143
+      ],
+      "lookAt": [
+        13,
+        7,
+        1
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    202.06399536132812,
+    14.872000217437744,
+    137.51429748535156
+  ],
+  "actualBounds": {
+    "min": [
+      -80.88700103759766,
+      -2.072000026702881,
+      -92.0613021850586
+    ],
+    "max": [
+      121.17699432373047,
+      12.800000190734863,
+      45.45299530029297
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4374,
+    "vertices": 9644,
+    "materials": 6,
+    "bytes": 403408,
+    "sha256": "sha256:3ee4bdb050c56bde5e6286fe555ab862dd48f69e7f364f0d40cd1093326969eb"
+  }
+}

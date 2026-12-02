@@ -11,20 +11,20 @@
   },
   "visualBrief": "Three nested curved bands · Roofline stepping from the 174-meter central crescent · Low glazed drop-off in front of the southern bend",
   "size": [
-    135.42816162109375,
+    133.6999969482422,
     176,
-    75.83620834350586
+    74.96167755126953
   ],
   "actualBounds": {
     "min": [
-      -63,
+      -62.599998474121094,
       -2,
-      -30
+      -29.770000457763672
     ],
     "max": [
-      72.42816162109375,
+      71.0999984741211,
       174,
-      45.83620834350586
+      45.19167709350586
     ]
   },
   "nativeAxes": {
@@ -35,6 +35,11 @@
   "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
   "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
@@ -54,6 +59,7 @@
   "referencePages": [
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
     "https://www.rvapc.com/works/vdara-hotel-spa-at-citycenter/",
+    "https://assets.contentstack.io/v3/assets/bltc6ce635bc4868eb2/blt63688ff3e9c84ef2/vdara-property-map.pdf#page=1",
     "https://build.protomaps.com/20261031.pmtiles",
     "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
   ],
@@ -208,20 +214,21 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The northern covered-link entry and exterior guest thresholds are approximate. The separate mapped pedestrian connections and tram retain their native geometry."
   ],
   "qaCameras": [
     {
       "name": "boulevard",
       "position": [
-        25.028305053710938,
+        24.304999542236327,
         3,
-        77.83620834350586
+        77.19167709350586
       ],
       "lookAt": [
-        4.714080810546875,
+        4.25,
         22,
-        7.91810417175293
+        7.710838317871094
       ],
       "fov": 52
     }
@@ -230,10 +237,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1980,
-    "vertices": 3960,
-    "materials": 4,
-    "bytes": 169040,
-    "sha256": "sha256:5afd63432d8ace962ae53cb4c2ab523458f561ae5964c6347579fcf70b5c5bee"
+    "triangles": 2272,
+    "vertices": 4676,
+    "materials": 5,
+    "bytes": 198816,
+    "sha256": "sha256:b0db891301f6917e23caee8d0b05270985560aa8c2f42b1ddc475fe2958d0c77"
   }
 }

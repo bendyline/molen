@@ -1,4 +1,4 @@
-// Skyline geometry sha256:13af67962b3965ad758c2f9ee1e92e3e7d6e202e0eeae7ffc098e50569161d58
+// Skyline geometry sha256:c4656af0bbda0d1a8e623640134137a2ba072fc2520f18f62a0fa59c6415be1e
 import { venueModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-venues-models.mjs';
 
 const model = venueModels.find(({ id }) => id === 'the_venetian_las_vegas');

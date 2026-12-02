@@ -1,0 +1,284 @@
+{
+  "id": "ningxia_grand_theatre_yinchuan",
+  "assetId": "molen.worldgen.structure.ningxia_grand_theatre_yinchuan",
+  "title": "Ningxia Grand Theatre",
+  "category": "modern civic theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.23287111520767,
+    "latitude": 38.48535342948159
+  },
+  "visualBrief": "A square stone podium, petal-shaped double-curved stone cladding, rounded dome, and a wide glazed west lobby.",
+  "size": [
+    127.21585464477539,
+    46.900001525878906,
+    137.06501007080078
+  ],
+  "actualBounds": {
+    "min": [
+      -63.72433090209961,
+      -7.25,
+      -67.79719543457031
+    ],
+    "max": [
+      63.49152374267578,
+      39.650001525878906,
+      69.26781463623047
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the west lobby and civic forecourt. +X runs south along the theatre frontage.",
+    "origin": "Local platform grade datum for the exterior model"
+  },
+  "sourceFacts": {
+    "grossFloorAreaSquareMeters": 48610,
+    "identity": "Performance theatre, secondary event auditorium and rehearsal halls",
+    "exterior": "Square lower form, rounded dome and lotus-petal shaped stone curtain-wall panels"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.openstreetmap.org/way/334447455",
+    "https://www.bucg.com/xwxx/qydt/20110928/1725-m.shtml",
+    "https://library.ttcdw.com/dev/upload/webUploader/202308/1691578065da800270f7fcf553.pdf#page=1",
+    "https://www.stone139.com/news/show-10060.html",
+    "https://bkso.baidu.com/item/%E5%AE%81%E5%A4%8F%E5%A4%A7%E5%89%A7%E9%99%A2/18522621?fromModule=lemma_inlink",
+    "https://news.jcgcw.com/technology/50343.html",
+    "https://whc.unesco.org/en/list/1736/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      106.23287111520767,
+      38.48535342948159
+    ],
+    "heading": -1.6591267672818928,
+    "groundModelY": 0,
+    "elevationMeters": 1111.75,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b401adb0e567602394644d742b72cebdeb59c21a2018c2500cdc04b93ffb7563",
+    "source": "https://www.openstreetmap.org/way/334447455",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The square theatre foundation follows retained W334447455. The petalled stone shell and glazed west lobby face the civic forecourt. Ningxia Museum and Library stay independent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The primary mapped platform is exact. The roof height, individual petal profiles and glazing divisions are representative exterior estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-lobby-and-petals",
+      "position": [
+        -95,
+        40,
+        201
+      ],
+      "lookAt": [
+        0,
+        13,
+        9
+      ],
+      "fov": 43
+    },
+    {
+      "name": "dome-and-square-base",
+      "position": [
+        136,
+        105,
+        -114
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "glazed-public-lobby",
+      "position": [
+        -36,
+        12,
+        114
+      ],
+      "lookAt": [
+        0,
+        13,
+        59
+      ],
+      "fov": 40
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wq/wqg/ningxia_grand_theatre_yinchuan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "platform": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "petal": {
+        "slot": "wall",
+        "graph": "stone_travertine",
+        "roughness": 0.79,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.53,
+        "metallic": 0.28
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.58,
+        "metallic": 0.28
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#c4d6d6",
+        "name": "Blue-grey theatre curtain wall",
+        "roughness": 0.25,
+        "metallic": 0.11
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "platform": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "petal": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.53,
+            "metallic": 0.28
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.58,
+            "metallic": 0.28
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#c4d6d6",
+            "name": "Blue-grey theatre curtain wall",
+            "roughness": 0.25,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "platform": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "petal": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.53,
+            "metallic": 0.28
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.58,
+            "metallic": 0.28
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#c4d6d6",
+            "name": "Blue-grey theatre curtain wall",
+            "roughness": 0.25,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 23662,
+    "vertices": 47492,
+    "materials": 6,
+    "bytes": 1997432,
+    "sha256": "sha256:aea7963edd14a90806246e68aaebcbdfc70131b87be1ad6a834efe8411de64eb"
+  }
+}

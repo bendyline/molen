@@ -1,0 +1,209 @@
+{
+  "id": "belarusian_state_circus_minsk",
+  "assetId": "molen.worldgen.structure.belarusian_state_circus_minsk",
+  "title": "Belarusian State Circus",
+  "category": "historic circus theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.567502856254578,
+    "latitude": 53.904290750737175
+  },
+  "visualBrief": "Pale classical rotunda beneath a shallow silver dome, with a curved Corinthian entrance colonnade, three stepped window registers, a low public stair and the separately massed attached rear premises.",
+  "size": [
+    99.7442855834961,
+    32.95000076293945,
+    96.40582752227783
+  ],
+  "actualBounds": {
+    "min": [
+      -54.243587493896484,
+      -6.5,
+      -91.85582733154297
+    ],
+    "max": [
+      45.50069808959961,
+      26.450000762939453,
+      4.550000190734863
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the semicircular public portico toward Independence Avenue.",
+    "origin": "Retained named venue POI in WGS84, at 199.35 m above sea level."
+  },
+  "sourceFacts": {
+    "opened": 1959,
+    "architect": "Vladimir Zhukov",
+    "restorationCompleted": 2010,
+    "publishedDomeSpanMetres": 42,
+    "publishedInteriorFloorToDomeMetres": 23.5,
+    "mappedMainEnvelopeWay": 1118730334
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.ais.by/story/5936",
+    "https://www.caparol.by/obekty/pamjatniki-arkhitektury/belorusskii-gosudarstvennyi-cirk-g-minsk-2008-g",
+    "https://blog.vp.by/2015/09/belgoscirk-iznutri.html",
+    "https://files.knihi.com/Knihi/uploaded06/Guy_Picarda.Minsk_A_Historical_Guide_and_Short_Administrative_professional_and_Commercial_Directory.pdf#page=122",
+    "https://www.websmi.by/2017/07/k-950-letiyu-minska-istoriya-prospekta-nezavisimosti/",
+    "https://www.openstreetmap.org/way/1118730334"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      27.567502856254578,
+      53.904290750737175
+    ],
+    "heading": -2.4400080831498716,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1118730334",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The local axis runs from the mapped roof centre through the ten mapped columns. Representative terrace and stair are aligned to the retained front platform and terrain."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Representative public exterior. The street-to-dome height, bay spacing, carved capitals, roof joins and stair details are approximations. The mapped ticket office and surrounding transport remain separate context.",
+  "qaCameras": [
+    {
+      "name": "avenue",
+      "position": [
+        -6,
+        51,
+        92
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "rear",
+      "position": [
+        76,
+        53,
+        -87
+      ],
+      "lookAt": [
+        0,
+        10,
+        -11
+      ],
+      "fov": 43
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u9/u9e/belarusian_state_circus_minsk/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.87
+      },
+      "masonry": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      },
+      "standing": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.59,
+        "metallic": 0.17
+      },
+      "window": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.73
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "standing": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.59,
+            "metallic": 0.17
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "standing": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.59,
+            "metallic": 0.17
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 18471,
+    "vertices": 38709,
+    "materials": 4,
+    "bytes": 1618000,
+    "sha256": "sha256:69705587ca9f7d5cb42fb48ae9005e528e4a1cc8e769c8ad2a361ebb7bb704f7"
+  }
+}

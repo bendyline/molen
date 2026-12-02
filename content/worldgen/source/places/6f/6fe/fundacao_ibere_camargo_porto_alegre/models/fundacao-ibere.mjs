@@ -3,6 +3,8 @@ import {
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import site from './site-controls.json' with { type: 'json' };
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -30,6 +32,62 @@ function q(out, slot, p, tint) {
 function block(out, slot, lo, hi, tint) {
   box(out, slot, lo, hi, tint);
 }
+function stonePlatform(out, outer, holes = []) {
+  const polygon = [outer, ...holes];
+  const points = polygon.flat();
+  const holeIndices = polygon.slice(0, -1).map((_, i) =>
+    polygon.slice(0, i + 1).reduce((count, ring) => count + ring.length, 0),
+  );
+  const indices = earcut(points.flat(), holeIndices);
+  for (let i = 0; i < indices.length; i += 3) {
+    const triangle = indices.slice(i, i + 3).map(index => {
+      const [x, z] = points[index];
+      return [x, 0, z];
+    });
+    if (normalFor(...triangle)[1] < 0) triangle.reverse();
+    out.addTriangle('base', 'palette:#ffffff', triangle, [0, 1, 0],
+      [[0, 0], [1, 0], [0, 1]], warm);
+  }
+  for (const ring of polygon) {
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i], b = ring[(i + 1) % ring.length];
+      q(out, 'base', [[b[0], -0.81, b[1]], [a[0], -0.81, a[1]],
+        [a[0], 0, a[1]], [b[0], 0, b[1]]], warm);
+    }
+  }
+}
+
+function quarryRetainingWalls(out) {
+  for (const wall of site.bankWalls) {
+    for (const [i, a] of wall.slice(0, -1).entries()) {
+      const b = wall[i + 1];
+      const dx = b[0] - a[0], dz = b[1] - a[1];
+      const distance = Math.hypot(dx, dz);
+      const inset = [-(dz / distance) * 0.25, (dx / distance) * 0.25];
+      const bottom = ([x, z], offset = [0, 0]) => [x + offset[0], -0.80, z + offset[1]];
+      const top = ([x, z, y], offset = [0, 0]) => [x + offset[0], y, z + offset[1]];
+      q(out, 'base', [bottom(a, inset), bottom(b, inset), top(b, inset), top(a, inset)], warm);
+      q(out, 'base', [bottom(b), bottom(a), top(a), top(b)], warm);
+      q(out, 'base', [top(a), top(a, inset), top(b, inset), top(b)], warm);
+    }
+  }
+}
+
+function publicApproach(out) {
+  stonePlatform(out, site.outer, [site.courtyard]);
+  quarryRetainingWalls(out);
+  stonePlatform(out, site.apron);
+  const [innerLeft, innerRight, outerRight, outerLeft] = site.approach;
+  const lip = ([x, z], y) => [x, y, z];
+  const floor = -site.rise;
+  q(out, 'base',[lip(outerLeft, floor), lip(outerRight, floor),
+    lip(innerRight, 0), lip(innerLeft, 0)], white);
+  q(out, 'base',[lip(innerLeft, -0.80), lip(outerLeft, -0.80),
+    lip(outerLeft, floor), lip(innerLeft, 0)], warm);
+  q(out, 'base',[lip(outerRight, -0.80), lip(innerRight, -0.80),
+    lip(innerRight, 0), lip(outerRight, floor)], warm);
+}
+
 function mass(out, level) {
   const curve =
     level === 'skyline'
@@ -55,10 +113,11 @@ function mass(out, level) {
           [-13, 8],
           [-17, 3],
         ];
-  const ring = (y, k) => curve.map(([x, z]) => [x * k, y, z * k]);
+  const ring = (y, k) => [...curve].reverse().map(([x, z]) => [x * k, y, z * k]);
   loft(out, 'wall', [ring(2.35, 1.0), ring(23.2, 1.0), ring(26.35, 0.99)], white);
-  block(out, 'base', [-15.3, 0, -12.3], [15.3, 3.3, 3.4], warm);
-  block(out, 'glass', [-8.7, 0.3, 3.41], [9.5, 2.48, 3.55], glass);
+  block(out, 'base', [-10.85, 0, -8.9], [16.1, 2.37, 2.96], warm);
+  block(out, 'glass', [-8.7, 0.06, 2.91], [9.5, 2.40, 3.06], glass);
+  block(out, 'glass', [-8.1, 0.05, 3.06], [-4.3, 2.27, 3.12], dark);
   block(out, 'wall', [-16.6, 2.4, 3.2], [13.4, 3.45, 8.5], white);
   block(out, 'roof', [-12.0, 26.31, -12.4], [10.1, 26.57, -0.8], dull);
   for (const [a, b, y0, y1] of [
@@ -86,7 +145,7 @@ function ramp(out, section, width, height, level) {
   }
   const e = slices.at(-1);
   q(out, 'wall', [e[0], e[3], e[2], e[1]], white);
-  if (level === 'skyline') return;
+  if (level === 'skyline' || level === 'district') return;
   const [a, b, c] = section;
   const between = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
   const p = between(a, b, 0.32),
@@ -95,6 +154,7 @@ function ramp(out, section, width, height, level) {
   q(out, 'glass', [face(p, 0.5), face(r, 0.5), face(r, 1.34), face(p, 1.34)], glass);
 }
 function build(out, level) {
+  publicApproach(out);
   mass(out, level);
   ramp(
     out,
@@ -135,10 +195,13 @@ function build(out, level) {
     2.54,
     level,
   );
-  block(out, 'base', [-13, 0, 3.6], [11.2, 0.3, 13.6], warm);
-  block(out, 'wall', [-18, 0, -12.9], [-15.4, 5.4, -1.8], white);
-  block(out, 'frame', [-5.9, 0.1, 3.6], [-5.77, 2.36, 3.9], dark);
+  block(out, 'frame', [-6.23, 0.04, 3.07], [-6.11, 2.33, 3.14], dark);
+  if (level === 'master') {
+    for (const x of [-8.45, -4.2, 0.48, 5.04, 9.17])
+      block(out, 'frame', [x, 0.06, 3.04], [x + 0.045, 2.36, 3.13], dark);
+  }
 }
 export const buildMaster = (out) => build(out, 'master');
+export const buildStreet = (out) => build(out, 'street');
 export const buildDistrict = (out) => build(out, 'district');
 export const buildSkyline = (out) => build(out, 'skyline');

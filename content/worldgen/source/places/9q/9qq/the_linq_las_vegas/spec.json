@@ -9,22 +9,22 @@
     "longitude": -115.1706,
     "latitude": 36.11835
   },
-  "visualBrief": "Staggered cream guest wings with blue roof trim · Round glazed entry drum · Compact red-brick promenade storefront",
+  "visualBrief": "Staggered cream guest wings with blue roof trim · Continuous pearl and charcoal window grid · Low blue parapets across the staggered roof line",
   "size": [
-    73.80000305175781,
-    68,
-    151.0500030517578
+    110.98020935058594,
+    64.58999991416931,
+    172.01722717285156
   ],
   "actualBounds": {
     "min": [
-      -36.900001525878906,
-      0,
-      -71.55000305175781
+      -55.47199630737305,
+      -2.5899999141693115,
+      -86.20885467529297
     ],
     "max": [
-      36.900001525878906,
-      68,
-      79.5
+      55.50821304321289,
+      62,
+      85.8083724975586
     ]
   },
   "nativeAxes": {
@@ -35,16 +35,6 @@
   "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
   "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.brick",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
@@ -59,13 +49,21 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
     "https://mapcarta.com/W115773426",
     "https://www.wyndhamhotels.com/content/dam/property-assets/en-us/tq/usnv/las-vegas/51492/meetings/51492_linq_sales_kit.pdf",
-    "https://www.caesars.com/las-vegas/hotels/deals"
+    "https://www.caesars.com/las-vegas/hotels/deals",
+    "https://www.openstreetmap.org/way/115773426",
+    "https://www.openstreetmap.org/way/115771295",
+    "https://www.elkus-manfredi.com/project/linq-hotel-casino/"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -75,6 +73,9 @@
     ],
     "heading": -1.5707963267948966,
     "groundModelY": 0,
+    "mappedFootprint": "Retained W115773426 hotel wings only. The separate W115771295 casino, the LINQ Promenade, and neighboring High Roller remain native.",
+    "terrainElevation": 640.74,
+    "terrainBasis": "Standard World Explorer grade from retained original effective zoom-14 elevation at the hotel.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
   },
   "runtimeLodOverlay": {
@@ -86,20 +87,21 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The panel grid, individual rooftop enclosures and service-passage soffit are medium-fi approximations. The separate casino, promenade storefronts and ride remain native."
   ],
   "qaCameras": [
     {
       "name": "boulevard",
       "position": [
-        11.07000045776367,
+        16.66513977050781,
         3,
-        111.5
+        117.8083724975586
       ],
       "lookAt": [
-        0,
+        0.018108367919921875,
         22,
-        3.9749984741210938
+        -0.2002410888671875
       ],
       "fov": 52
     }
@@ -108,10 +110,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 928,
-    "vertices": 1816,
-    "materials": 6,
-    "bytes": 80128,
-    "sha256": "sha256:17287ed5af985cd81cb5c72005c80b26df93105afc98d9a29383240aabd769c1"
+    "triangles": 1756,
+    "vertices": 3580,
+    "materials": 5,
+    "bytes": 153168,
+    "sha256": "sha256:52ac2813f497fbba5206ab910169d894e8129658555e222f3d6015fe967936e6"
   }
 }

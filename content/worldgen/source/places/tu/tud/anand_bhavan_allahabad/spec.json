@@ -1,0 +1,253 @@
+{
+  "id": "anand_bhavan_allahabad",
+  "assetId": "molen.worldgen.structure.anand_bhavan_allahabad",
+  "title": "Anand Bhavan",
+  "category": "historic_house",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 81.86005,
+    "latitude": 25.45942
+  },
+  "visualBrief": "A two-storey Nehru family house with cream walls, pale blue-grey columns, shaded wraparound verandas, projecting west bow, delicate light railing and a small white rooftop chhatri. Architecture only.",
+  "size": [
+    35.15800094604492,
+    17.910000324249268,
+    21.025842666625977
+  ],
+  "actualBounds": {
+    "min": [
+      -16.658000946044922,
+      -3.5999999046325684,
+      -8.455842971801758
+    ],
+    "max": [
+      18.5,
+      14.3100004196167,
+      12.569999694824219
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Named retained main-house map point with sea-level datum at 98 m"
+  },
+  "sourceFacts": [
+    "Anand Bhavan is the former Nehru family home and current house museum in Prayagraj.",
+    "It stands separately from earlier residence Swaraj Bhavan and the Jawahar Planetarium inside the campus.",
+    "The conservation architect documented the historic residence, landscape and period-room restoration from 2012 to 2016.",
+    "The long arcaded verandas have a projecting west lawn bow and a single prominent ornamental roof pavilion."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://prayagraj.nic.in/tourist-place/anand-bhawan/",
+    "https://anlassociates.com/projects/anand-bhavan-gallery-and-museum-design",
+    "https://architizer.com/projects/anand-bhavan/",
+    "https://www.lutyenstrust.org.uk/portfolio-item/special-india-edition/",
+    "https://commons.wikimedia.org/wiki/File:Front_Anand_Bhawan_Allahabad_Dec23_A7C_08485.jpg",
+    "https://commons.wikimedia.org/wiki/File:Building_Entrance_-_Anand_Bhavan_-_The_Ancestral_House_Of_The_Nehru_Family_-_Prayagraj_20230722_152310.jpg",
+    "https://www.openstreetmap.org/way/193783819"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      81.86005,
+      25.45942
+    ],
+    "heading": -1.880201829339944,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/193783819",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The west lawn front includes the two verandas and bow. The public south porch is identified from the geotagged exterior and the mapped campus approach. The model fits only the main residence footprint."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof and railing profiles and heights are representative exterior values.",
+    "Underground features, interior exhibits and architectural lettering are outside the exterior model scope.",
+    "Retained campus landscape and neighboring buildings come from World Explorer map data."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-lawn",
+      "position": [
+        34,
+        22,
+        40
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        2
+      ],
+      "fov": 44
+    },
+    {
+      "name": "north-east",
+      "position": [
+        -29,
+        18,
+        -37
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tud/anand_bhavan_allahabad/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "facade": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.83
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.79
+      },
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.58,
+        "metallic": 0.11
+      },
+      "dark": {
+        "localRef": "palette:#364747",
+        "name": "shadowed wood and glass",
+        "slot": "window",
+        "roughness": 0.62,
+        "baseColorFactor": [
+          0.22,
+          0.29,
+          0.3,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "facade": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.83
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.79
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.58,
+            "metallic": 0.11
+          },
+          "dark": {
+            "localRef": "palette:#364747",
+            "name": "shadowed wood and glass",
+            "slot": "window",
+            "roughness": 0.62,
+            "baseColorFactor": [
+              0.22,
+              0.29,
+              0.3,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "facade": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.83
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.79
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.58,
+            "metallic": 0.11
+          },
+          "dark": {
+            "localRef": "palette:#364747",
+            "name": "shadowed wood and glass",
+            "slot": "window",
+            "roughness": 0.62,
+            "baseColorFactor": [
+              0.22,
+              0.29,
+              0.3,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 26508,
+    "vertices": 52584,
+    "materials": 5,
+    "bytes": 2214388,
+    "sha256": "sha256:7c1e252cebcea6f5ac2bc86f58e4db9ae2d5506d0fd3467a436db94a1dfcaa18"
+  }
+}

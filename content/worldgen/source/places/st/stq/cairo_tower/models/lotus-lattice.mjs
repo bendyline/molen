@@ -79,12 +79,14 @@ function deck(out, surface, y, r, sides, color) {
   }
 }
 function tower(out, sides, cells, rows) {
-  ring(out, 'plinth', 0, 15.6, 0.5, 15.6, sides, base);
-  ring(out, 'plinth', 0.5, 15.6, 0.5, 14.4, sides, base);
-  ring(out, 'plinth', 0.5, 14.4, 1.18, 13.9, sides, base);
-  ring(out, 'plinth', 1.18, 13.9, 1.18, 12.2, sides, base);
-  ring(out, 'plinth', 1.18, 12.2, 1.8, 11.6, sides, base);
-  deck(out, 'plinth', 1.8, 11.6, sides, base);
+  // Keep the base inside the mapped tower polygon and clear of adjoining buildings.
+  // The lowest ring reaches the retained grade on the west side of the tower.
+  ring(out, 'plinth', -3.5, 10.8, 0.5, 10.8, sides, base);
+  ring(out, 'plinth', 0.5, 10.8, 0.5, 10.1, sides, base);
+  ring(out, 'plinth', 0.5, 10.1, 1.18, 9.85, sides, base);
+  ring(out, 'plinth', 1.18, 9.85, 1.18, 9.4, sides, base);
+  ring(out, 'plinth', 1.18, 9.4, 1.8, 9.2, sides, base);
+  deck(out, 'plinth', 1.8, 9.2, sides, base);
   for (let i = 0; i + 1 < outer.length; i++) {
     const [y0, r0] = outer[i],
       [y1, r1] = outer[i + 1];

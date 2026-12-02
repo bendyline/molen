@@ -1,0 +1,222 @@
+{
+  "id": "lake_heart_pavilion_taichung",
+  "assetId": "molen.worldgen.structure.lake_heart_pavilion_taichung",
+  "title": "Lake Heart Pavilion",
+  "category": "historic pavilion",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.6842109561,
+    "latitude": 24.1436525524
+  },
+  "visualBrief": "Paired square lakeside pavilions on white concrete piers with dark curved hipped roofs, wood columns and latticed window bays joined by a short diagonal corridor.",
+  "size": [
+    16.775158882141113,
+    10.577805280685425,
+    17.37515926361084
+  ],
+  "actualBounds": {
+    "min": [
+      -8.412579536437988,
+      -2.299999952316284,
+      -8.582579612731934
+    ],
+    "max": [
+      8.362579345703125,
+      8.27780532836914,
+      8.792579650878906
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points south along the park grid. The twin roofs follow the diagonal lakeside connector.",
+    "origin": "At the retained Lake Heart Pavilion feature center."
+  },
+  "sourceFacts": [
+    "The National Cultural Memory collection describes two square pavilions rotated 45 degrees against their connecting walkway, with white concrete supports and wooden upper structure.",
+    "The pavilions date to the 1908 coasting railway completion event and were restored by Taichung in 2022–23.",
+    "The independent retained shelter outline is OpenStreetMap W322820685. The surrounding park and bridges remain distinct."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://nchdb.boch.gov.tw/assets/overview/monument/19990417000001",
+    "https://tcmb.culture.tw/zh-tw/detail?id=19990417000001&indexCode=BOCH_CountryCulture_11",
+    "https://www.taichung.gov.tw/8868/8872/9962/2373031",
+    "https://www.openstreetmap.org/way/322820685"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.6842109561,
+      24.1436525524
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W322820685",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Two joined square projections and the short connecting corridor follow the retained pavilion polygon. Treat the pier supports and separate park bridge geometry independently."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof tile details, post and cross-section dimensions approximate the restored exterior. Use ordinary World Explorer water level and native pier approach."
+  ],
+  "qaCameras": [
+    {
+      "name": "across Riye Lake",
+      "position": [
+        25,
+        12,
+        30
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "timber and eaves",
+      "position": [
+        -24,
+        10,
+        -23
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "twin roof plan",
+      "position": [
+        19,
+        25,
+        -19
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsm/lake_heart_pavilion_taichung/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "pier": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.83
+      },
+      "plaster": {
+        "graph": "stucco",
+        "slot": "wall",
+        "roughness": 0.86
+      },
+      "timber": {
+        "graph": "wood_plain",
+        "slot": "trim",
+        "roughness": 0.72
+      },
+      "roof": {
+        "graph": "slate",
+        "slot": "roof",
+        "roughness": 0.85
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "pier": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.83
+          },
+          "plaster": {
+            "graph": "stucco",
+            "slot": "wall",
+            "roughness": 0.86
+          },
+          "timber": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.72
+          },
+          "roof": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "pier": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.83
+          },
+          "plaster": {
+            "graph": "stucco",
+            "slot": "wall",
+            "roughness": 0.86
+          },
+          "timber": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.72
+          },
+          "roof": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3812,
+    "vertices": 7624,
+    "materials": 4,
+    "bytes": 323068,
+    "sha256": "sha256:f9a19ad2c937b06131cce95776437ce997ed9175880cf209f6f9a87ba82e59a3"
+  }
+}

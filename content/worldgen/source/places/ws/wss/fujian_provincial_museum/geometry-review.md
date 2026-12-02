@@ -1,16 +1,16 @@
 # Fujian Provincial Museum geometry review
 
-Reviewed on 2026-12-01 from three exterior angles and at all four runtime detail levels. Broad front steps lead to a recessed glass entry beneath the silver saddle roof. Relief panels terminate one wing and a small circular stone volume terminates the other. Exterior museum cladding is original geometry and shared materials.
+The exhibition-hall shell follows the exact irregular mapped footprint and its lake-facing orientation. The lower stair meets a short fitted stone forecourt. The neighboring Fujian Art Museum, campus roads and shoreline remain intact.
 
-Provincial design article identifies the saddle-like folded roof and sculptural columns. Dimensions are visual estimates interpreted from the exterior.
+Representative exterior. Stair and forecourt details are approximate, and only the immediate forecourt within the mapped campus road is represented. The separate plaza monument is outside the exhibition-hall asset. The standard viewer scatters a few small plants through the stone apron; the retained terrain has no mapped paving polygon at that point.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 566 | 1000 | 1 |
-| district | 1584 | 4000 | 6 |
-| street | 3142 | 16000 | 6 |
-| closeup | 3142 | 64000 | 6 |
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 537 |
+| district | 1439 |
+| street | 2785 |
+| closeup | 2785 |
 
-Source generation reproduced the same bytes under `--check`. Asset import, four detail level hashes and scene validation passed. District, street and closeup preserve the source shared-surface bindings. The local geometry views show the model colors. The shared material appearance at the site remains part of live review. Source sha256:c7884ea109f1e267d05226f0af519b7ae755358b7e6c8a197e3414721b2c097a. Runtime sha256:45c66bb20475d9a3ca1611056f88fa6885f3bf3b2f0162ff9038ba1e43956dfa. Preview sha256:2c57f2c3a061dc7e680a7621fd81df2f5a8c0fb8fcfc4e49f8b15ac3d68c62df. Geometry review sheet sha256:9e4e22a12b932e32c9ba63ddc4eef3703ca0b419c7af1824ff8e1a607a2dd1b0.
+Source sha256:f5da771135750a0fcfe8f214535cb388b90269dfa5d79ef25f2a47bc34a7434d. Runtime sha256:3b69047ebb19aa6b7e21e074b7aad11804b378ab75b3953c8a5b11cf0bbc6792.
 
-Named exhibit building at West Lake and the separate lake-side natural museum figure are distinct. The model contains the current principal museum building. Keep the registered placement in draft pending orientation, ground contact, footprint and overlap review in World Explorer. [Map feature](https://mapcarta.com/W311521711)
+[Native geographic placement review](native-placement-review.json)

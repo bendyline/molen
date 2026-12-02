@@ -1,4 +1,4 @@
-// Skyline geometry sha256:43a2bcb00ce57fab2b0e57ec649c3f1411af0de5a47789ff45b887f000fdff38
+// Skyline geometry sha256:516e236541a10d7f9d7523f272afa237ee8d8c76f0c4ea0f4a9fd56d609f8558
 import { venueModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-venues-models.mjs';
 
 const model = venueModels.find(({ id }) => id === 'the_palazzo_las_vegas');

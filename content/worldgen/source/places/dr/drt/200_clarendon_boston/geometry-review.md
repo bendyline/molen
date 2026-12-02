@@ -1,9 +1,16 @@
 # 200 Clarendon Street geometry review
 
-Henry Cobb’s reflective rhomboid prism rises 241 m from the modeled base to its flat crown. The long side facets have a subtle glazing rhythm. Each short face carries the full-height notch and the entrance is a smaller inset at the foot of the Copley-facing side.
+The modeled shaft matches its mapped rhomboid. The rebuilt flat canopy fits the mapped lobby entrance and all three posts meet the paved approach. The adjoining lower wing, Trinity Church and mapped streets remain intact.
 
-Two sharp diagonal corners and the narrow dark reveals read distinctly between the reflective faces. The skyline and district levels retain the flat crown and exact modeled height. The district scales simplify the original glazing rhythm.
+The lobby canopy and its local thresholds are representative medium-fi details.
 
-The portable scene validated and reached tick 30 with hash `sha256:8550a536b9deafb7fbd7015e2e58467584880cd37cfb87e3944d97f88ad506a1`. The deterministic master and four runtime files passed independent byte and hash verification. The named shared surface bindings match the world material catalog.
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 358 |
+| district | 2502 |
+| street | 10062 |
+| closeup | 10062 |
 
-The site is a draft. Acquire complete OSM W405843558, Trinity Church and Copley Square approaches, and the modeled near-grade terrain in the Back Bay block. The signed world orientation and footprint overlap remain to be tested.
+Source sha256:e5550611d82ae07a37126cfbc738be157ee7598c23ff699bbfb4dbe75e30bfdd. Runtime sha256:d71e243756d114455c68152ea010054642d5f8fbae1053d157f170044ecda8eb.
+
+[Native geographic placement review](native-placement-review.json)

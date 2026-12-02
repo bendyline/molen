@@ -1,22 +1,16 @@
 # Media-TIC geometry review
 
-The southeast oblique checks the triangle field and southwest cushions in a common view. Key features at pedestrian height are the open entrance area, green bracing and stacked dark glazing. Reverse and overhead views check the separate glass walls and rooftop panels.
+The southeast view checks the diagonal bracing and triangular cushion field. The reverse side shows the stacked glass and rooftop panels. Shared-material WebGL views preserve the open entrance across the front.
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors, geometry shading and approximate glass opacity. Molen browser lighting and native Earth grade remain pending.
+The foundation has a 0.55 m skirt below the authored datum. In World Explorer the skirt meets the existing plaza on all four corners, and the retained street and sidewalk remain clear. The named W208429163 opening matches the approximate square envelope and removes the duplicate. Entry thresholds and plaza furniture remain representative.
 
-| Check | Evidence |
+| Check | Result |
 | --- | --- |
-| Source master | 2,880 triangles. Byte-exact regeneration passed. `sha256:c7b52ca52699a5985e2a94e0d0938007e8d5c9d77bd541f06c2d65c73a6f9c2c`. |
-| Imported model | Molen hash verification passed. `sha256:05dcf953c405d46f0b1f6bbb24f8f765a3724696ea576dd673a38694d50ea155`. |
-| Skyline | 828 triangles. File hash and budget verified. `sha256:d1578d296c3c7aa4e0bc9290e804a43696eb2f7d3c3dbbbd0d086faf5b64c347`. |
-| District | 1,948 triangles. File hash and budget verified. `sha256:e99bfbc30708abc3e808584414537a59e066d03739b24c1f5f6c5456d685511d`. |
-| Street | 2,880 triangles. File hash and budget verified. `sha256:85418f34c7c613c48db18b52a69a9d489b4f91337e8a6d6d38e3ad4af757c0c5`. |
-| Closeup | 2,880 triangles. File hash and budget verified. `sha256:85418f34c7c613c48db18b52a69a9d489b4f91337e8a6d6d38e3ad4af757c0c5`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:5e54eca29201b0a5027eba6cf029d1029178cac391b206c61cf3b834dd5851da`. |
+| Authored source | sha256:d007c55c89a7a1311f1a7a94a757c6da87b6fb0e7253b461e3f626e379357442 |
+| Runtime import | sha256:c3795fa1d86afec43778b7523758a1bcd9f01ca6ed7c90384d0f7bf447c29bde |
+| skyline | 828 triangles, sha256:f203803e464db61f9d68b8184f29d0d86b3bbd90dbf83eac06cf828650450613 |
+| district | 1948 triangles, sha256:293ccf412a1befe4f678e4a73f0eb04bc6a7c56f0974ecff659b78e53cc63c67 |
+| street | 2880 triangles, sha256:b3b813297fcfaa7676d4c3f656283198562922c51b2cc6828b5413a81e3ee33e |
+| closeup | 2880 triangles, sha256:b3b813297fcfaa7676d4c3f656283198562922c51b2cc6828b5413a81e3ee33e |
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
-
-OpenStreetMap W208429163 names the building at Carrer de Roc Boronat and Sancho de Ávila. The ETFE supplier and architectural record identify the two sun-facing façades and establish an initial southeast bearing for the diaphragm. A city directory entrance pin lies east of the named building reference. Exact block edges and face bearings require map and native review.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+[Placement review](native-placement-review.json) · [Shared-material preview](preview.png)

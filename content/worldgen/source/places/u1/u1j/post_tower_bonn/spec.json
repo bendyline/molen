@@ -1,0 +1,210 @@
+{
+  "id": "post_tower_bonn",
+  "assetId": "molen.worldgen.structure.post_tower_bonn",
+  "title": "Post Tower, Bonn",
+  "category": "office tower",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.13004,
+    "latitude": 50.7155
+  },
+  "visualBrief": "Two offset glass half-ellipses form a high-rise silhouette. Four bridges cross the recessed central slot above the low glazed lobby.",
+  "size": [
+    85.50701904296875,
+    167.09999990463257,
+    39.83679389953613
+  ],
+  "actualBounds": {
+    "min": [
+      -42.491573333740234,
+      -4.599999904632568,
+      -19.90349578857422
+    ],
+    "max": [
+      43.015445709228516,
+      162.5,
+      19.933298110961914
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X follows the long axis between the two elliptical flanks",
+    "origin": "Tower center at the representative site grade"
+  },
+  "sourceFacts": [
+    "Helmut Jahn’s design separates the two half-ellipses by a published gap of approximately 7.2 m.",
+    "The four glazed sky gardens bridge the halves at intervals of nine storeys.",
+    "The independent tower follows the retained OpenStreetMap W32300556 footprint.",
+    "The retained high point is 162.5 m. The taller and shorter roof plates read separately."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://group.dhl.com/en/about-us/the-group/headquarters.html",
+    "https://jahn.studio/work/deutsche-post/",
+    "https://group.dhl.com/content/dam/deutschepostdhl/de/media-relations/press-releases/2025/pm-pt-grundsteinlegung-20250821.pdf#page=2",
+    "https://www.openstreetmap.org/way/32300556",
+    "https://whc.unesco.org/en/list/1631/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      7.13004,
+      50.7155
+    ],
+    "heading": 0.35462723102775884,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/32300556",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Four retained tiles establish the building envelope. The glazed halves and northwest forecourt align to this measured frame."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Glazing colors, mullion divisions, secondary roof height, and forecourt stair dimensions use representative exterior detail. The separate restaurant and service podium retain their native mapped geometry.",
+  "qaCameras": [
+    {
+      "position": [
+        115,
+        99,
+        137
+      ],
+      "lookAt": [
+        0,
+        78,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "position": [
+        -133,
+        77,
+        -144
+      ],
+      "lookAt": [
+        0,
+        76,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u1j/post_tower_bonn/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.89
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.63,
+        "metallic": 0.32
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.65,
+        "metallic": 0.27
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.27,
+        "metallic": 0.24
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.89
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.63,
+            "metallic": 0.32
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.27
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.24
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.89
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.63,
+            "metallic": 0.32
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.27
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.24
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3160,
+    "vertices": 6404,
+    "materials": 4,
+    "bytes": 271268,
+    "sha256": "sha256:2792fda12b5a73c16088fa8ddbfd38a27f5c7588d878c0abd1f056744c477588"
+  }
+}

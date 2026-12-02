@@ -24,12 +24,37 @@ const stone = rgb('aaa291'),
   darker = rgb('748987'),
   roof = rgb('777f7b'),
   glass = rgb('657675');
+// The retained house rectangle fixes the long and short axes. Exterior stairs
+// extend a little beyond the mapped roof edge, on the open frontage only.
+const widthScale = 0.78;
+const heightScale = 0.78;
+const depthScale = 0.61;
+const depthOrigin = 1.4175;
+function sitePoint([x, y, z]) {
+  return [x * widthScale, y * heightScale, (z - depthOrigin) * depthScale];
+}
+function stairBeam(out, start, end, width, height) {
+  beam(
+    out,
+    'rails',
+    sitePoint(start),
+    sitePoint(end),
+    width * widthScale,
+    height * heightScale,
+    darker,
+  );
+}
 function B(out, s, x, y, z, w, h, d, c) {
-  box(out, s, [x - w / 2, y, z - d / 2], [x + w / 2, y + h, z + d / 2], c);
+  box(out, s, sitePoint([x - w / 2, y, z - d / 2]), sitePoint([x + w / 2, y + h, z + d / 2]), c);
 }
 function hip(out, x, z, y, w, d, h) {
   const ring = (y, w, d) => chamferedRectangle(x, y, z, w, d, 0.2);
-  loft(out, 'roof', [ring(y, w, d), ring(y + h, w * 0.75, d * 0.065)], roof);
+  loft(
+    out,
+    'roof',
+    [ring(y, w, d).map(sitePoint), ring(y + h, w * 0.75, d * 0.065).map(sitePoint)],
+    roof,
+  );
 }
 function porch(out, detail) {
   B(out, 'iron', 0, 4.38, 6.55, 22.7, 0.28, 5.1, pale);
@@ -54,8 +79,8 @@ function porch(out, detail) {
       B(out, 'iron', x, y, 10.44, 7.1 / count + 0.29, 0.19, 1.42, pale);
     }
     for (const z of [9.68, 11.19]) {
-      beam(out, 'rails', [9.45 * side, 0.59, z], [2.04 * side, 4.39, z], 0.15, 0.25, darker);
-      beam(out, 'rails', [9.55 * side, 1.49, z], [2.14 * side, 5.23, z], 0.102, 0.105, darker);
+      stairBeam(out, [9.45 * side, 0.59, z], [2.04 * side, 4.39, z], 0.15, 0.25);
+      stairBeam(out, [9.55 * side, 1.49, z], [2.14 * side, 5.23, z], 0.102, 0.105);
       if (detail)
         for (let i = 0; i < 7; i++) {
           const f = i / 6;
@@ -65,7 +90,10 @@ function porch(out, detail) {
   }
 }
 function build(out, detail) {
-  B(out, 'base', 0, -0.35, 1.21, 27.2, 0.91, 23.7, stone);
+  box(out, 'base', [-9.05, -1.45, -4.9], [9.05, 0.44, 4.9], stone);
+  for (const x of [-7.1, 7.1]) {
+    box(out, 'base', [x - 0.42, -1.45, 5.1], [x + 0.42, 0.47, 6.14], stone);
+  }
   B(out, 'iron', 0, 0.55, -0.38, 22.1, 9.22, 11.2, iron);
   B(out, 'iron', 0, 0.57, 4.04, 7.9, 10.43, 6.4, pale);
   hip(out, 0, -0.57, 9.43, 23.51, 12.35, 2.26);

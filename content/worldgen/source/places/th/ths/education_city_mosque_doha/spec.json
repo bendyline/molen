@@ -1,0 +1,213 @@
+{
+  "id": "education_city_mosque_doha",
+  "assetId": "molen.worldgen.structure.education_city_mosque_doha",
+  "title": "Minaretein and Education City Mosque",
+  "category": "mosque and College of Islamic Studies",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 51.44690126180649,
+    "latitude": 25.317411806627746
+  },
+  "visualBrief": "Two pale leaning blade minarets rise on the northern end of a continuous folded ceramic roof. An open shaded approach threads below the lifted mosque, with five sculpted piers, a central courtyard and low glazed teaching wings.",
+  "size": [
+    200.0001983642578,
+    93.59999990463257,
+    229.95974731445312
+  ],
+  "actualBounds": {
+    "min": [
+      -107.4225082397461,
+      -3.5999999046325684,
+      -113.6303482055664
+    ],
+    "max": [
+      92.57769012451172,
+      90,
+      116.32939910888672
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z geographic south toward the Quranic Botanic Garden. Entry turns beneath the west arm.",
+    "origin": "Exact retained mosque POI in WGS84 at 11 m above sea level."
+  },
+  "sourceFacts": {
+    "architect": "Mangera Yvars Architects",
+    "documentedMinaretTopMetres": 90,
+    "minarets": 2,
+    "mosqueSupports": 5,
+    "mappedCompoundRelation": 10740451,
+    "roof": "Doubly-curved GRC envelope, spiral plan and courtyard"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.myaa.eu/urban/education-city/",
+    "https://www.educationcity.qa/en/destinations/minaretein-and-education-city-mosque",
+    "https://www.archnet.org/sites/19806?media_content_id=144473",
+    "https://www.istructe.org/journal/volumes/volume-94-(2016)/issue-3/digitally-designed-qatar-faculty-islamic-studies/",
+    "https://www.tgac.net/qatar-faculty-islamic-studies",
+    "https://www.arkitectureonweb.com/en/-/projects/qfis-university",
+    "https://www.openstreetmap.org/relation/10740451"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      51.44690126180649,
+      25.317411806627746
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/10740451",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The authored roof follows the retained spiral plan. Both minaret bases sit inside the narrow north lobes and lean toward Makkah."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Representative public exterior. Relative minaret lean, pier positions, folded sections, roof openings, teaching-wing glazing and relief are approximations. Sacred lettering and interiors are outside the model.",
+  "qaCameras": [
+    {
+      "name": "garden",
+      "position": [
+        -154,
+        49,
+        173
+      ],
+      "lookAt": [
+        -8,
+        27,
+        -20
+      ],
+      "fov": 48
+    },
+    {
+      "name": "campus",
+      "position": [
+        170,
+        113,
+        -143
+      ],
+      "lookAt": [
+        -7,
+        29,
+        -28
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/ths/education_city_mosque_doha/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "ceramic": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.79
+      },
+      "fairface": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7,
+        "metallic": 0.13
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.64,
+        "metallic": 0.08
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ceramic": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.79
+          },
+          "fairface": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.13
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ceramic": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.79
+          },
+          "fairface": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.13
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7817,
+    "vertices": 18613,
+    "materials": 4,
+    "bytes": 766684,
+    "sha256": "sha256:644c3de358c53c95620aaecf09753c764590c70686ba6ab1f5bf05ffd5b2be16"
+  }
+}

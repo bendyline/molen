@@ -1,9 +1,18 @@
 # Casa de Cultura Mario Quintana geometry review
 
-The documented former Majestic Hotel has paired pale pink wings spanning a passage with upper bridges and ornamented round corner bays. The model keeps that ground-level passage open.
+The former hotel wings follow the two retained map outlines. Three raised galleries cross the open Travessa dos Cataventos pedestrian passage.
 
-The exterior and low entry views distinguish the pink repeat bays, two rounded corners and raised gallery crossings. The skyline retains the separate blocks and passage opening.
+| Runtime level | Triangles | Draw calls |
+| --- | ---: | ---: |
+| skyline | 988 | 5 |
+| district | 2633 | 5 |
+| street | 3481 | 5 |
+| closeup | 4189 | 6 |
 
-Three master viewpoints and all four runtime variants were inspected. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:1736be883f2202778aa0817a50d55ad8dbacae95dd5291b3b6aea20ab6ad1f2a`. Shared bindings use the existing world material catalog.
+Mapped separate wing plans and three overhead arch spans, with continuous open ground, native graded footings and exterior façade treatment.
 
-The proposed placement remains a draft. Acquire both former hotel footprints, the current Travessa dos Cataventos passage and adjoining street levels. Measure the archway soffit clearance and check independent neighboring structures.
+Exterior grades and clearances are visualization estimates. Paving follows the native terrain and street renderer. Floor heights, ornament, detailed storefronts and roof details are medium-fi approximations.
+
+Deterministic source sha256:35801fdb678aee3c9104aad162c93cb2a70c2831fecc85a39a860d9079cd94f2 and canonical runtime sha256:d30571bba6efe32977dc6b5a0ebf219d79bf23a6a33b13f0674ca1597d37cc4e. All four detail levels and two shared-material views passed.
+
+[Native geographic review](native-placement-review.json)

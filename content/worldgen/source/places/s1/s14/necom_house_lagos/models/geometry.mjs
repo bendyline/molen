@@ -44,50 +44,51 @@ function face(out, slot, points, color) {
 }
 
 function lobby(out, detail) {
-  box(out, 'base', [-26, 0, -36], [28, 0.58, 18.2], shade);
-  box(out, 'panel', [-24.5, 0.57, -35.4], [26.9, 6.5, 15.9], sand);
-  box(out, 'panel', [-15.1, 0.56, 15.3], [15.1, 5.12, 17.0], light);
-  box(out, 'roof', [-24.87, 6.4, -35.83], [27.19, 6.81, 16.34], gray);
-  box(out, 'panel', [-22, 6.8, -33], [25.4, 10.83, -15.62], sand);
-  box(out, 'roof', [-22.16, 10.82, -33.3], [25.69, 11.11, -15.3], gray);
+  box(out, 'base', [-20.52, -12.1, -8.854], [20.55, 0.18, 8.68], shade);
+  box(out, 'panel', [-20.31, 0.12, -8.83], [20.42, 6.59, 8.27], sand);
+  box(out, 'roof', [-20.43, 6.37, -8.85], [20.53, 6.8, 8.42], gray);
+
+  box(out, 'base', [-20.43, -12.1, -53.46], [20.52, -9.08, -8.886], shade);
+  box(out, 'panel', [-20.34, -9.1, -53.36], [20.44, -1.36, -21.2], sand);
+  box(out, 'roof', [-20.47, -1.42, -53.55], [20.58, -1.03, -21.08], gray);
+  box(out, 'panel', [-20.34, -9.1, -21.23], [20.44, 1.91, -8.883], sand);
+  box(out, 'roof', [-20.47, 1.87, -21.25], [20.58, 2.26, -8.881], gray);
+  box(out, 'base', [-20.43, -12.1, -65.02], [-6.20, -9.08, -53.23], shade);
+  box(out, 'panel', [-20.34, -9.1, -64.96], [-6.29, -1.37, -53.12], sand);
+  box(out, 'roof', [-20.47, -1.42, -65.05], [-6.19, -1.03, -53.07], gray);
+  box(out, 'base', [-14.55, -0.1, 8.23], [-7.97, 0.24, 8.72], light);
+  box(out, 'base', [-14.55, -0.1, 7.83], [-7.97, 0.42, 8.32], light);
+
   if (detail === 'skyline') return;
-  const n = detail === 'master' ? 10 : 5;
-  for (let i = 0; i < n; i++) {
-    const x = -23 + (i * 47) / n;
-    const w = 47 / n - 0.5;
-    face(
-      out,
-      'glass',
-      [
-        [x, 1.37, 15.94],
-        [x + w, 1.37, 15.94],
-        [x + w, 5.53, 15.94],
-        [x, 5.53, 15.94],
-      ],
-      glass[i % glass.length],
-    );
-    face(
-      out,
-      'glass',
-      [
-        [x + w, 1.37, -35.44],
-        [x, 1.37, -35.44],
-        [x, 5.33, -35.44],
-        [x + w, 5.33, -35.44],
-      ],
-      glass[(i + 1) % glass.length],
-    );
+  const bays = detail === 'master' ? 12 : detail === 'street' ? 9 : 6;
+  for (let i = 0; i < bays; i++) {
+    const x = -19.46 + (i * 38.6) / bays;
+    const width = 38.6 / bays - 0.48;
+    face(out, 'glass', [
+      [x, 0.53, 8.30], [x + width, 0.53, 8.30],
+      [x + width, 5.4, 8.30], [x, 5.4, 8.30],
+    ], glass[i % glass.length]);
+    const z = -52.6 + (i * 42.2) / bays;
+    const depth = 42.2 / bays - 0.46;
+    for (const edge of [-20.38, 20.48]) {
+      const window = [
+        [edge, -7.94, z], [edge, -7.94, z + depth],
+        [edge, -3.85, z + depth], [edge, -3.85, z],
+      ];
+      face(out, 'glass', edge < 0 ? window : window.toReversed(), glass[(i + 1) % glass.length]);
+    }
   }
-  box(out, 'panel', [-9.83, 4.68, 15.95], [9.83, 5.17, 20.07], light);
-  for (const x of [-8.9, 8.9])
-    box(out, 'panel', [x - 0.22, 0.48, 19.61], [x + 0.22, 4.68, 20.08], sand);
+  box(out, 'panel', [-15.2, 4.67, 8.18], [-7.32, 5.08, 8.75], light);
+  for (const x of [-14.83, -7.66]) {
+    box(out, 'panel', [x - 0.16, 0.22, 8.48], [x + 0.16, 4.67, 8.72], sand);
+  }
 }
 
 function facade(out, detail) {
   const height = 147.9;
   const y0 = 6.58;
-  const x = 15.85,
-    z = 10.1;
+  const x = 20.20,
+    z = 8.37;
   box(out, 'panel', [-x, y0, -z], [x, height, z], sand);
   // The long side pairs two window groups around a broad concrete service strip.
   const sides = [
@@ -96,19 +97,14 @@ function facade(out, detail) {
     { span: 2 * x, map: (u, y, d) => [-u, y, -z - d], split: true },
     { span: 2 * z, map: (u, y, d) => [-x - d, y, u], split: false },
   ];
+  const [rows, wideBays, narrowBays] = {
+    master: [32, 11, 7],
+    street: [24, 9, 6],
+    district: [16, 7, 5],
+    skyline: [8, 5, 3],
+  }[detail];
   for (const [side, { span, map, split }] of sides.entries()) {
-    const rows = detail === 'master' ? 32 : detail === 'district' ? 16 : 8;
-    const bins = split
-      ? detail === 'master'
-        ? 11
-        : detail === 'district'
-          ? 7
-          : 5
-      : detail === 'master'
-        ? 7
-        : detail === 'district'
-          ? 5
-          : 3;
+    const bins = split ? wideBays : narrowBays;
     const h = (height - y0 - 4.7) / rows;
     for (let j = 0; j < rows; j++) {
       const y = y0 + 0.57 + j * h;
@@ -156,22 +152,22 @@ function facade(out, detail) {
   }
   box(out, 'panel', [-x - 0.36, height - 0.45, -z - 0.38], [x + 0.36, height, z + 0.38], light);
   box(out, 'roof', [-x + 0.4, height - 0.07, -z + 0.4], [x - 0.4, height + 0.12, z - 0.4], gray);
-  box(out, 'panel', [-x + 0.7, height, -8.92], [-5.7, 150.84, 5.6], shade);
-  box(out, 'panel', [0.2, height, -7.83], [7.45, 149.68, -2.15], sand);
+  box(out, 'panel', [-x + 0.72, height, -7.16], [-7.6, 150.84, 4.8], shade);
+  box(out, 'panel', [2.07, height, -3.45], [7.88, 150.7, 2.86], sand);
 }
 
 function equipment(out, detail) {
-  const center = [-10.1, -3.55];
+  const center = [5.1, -0.22];
   const ring = (y, r) => radialRing(y, r, r, detail === 'skyline' ? 8 : 12, center);
   loft(out, 'mast', [ring(150.6, 0.94), ring(157.3, 0.58), ring(160.3, 0.16)], red);
   loft(out, 'trim', [ring(155.3, 2.14), ring(155.84, 2.14)], gray);
   loft(out, 'trim', [ring(157.31, 1.34), ring(157.61, 1.34)], light);
   if (detail === 'skyline') return;
   for (const [x, z] of [
-    [-11.48, -3.55],
-    [-8.77, -3.55],
-    [-10.1, -4.91],
-    [-10.1, -2.19],
+    [3.72, -0.22],
+    [6.43, -0.22],
+    [5.10, -1.58],
+    [5.10, 1.14],
   ]) {
     beam(out, 'trim', [x, 155.64, z], [x, 158.65, z], 0.19, 0.19, light);
   }
@@ -185,5 +181,6 @@ function necom(out, detail) {
   equipment(out, detail);
 }
 export const buildModel = (out) => necom(out, 'master');
+export const buildStreet = (out) => necom(out, 'street');
 export const buildDistrict = (out) => necom(out, 'district');
 export const buildSkyline = (out) => necom(out, 'skyline');

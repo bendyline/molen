@@ -1,8 +1,8 @@
 # Horseshoe Las Vegas
 
-- Broad slab tower with pale chassis
+- T-plan Resort Tower with pale concrete frames
 - Dark paired guestroom facade grids
-- Long low porte-cochère over casino podium
+- Beige cornice above regular guestroom grids
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

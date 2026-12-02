@@ -1,0 +1,281 @@
+{
+  "id": "west_side_market_cleveland",
+  "assetId": "molen.worldgen.structure.west_side_market_cleveland",
+  "title": "West Side Market, Cleveland",
+  "category": "market hall",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.70302,
+    "latitude": 41.48465
+  },
+  "visualBrief": "Yellow-brick city market with arched glass, a long red-tile roof and a copper-capped corner clock tower.",
+  "size": [
+    76.73999786376953,
+    42.709998309612274,
+    37.63999938964844
+  ],
+  "actualBounds": {
+    "min": [
+      -38.91999816894531,
+      -0.949999988079071,
+      -18.81999969482422
+    ],
+    "max": [
+      37.81999969482422,
+      41.7599983215332,
+      18.81999969482422
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces Lorain Avenue",
+    "origin": "Mapped hall center at the retained ground datum"
+  },
+  "sourceFacts": [
+    "Hubbell and Benes designed the market, which opened in 1912.",
+    "The operator reports a 241 × 124 ft hall and a 137 ft clock tower.",
+    "The mapped occupied hall and tower lie on the northeast side of Lorain Avenue and West 25th Street."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://westsidemarket.org/about/market-history/",
+    "https://westsidemarket.org/about/",
+    "https://www.clevelandohio.gov/explore/about-cleveland/designated-landmarks/west-side-market",
+    "https://www.clevelandohio.gov/sites/clevelandmayor/files/WSM%20One%20Pager%20-%207.26.pdf#page=1",
+    "https://commons.wikimedia.org/wiki/Category:West_Side_Market",
+    "https://www.openstreetmap.org/way/93599980",
+    "https://whc.unesco.org/en/statesparties/us"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -81.70302,
+      41.48465
+    ],
+    "heading": 0.5404195002600272,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/93599980",
+    "orientationPolicy": "approximate-visualization",
+    "note": "West Side Market hall and corner clock tower follow named OpenStreetMap way 93599980. Lorain Avenue is the long south-side façade. The separately mapped surrounding market structures remain native."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Approximate exterior dimensions within the mapped envelope. The adjoining produce arcade, vendor signs, interiors and decorative sculpture are outside this exterior model."
+  ],
+  "qaCameras": [
+    {
+      "name": "lorain-and-25th",
+      "position": [
+        -65,
+        22,
+        63
+      ],
+      "lookAt": [
+        -13,
+        17,
+        1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "lorain-hall",
+      "position": [
+        20,
+        11,
+        67
+      ],
+      "lookAt": [
+        -5,
+        11,
+        3
+      ],
+      "fov": 52
+    },
+    {
+      "name": "roof-and-clock",
+      "position": [
+        -64,
+        55,
+        -67
+      ],
+      "lookAt": [
+        -8,
+        19,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dpm/west_side_market_cleveland/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.91
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.89
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.84
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.84
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.69
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#586971",
+        "name": "Recessed dark glass",
+        "roughness": 0.47
+      },
+      "clock": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "Clock dial and accents",
+        "roughness": 0.66
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.91
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.84
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#586971",
+            "name": "Recessed dark glass",
+            "roughness": 0.47
+          },
+          "clock": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Clock dial and accents",
+            "roughness": 0.66
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.91
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.84
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#586971",
+            "name": "Recessed dark glass",
+            "roughness": 0.47
+          },
+          "clock": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Clock dial and accents",
+            "roughness": 0.66
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2310,
+    "vertices": 4866,
+    "materials": 7,
+    "bytes": 206968,
+    "sha256": "sha256:649aeb35d2635575668f2e2d3d4eace2d30b4fb9c5daa8ab0686adc6bc3e4334"
+  }
+}

@@ -8,6 +8,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import retainedGrade from './retained-grade.json' with { type: 'json' };
 
 export const surfaces = {
   shell: { slot: 'roof', graph: 'metal_stainless_beadblasted', roughness: 0.68, metallic: 0.28 },
@@ -101,13 +102,14 @@ function roof(out, options) {
   }
 }
 
-function slab(out, radius, y0, y1, segments) {
+function slab(out, radius, y1, segments) {
+  const { offsets } = retainedGrade.levels.find((level) => level.stations === segments);
   const points = Array.from({ length: segments }, (_, i) => {
     const [x, , z] = shellPoint(i, segments, radius, 0);
     return [x, z];
   });
   const ring = (y) => points.map(([x, z]) => [x, y, z]);
-  const lower = ring(y0);
+  const lower = points.map(([x, z], i) => [x, offsets[i], z]);
   const upper = ring(y1);
   for (let i = 0; i < segments; i++) {
     const next = (i + 1) % segments;
@@ -169,10 +171,13 @@ function lobby(out, options) {
 
 function steps(out, options) {
   const count = options.stairCount;
+  const stairStart = 77.25;
+  const stairRun = retainedGrade.stairToeZ - stairStart;
   for (let i = 0; i < count; i++) {
     const y = 1.29 - (1.2 * i) / count;
-    const z = 77.25 + (7.0 * i) / count;
-    abox(out, 'plaza', [-25.1, 0, z], [24.9, y, z + 7.09 / count], paving);
+    const z = stairStart + (stairRun * i) / count;
+    const next = stairStart + (stairRun * (i + 1)) / count;
+    abox(out, 'plaza', [-25.1, retainedGrade.stairBaseY, z], [24.9, y, next], paving);
   }
   abox(out, 'shell', [-25.1, 5.45, 70.3], [25.1, 5.83, 79.95], titanium[1]);
   for (const x of [-22.5, 22.5])
@@ -184,13 +189,21 @@ function steps(out, options) {
     }
     abox(out, 'edge', [-19.7, 4.0, 72.6], [16, 4.105, 73.06], pier);
     for (const x of [-24.1, 0, 23.9]) {
-      beam(out, 'edge', [x, 2.09, 77.42], [x, 0.91, 84.28], 0.07, 0.07, pier);
+      beam(
+        out,
+        'edge',
+        [x, 2.09, 77.42],
+        [x, 0.91, retainedGrade.stairToeZ - 0.12],
+        0.07,
+        0.07,
+        pier,
+      );
     }
   }
 }
 
 function build(out, options) {
-  slab(out, 0.98, 0, 1.3, Math.min(options.sectors, 50));
+  slab(out, 0.98, 1.3, Math.min(options.sectors, 50));
   lobby(out, options);
   roof(out, options);
   steps(out, options);

@@ -9,22 +9,22 @@
     "longitude": -115.161261,
     "latitude": 36.140165
   },
-  "visualBrief": "Staggered tan high-rise slabs · Recessed green-grey balcony bands · Vertical pale corner piers",
+  "visualBrief": "Two tan towers and a low common lobby · Recessed green-grey balcony bands · Vertical pale corner piers",
   "size": [
-    139.4000015258789,
-    125,
-    89.6400032043457
+    122.61307573318481,
+    127.51299905776978,
+    111.19223308563232
   ],
   "actualBounds": {
     "min": [
-      -62.5,
-      0,
-      -41.7400016784668
+      -118.82195281982422,
+      -3.4000000953674316,
+      -11.336337089538574
     ],
     "max": [
-      76.9000015258789,
-      125,
-      47.900001525878906
+      3.7911229133605957,
+      124.11299896240234,
+      99.85589599609375
     ]
   },
   "nativeAxes": {
@@ -35,6 +35,11 @@
   "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
   "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
@@ -53,6 +58,12 @@
   ],
   "referencePages": [
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.openstreetmap.org/relation/6138877",
+    "https://www.skydb.net/building/986944784/hilton-grand-vacations-club,-tower-1-las-vegas/",
+    "https://www.skydb.net/building/578384275/hilton-grand-vacations-club-tower-2/",
+    "https://www.skyscrapercenter.com/building/hilton-grand-vacations-club-i/30411",
+    "https://www.skyscrapercenter.com/building/hilton-grand-vacations-club-ii/12708",
+    "https://cdn.ces.tech/ces/media/pdfs/ces-2019_hotel-quick-guide_final.pdf#page=17",
     "https://en.wikipedia.org/wiki/Hilton_Grand_Vacations_Club",
     "https://www.hilton.com/en/hotels/lasvsgv-hilton-grand-vacations-club-on-the-las-vegas-strip/hotel-location/"
   ],
@@ -62,33 +73,44 @@
       -115.161261,
       36.140165
     ],
-    "heading": -1.3707963267948966,
+    "heading": 1.7707963267948965,
     "groundModelY": 0,
+    "mappedFootprint": "The two high-rise components and low connecting lobby in retained R6138877. Independently mapped surrounding buildings remain native.",
+    "terrainElevation": 625.25,
+    "terrainBasis": "Standard World Explorer grade over the retained effective level-13 elevation and Protomaps.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/9q/9qq/hilton_grand_vacations_las_vegas_strip/models/skyline.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6
+    "errorMeters": 6,
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 1.5,
+        "prune": true
+      }
+    }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Balcony rhythm, the lower lobby levels and interpolated link widths are medium-fi approximations."
   ],
   "qaCameras": [
     {
       "name": "boulevard",
       "position": [
-        28.110000991821288,
+        -39.12345359325409,
         3,
-        79.9000015258789
+        131.85589599609375
       ],
       "lookAt": [
-        7.200000762939453,
+        -57.51541495323181,
         22,
-        3.0799999237060547
+        44.25977945327759
       ],
       "fov": 52
     }
@@ -97,10 +119,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1236,
-    "vertices": 2408,
-    "materials": 4,
-    "bytes": 104256,
-    "sha256": "sha256:365907c2e312eece22401bff98dff876a6dab00d20486952bc49c033cef6a444"
+    "triangles": 11844,
+    "vertices": 23726,
+    "materials": 5,
+    "bytes": 999528,
+    "sha256": "sha256:737c2dc14da21027a6b6b4ecb502bea2c0d314ae53484bbe4db0d76187210918"
   }
 }

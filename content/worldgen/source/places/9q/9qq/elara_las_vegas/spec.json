@@ -11,20 +11,20 @@
   },
   "visualBrief": "Broad blue curtain-wall blade · Narrow contrasting end pilasters · Stepped cap above the dark blue envelope",
   "size": [
-    103.27032852172852,
-    183,
-    79.4000015258789
+    173.45399475097656,
+    185,
+    63.63599872589111
   ],
   "actualBounds": {
     "min": [
-      -50.13719940185547,
-      0,
-      -42.400001525878906
+      -77.74099731445312,
+      -2,
+      -53.59299850463867
     ],
     "max": [
-      53.13312911987305,
+      95.71299743652344,
       183,
-      37
+      10.043000221252441
     ]
   },
   "nativeAxes": {
@@ -36,7 +36,7 @@
   "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stucco",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -49,17 +49,13 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
     "https://www.hiltongrandvacations.com/en/resorts-and-destinations/las-vegas/elara-a-hilton-club",
-    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas"
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.openstreetmap.org/relation/5342155"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -69,6 +65,9 @@
     ],
     "heading": 0,
     "groundModelY": 0,
+    "mappedFootprint": "Retained R5342155 hotel layer above the separate Miracle Mile layer; the hotel ground shape preserves the mapped mall sliver.",
+    "terrainElevation": 642.95,
+    "terrainBasis": "Standard World Explorer site using original effective zoom-14 Mapzen relief.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
   },
   "runtimeLodOverlay": {
@@ -80,20 +79,21 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The glass panel rhythm, crest setbacks and hotel entrance are medium-fi exterior approximations. The separate Miracle Mile relation and its circulation remain native."
   ],
   "qaCameras": [
     {
       "name": "boulevard",
       "position": [
-        16.988514137268066,
+        35.00409927368164,
         3,
-        69
+        42.04300022125244
       ],
       "lookAt": [
-        1.497964859008789,
+        8.986000061035156,
         22,
-        -2.700000762939453
+        -21.774999141693115
       ],
       "fov": 52
     }
@@ -102,10 +102,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 896,
-    "vertices": 1736,
-    "materials": 5,
-    "bytes": 76420,
-    "sha256": "sha256:c19920fc6a86c8ac4a9ac2ea22c1ece8f5b09a17520d95d6c5ac9869f0a4eb18"
+    "triangles": 2740,
+    "vertices": 5704,
+    "materials": 4,
+    "bytes": 240972,
+    "sha256": "sha256:9d4a91ad89c81de4a91bbb2b74518bf304d434f5de6d36a8b296ee66a4ca5b01"
   }
 }

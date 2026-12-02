@@ -20,6 +20,8 @@ const terracotta = rgb('ab694e'),
   deep = rgb('66685b');
 const red = rgb('ad8c6c'),
   dark = rgb('66564b');
+const footing = -1.95;
+const rearNotch = -1.4;
 
 function hip(out, x, z, r, s, y, h, topRatio, tier) {
   const A = [x - r, y, z - s],
@@ -33,7 +35,7 @@ function hip(out, x, z, r, s, y, h, topRatio, tier) {
   tri(out, 'tile', A, D, p, terracotta);
   tri(out, 'tile', C, B, q, terracotta);
   box(out, 'stone', [x - r, y - 0.16, z - s], [x + r, y, z + s], pale);
-  if (tier === 2)
+  if (tier === 3)
     box(
       out,
       'tile',
@@ -88,15 +90,18 @@ function circle(out, x, y, z, r, n, clock) {
 }
 
 function build(out, tier) {
-  box(out, 'plinth', [-24.7, 0, -14.2], [24.7, 0.52, 14.3], dust);
-  box(out, 'pale', [-24.3, 0.52, -13.8], [24.3, 7.39, 13.42], cream);
+  // The historic station's two wings enclose an open rail-side recess.
+  box(out, 'plinth', [-24.35, footing, rearNotch], [24.35, 0.52, 14.12], dust);
+  box(out, 'pale', [-24.17, 0.52, rearNotch], [24.17, 7.39, 13.42], cream);
   box(out, 'pale', [-12.15, 0.53, 12.8], [12.15, 8.58, 14.07], beige);
   box(out, 'stone', [-12.32, 7.91, 13.82], [12.32, 8.59, 14.3], pale);
-  box(out, 'pale', [-15.7, 7.4, -10.2], [15.7, 9.43, 11.9], cream);
-  hip(out, 0, 0.15, 16.17, 12.0, 9.43, 3.2, 0.72, tier);
+  box(out, 'pale', [-12.25, 7.39, rearNotch], [12.25, 9.43, 11.9], cream);
+  hip(out, 0, 5.27, 12.42, 6.92, 9.43, 3.2, 0.72, tier);
   for (const s of [-1, 1]) {
-    const x = s * 19.65;
-    hip(out, x, 0.15, 5.24, 13.85, 7.4, 2.82, 0.44, tier);
+    const x = s * 18.27;
+    box(out, 'plinth', [x - 6.08, footing, -13.8], [x + 6.08, 0.52, rearNotch], dust);
+    box(out, 'pale', [x - 5.91, 0.52, -13.6], [x + 5.91, 7.39, rearNotch], cream);
+    hip(out, x, -0.04, 6.19, 13.84, 7.39, 2.82, 0.44, tier);
   }
 
   const timeZ = 14.07;
@@ -104,35 +109,36 @@ function build(out, tier) {
   box(out, 'stone', [-4.18, 11.16, 10.08], [4.18, 11.43, 14.16], pale);
   box(out, 'stone', [-3.61, 16.17, 9.94], [3.61, 16.51, 14.24], pale);
   hip(out, 0, 12.08, 3.63, 2.17, 16.51, 2.32, 0.36, tier);
-  const n = tier === 2 ? 14 : tier === 1 ? 8 : 5;
+  const n = [5, 8, 11, 14][tier];
   for (const x of [-7.74, 0, 7.74]) {
     arch(out, x, 0.74, 14.089, x === 0 ? 2.08 : 1.67, x === 0 ? 6.39 : 5.65, n, tier ? 0.27 : 0);
     if (tier) circle(out, x, 7.3, 14.12, x === 0 ? 0.42 : 0.65, n, false);
   }
   if (tier) circle(out, 0, 13.73, 14.103, 1.09, n, true);
-  const count = tier === 2 ? 6 : tier === 1 ? 4 : 3;
+  const count = [3, 4, 5, 6][tier];
   for (let i = 0; i < count; i++) {
     const z = 13.83 + 2.53 * (1 - i / count);
-    box(out, 'plinth', [-12.9, 0, 13.77], [12.9, (0.51 * (i + 1)) / count, z], dust);
+    box(out, 'plinth', [-12.9, -0.5, 13.77], [12.9, (0.51 * (i + 1)) / count, z], dust);
   }
   if (!tier) return;
   for (const side of [-1, 1]) {
     for (let i = 0; i < 3; i++) {
       const x = side * (14.27 + i * 3.71);
-      arch(out, x, 1.78, 13.442, 0.87, 3.54, n, tier === 2 ? 0.16 : 0);
-      if (tier === 2) {
+      arch(out, x, 1.78, 13.442, 0.87, 3.54, n, tier >= 2 ? 0.16 : 0);
+      if (tier === 3) {
         box(out, 'stone', [x - 0.97, 1.62, 13.32], [x + 0.97, 1.85, 13.55], red);
         box(out, 'stone', [x - 0.061, 1.82, 13.48], [x + 0.061, 5.09, 13.541], pale);
       }
     }
   }
-  if (tier === 2) {
+  if (tier === 3) {
     for (let i = 0; i < 14; i++) {
       const x = (i - 6.5) * 3.24;
       box(out, 'stone', [x - 0.14, 6.85, 13.33], [x + 0.14, 7.19, 13.62], pale);
     }
   }
 }
-export const buildMaster = (out) => build(out, 2);
+export const buildMaster = (out) => build(out, 3);
+export const buildStreet = (out) => build(out, 2);
 export const buildDistrict = (out) => build(out, 1);
 export const buildSkyline = (out) => build(out, 0);

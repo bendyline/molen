@@ -1,6 +1,7 @@
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
+  extrude,
   quad4,
   rgb,
   tri,
@@ -19,6 +20,65 @@ const roof = ['9b6755', '986354', 'a2725c', 'ac755c'].map(rgb);
 const shadow = ['796658', '6c5a52', '897b71'].map(rgb);
 const glass = ['4c5250', '625b54', '555951'].map(rgb);
 const paving = rgb('a6a09a');
+// The four rotated corners are independently retained on the museum's building way.
+export const museumOutline = [
+  [-51.6643, 49.1044],
+  [-51.4655, -49.8681],
+  [48.487, -50.9646],
+  [51.5322, 49.1044],
+];
+const foundation = -3.4;
+const terrace = 1.4;
+// The front stair edge parallels the retained crossing walk. The rear stair
+// rises along the separate path that terminates at the promenade door.
+export const approaches = [
+  {
+    edge: 48.99,
+    side: 1,
+    controls: [
+      [2.2, 51.2063, 0.4889],
+      [3.3, 51.1531, 0.4889],
+      [7, 50.974, 0.4889],
+      [11.35, 50.7636, 0.4889],
+      [15.3, 50.5724, 0.4889],
+      [19.4, 50.374, 0.4889],
+      [20.5, 50.3208, 0.4889],
+    ],
+  },
+  {
+    edge: -50.11,
+    side: -1,
+    controls: [
+      [-24, -52.7, 1.3823],
+      [-23, -52.7, 1.3252],
+      [-21.6, -52.7, 1.2452],
+      [-20, -52.7, 1.1538],
+      [-17.9, -52.7, 1.2838],
+      [-15.8, -52.7, 0.9139],
+      [-13.5, -52.7, 0.7577],
+      [-12.8, -52.7, 0.707],
+      [-11.8, -52.7, 0.6347],
+    ],
+  },
+];
+
+function fitPoint([x, z]) {
+  const across = (x + 51) / 102;
+  const forward = (z + 51) / 102;
+  const [frontLeft, backLeft, backRight, frontRight] = museumOutline;
+  return frontLeft.map((value, axis) => {
+    const back = backLeft[axis] + (backRight[axis] - backLeft[axis]) * across;
+    const front = value + (frontRight[axis] - value) * across;
+    return 0.996 * (back + (front - back) * forward);
+  });
+}
+
+function entranceShift([x, z]) {
+  const approach = Math.max(0, Math.min(1, (z + 6) / 52));
+  const inner = Math.max(0, Math.min(1, (41 - Math.abs(x)) / 25));
+  return [x + 11.15 * approach * inner, z];
+}
+
 const blocks = [
   {
     bottom: [
@@ -88,7 +148,11 @@ const blocks = [
     ],
     base: 1.4,
   },
-];
+].map((block) => ({
+  ...block,
+  bottom: block.bottom.map((point) => fitPoint(entranceShift(point))),
+  top: block.top.map(([x, z, y]) => [...fitPoint(entranceShift([x, z])), y]),
+}));
 function skinPoint(block, index, u, v) {
   const next = (index + 1) % block.bottom.length;
   const [ax, az] = block.bottom[index],
@@ -166,7 +230,7 @@ function foyer(out, detail) {
     [8, 0],
     [18, 13],
     [14, 33],
-  ];
+  ].map(([x, z]) => fitPoint([x + 11.15, z]));
   const depth = detail === 'master' ? 9 : 4;
   for (let i = 0; i < uv.length - 1; i++) {
     const [x, z] = uv[i],
@@ -182,17 +246,62 @@ function foyer(out, detail) {
       if (detail !== 'skyline') beam(out, 'edge', [a, 1.4, b], [a, 17, b], 0.16, 0.16, shadow[2]);
     }
   }
-  abox(out, 'edge', [-14, 17, 3], [15, 19, 31], shadow[2]);
-  abox(out, 'floor', [-11, 0, 27], [11, 1.45, 42], paving);
 }
+function plinth(out) {
+  extrude(out, 'floor', museumOutline, foundation, terrace, paving, { top: false });
+  const [a, b, c, d] = museumOutline.map(([x, z]) => [x, terrace, z]);
+  quad4(out, 'floor', a, d, c, b, paving);
+}
+
+function steps(out, detail, entry) {
+  const { edge, side, controls } = entry;
+  const rows = detail === 'skyline' ? 3 : detail === 'district' ? 5 : 7;
+  const point = ([x, toe, grade], i) => [
+    x,
+    grade + ((terrace - grade) * i) / rows,
+    toe + ((edge - toe) * i) / rows,
+  ];
+  const under = ([x, , z]) => [x, foundation, z];
+  const facet = (a, b, c, d) => {
+    if (side > 0) quad4(out, 'floor', a, b, c, d, paving);
+    else quad4(out, 'floor', d, c, b, a, paving);
+  };
+  for (let i = 0; i < rows; i++) {
+    for (let j = 1; j < controls.length; j++) {
+      const a = point(controls[j - 1], i),
+        b = point(controls[j], i);
+      const c = point(controls[j], i + 1),
+        d = point(controls[j - 1], i + 1);
+      const c0 = [c[0], b[1], c[2]],
+        d0 = [d[0], a[1], d[2]];
+      facet(a, b, c0, d0);
+      facet(d0, c0, c, d);
+    }
+    const left = point(controls[0], i),
+      leftNext = point(controls[0], i + 1);
+    const right = point(controls.at(-1), i),
+      rightNext = point(controls.at(-1), i + 1);
+    facet(left, leftNext, under(leftNext), under(left));
+    facet(rightNext, right, under(right), under(rightNext));
+  }
+  for (let i = 1; i < controls.length; i++) {
+    const a = point(controls[i - 1], 0),
+      b = point(controls[i], 0);
+    facet(under(a), under(b), b, a);
+  }
+}
+
 function make(out, detail) {
-  abox(out, 'floor', [-52, 0, -52], [52, 1.4, 52], paving);
+  plinth(out);
   for (let i = 0; i < blocks.length; i++) foldedBlock(out, blocks[i], detail, i);
   foyer(out, detail);
-  for (let i = 0; i < 5; i++) {
-    const z = 55 - i * 1.28;
-    abox(out, 'floor', [-18, 0, z - 1.36], [18, 0.23 + i * 0.23, z], paving);
+  for (const x of [5.6, 8.25, 10.9, 13.55, 16.2]) {
+    abox(out, 'glass', [x - 1.24, terrace, 42.1], [x + 1.24, 4.65, 42.21], glass[2]);
+    if (detail !== 'skyline')
+      abox(out, 'edge', [x + 1.24, terrace, 42.14], [x + 1.32, 4.68, 42.24], shadow[0]);
   }
+  abox(out, 'glass', [-21.6, terrace, -50.36], [-14.2, 5.12, -50.23], glass[1]);
+  for (const entry of approaches) steps(out, detail, entry);
 }
 export const buildMaster = (out) => make(out, 'master');
 export const buildDistrict = (out) => make(out, 'district');

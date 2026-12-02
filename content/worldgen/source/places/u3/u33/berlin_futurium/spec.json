@@ -12,8 +12,8 @@
   "visualBrief": "Faceted low block clad in patterned cast glass. Recessed tall windows facing the Spree and the city. Walkable roof with a raised public terrace.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The Spree-side entrance, approximately south",
-    "origin": "Published reference point with local grade at zero"
+    "front": "+Z follows Alexanderufer toward the Spree. The north entrance faces the Stadtbahn.",
+    "origin": "Spree-side entrance datum."
   },
   "sourceFacts": {
     "approximateFootprintSquareMeters": 4000,
@@ -95,68 +95,67 @@
     }
   },
   "limitations": [
-    "Overall outline, rise and site paving are approximated from architectural views and published scale references. The modeled cassettes group the original 0.7 m units at medium detail.",
-    "Exact site footprint, nearby bridges, pavement and entrance levels remain unverified."
+    "Ground floor enclosure, door spans and roof equipment use representative exterior proportions. The roof outline follows the mapped pentagon."
   ],
   "qaCameras": [
     {
-      "name": "Spree approach",
+      "name": "spree-plaza",
       "position": [
-        79,
-        37,
-        112
+        -61,
+        29,
+        89
+      ],
+      "lookAt": [
+        -11,
+        9,
+        8
+      ],
+      "fov": 43
+    },
+    {
+      "name": "north-and-roof",
+      "position": [
+        48,
+        57,
+        -77
       ],
       "lookAt": [
         0,
         10,
-        0
+        -8
       ],
-      "fov": 48
+      "fov": 42
     },
     {
-      "name": "Alexanderufer forecourt",
+      "name": "north-facade",
       "position": [
-        -91,
-        37,
-        -72
+        -21,
+        5,
+        -50
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        -10,
+        8,
+        -21
       ],
       "fov": 48
-    },
-    {
-      "name": "solar roof and skywalk",
-      "position": [
-        65,
-        101,
-        -72
-      ],
-      "lookAt": [
-        0,
-        14,
-        0
-      ],
-      "fov": 47
     }
   ],
   "size": [
-    76,
-    23.24788475036621,
-    65
+    70.36436462402344,
+    23.454346418380737,
+    85.72259521484375
   ],
   "actualBounds": {
     "min": [
-      -39,
-      0,
-      -31
+      -34.761932373046875,
+      -0.7200000286102295,
+      -42.431236267089844
     ],
     "max": [
-      37,
-      23.24788475036621,
-      34
+      35.60243225097656,
+      22.734346389770508,
+      43.291358947753906
     ]
   },
   "sharedSurfaces": [
@@ -182,10 +181,28 @@
     }
   ],
   "mesh": {
-    "triangles": 5024,
-    "vertices": 12136,
+    "triangles": 5497,
+    "vertices": 13109,
     "materials": 6,
-    "bytes": 500760,
-    "sha256": "sha256:f63e312c08e3468391b8d58180d4049f4043fec4131b3755d21394b4c6cb581a"
+    "bytes": 541548,
+    "sha256": "sha256:30e8e107896946278a40a18224f480ec5b0133fa7ea722d8fc0f07a8871af242"
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      13.37445,
+      52.52401
+    ],
+    "heading": 0.0053190987714432465,
+    "groundModelY": 0.0266801,
+    "elevationMeters": 32.144,
+    "source": "https://www.openstreetmap.org/way/500735910",
+    "sourceDocument": "site-reference.json",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:dbd29b025bf310910b3e5cd72a72f123f4b0dd84d1d75aec95b9f9b87ae45b43",
+    "note": "The retained pentagonal building follows Alexanderufer. The north and Spree-side public approaches stay recessed beneath the two cantilevers."
+  },
+  "importOptions": {
+    "optimize": false
   }
 }

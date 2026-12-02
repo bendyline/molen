@@ -1,16 +1,16 @@
 # Lusaka National Museum geometry review
 
-Reviewed December 1, 2026. Inspected the portable asset from its exterior, high oblique and entrance viewpoints, then checked the front and rear in the shared-material WebGL scene. The pale panel grid, glazed recessed porch, stepped forecourt and raised center gallery read clearly. The two sides agree on solid closure and plinth contact in the neutral review.
+The glazed entrance and layered stone-panelled wings align with W288801150 and the photographed south-southeast forecourt. The exact building cutout preserves all separately retained footprints. The closest mapped service centerline clears by 3.29 m. The independently named Freedom Statue point is 115.28 m from the museum cutout. The 11 footing controls lie 1.05–3.83 m below ordinary displayed terrain. The lower step clears that grade by 0.24 m and the raised landing by 1.79 m.
+
+The exterior panels, stair run and layered roof masses are approximate from the retained outline and exterior views. The setting uses native effective zoom-13 ground resolution and nearby exhibits and public circulation remain independent.
+
+All four runtime levels preserve the stone-panelled wings, glazed entry, tiered roofs and stepped terrace. Two shared-material views verified the ashlar, roof membrane, painted frames and concrete surfaces. Every encoded triangle projects within the named museum envelope.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 540 |
-| District | 1,068 |
-| Street | 1,128 |
-| Closeup | 1,164 |
+| skyline | 540 |
+| district | 1068 |
+| street | 1128 |
+| closeup | 1164 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-Named museum building way 288801150 supplies the occupied-site center. The signed entrance angle is broadly southwesterly toward the avenue context and still provisional. Local threshold elevations and building corners require map geometry. Native map footprints, elevation and overlap review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:9dfede06db09cc988eed55178b9df408532443133543463f5965b0b0dbc66fd4`.
+Source sha256:99287b28540d46fe0dd1b6e2d7b5428ca01d54d35e6ed56f9d854acfa5a15529. Runtime sha256:a4364d32ce97c715ea2651d4666f81cbc4b8b7f01db4c14bf90e2c857c92325b.

@@ -1,16 +1,16 @@
 # Balme Library geometry review
 
-Reviewed December 1, 2026. Inspected seven offline views, including wider front and rear framing. The central square clock tower, entrance arch, pale arcaded wings and red hipped roofs remain legible at all levels. The rear fabric and window dimensions are approximated. The separate extension and public fountain are excluded. The original library anchor and signed fountain bearing are sourced; native walls, ground fit and browser captures remain pending.
+The south-facing clock tower, pale library wings and red roofs follow the retained campus plan. The three interior courtyards remain open to the sky. The main steps meet native grade and the independent library extension, campus roads and both fountains remain in place.
+
+The clock-tower height, individual window bays, roof ridges and steps use medium-fi exterior proportions. World Explorer supplies the campus vegetation and courtyard ground from its retained map data.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 534 |
-| District | 1,410 |
-| Street | 2,822 |
-| Closeup | 3,050 |
+| skyline | 770 |
+| district | 1542 |
+| street | 3398 |
+| closeup | 3614 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+Source sha256:03af0a3c0911bda1f665eab51a64ffe2910a7bce2d6c09807eeee0174cafd703. Runtime sha256:a384d9cda5055c9fdbf44d68f8e7109136b8ae13aba5421a8fb8b8ae4c73206e.
 
-The original library object point and mapped fountain sign the main facade axis. The separately mapped northwest library extension remains outside the modeled envelope. Exact original walls and grade need native review. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:4a31ba88a588486529c6f2ded6aaf0cb7cd31e230aa938e9df3a1b6bfa8e2b1a`.
+[Native geographic placement review](native-placement-review.json)

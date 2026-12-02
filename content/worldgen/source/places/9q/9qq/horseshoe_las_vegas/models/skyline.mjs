@@ -1,4 +1,4 @@
-// Skyline geometry sha256:3f49bab5b5fe6af80f9bd36f2b4dd1348e0f371b8d045a3f14e502f3bdb2de10
+// Skyline geometry sha256:629f296aaa33d0112290674667fd6642d26eb59054c3d1fdc9da4a31a3cf425e
 import { centerModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-center-models.mjs';
 
 const model = centerModels.find(({ id }) => id === 'horseshoe_las_vegas');

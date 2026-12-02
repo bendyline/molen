@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_gallery_of_zimbabwe_harare",
+  "kind": "static-structure",
+  "title": "National Gallery of Zimbabwe",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_gallery_of_zimbabwe_harare",
+        "output": "assets/places/ks/ksy/national_gallery_of_zimbabwe_harare/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:14142ce84c6dfbc48c3728e746df1d059b4b9bd88c2b40cdc2575596d012870c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

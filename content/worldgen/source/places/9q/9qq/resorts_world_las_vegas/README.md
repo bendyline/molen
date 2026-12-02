@@ -2,7 +2,7 @@
 
 - Two swept bronze-glass slabs
 - Strong red end fins and roof lips
-- Broad layered podium with dark upper panel
+- Red frame and west-wing display face
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

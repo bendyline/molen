@@ -1,0 +1,226 @@
+{
+  "id": "centro_cultural_povos_amazonia_manaus",
+  "assetId": "molen.worldgen.structure.centro_cultural_povos_amazonia_manaus",
+  "title": "Centro Cultural dos Povos da Amazônia",
+  "category": "cultural pavilion",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -59.987349808216095,
+    "latitude": -3.1330091361885195
+  },
+  "sourceFacts": {
+    "style": "Contemporary covered exhibition pavilion with an open metal arcade",
+    "site": "Former Bola da Suframa",
+    "mappedShellWidthMeters": 153.87,
+    "mappedShellDepthMeters": 42.67,
+    "roofHeightEstimateMeters": 11.88,
+    "baseMinMeters": -4.533,
+    "retainedStepWay": 193430570
+  },
+  "visualBrief": "Long green low-pitch metal canopy over the open red structural arcade, raised public exhibition deck and entry facing the Bola da Suframa plaza.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces northeast toward the mapped plaza stair way.",
+    "origin": "Named pavilion feature at retained ground elevation."
+  },
+  "geometrySource": "Original metre-scale exterior from the retained OpenStreetMap W162810053 shell, separate stair control and published pavilion photographs.",
+  "referencePages": [
+    "https://www.amazonastur.am.gov.br/wp-content/uploads/2022/11/revista_amazonas_tem_tudo_2022-01.pdf#page=8",
+    "https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/16664#page=2",
+    "https://xvisga.ufam.edu.br/apresentacao/82-local-do-evento.html",
+    "https://idd.org.br/iconografia/praca-francisco-pereira-da-silva-a-bola-da-suframa/",
+    "https://cultura.am.gov.br/wp-content/uploads/2026/09/Carta-de-Servicos-SEC-AM-2026.pdf#page=13",
+    "https://www.openstreetmap.org/way/162810053",
+    "https://whc.unesco.org/en/list/1774/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -59.987349808216095,
+      -3.1330091361885195
+    ],
+    "heading": 2.6883432833248047,
+    "elevation": 43.30225335434079,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/162810053",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6x/6xm/centro_cultural_povos_amazonia_manaus/models/centro-cultural-povos.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.85,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.4,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.71
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.35,
+            "roughness": 0.65
+          },
+          "deck": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          },
+          "walls": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.93
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.4
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.71
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.35,
+            "roughness": 0.65
+          },
+          "deck": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          },
+          "walls": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.93
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.4
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Medium-fi exterior of the main cultural pavilion. The green roof section, depth of enclosure, stair geometry and bay interval are photograph-based approximations.",
+    "The model leaves the roundabout, other campus buildings, stand-alone cultural installations and decorative art for ordinary site layers. It shows the exterior and open circulation edge with simplified interior partitions."
+  ],
+  "qaCameras": [
+    {
+      "name": "entrada-pavilhao",
+      "position": [
+        -31,
+        11,
+        72
+      ],
+      "lookAt": [
+        3,
+        5.3,
+        16
+      ],
+      "fov": 58
+    },
+    {
+      "name": "cobertura-e-arcos",
+      "position": [
+        112,
+        31,
+        73
+      ],
+      "lookAt": [
+        6,
+        5.7,
+        1
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    153.87200164794922,
+    16.482999801635742,
+    52.36400032043457
+  ],
+  "actualBounds": {
+    "min": [
+      -76.88999938964844,
+      -4.5329999923706055,
+      -21.4689998626709
+    ],
+    "max": [
+      76.98200225830078,
+      11.949999809265137,
+      30.895000457763672
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9408,
+    "vertices": 18816,
+    "materials": 6,
+    "bytes": 794048,
+    "sha256": "sha256:b0b19ec15ea64697caed162037cad741415a178750812336cc53f903629f7314"
+  }
+}

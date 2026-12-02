@@ -3,10 +3,13 @@ import {
   beam,
   loft,
   normalFor,
+  normalize,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_limestone', metallic: 0, roughness: 0.86 },
@@ -145,89 +148,201 @@ function window(out, x, y, z, width, height, front, partitions) {
   );
 }
 
-function wing(out, side, level) {
-  const x0 = side > 0 ? 18.0 : -54.4;
-  const x1 = side > 0 ? 54.4 : -18.0;
-  box(out, 'granite', [x0 - 0.2, 0, -32.8], [x1 + 0.2, 3.0, 25.2], base);
-  box(out, 'stone', [x0, 2.75, -32.6], [x1, 20.6, 24.9], stone[0]);
-  box(out, 'stone', [x0 - 0.4, 19.59, -32.8], [x1 + 0.4, 20.93, 25.36], stone[2]);
-  box(out, 'stone', [x0 - 0.09, 20.88, -32.52], [x1 + 0.09, 22.32, 25.0], stone[1]);
-  box(out, 'roof', [x0 + 0.55, 22.3, -31.9], [x1 - 0.55, 22.46, 24.2], roof);
-  if (level < 1) return;
-  const count = 5;
-  for (let i = 0; i < count; i++) {
-    const x = x0 + 4.35 + (i * (x1 - x0 - 8.7)) / (count - 1);
-    window(out, x, 6.28, 24.9, 2.12, 7.44, true, level > 1);
-    window(out, x, 14.8, 24.9, 2.03, 2.88, true, level > 1);
-    window(out, x, 5.0, -32.6, 2.36, 7.42, false, level > 1);
-    if (level < 2 || i === 0) continue;
-    const pil = x - 3.4;
-    box(
-      out,
-      'stone',
-      [pil - 0.41, 3.1, 24.89],
-      [pil + 0.41, 18.95, 25.23],
-      stone[i % stone.length],
+function faceToward(out, material, points, direction, tint) {
+  const normal = normalFor(...points.slice(0, 3));
+  const flip = normal.reduce((sum, value, i) => sum + value * direction[i], 0) < 0;
+  face(out, material, flip ? [...points].reverse() : points, tint);
+}
+
+function cap(out, material, ring, height, tint) {
+  const triangles = triangulate(ring.flat());
+  for (let i = 0; i < triangles.length; i += 3) {
+    const points = triangles
+      .slice(i, i + 3)
+      .map((index) => [ring[index][0], height, ring[index][1]]);
+    if (normalFor(...points)[1] < 0) points.reverse();
+    out.addTriangle(
+      material,
+      'palette:#ffffff',
+      points,
+      [0, 1, 0],
+      [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+      ],
+      tint,
     );
   }
-  if (level < 2) return;
-  const ext = side > 0 ? x1 : x0;
-  const rowCount = level > 2 ? 10 : 7;
-  for (let i = 0; i < rowCount; i++) {
-    const z = -28.4 + (i * 48.0) / (rowCount - 1);
-    const x = ext + 0.08 * side;
-    const corners = [
-      [x, 6.5, z + 1.16],
-      [x, 6.5, z - 1.16],
-      [x, 13.3, z - 1.16],
-      [x, 13.3, z + 1.16],
+}
+
+function wall(out, ring, baseY, top, material, tint, level, openings = []) {
+  for (const [i, a] of ring.entries()) {
+    const b = ring[(i + 1) % ring.length];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (length < 0.002) continue;
+    const normal = [(b[1] - a[1]) / length, 0, (a[0] - b[0]) / length];
+    const point = (fraction, y, offset = 0) => [
+      a[0] + (b[0] - a[0]) * fraction + normal[0] * offset,
+      y,
+      a[1] + (b[1] - a[1]) * fraction + normal[2] * offset,
     ];
-    if (side < 0) corners.reverse();
-    face(out, 'glass', corners, glass);
-    if (level > 2)
-      beam(
+    const panel = (slot, from, to, low, high, color, offset = 0) => {
+      if (to <= from || high <= low) return;
+      faceToward(
         out,
-        'bronze',
-        [x + 0.05 * side, 6.5, z],
-        [x + 0.05 * side, 13.3, z],
-        0.077,
-        0.074,
-        bronze,
+        slot,
+        [
+          point(from, low, offset),
+          point(to, low, offset),
+          point(to, high, offset),
+          point(from, high, offset),
+        ],
+        normal,
+        color,
       );
+    };
+    const opening = openings.find((door) => door.index === i);
+    const doors = opening ? [opening.from, opening.to] : null;
+    if (opening) {
+      const { sill, head } = opening;
+      panel(material, 0, doors[0], baseY, top, tint);
+      panel(material, doors[1], 1, baseY, top, tint);
+      panel('granite', doors[0], doors[1], baseY, sill, base);
+      panel(material, doors[0], doors[1], head, top, tint);
+      const garage = opening.label.includes('garage') || opening.label.includes('service');
+      panel(
+        garage ? 'bronze' : 'glass',
+        doors[0],
+        doors[1],
+        sill,
+        head,
+        garage ? rgb('242727') : glass,
+        -0.045,
+      );
+      const posts = garage ? [doors[0], doors[1]] : [doors[0], (doors[0] + doors[1]) / 2, doors[1]];
+      for (const edge of posts) {
+        panel('bronze', edge - 0.045 / length, edge + 0.045 / length, sill, head, bronze, -0.024);
+      }
+      panel('bronze', doors[0], doors[1], head - 0.045, head + 0.035, bronze);
+    } else {
+      panel(material, 0, 1, baseY, top, tint);
+    }
+    if (material !== 'stone' || top - baseY < 8 || length < 5) continue;
+    if (!level) continue;
+    panel('granite', 0, doors?.[0] ?? 1, baseY, 2.38, base, 0.017);
+    if (doors) panel('granite', doors[1], 1, baseY, 2.38, base, 0.017);
+    panel('stone', 0, 1, top - 1.92, top - 1.55, stone[2], 0.034);
+    panel('stone', 0, 1, top - 0.73, top - 0.23, stone[2], 0.044);
+    const windowCount = Math.max(1, Math.round(length / 7));
+    for (let k = 0; k < windowCount; k++) {
+      const center = (k + 0.5) / windowCount;
+      const half = Math.min(1.26 / length, 0.31 / windowCount);
+      const left = center - half,
+        right = center + half;
+      if (doors && right >= doors[0] && left <= doors[1]) continue;
+      if (normal[2] > 0.9 && a[1] > 45 && b[1] > 45) continue;
+      panel('stone', left - 0.23 / length, right + 0.23 / length, 5.77, 6.15, stone[2], 0.041);
+      panel('glass', left, right, 6.15, 12.8, glass, 0.021);
+      panel('glass', left + 0.17 / length, right - 0.17 / length, 14.8, 17.1, glass, 0.021);
+      if (level > 1) {
+        panel('bronze', center - 0.04 / length, center + 0.04 / length, 6.18, 12.75, bronze, 0.036);
+        panel('bronze', left, right, 10.33, 10.4, bronze, 0.036);
+      }
+    }
+  }
+}
+
+function portico(out, level) {
+  const sx = 0.737,
+    sz = 1.077,
+    shift = site.stairs.upper - 2.95;
+  const point = ([x, y, z]) => [sx * x - 1.67, y + shift, sz * (z - 39.51) + 49.16];
+  const direction = ([x, y, z]) => normalize([x / sx, y, z / sz]);
+  const transformed = {
+    addQuad(slot, ref, points, n, uv, color) {
+      out.addQuad(slot, ref, points.map(point), direction(n), uv, color);
+    },
+    addTriangle(slot, ref, points, n, uv, color) {
+      out.addTriangle(slot, ref, points.map(point), direction(n), uv, color);
+    },
+    addConvexPolygon(slot, ref, points, n, uv, color) {
+      out.addConvexPolygon(slot, ref, points.map(point), direction(n), uv, color);
+    },
+  };
+  box(transformed, 'stone', [-20.18, 18.92, 25.0], [20.18, 21.79, 39.23], stone[0]);
+  box(transformed, 'stone', [-20.72, 21.66, 24.65], [20.72, 22.62, 39.56], stone[2]);
+  tympanum(transformed, level > 1);
+  for (let i = 0; i < 6; i++)
+    column(transformed, (i - 2.5) * 6.22, 36.68, [6, 10, 16, 24][level], level > 1);
+  wall(out, site.porticoBase, site.foundationY, site.stairs.upper, 'granite', base, 0);
+  cap(out, 'granite', site.porticoBase, site.stairs.upper, ash);
+  for (let i = 0; i < 5; i++) {
+    const x = (i - 2) * 4.55 - 1.67;
+    window(out, x, site.stairs.upper, 44.03, 2.5, 4.37, true, level > 1);
+  }
+}
+
+function stairs(out, level) {
+  const {
+    x: [west, east],
+    z: [back, front],
+    lower,
+    upper,
+    count,
+  } = site.stairs;
+  const steps = level === 0 ? 4 : count;
+  const depth = (front - back) / steps;
+  for (let i = 0; i < steps; i++) {
+    const y = lower + ((upper - lower) * i) / (steps - 1);
+    box(
+      out,
+      'granite',
+      [west, site.foundationY, front - (i + 1) * depth],
+      [east, y, front - i * depth],
+      i % 2 ? base : ash,
+    );
+  }
+  for (const cheek of site.cheeks) {
+    wall(out, cheek, site.foundationY, upper + 0.19, 'granite', base, 0);
+    cap(out, 'granite', cheek, upper + 0.19, ash);
+  }
+  const apron = site.entryProbes;
+  for (let i = 0; i < 2; i++)
+    for (let j = 0; j < 2; j++) {
+      const k = i * 3 + j;
+      faceToward(
+        out,
+        'granite',
+        [apron[k], apron[k + 1], apron[k + 4], apron[k + 3]],
+        [0, 1, 0],
+        ash,
+      );
+    }
+}
+
+function drivewayApron(out) {
+  for (const [i, a] of site.garageApron.slice(0, -1).entries()) {
+    const b = site.garageApron[i + 1];
+    for (let j = 0; j < a.length - 1; j++) {
+      faceToward(out, 'granite', [a[j], a[j + 1], b[j + 1], b[j]], [0, 1, 0], rgb('626363'));
+    }
   }
 }
 
 function build(out, level) {
-  for (const s of [-1, 1]) wing(out, s, level);
-  box(out, 'stone', [-19.9, 0, -32.6], [19.9, 22.45, 25.17], stone[0]);
-  box(out, 'stone', [-11.9, 22.37, -11.8], [11.9, 30.73, 12.35], stone[1]);
-  box(out, 'stone', [-12.28, 29.8, -12.11], [12.28, 31.4, 12.66], stone[0]);
-  box(out, 'roof', [-11.41, 31.27, -11.19], [11.41, 31.65, 11.8], roof);
-  const steps = level > 0 ? 12 : 4;
-  for (let i = 0; i < steps; i++)
-    box(
-      out,
-      'granite',
-      [-23.2, (2.95 * i) / steps, 25.0],
-      [23.2, (2.95 * (i + 1)) / steps, 45.64 - (6.62 * i) / steps],
-      i % 2 ? base : ash,
-    );
-  for (const s of [-1, 1]) {
-    const x = s * 23.2;
-    box(out, 'granite', [x - 0.5, 0, 26.0], [x + 0.5, 3.1, 44.87], base);
-  }
-  box(out, 'stone', [-20.18, 18.92, 25.0], [20.18, 21.79, 39.23], stone[0]);
-  box(out, 'stone', [-20.72, 21.66, 24.65], [20.72, 22.62, 39.56], stone[2]);
-  tympanum(out, level > 1);
-  for (let i = 0; i < 6; i++)
-    column(out, (i - 2.5) * 6.22, 36.68, [6, 12, 16, 24][level], level > 1);
-  if (level < 1) return;
-  for (let i = 0; i < 5; i++) {
-    const x = (i - 2) * 6.22;
-    window(out, x, 3.2, 25.18, 4.25, 4.7, true, level > 1);
-    window(out, x, 9.8, 25.18, 3.12, 6.32, true, level > 1);
-  }
-  box(out, 'stone', [-17.6, 8.2, 24.99], [17.6, 9.16, 25.73], stone[2]);
+  wall(out, site.outline, site.foundationY, 20.0, 'stone', stone[0], level, site.openings);
+  cap(out, 'roof', site.outline, 20.0, roof);
+  wall(out, site.rotunda, 20.0, 30.95, 'stone', stone[1], 0);
+  wall(out, site.rotunda, 30.95, 31.65, 'stone', stone[2], 0);
+  cap(out, 'roof', site.rotunda, 31.65, roof);
+  wall(out, site.southAddition, 20.001, 21.4, 'bronze', ash, 0);
+  cap(out, 'roof', site.southAddition, 21.4, ash);
+  wall(out, site.rearCurve, 20.001, 21.0, 'stone', stone[1], 0);
+  cap(out, 'roof', site.rearCurve, 21.0, roof);
+  portico(out, level);
+  stairs(out, level);
+  drivewayApron(out);
 }
 
 export const buildSkyline = (out) => build(out, 0);

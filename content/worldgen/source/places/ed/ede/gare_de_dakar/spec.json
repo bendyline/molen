@@ -6,14 +6,14 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -17.43335508822312,
-    "latitude": 14.675585484264083
+    "longitude": -17.43336484938391,
+    "latitude": 14.675603355020316
   },
   "visualBrief": "A restored pale railway hall with three high front arches, a central clock tower, shallow terracotta hips and long public wings.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces the provisional southeast historic forecourt. Local X follows the main facade line.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "origin": "Retained World Explorer terrain at the outside edge of the entrance steps."
   },
   "sourceFacts": {
     "historicYear": 1914,
@@ -49,6 +49,37 @@
       "district": {
         "export": "buildDistrict",
         "errorMeters": 3,
+        "surfaces": {
+          "pale": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.89
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.46
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
         "surfaces": {
           "pale": {
             "slot": "wall",
@@ -147,18 +178,18 @@
     "optimize": false
   },
   "size": [
-    49.779998779296875,
-    18.920000076293945,
-    30.5600004196167
+    48.91999816894531,
+    20.87000012397766,
+    30.24000072479248
   ],
   "actualBounds": {
     "min": [
-      -24.889999389648438,
-      0,
-      -14.199999809265137
+      -24.459999084472656,
+      -1.9500000476837158,
+      -13.880000114440918
     ],
     "max": [
-      24.889999389648438,
+      24.459999084472656,
       18.920000076293945,
       16.360000610351562
     ]
@@ -186,10 +217,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1404,
-    "vertices": 2998,
+    "triangles": 1452,
+    "vertices": 3094,
     "materials": 5,
-    "bytes": 128024,
-    "sha256": "sha256:1283e4d9897fd76581b2e36822d9f5bc7010eeeea60c6e606dc0448877b0cc75"
+    "bytes": 132072,
+    "sha256": "sha256:6c1e21b4d6de6d36cf4567fb423f51056a8779c55147ebd6a1b10586b9967c6e"
   }
 }

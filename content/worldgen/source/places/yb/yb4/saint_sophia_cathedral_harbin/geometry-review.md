@@ -1,16 +1,16 @@
 # Saint Sophia Cathedral, Harbin geometry review
 
-Reviewed on 2026-12-01 from three exterior angles and at all four runtime detail levels. The three views show the cruciform red brick plan, broad green onion dome, smaller cupolas, pitched entrance tower and arched glazing. The darkest recesses and framed brick courses remain legible at street detail.
+The shell follows the retained Latin-cross footprint and rounded east apse. The west belfry and entrance face their mapped square. The eight exterior treads meet the displayed grade and the footing follows the church perimeter. Neighboring plaza structures and routes remain intact.
 
-Northeast Forestry University documents 53.35 m height, 721 m² area and a Latin cross. Roof and envelope measurements use visual estimates until native fit.
+Representative exterior. Dome profiles, brick ornament and entrance stair dimensions are approximate. The shell retains the published 53.35 m height. The retained viewer renders parts of the public square as grass where it lacks mapped paving.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 872 | 1000 | 1 |
-| district | 2404 | 4000 | 5 |
-| street | 4212 | 16000 | 5 |
-| closeup | 4212 | 64000 | 5 |
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 987 |
+| district | 3864 |
+| street | 6224 |
+| closeup | 6224 |
 
-Source generation reproduced the same bytes under `--check`. Asset import, four detail level hashes and scene validation passed. District, street and closeup preserve the source shared-surface bindings. The local geometry views show the model colors. The shared material appearance at the site remains part of live review. Source sha256:491a905e7bc421230af7118759e7625c2356531f078736de98b42dec9c79d951. Runtime sha256:ae7437a2c0f5ad64df7bb216966f8cf86fb5548d895dc8d654649c8a6137f725. Preview sha256:1e2139a665fcb0ed749980966b01285fd47b8a7f7da65618b8358d2c165172fa. Geometry review sheet sha256:c017dee085af58d1cd6fca59d958fe92918eb225e932a6f9eab16722163834a9.
+Source sha256:c2d86ba987f445e6dfab7a076690d63c787da4f9710b11138e85455f863159f8. Runtime sha256:bb10db5568b902f42d514b070de558345c4f3ff8eafe5845f3c7b00dfbf178ad.
 
-Named OSM cathedral footprint, now a museum, distinct from other same-name structures in the corpus. Corpus search used the exact Wikidata identity and OSM way. Keep the registered placement in draft pending orientation, ground contact, footprint and overlap review in World Explorer. [Map feature](https://mapcarta.com/W338425563)
+[Native geographic placement review](native-placement-review.json)
