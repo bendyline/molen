@@ -151,7 +151,9 @@ describe('park rides', () => {
         if (!pose) continue;
         const [x, , z] = pose.position;
         const off =
-          Math.abs(x) <= 11 ? Math.abs(Math.abs(z) - 8.5) : Math.abs(Math.hypot(Math.abs(x) - 11, z) - 8.5);
+          Math.abs(x) <= 11
+            ? Math.abs(Math.abs(z) - 8.5)
+            : Math.abs(Math.hypot(Math.abs(x) - 11, z) - 8.5);
         expect(off).toBeLessThan(0.25);
         const door = place(pose, mount.exits[0] as Vec3);
         if (z > 8 && Math.abs(x) < 9) {
@@ -165,7 +167,9 @@ describe('park rides', () => {
     expect(onPlatform).toBeGreaterThan(30);
   });
 
-  it('raises the balloon 150 m and brings it back down to the pad to board', { timeout: 60_000 }, async () => {
+  it('raises the balloon 150 m and brings it back down to the pad to board', {
+    timeout: 60_000,
+  }, async () => {
     const balloon = await play('tethered-balloon');
     const [gondola] = balloon.mounts?.() ?? [];
     expect(gondola?.title).toBe('Tethered balloon');
@@ -189,7 +193,10 @@ describe('park rides', () => {
     const audience = scene.entities.filter((entity) => entity.id.startsWith('audience-'));
     expect(audience.length).toBeGreaterThanOrEqual(16);
     for (const person of audience) {
-      const components = person.components as Record<string, { pos?: Vec3; rot?: number[]; mode?: string }>;
+      const components = person.components as Record<
+        string,
+        { pos?: Vec3; rot?: number[]; mode?: string }
+      >;
       const [x, y, z] = components.transform!.pos!;
       // attraction_amphitheater: rings round (0, -4), row k from radius 5 + k, its seat 0.4 (k + 1) m up.
       const r = Math.hypot(x, z + 4);
@@ -203,8 +210,12 @@ describe('park rides', () => {
         expect([x, y, z][i]!).toBeLessThanOrEqual(bounds.max[i]!);
       }
       // Facing the stage (behind the focus, toward -Z).
-      const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(new THREE.Quaternion(...(components.transform!.rot as [number, number, number, number])));
-      expect(forward.dot(new THREE.Vector3(-x, 0, -9 - z).normalize()), person.id).toBeGreaterThan(0.99);
+      const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(
+        new THREE.Quaternion(...(components.transform!.rot as [number, number, number, number])),
+      );
+      expect(forward.dot(new THREE.Vector3(-x, 0, -9 - z).normalize()), person.id).toBeGreaterThan(
+        0.99,
+      );
     }
   });
 });

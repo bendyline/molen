@@ -253,7 +253,10 @@ describe('cues, paths and movers', () => {
               },
             },
           },
-          { id: 'gondola', components: { transform: at(0, 0), path: { points: [[4, 0, 0]], speed: 2 } } },
+          {
+            id: 'gondola',
+            components: { transform: at(0, 0), path: { points: [[4, 0, 0]], speed: 2 } },
+          },
         ],
       }),
     );

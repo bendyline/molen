@@ -71,7 +71,9 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   `authoring-index.json` feed `modelInputHash`, which capture and placement reports pin. A
   lint-only edit to one of them stales its captures and reviews. Biome therefore does not report
   unused bindings, `let`-for-`const`, string concatenation or `flatMap`/`continue`/`Math.pow`
-  nits there. Clean those up while the model is being authored, before it is captured. A recipe
+  nits there, and does not format place scripts, sort their imports or flag a `forEach` arrow that
+  returns a value (330 place scripts arrived unformatted on 2026-12-02; reformatting them would
+  have rerun some 500 asset jobs and re-pinned about 200 places). Clean those up while the model is being authored, before it is captured. A recipe
   whose old warnings were waived is listed by name in `biome.json`. Generator entry scripts
   (`packages/worldgen/scripts/generate-*.mjs`) skip the string-concatenation rule as a family:
   most are recipes, and every one is an asset-build job whose edit reruns it and moves the bundle

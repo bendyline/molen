@@ -15,7 +15,7 @@ const palette = {
 };
 const color = Object.fromEntries(Object.entries(palette).map(([key, hex]) => [key, linear(hex)]));
 const baseTop = 0.3;
-const radians = (degrees) => degrees * Math.PI / 180;
+const radians = (degrees) => (degrees * Math.PI) / 180;
 
 // Bearings in plan run from +X toward +Z. Each mast steps out of a separate cast-in socket.
 const rigs = [
@@ -36,14 +36,17 @@ function sail(out, rig, mastAt, headY) {
   // fill toward +Z. A little camber carries right through the free edge.
   function point(u, v, skin) {
     const span = (1 - v) * rig.foot * (1 + 0.22 * v);
-    const y = rig.tack + (headY - rig.tack) * v
-      + (1 - v) * (0.46 * u + 0.08 * Math.sin(Math.PI * u));
+    const y =
+      rig.tack + (headY - rig.tack) * v + (1 - v) * (0.46 * u + 0.08 * Math.sin(Math.PI * u));
     const mast = mastAt(y);
-    const draft = (0.26 * Math.sin(Math.PI * u) + 0.09 * u)
-      * (1 - v) * (0.7 + 2.8 * v) * Math.sign(dx);
+    const draft =
+      (0.26 * Math.sin(Math.PI * u) + 0.09 * u) * (1 - v) * (0.7 + 2.8 * v) * Math.sign(dx);
     const across = 0.032 + u * span;
-    return [mast[0] + dx * across - dz * (draft + skin), y,
-      mast[2] + dz * across + dx * (draft + skin)];
+    return [
+      mast[0] + dx * across - dz * (draft + skin),
+      y,
+      mast[2] + dz * across + dx * (draft + skin),
+    ];
   }
 
   const us = [0, 0.025, 0.2, 0.4, 0.6, 0.8, 0.973, 1];
@@ -61,7 +64,7 @@ function sail(out, rig, mastAt, headY) {
     for (let i = 0; i < us.length - 1; i++) {
       const k = atHead ? 0 : i + 1;
       const l = atHead ? 0 : i;
-      const tint = i === 0 || i === us.length - 2 || j === 0 ? hem : (j % 3 === 0 ? panel : dye);
+      const tint = i === 0 || i === us.length - 2 || j === 0 ? hem : j % 3 === 0 ? panel : dye;
       triangle(out, 'canvas', [front[j][i], front[j][i + 1], front[j + 1][k]], tint);
       triangle(out, 'canvas', [back[j + 1][k], back[j][i + 1], back[j][i]], tint);
       if (!atHead) {
@@ -84,15 +87,38 @@ function rigging(out, rig) {
   };
   const [x, , z] = mastAt(baseTop);
   // Flared foot sockets and their anchor nuts give the thin shafts a legible connection.
-  lathe(out, 'steel', [
-    [0, 0.29], [0.15, 0.29], [0.15, 0.33], [0.085, 0.33],
-    [0.064, 0.39], [0.064, 0.47], [0, 0.47],
-  ], 16, color.stainless, { center: [x, z] });
+  lathe(
+    out,
+    'steel',
+    [
+      [0, 0.29],
+      [0.15, 0.29],
+      [0.15, 0.33],
+      [0.085, 0.33],
+      [0.064, 0.39],
+      [0.064, 0.47],
+      [0, 0.47],
+    ],
+    16,
+    color.stainless,
+    { center: [x, z] },
+  );
   for (let i = 0; i < 3; i++) {
-    const angle = bearing + i * Math.PI * 2 / 3;
+    const angle = bearing + (i * Math.PI * 2) / 3;
     const center = [x + 0.119 * Math.cos(angle), z + 0.119 * Math.sin(angle)];
-    lathe(out, 'steel', [[0, 0.325], [0.015, 0.325], [0.015, 0.346], [0, 0.346]],
-      6, color.stainless, { center });
+    lathe(
+      out,
+      'steel',
+      [
+        [0, 0.325],
+        [0.015, 0.325],
+        [0.015, 0.346],
+        [0, 0.346],
+      ],
+      6,
+      color.stainless,
+      { center },
+    );
   }
   const top = baseTop + rig.height;
   tube(out, 'steel', mastAt(0.44), mastAt(top), 0.04, color.stainless, 10);
@@ -101,9 +127,20 @@ function rigging(out, rig) {
 }
 
 function build(out) {
-  lathe(out, 'plinth', [
-    [0, -0.4], [1, -0.4], [1, 0.265], [0.965, baseTop], [0, baseTop],
-  ], 24, color.concrete, { offset: 0 });
+  lathe(
+    out,
+    'plinth',
+    [
+      [0, -0.4],
+      [1, -0.4],
+      [1, 0.265],
+      [0.965, baseTop],
+      [0, baseTop],
+    ],
+    24,
+    color.concrete,
+    { offset: 0 },
+  );
   for (const rig of rigs) rigging(out, rig);
 }
 
@@ -112,20 +149,30 @@ export const sculptureSails = {
   recipe: 'attraction-sculpture-sails-model.mjs',
   title: 'Wind Sails',
   category: 'sculpture',
-  brief: 'Three stainless masts lean apart from a circular plinth. Saffron, teal and coral canvas rises to three successive peaks, each clew pulled down by a fine diagonal stay.',
-  origin: 'Y=0 is the lawn at the center of the plinth. The footing reaches -0.4 m and the shortest coral sail faces the +Z approach.',
-  scaleBasis: 'A 2 m diameter plinth stands 0.3 m above grade. The 80 mm masts rise 7, 6 and 5.2 m above it. Sail feet span 1.85 to 2.4 m and all cloth clears grade by at least 2.42 m.',
+  brief:
+    'Three stainless masts lean apart from a circular plinth. Saffron, teal and coral canvas rises to three successive peaks, each clew pulled down by a fine diagonal stay.',
+  origin:
+    'Y=0 is the lawn at the center of the plinth. The footing reaches -0.4 m and the shortest coral sail faces the +Z approach.',
+  scaleBasis:
+    'A 2 m diameter plinth stands 0.3 m above grade. The 80 mm masts rise 7, 6 and 5.2 m above it. Sail feet span 1.85 to 2.4 m and all cloth clears grade by at least 2.42 m.',
   palette,
   surfaces: {
     plinth: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.89, metallic: 0 },
-    steel: { graph: 'metal_stainless', slot: 'trim', roughness: 0.32, metallic: 0.85, projection: 'long-edge' },
+    steel: {
+      graph: 'metal_stainless',
+      slot: 'trim',
+      roughness: 0.32,
+      metallic: 0.85,
+      projection: 'long-edge',
+    },
     canvas: { graph: 'fabric_canvas', slot: 'wall', roughness: 0.92, metallic: 0 },
   },
   maxRelief: 0.4,
   hostPlacement: {
     overrideSize: [8, 8],
     surface: 'grass',
-    notes: 'Place at true scale on an open lawn, with space to circle the three stays and a sightline over the garden hedges.',
+    notes:
+      'Place at true scale on an open lawn, with space to circle the three stays and a sightline over the garden hedges.',
   },
   limits: 'The canvas and stays hold one fixed wind pose.',
   qaCameras: [

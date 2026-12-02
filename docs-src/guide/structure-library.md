@@ -179,7 +179,7 @@ Each key of `surfaces` names a component the builder draws with, and its materia
   walker wades and swims in (a flat surface; give the host the openings to cut with the override
   model's `groundCutout` when it lies below the origin).
 
-Preview a module before registering it:
+In the engine repository, preview a module before registering it:
 
 ```sh
 node packages/worldgen/scripts/preview-attraction-structure.mjs --module=packages/worldgen/scripts/attraction-skate-park-model.mjs

@@ -82,7 +82,8 @@ describe('geographic diorama placement', () => {
     });
     await vi.waitFor(() => expect(director.status('track')).toBe('playing'));
     expect(visuals.create.mock.lastCall).toBeDefined();
-    const placed = setPosition.mock.lastCall?.[0][1] ?? visuals.create.mock.lastCall?.[0]?.position?.[1];
+    const placed =
+      setPosition.mock.lastCall?.[0][1] ?? visuals.create.mock.lastCall?.[0]?.position?.[1];
     expect(placed).toBeCloseTo(30);
     expect(
       () =>

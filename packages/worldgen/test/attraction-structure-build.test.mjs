@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { box, linear, prism, sweep } from '../scripts/attraction-structure-kit.mjs';
 import { buildAttractionModel } from '../scripts/attraction-structure-build.mjs';
+import { box, linear, prism, sweep } from '../scripts/attraction-structure-kit.mjs';
 
 const decode = (bytes) => JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString());
 
@@ -81,7 +81,10 @@ test('sweep restyles the face that ends at a styled profile point', () => {
       { solid: plain, coping: { name: 'coping', slot: 'trim', roughness: 0.4, metallic: 1 } },
     ),
   );
-  expect([...used.keys()].sort()).toEqual(['trim:palette:#ffffff/coping', 'wall:palette:#ffffff/plain']);
+  expect([...used.keys()].sort()).toEqual([
+    'trim:palette:#ffffff/coping',
+    'wall:palette:#ffffff/plain',
+  ]);
 });
 
 test('several local materials share a slot, with glass and lamp options in the GLB', () => {

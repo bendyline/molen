@@ -51,7 +51,8 @@ export function tee(child, onLine) {
 /** A log file's name from its parts: `test:unit` and `packages/kernel` make
  * test-unit--packages-kernel.log. */
 export function logName(...parts) {
-  return `${parts.map((part) => part.replace(/[^\w.]+/g, '-')).join('--')}.log`;
+  const safe = (part) => part.replace(/[^\w.]+/g, '-').replace(/^[-.]+|[-.]+$/g, '');
+  return `${parts.map(safe).join('--')}.log`;
 }
 
 /** Writes `lines` to .artifacts/logs/`name`; returns that path, relative to the working directory. */

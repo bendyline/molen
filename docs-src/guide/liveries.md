@@ -209,9 +209,9 @@ and number of copies. Earth's owned vehicles take them as `spawn({ markings })` 
 
 The roles of the shipped types live in `content/entities/liveries/livery-roles.json` (with any
 marking-only slots that join a two-tone scheme's materials, so a logo is not cut where the color
-changes) and are merged into the types by `generate-models.mjs`. Review a placement with
-`node packages/entities/scripts/preview-livery-roles.mjs --ids=<type>`, which renders every variant
-wearing a test emblem and title from the left front and the right rear into
+changes) and are merged into the types by `generate-models.mjs`. In the engine repository, review
+a placement with `node packages/entities/scripts/preview-livery-roles.mjs --ids=<type>`, which
+renders every variant wearing a test emblem and title from the left front and the right rear into
 `.artifacts/livery-roles/`. Text and arrows read left to right on both sides: no flip is needed.
 Today the sedan, the six light aircraft and the P-51D have roles; a type without them takes no
 host artwork.

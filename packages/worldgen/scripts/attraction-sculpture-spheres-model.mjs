@@ -19,14 +19,20 @@ function plinth(out) {
   const ledgeY = plinthHeight - 0.03;
   const topColor = linear(palette.graniteTop);
   // One closed profile leaves just the visible ledge around the inset top.
-  lathe(out, 'plinth', [
-    [0, -0.3],
-    [body, -0.3],
-    [body, ledgeY],
-    [cap, ledgeY],
-    [cap, plinthHeight, 'plinth', topColor],
-    [0, plinthHeight, 'plinth', topColor],
-  ], 4, linear(palette.granite));
+  lathe(
+    out,
+    'plinth',
+    [
+      [0, -0.3],
+      [body, -0.3],
+      [body, ledgeY],
+      [cap, ledgeY],
+      [cap, plinthHeight, 'plinth', topColor],
+      [0, plinthHeight, 'plinth', topColor],
+    ],
+    4,
+    linear(palette.granite),
+  );
 }
 
 function sphere(out, radius, x, y, z) {
@@ -53,8 +59,11 @@ function rise(lowerRadius, upperRadius, offset) {
 
 function build(out) {
   plinth(out);
-  const base = 0.75, middle = 0.525, crown = 0.35;
-  const middleX = 0.25, crownZ = -0.2;
+  const base = 0.75,
+    middle = 0.525,
+    crown = 0.35;
+  const middleX = 0.25,
+    crownZ = -0.2;
   const baseY = plinthHeight + base - contactDepth;
   const middleY = baseY + rise(base, middle, middleX);
   sphere(out, base, 0, baseY, 0);
@@ -67,9 +76,12 @@ export const sculptureSpheres = {
   recipe: 'attraction-sculpture-spheres-model.mjs',
   title: 'Balance',
   category: 'sculpture',
-  brief: 'Three mirror-polished stainless steel spheres balance on a low square granite plinth. The middle sphere leans right and the crown tips toward the rear.',
-  origin: 'Y=0 is grade at the center of the plinth. The footing reaches Y=-0.3 m and the front faces +Z.',
-  scaleBasis: 'The spheres measure 1.5, 1.05 and 0.7 m in diameter. The 2.2 m square plinth stands 0.45 m above grade, with a 0.03 m step at its upper edge.',
+  brief:
+    'Three mirror-polished stainless steel spheres balance on a low square granite plinth. The middle sphere leans right and the crown tips toward the rear.',
+  origin:
+    'Y=0 is grade at the center of the plinth. The footing reaches Y=-0.3 m and the front faces +Z.',
+  scaleBasis:
+    'The spheres measure 1.5, 1.05 and 0.7 m in diameter. The 2.2 m square plinth stands 0.45 m above grade, with a 0.03 m step at its upper edge.',
   palette,
   surfaces: {
     plinth: { graph: 'stone_granite', slot: 'foundation', roughness: 0.85, metallic: 0 },
@@ -83,7 +95,8 @@ export const sculptureSpheres = {
     surface: 'grass',
     notes: 'Place at true scale with open lawn on all four sides so visitors can circle the stack.',
   },
-  limits: 'Static sculpture for viewing from ground level. The steel reflects the host environment.',
+  limits:
+    'Static sculpture for viewing from ground level. The steel reflects the host environment.',
   qaCameras: [
     { name: 'eye-30m', position: [18, 1.7, 24], lookAt: [0, 1.8, 0] },
     { name: 'close', position: [-2.4, 1.6, 3.2], lookAt: [0.1, 1.85, 0] },

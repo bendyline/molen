@@ -12,6 +12,7 @@ import {
   type TerrainSemanticTile,
 } from '@bendyline/molen-terrain/kernel';
 import { describe, expect, it } from 'vitest';
+import { prepareLandSites } from '../src/kernel/land-sites';
 import { MAP_OVERRIDE_BOARD_CLASS, MAP_OVERRIDE_BOARD_TAG } from '../src/kernel/map-override-tags';
 import {
   applyMapOverrides,
@@ -26,7 +27,6 @@ import {
   type ResolvedMapOverride,
   resolveMapOverride,
 } from '../src/kernel/map-overrides';
-import { prepareLandSites } from '../src/kernel/land-sites';
 import { overrideBoardRequests } from '../src/kernel/mapped-props';
 import { projectWgs84 } from '../src/kernel/projection';
 import type { TileGeometry } from '../src/kernel/semantic-adapter';
@@ -775,4 +775,3 @@ describe('map override pitches', () => {
     expect(lines?.polygons.length).toBe(10);
   });
 });
-

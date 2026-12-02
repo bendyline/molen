@@ -25,8 +25,8 @@ import { spawnSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { box, linear } from './attraction-structure-kit.mjs';
 import { buildAttractionModel } from './attraction-structure-build.mjs';
+import { box, linear } from './attraction-structure-kit.mjs';
 
 const root = resolve(fileURLToPath(new URL('.', import.meta.url)), '../../..');
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -72,11 +72,30 @@ function yawBox(out, component, center, size, yaw, color) {
     [[hx, -hy, -hz], [-hx, -hy, -hz], [-hx, hy, -hz], [hx, hy, -hz], dir(0, -1)],
     [[hx, -hy, hz], [hx, -hy, -hz], [hx, hy, -hz], [hx, hy, hz], dir(1, 0)],
     [[-hx, -hy, -hz], [-hx, -hy, hz], [-hx, hy, hz], [-hx, hy, -hz], dir(-1, 0)],
-    [[-hx, hy, hz], [hx, hy, hz], [hx, hy, -hz], [-hx, hy, -hz], [0, 1, 0]],
-    [[-hx, -hy, -hz], [hx, -hy, -hz], [hx, -hy, hz], [-hx, -hy, hz], [0, -1, 0]],
+    [
+      [-hx, hy, hz],
+      [hx, hy, hz],
+      [hx, hy, -hz],
+      [-hx, hy, -hz],
+      [0, 1, 0],
+    ],
+    [
+      [-hx, -hy, -hz],
+      [hx, -hy, -hz],
+      [hx, -hy, hz],
+      [-hx, -hy, hz],
+      [0, -1, 0],
+    ],
   ];
   for (const [a, b, d, e, normal] of faces)
-    out.addQuad(component, 'palette:#ffffff', [at(...a), at(...b), at(...d), at(...e)], normal, uv, color);
+    out.addQuad(
+      component,
+      'palette:#ffffff',
+      [at(...a), at(...b), at(...d), at(...e)],
+      normal,
+      uv,
+      color,
+    );
 }
 
 /** A boxes landmark as a preview model: its nearest tier's parts in one painted material. */
@@ -89,7 +108,8 @@ function landmarkModel(doc) {
     errors.push('version must be a positive integer');
   if (typeof doc?.title !== 'string') errors.push('title is missing');
   const parts = Array.isArray(doc?.parts) ? doc.parts : [];
-  if (parts.length < 1 || parts.length > 256) errors.push(`${parts.length} parts: 1 to 256 allowed`);
+  if (parts.length < 1 || parts.length > 256)
+    errors.push(`${parts.length} parts: 1 to 256 allowed`);
   const allowed = new Set(['center', 'size', 'color', 'yaw', 'tiers']);
   parts.forEach((part, i) => {
     for (const key of Object.keys(part))
@@ -174,7 +194,8 @@ const allowedImports = new Set([
   'earcut',
 ]);
 for (const match of source.matchAll(/(?:from\s*|import\s*)['"]([^'"]+)['"]/g))
-  if (!allowedImports.has(match[1])) errors.push(`imports ${match[1]} (allowed: the kit and mesh helpers)`);
+  if (!allowedImports.has(match[1]))
+    errors.push(`imports ${match[1]} (allowed: the kit and mesh helpers)`);
 if (!source.includes("import './install-deterministic-math.mjs'"))
   errors.push("missing import './install-deterministic-math.mjs' (first import)");
 for (const [banned, name] of [
@@ -192,7 +213,8 @@ let built;
 try {
   built = buildAttractionModel(model);
   const again = buildAttractionModel(model);
-  if (again.sha256 !== built.sha256) errors.push('two builds differ: the model is not deterministic');
+  if (again.sha256 !== built.sha256)
+    errors.push('two builds differ: the model is not deterministic');
 } catch (error) {
   errors.push(`build failed: ${error.message}`);
 }
@@ -213,7 +235,9 @@ if (built) {
   if (max[1] <= 0) errors.push('nothing above ground');
   const center = [(min[0] + max[0]) / 2, (min[2] + max[2]) / 2];
   if (Math.hypot(...center) > Math.max(size[0], size[2]) * 0.25)
-    warnings.push(`footprint center is at (${center.map(round).join(', ')}): origin should sit near the middle`);
+    warnings.push(
+      `footprint center is at (${center.map(round).join(', ')}): origin should sit near the middle`,
+    );
   const [w, d] = placement.overrideSize ?? [Infinity, Infinity];
   if (size[0] > w || size[2] > d)
     warnings.push(`model (${size[0]} × ${size[2]} m) is larger than overrideSize ${w} × ${d}`);
@@ -278,7 +302,13 @@ if (built) {
     },
     build(out) {
       model.build(out);
-      box(out, 'preview-figure', [figureX, 0, -0.12], [figureX + 0.45, 1.7, 0.12], linear('#d23c2c'));
+      box(
+        out,
+        'preview-figure',
+        [figureX, 0, -0.12],
+        [figureX + 0.45, 1.7, 0.12],
+        linear('#d23c2c'),
+      );
     },
   });
   await writeFile(resolve(outDir, 'scale.glb'), scaled.glb);
@@ -303,7 +333,8 @@ if (built) {
       ],
       { cwd: root, encoding: 'utf8', windowsHide: true },
     );
-    if (run.status !== 0) warnings.push(`sheet not rendered: ${(run.stderr || run.stdout).trim().split('\n').at(-1)}`);
+    if (run.status !== 0)
+      warnings.push(`sheet not rendered: ${(run.stderr || run.stdout).trim().split('\n').at(-1)}`);
     else report.sheet = relative(root, resolve(outDir, `${id}.png`)).replaceAll('\\', '/');
   }
 }

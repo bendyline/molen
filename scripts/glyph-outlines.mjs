@@ -100,7 +100,10 @@ function flatten({ points, controls }, steps = 4) {
       for (let k = 1; k < steps; k++) {
         const t = k / steps,
           u = 1 - t;
-        out.push([u * u * ax + 2 * u * t * c[0] + t * t * bx, u * u * ay + 2 * u * t * c[1] + t * t * by]);
+        out.push([
+          u * u * ax + 2 * u * t * c[0] + t * t * bx,
+          u * u * ay + 2 * u * t * c[1] + t * t * by,
+        ]);
       }
     }
   }
@@ -144,7 +147,8 @@ function shapesOf(contours) {
   const flat = contours.map((c) => flatten(c));
   const areas = flat.map(area);
   let largest = 0;
-  for (let i = 1; i < areas.length; i++) if (Math.abs(areas[i]) > Math.abs(areas[largest])) largest = i;
+  for (let i = 1; i < areas.length; i++)
+    if (Math.abs(areas[i]) > Math.abs(areas[largest])) largest = i;
   const outerSign = Math.sign(areas[largest]) || 1;
   const outers = [];
   const holes = [];
@@ -160,13 +164,14 @@ function shapesOf(contours) {
       const poly = flat[shape.outer];
       const hits = probe.filter(([x, y]) => inside(poly, x, y)).length;
       if (hits * 2 <= probe.length) continue;
-      if (parent < 0 || Math.abs(areas[shape.outer]) < Math.abs(areas[shapes[parent].outer])) parent = s;
+      if (parent < 0 || Math.abs(areas[shape.outer]) < Math.abs(areas[shapes[parent].outer]))
+        parent = s;
     }
     if (parent >= 0) shapes[parent].holes.push(h);
     else shapes.push({ outer: h, holes: [] });
   }
   // Outer rings counterclockwise, holes clockwise.
-  const oriented = (i, ccw) => ((areas[i] > 0) === ccw ? contours[i] : reverse(contours[i]));
+  const oriented = (i, ccw) => (areas[i] > 0 === ccw ? contours[i] : reverse(contours[i]));
   return shapes.map((shape) => [
     oriented(shape.outer, true),
     ...shape.holes.map((h) => oriented(h, false)),
@@ -304,7 +309,13 @@ function traceRings(shape, cells) {
       if (count === 0 || count === 4) continue;
       // Edge k runs from corner k to corner k+1 (bottom, right, top, left).
       const edgeKey = (k) =>
-        k === 0 ? `h${i},${j}` : k === 1 ? `v${i + 1},${j}` : k === 2 ? `h${i},${j + 1}` : `v${i},${j}`;
+        k === 0
+          ? `h${i},${j}`
+          : k === 1
+            ? `v${i + 1},${j}`
+            : k === 2
+              ? `h${i},${j + 1}`
+              : `v${i},${j}`;
       const edgePoint = (k) => {
         const [ai, aj] = corners[k];
         const [bi, bj] = corners[(k + 1) % 4];
@@ -313,7 +324,8 @@ function traceRings(shape, cells) {
         const [pi, pj, qi, qj] = lowFirst ? [ai, aj, bi, bj] : [bi, bj, ai, aj];
         return cross(edgeKey(k), coord(pi), coord(pj), v(pi, pj), coord(qi), coord(qj), v(qi, qj));
       };
-      const link = (from, to) => next.set(edgeKey(from), { key: edgeKey(to), point: edgePoint(to), start: edgePoint(from) });
+      const link = (from, to) =>
+        next.set(edgeKey(from), { key: edgeKey(to), point: edgePoint(to), start: edgePoint(from) });
       const saddle = count === 2 && ins[0] === ins[2];
       if (saddle) {
         const centre = shape(coord(i) + 0.5 / cells, coord(j) + 0.5 / cells) < 0;
@@ -364,7 +376,11 @@ export function iconGlyphOutline(shape, cells = ICON_CELLS, tolerance = ICON_TOL
         if (prev && prev[0] === point[0] && prev[1] === point[1]) continue;
         out.push(point);
       }
-      while (out.length > 1 && out[0][0] === out[out.length - 1][0] && out[0][1] === out[out.length - 1][1])
+      while (
+        out.length > 1 &&
+        out[0][0] === out[out.length - 1][0] &&
+        out[0][1] === out[out.length - 1][1]
+      )
         out.pop();
       return out;
     })
@@ -419,7 +435,13 @@ export function buildGlyphOutlines({ id, faces, defaultFace, roles, icons, pathP
     if (spec.drawings !== undefined) {
       glyphs[' '] = [units / 2];
       for (const { char, shape } of spec.drawings) glyphs[char] = iconGlyphOutline(shape);
-      metrics = { ascent: units, descent: 0, lineHeight: round(1.2 * units), capHeight: units, xHeight: units };
+      metrics = {
+        ascent: units,
+        descent: 0,
+        lineHeight: round(1.2 * units),
+        capHeight: units,
+        xHeight: units,
+      };
     } else {
       const { font } = spec;
       const scale = units / font.unitsPerEm;
@@ -432,10 +454,14 @@ export function buildGlyphOutlines({ id, faces, defaultFace, roles, icons, pathP
         descent: round(hhea.descender * scale),
         lineHeight: round((hhea.ascender - hhea.descender + hhea.lineGap) * scale),
         capHeight: round(
-          capGlyph.index > 0 ? capGlyph.getBoundingBox().y2 * scale : (os2?.sCapHeight ?? 0.7 * font.unitsPerEm) * scale,
+          capGlyph.index > 0
+            ? capGlyph.getBoundingBox().y2 * scale
+            : (os2?.sCapHeight ?? 0.7 * font.unitsPerEm) * scale,
         ),
         xHeight: round(
-          xGlyph.index > 0 ? xGlyph.getBoundingBox().y2 * scale : (os2?.sxHeight ?? 0.5 * font.unitsPerEm) * scale,
+          xGlyph.index > 0
+            ? xGlyph.getBoundingBox().y2 * scale
+            : (os2?.sxHeight ?? 0.5 * font.unitsPerEm) * scale,
         ),
       };
       const chars = Array.from(new Set(Array.from(spec.characters)));
@@ -449,7 +475,8 @@ export function buildGlyphOutlines({ id, faces, defaultFace, roles, icons, pathP
         for (const left of pairs)
           for (const right of pairs) {
             const amount = font.getKerningValue(font.charToGlyph(left), font.charToGlyph(right));
-            if (Math.abs(amount / font.unitsPerEm) >= 0.005) kerning[left + right] = round(amount * scale);
+            if (Math.abs(amount / font.unitsPerEm) >= 0.005)
+              kerning[left + right] = round(amount * scale);
           }
       }
     }

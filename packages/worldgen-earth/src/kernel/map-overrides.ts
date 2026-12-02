@@ -1016,8 +1016,12 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
             ring.some((p) => !isPair(p) || Math.abs(p[0]) > 2000 || Math.abs(p[1]) > 2000),
         )
       )
-        fail(`${what} groundCutout must be 1 to 64 rings of 3 to ${MAP_OVERRIDE_LIMITS.outlinePoints} [x, z] points`);
-      groundCutout = (rings as [number, number][][]).map((ring) => ring.map(([x, z]) => [x, z] as [number, number]));
+        fail(
+          `${what} groundCutout must be 1 to 64 rings of 3 to ${MAP_OVERRIDE_LIMITS.outlinePoints} [x, z] points`,
+        );
+      groundCutout = (rings as [number, number][][]).map((ring) =>
+        ring.map(([x, z]) => [x, z] as [number, number]),
+      );
       if (!groundCutout.every((ring) => validGroundOutline(ring)))
         fail(`${what} groundCutout rings must not cross themselves`);
     }

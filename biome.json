@@ -121,6 +121,26 @@
       }
     },
     {
+      "includes": ["content/worldgen/source/places/**/*.mjs"],
+      "formatter": {
+        "enabled": false
+      },
+      "assist": {
+        "actions": {
+          "source": {
+            "organizeImports": "off"
+          }
+        }
+      },
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "useIterableCallbackReturn": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": [
         "packages/worldgen/scripts/generate-*.mjs",
         "packages/worldgen/scripts/caracalla-baths-model.mjs",

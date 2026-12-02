@@ -20,7 +20,6 @@ import {
   setTerrainSurfacePassages,
   setTerrainWaterCutout,
   TERRAIN_COVERS_GROUND,
-  tagTerrainObject,
   type TerrainLandcoverGenerator,
   type TerrainPyramidTileLayerContext,
   type TerrainSemanticMeshOptions,
@@ -28,6 +27,7 @@ import {
   type TerrainSemanticTile,
   type TerrainSemanticTileRenderer,
   type TerrainTransportationFeature,
+  tagTerrainObject,
   terrainGroundTurfColor,
   terrainLandcoverColor,
   terrainPyramidStreamRoot,
@@ -1743,7 +1743,8 @@ export function createWorldgenSemanticRenderers(
           part.receiveShadow = true;
           // A model's still water (a pool, a pond): the walker's water sampler finds it by this tag
           // and swims or wades there, as in the terrain's own water.
-          if ((part as THREE.Mesh).isMesh && part.userData.modelWater === true) tagTerrainObject('water', part);
+          if ((part as THREE.Mesh).isMesh && part.userData.modelWater === true)
+            tagTerrainObject('water', part);
         });
         group.add(object);
         let refs = group.userData.structureModelRefs as string[] | undefined;
@@ -1873,7 +1874,10 @@ export function createWorldgenSemanticRenderers(
       const base = record.identity.split('|')[0] as string;
       uses ??= new Map();
       const entry = uses.get(base) ?? {};
-      if (roomsOrUse) (entry.identities ??= []).push(record.identity);
+      if (roomsOrUse) {
+        entry.identities ??= [];
+        entry.identities.push(record.identity);
+      }
       if (use !== undefined && entry.use === undefined) entry.use = use;
       if (record.context !== undefined && entry.land === undefined) entry.land = record.context;
       uses.set(base, entry);

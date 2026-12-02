@@ -87,6 +87,7 @@ export {
   SIGN_PLATE_PIXELS,
 } from './client/sign-object';
 export {
+  markModelWater,
   routeStructureModels,
   type StructureAcquireOptions,
   type StructureInstanceOptions,
@@ -95,7 +96,6 @@ export {
   type StructureModelLibraryOptions,
   type StructureModelRouteOptions,
   type StructureModelSource,
-  markModelWater,
 } from './client/structure-models';
 export {
   type StructureLodManifest,

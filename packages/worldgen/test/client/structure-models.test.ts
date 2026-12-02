@@ -281,6 +281,8 @@ describe('markModelWater', () => {
     expect(tile.userData.terrainWaterMaterial).toBeUndefined();
     // A clone (a placed instance) keeps the mark.
     expect(scene.clone(true).children[0]?.userData.modelWater).toBe(true);
-    expect(markModelWater(new THREE.Group().add(new THREE.Mesh(new THREE.BoxGeometry(), tile)))).toBe(false);
+    expect(
+      markModelWater(new THREE.Group().add(new THREE.Mesh(new THREE.BoxGeometry(), tile))),
+    ).toBe(false);
   });
 });

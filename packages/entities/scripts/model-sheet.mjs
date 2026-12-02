@@ -57,7 +57,8 @@ const views = [
   ...customCameras.map((camera) => `cam:${camera.name}`),
 ];
 const groundY = arg('ground') === undefined ? undefined : Number(arg('ground'));
-if (groundY !== undefined && !Number.isFinite(groundY)) throw new Error('--ground must be a number');
+if (groundY !== undefined && !Number.isFinite(groundY))
+  throw new Error('--ground must be a number');
 const out = resolve(repo, arg('out') ?? 'shots/model-sheets');
 const compare = arg('compare') && resolve(arg('compare'));
 const signalValues = arg('signals')

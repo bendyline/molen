@@ -2,12 +2,27 @@
  * Yellow contact patches mark the climbing equipment, and a weighted blue tunnel turns the
  * running line through a quarter circle toward the A-frame. */
 import './install-deterministic-math.mjs';
-import { box, lathe, linear, plate, prism, sweep, tube, verticalFrame } from './attraction-structure-kit.mjs';
+import {
+  box,
+  lathe,
+  linear,
+  plate,
+  prism,
+  sweep,
+  tube,
+  verticalFrame,
+} from './attraction-structure-kit.mjs';
 import { normalFor } from './authored-structure-mesh.mjs';
 
 const palette = {
-  blue: '#2f6db5', yellow: '#f2c230', white: '#f2f2ee', grey: '#c9cbc8',
-  tunnel: '#2449a8', hoop: '#1b336f', red: '#d23b2f', sandbag: '#8b7a52',
+  blue: '#2f6db5',
+  yellow: '#f2c230',
+  white: '#f2f2ee',
+  grey: '#c9cbc8',
+  tunnel: '#2449a8',
+  hoop: '#1b336f',
+  red: '#d23b2f',
+  sandbag: '#8b7a52',
 };
 const c = Object.fromEntries(Object.entries(palette).map(([name, hex]) => [name, linear(hex)]));
 const ref = 'palette:#ffffff';
@@ -15,7 +30,8 @@ const turn = 2 * Math.PI;
 
 // Build a piece of portable equipment in its own axes, then set it down on the running line.
 function placed(out, x, z, yaw) {
-  const cs = Math.cos(yaw), sn = Math.sin(yaw);
+  const cs = Math.cos(yaw),
+    sn = Math.sin(yaw);
   const rotate = ([u, y, v]) => [cs * u + sn * v, y, cs * v - sn * u];
   const point = (p) => {
     const [u, y, v] = rotate(p);
@@ -53,18 +69,29 @@ function climbingDeck(out, length, height, flat, width, contact, slatted) {
   const toe = 0.026;
   const rise = height - toe;
   const run = Math.sqrt(length * length - rise * rise);
-  const stops = [{ s: 0, grip: 0 }, { s: contact, grip: 0 }, { s: length, grip: 0 }];
+  const stops = [
+    { s: 0, grip: 0 },
+    { s: contact, grip: 0 },
+    { s: length, grip: 0 },
+  ];
   if (slatted) {
     for (let i = 1; i < 9; i++) {
       const s = i * 0.3;
-      for (const [offset, grip] of [[-0.055, 0], [-0.018, 0.009], [0.018, 0.009], [0.055, 0]])
+      for (const [offset, grip] of [
+        [-0.055, 0],
+        [-0.018, 0.009],
+        [0.018, 0.009],
+        [0.055, 0],
+      ])
         stops.push({ s: s + offset, grip });
     }
   }
   stops.sort((a, b) => a.s - b.s);
   const slice = (x, y, depth, grip) => [
-    [x, y + grip, -width / 2], [x, y + grip, width / 2],
-    [x, y - depth, width / 2], [x, y - depth, -width / 2],
+    [x, y + grip, -width / 2],
+    [x, y + grip, width / 2],
+    [x, y - depth, width / 2],
+    [x, y - depth, -width / 2],
   ];
   const rings = stops.map(({ s, grip }) => {
     const t = s / length;
@@ -111,11 +138,11 @@ const bend = 10 / Math.PI;
 function tunnelSection(s, r) {
   const theta = s / bend;
   return Array.from({ length: 16 }, (_, i) => {
-    const phi = i * turn / 16;
+    const phi = (i * turn) / 16;
     const radial = r * Math.cos(phi);
     return [
       -9 + bend - (bend - radial) * Math.cos(theta),
-      0.30 + r * Math.sin(phi),
+      0.3 + r * Math.sin(phi),
       -2 + (bend - radial) * Math.sin(theta),
     ];
   });
@@ -128,11 +155,15 @@ function tunnel(out) {
   let lining = tunnelSection(0, 0.282);
   join(out, 'cloth', lining, skin, c.hoop);
   for (let i = 1; i < hoops.length; i++) {
-    const from = hoops[i - 1], to = hoops[i];
+    const from = hoops[i - 1],
+      to = hoops[i];
     for (const [s, r, tint] of [
-      [from + 0.022, 0.311, c.hoop], [from + 0.04, 0.30, c.hoop],
-      [(from + to) / 2, 0.293, c.tunnel], [to - 0.04, 0.30, c.tunnel],
-      [to - 0.022, 0.311, c.hoop], [to, 0.313, c.hoop],
+      [from + 0.022, 0.311, c.hoop],
+      [from + 0.04, 0.3, c.hoop],
+      [(from + to) / 2, 0.293, c.tunnel],
+      [to - 0.04, 0.3, c.tunnel],
+      [to - 0.022, 0.311, c.hoop],
+      [to, 0.313, c.hoop],
     ]) {
       const next = tunnelSection(s, r);
       join(out, 'cloth', skin, next, tint);
@@ -146,17 +177,37 @@ function tunnel(out) {
 
   // A saddlebag is one thick canvas silhouette, with weighted pockets on both flanks.
   const saddle = [
-    [-0.55, 0.012], [-0.56, 0.13], [-0.48, 0.28], [-0.36, 0.30],
-    [-0.29, 0.47], [-0.18, 0.578], [-0.08, 0.625], [0.08, 0.625],
-    [0.18, 0.578], [0.29, 0.47], [0.36, 0.30], [0.48, 0.28],
-    [0.56, 0.13], [0.55, 0.012], [0.34, 0.004], [0.30, 0.19],
-    [0.30, 0.33], [0.265, 0.448], [0.165, 0.556], [0.066, 0.596],
-    [-0.066, 0.596], [-0.165, 0.556], [-0.265, 0.448], [-0.30, 0.33],
-    [-0.30, 0.19], [-0.34, 0.004],
+    [-0.55, 0.012],
+    [-0.56, 0.13],
+    [-0.48, 0.28],
+    [-0.36, 0.3],
+    [-0.29, 0.47],
+    [-0.18, 0.578],
+    [-0.08, 0.625],
+    [0.08, 0.625],
+    [0.18, 0.578],
+    [0.29, 0.47],
+    [0.36, 0.3],
+    [0.48, 0.28],
+    [0.56, 0.13],
+    [0.55, 0.012],
+    [0.34, 0.004],
+    [0.3, 0.19],
+    [0.3, 0.33],
+    [0.265, 0.448],
+    [0.165, 0.556],
+    [0.066, 0.596],
+    [-0.066, 0.596],
+    [-0.165, 0.556],
+    [-0.265, 0.448],
+    [-0.3, 0.33],
+    [-0.3, 0.19],
+    [-0.34, 0.004],
   ];
   for (const s of [0.7, 3.9]) {
     const theta = s / bend;
-    const x = -9 + bend * (1 - Math.cos(theta)), z = -2 + bend * Math.sin(theta);
+    const x = -9 + bend * (1 - Math.cos(theta)),
+      z = -2 + bend * Math.sin(theta);
     sweep(placed(out, x, z, theta - Math.PI / 2), 'cloth', saddle, -0.16, 0.16, c.sandbag);
   }
 }
@@ -166,19 +217,45 @@ function weave(out) {
   for (let i = 0; i < 12; i++) {
     const x = -3.3 + 0.6 * i;
     if (i % 3 === 1) box(out, 'steel', [x - 0.046, -0.015, -0.23], [x + 0.046, 0.02, 0.23], c.grey);
-    lathe(out, 'steel', [
-      [0, 0.022], [0.038, 0.022], [0.038, 0.095], [0.025, 0.105],
-      [0.025, 0.99, 'steel', c.white], [0.019, 1, 'steel', c.white], [0, 1, 'steel', c.white],
-    ], 8, c.blue, { center: [x, 0] });
+    lathe(
+      out,
+      'steel',
+      [
+        [0, 0.022],
+        [0.038, 0.022],
+        [0.038, 0.095],
+        [0.025, 0.105],
+        [0.025, 0.99, 'steel', c.white],
+        [0.019, 1, 'steel', c.white],
+        [0, 1, 'steel', c.white],
+      ],
+      8,
+      c.blue,
+      { center: [x, 0] },
+    );
   }
 }
 
 function barJump(out, tint) {
   const frame = verticalFrame([0, 0, 0], [0, 0, -1]);
-  const outline = [[0.64, 0.12], [1.1, 0.12], [1.1, 0.65], [0.76, 0.98], [0.64, 0.98]];
+  const outline = [
+    [0.64, 0.12],
+    [1.1, 0.12],
+    [1.1, 0.65],
+    [0.76, 0.98],
+    [0.64, 0.98],
+  ];
   const openings = [
-    [[0.70, 0.22], [1.04, 0.22], [1.04, 0.55]],
-    [[0.70, 0.33], [1.015, 0.64], [0.70, 0.885]],
+    [
+      [0.7, 0.22],
+      [1.04, 0.22],
+      [1.04, 0.55],
+    ],
+    [
+      [0.7, 0.33],
+      [1.015, 0.64],
+      [0.7, 0.885],
+    ],
   ];
   for (const side of [-1, 1]) {
     const reflect = (polygon) => polygon.map(([x, y]) => [side * x, y]);
@@ -190,12 +267,19 @@ function barJump(out, tint) {
     box(out, 'steel', [foot - 0.05, -0.026, -0.31], [foot + 0.05, 0.068, 0.31], c.grey);
     box(out, 'steel', [x - 0.054, 0.45, -0.048], [x + 0.054, 0.485, 0.048], tint);
   }
-  const section = (x) => Array.from({ length: 8 }, (_, i) => {
-    const angle = turn * i / 8;
-    return [x, 0.5 + 0.026 * Math.cos(angle), 0.026 * Math.sin(angle)];
-  });
+  const section = (x) =>
+    Array.from({ length: 8 }, (_, i) => {
+      const angle = (turn * i) / 8;
+      return [x, 0.5 + 0.026 * Math.cos(angle), 0.026 * Math.sin(angle)];
+    });
   for (let i = 0; i < 7; i++)
-    join(out, 'steel', section(-0.601 + 1.202 * i / 7), section(-0.601 + 1.202 * (i + 1) / 7), i % 2 ? c.white : c.red);
+    join(
+      out,
+      'steel',
+      section(-0.601 + (1.202 * i) / 7),
+      section(-0.601 + (1.202 * (i + 1)) / 7),
+      i % 2 ? c.white : c.red,
+    );
   endCap(out, 'steel', section(-0.601), [-1, 0, 0], c.red);
   endCap(out, 'steel', section(0.601), [1, 0, 0], c.red);
 }
@@ -206,29 +290,36 @@ function tyreJump(out) {
     steel(out, [x, 0.025, 0], [x, 1.475, 0], 0.036);
     steel(out, [x, 0.03, -0.36], [x, 0.03, 0.36], 0.036, c.grey);
     for (const up of [-1, 1])
-      steel(out, [side * 0.24, 0.76 + up * 0.24, 0], [x, 0.76 + up * 0.60, 0], 0.014, c.grey);
+      steel(out, [side * 0.24, 0.76 + up * 0.24, 0], [x, 0.76 + up * 0.6, 0], 0.014, c.grey);
   }
   steel(out, [-0.718, 1.469, 0], [0.718, 1.469, 0], 0.031);
   steel(out, [-0.69, 0.043, 0], [0.69, 0.043, 0], 0.022, c.grey);
-  const section = (i) => Array.from({ length: 8 }, (_, k) => {
-    const theta = i * turn / 24, phi = k * turn / 8;
-    const r = 0.31 + 0.06 * Math.cos(phi);
-    return [r * Math.cos(theta), 0.76 + r * Math.sin(theta), -0.06 * Math.sin(phi)];
-  });
+  const section = (i) =>
+    Array.from({ length: 8 }, (_, k) => {
+      const theta = (i * turn) / 24,
+        phi = (k * turn) / 8;
+      const r = 0.31 + 0.06 * Math.cos(phi);
+      return [r * Math.cos(theta), 0.76 + r * Math.sin(theta), -0.06 * Math.sin(phi)];
+    });
   for (let i = 0; i < 24; i++)
     join(out, 'tyre', section(i), section((i + 1) % 24), Math.floor(i / 3) % 2 ? c.yellow : c.red);
 }
 
 function pauseTable(out) {
   const octagon = (r) => [
-    [-r + 0.05, -r], [r - 0.05, -r], [r, -r + 0.05], [r, r - 0.05],
-    [r - 0.05, r], [-r + 0.05, r], [-r, r - 0.05], [-r, -r + 0.05],
+    [-r + 0.05, -r],
+    [r - 0.05, -r],
+    [r, -r + 0.05],
+    [r, r - 0.05],
+    [r - 0.05, r],
+    [-r + 0.05, r],
+    [-r, r - 0.05],
+    [-r, -r + 0.05],
   ];
-  prism(out, 'deck', octagon(0.45), 0.546, 0.60, c.blue);
+  prism(out, 'deck', octagon(0.45), 0.546, 0.6, c.blue);
   prism(out, 'steel', octagon(0.438), 0.495, 0.55, c.grey);
   for (const x of [-0.35, 0.35]) {
-    for (const z of [-0.35, 0.35])
-      steel(out, [x * 1.09, -0.025, z * 1.09], [x, 0.51, z], 0.031);
+    for (const z of [-0.35, 0.35]) steel(out, [x * 1.09, -0.025, z * 1.09], [x, 0.51, z], 0.031);
     steel(out, [x * 1.06, 0.18, -0.37], [x * 1.06, 0.18, 0.37], 0.021, c.grey);
   }
 }
@@ -242,7 +333,7 @@ function build(out) {
   barJump(placed(out, 7.3, 5.41, -Math.PI / 2.8), c.red);
   weave(placed(out, 0, 5.68, 0));
   barJump(placed(out, -7.1, 5.3, Math.PI / 2.8), c.blue);
-  pauseTable(placed(out, -4.55, -1.80, 0));
+  pauseTable(placed(out, -4.55, -1.8, 0));
 }
 
 export const agilityCourse = {
@@ -258,7 +349,13 @@ export const agilityCourse = {
     'Club equipment at full scale, with 2.7 m A-frame panels, three 3.6 m dog-walk planks, a 5 m tunnel, 0.6 m pole spacing and 0.5 m jump bars.',
   palette,
   surfaces: {
-    steel: { graph: 'metal_painted', slot: 'trim', roughness: 0.57, metallic: 0.18, projection: 'long-edge' },
+    steel: {
+      graph: 'metal_painted',
+      slot: 'trim',
+      roughness: 0.57,
+      metallic: 0.18,
+      projection: 'long-edge',
+    },
     deck: { name: 'agility-paint', slot: 'wall', roughness: 0.94, metallic: 0 },
     cloth: { name: 'tunnel-fabric', slot: 'wall', roughness: 0.86, metallic: 0 },
     tyre: { name: 'agility-rubber', slot: 'trim', roughness: 0.91, metallic: 0 },
@@ -267,7 +364,8 @@ export const agilityCourse = {
   hostPlacement: {
     overrideSize: [26, 20],
     surface: 'grass',
-    notes: 'Place at scale 1 on level grass. The host lays the fence, benches and trees around the equipment, leaving both ends of each obstacle open.',
+    notes:
+      'Place at scale 1 on level grass. The host lays the fence, benches and trees around the equipment, leaving both ends of each obstacle open.',
   },
   limits: 'Static equipment. Dogs, handlers and course logic belong to the host scene.',
   qaCameras: [

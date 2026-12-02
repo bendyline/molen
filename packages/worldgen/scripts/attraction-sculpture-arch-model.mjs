@@ -33,7 +33,7 @@ function steelSection() {
     const cx = (corner === 0 || corner === 3 ? 1 : -1) * (halfWidth - radius);
     const cy = (corner < 2 ? 1 : -1) * (halfThickness - radius);
     for (let j = 0; j <= 2; j++) {
-      const angle = (corner + j / 2) * Math.PI / 2;
+      const angle = ((corner + j / 2) * Math.PI) / 2;
       section.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
     }
   }
@@ -44,18 +44,18 @@ function rolledPlate(out, side) {
   const section = steelSection();
   let previous;
   for (let i = 0; i <= segments; i++) {
-    const angle = (i / segments) * Math.PI / 2;
+    const angle = ((i / segments) * Math.PI) / 2;
     const c = Math.cos(angle);
     const s = Math.sin(angle);
     const y = rootY + rise * s;
     const z = halfGap + run * c;
     // Offset normal to the ellipse so the sheet stays 50 mm thick through the bend.
     const length = Math.hypot(run * s, rise * c);
-    const ny = run * s / length;
-    const nz = rise * c / length;
+    const ny = (run * s) / length;
+    const nz = (rise * c) / length;
     const ring = section.map(([x, offset]) => [x, y + offset * ny, side * (z + offset * nz)]);
     if (previous) {
-      const midHeight = Math.sin(((i - 0.5) / segments) * Math.PI / 2);
+      const midHeight = Math.sin((((i - 0.5) / segments) * Math.PI) / 2);
       const mix = midHeight * midHeight;
       const tint = color.rust.map((base, k) => base + mix * (color.upperRust[k] - base));
       for (let j = 0; j < ring.length; j++) {
@@ -67,7 +67,14 @@ function rolledPlate(out, side) {
     }
     if (i === 0 || i === segments) {
       const normal = i === 0 ? [0, -1, 0] : [0, 0, -side];
-      out.addConvexPolygon('steel', ref, ring, normal, () => [0, 0], i === 0 ? color.rust : color.upperRust);
+      out.addConvexPolygon(
+        'steel',
+        ref,
+        ring,
+        normal,
+        () => [0, 0],
+        i === 0 ? color.rust : color.upperRust,
+      );
     }
     previous = ring;
   }
@@ -96,14 +103,22 @@ function titlePlaque(out) {
     point: (u, v, depth) => [x + u, 0.9 + v, z + 0.03 + depth],
   };
   const outline = [
-    [-0.20, -0.085], [0.20, -0.085], [0.21, -0.075], [0.21, 0.075],
-    [0.20, 0.085], [-0.20, 0.085], [-0.21, 0.075], [-0.21, -0.075],
+    [-0.2, -0.085],
+    [0.2, -0.085],
+    [0.21, -0.075],
+    [0.21, 0.075],
+    [0.2, 0.085],
+    [-0.2, 0.085],
+    [-0.21, 0.075],
+    [-0.21, -0.075],
   ];
   plate(out, 'bronze', frame, outline, [], 0.016, color.bronze);
   const letterFrame = { ...frame, point: (u, v, depth) => frame.point(u, v, 0.008 + depth) };
   for (const [index, letter] of [...'THRESHOLD'].entries()) {
     const contours = capitals[letter].map((path) =>
-      path.split(' ').map(([u, v]) => [(index * 7 + Number(u) - 30.5) * 0.0055, (Number(v) - 3.5) * 0.0055]),
+      path
+        .split(' ')
+        .map(([u, v]) => [(index * 7 + Number(u) - 30.5) * 0.0055, (Number(v) - 3.5) * 0.0055]),
     );
     plate(out, 'bronze', letterFrame, contours[0], contours.slice(1), 0.003, color.rubbedBronze);
   }
@@ -123,9 +138,12 @@ export const sculptureArch = {
   recipe: 'attraction-sculpture-arch-model.mjs',
   title: 'Threshold',
   category: 'sculpture',
-  brief: 'Two deep-rust plates rise from low pale footings and curl over the lawn. Their lighter tips frame a narrow slit of sky above a walk-through opening.',
-  origin: 'Y=0 is the lawn midway between the two footings, which reach Y=-0.4 m. The title plaque faces +Z.',
-  scaleBasis: 'Each plate is 1.4 m wide and 0.05 m thick. Foot centers are 4.2 m apart, and the cut ends stop 0.35 m apart at a crown height of 4.8 m.',
+  brief:
+    'Two deep-rust plates rise from low pale footings and curl over the lawn. Their lighter tips frame a narrow slit of sky above a walk-through opening.',
+  origin:
+    'Y=0 is the lawn midway between the two footings, which reach Y=-0.4 m. The title plaque faces +Z.',
+  scaleBasis:
+    'Each plate is 1.4 m wide and 0.05 m thick. Foot centers are 4.2 m apart, and the cut ends stop 0.35 m apart at a crown height of 4.8 m.',
   palette,
   surfaces: {
     steel: { name: 'weathering-steel', slot: 'wall', roughness: 0.8, metallic: 0.3 },
@@ -136,7 +154,8 @@ export const sculptureArch = {
   hostPlacement: {
     overrideSize: [8, 8],
     surface: 'grass',
-    notes: 'Align the garden walking path along X through the opening at Z=0. The two footings flank the path.',
+    notes:
+      'Align the garden walking path along X through the opening at Z=0. The two footings flank the path.',
   },
   limits: 'Static sculpture. The host supplies the lawn and path through the opening.',
   qaCameras: [

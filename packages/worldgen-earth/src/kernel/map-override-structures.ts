@@ -68,7 +68,9 @@ function placements(
           ? {
               groundCutout: {
                 outline: (model.groundCutout[0] ?? []).map(([x, z]) => [x, z] as [number, number]),
-                outlines: model.groundCutout.map((ring) => ring.map(([x, z]) => [x, z] as [number, number])),
+                outlines: model.groundCutout.map((ring) =>
+                  ring.map(([x, z]) => [x, z] as [number, number]),
+                ),
                 basis: 'host map override',
               },
             }

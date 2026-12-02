@@ -292,9 +292,23 @@ export function prism(out, component, outline, y0, y1, color, options = {}) {
   for (let i = 0; i < cut.length; i += 3) {
     const [a, b, c] = [cut[i], cut[i + 1], cut[i + 2]].map((k) => ring[k]);
     if (top)
-      out.addTriangle(component, ref, [a, b, c].map(([x, z]) => [x, y1, z]), [0, 1, 0], uv3, color);
+      out.addTriangle(
+        component,
+        ref,
+        [a, b, c].map(([x, z]) => [x, y1, z]),
+        [0, 1, 0],
+        uv3,
+        color,
+      );
     if (bottom)
-      out.addTriangle(component, ref, [a, b, c].map(([x, z]) => [x, y0, z]), [0, -1, 0], uv3, color);
+      out.addTriangle(
+        component,
+        ref,
+        [a, b, c].map(([x, z]) => [x, y0, z]),
+        [0, -1, 0],
+        uv3,
+        color,
+      );
   }
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i],

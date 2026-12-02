@@ -101,16 +101,21 @@ function inline(v) {
       .join(', ')} }`.replace('{  }', '{}');
   return JSON.stringify(v);
 }
-function pretty(v, indent = 0, prefix = '') {
+// Keeps anything fitting in 100 columns on one line, as Biome formats it: the comma after an
+// element or entry counts toward the 100 (`tail`).
+function pretty(v, indent = 0, prefix = '', tail = 0) {
   const one = inline(v);
-  if (indent + prefix.length + one.length <= 100 || v === null || typeof v !== 'object') return one;
+  if (indent + prefix.length + one.length + tail <= 100 || v === null || typeof v !== 'object')
+    return one;
   const pad = ' '.repeat(indent + 2);
   const close = ' '.repeat(indent);
+  const comma = (i, n) => (i < n - 1 ? 1 : 0);
   if (Array.isArray(v))
-    return `[\n${v.map((x) => pad + pretty(x, indent + 2)).join(',\n')}\n${close}]`;
-  const rows = Object.entries(v).map(([k, x]) => {
+    return `[\n${v.map((x, i) => pad + pretty(x, indent + 2, '', comma(i, v.length))).join(',\n')}\n${close}]`;
+  const entries = Object.entries(v);
+  const rows = entries.map(([k, x], i) => {
     const key = `${JSON.stringify(k)}: `;
-    return pad + key + pretty(x, indent + 2, key);
+    return pad + key + pretty(x, indent + 2, key, comma(i, entries.length));
   });
   return `{\n${rows.join(',\n')}\n${close}}`;
 }
@@ -210,7 +215,12 @@ function miniatureTrain(list) {
     for (let j = 1; j < OVAL_SAMPLES; j++) order.push(points[(index + j) % OVAL_SAMPLES]);
     const [sx, sz] = points[index];
     const pos = [sx, RAIL_TOP, sz];
-    const path = { points: order.map(([x, z]) => v3([x, RAIL_TOP, z])), ticks, loop: 'loop', face: 'travel' };
+    const path = {
+      points: order.map(([x, z]) => v3([x, RAIL_TOP, z])),
+      ticks,
+      loop: 'loop',
+      face: 'travel',
+    };
     // Its initial heading: toward its next point.
     const [nx, nz] = order[0];
     const rot = quatY(Math.atan2(nx - sx, nz - sz));
@@ -218,7 +228,11 @@ function miniatureTrain(list) {
       const c = Math.cos(Math.atan2(nx - sx, nz - sz));
       const s = Math.sin(Math.atan2(nx - sx, nz - sz));
       return {
-        pos: [sx + local[0] * c + local[2] * s, RAIL_TOP + local[1], sz - local[0] * s + local[2] * c],
+        pos: [
+          sx + local[0] * c + local[2] * s,
+          RAIL_TOP + local[1],
+          sz - local[0] * s + local[2] * c,
+        ],
         rot,
       };
     };
@@ -233,7 +247,15 @@ function miniatureTrain(list) {
         ['loco-buffer', [0, 0.12, 0.88], [0.66, 0.14, 0.06], '#c8423a'],
       ];
       for (const [pid, local, size, color, ref] of parts)
-        shape(list, pid, local, size, color, { parent: 'loco', world: child(local), ref, rot: ref === 'cylinder' && pid === 'loco-boiler' ? [Math.SQRT1_2, 0, 0, Math.SQRT1_2] : IDENT });
+        shape(list, pid, local, size, color, {
+          parent: 'loco',
+          world: child(local),
+          ref,
+          rot:
+            ref === 'cylinder' && pid === 'loco-boiler'
+              ? [Math.SQRT1_2, 0, 0, Math.SQRT1_2]
+              : IDENT,
+        });
       rider(list, 'driver', 'loco', [0, 0.55, -0.95], child([0, 0.55, -0.95]).pos, '#1f3f6b', 1.5);
       return;
     }
@@ -241,12 +263,31 @@ function miniatureTrain(list) {
       rot,
       extra: {
         path,
-        mountable: { title: 'Miniature railway', seats: CAR_SEATS, entries: [CAR_DOOR], exits: [CAR_DOOR], reach: 3 },
+        mountable: {
+          title: 'Miniature railway',
+          seats: CAR_SEATS,
+          entries: [CAR_DOOR],
+          exits: [CAR_DOOR],
+          reach: 3,
+        },
       },
     });
-    shape(list, `${id}-bench`, [0, 0.32, 0], [0.26, 0.12, 1.6], '#8a6a46', { parent: id, world: child([0, 0.32, 0]) });
+    shape(list, `${id}-bench`, [0, 0.32, 0], [0.26, 0.12, 1.6], '#8a6a46', {
+      parent: id,
+      world: child([0, 0.32, 0]),
+    });
     // Some carriages carry a rider already, on their back seat.
-    if (k !== 2) rider(list, `${id}-rider`, id, [0, 0.55, -0.45], child([0, 0.55, -0.45]).pos, ['#ef7a5f', '#3fb2a8', '#92a577'][k % 3], k === 1 ? 1.2 : 1.6, k === 1 ? 'human.child' : undefined);
+    if (k !== 2)
+      rider(
+        list,
+        `${id}-rider`,
+        id,
+        [0, 0.55, -0.45],
+        child([0, 0.55, -0.45]).pos,
+        ['#ef7a5f', '#3fb2a8', '#92a577'][k % 3],
+        k === 1 ? 1.2 : 1.6,
+        k === 1 ? 'human.child' : undefined,
+      );
   });
   return { ticks, total };
 }
@@ -265,7 +306,11 @@ function gondolaSeats() {
   const seats = [];
   for (let k = 0; k < 8; k++) {
     const a = (k / 8) * TAU;
-    seats.push({ id: `seat-${k}`, role: 'passenger', position: v3([Math.sin(a) * (GONDOLA_R - 0.5), 0.6, Math.cos(a) * (GONDOLA_R - 0.5)]) });
+    seats.push({
+      id: `seat-${k}`,
+      role: 'passenger',
+      position: v3([Math.sin(a) * (GONDOLA_R - 0.5), 0.6, Math.cos(a) * (GONDOLA_R - 0.5)]),
+    });
   }
   return seats;
 }
@@ -276,7 +321,19 @@ function tetheredBalloon(list) {
   const cues = {
     loop: ASCENT + HOLD_TOP + ASCENT + HOLD_PAD,
     cues: [
-      { tick: 0, do: [{ path: { target: '#gondola', points: [[0, PAD_TOP + HEIGHT, 0]], ticks: ASCENT, easing: 'smooth' } }] },
+      {
+        tick: 0,
+        do: [
+          {
+            path: {
+              target: '#gondola',
+              points: [[0, PAD_TOP + HEIGHT, 0]],
+              ticks: ASCENT,
+              easing: 'smooth',
+            },
+          },
+        ],
+      },
       {
         tick: ASCENT + HOLD_TOP,
         do: [{ path: { target: '#gondola', points: [base], ticks: ASCENT, easing: 'smooth' } }],
@@ -288,30 +345,58 @@ function tetheredBalloon(list) {
     ref: 'cylinder',
     extra: {
       cues,
-      mountable: { title: 'Tethered balloon', seats: gondolaSeats(), entries: [GONDOLA_DOOR], exits: [GONDOLA_DOOR], reach: 3.2 },
+      mountable: {
+        title: 'Tethered balloon',
+        seats: gondolaSeats(),
+        entries: [GONDOLA_DOOR],
+        exits: [GONDOLA_DOOR],
+        reach: 3.2,
+      },
     },
   });
-  const child = (local) => ({ pos: [base[0] + local[0], base[1] + local[1], base[2] + local[2]], rot: IDENT });
+  const child = (local) => ({
+    pos: [base[0] + local[0], base[1] + local[1], base[2] + local[2]],
+    rot: IDENT,
+  });
   const parts = [
-    ['gondola-rail', [0, 1.05, 0], [GONDOLA_R * 2 + 0.1, 0.08, GONDOLA_R * 2 + 0.1], '#f2f2ee', 'cylinder'],
+    [
+      'gondola-rail',
+      [0, 1.05, 0],
+      [GONDOLA_R * 2 + 0.1, 0.08, GONDOLA_R * 2 + 0.1],
+      '#f2f2ee',
+      'cylinder',
+    ],
     ['gondola-core', [0, 0.6, 0], [1.2, 1.0, 1.2], '#f2f2ee', 'cylinder'],
     ['envelope', [0, 14, 0], [18, 18, 18], '#f2c230', 'sphere'],
     ['envelope-band', [0, 14, 0], [18.3, 1.4, 18.3], '#f2f2ee', 'cylinder'],
     ['envelope-skirt', [0, 5.6, 0], [3, 2.4, 3], '#f2c230', 'cylinder'],
     ['tether', [0, -HEIGHT / 2, 0], [0.06, HEIGHT, 0.06], '#2b2b2b'],
   ];
-  for (const [pid, local, size, color, ref] of parts) shape(list, pid, local, size, color, { parent: 'gondola', world: child(local), ref });
+  for (const [pid, local, size, color, ref] of parts)
+    shape(list, pid, local, size, color, { parent: 'gondola', world: child(local), ref });
   // Struts from the ring to the envelope's skirt.
   for (let k = 0; k < 4; k++) {
     const a = (k / 4) * TAU + TAU / 8;
     const local = [Math.sin(a) * 1.6, 3.2, Math.cos(a) * 1.6];
-    shape(list, `strut-${k}`, local, [0.06, 4.3, 0.06], '#4a5056', { parent: 'gondola', world: child(local) });
+    shape(list, `strut-${k}`, local, [0.06, 4.3, 0.06], '#4a5056', {
+      parent: 'gondola',
+      world: child(local),
+    });
   }
   // Riders already aboard on the far side, leaving the gate side's seats free.
   for (const k of [3, 4, 5]) {
     const a = (k / 8) * TAU;
     const local = [Math.sin(a) * (GONDOLA_R - 0.5), 0.6, Math.cos(a) * (GONDOLA_R - 0.5)];
-    rider(list, `aeronaut-${k}`, 'gondola', local, child(local).pos, ['#c8423a', '#3fb2a8', '#efe7d0'][k % 3], k === 4 ? 1.3 : 1.7, k === 4 ? 'human.child' : undefined);
+    rider(
+      list,
+      `aeronaut-${k}`,
+      'gondola',
+      local,
+      child(local).pos,
+      ['#c8423a', '#3fb2a8', '#efe7d0'][k % 3],
+      k === 4 ? 1.3 : 1.7,
+      k === 4 ? 'human.child' : undefined,
+    );
   }
 }
 
@@ -362,9 +447,14 @@ function audience(list) {
           pos: v3([x, 0.4 * (row + 1) + 0.05, z]),
           rot: q4([0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)]),
         },
-        ...personComponents(`audience-${n}`, clothes[n % clothes.length], child ? 1.3 : 1.55 + rand() * 0.3, {
-          preset: child ? 'human.child' : 'human.adult',
-        }),
+        ...personComponents(
+          `audience-${n}`,
+          clothes[n % clothes.length],
+          child ? 1.3 : 1.55 + rand() * 0.3,
+          {
+            preset: child ? 'human.child' : 'human.adult',
+          },
+        ),
       },
     });
   }
@@ -403,7 +493,12 @@ function stageShow(list) {
           preset: 'human.adult',
           speedSource: 'transform',
           height: 1.7,
-          palette: { top: costume[k], bottom: costume[(k + 2) % 4], skin: skins[(k + 1) % 4], shoes: '#efe7d0' },
+          palette: {
+            top: costume[k],
+            bottom: costume[(k + 2) % 4],
+            skin: skins[(k + 1) % 4],
+            shoes: '#efe7d0',
+          },
         },
         path: { points: [v3([-from, STAGE_TOP, z])], speed: 1.4, loop: 'pingpong', delay: k * 45 },
       },
@@ -411,7 +506,13 @@ function stageShow(list) {
   }
   // Footlights along the stage's front edge.
   for (let k = 0; k < 6; k++)
-    shape(list, `footlight-${k}`, [-5 + k * 2, STAGE_TOP + 0.08, STAGE_FRONT - 0.2], [0.3, 0.16, 0.2], '#ffe2a8');
+    shape(
+      list,
+      `footlight-${k}`,
+      [-5 + k * 2, STAGE_TOP + 0.08, STAGE_FRONT - 0.2],
+      [0.3, 0.16, 0.2],
+      '#ffe2a8',
+    );
   audience(list);
 }
 
@@ -435,7 +536,9 @@ function stageShow(list) {
 {
   const list = [];
   const { ticks, total } = miniatureTrain(list);
-  console.log(`miniature train: ${total.toFixed(1)} m loop, ${(ticks / TICK_RATE).toFixed(1)} s a lap`);
+  console.log(
+    `miniature train: ${total.toFixed(1)} m loop, ${(ticks / TICK_RATE).toFixed(1)} s a lap`,
+  );
   write(
     'miniature-train',
     'Miniature train',

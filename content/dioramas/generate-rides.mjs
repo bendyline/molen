@@ -698,7 +698,8 @@ function visitors(list, count) {
   return period;
 }
 
-// Pretty JSON that keeps anything fitting in 100 columns on one line (points, poses, cues).
+// Pretty JSON that keeps anything fitting in 100 columns on one line (points, poses, cues), as
+// Biome formats it: the comma after an element or entry counts toward the 100 (`tail`).
 function inline(v) {
   if (Array.isArray(v)) return `[${v.map(inline).join(', ')}]`;
   if (v !== null && typeof v === 'object')
@@ -707,16 +708,19 @@ function inline(v) {
       .join(', ')} }`.replace('{  }', '{}');
   return JSON.stringify(v);
 }
-function pretty(v, indent = 0, prefix = '') {
+function pretty(v, indent = 0, prefix = '', tail = 0) {
   const one = inline(v);
-  if (indent + prefix.length + one.length <= 100 || v === null || typeof v !== 'object') return one;
+  if (indent + prefix.length + one.length + tail <= 100 || v === null || typeof v !== 'object')
+    return one;
   const pad = ' '.repeat(indent + 2);
   const close = ' '.repeat(indent);
+  const comma = (i, n) => (i < n - 1 ? 1 : 0);
   if (Array.isArray(v))
-    return `[\n${v.map((x) => pad + pretty(x, indent + 2)).join(',\n')}\n${close}]`;
-  const rows = Object.entries(v).map(([k, x]) => {
+    return `[\n${v.map((x, i) => pad + pretty(x, indent + 2, '', comma(i, v.length))).join(',\n')}\n${close}]`;
+  const entries = Object.entries(v);
+  const rows = entries.map(([k, x], i) => {
     const key = `${JSON.stringify(k)}: `;
-    return pad + key + pretty(x, indent + 2, key);
+    return pad + key + pretty(x, indent + 2, key, comma(i, entries.length));
   });
   return `{\n${rows.join(',\n')}\n${close}}`;
 }
