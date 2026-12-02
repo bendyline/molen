@@ -1,0 +1,240 @@
+{
+  "id": "cite_de_la_culture_tunis",
+  "assetId": "molen.worldgen.structure.cite_de_la_culture_tunis",
+  "title": "Cité de la Culture Chedli Klibi",
+  "category": "cultural center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.18609,
+    "latitude": 36.81085
+  },
+  "visualBrief": "Multi-wing opera and culture complex with curved glazing. Four pale uprights holding a dark green glass sphere. Stone-colored arcade and layered ceremonial entrance.",
+  "size": [
+    182.1999969482422,
+    60.41999998688698,
+    124.3800048828125
+  ],
+  "actualBounds": {
+    "min": [
+      -91.0999984741211,
+      -0.41999998688697815,
+      -68.91000366210938
+    ],
+    "max": [
+      91.0999984741211,
+      60,
+      55.470001220703125
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal public approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The Culture Ministry dates the official opening to March 2018. The executed landmark tower is documented by its lighting contractor as four columns over 60 m supporting a sphere.",
+    "The earlier engineering account specifies a 45 m tower. The reconstruction uses a nominal 60 m overall tower height following the executed exterior evidence."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.culture.gov.tn/?p=36098",
+    "https://light.promic.fr/balisage-obstacle-tour-culture-tunis/",
+    "https://www.scet-tunisie.com/projets/cite-de-la-culture-tunis",
+    "https://mapcarta.com/W94346487",
+    "https://whc.unesco.org/document/105433"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      10.18609,
+      36.81085
+    ],
+    "heading": -1.15,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W94346487",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named OSM arts centre W94346487. Verify tower position relative to the real campus, signed boulevard frontage, arched entrances and surrounding buildings."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The arts-centre way describes the institution. The reconstructed wings and scope are photo-scaled. Exact occupied footprint, terrain and tower height require native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach",
+      "position": [
+        97.9,
+        55.800000000000004,
+        172.66
+      ],
+      "lookAt": [
+        0,
+        25.2,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -56.96,
+        36.6,
+        137.06
+      ],
+      "lookAt": [
+        0,
+        25.2,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -121.04,
+        79.80000000000001,
+        -170.88
+      ],
+      "lookAt": [
+        0,
+        24.599999999999998,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sn/snx/cite_de_la_culture_tunis/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.9
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.82
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.77
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6e8d89",
+        "name": "Blue-green opera glazing and sphere",
+        "roughness": 0.44
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6e8d89",
+            "name": "Blue-green opera glazing and sphere",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6e8d89",
+            "name": "Blue-green opera glazing and sphere",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5280,
+    "vertices": 13284,
+    "materials": 5,
+    "bytes": 544848,
+    "sha256": "sha256:1cc2b9d4202ad3f561b069a6473aec546375ec2d643d997a68d8c3853099c02d"
+  }
+}

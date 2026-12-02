@@ -1,0 +1,234 @@
+{
+  "id": "saint_jean_baptiste_bonzola_cathedral_mbuji_mayi",
+  "assetId": "molen.worldgen.structure.saint_jean_baptiste_bonzola_cathedral_mbuji_mayi",
+  "title": "Cathédrale Saint-Jean-Baptiste de Bonzola",
+  "category": "cathedral",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.60168,
+    "latitude": -6.13569
+  },
+  "visualBrief": "Red-brown brick hall, long steep roof, a lower side aisle, a deep arched entrance and an attached narrow bell tower on the left. Follow the realized 2015 photo and provincial monograph while using the archival proposal drawing as context only.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z is the nave's gabled public frontage. The named OSM church footprint supplies the anchor. Native review must align the tall west-side visual marker and the actual road approach."
+  },
+  "sourceFacts": {
+    "architect": "Guillaume Serneels",
+    "historicIdentity": "Église mission de Bozala",
+    "observedExterior": "Red-brown brick, steep broad gable and offset tall belfry",
+    "missionFoundationYear": 1947
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://clararevue.ulb.be/CLARA/article/download/114/185/1954#page=8",
+    "https://mapcarta.com/fr/W206325947",
+    "https://congokin.blog/wp-content/uploads/2018/08/kasai-oriental1.pdf.pdf#page=79"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      23.60168,
+      -6.13569
+    ],
+    "heading": 0.64,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/fr/W206325947",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z is the nave's gabled public frontage. The named OSM church footprint supplies the anchor. Native review must align the tall west-side visual marker and the actual road approach. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kw/kwb/saint_jean_baptiste_bonzola_cathedral_mbuji_mayi/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "graph": "brick_longformat",
+        "slot": "wall",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_corrugated",
+        "slot": "roof",
+        "roughness": 0.84,
+        "metallic": 0.07
+      },
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_sandstone",
+        "slot": "trim",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "door": {
+        "graph": "wood_plain",
+        "slot": "door",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.54,
+        "metallic": 0.08,
+        "name": "Dark blue-green chapel glazing"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0.07
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "door": {
+            "graph": "wood_plain",
+            "slot": "door",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.54,
+            "metallic": 0.08,
+            "name": "Dark blue-green chapel glazing"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        64,
+        36,
+        81
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -61,
+        36,
+        -73
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        14,
+        10,
+        42
+      ],
+      "lookAt": [
+        -2,
+        10,
+        19
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    38.70000076293945,
+    31.1299991607666,
+    55.10000038146973
+  ],
+  "actualBounds": {
+    "min": [
+      -19.350000381469727,
+      0,
+      -29
+    ],
+    "max": [
+      19.350000381469727,
+      31.1299991607666,
+      26.100000381469727
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 921,
+    "vertices": 1707,
+    "materials": 6,
+    "bytes": 76224,
+    "sha256": "sha256:5e250724b31c51bea1f59933b53ba3d25af05cf2d21ce50b3bc5b28e92b82ca3"
+  }
+}

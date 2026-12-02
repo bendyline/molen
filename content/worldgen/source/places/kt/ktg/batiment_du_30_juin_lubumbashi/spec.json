@@ -1,0 +1,184 @@
+{
+  "id": "batiment_du_30_juin_lubumbashi",
+  "assetId": "molen.worldgen.structure.batiment_du_30_juin_lubumbashi",
+  "title": "Bâtiment du 30 Juin",
+  "category": "civic building",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.47797,
+    "latitude": -11.65066
+  },
+  "visualBrief": "The former municipal theater has a broad sweeping pale shell, glazed arrival, geometric concrete screen and a projecting shallow entrance canopy.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Front +Z is a provisional northward yaw into the forecourt. Survey the actual approach from Avenue du Musée."
+  },
+  "sourceFacts": {
+    "completedYear": 1956,
+    "estimatedBuildingWidthMeters": 67,
+    "estimatedBuildingLengthMeters": 74
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://igrac.cg/index.php/igrac/article/view/11",
+    "https://backoffice.biblio.ugent.be/download/763626/6822567#page=10",
+    "https://biennaledelubumbashi.com/wp-content/uploads/2026/10/WEB-CALANDER.pdf#page=9",
+    "https://politiquerdc.net/2024/04/03/haut-katanga-lunion-sacree-de-la-nation-compte-4-candidatures-au-bureau-definitif-de-lassemblee-provinciale/",
+    "https://www.pulse.co.ke/story/on-the-frontier-the-lubumbashi-biennial-makes-art-from-obstacles-2024081906503346139",
+    "https://mapcarta.com/fr/W281021741",
+    "https://whc.unesco.org/en/statesparties/cd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      27.47797,
+      -11.65066
+    ],
+    "heading": 2.74,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/281021741",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the named former theater building way, distinct from the nearby museum and assembly office. Confirm the bow, entry apron and Avenue du Musée alignment; check steps and adjacent drives."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kt/ktg/batiment_du_30_juin_lubumbashi/models/batiment-du-30-juin-lubumbashi.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.79
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "sweeping-front-and-canopy",
+      "position": [
+        53,
+        37,
+        81
+      ],
+      "lookAt": [
+        0,
+        9,
+        4
+      ],
+      "fov": 47
+    },
+    {
+      "name": "asymmetric-auditorium-rear",
+      "position": [
+        -59,
+        51,
+        -83
+      ],
+      "lookAt": [
+        0,
+        8,
+        -2
+      ],
+      "fov": 47
+    },
+    {
+      "name": "concrete-screen-and-doors",
+      "position": [
+        15,
+        8,
+        52
+      ],
+      "lookAt": [
+        0,
+        9,
+        24
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    68.00499725341797,
+    16.81999969482422,
+    78.86000061035156
+  ],
+  "actualBounds": {
+    "min": [
+      -34.5099983215332,
+      0,
+      -36.540000915527344
+    ],
+    "max": [
+      33.494998931884766,
+      16.81999969482422,
+      42.31999969482422
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1408,
+    "vertices": 2860,
+    "materials": 5,
+    "bytes": 123084,
+    "sha256": "sha256:933701a675b88613a3eff563e80e6a7fa1e3aa6e166f836d32b4fcde76bdaf8f"
+  }
+}

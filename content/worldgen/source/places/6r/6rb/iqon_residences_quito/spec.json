@@ -1,0 +1,204 @@
+{
+  "id": "iqon_residences_quito",
+  "assetId": "molen.worldgen.structure.iqon_residences_quito",
+  "title": "IQON Residences",
+  "category": "residential tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -78.4808958713,
+    "latitude": -0.1790616478
+  },
+  "visualBrief": "Tall exposed concrete apartment tower alongside Parque La Carolina. Rotating box terraces make a sculptural corner, with integrated planters and a recessed glazed street podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the park side, normal to the northern section of the mapped Avenida de los Shyris frontage.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "osmWay": 1285817826,
+    "architecturalHeightMeters": 133,
+    "nominalArchitectHeightMeters": 130,
+    "publishedFloors": 32,
+    "architect": "Bjarke Ingels Group"
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://img.big.dk/projects/iqon-residences-3687",
+    "https://www.openstreetmap.org/way/1285817826",
+    "https://whc.unesco.org/en/list/2/maps/",
+    "https://www.skyscrapercenter.com/building/iqon/34300",
+    "https://divisare.com/projects/471167-big-bjarke-ingels-group-pablo-casals-aguirre-bicubik-iqon"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -78.4808958713,
+      -0.1790616478
+    ],
+    "heading": 4.7463702289441825,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/way/1285817826",
+    "terrainReference": {
+      "anchor": [
+        -78.4808958713,
+        -0.1790616478
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "The nine ordered nodes of W1285817826 establish the irregular podium envelope. The primary tower terraces face Parque La Carolina across Avenida de los Shyris. The podium and selected lower volumes use the traced envelope; balconies project from a photo-derived upper tower plan."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6r/6rb/iqon_residences_quito/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "body": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "terrace": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.35,
+            "metallic": 0.17
+          },
+          "greenery": {
+            "localRef": "palette:#ffffff",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Exposed concrete massing, offset terraces, street plinth and representative planter foliage. Individual planted species, furnishings and interiors are omitted."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        124,
+        115,
+        161
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-front",
+      "position": [
+        6,
+        38,
+        187
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -123,
+        107,
+        -156
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        36,
+        284,
+        35
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    48.18000030517578,
+    133,
+    69.44000244140625
+  ],
+  "actualBounds": {
+    "min": [
+      -24.09000015258789,
+      0,
+      -34.720001220703125
+    ],
+    "max": [
+      24.09000015258789,
+      133,
+      34.720001220703125
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10878,
+    "vertices": 21754,
+    "materials": 5,
+    "bytes": 916840,
+    "sha256": "sha256:f4b2d0c3a8ff57ef046523e55fec7faf0e79cc633bf8f052b0537e7a70929c6c"
+  }
+}

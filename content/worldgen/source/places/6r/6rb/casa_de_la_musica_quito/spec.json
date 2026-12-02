@@ -1,0 +1,222 @@
+{
+  "id": "casa_de_la_musica_quito",
+  "assetId": "molen.worldgen.structure.casa_de_la_musica_quito",
+  "title": "Casa de la Música Gi & Hans Neustätter",
+  "category": "concert hall",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -78.5019792475,
+    "latitude": -0.1811744169
+  },
+  "visualBrief": "Blunt pale curved auditorium volume with overlapping flowing roof ribs. Long glazed mezzanine and entrance foyer with an elevated forecourt.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X follows the mapped long hall edge. +Z faces the predominantly glazed modeled foyer elevation. Road and shaft-side access details are provisional.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "osmWay": 453634872,
+    "architects": [
+      "Belisario Palacios",
+      "Igor Muñoz"
+    ],
+    "publishedBuildingAreaSquareMeters": 3570,
+    "approximateMainHallSeats": 700
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://www.casadelamusica.ec/visitanos/intro",
+    "https://www.openstreetmap.org/way/453634872",
+    "https://whc.unesco.org/en/list/2/maps/",
+    "https://www.dspace.uce.edu.ec/server/api/core/bitstreams/010521db-f406-4efc-bba3-c49db4c4da3b/content#page=38",
+    "https://museosquito.gob.ec/espacios/casa-de-la-musica/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -78.5019792475,
+      -0.1811744169
+    ],
+    "heading": 0.14301924600935156,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/way/453634872",
+    "terrainReference": {
+      "anchor": [
+        -78.5019792475,
+        -0.1811744169
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "The twenty unique ordered building nodes establish the occupied 89 m by 44.8 m envelope. Long roof-bearing wall fixes the measured axial orientation. The precise facade threshold and which entry level joins the lot still need field evidence."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6r/6rb/casa_de_la_musica_quito/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "body": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.79,
+            "metallic": 0.19
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.35,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Exterior concert hall, distinctive curved envelope and glazing. Interior balconies and auditorium acoustics are outside the model. Vertical heights use published photographs."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        71,
+        39,
+        84
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        14,
+        115
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -70,
+        41,
+        -73
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        14,
+        138,
+        17
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    89.0199966430664,
+    22.77678108215332,
+    47.7193489074707
+  ],
+  "actualBounds": {
+    "min": [
+      -44.5099983215332,
+      0,
+      -22.399999618530273
+    ],
+    "max": [
+      44.5099983215332,
+      22.77678108215332,
+      25.31934928894043
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2596,
+    "vertices": 5228,
+    "materials": 6,
+    "bytes": 223080,
+    "sha256": "sha256:ff4378b789c8eb7953c2950db0ffdd9be4345316a4247a95487517a32cf3501d"
+  }
+}

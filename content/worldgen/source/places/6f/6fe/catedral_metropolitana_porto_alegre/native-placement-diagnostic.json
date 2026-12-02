@@ -292,5 +292,33 @@
       "url": "https://gis-smamus.portoalegre.rs.gov.br/server/rest/services/POA___Consultas_MIL1/MapServer/144",
       "findings": "Municipal 2010 contours. A comparison needs the vertical datum tied to the retained terrain and the main entry threshold."
     }
-  ]
+  ],
+  "terrainCapExperiment": {
+    "receipt": ".artifacts/next-100-landmarks/porto-alegre-native-south/native-trial-evidence.json",
+    "views": [
+      {
+        "view": "aerial",
+        "sha256": "sha256:f6aa739a62b7272f436c6e1d1adb70e4bdcbe16fa0c109a22fbda36711a3aa05"
+      },
+      {
+        "view": "front",
+        "sha256": "sha256:8137beeb8cee024da8b70572e0cf3737c3ef8db25c26c81d0e94d07ddff06c0e"
+      },
+      {
+        "view": "frontal-low",
+        "sha256": "sha256:36748a05e83b6d7b12376d0dfc26e403b4337a84a317660ca25cc7993a8772c6"
+      },
+      {
+        "view": "west-rear",
+        "sha256": "sha256:005ef78a084649c77cb732ae2475c794f9b7af6e1ca7764f2dfd57188d1d336f"
+      }
+    ],
+    "results": [
+      "The exact footprint cap changes the visible terrain seam while the paving and surrounding streets remain present.",
+      "The forecourt camera still shows no distinct stair flight between the sloped approach and the arched portals. The canonical mesh has a level two-metre foundation and door surrounds. It does not encode a graded set of approach steps.",
+      "The rear bank remains below the model foundation. Terrain probes report the retained raster, and neither the source relief nor the canonical asset changes.",
+      "The shared stone and roof materials appear in the fully loaded geospatial browser views."
+    ],
+    "decision": "The tested cap does not resolve the approach steps or rear foundation. Keep the current model and geographic draft pending exact doorway and approach levels."
+  }
 }

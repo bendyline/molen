@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.padmanabhaswamy_temple_thiruvananthapuram",
+  "kind": "static-structure",
+  "title": "Sree Padmanabhaswamy Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.padmanabhaswamy_temple_thiruvananthapuram",
+        "output": "assets/places/t9/t9w/padmanabhaswamy_temple_thiruvananthapuram/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99b990a2aedd8ee92b53562a373c3f0a9734546dca466498ca2fb6851563e849"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

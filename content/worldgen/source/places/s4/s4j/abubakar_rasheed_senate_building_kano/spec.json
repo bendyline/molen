@@ -1,0 +1,261 @@
+{
+  "id": "abubakar_rasheed_senate_building_kano",
+  "assetId": "molen.worldgen.structure.abubakar_rasheed_senate_building_kano",
+  "title": "Abubakar Rasheed Senate Building",
+  "category": "university administration",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 8.42578,
+    "latitude": 11.9717
+  },
+  "visualBrief": "Ochre administration wings and blue-grey bands. Wide glass central projection and raised curved blue roof. Low gold domed entry and perforated balcony panels.",
+  "size": [
+    93.19999694824219,
+    30.100000083446503,
+    57
+  ],
+  "actualBounds": {
+    "min": [
+      -46.599998474121094,
+      -0.4300000071525574,
+      -27.229999542236328
+    ],
+    "max": [
+      46.599998474121094,
+      29.670000076293945,
+      29.770000457763672
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal main approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Nigeria’s NUC records the new named Senate Building commissioned in August 2020. Bayero University’s annual-report cover identifies its exterior with a curved blue roof, gateway dome, orange-tan wings and glass.",
+    "OSM way 1537407770 identifies the specific building. The named plus-code entrance and campus references corroborate this location."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.nuc.edu.ng/adamu-adamu-commissions-buks-abubakar-rasheed-senate-building/",
+    "https://buk.edu.ng/sites/default/files/publication/ar2021.pdf#page=1",
+    "https://commons.wikimedia.org/wiki/File:Bayero_University_senate_building.jpg",
+    "https://mapcarta.com/W1537407770",
+    "https://whc.unesco.org/en/statesparties/ng",
+    "https://whc.unesco.org/en/tentativelists/5171/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      8.42578,
+      11.9717
+    ],
+    "heading": 0.87,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1537407770",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OpenStreetMap way 1537407770 is a named Senate Building way. Verify the named building shape and signed ceremonial approach, anchor height and offsets from the campus parking and road."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Geometry and height are photo-based approximations. Text lettering and balcony grille pattern are simplified."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        50.050000000000004,
+        29.008,
+        81.9
+      ],
+      "lookAt": [
+        0,
+        12.728,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -25.480000000000004,
+        19.536,
+        62.78999999999999
+      ],
+      "lookAt": [
+        0,
+        12.432,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -60.970000000000006,
+        45.288000000000004,
+        -84.63000000000001
+      ],
+      "lookAt": [
+        0,
+        11.544,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s4/s4j/abubakar_rasheed_senate_building_kano/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.78
+      },
+      "blue": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.77
+      },
+      "gold": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.79
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#708b96",
+        "name": "University curtain-wall panels",
+        "roughness": 0.48
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "blue": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#708b96",
+            "name": "University curtain-wall panels",
+            "roughness": 0.48
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "blue": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#708b96",
+            "name": "University curtain-wall panels",
+            "roughness": 0.48
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2464,
+    "vertices": 4848,
+    "materials": 6,
+    "bytes": 207844,
+    "sha256": "sha256:dd21aa5a6e37abe69a1b7efbb40a7df9a256700ac091d8d3ed4ce1a3f0632787"
+  }
+}

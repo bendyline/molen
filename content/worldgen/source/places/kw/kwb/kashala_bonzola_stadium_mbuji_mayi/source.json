@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
+  "kind": "static-structure",
+  "title": "Stade Kashala Bonzola",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
+        "output": "assets/places/kw/kwb/kashala_bonzola_stadium_mbuji_mayi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:06ee5fe45a094451a5df40d7e3ccfe2be15be4e82a7075b36886037be74688bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

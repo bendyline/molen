@@ -1,0 +1,184 @@
+{
+  "id": "grand_karavia_hotel_lubumbashi",
+  "assetId": "molen.worldgen.structure.grand_karavia_hotel_lubumbashi",
+  "title": "Grand Karavia Hotel",
+  "category": "hotel",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.45544,
+    "latitude": -11.65226
+  },
+  "visualBrief": "The low white Lake Kipopo hotel has a wide projecting arrival canopy, dressed-stone piers, continuous glazing bands, and a garden-facing hospitality wing.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Front +Z aims toward the land-side arrival. The Lake Kipopo side is at the rear. Confirm which way the arrival turns at site."
+  },
+  "sourceFacts": {
+    "reportedConstructionYear": 1974,
+    "estimatedMainBuildingWidthMeters": 84,
+    "estimatedMainBuildingDepthMeters": 43
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://all.accor.com/hotel/A0T4/index.en.shtml",
+    "https://mapcarta.com/fr/N4253029489",
+    "https://www.jeuneafrique.com/299032/economie-entreprises/hotellerie-bientot-deuxieme-pullman-rdc/",
+    "https://www.travelagewest.com/Hotels/Lubumbashi-Democratic-Republic-of-Congo/Pullman-Lubumbashi-Grand-Karavia-Hotel-p50904999",
+    "https://pullman.accor.com/en/hotels/lubumbashi/A0T4.html",
+    "https://mapcarta.com/W52173055",
+    "https://whc.unesco.org/en/statesparties/cd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      27.45544,
+      -11.65226
+    ],
+    "heading": 0.05,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/52173055",
+    "sourceDocument": "site-reference.json",
+    "note": "Stage against the named hotel building way and independently tagged point, which agree within 15 m. The operator routing GPS is roughly 400 m away. Resolve the building as opposed to access mapping and verify shoreline axis and terrace extent before placement."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kt/ktg/grand_karavia_hotel_lubumbashi/models/grand-karavia-hotel-lubumbashi.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.73
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "arrival-and-porte-cochere",
+      "position": [
+        72,
+        39,
+        91
+      ],
+      "lookAt": [
+        0,
+        8,
+        2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "lake-side-wing",
+      "position": [
+        -88,
+        49,
+        -87
+      ],
+      "lookAt": [
+        0,
+        7,
+        -4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "arrival-posts",
+      "position": [
+        23,
+        8,
+        44
+      ],
+      "lookAt": [
+        0,
+        7,
+        14
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    85.22000122070312,
+    13.260000228881836,
+    54.30999946594238
+  ],
+  "actualBounds": {
+    "min": [
+      -42.61000061035156,
+      0,
+      -28.850000381469727
+    ],
+    "max": [
+      42.61000061035156,
+      13.260000228881836,
+      25.459999084472656
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 970,
+    "vertices": 1952,
+    "materials": 5,
+    "bytes": 85168,
+    "sha256": "sha256:dd48f4cb314c89b911f20d3eb02a3f8dd989ae16b227642f3d4e6e815ba815f2"
+  }
+}

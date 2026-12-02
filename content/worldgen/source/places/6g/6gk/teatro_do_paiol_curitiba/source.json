@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teatro_do_paiol_curitiba",
+  "kind": "static-structure",
+  "title": "Teatro do Paiol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teatro_do_paiol_curitiba",
+        "output": "assets/places/6g/6gk/teatro_do_paiol_curitiba/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b788ded5393b3af648ee733ffa09b8e7ca7a6b32a96ffe066a284126eb39265"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/teatro-do-paiol-curitiba.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

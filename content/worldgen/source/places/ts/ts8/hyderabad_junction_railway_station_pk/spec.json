@@ -1,0 +1,181 @@
+{
+  "id": "hyderabad_junction_railway_station_pk",
+  "assetId": "molen.worldgen.structure.hyderabad_junction_railway_station_pk",
+  "title": "Hyderabad Junction Railway Station",
+  "category": "railway station",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 68.37349891662598,
+    "latitude": 25.3811
+  },
+  "sourceFacts": {
+    "stationOpened": 1861,
+    "stationCode": "HDR"
+  },
+  "visualBrief": "Low, pale arrival front with a framed central gable. Deep portal bay and repeated arched openings. Pale masonry, muted blue-green door panels and flat side roofs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Dated front photos were taken west of the mapped station control. The draft frontage faces approximately west, with the platforms to the east.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://en.wikipedia.org/wiki/Hyderabad_Junction_railway_station",
+    "https://commons.wikimedia.org/wiki/File:PK_Hyderabad_asv2020-02_img30_Railway_station.jpg",
+    "https://commons.wikimedia.org/wiki/File:PK_Hyderabad_asv2020-02_img31_Railway_station.jpg",
+    "https://whc.unesco.org/en/statesparties/pk",
+    "https://en.wikipedia.org/wiki/Hyderabad_Junction_railway_station",
+    "https://whc.unesco.org/en/statesparties/pk"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The model draws the extant passenger-building frontage shown in 2020. The year pertains to the station, not necessarily every visible wall. Tracks, goods buildings and outbuildings are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "Station Road arrival",
+      "position": [
+        64,
+        29,
+        69
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "platform-facing walls",
+      "position": [
+        -62,
+        32,
+        -67
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "central pediment and arches",
+      "position": [
+        18,
+        6,
+        36
+      ],
+      "lookAt": [
+        0,
+        7,
+        10
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/ts8/hyderabad_junction_railway_station_pk/models/hyderabad-junction.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "cement": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "doors": {
+            "graph": "wood_vertical",
+            "slot": "door",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed platform and ticket glazing",
+            "slot": "window",
+            "roughness": 0.47,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    78,
+    14.6899995803833,
+    35.43000030517578
+  ],
+  "actualBounds": {
+    "min": [
+      -39,
+      0,
+      -18.399999618530273
+    ],
+    "max": [
+      39,
+      14.6899995803833,
+      17.030000686645508
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1164,
+    "vertices": 2418,
+    "materials": 6,
+    "bytes": 104708,
+    "sha256": "sha256:097496bb9a1f12ddf49f42f7f461f7af2353d647e180dc6f64cd6de0289b4cd5"
+  }
+}

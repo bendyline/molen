@@ -1,0 +1,221 @@
+{
+  "id": "sainte_marie_cathedral_conakry",
+  "assetId": "molen.worldgen.structure.sainte_marie_cathedral_conakry",
+  "title": "Cathédrale Sainte-Marie de Conakry",
+  "category": "cathedral",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -13.71544,
+    "latitude": 9.51018
+  },
+  "visualBrief": "A warm butter-yellow church with brick-red pilasters and curved arch surrounds, red tile pitched roofs, short crossing drum and tall slender side belfry under its pointed cap. Follow the historic floor-plan description and oblique exterior photographs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z represents the gabled public frontage. The mapped church footprint supplies the anchor. The exact street-facing bearing and belfry corner still require native inspection."
+  },
+  "sourceFacts": {
+    "cornerstoneYear": 1928,
+    "publishedConstructionRange": [
+      1932,
+      1937
+    ],
+    "groundPlan": "Cruciform with detached-looking belfry mass at side"
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers11-05/38841.pdf#page=101",
+    "https://mapcarta.com/fr/W549242648",
+    "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Sainte-Marie_de_Conakry.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Sainte-Marie_de_Conakry_kaloum.jpg",
+    "https://francischigot.fr/catalogue/cathedrale-de-conakry/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -13.71544,
+      9.51018
+    ],
+    "heading": -0.82,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/fr/W549242648",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z represents the gabled public frontage. The mapped church footprint supplies the anchor. The exact street-facing bearing and belfry corner still require native inspection. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/e9/e9w/sainte_marie_cathedral_conakry/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "brick": {
+        "graph": "brick_longformat",
+        "slot": "trim",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "tile": {
+        "graph": "tile_ceramic",
+        "slot": "roof",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.5,
+        "metallic": 0.08,
+        "name": "Dark arched cathedral glazing"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "trim",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "tile": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.5,
+            "metallic": 0.08,
+            "name": "Dark arched cathedral glazing"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        64,
+        37,
+        72
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -61,
+        38,
+        -69
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        16,
+        12,
+        38
+      ],
+      "lookAt": [
+        0,
+        11,
+        20
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    40.599998474121094,
+    35.08000183105469,
+    58.19999885559082
+  ],
+  "actualBounds": {
+    "min": [
+      -20.299999237060547,
+      0,
+      -29.799999237060547
+    ],
+    "max": [
+      20.299999237060547,
+      35.08000183105469,
+      28.399999618530273
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1224,
+    "vertices": 2176,
+    "materials": 5,
+    "bytes": 96288,
+    "sha256": "sha256:03f067d6ae5e7535d070cfc558c5775f2f997a9244f78d1fb41543a52a3bc1eb"
+  }
+}

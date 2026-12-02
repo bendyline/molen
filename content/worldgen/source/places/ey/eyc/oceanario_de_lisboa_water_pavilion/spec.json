@@ -1,0 +1,185 @@
+{
+  "id": "oceanario_de_lisboa_water_pavilion",
+  "assetId": "molen.worldgen.structure.oceanario_de_lisboa_water_pavilion",
+  "title": "Oceanário de Lisboa",
+  "category": "aquarium water pavilion",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -9.09372,
+    "latitude": 38.76352
+  },
+  "sourceFacts": {
+    "opened": 1998,
+    "osmWay": 1016189633
+  },
+  "visualBrief": "Square oceanarium volume raised above the Olivais dock on piers. Blue-green curtain wall and broad horizontal roof deck. Lower access bridge and repeated exposed supporting columns.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The positive local Z side points toward the mainland connection and bridge, tentatively west.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://oceanario.pt/en/",
+    "https://www.visitportugal.com/en/NR/exeres/BAE0536D-4AE7-449A-901A-582D28E1EF21",
+    "https://site.exposeeum.de/expo2000/geschichte/detail.php?lang=1&s_typ=22&wa_id=20",
+    "https://arquivomunicipal.lisboa.pt/fileadmin/arquivo_municipal/servicos/servico_educativo/explorar_a_cidade/parque_das_nacoes_sul_impressao.pdf#page=11",
+    "https://whc.unesco.org/en/list/263/maps/",
+    "https://whc.unesco.org/en/statesparties/pt",
+    "https://mapcarta.com/35987526",
+    "https://whc.unesco.org/en/list/263/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "This source represents the original water pavilion and immediate over-water access. The sea-level origin is a provisional review datum. Native water level, piling contact, footbridge endpoint and adjacent shore-side buildings need actual site data."
+  ],
+  "qaCameras": [
+    {
+      "name": "dock and raised pavilion",
+      "position": [
+        88,
+        65,
+        102
+      ],
+      "lookAt": [
+        0,
+        15,
+        8
+      ],
+      "fov": 42
+    },
+    {
+      "name": "curtain wall and supporting piers",
+      "position": [
+        -80,
+        59,
+        -87
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "access bridge and pavilion deck",
+      "position": [
+        33,
+        9,
+        69
+      ],
+      "lookAt": [
+        0,
+        12,
+        13
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ey/eyc/oceanario_de_lisboa_water_pavilion/models/oceanario.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "glass": {
+            "localRef": "palette:#b7d7d8",
+            "name": "muted aquamarine curtain glazing",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.16,
+            "baseColorFactor": [
+              0.65,
+              0.76,
+              0.76,
+              1
+            ]
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0.12
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.7,
+            "metallic": 0.14
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "screen": {
+            "localRef": "palette:#ffffff",
+            "name": "smoky water level louver",
+            "slot": "wall",
+            "roughness": 0.69,
+            "metallic": 0.05
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    62.79999923706055,
+    28.270000457763672,
+    89.49999809265137
+  ],
+  "actualBounds": {
+    "min": [
+      -31.399999618530273,
+      0,
+      -30.899999618530273
+    ],
+    "max": [
+      31.399999618530273,
+      28.270000457763672,
+      58.599998474121094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1352,
+    "vertices": 2534,
+    "materials": 6,
+    "bytes": 111072,
+    "sha256": "sha256:226ddd8a01e055f4f1e4f0456f89052f78277dac5dafa083f7b161439ceafa97"
+  }
+}

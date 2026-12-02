@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casa_de_la_musica_quito",
+  "kind": "static-structure",
+  "title": "Casa de la Música Gi & Hans Neustätter",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casa_de_la_musica_quito",
+        "output": "assets/places/6r/6rb/casa_de_la_musica_quito/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff4378b789c8eb7953c2950db0ffdd9be4345316a4247a95487517a32cf3501d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

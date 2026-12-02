@@ -1,0 +1,240 @@
+{
+  "id": "tour_de_la_nation_tunis",
+  "assetId": "molen.worldgen.structure.tour_de_la_nation_tunis",
+  "title": "Tour de la Nation",
+  "category": "office tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.18722,
+    "latitude": 36.80317
+  },
+  "visualBrief": "Tall blue-green aluminum and glass curtain wall. Strong vertical atrium ribs and stepped crown. Lower adjoining podium with horizontal bands.",
+  "size": [
+    51.119998931884766,
+    82.90000092983246,
+    47.15999984741211
+  ],
+  "actualBounds": {
+    "min": [
+      -25.559999465942383,
+      -0.36000001430511475,
+      -27
+    ],
+    "max": [
+      25.559999465942383,
+      82.54000091552734,
+      20.15999984741211
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal public approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The curtain-wall supplier documents the 82.54 m, 23-storey tower. The former RCD headquarters reopened as a public building in 2017.",
+    "The named map way is commercial land use with government-office association. It does not identify the precise tower footprint."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.tpr.com.tn/en/projet/tour-de-la-nation",
+    "https://directinfo.webmanagercenter.com/2017/04/25/tunisie-lancien-siege-du-rcd-repabtise-la-tour-de-la-nation-devient-un-batiment-public-multifonctionnel/",
+    "https://commons.wikimedia.org/wiki/File:Tunisie_Si%C3%A8ge_du_RCD.jpg",
+    "https://mapcarta.com/W94346674",
+    "https://whc.unesco.org/document/105433"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      10.18722,
+      36.80317
+    ],
+    "heading": -1.12,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W94346674",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named site way W94346674. Recover the occupied tower and podium polygons, signed approach and adjoining setbacks."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Podium and roof plan dimensions follow exterior photographs. Behind-façade volumes, entrances and exact height datum await source survey."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach",
+      "position": [
+        95.33370000000002,
+        76.7622,
+        168.13398000000004
+      ],
+      "lookAt": [
+        0,
+        34.6668,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -55.46688000000001,
+        50.3494,
+        133.46718
+      ],
+      "lookAt": [
+        0,
+        34.6668,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -117.86712000000003,
+        109.77820000000001,
+        -166.40064000000004
+      ],
+      "lookAt": [
+        0,
+        33.8414,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sn/snx/tour_de_la_nation_tunis/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.82
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6c8e9c",
+        "name": "Nation Tower curtain wall",
+        "roughness": 0.45
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6c8e9c",
+            "name": "Nation Tower curtain wall",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6c8e9c",
+            "name": "Nation Tower curtain wall",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2696,
+    "vertices": 5384,
+    "materials": 5,
+    "bytes": 229408,
+    "sha256": "sha256:92569c81951d6415351215d8bbf184e044134b4fa9f575b7ba98bc446fa197ac"
+  }
+}

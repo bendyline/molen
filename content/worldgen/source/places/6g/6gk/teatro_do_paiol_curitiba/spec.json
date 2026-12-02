@@ -1,0 +1,183 @@
+{
+  "id": "teatro_do_paiol_curitiba",
+  "assetId": "molen.worldgen.structure.teatro_do_paiol_curitiba",
+  "title": "Teatro do Paiol",
+  "category": "historic theatre",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -49.25739,
+    "latitude": -25.447668
+  },
+  "visualBrief": "A compact round ochre theatre in Prado Velho with a low roof, crenellated parapet, shadowed arched openings and a short stone-edged entrance path.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the proposed southwest-facing front entrance. Confirm from the plaza walkway."
+  },
+  "sourceFacts": {
+    "originalConstructionYear": 1906,
+    "theatreConversionYear": 1971,
+    "estimatedWallDiameterMeters": 23
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://locais.curitiba.pr.gov.br/teatro-do-paiol/34",
+    "https://www.curitiba.pr.gov.br/noticias/teatro-do-paiol-marcou-inicio-da-reciclagem-do-espaco-urbano-em-curitiba/37437",
+    "https://www.curitiba.pr.gov.br/noticias/samba-choro-e-hip-hop-em-curitiba-shows-no-teatro-do-paiol-seguem-a-todo-vapor-em-abril/68104",
+    "https://curitiba.cidades.io/pt/atracao/teatro-paiol-curitiba",
+    "https://www.pontosbr.com/cultura-e-educacao/teatros/teatro-paiol/",
+    "https://whc.unesco.org/en/statesparties/br/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -49.25739,
+      -25.447668
+    ],
+    "heading": -1.08,
+    "groundModelY": 0,
+    "source": "https://www.pontosbr.com/cultura-e-educacao/teatros/teatro-paiol/",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the published named theater point and provisional entrance axis in Praça Guido Viaro. National inventory and map points vary by a few dozen metres. Confirm actual cylindrical wall center, entry grade and walkway alignment from the site footprint."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gk/teatro_do_paiol_curitiba/models/teatro-do-paiol-curitiba.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.39
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "entry-and-parapet",
+      "position": [
+        17,
+        13,
+        32
+      ],
+      "lookAt": [
+        0,
+        4.8,
+        2
+      ],
+      "fov": 47
+    },
+    {
+      "name": "round-rear-wall",
+      "position": [
+        -24,
+        21,
+        -32
+      ],
+      "lookAt": [
+        0,
+        4.7,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "arched-entry",
+      "position": [
+        4,
+        5,
+        19
+      ],
+      "lookAt": [
+        0,
+        4.9,
+        8
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    24.020000457763672,
+    9.039999961853027,
+    29.540000915527344
+  ],
+  "actualBounds": {
+    "min": [
+      -12.010000228881836,
+      0,
+      -12.010000228881836
+    ],
+    "max": [
+      12.010000228881836,
+      9.039999961853027,
+      17.530000686645508
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1816,
+    "vertices": 3682,
+    "materials": 5,
+    "bytes": 157596,
+    "sha256": "sha256:3b788ded5393b3af648ee733ffa09b8e7ca7a6b32a96ffe066a284126eb39265"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "id": "shahi_eidgah_mosque_multan",
+  "assetId": "molen.worldgen.structure.shahi_eidgah_mosque_multan",
+  "title": "Shahi Eidgah Mosque",
+  "category": "Mughal mosque",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 71.478938889,
+    "latitude": 30.210794444
+  },
+  "visualBrief": "Seven domes crown the long Mughal prayer hall. A larger central dome and a deep arched entry stand above blue glazed bays, front steps and the first strip of the courtyard.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the east courtyard. The 80-degree draft bearing reflects the slight northward cant of the outward facade normal.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "constructedYear": 1735,
+    "documentedHallMeters": [
+      76,
+      16
+    ],
+    "domeCount": 7
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://doam.gov.pk/public/sites/10369",
+    "https://pakheritage.org/eid-gah/",
+    "https://urbanunit.gov.pk/Download/publications/Files/18/2023/Tourism%20Sector.pdf#page=60",
+    "https://whc.unesco.org/en/statesparties/pk/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dpk",
+    "https://whc.unesco.org/en/tentativelists/1884",
+    "https://doam.gov.pk/public/sites/10369"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      71.478938889,
+      30.210794444
+    ],
+    "heading": 1.3962634015954636,
+    "groundModelY": 0,
+    "source": "https://doam.gov.pk/public/sites/10369",
+    "sourceDocument": "site-reference.json",
+    "note": "The national inventory supplies the feature coordinate, a 76 by 16 m prayer hall and east courtyard with slight cant. The published point may represent the precinct rather than the hall midpoint. Exact native offset, alignment and forecourt grade await review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tt6/shahi_eidgah_mosque_multan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.79
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.59
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The reported prayer hall spans set scale. Dome heights and tile relief are exterior estimates. The full courtyard and its ancillary buildings are outside the model.",
+    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        93,
+        39,
+        115
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -98,
+        45,
+        -105
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        12,
+        11,
+        51
+      ],
+      "lookAt": [
+        0,
+        6,
+        5
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    80.0999984741211,
+    17.869999393820763,
+    26.200000762939453
+  ],
+  "actualBounds": {
+    "min": [
+      -40.04999923706055,
+      -0.23000000417232513,
+      -9.079999923706055
+    ],
+    "max": [
+      40.04999923706055,
+      17.639999389648438,
+      17.1200008392334
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5918,
+    "vertices": 10882,
+    "materials": 6,
+    "bytes": 466560,
+    "sha256": "sha256:fc8fca5cb663635901565f90c478ebfcf585cdb32314971b4f7b64b72d9cf610"
+  }
+}

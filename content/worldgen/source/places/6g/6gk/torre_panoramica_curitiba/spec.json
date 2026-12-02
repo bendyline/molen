@@ -1,0 +1,182 @@
+{
+  "id": "torre_panoramica_curitiba",
+  "assetId": "molen.worldgen.structure.torre_panoramica_curitiba",
+  "title": "Torre Panorâmica de Curitiba",
+  "category": "observation tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -49.2944,
+    "latitude": -25.42419
+  },
+  "visualBrief": "A tall concrete shaft carries several narrow equipment decks and a broad glazed observation disc with a blue fascia.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is proposed toward the entrance. Shaft and observation geometry are largely rotational."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 109.5,
+    "observationLevelMeters": 95,
+    "observationDeckDiameterMeters": 22.5
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://turismo.curitiba.pr.gov.br/conteudo/conheca-curitiba-por-um-outro-angulo-visite-a-torre-panoramica%21/2525",
+    "https://www.curitiba.pr.gov.br/noticias/torre-panoramica-de-curitiba-32-anos-oferecendo-ao-visitante-as-vistas-mais-deslumbrantes-da-cidade/71702",
+    "https://www.paranahistorica.com.br/publicacoes/curitiba/1291/torre-da-telepar-em-construcao-decada-de-1980",
+    "https://mapcarta.com/pt/W416549739",
+    "https://whc.unesco.org/en/statesparties/br/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -49.2944,
+      -25.42419
+    ],
+    "heading": 0.32,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/416549739",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the named tower feature as the shaft center. The shaft profile is rotational. Confirm entrance yaw, attached base footprint, grade and road clearance against the live site."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gk/torre_panoramica_curitiba/models/torre-panoramica-curitiba.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "shaft-and-observation-disc",
+      "position": [
+        80,
+        69,
+        133
+      ],
+      "lookAt": [
+        0,
+        55,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "equipment-platforms",
+      "position": [
+        -88,
+        85,
+        -124
+      ],
+      "lookAt": [
+        0,
+        54,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "blue-observation-band",
+      "position": [
+        34,
+        107,
+        58
+      ],
+      "lookAt": [
+        0,
+        94,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    25.530000686645508,
+    109.5,
+    24.48854351043701
+  ],
+  "actualBounds": {
+    "min": [
+      -12.680000305175781,
+      0,
+      -11.21854305267334
+    ],
+    "max": [
+      12.850000381469727,
+      109.5,
+      13.270000457763672
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2754,
+    "vertices": 5718,
+    "materials": 5,
+    "bytes": 242152,
+    "sha256": "sha256:3cbc17ed043c61b2465da94e78ca56d591f4979bb3a04bed4cdbb37e22f67ba3"
+  }
+}

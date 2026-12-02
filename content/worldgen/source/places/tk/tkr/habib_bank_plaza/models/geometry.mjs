@@ -29,11 +29,28 @@ const tints = ['556668', '526063', '636d6a', '596b71', '687878'].map(rgb);
 const beige = rgb('afa591');
 const roof = rgb('858279');
 
+const podiumTop = 8.95;
+const studyTop = 101;
+const architecturalTop = 95.5;
+const towerRiseScale = (architecturalTop - podiumTop) / (studyTop - podiumTop);
+
+function towerHeight(y) {
+  return y <= podiumTop ? y : podiumTop + (y - podiumTop) * towerRiseScale;
+}
+
+function towerBox(out, slot, lower, upper, color) {
+  const resize = ([x, y, z]) => [x, towerHeight(y), z];
+  box(out, slot, resize(lower), resize(upper), color);
+}
+
 function band(out, slot, y0, y1, rx, rz, sides, tint) {
   loft(
     out,
     slot,
-    [radialRing(y0, rx, rz, sides, [0, -1.5]), radialRing(y1, rx, rz, sides, [0, -1.5])],
+    [
+      radialRing(towerHeight(y0), rx, rz, sides, [0, -1.5]),
+      radialRing(towerHeight(y1), rx, rz, sides, [0, -1.5]),
+    ],
     tint,
   );
 }
@@ -63,7 +80,11 @@ function towerBays(out, detail) {
   const n = [12, 19, 27, 34][detail];
   const rows = [6, 11, 22, 22][detail];
   band(out, 'stone', 8.15, 92.9, 14.32, 13.22, n, deep);
-  const point = (t, y, r) => [15.95 * r * Math.sin(t), y, -1.5 + 14.9 * r * Math.cos(t)];
+  const point = (t, y, r) => [
+    15.95 * r * Math.sin(t),
+    towerHeight(y),
+    -1.5 + 14.9 * r * Math.cos(t),
+  ];
   const step = (Math.PI * 2) / n;
   for (let side = 0; side < n; side++) {
     const mid = (side + 0.35) * step;
@@ -131,18 +152,18 @@ function buildHabib(out, detail) {
   band(out, 'stone', 94.48, 96.0, 16.1, 15.09, n, pale);
   band(out, 'metal', 95.98, 96.68, 16.15, 15.16, n, deep);
   band(out, 'roof', 96.66, 97.45, 15.81, 14.78, n, roof);
-  box(out, 'stone', [-17.85, 7.8, -8.25], [-12.63, 97.63, 6.45], pale);
-  box(out, 'metal', [-17.9, 8.26, -5.53], [-17.79, 96.9, 3.46], deep);
-  box(out, 'stone', [-18.15, 94.93, -8.77], [-10.86, 101.0, 7.03], pale);
-  box(out, 'metal', [-18.21, 97.75, -8.31], [-10.98, 98.68, 7.14], deep);
-  box(out, 'roof', [-13.7, 96.82, -11.2], [8.4, 98.82, 6.86], roof);
+  towerBox(out, 'stone', [-17.85, 7.8, -8.25], [-12.63, 97.63, 6.45], pale);
+  towerBox(out, 'metal', [-17.9, 8.26, -5.53], [-17.79, 96.9, 3.46], deep);
+  towerBox(out, 'stone', [-18.15, 94.93, -8.77], [-10.86, 101.0, 7.03], pale);
+  towerBox(out, 'metal', [-18.21, 97.75, -8.31], [-10.98, 98.68, 7.14], deep);
+  towerBox(out, 'roof', [-13.7, 96.82, -11.2], [8.4, 98.82, 6.86], roof);
   if (detail >= 2) {
     for (let i = 0; i < 22; i++) {
       const y = 9.2 + i * 3.73;
-      box(out, 'metal', [-17.99, y, -3.2], [-17.85, y + 0.29, 1.42], trim);
+      towerBox(out, 'metal', [-17.99, y, -3.2], [-17.85, y + 0.29, 1.42], trim);
     }
-    box(out, 'stone', [-18.28, 8, -5.41], [-17.9, 96.71, -4.88], pale);
-    box(out, 'stone', [-18.29, 8, 2.89], [-17.9, 96.71, 3.44], pale);
+    towerBox(out, 'stone', [-18.28, 8, -5.41], [-17.9, 96.71, -4.88], pale);
+    towerBox(out, 'stone', [-18.29, 8, 2.89], [-17.9, 96.71, 3.44], pale);
   }
 }
 

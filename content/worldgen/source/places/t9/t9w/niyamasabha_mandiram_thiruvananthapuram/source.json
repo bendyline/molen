@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.niyamasabha_mandiram_thiruvananthapuram",
+  "kind": "static-structure",
+  "title": "Niyamasabha Mandiram",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.niyamasabha_mandiram_thiruvananthapuram",
+        "output": "assets/places/t9/t9w/niyamasabha_mandiram_thiruvananthapuram/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04919ddd5cc545ebb26e96366cd5b35cfc6b472ea7306fe1dccb2fc1aeac1d6e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

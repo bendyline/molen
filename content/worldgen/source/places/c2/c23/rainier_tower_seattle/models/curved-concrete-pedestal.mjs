@@ -70,6 +70,8 @@ function pedestal(out, detail) {
     out,
     'concrete',
     [
+      // Extend the existing footing below the retained downhill terrain.
+      ring(11.04, 10.84, -1.1, 0.84).map(([x, y, z]) => [x - 0.84, y, z - 1.16]),
       ring(11.04, 10.84, 0, 0.84).map(([x, y, z]) => [x - 0.84, y, z - 1.16]),
       ring(10.89, 10.69, 0.48, 0.84).map(([x, y, z]) => [x - 0.83, y, z - 1.14]),
     ],

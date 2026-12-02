@@ -1,0 +1,189 @@
+{
+  "id": "estufa_jardim_botanico_curitiba",
+  "assetId": "molen.worldgen.structure.estufa_jardim_botanico_curitiba",
+  "title": "Estufa do Jardim Botânico de Curitiba",
+  "category": "botanical conservatory",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -49.23798,
+    "latitude": -25.4431
+  },
+  "visualBrief": "The white-painted iron and glazed conservatory has three upright domes, a high central crown and a symmetrical series of lower arched windows facing the French garden.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Front +Z points west along the formal garden axis. Exact greenhouse polygon and entrance thresholds remain provisional."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 18,
+    "publishedAreaSquareMeters": 458,
+    "reportedGlassPaneCount": 3800
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.curitiba.pr.gov.br/noticias/funcionarios-fazem-rapel-para-limpar-a-cupula-externa-da-estufa-do-jardim-botanico-de-curitiba/77228",
+    "https://www.curitiba.pr.gov.br/noticias/estufa-do-botanico-fica-cor-de-rosa-no-dia-em-que-o-jardim-completa-21-anos/27757",
+    "https://jardimbotanicocuritiba.com.br/estufa/",
+    "https://commons.wikimedia.org/wiki/File:Jardim_Bot%C3%A2nico_-_Curitiba-PR_(572037292).jpg",
+    "https://acervodigital.ufpr.br/xmlui/bitstream/handle/1884/30591/R%20-%20D%20-%20MAIRA%20PEDRON.pdf?isAllowed=y&sequence=1#page=69",
+    "https://commons.wikimedia.org/wiki/File:Jardim_Botanico_-_CWB-PR.JPG",
+    "https://whc.unesco.org/en/statesparties/br/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -49.23798,
+      -25.4431
+    ],
+    "heading": -1.66,
+    "groundModelY": 0,
+    "source": "https://commons.wikimedia.org/wiki/File:Jardim_Botanico_-_CWB-PR.JPG",
+    "sourceDocument": "site-reference.json",
+    "note": "Place the draft near the end of the French-garden approach, using geotagged frontal views to approximate the conservatory center. Published coordinates describe camera positions, so confirm the exact building polygon, orientation, lowest step and garden paths before activation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gk/estufa_jardim_botanico_curitiba/models/estufa-jardim-botanico-curitiba.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.87
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "doubleSided": true
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.76
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.57
+            ],
+            "doubleSided": true
+          },
+          "leaf": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84,
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "three-domes-and-entry",
+      "position": [
+        21,
+        16,
+        44
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-dome-forms",
+      "position": [
+        -21,
+        24,
+        -40
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "glass-and-ribs",
+      "position": [
+        7,
+        9,
+        23
+      ],
+      "lookAt": [
+        0,
+        9,
+        4
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    30.8799991607666,
+    18,
+    18.679999828338623
+  ],
+  "actualBounds": {
+    "min": [
+      -15.4399995803833,
+      0,
+      -7.679999828338623
+    ],
+    "max": [
+      15.4399995803833,
+      18,
+      11
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5818,
+    "vertices": 14226,
+    "materials": 5,
+    "bytes": 585100,
+    "sha256": "sha256:8b6e431de281f3aa8013fe46db3495ec228170c2ea1664ef425a0ed39c598989"
+  }
+}

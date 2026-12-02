@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ghanta_ghar_multan",
+  "kind": "static-structure",
+  "title": "Ghanta Ghar, Multan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ghanta_ghar_multan",
+        "output": "assets/places/tt/tt6/ghanta_ghar_multan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9c5627d59f8b676b6f9e8d22a2cbc3d3ce1a2a8dd0e5f3e1d3b7625144dbc3a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

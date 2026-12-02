@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saints_peter_paul_cathedral_lubumbashi",
+  "kind": "static-structure",
+  "title": "Cathédrale des Saints-Pierre-et-Paul de Lubumbashi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saints_peter_paul_cathedral_lubumbashi",
+        "output": "assets/places/kt/ktg/saints_peter_paul_cathedral_lubumbashi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:abfb84f4388b46d9ba8ab22d25b8d0b21e7430ef28e9fa5663292f79c1f709da"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/saints-peter-paul-cathedral-lubumbashi.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

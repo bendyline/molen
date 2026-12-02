@@ -1,0 +1,80 @@
+{
+  "reviewedOn": "2026-12-02",
+  "status": "draft-hold",
+  "app": "World Explorer WebGL with original on-site terrain and peripheral map features",
+  "asset": "molen.worldgen.structure.empress_market_karachi",
+  "sourceHash": "sha256:8a04c970a3d3dd5fa44778f5c030ad7456bf54803d2eec5f363093ca9754f936",
+  "runtimeHash": "sha256:26eed8e5f54fc6f6d59e0f385efb48e57572c4b2c4de917af30ba6499f62eb25",
+  "placementHash": "sha256:b823c71657c880625717227416fb6a8825a60ad0b9a8f6a01f56e85b6726f299",
+  "runtimeLevels": [
+    {
+      "name": "skyline",
+      "hash": "sha256:21d180f406a4921550739ef164ec24322ec0bed8d7e8263b08447913b10f12b9",
+      "triangles": 872
+    },
+    {
+      "name": "district",
+      "hash": "sha256:27cfda74e6d09f9e4456530c4bab431279ea305cc164d2a2d4dd7d44a28074de",
+      "triangles": 1542
+    },
+    {
+      "name": "street",
+      "hash": "sha256:a76b3ee1428fed660771daef8c38a1f6acfd5afb443c5020f7afa72975524c62",
+      "triangles": 4350
+    },
+    {
+      "name": "closeup",
+      "hash": "sha256:5e7342fb9d3a3963a37cac1667c56568085ba0731a718500480e1dc8b8c14aff",
+      "triangles": 4374
+    }
+  ],
+  "placement": "content/earth/source/placements/tk/tkr/karachi.empress.market.json",
+  "terrain": {
+    "originalTile": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22485/14046.png",
+    "tileHash": "sha256:29aef324cd4495049f7618e1735198c41fc50302d822b3983a98cc0e09277305",
+    "derivedArchive": "sha256:4bd11e9b56c74dcba190d9b57de26cf7019a1d86c04a84e96f7025defd13e94a",
+    "entranceClearanceMeters": -2.194683732020348,
+    "baseClearancesMeters": [
+      -5.029760595142601,
+      0.9026210663549996
+    ],
+    "bestUniformHeightResidualMeters": 2.9661908307488005
+  },
+  "map": {
+    "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=67.0318,24.8599,67.0362,24.8637",
+    "originalExtractDigest": "sha256:19f9b416869292b3cef46a1bf4ea56842d9fa0b6b76b728072daa5714a6e2867",
+    "sourceOutlineRetained": false,
+    "nearestRetainedRoad": {
+      "id": 484235175,
+      "layer": "roads",
+      "name": "New M.A. Jinnah Road",
+      "minimumDistanceFromDraftCenter": 141.69272260753291
+    },
+    "nearestRetainedBuilding": {
+      "id": 723895485,
+      "layer": "buildings",
+      "minimumDistanceFromDraftCenter": 225.58198838168752
+    },
+    "acquisitionWindow": "https://api.openstreetmap.org/api/0.6/map.json?bbox=67.0273813,24.8606436,67.0313020,24.8642009",
+    "context": "The mapped historic market and marketplace points do not encode occupied edges or the courtyard."
+  },
+  "outstanding": "Acquire the occupied historic building polygon with any courtyard ring, the south portal and approach, and road and neighboring building geometry. Measure entry and surrounding grade before adding a revised placement or generating fit geometry.",
+  "captures": [
+    {
+      "name": "south-approach",
+      "screenshot": ".artifacts/top-100-landmarks/empress-market-native-next/native-views/empress_market_karachi/south-approach.png",
+      "receipt": ".artifacts/top-100-landmarks/empress-market-native-next/native-views/empress_market_karachi/south-approach.json",
+      "frameHash": "sha256:1aabe675ff28c7bd7cf95064b50d0937ad1d5050c84508953dc27b24c1e400a5",
+      "lod": "closeup",
+      "observation": "The sampled forecourt buries part of the entry and street arcade."
+    },
+    {
+      "name": "east-court",
+      "screenshot": ".artifacts/top-100-landmarks/empress-market-native-next/native-views/empress_market_karachi/east-court.png",
+      "receipt": ".artifacts/top-100-landmarks/empress-market-native-next/native-views/empress_market_karachi/east-court.json",
+      "frameHash": "sha256:3f38d2004d043e955e24772b15b073cf8a8f6f9375b515e48c579cbb7d0a0a84",
+      "lod": "closeup",
+      "observation": "The terrain clips the outer base and interior courtyard from the east."
+    }
+  ]
+}

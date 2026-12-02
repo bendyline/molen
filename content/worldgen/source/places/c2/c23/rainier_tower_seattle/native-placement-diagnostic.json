@@ -1,7 +1,7 @@
 {
   "id": "rainier_tower_seattle",
-  "sourceHash": "sha256:8cc645a52c0abe7a1aecd857f9d1b7fc21bdad143fe05353d381e642436a579b",
-  "runtimeHash": "sha256:7186bc947ab7fc4b3f9444e3d2077f3876c8a46ea40dd4a106d611f6ccc3c6b1",
+  "sourceHash": "sha256:632374b57615f20d7974f7fd3579cdf28c5513201a98b55dbd13bdb0e3864054",
+  "runtimeHash": "sha256:df7c7e7b25d9e3e30399020e6d81a9831ab0f552cc1d85af14d548bb75838458",
   "sourceBuildingFeature": 35184407913711,
   "intersectingSourceFeatures": [
     35185058436922,
@@ -44,11 +44,23 @@
   },
   "decision": "draft",
   "reason": "Fallback terrain hid the model in the static view, which still had two loading semantic layers. Corner clearance reaches +0.972 m.",
-  "reviewedOn": "2026-12-01",
+  "reviewedOn": "2026-12-02",
   "app": "Molen World Explorer WebGL",
   "mapPackage": "Seattle/Bellevue/Sammamish retained World Explorer Seattle fixture",
   "sources": {
     "map": "Protomaps 2026-10-23, OpenStreetMap contributors",
     "terrain": "Mapzen/USGS Terrain Tiles original retained z14"
+  },
+  "baselineHashes": {
+    "sourceHash": "sha256:8cc645a52c0abe7a1aecd857f9d1b7fc21bdad143fe05353d381e642436a579b",
+    "runtimeHash": "sha256:7186bc947ab7fc4b3f9444e3d2077f3876c8a46ea40dd4a106d611f6ccc3c6b1"
+  },
+  "shapeCorrection": {
+    "reason": "The two low chamfer vertices had 0.964 and 0.981 m positive terrain clearances in World Explorer, with the uphill corner already seated.",
+    "change": "Extend the existing plinth perimeter from y=0 to y=-1.10 m. Preserve the original ring, above-ground facade, openings, anchor and architectural roof y=156.6672 m.",
+    "result": "Live extended vertex clearances were -0.136 and -0.119 m. The visual comparison shows the footing continuing into downhill grade.",
+    "frame": "sha256:946547708ceab4d3bab61f55aec38274ab36c83729af14bb217ee1661def345f",
+    "receipt": ".artifacts/next-100-landmarks/seattle-native-pacific/native-views/rainier_tower_seattle-trial/corner-grade-absolute.json",
+    "hold": "One human-feature tile reported a degenerate building outer ring in several cutout captures. A paired downhill capture settled with no pending retries. Resolve the intermittent cutout-context retry before activation."
   }
 }

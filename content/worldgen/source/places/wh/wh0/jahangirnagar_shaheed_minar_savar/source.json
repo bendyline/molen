@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jahangirnagar_shaheed_minar_savar",
+  "kind": "static-structure",
+  "title": "Jahangirnagar University Shaheed Minar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jahangirnagar_shaheed_minar_savar",
+        "output": "assets/places/wh/wh0/jahangirnagar_shaheed_minar_savar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37b83b8102f382cbd7e9d587a13d5eb0809886483f5e7f448ed52f40dca7b464"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/shaheed-minar.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "draft-placement-evidence.json",
+      "import-report.json"
+    ]
+  }
+}

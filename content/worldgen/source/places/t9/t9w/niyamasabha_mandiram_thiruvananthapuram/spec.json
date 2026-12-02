@@ -1,0 +1,198 @@
+{
+  "id": "niyamasabha_mandiram_thiruvananthapuram",
+  "assetId": "molen.worldgen.structure.niyamasabha_mandiram_thiruvananthapuram",
+  "title": "Niyamasabha Mandiram",
+  "category": "legislative assembly building",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.94918,
+    "latitude": 8.50675
+  },
+  "visualBrief": "Four long banks of pale columns wrap the square red-and-white assembly building. A broad west stair leads to the entry below a copper medallion and the raised central roof.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the documented west ceremonial frontage.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "inaugurationYear": 1998,
+    "reportedMainStairWidthMeters": 61
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.keralatourism.org/destination/kerala-legislature-complex/231/",
+    "https://www.keralauniversity.ac.in/pdfs/news/klamps_course1668418237.pdf#page=2",
+    "https://niyamasabha.nic.in/images/Invitation.pdf#page=2",
+    "https://en.wikipedia.org/wiki/Niyamasabha_Mandiram",
+    "https://whc.unesco.org/en/statesparties/in/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26state%3Din",
+    "https://mapcarta.com/W28189770"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      76.94918,
+      8.50675
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/28189770",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W28189770 identifies the present assembly building. The west entrance and distinctive frontage sequence identify the draft heading. The exact podium footprint, steps and forecourt contacts await native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t9/t9w/niyamasabha_mandiram_thiruvananthapuram/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.85
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.6,
+            "metallic": 0.21
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The assembly pavilion and roof heights are exterior estimates. The administrative wing, statues and landscaping are outside the authored geometry.",
+    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        139,
+        71,
+        163
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -138,
+        83,
+        -156
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        15,
+        16,
+        100
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    106.5,
+    44.14999817311764,
+    124.93999862670898
+  ],
+  "actualBounds": {
+    "min": [
+      -53.25,
+      -0.23000000417232513,
+      -53.20000076293945
+    ],
+    "max": [
+      53.25,
+      43.91999816894531,
+      71.73999786376953
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5352,
+    "vertices": 10480,
+    "materials": 6,
+    "bytes": 445300,
+    "sha256": "sha256:04919ddd5cc545ebb26e96366cd5b35cfc6b472ea7306fe1dccb2fc1aeac1d6e"
+  }
+}

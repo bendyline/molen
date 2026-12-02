@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shahi_eidgah_mosque_multan",
+  "kind": "static-structure",
+  "title": "Shahi Eidgah Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shahi_eidgah_mosque_multan",
+        "output": "assets/places/tt/tt6/shahi_eidgah_mosque_multan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc8fca5cb663635901565f90c478ebfcf585cdb32314971b4f7b64b72d9cf610"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

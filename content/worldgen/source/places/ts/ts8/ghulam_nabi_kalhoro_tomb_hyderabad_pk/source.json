@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ghulam_nabi_kalhoro_tomb_hyderabad_pk",
+  "kind": "static-structure",
+  "title": "Tomb of Mian Ghulam Nabi Kalhoro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ghulam_nabi_kalhoro_tomb_hyderabad_pk",
+        "output": "assets/places/ts/ts8/ghulam_nabi_kalhoro_tomb_hyderabad_pk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c344158538f11a1a77c87510a257dfbdeb26c007baf51852df899f650a275fc7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/kalhoro-tomb.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Habib Bank Plaza geometry review
 
-Reviewed December 1, 2026. I inspected the full tower, street grid, crown and all runtime detail levels. The geometry distinguishes the rounded wall of recessed trapezoidal cells from the straight concrete service spine and double crown stripe. The source record reconciles 1960s construction and the published 1971 opening, and scales the model to the 101 m architectural figure.
+Reviewed December 1, 2026. The authored tower now reaches the documented 95.5 m architectural height. The Council on Vertical Urbanism separately records an overall tip elevation of 101 m. The modeled concrete crown and spine formerly occupied the full tip height. Shorter shaft and crown elevations preserve the podium, recessed window pattern, stripe rhythm and relative height of the asymmetric spine. The 1987 MIT Libraries street photograph and 2014–2018 exterior photographs support the concrete exterior and tower silhouette. The overall tip value is recorded as a separate factual dimension. Rooftop equipment is excluded pending a reference that locates and defines it.
 
 | Runtime level | Triangles |
 | --- | ---: |
@@ -9,8 +9,10 @@ Reviewed December 1, 2026. I inspected the full tower, street grid, crown and al
 | Street | 7,144 |
 | Closeup | 13,340 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+I inspected the seven portable geometry panels and the two shared-material WebGL views. The crown, podium and tower joins read continuously at the corresponding detail levels. The deterministic master, all four level hashes, shared material bindings, asset verification, source and placement schemas, headless scene validation, and 30-tick simulation passed.
 
-The published center and a geotagged Chundrigar Road view support a draft southeast-facing pose. Native footprint correspondence, terrain contact and live appearance remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
+The street trial uses original local Terrarium tiles and a retained Chundrigar Road carriageway. The nearby mapped centerline intersects the draft podium. The tower and podium boundary, surveyed curb and exact entrance alignment are still needed. The canonical placement remains a draft with footprint replacement disabled.
 
-Master hash `sha256:1f52714aaa329fc3c173d5aa161a9d7a61c50436944e946f839e9ece4e8e1b66`.
+Master hash `sha256:16e2d08dc121ebb158577eec42e9b837bebad2e9a264161d7ab7d3c9b115fa68`.
+
+[Published dimensions](https://www.skyscrapercenter.com/building/habib-bank-plaza/13149) · [MIT exterior record](https://dome.mit.edu/entities/picture/87d928e4-4acd-4365-8526-89ab14fba6b2) · [Wikimedia exterior](https://commons.wikimedia.org/wiki/File:Habib_Bank_Plaza_Karachi.JPG)

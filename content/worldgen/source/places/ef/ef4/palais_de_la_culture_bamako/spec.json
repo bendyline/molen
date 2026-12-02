@@ -1,0 +1,189 @@
+{
+  "id": "palais_de_la_culture_bamako",
+  "assetId": "molen.worldgen.structure.palais_de_la_culture_bamako",
+  "title": "Palais de la Culture Amadou Hampâté Bâ",
+  "category": "cultural venue",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.99079,
+    "latitude": 12.62441
+  },
+  "visualBrief": "The geometric white gate opens onto a forecourt and a low, broad cultural venue with flanking wings. Behind them rises the larger performance hall.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the documented south access from Badalabougou.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "inauguratedYear": 1983,
+    "mainHallDirectoryCapacity": 3000,
+    "reportedSiteHectares": 3
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://cartographieculturellemali.ml/wp-content/uploads/2026/08/REPERTOIRE-DES-ORGANISATIONS-CULTURELLES-DU-MALI.pdf#page=94",
+    "https://gouvernement.ml/revitalisation-du-palais-de-la-culture-amadou-hampate-ba-concert-en-live-pour-redynamiser-cette-infrastructure-culturelle/",
+    "https://palaisdelaculturedebamako.wordpress.com/",
+    "https://commons.wikimedia.org/wiki/File:Palais_de_la_culture_AHB.jpg",
+    "https://bamada.net/palais-de-la-culture-plus-de-90-millions-carottes-lancien-dg-diombana-dans-loeil-du-cyclone",
+    "https://whc.unesco.org/en/statesparties/ml/",
+    "https://whc.unesco.org/en/tentativelists/6273/",
+    "https://mapcarta.com/W143087078"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -7.99079,
+      12.62441
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/143087078",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W143087078 names the venue area. The venue description documents its south approach, while the cultural directory confirms Badalabougou. The hall-center registration and gateway distance await native outlines."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ef/ef4/palais_de_la_culture_bamako/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "clay": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.51
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "This exterior reconstruction emphasizes the documented gate, forecourt, central hall and wings. Architectural spans, clearance between the gate and hall, and less visible elevations are provisional.",
+    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        155,
+        63,
+        174
+      ],
+      "lookAt": [
+        0,
+        10,
+        8
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -145,
+        75,
+        -159
+      ],
+      "lookAt": [
+        0,
+        10,
+        8
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        10,
+        10,
+        109
+      ],
+      "lookAt": [
+        0,
+        7,
+        6
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    107.5999984741211,
+    20.359999388456345,
+    87.33000183105469
+  ],
+  "actualBounds": {
+    "min": [
+      -53.79999923706055,
+      -0.2199999988079071,
+      -39.59000015258789
+    ],
+    "max": [
+      53.79999923706055,
+      20.139999389648438,
+      47.7400016784668
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1212,
+    "vertices": 2384,
+    "materials": 5,
+    "bytes": 103736,
+    "sha256": "sha256:676833fa1fde8776ad842b37c4a92f6cf9f459f9c45b6701be8e971eba41983b"
+  }
+}

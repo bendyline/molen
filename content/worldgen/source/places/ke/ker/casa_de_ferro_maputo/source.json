@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casa_de_ferro_maputo",
+  "kind": "static-structure",
+  "title": "Casa de Ferro, Maputo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casa_de_ferro_maputo",
+        "output": "assets/places/ke/ker/casa_de_ferro_maputo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b0f6f72135f81e20e51c64ee983cfcd850e9a1a2cc8f8ce30776a8f27a5dd882"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

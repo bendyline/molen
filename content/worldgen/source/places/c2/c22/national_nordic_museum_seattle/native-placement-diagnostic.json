@@ -1,7 +1,7 @@
 {
   "id": "national_nordic_museum_seattle",
-  "sourceHash": "sha256:928272f70dc7f6f0e890e6a37dfab30f22377f050381eed126bf5938fdc48287",
-  "runtimeHash": "sha256:97f614962380c5d7d01d9cfd2b5f8dbd6d646c6708e56aded95885a8b02f10fd",
+  "sourceHash": "sha256:5d45d6dbf9a1bc64af52b07d60df3f1aba8573cc651871fab9f3e3b85435dabf",
+  "runtimeHash": "sha256:fa4afd457fd1d97f8da07f10a020ee03461416b1b90fd11dc0a72f04e8efe014",
   "sourceBuildingFeature": 35184992253071,
   "intersectingSourceFeatures": [
     35185672819287,
@@ -43,12 +43,89 @@
     "frameHash": "sha256:589cacfebca7052024161cdd90186651af3ce3ff76f733adba545b6ab1e9e774"
   },
   "decision": "draft",
-  "reason": "Exact footprint replacement drew the zinc envelope beside retained roads. Two semantic layers were still loading. One path meets the footprint and requires a settled native check.",
-  "reviewedOn": "2026-12-01",
+  "reason": "The corrected model and retained buildings render with no loading layers. A short footway still crosses the authored wall envelope where the retained line also crosses the original mapped building. The offset of terrain samples under the entrance varies and the real threshold elevation is unverified.",
+  "reviewedOn": "2026-12-02",
   "app": "Molen World Explorer WebGL",
   "mapPackage": "Seattle/Bellevue/Sammamish retained World Explorer Seattle fixture",
   "sources": {
     "map": "Protomaps 2026-10-23, OpenStreetMap contributors",
     "terrain": "Mapzen/USGS Terrain Tiles original retained z14"
+  },
+  "baseline": {
+    "sourceHash": "sha256:928272f70dc7f6f0e890e6a37dfab30f22377f050381eed126bf5938fdc48287",
+    "runtimeHash": "sha256:97f614962380c5d7d01d9cfd2b5f8dbd6d646c6708e56aded95885a8b02f10fd",
+    "initialTrial": {
+      "anchor": [
+        -122.39178,
+        47.66825
+      ],
+      "heading": 0,
+      "datum": "sea-level",
+      "elevation": 8.5439,
+      "exactMappedCutout": true,
+      "geometryVisible": true,
+      "lod": "street",
+      "clearanceRangeMeters": [
+        -0.994,
+        0.178
+      ],
+      "receiptHash": "sha256:84cce320152ffeb16f96d8bfbc8a08b13857bf5cd52dc2932c5e8c46992a0797",
+      "frameHash": "sha256:589cacfebca7052024161cdd90186651af3ce3ff76f733adba545b6ab1e9e774"
+    }
+  },
+  "settledCourtyardCorrection": {
+    "frames": [
+      {
+        "stage": "before",
+        "sourceHash": "sha256:928272f70dc7f6f0e890e6a37dfab30f22377f050381eed126bf5938fdc48287",
+        "runtimeHash": "sha256:97f614962380c5d7d01d9cfd2b5f8dbd6d646c6708e56aded95885a8b02f10fd",
+        "hash": "sha256:31a859465e7f1cc7d1091bbfb9830eb206efc0b061f900c6bd4fc6f54fc5976f",
+        "evidence": ".artifacts/next-100-landmarks/parallel-seattle/native-views/national_nordic_museum_seattle-trial/courtyard-before-wing-correction.json",
+        "contactMeters": [
+          0.17762260569515398,
+          -0.378531407825097,
+          -0.9944798884669233,
+          -0.20452594215371,
+          -0.13002497003399505,
+          -0.4931132942713834,
+          -0.3303295831167361
+        ]
+      },
+      {
+        "stage": "after",
+        "sourceHash": "sha256:5d45d6dbf9a1bc64af52b07d60df3f1aba8573cc651871fab9f3e3b85435dabf",
+        "runtimeHash": "sha256:fa4afd457fd1d97f8da07f10a020ee03461416b1b90fd11dc0a72f04e8efe014",
+        "hash": "sha256:73aa1bdb5617dbd2aa3e402a1f30039dad5f8e584431a411c192d5d9243ac21f",
+        "evidence": ".artifacts/next-100-landmarks/parallel-seattle/native-views/national_nordic_museum_seattle-trial/courtyard-after-wing-correction.json",
+        "contactMeters": [
+          0.17762260569515398,
+          -0.378531407825097,
+          -0.9944798884669233,
+          -0.20452594215371,
+          -0.13002497003399505,
+          -0.4931132942713834,
+          -0.3303295831167361
+        ]
+      }
+    ],
+    "exactBuildingPart": 35185672819287,
+    "scope": "Moved only the spurious courtyard wing to the exact retained panel volume. Preserved the model anchor, height, remaining wings and Earth draft.",
+    "centerlineChecks": [
+      {
+        "feature": 35184380186040,
+        "kind": "footway",
+        "retainedBuildingMeters": 5.72,
+        "originalModelMeters": 54.28,
+        "correctedModelMeters": 6.38
+      },
+      {
+        "feature": 35184433062130,
+        "kind": "steps",
+        "retainedBuildingMeters": 0,
+        "originalModelMeters": 0.49,
+        "correctedModelMeters": 0
+      }
+    ],
+    "remaining": "Compare access or vertical separation for the residual clipped footway against the signed approach and actual pavement. Check finished threshold grade before activation."
   }
 }

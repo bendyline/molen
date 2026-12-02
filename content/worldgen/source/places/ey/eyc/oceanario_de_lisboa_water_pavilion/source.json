@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oceanario_de_lisboa_water_pavilion",
+  "kind": "static-structure",
+  "title": "Oceanário de Lisboa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oceanario_de_lisboa_water_pavilion",
+        "output": "assets/places/ey/eyc/oceanario_de_lisboa_water_pavilion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:226ddd8a01e055f4f1e4f0456f89052f78277dac5dafa083f7b161439ceafa97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/oceanario.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

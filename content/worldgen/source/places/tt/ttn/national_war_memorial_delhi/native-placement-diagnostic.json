@@ -198,5 +198,133 @@
       "The west axial plaza extends to 139.25 m from the model origin. The modeled connector reaches 108 m and ends 31.25 m inside the mapped plaza. An independent sidewalk crossing is at 125.78 m.",
       "The published plan fixes the sunken court and axes. The built lowered court, ramp landings and approach grade remain open, so the placement stays in draft."
     ]
+  },
+  "vegetationAndWestApproachFollowUp": {
+    "reviewedOn": "2026-12-02",
+    "status": "draft-review",
+    "sourceHash": "sha256:9a76470c6feef3e68fb5532ca2e4535033cfff63c5511e48eabfc8cee7334070",
+    "runtimeHash": "sha256:0d56a3d536dfb7101d71c86b3981abdac5112679c294eae0c359006200c73d3f",
+    "retainedMapTileHash": "sha256:a1e142a9ffc80c4f305c696afa47db59fe2429487604188564a756ab7b629947",
+    "retainedElevationTileHashes": [
+      {
+        "tile": [
+          14,
+          11706,
+          6832
+        ],
+        "digest": "sha256:d0a854f03a25be7fa22ae410b07ffcda3f3984e764d26886ffdd0c725157223d"
+      }
+    ],
+    "nativeEvidenceHash": "sha256:a8f30941b1f2e92a5f74628049d87358f9f1fae2fcdb07746197db5d6a1bd5b8",
+    "views": [
+      {
+        "view": "aerial",
+        "captures": [
+          "sha256:2ace127b081149f04b969ea6b6bff25f1591479bc1cd6e823257df179d44c015",
+          "sha256:b4bb7364894026f019242a93f5752b14b849d2d421c94e40d3400593349b489d"
+        ],
+        "detail": [
+          "street",
+          "street"
+        ],
+        "streaming": [
+          "tiles 8 resident · 0 loading terrain · 4 loading layers · 0 failed",
+          "tiles 8 resident · 0 loading terrain · 2 loading layers · 0 failed"
+        ]
+      },
+      {
+        "view": "west-approach",
+        "captures": [
+          "sha256:19d760ca5cbc02d474b5bc0ba29e54d2fef028f1728e3b1ad029e824ee255c6f",
+          "sha256:ba47db7990c366185a24cbefeb2f0802293945ce2e5a3c04ab3fe8b9168a10d1"
+        ],
+        "detail": [
+          "street",
+          "street"
+        ],
+        "streaming": [
+          "tiles 8 resident · 0 loading terrain · 8 loading layers · 0 failed",
+          "tiles 8 resident · 0 loading terrain · 9 loading layers · 0 failed"
+        ]
+      },
+      {
+        "view": "court",
+        "captures": [
+          "sha256:a6aed058cdc0515de3aab01ee5d13c4a8a3b15369f7fed3bbb7f0d62dc8a61bf",
+          "sha256:4adc5d2e95d0200a5b69aa58959f7f1c9618f3fbf0c489ee81f0dc36909cf5ef"
+        ],
+        "detail": [
+          "street",
+          "street"
+        ],
+        "streaming": [
+          "tiles 8 resident · 0 loading terrain · 8 loading layers · 0 failed",
+          "tiles 8 resident · 0 loading terrain · 8 loading layers · 0 failed"
+        ]
+      }
+    ],
+    "proceduralVegetationTrial": {
+      "mask": {
+        "centralRadiusMeters": 54,
+        "westConnectorHalfWidthMeters": 6.1,
+        "westConnectorMaxLocalZMeters": 108
+      },
+      "removedProceduralTreesInCoreTile": 6,
+      "nearbyExteriorProceduralControlsPreserved": 46,
+      "independentlyMappedTreesInAVerified265mRadius": 16,
+      "nearestMappedTreeMetersFromCenter": 79.719,
+      "observations": [
+        "A local suppression trial removes procedural tall trees rooted among the inner courts and granite walls. Explicit mapped trees and the authored sentinel rows remain present.",
+        "The official operator assigns tree rows to the outer Rakshak Chakra. The published architect section confirms a lowered central court and separate approach geometry.",
+        "The comparison retains the original map and elevation tiles, a common provisional cutout, and the canonical landmark mesh and pose. It documents a rendering change for this diagnostic."
+      ]
+    },
+    "visualLimitations": [
+      "The baseline and mask depict the existing scratch court cutout. No road or plaza grade is corrected.",
+      "The procedural court-tree count and exterior controls reproduce exactly. Some screenshots were captured while surrounding semantic layers or cutout meshes were settling, so broader color or terrain differences are not attributed to the mask.",
+      "The west camera still sees a nearby crown across the view. Three independently checked near-axis foliage roots lie outside the retained pedestrian polygon."
+    ],
+    "approach": {
+      "mappedWestPedestrianPolygonFeature": 52776563517664,
+      "sidewalkFeature": 35185397821490,
+      "auditedProceduralVergeTrees": [
+        {
+          "localXZ": [
+            -4.969,
+            113.315
+          ],
+          "rootedInMappedPedestrianSurface": false,
+          "distanceToNearestPavedEdge": 0.701
+        },
+        {
+          "localXZ": [
+            -8.864,
+            111.92
+          ],
+          "rootedInMappedPedestrianSurface": false,
+          "distanceToNearestPavedEdge": 4.724
+        },
+        {
+          "localXZ": [
+            16.323,
+            102.028
+          ],
+          "rootedInMappedPedestrianSurface": false,
+          "distanceToNearestPavedEdge": 3.242
+        }
+      ],
+      "connectorEndToSidewalkMeters": 17.781,
+      "connectorEndToOuterPlazaEdgeMeters": 31.254,
+      "connectorEdgeAboveRetainedTerrainMeters": [
+        6.433,
+        6.72,
+        6.791
+      ],
+      "limitation": "The DEM cell size and conflicting alternate surface heights do not resolve the built excavation, approach and landing levels. Retain draft pending measured grade and connected native route evidence."
+    },
+    "references": [
+      "https://nationalwarmemorial.gov.in/concept",
+      "https://webedesignlab.com/works/national-war-memorial"
+    ]
   }
 }

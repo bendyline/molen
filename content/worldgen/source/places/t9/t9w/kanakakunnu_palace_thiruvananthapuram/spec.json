@@ -1,0 +1,187 @@
+{
+  "id": "kanakakunnu_palace_thiruvananthapuram",
+  "assetId": "molen.worldgen.structure.kanakakunnu_palace_thiruvananthapuram",
+  "title": "Kanakakkunnu Palace",
+  "category": "historic palace",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.9581,
+    "latitude": 8.51068
+  },
+  "visualBrief": "Low red walls and cream stone trim frame a long tiled hall with a rounded end. The white-stone entrance portico and stepped hilltop threshold articulate the opposite approach.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the formal entrance portico. The draft heading awaits a native bearing.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "documentedPlan": "Apsidal",
+    "documentedRoof": "Tiled wagon vault with sloping entrance roof"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.keralatourism.org/kerala-article/2022/kanakakunnu-palace/1151",
+    "https://nmma.nic.in/nmma/NAS1/nmma_doc/IAR/Indian%20Archaeology%201995-96%20A%20Review.pdf#page=155",
+    "https://townplanning.kerala.gov.in/wp-content/uploads/2019/10/Heritage-series-Thiruvananthapuram-website.pdf#page=53",
+    "https://www.keralatourism.org/photo-gallery/kanakakkunnu-kottaram/1612",
+    "https://whc.unesco.org/en/statesparties/in/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26state%3Din",
+    "https://mapcarta.com/W136626524"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      76.9581,
+      8.51068
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/136626524",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W136626524 identifies the palace building separate from the park and auditorium. The official register places it atop Kanakakkunnu Hill. The portico bearing, hill grade and south-block fit are provisional."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t9/t9w/kanakakunnu_palace_thiruvananthapuram/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.46
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The apsidal footprint is documented. Modeled dimensions, annex angle and slope are exterior estimates.",
+    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        64,
+        30,
+        77
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -63,
+        33,
+        -75
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        10,
+        7,
+        42
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    32.570000648498535,
+    12.380000114440918,
+    53.91444396972656
+  ],
+  "actualBounds": {
+    "min": [
+      -20.100000381469727,
+      -0.25,
+      -25.549999237060547
+    ],
+    "max": [
+      12.470000267028809,
+      12.130000114440918,
+      28.364444732666016
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2258,
+    "vertices": 4068,
+    "materials": 5,
+    "bytes": 176872,
+    "sha256": "sha256:54a8ee1e6a5dbcbdda55dc612fb783e6b50edcbd8907d089902aca2ab28feb1c"
+  }
+}

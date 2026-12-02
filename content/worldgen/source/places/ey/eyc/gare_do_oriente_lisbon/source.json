@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gare_do_oriente_lisbon",
+  "kind": "static-structure",
+  "title": "Gare do Oriente",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gare_do_oriente_lisbon",
+        "output": "assets/places/ey/eyc/gare_do_oriente_lisbon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:23af095e9d5daf04a9a923c638950979fa6cd6ab67dd4618e36c29ef98518a6e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/oriente.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

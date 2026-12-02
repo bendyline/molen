@@ -1,0 +1,240 @@
+{
+  "id": "natural_history_museum_maputo",
+  "assetId": "molen.worldgen.structure.natural_history_museum_maputo",
+  "title": "Maputo Natural History Museum",
+  "category": "natural history museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.58716,
+    "latitude": -25.97717
+  },
+  "visualBrief": "Cream Neo-Manueline wings and pointed central entry. Tall stair approach, pinnacles and crenellated parapets. Tall narrow arched windows with decorative trim.",
+  "size": [
+    58.099998474121094,
+    21.419999986886978,
+    41.510000228881836
+  ],
+  "actualBounds": {
+    "min": [
+      -29.049999237060547,
+      -0.41999998688697815,
+      -20.649999618530273
+    ],
+    "max": [
+      29.049999237060547,
+      21,
+      20.860000610351562
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal primary entry",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Eduardo Mondlane University records that the museum has occupied the Manueline building since 1933. A further rehabilitation and modernization re-opened in 2025.",
+    "The outer facade and pinnacles use photograph-based dimensions."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://uem.mz/en/natural-history-museum/",
+    "https://mhnm.uem.mz/index.php/2025/10/08/reinauguracao-do-museu-de-historia-natural-de-maputo-marca-nova-era-de-modernizacao-e-inclusao/",
+    "https://mapcarta.com/W242989733",
+    "https://whc.unesco.org/en/statesparties/mz",
+    "https://whc.unesco.org/document/221036#page=45"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.58716,
+      -25.97717
+    ],
+    "heading": -1.55,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W242989733",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OpenStreetMap way 242989733 identifies the mapped site. Establish the building perimeter inside the named grounds, verify the primary entrance heading and step limits, and retain the surrounding garden."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The mesh represents the historic exterior mass and steps. Exhibition fit-out, murals, garden sculptures, accessibility additions and exterior elevations require separate evidence."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        32.45,
+        19.32,
+        56.05
+      ],
+      "lookAt": [
+        0,
+        9.03,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "entrance-detail",
+      "position": [
+        -15.34,
+        9.87,
+        38.35
+      ],
+      "lookAt": [
+        0,
+        7.35,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-and-side",
+      "position": [
+        -40.709999999999994,
+        25.2,
+        -55.459999999999994
+      ],
+      "lookAt": [
+        0,
+        9.24,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ke/ker/natural_history_museum_maputo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.89
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.86
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6d796f",
+        "name": "Museum lancet windows",
+        "roughness": 0.63
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6d796f",
+            "name": "Museum lancet windows",
+            "roughness": 0.63
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6d796f",
+            "name": "Museum lancet windows",
+            "roughness": 0.63
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1895,
+    "vertices": 4261,
+    "materials": 5,
+    "bytes": 179380,
+    "sha256": "sha256:207d45cc45b970c1bef9365243428e290810670188006c9854d93b35f33ea1ee"
+  }
+}

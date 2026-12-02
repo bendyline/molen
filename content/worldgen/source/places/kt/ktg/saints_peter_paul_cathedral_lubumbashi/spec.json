@@ -1,0 +1,182 @@
+{
+  "id": "saints_peter_paul_cathedral_lubumbashi",
+  "assetId": "molen.worldgen.structure.saints_peter_paul_cathedral_lubumbashi",
+  "title": "Cathédrale des Saints-Pierre-et-Paul de Lubumbashi",
+  "category": "cathedral",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.47978,
+    "latitude": -11.6657
+  },
+  "visualBrief": "Pink-red brick, a prominent square bell tower, arched nave openings, and a slightly raised entrance platform identify the downtown neo-Romanesque cathedral.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Front +Z points provisionally southwest toward the public forecourt. Confirm the entrance diagonal from the full outline."
+  },
+  "sourceFacts": {
+    "estimatedOverallLengthMeters": 59,
+    "estimatedOverallWidthMeters": 27,
+    "estimatedTowerHeightMeters": 34
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://haut-katanga.gouv.cd/services/cathedrale-saint-pierre-et-paule/",
+    "https://openscience.fr/IMG/pdf/iste_std24v4n1_10.pdf#page=6",
+    "https://www.dw.com/fr/en-rdc-la-mission-dobservation-%C3%A9lectorale-des-%C3%A9glises-fin-pr%C3%AAte/a-67686083",
+    "https://mapcarta.com/fr/W52173211",
+    "https://whc.unesco.org/en/statesparties/cd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      27.47978,
+      -11.6657
+    ],
+    "heading": -0.44,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/52173211",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the named cathedral building way. Confirm the entrance and tower side against the cathedral grounds, then check whether the transverse aisles and rear sacristy fit the mapped outline. Verify grade and adjacent path clearance."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kt/ktg/saints_peter_paul_cathedral_lubumbashi/models/saints-peter-paul-cathedral-lubumbashi.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.87
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.74
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "brick-front-and-tower",
+      "position": [
+        46,
+        34,
+        71
+      ],
+      "lookAt": [
+        0,
+        12,
+        3
+      ],
+      "fov": 47
+    },
+    {
+      "name": "aisles-and-apse",
+      "position": [
+        -47,
+        40,
+        -73
+      ],
+      "lookAt": [
+        0,
+        13,
+        -5
+      ],
+      "fov": 47
+    },
+    {
+      "name": "front-arcade",
+      "position": [
+        10,
+        6,
+        42
+      ],
+      "lookAt": [
+        0,
+        8,
+        24
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    27.520000457763672,
+    34,
+    61.59000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -13.760000228881836,
+      0,
+      -30.190000534057617
+    ],
+    "max": [
+      13.760000228881836,
+      34,
+      31.399999618530273
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3018,
+    "vertices": 5802,
+    "materials": 5,
+    "bytes": 248348,
+    "sha256": "sha256:abfb84f4388b46d9ba8ab22d25b8d0b21e7430ef28e9fa5663292f79c1f709da"
+  }
+}

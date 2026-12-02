@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.batiment_du_30_juin_lubumbashi",
+  "kind": "static-structure",
+  "title": "Bâtiment du 30 Juin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.batiment_du_30_juin_lubumbashi",
+        "output": "assets/places/kt/ktg/batiment_du_30_juin_lubumbashi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:933701a675b88613a3eff563e80e6a7fa1e3aa6e166f836d32b4fcde76bdaf8f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/batiment-du-30-juin-lubumbashi.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vdng_central_pavilion_kyiv",
+  "kind": "static-structure",
+  "title": "VDNG Central Pavilion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vdng_central_pavilion_kyiv",
+        "output": "assets/places/u8/u8v/vdng_central_pavilion_kyiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53e5d26eb96dc4b5c5b7b3be745c46b772f0cc5943b3121fc4bbbf8f712eca11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/vdng-central.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

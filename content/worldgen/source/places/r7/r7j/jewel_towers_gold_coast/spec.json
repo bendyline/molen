@@ -1,0 +1,206 @@
+{
+  "id": "jewel_towers_gold_coast",
+  "assetId": "molen.worldgen.structure.jewel_towers_gold_coast",
+  "title": "Jewel Towers",
+  "category": "mixed-use tower complex",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 153.4324918599,
+    "latitude": -28.0156358209
+  },
+  "visualBrief": "Three dark faceted crystalline towers above a connected coastal podium. Pale diagonal frame members cut across reflective smoky-glass façades and angled crowns.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z is the beach-facing side, along the northeast coastal front. The accepted transform retains the modeled offsets between the three mapped towers.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "osmWay": 1107911347,
+    "osmTowerWays": [
+      1107911349,
+      1014007604,
+      1107911348
+    ],
+    "architecturalHeightMeters": 170,
+    "northHeightMeters": 144,
+    "southFloors": 34,
+    "completedYear": 2022
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://www.dbi.com.au/project/jewel",
+    "https://www.openstreetmap.org/way/1107911347",
+    "https://whc.unesco.org/en/statesparties/AU/",
+    "https://www.skyscrapercenter.com/complex/1641",
+    "https://www.multiplex.global/projects/jewel/",
+    "https://www.openstreetmap.org/way/1107911349",
+    "https://www.openstreetmap.org/way/1014007604",
+    "https://www.openstreetmap.org/way/1107911348"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      153.4324918599,
+      -28.0156358209
+    ],
+    "heading": 2.1816615649929116,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/way/1107911347",
+    "terrainReference": {
+      "anchor": [
+        153.4324918599,
+        -28.0156358209
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "Podium W1107911347 and the six-corner footprints of Jewel North W1107911349, Central W1014007604 and South W1107911348 are separate mapped building shapes. The draft retains all three exact tower-base polygons. The source building is geometrically keyed to those base centers."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/r7/r7j/jewel_towers_gold_coast/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "podium": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.67,
+            "metallic": 0.28
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.33,
+            "metallic": 0.2
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Three operating towers and shared podium masonry envelope. South tower’s height and sky-profile breaks are photo-based estimates. Landscape furniture, private pool furniture, roofs’ detailed services and branding are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        166,
+        135,
+        218
+      ],
+      "lookAt": [
+        0,
+        75,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        33,
+        237
+      ],
+      "lookAt": [
+        0,
+        75,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -161,
+        129,
+        -194
+      ],
+      "lookAt": [
+        0,
+        75,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        75,
+        332,
+        52
+      ],
+      "lookAt": [
+        0,
+        75,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    153.89999389648438,
+    170,
+    105.05999755859375
+  ],
+  "actualBounds": {
+    "min": [
+      -76.94999694824219,
+      0,
+      -52.529998779296875
+    ],
+    "max": [
+      76.94999694824219,
+      170,
+      52.529998779296875
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 12060,
+    "vertices": 24216,
+    "materials": 4,
+    "bytes": 1019280,
+    "sha256": "sha256:9c8d13a663f59617c6d25fd5624e61a607f73da29be29967805ac38220bfc3a9"
+  }
+}

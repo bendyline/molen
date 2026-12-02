@@ -1,0 +1,189 @@
+{
+  "id": "national_museum_of_mali_bamako",
+  "assetId": "molen.worldgen.structure.national_museum_of_mali_bamako",
+  "title": "National Museum of Mali",
+  "category": "museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.9996,
+    "latitude": 12.65826
+  },
+  "visualBrief": "Low ochre galleries, curved clay walls and the rough-stone entrance surround an open courtyard. Flat overhanging roofs and irregular earth-toned volumes distinguish the ensemble.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the stone gallery entrance. North is a provisional heading pending alignment of the exhibit groups.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Jean-Loup Pivin",
+    "reportedOriginalMoveYear": 1982,
+    "extensionYear": 2002
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://cartographieculturellemali.ml/patrimoines/batiments-architectures/musee-national-du-mali/",
+    "https://www.archnet.org/sites/5252",
+    "https://discovery.ucl.ac.uk/id/eprint/1444206/1/U591508.pdf#page=127",
+    "https://eprints.soas.ac.uk/14700/1/Mew_3421.pdf#page=198",
+    "https://mapcarta.com/33096996",
+    "https://whc.unesco.org/en/statesparties/ml/",
+    "https://whc.unesco.org/en/tentativelists/6273/",
+    "https://ml.geoview.info/musee_national%2C20149893028w"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -7.9996,
+      12.65826
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/149893028",
+    "sourceDocument": "site-reference.json",
+    "note": "The published OSM W149893028 museum precinct provides a draft center. The museum grounds and Avenue de la Libération approach are documented, but the exact gallery footprint and entry bearing still need native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ef/ef6/national_museum_of_mali_bamako/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "clay": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.51
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The individual gallery spans, courtyard layout and forecourt grade remain medium-fi estimates. The separate National Park entrance and display replicas are outside this model.",
+    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        111,
+        49,
+        118
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -102,
+        55,
+        -119
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        12,
+        8,
+        56
+      ],
+      "lookAt": [
+        0,
+        7,
+        6
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    81.45999908447266,
+    9.980000451207161,
+    65.98285675048828
+  ],
+  "actualBounds": {
+    "min": [
+      -40.72999954223633,
+      -0.20999999344348907,
+      -30
+    ],
+    "max": [
+      40.72999954223633,
+      9.770000457763672,
+      35.98285675048828
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1780,
+    "vertices": 2920,
+    "materials": 5,
+    "bytes": 129820,
+    "sha256": "sha256:cc4604fc9b99af5038170352d59b1aa06f6213cb18f8c2af39fd4925f029104b"
+  }
+}

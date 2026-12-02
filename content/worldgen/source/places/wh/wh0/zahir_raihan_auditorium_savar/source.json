@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zahir_raihan_auditorium_savar",
+  "kind": "static-structure",
+  "title": "Zahir Raihan Auditorium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zahir_raihan_auditorium_savar",
+        "output": "assets/places/wh/wh0/zahir_raihan_auditorium_savar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:71641bb6d4ab5210cea8545a1f336d242f59c6e97adf6c770578e2132a2e8aae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/zahir-raihan-auditorium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

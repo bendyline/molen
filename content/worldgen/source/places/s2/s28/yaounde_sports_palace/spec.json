@@ -1,0 +1,240 @@
+{
+  "id": "yaounde_sports_palace",
+  "assetId": "molen.worldgen.structure.yaounde_sports_palace",
+  "title": "Yaoundé Sports Palace",
+  "category": "indoor arena",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.51201,
+    "latitude": 3.87423
+  },
+  "visualBrief": "Circular arena drum with ribbon windows. Shallow conical silver roof with segmented seams. Broad concentric exterior steps and glazed entry.",
+  "size": [
+    122.80000305175781,
+    29.991879880428314,
+    118.22700119018555
+  ],
+  "actualBounds": {
+    "min": [
+      -61.400001525878906,
+      -0.4399999976158142,
+      -58.637001037597656
+    ],
+    "max": [
+      61.400001525878906,
+      29.5518798828125,
+      59.59000015258789
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal public approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The sports palace was inaugurated in 2009. The construction record and mapped way identify the Warda indoor arena.",
+    "Contemporary exterior imagery shows a low silver conical dome, segmented eave and broad steps leading to the front glass band."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:Yaound%C3%A9_Sports_Palace",
+    "https://china.aiddata.org/projects/31867",
+    "https://commons.wikimedia.org/wiki/File:Yaound%C3%A9_Sports_Palace_2014_(05).JPG",
+    "https://mapcarta.com/W220772938",
+    "https://whc.unesco.org/en/statesparties/cm/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      11.51201,
+      3.87423
+    ],
+    "heading": -0.74,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W220772938",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OpenStreetMap way 220772938 identifies the occupied arena building way. Verify eaves footprint, main stair alignment, radial offsets and contact around surrounding roads and the Warda forecourt."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exact roof profiles and base dimensions are photo-scaled. Forecourt flags and furnishings are outside the scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        68.97,
+        27.729999999999997,
+        112.53
+      ],
+      "lookAt": [
+        0,
+        12.685,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -37.51,
+        18.29,
+        88.33
+      ],
+      "lookAt": [
+        0,
+        12.094999999999999,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -83.49,
+        44.25,
+        -113.74
+      ],
+      "lookAt": [
+        0,
+        12.094999999999999,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s2/s28/yaounde_sports_palace/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.87
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.87
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.74
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6f8688",
+        "name": "Arena glass band",
+        "roughness": 0.53
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.87
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.74
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6f8688",
+            "name": "Arena glass band",
+            "roughness": 0.53
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.87
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.74
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6f8688",
+            "name": "Arena glass band",
+            "roughness": 0.53
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3472,
+    "vertices": 7656,
+    "materials": 5,
+    "bytes": 320548,
+    "sha256": "sha256:65f7f85d081676fb7bc23221eafb69545f27dabd10ed1ed3029ca623d494ccf6"
+  }
+}

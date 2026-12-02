@@ -1,0 +1,187 @@
+{
+  "id": "monument_22_novembre_conakry",
+  "assetId": "molen.worldgen.structure.monument_22_novembre_conakry",
+  "title": "Monument du 22 Novembre 1970",
+  "category": "memorial",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -13.69052,
+    "latitude": 9.5215
+  },
+  "visualBrief": "Model the pale tapered sculptural shaft, dark finial group, dark shallow relief panels and stepped monument base. Stylize the figures and plaques from public exterior photos without reproducing inscription text. Include only the pedestal's immediate stepped apron.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z faces the plaque side on the screened draft. The mapped monument feature fixes the anchor. Confirm its exact orientation and the steps' relationship to the surrounding esplanade paving."
+  },
+  "sourceFacts": {
+    "opened": 1971,
+    "tallCentralShaft": true,
+    "appearance": "Tapered masonry shaft and attached plaques under a dark figural group on a stepped plinth"
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://unhabitat.org/sites/default/files/2021/01/profils_des_quartiers_20j21_1.pdf#page=118",
+    "https://mapcarta.com/fr/W39240323",
+    "https://commons.wikimedia.org/wiki/Category:Monument_du_22_Novembre_(Conakry)",
+    "https://travel2unlimited.com/guinea-conakry-monument-of-22-november-1970/",
+    "https://www.sitesofconscience.org/wp-content/uploads/2020/03/Pathways-of-Innovation-Toolkit-2.pdf#page=106"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -13.69052,
+      9.5215
+    ],
+    "heading": -0.62,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/fr/W39240323",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z faces the plaque side on the screened draft. The mapped monument feature fixes the anchor. Confirm its exact orientation and the steps' relationship to the surrounding esplanade paving. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/e9/e9w/monument_22_novembre_conakry/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "graph": "stone_ashlar",
+        "slot": "wall",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "bronze": {
+        "graph": "metal_bronze_cast",
+        "slot": "trim",
+        "roughness": 0.72,
+        "metallic": 0.28
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "bronze": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.72,
+            "metallic": 0.28
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        22,
+        20,
+        35
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -21,
+        22,
+        -33
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        8,
+        9,
+        16
+      ],
+      "lookAt": [
+        0,
+        6.8,
+        3.3
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    17.700000762939453,
+    23.388933181762695,
+    14.549999713897705
+  ],
+  "actualBounds": {
+    "min": [
+      -8.850000381469727,
+      0,
+      -6.929999828338623
+    ],
+    "max": [
+      8.850000381469727,
+      23.388933181762695,
+      7.619999885559082
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2036,
+    "vertices": 3928,
+    "materials": 3,
+    "bytes": 168276,
+    "sha256": "sha256:7c417f2f2fe24b74bf26208f9a6d850d8328436a88577164eea9a18f9aabdc04"
+  }
+}

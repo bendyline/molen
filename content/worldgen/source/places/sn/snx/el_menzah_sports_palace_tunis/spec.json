@@ -1,0 +1,240 @@
+{
+  "id": "el_menzah_sports_palace_tunis",
+  "assetId": "molen.worldgen.structure.el_menzah_sports_palace_tunis",
+  "title": "Palais des Sports d’El Menzah",
+  "category": "indoor arena",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.18292,
+    "latitude": 36.83611
+  },
+  "visualBrief": "Shallow pale concrete dome above circular window bands. Angled perimeter supports and a strong roof rim. Low stepped entry below the white arena drum.",
+  "size": [
+    115.87999725341797,
+    29.437897115945816,
+    116.09683990478516
+  ],
+  "actualBounds": {
+    "min": [
+      -57.939998626708984,
+      -0.4000000059604645,
+      -57.128841400146484
+    ],
+    "max": [
+      57.939998626708984,
+      29.03789710998535,
+      58.96799850463867
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal public approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The indoor sports hall was designed by Olivier-Clément Cacoub for the 1967 Mediterranean Games. Published photos show a pale dome and inclined perimeter supports.",
+    "The occupied building way identifies the indoor arena. The announced outdoor Olympic stadium reconstruction relates to a separate structure."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://fr.wikipedia.org/wiki/Palais_des_sports_d%27El_Menzah",
+    "https://commons.wikimedia.org/wiki/File:Tunis_Coupole_Menzah.jpg",
+    "https://pm.gov.tn/fr/detail-decision/2989",
+    "https://mapcarta.com/W105557854",
+    "https://whc.unesco.org/document/105433"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      10.18292,
+      36.83611
+    ],
+    "heading": -0.71,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W105557854",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Occupied arena building W105557854. Confirm the circular periphery against surveyed footprint and grade, and verify entry orientation and neighboring stadium clearance."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof and base dimensions are visual estimates. Stadium, pool, landscaping and exterior parking are separate."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach",
+      "position": [
+        61.60000000000001,
+        26.970000000000002,
+        108.64
+      ],
+      "lookAt": [
+        0,
+        12.18,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -35.84,
+        17.69,
+        86.24000000000001
+      ],
+      "lookAt": [
+        0,
+        12.18,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -76.16000000000001,
+        38.57,
+        -107.52
+      ],
+      "lookAt": [
+        0,
+        11.889999999999999,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sn/snx/el_menzah_sports_palace_tunis/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.84
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.74
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6b7e7c",
+        "name": "Sports hall glazing",
+        "roughness": 0.56
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6b7e7c",
+            "name": "Sports hall glazing",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6b7e7c",
+            "name": "Sports hall glazing",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3276,
+    "vertices": 7512,
+    "materials": 5,
+    "bytes": 313016,
+    "sha256": "sha256:0fba371686a1e1f3771a1baacc01852f5acdd45dfeb1b3c694cc5c10f00af8b3"
+  }
+}

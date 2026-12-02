@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palacio_nacional_de_la_cultura_guatemala",
+  "kind": "static-structure",
+  "title": "Palacio Nacional de la Cultura",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palacio_nacional_de_la_cultura_guatemala",
+        "output": "assets/places/9f/9fx/palacio_nacional_de_la_cultura_guatemala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:afd8177c3975429e16b7b11b19280cd053dc40edd14d0ebbc762a1083c84a380"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/palacio-nacional-de-la-cultura-guatemala.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

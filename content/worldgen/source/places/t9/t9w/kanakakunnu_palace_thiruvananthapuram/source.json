@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kanakakunnu_palace_thiruvananthapuram",
+  "kind": "static-structure",
+  "title": "Kanakakkunnu Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kanakakunnu_palace_thiruvananthapuram",
+        "output": "assets/places/t9/t9w/kanakakunnu_palace_thiruvananthapuram/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54a8ee1e6a5dbcbdda55dc612fb783e6b50edcbd8907d089902aca2ab28feb1c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museu_oscar_niemeyer_olho",
+  "kind": "static-structure",
+  "title": "Museu Oscar Niemeyer, Olho",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museu_oscar_niemeyer_olho",
+        "output": "assets/places/6g/6gk/museu_oscar_niemeyer_olho/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5acb5bdcc00b8cddbf30676ee855f802b53c155b3b09dd528fb7de4b77ffdc0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/museu-oscar-niemeyer-olho.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

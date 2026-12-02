@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ado_bayero_mall_kano",
+  "kind": "static-structure",
+  "title": "Ado Bayero Mall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ado_bayero_mall_kano",
+        "output": "assets/places/s4/s4n/ado_bayero_mall_kano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:de66265eb7d00a01dea0c10ac78d66919528d2fa8d4f2b6033699af71228d6b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "id": "estadio_olimpico_atahualpa_quito",
+  "assetId": "molen.worldgen.structure.estadio_olimpico_atahualpa_quito",
+  "title": "Estadio Olímpico Atahualpa",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -78.4766148608,
+    "latitude": -0.1775653782
+  },
+  "visualBrief": "Open concrete stadium bowl with a single taller roofed west grandstand. Reddish athletics track, green pitch, and perimeter floodlight masts behind curved stands.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the west grandstand according to the mapped canopy chord and exterior outline.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "osmWay": 24611185,
+    "osmRoofWay": 622168887,
+    "osmBuildingRelation": 3666555,
+    "openingYear": 1951,
+    "mappedWidthMeters": 249.2,
+    "mappedDepthMeters": 197.7
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://www7.quito.gob.ec/mdmq_ordenanzas/actas%20de%20sesiones/2012/Sesi%C3%B3n%20Ordinaria%202012-06-21.pdf#page=8",
+    "https://www.openstreetmap.org/way/24611185",
+    "https://whc.unesco.org/en/list/2/maps/",
+    "https://www.openstreetmap.org/way/622168887",
+    "https://www.extra.ec/noticia/deportes/intervencion-cdp-incumplio-promesas-atahualpa-llegara-ano-149691.html"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -78.4766148608,
+      -0.1775653782
+    ],
+    "heading": 4.518934987108326,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/way/24611185",
+    "terrainReference": {
+      "anchor": [
+        -78.4766148608,
+        -0.1775653782
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "The 33-point outer way W24611185 supplies the existing bowl outline. The west roof has 13 mapped corners in W622168887. The outline and canopy chord control yaw and shared center. The mapped pitch area is separately recorded in relation R3666555."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6r/6rb/estadio_olimpico_atahualpa_quito/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "body": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.79,
+            "metallic": 0.23
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.72,
+            "metallic": 0.21
+          },
+          "sport": {
+            "localRef": "palette:#ffffff",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Current as-built bowl and covered west stand seen in 2026. Construction plans, interiors, signage and adjacent outer sports buildings are omitted. Stand heights and pier levels are photo estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        166,
+        120,
+        198
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        32,
+        319
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -161,
+        115,
+        -203
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        22,
+        363,
+        29
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    249.62999725341797,
+    43.2599983215332,
+    197.6999969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -125.02999877929688,
+      0,
+      -98.8499984741211
+    ],
+    "max": [
+      124.5999984741211,
+      43.2599983215332,
+      98.8499984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4402,
+    "vertices": 8898,
+    "materials": 5,
+    "bytes": 376420,
+    "sha256": "sha256:2730d436eed55863a65c57793ed7e2f1a2519b079fc784bf2803607ff9a8a06a"
+  }
+}

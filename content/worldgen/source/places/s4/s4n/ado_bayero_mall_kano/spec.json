@@ -1,0 +1,241 @@
+{
+  "id": "ado_bayero_mall_kano",
+  "assetId": "molen.worldgen.structure.ado_bayero_mall_kano",
+  "title": "Ado Bayero Mall",
+  "category": "shopping center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 8.53421,
+    "latitude": 11.97778
+  },
+  "visualBrief": "Low tan broad-span double-anchor shopping complex. Raised pale portico over glazed central doors. Shallow industrial roofs and side retail frontage.",
+  "size": [
+    205,
+    14.319999605417252,
+    124.99999618530273
+  ],
+  "actualBounds": {
+    "min": [
+      -102.5,
+      -0.41999998688697815,
+      -65.55999755859375
+    ],
+    "max": [
+      102.5,
+      13.899999618530273,
+      59.439998626708984
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal main approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "KOA identifies SVA as architect and completion in 2014. The operator describes shopping and entertainment across two floors and a 31,600 m² retail and event offering.",
+    "The retained OSM way is a commercial parcel that includes parking. Its reported center is provisional and does not establish an occupied building footprint."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://koaconsultants.com/project/ado-bayero-mall-kano-nigeria/",
+    "https://abmkano.com/",
+    "https://koaconsultants.com/wp-content/uploads/2021/12/Front_AdoBayeromall.jpg",
+    "https://mapcarta.com/W284696175",
+    "https://whc.unesco.org/en/statesparties/ng",
+    "https://whc.unesco.org/en/tentativelists/5171/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      8.53421,
+      11.97778
+    ],
+    "heading": 1.05,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W284696175",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OpenStreetMap way 284696175 is a commercial site polygon. Recover the occupied Shoprite and Game building envelope within the site, cross-check actual roof bearing and entrance grade, and preserve mall forecourt and Zoo Road."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Facade width, side wings, depth and absolute height are photo-scaled. Parking, signage art and planned phases are outside the building mesh."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        110.55000000000001,
+        13.622,
+        180.9
+      ],
+      "lookAt": [
+        0,
+        5.977,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -56.28000000000001,
+        9.174000000000001,
+        138.69
+      ],
+      "lookAt": [
+        0,
+        5.838,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -134.67000000000002,
+        21.267,
+        -186.93
+      ],
+      "lookAt": [
+        0,
+        5.421,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s4/s4n/ado_bayero_mall_kano/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6e8385",
+        "name": "Mall entrance glazing",
+        "roughness": 0.55
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6e8385",
+            "name": "Mall entrance glazing",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6e8385",
+            "name": "Mall entrance glazing",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1016,
+    "vertices": 2000,
+    "materials": 5,
+    "bytes": 87424,
+    "sha256": "sha256:de66265eb7d00a01dea0c10ac78d66919528d2fa8d4f2b6033699af71228d6b8"
+  }
+}

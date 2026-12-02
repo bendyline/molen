@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shah_shams_sabzwari_tomb_multan",
+  "kind": "static-structure",
+  "title": "Shah Shams Sabzwari Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shah_shams_sabzwari_tomb_multan",
+        "output": "assets/places/tt/tt6/shah_shams_sabzwari_tomb_multan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bc0e3b1935d798ff69889e24494aab31226c36b9dbee76da00414d91a9c12810"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

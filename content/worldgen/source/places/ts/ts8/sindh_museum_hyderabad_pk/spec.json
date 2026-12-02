@@ -1,0 +1,181 @@
+{
+  "id": "sindh_museum_hyderabad_pk",
+  "assetId": "molen.worldgen.structure.sindh_museum_hyderabad_pk",
+  "title": "Sindh Museum",
+  "category": "regional museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 68.33777,
+    "latitude": 25.385
+  },
+  "sourceFacts": {
+    "established": 1971,
+    "osmWay": 93841136
+  },
+  "visualBrief": "Long ochre brick pavilion with flat parapet. Central recessed entrance and projecting shallow awning. Regular shaded piers and blue-green screened door panels.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The roadside public pavilion is modeled at the front, tentatively toward the National Highway approach.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://heritage.eftsindh.com/site/434/hyderabad/sindh-provincial-museum",
+    "https://en.wikipedia.org/wiki/Sindh_Museum",
+    "https://commons.wikimedia.org/wiki/File:Sindh_museum.JPG",
+    "https://whc.unesco.org/en/statesparties/pk",
+    "https://mapcarta.com/W93841136",
+    "https://whc.unesco.org/en/statesparties/pk"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The public-facing museum volumes follow dated photos. The mapped way identity and reference building center do not supply an exact perimeter. The rear is schematic."
+  ],
+  "qaCameras": [
+    {
+      "name": "roadside entry pavilion",
+      "position": [
+        56,
+        31,
+        68
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "rear exhibition volumes",
+      "position": [
+        -56,
+        34,
+        -60
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "brick and screened entry",
+      "position": [
+        17,
+        6,
+        37
+      ],
+      "lookAt": [
+        0,
+        6,
+        6
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/ts8/sindh_museum_hyderabad_pk/models/sindh-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "line": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "post": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.71,
+            "metallic": 0.05
+          },
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "door": {
+            "localRef": "palette:#ffffff",
+            "name": "screened doorway",
+            "slot": "door",
+            "roughness": 0.66,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    67,
+    12.819999694824219,
+    44.19000053405762
+  ],
+  "actualBounds": {
+    "min": [
+      -33.5,
+      0,
+      -23.100000381469727
+    ],
+    "max": [
+      33.5,
+      12.819999694824219,
+      21.09000015258789
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 346,
+    "vertices": 688,
+    "materials": 6,
+    "bytes": 32572,
+    "sha256": "sha256:4cec9947ba78d5ae88eedc3eb17fb261d4c6d07ba889f466e4c581a75e0f8a5e"
+  }
+}

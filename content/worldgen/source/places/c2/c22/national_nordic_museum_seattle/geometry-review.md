@@ -1,18 +1,18 @@
 # National Nordic Museum geometry review
 
-Vertically ribbed zinc galleries form a low linear body with angular wings and a wood-framed, glazed west arrival. The present 2018 Ballard building and its exterior gallery wings follow the retained outline proportions. Published figures for gross floor area vary by inclusion. The exact roof section and interior fjord sequence are simplified. [Architectural source](https://mithun.com/project/nordic-heritage-museum/) · [Dimensions and additional evidence](https://www.mka.com/projects/national-nordic-museum/)
+Vertically ribbed zinc galleries form a low linear body with angular wings and a wood-framed west arrival. The plan correction restores the outdoor south terrace and keeps the narrow panel volume on the retained mapped building part. The 2018 exterior follows the retained Z15 outline. [Architectural source](https://mithun.com/project/nordic-heritage-museum/) · [Museum plans and terrace description](https://nordicmuseum.org/asset/646cf9a56b939/23_NordicMuseumRentals_Web.pdf#page=7)
 
 | File | Triangles | SHA-256 |
 | --- | ---: | --- |
-| Source master | 6,014 | `sha256:928272f70dc7f6f0e890e6a37dfab30f22377f050381eed126bf5938fdc48287` |
-| Imported master | 6,014 | `sha256:97f614962380c5d7d01d9cfd2b5f8dbd6d646c6708e56aded95885a8b02f10fd` |
-| Skyline | 116 | `sha256:ee8f46a7be1dd4fd9fe6a673e255edcc807c5927912f5b877ebeb87701ad0565` |
-| District | 2,546 | `sha256:b9e0a51681889a752099d1a1bb2db644cb98be7b727c804410648fd652417760` |
-| Street | 6,014 | `sha256:0e7711015db2c29dbd438059c90da93ec1a42186b4fa45d8215d5e4b2969091c` |
-| Closeup | 6,014 | `sha256:0e7711015db2c29dbd438059c90da93ec1a42186b4fa45d8215d5e4b2969091c` |
+| Source master | 5,750 | `sha256:5d45d6dbf9a1bc64af52b07d60df3f1aba8573cc651871fab9f3e3b85435dabf` |
+| Imported master | 5,750 | `sha256:fa4afd457fd1d97f8da07f10a020ee03461416b1b90fd11dc0a72f04e8efe014` |
+| skyline | 116 | `sha256:1210517f20145208d0892b7eb5ce3f5426249666ef23e42cdbc30c6a7790f0c6` |
+| district | 2,462 | `sha256:d5bc2b6c01a7a507df2b45119b4dd9f708b60665d37b83746f6e5203381947ef` |
+| street | 5,750 | `sha256:4f084470f2abe02fb7a9f2202897c127802611233558387df687b28122ace38e` |
+| closeup | 5,750 | `sha256:4f084470f2abe02fb7a9f2202897c127802611233558387df687b28122ace38e` |
 
-Source regeneration and repeat runtime detail builds matched byte-for-byte. Runtime file hashes verified. The portable scene validated and ran for 30 headless ticks. The master was inspected across front-quarter `[-115, 41, 105]`, street-front `[-128, 7, 31]`, rear-quarter `[103, 54, -104]`, roof-and-plan `[30, 104, 60]`. The four runtime detail levels were visually checked from the front quarter.
+The corrected recipe reproduces its source hash. All four runtime hashes match the current files. The corrected standalone scene validated and ran 30 ticks. Both shared-material views and the before-and-after native courtyard captures were inspected.
 
-Two Molen browser views of the street tier resolved concrete_panel, concrete_plain, metal_painted, metal_standing_seam, wood_vertical. Front capture `sha256:2da9f71e81e1902bb356fa953d3af25158d83e2d18005fa6e0da4a13db9301f8`, rear capture `sha256:6d58747717752450c1fa695f1e46ed2d9cdb137f4afb80f13cc470b1e3bea43e`. [Preview](preview.png) `sha256:ef3cd946d89e6c385e897b0ea8985150dd25bf5804ae2930542c7100b2aaf7f0`.
+Front capture `sha256:5560abb41e6468ee4f3d4179ccd0a3213c5235adb5d992f5fcd5273a7f806e88`, rear capture `sha256:20ab118b67dfbf68abe2452ad2725fb8651ce55adeb64f95f6929666a08e1ae9`. [Preview](preview.png) `sha256:5560abb41e6468ee4f3d4179ccd0a3213c5235adb5d992f5fcd5273a7f806e88`.
 
-Placement at `[-122.39178, 47.66825]` remains a draft. Local +X points east. Local -Z faces NW Market Street. The slight real building rotation is already drawn in the local shell. The west entry remains at local -X. Proposed grade control against the retained Mapzen/USGS Terrain Tiles z14. Detailed threshold and surrounding contact remain pending native review. Actual footing contact, surrounding model overlap and precise footprint remain open in World Explorer. [Geographic control](https://mapcarta.com/W438457488)
+The draft stays at `[-122.39178, 47.66825]` with the local model aligned east–west. The south terrace is open in the settled World Explorer trial. A short retained path continues into the mapped building part. Confirm its access and level, and check the exact entry threshold before activating the placement. [Geographic control](https://mapcarta.com/W438457488)

@@ -1,0 +1,183 @@
+{
+  "id": "torre_do_castelo_campinas",
+  "assetId": "molen.worldgen.structure.torre_do_castelo_campinas",
+  "title": "Torre do Castelo",
+  "category": "Art Deco water tower",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -47.07687,
+    "latitude": -22.89006
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 27,
+    "opened": 1940,
+    "reservoirLitres": 250000,
+    "observationWindows": 6
+  },
+  "visualBrief": "Slender round Art Deco water tower with upright exterior fins. Six upper observation windows and a projecting pale crown. Circular base and recessed low entrance.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The trial entry faces the photographed south-southwest side of Praça 23 de Outubro.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://portal-adm.campinas.sp.gov.br/node/54583",
+    "https://www.visitecampinas.com.br/atracoes/torre-do-castelo",
+    "https://commons.wikimedia.org/wiki/File:Torre_do_Castelo_-_Campinas.JPG",
+    "https://whc.unesco.org/en/statesparties/br",
+    "https://mapcarta.com/pt/W331944751",
+    "https://whc.unesco.org/en/statesparties/br"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The height is a municipal control. Precise footprint radius, entrance heading and island paving are image-derived or provisional until surveyed."
+  ],
+  "qaCameras": [
+    {
+      "name": "full Art Deco elevation",
+      "position": [
+        38,
+        34,
+        47
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "round reservoir and window cadence",
+      "position": [
+        -35,
+        33,
+        -41
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "entry and upper balcony",
+      "position": [
+        13,
+        9,
+        27
+      ],
+      "lookAt": [
+        0,
+        15,
+        2
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gy/torre_do_castelo_campinas/models/torre-castelo.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "window": {
+            "localRef": "palette:#ffffff",
+            "name": "blue-gray observation glazing",
+            "slot": "window",
+            "roughness": 0.42,
+            "metallic": 0.1
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.67,
+            "metallic": 0.09
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    12.039999961853027,
+    27,
+    12.039999961853027
+  ],
+  "actualBounds": {
+    "min": [
+      -6.019999980926514,
+      0,
+      -6.019999980926514
+    ],
+    "max": [
+      6.019999980926514,
+      27,
+      6.019999980926514
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1922,
+    "vertices": 3316,
+    "materials": 6,
+    "bytes": 146132,
+    "sha256": "sha256:bbe860e887b00b7763f90b7e3de84a212f1385e68294e84b303060afd63a636e"
+  }
+}

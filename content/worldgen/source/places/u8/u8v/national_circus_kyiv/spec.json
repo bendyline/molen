@@ -1,0 +1,171 @@
+{
+  "id": "national_circus_kyiv",
+  "assetId": "molen.worldgen.structure.national_circus_kyiv",
+  "title": "National Circus of Ukraine",
+  "category": "civic circus",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.4924786,
+    "latitude": 50.4477798
+  },
+  "sourceFacts": {
+    "completed": 1960,
+    "decksIncludingBasement": 4
+  },
+  "visualBrief": "Low shingled metal dome with tall lantern. Circular main rooms and lower rear blocks. Neoclassical white column row and pink granite base.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Draft arrival faces approximately west toward Halytska Square.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://guide.kyivcity.gov.ua/en/places/derzhavnyy-tsyrk",
+    "https://www.circus.kyiv.ua/ua/history/pid/16",
+    "https://commons.wikimedia.org/wiki/Category:National_Circus_of_Ukraine",
+    "https://whc.unesco.org/en/list/527/maps/",
+    "https://whc.unesco.org/en/decisions/7977",
+    "https://travels.in.ua/en-US/object/3052/national-circus-of-ukraine",
+    "https://whc.unesco.org/en/list/527/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The modeled dimensions are proportioned from the documented outer volumes and published images. Native footprint and plaza slopes need exact survey."
+  ],
+  "qaCameras": [
+    {
+      "name": "arrival and dome",
+      "position": [
+        74,
+        55,
+        92
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "rear and circular volume",
+      "position": [
+        -72,
+        58,
+        -78
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "portico and granite base",
+      "position": [
+        24,
+        11,
+        58
+      ],
+      "lookAt": [
+        0,
+        14,
+        16
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u8/u8v/national_circus_kyiv/models/national-circus.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.78,
+            "metallic": 0.12
+          },
+          "doors": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed circus foyer glazing",
+            "slot": "window",
+            "roughness": 0.43,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    63.599998474121094,
+    40.20000076293945,
+    60.8799991607666
+  ],
+  "actualBounds": {
+    "min": [
+      -31.799999237060547,
+      0,
+      -29.989999771118164
+    ],
+    "max": [
+      31.799999237060547,
+      40.20000076293945,
+      30.889999389648438
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1912,
+    "vertices": 3516,
+    "materials": 5,
+    "bytes": 152784,
+    "sha256": "sha256:a8ff80122fc7b728975f88671b8e0d5a4d94fbbbc46ef7c1b4e9e6418ad46893"
+  }
+}

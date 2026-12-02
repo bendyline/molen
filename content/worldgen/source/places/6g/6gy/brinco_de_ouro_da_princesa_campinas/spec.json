@@ -1,0 +1,175 @@
+{
+  "id": "brinco_de_ouro_da_princesa_campinas",
+  "assetId": "molen.worldgen.structure.brinco_de_ouro_da_princesa_campinas",
+  "title": "Estádio Brinco de Ouro da Princesa",
+  "category": "football stadium",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -47.04337,
+    "latitude": -22.9096
+  },
+  "sourceFacts": {
+    "opened": 1953,
+    "pitchMeters": [
+      105,
+      68
+    ],
+    "osmWay": 794294454
+  },
+  "visualBrief": "Low green oval seating bowl around a rectangular football field. Asymmetric high concrete tobogã seating end. Sparse tall floodlight pylons and a shallow covered main side.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The trial long axis follows the approximate pitch direction. The higher tobogã stand occupies the local positive Z end.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://portal-adm.campinas.sp.gov.br/sites/default/files/secretarias/arquivos-avulsos/139/2025/07/23-100503/PRT%20Bem%20Viver%202020.pdf#page=213",
+    "https://estadios.com.br/estadio/brinco-de-ouro/",
+    "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2024/10/23/capacidade-do-brinco-de-ouro-casa-do-guarani-passa-de-20-mil-apos-reformas.ghtml",
+    "https://ge.globo.com/sp/campinas-e-regiao/futebol/campeonato-paulista/noticia/2026/02/26/sao-paulo-fecha-acordo-com-guarani-para-mandar-eventual-final-no-brinco.ghtml",
+    "https://whc.unesco.org/en/statesparties/br",
+    "https://mapcarta.com/W794294454",
+    "https://whc.unesco.org/en/statesparties/br"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The sports ground perimeter and size are anchored to named public sources. Stand height, current paint strips and outer paths are modeled from recent visuals; surrounding football property is excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "open bowl and pitch",
+      "position": [
+        151,
+        167,
+        184
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "main stand and floodlights",
+      "position": [
+        -146,
+        109,
+        -171
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "upper tobogã concrete tiers",
+      "position": [
+        75,
+        36,
+        103
+      ],
+      "lookAt": [
+        14,
+        12,
+        54
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gy/brinco_de_ouro_da_princesa_campinas/models/brinco-de-ouro.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "green": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.73,
+            "metallic": 0.11
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.13
+          },
+          "turf": {
+            "localRef": "palette:#ffffff",
+            "name": "grass pitch and field markings",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    162.1002197265625,
+    38.900001525878906,
+    228.5999984741211
+  ],
+  "actualBounds": {
+    "min": [
+      -81.05010986328125,
+      0,
+      -111.19999694824219
+    ],
+    "max": [
+      81.05010986328125,
+      38.900001525878906,
+      117.4000015258789
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5956,
+    "vertices": 11856,
+    "materials": 5,
+    "bytes": 501564,
+    "sha256": "sha256:92babb4cbf5031ff0a1653057d8d4bbde62bd7b8df0df024b11a9200b8ad991d"
+  }
+}

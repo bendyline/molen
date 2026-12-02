@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.estufa_jardim_botanico_curitiba",
+  "kind": "static-structure",
+  "title": "Estufa do Jardim Botânico de Curitiba",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.estufa_jardim_botanico_curitiba",
+        "output": "assets/places/6g/6gk/estufa_jardim_botanico_curitiba/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8b6e431de281f3aa8013fe46db3495ec228170c2ea1664ef425a0ed39c598989"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/estufa-jardim-botanico-curitiba.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

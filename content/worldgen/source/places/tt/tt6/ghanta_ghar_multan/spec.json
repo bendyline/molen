@@ -1,0 +1,195 @@
+{
+  "id": "ghanta_ghar_multan",
+  "assetId": "molen.worldgen.structure.ghanta_ghar_multan",
+  "title": "Ghanta Ghar, Multan",
+  "category": "historic town hall and clock tower",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 71.46786,
+    "latitude": 30.19883
+  },
+  "visualBrief": "Northbrook Tower rises over terracotta civic wings with arched upper arcades, deep cornices and small domed cupolas. The south facade and clock face address the roundabout.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the documented southern clock tower frontage.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "builtBetween": [
+      1884,
+      1888
+    ],
+    "towerPosition": "South facade"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://doam.gov.pk/public/sites/10385",
+    "https://www.orientalarchitecture.com/sid/1389/pakistan/multan/ghanta-ghar-clock-tower",
+    "https://www.thenews.com.pk/latest/191672-Rang-Do-Multan-change-in-mood-environment",
+    "https://whc.unesco.org/en/statesparties/pk/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dpk",
+    "https://whc.unesco.org/en/tentativelists/1884",
+    "https://mapcarta.com/W1338579325"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      71.46786,
+      30.19883
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1338579325",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W1338579325 maps the named civic building. The national inventory records 30.198803 N, 71.467842 E and identifies the southern facade. Exact corner rotation, setback and public steps await native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tt6/ghanta_ghar_multan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.79
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.59
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Overall exterior dimensions and the rear elevation are medium-fi reconstructions.",
+    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        77,
+        40,
+        88
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -83,
+        47,
+        -88
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        6,
+        10,
+        48
+      ],
+      "lookAt": [
+        0,
+        6,
+        5
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    55.599998474121094,
+    30.87999938428402,
+    33.04071521759033
+  ],
+  "actualBounds": {
+    "min": [
+      -27.799999237060547,
+      -0.23999999463558197,
+      -13.630000114440918
+    ],
+    "max": [
+      27.799999237060547,
+      30.639999389648438,
+      19.410715103149414
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2032,
+    "vertices": 3400,
+    "materials": 5,
+    "bytes": 150116,
+    "sha256": "sha256:9c5627d59f8b676b6f9e8d22a2cbc3d3ce1a2a8dd0e5f3e1d3b7625144dbc3a3"
+  }
+}

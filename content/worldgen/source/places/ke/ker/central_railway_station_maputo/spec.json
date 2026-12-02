@@ -1,0 +1,261 @@
+{
+  "id": "central_railway_station_maputo",
+  "assetId": "molen.worldgen.structure.central_railway_station_maputo",
+  "title": "Maputo Central Railway Station",
+  "category": "railway station",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.56408,
+    "latitude": -25.97084
+  },
+  "visualBrief": "Green and cream Beaux-Arts station wings. High copper domed center with an arched clock entrance. Lower rail canopy extending from the rear.",
+  "size": [
+    130.39999389648438,
+    51.44999998807907,
+    88.5
+  ],
+  "actualBounds": {
+    "min": [
+      -65.19999694824219,
+      -0.44999998807907104,
+      -55.25
+    ],
+    "max": [
+      65.19999694824219,
+      51,
+      33.25
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal primary entry",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "HPIP credits José Cristiano de Paula Ferreira da Costa for the late classical front. The Getty conservation study records the two-storey station and opening by 1916.",
+    "A published station inventory gives 51 m including the dome. The current model uses that provisional total and photo-scaled floor sections."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://hpip.org/en/heritage/details/97",
+    "https://www.getty.edu/foundation/pdfs/kim/beira_central_station_conservation_plan.pdf#page=22",
+    "https://mapcarta.com/W248970809",
+    "https://whc.unesco.org/en/statesparties/mz",
+    "https://whc.unesco.org/document/221036#page=45",
+    "https://en.wikipedia.org/wiki/Maputo_Central_Railway_Station"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.56408,
+      -25.97084
+    ],
+    "heading": 1.45,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W248970809",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OpenStreetMap way 248970809 identifies the mapped site. Verify center hall datum and the signed angle of the main square approach. Preserve the distinct rail shed, track alignment and adjacent port boundary."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The geometry represents the main passenger building and immediate raised canopy. Railway yard, landscaping and survey-grade floor elevations are outside scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        70.95,
+        46.92,
+        122.55
+      ],
+      "lookAt": [
+        0,
+        21.93,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "entrance-detail",
+      "position": [
+        -33.54,
+        23.97,
+        83.85000000000001
+      ],
+      "lookAt": [
+        0,
+        17.849999999999998,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-and-side",
+      "position": [
+        -89.00999999999999,
+        61.199999999999996,
+        -121.25999999999999
+      ],
+      "lookAt": [
+        0,
+        22.44,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ke/ker/central_railway_station_maputo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.83
+      },
+      "cream": {
+        "slot": "trim",
+        "graph": "tile_ceramic",
+        "roughness": 0.8
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.77
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.76
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#667572",
+        "name": "Station glazing",
+        "roughness": 0.56
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.83
+          },
+          "cream": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#667572",
+            "name": "Station glazing",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.83
+          },
+          "cream": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#667572",
+            "name": "Station glazing",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2674,
+    "vertices": 5878,
+    "materials": 6,
+    "bytes": 247384,
+    "sha256": "sha256:45a8dc279baeb5e94c81da3fc77aebd265c92b1287fa63604019c103ff5229c1"
+  }
+}

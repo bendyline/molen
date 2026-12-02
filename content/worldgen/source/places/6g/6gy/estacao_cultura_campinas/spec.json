@@ -1,0 +1,182 @@
+{
+  "id": "estacao_cultura_campinas",
+  "assetId": "molen.worldgen.structure.estacao_cultura_campinas",
+  "title": "Estação Cultura",
+  "category": "former railway station",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -47.06715,
+    "latitude": -22.90861
+  },
+  "sourceFacts": {
+    "opened": 1872,
+    "clockTowerPhase": 1884,
+    "artsCentreFrom": 2002
+  },
+  "visualBrief": "Victorian railway station with an asymmetric length and square clock tower. Pale brick and contrasting arch surrounds. Long dark hipped roofs and an overhanging public entry canopy.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local positive Z follows the draft Praça Marechal Floriano Peixoto approach, approximately southeast.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://campinas.sp.gov.br/secretaria/cultura-e-turismo/pagina/estacao-cultura",
+    "https://www.ipatrimonio.org/wp-content/uploads/2018/02/COND_020682_1978.pdf#page=125",
+    "https://commons.wikimedia.org/wiki/File:Fepasa_Campinas.jpg",
+    "https://whc.unesco.org/en/statesparties/br",
+    "https://mapcarta.com/W404608979",
+    "https://whc.unesco.org/en/statesparties/br"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The asset depicts the main current cultural building; the larger rail precinct and the pedestrian tunnel are excluded. Width, length and individual grade thresholds are proportional."
+  ],
+  "qaCameras": [
+    {
+      "name": "clock tower and entrance",
+      "position": [
+        99,
+        48,
+        111
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "rail side and roof pavilions",
+      "position": [
+        -103,
+        56,
+        -102
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "window surrounds and canopy",
+      "position": [
+        30,
+        11,
+        58
+      ],
+      "lookAt": [
+        0,
+        12,
+        10
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gy/estacao_cultura_campinas/models/estacao-cultura.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.63,
+            "metallic": 0.11
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "old iron frame glazing",
+            "slot": "window",
+            "roughness": 0.39,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    117.5,
+    31,
+    34.4399995803833
+  ],
+  "actualBounds": {
+    "min": [
+      -55.5,
+      0,
+      -12.630000114440918
+    ],
+    "max": [
+      62,
+      31,
+      21.809999465942383
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2588,
+    "vertices": 5508,
+    "materials": 6,
+    "bytes": 233004,
+    "sha256": "sha256:e243ba0b7145b09cfcb4685ff35f5813523065e8f7b592e742e501e27514fcf9"
+  }
+}

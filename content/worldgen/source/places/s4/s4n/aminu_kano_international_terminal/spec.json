@@ -1,0 +1,241 @@
+{
+  "id": "aminu_kano_international_terminal",
+  "assetId": "molen.worldgen.structure.aminu_kano_international_terminal",
+  "title": "Mallam Aminu Kano International Terminal",
+  "category": "airport terminal",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 8.51378,
+    "latitude": 12.04071
+  },
+  "visualBrief": "Long blue-glazed terminal frontage. Pale projecting angular roof and low blue landside canopy. Mid-rise concourse body with pale tiled side wings.",
+  "size": [
+    205.5,
+    22.96620026230812,
+    82.20000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -102.75,
+      -0.4000000059604645,
+      -41.70000076293945
+    ],
+    "max": [
+      102.75,
+      22.566200256347656,
+      40.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal main approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The mapped way specifically identifies the new international terminal. The Nigerian Civil Aviation Authority’s 2024 publication pictures the projecting angular eave, extensive blue glazing and shallow entry canopy.",
+    "This exterior reconstruction depicts the newer terminal building rather than a neighboring earlier terminal or general aviation building."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://faan.gov.ng/makia-kano/",
+    "https://ncaa.gov.ng/media/sxskfjmp/regulator-37planned.pdf#page=11",
+    "https://www.seetao.com/details/216013.html",
+    "https://mapcarta.com/W774550412",
+    "https://whc.unesco.org/en/statesparties/ng",
+    "https://whc.unesco.org/en/tentativelists/5171/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      8.51378,
+      12.04071
+    ],
+    "heading": 0.92,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W774550412",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OpenStreetMap way 774550412 is a new international terminal building way. Confirm the occupied exterior polygon, signed road-facing approach, foot-level datum and separation from the neighboring terminal buildings."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Scale is approximate from exterior views. Interiors, operational infrastructure, neighbouring terminal buildings and the apron are outside the mesh."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        111.65,
+        22.05,
+        182.70000000000002
+      ],
+      "lookAt": [
+        0,
+        9.675,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -56.84,
+        14.850000000000001,
+        140.07
+      ],
+      "lookAt": [
+        0,
+        9.45,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -136.01000000000002,
+        34.425,
+        -188.79000000000002
+      ],
+      "lookAt": [
+        0,
+        8.775,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s4/s4n/aminu_kano_international_terminal/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.77
+      },
+      "posts": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6e8d9e",
+        "name": "Blue terminal curtain wall",
+        "roughness": 0.48
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77
+          },
+          "posts": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6e8d9e",
+            "name": "Blue terminal curtain wall",
+            "roughness": 0.48
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77
+          },
+          "posts": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6e8d9e",
+            "name": "Blue terminal curtain wall",
+            "roughness": 0.48
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1696,
+    "vertices": 3368,
+    "materials": 5,
+    "bytes": 144852,
+    "sha256": "sha256:4ada324ae76585e20000df81b6c390eef85a6a4884f7b1b239bfead19ff5a6ee"
+  }
+}
