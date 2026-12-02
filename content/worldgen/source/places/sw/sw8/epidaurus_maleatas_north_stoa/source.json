@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_maleatas_north_stoa",
+  "kind": "static-structure",
+  "title": "North Stoa of Apollo Maleatas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_maleatas_north_stoa",
+        "output": "assets/places/sw/sw8/epidaurus_maleatas_north_stoa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b5d571f98b1a2e80ab312fce438bfcf5192e90c1297b0cc7f349789b0d798230"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_maleatas_north_stoa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "id": "little_picket_rock",
+  "planId": "little_picket_rock",
+  "title": "Little Picket Rock",
+  "assetId": "molen.worldgen.structure.little_picket_rock",
+  "category": "natural-rock-formation",
+  "mapFeatureId": "way/259376792",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.268866246594773,
+    "latitude": 50.663389248824
+  },
+  "visualBrief": "The small detached southern High Peak stack, with a high weathered rusty head, low sloping toe, olive coating and charcoal-brown marine foot.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcj/little_picket_rock/models/little-picket-sandstone.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1029/maps/",
+    "https://www.geograph.org.uk/photo/7144308",
+    "https://www.uksouthwest.net/devon/sidmouth-ladram-bay/little-picket-rock.html",
+    "https://www.openstreetmap.org/way/259376792"
+  ],
+  "geographicProposal": {
+    "id": "little-picket-rock",
+    "title": "Little Picket Rock",
+    "asset": "molen.worldgen.structure.little_picket_rock",
+    "anchor": [
+      -3.268866246594773,
+      50.663389248824
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -3.2690242246810577,
+      50.663243291600736,
+      -3.2687368675049155,
+      50.663490044624226
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Little Picket Rock"
+      ],
+      "maxDistance": 20
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -10.423179935363013,
+          -3.605542490074504
+        ],
+        [
+          -2.665112129022435,
+          -10.529385149845186
+        ],
+        [
+          7.665494493188592,
+          -8.320915549731554
+        ],
+        [
+          8.38031184840998,
+          3.399724572329164
+        ],
+        [
+          -2.5520816626990173,
+          15.58030232455374
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Open only the smaller southern High Peak dry ring and its fine stock bank seam. The 1.35 m radial allowance clears the triangulated native bank, while the sandstone foot follows the original dry ring. Preserve the mapped sea, routes, Big Picket and mainland."
+    },
+    "source": "https://www.openstreetmap.org/way/259376792",
+    "note": "The sandstone foot matches the separate southern High Peak dry ring. The stock Big Picket relief, natural tidal terrace, shore and routes stay in their own scope.",
+    "reviewSurface": "water",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a18328cf68c86796340d19fd418e5281b66bde1237add11cff69cdd3681f37a5"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "wet": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.87
+      },
+      "growth": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 0.85,
+    "module": "content/worldgen/source/places/gc/gcj/little_picket_rock/models/little-picket-sandstone.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.36
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.07
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rusty-crown-and-wet-toe",
+      "position": [
+        44,
+        13,
+        -38
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "landward-crag-and-tidal-foot",
+      "position": [
+        -21,
+        8,
+        -34
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "sloping-back-and-olive-seam",
+      "position": [
+        25,
+        23,
+        15
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "low-sandstone-step-from-sea",
+      "position": [
+        18,
+        9,
+        36
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The smaller dry PMTiles contour fixes the footprint and orientation. Height and local weathering are estimated from ordinary daylight views, including the paired photograph with Big Picket.",
+    "Only the detached southern stack is modeled. The sea, broad tidal terrace, mainland cliff, coastal routes and installed Big Picket remain independent. Sea review uses the fixed stock water level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.147355079650879,
+      -1.2699999809265137,
+      -9.220656394958496
+    ],
+    "max": [
+      7.12933349609375,
+      10.179915428161621,
+      14.248056411743164
+    ]
+  },
+  "size": [
+    16.27668857574463,
+    11.449915409088135,
+    23.46871280670166
+  ],
+  "mesh": {
+    "triangles": 15783,
+    "vertices": 33681,
+    "materials": 3,
+    "bytes": 1404404,
+    "sha256": "sha256:df4cf3bea74b979e41f5820a91f34565fe1f456d9a66a8f5126e0d22a359fa7d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Great Basilica Ruins at Abu Mena",
+  "seed": "abu_mena_great_basilica_ruins",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-40.82256230184815, 40, 57.22340785999839],
+    "lookAt": [3.1555280054353227, 0.8, 0.20650183271189815],
+    "fov": 49
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.abu_mena_great_basilica_ruins",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#888888", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.22650201021426103, 0.87, 0.5556049310156441],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

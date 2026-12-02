@@ -421,9 +421,15 @@ function pukao(out, fragment, level, index) {
 
 function build(out, level) {
   platform(out, level);
-  wings.forEach((ring, i) => brokenApron(out, ring, level, i));
-  figures.forEach((form, i) => recliningMoai(out, form, level, i));
-  caps.forEach((fragment, i) => pukao(out, fragment, level, i));
+  wings.forEach((ring, i) => {
+    brokenApron(out, ring, level, i);
+  });
+  figures.forEach((form, i) => {
+    recliningMoai(out, form, level, i);
+  });
+  caps.forEach((fragment, i) => {
+    pukao(out, fragment, level, i);
+  });
 }
 
 export const buildSkyline = (out) => build(out, 0);

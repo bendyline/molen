@@ -1,0 +1,404 @@
+{
+  "id": "villa_medicea_del_trebbio",
+  "planId": "villa_medicea_del_trebbio",
+  "title": "Villa Medicea del Trebbio",
+  "assetId": "molen.worldgen.structure.villa_medicea_del_trebbio",
+  "category": "palaces",
+  "mapFeatureId": "relation/2434107",
+  "wikidataId": "Q1862652",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.287009542857144,
+    "latitude": 43.953026528571435
+  },
+  "visualBrief": "The standing Medici villa-castle above the Mugello. A tall square tower rises over a low courtyard range with pale stone frames, a corbelled gallery line, weathered gray-buff masonry, dark timber eaves and shallow clay tile roofs. The tower portal meets the hillside garden approach.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srb/villa_medicea_del_trebbio/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/175/maps/",
+    "https://www.regione.toscana.it/-/castello-del-trebb-1",
+    "https://www.openstreetmap.org/relation/2434107"
+  ],
+  "geographicProposal": {
+    "id": "villa-medicea-del-trebbio",
+    "title": "Villa Medicea del Trebbio",
+    "asset": "molen.worldgen.structure.villa_medicea_del_trebbio",
+    "anchor": [
+      11.287009542857144,
+      43.953026528571435
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 440.623196227004,
+    "bounds": [
+      11.28676434364583,
+      43.952895334905996,
+      11.287259156354171,
+      43.95325336476423
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1862652",
+      "names": [
+        "Villa Medicea del Trebbio",
+        "Villa de Il Trebbio",
+        "Villa del Trebbio",
+        "Castello del Trebbio",
+        "Villa medicea del Trebbio"
+      ],
+      "maxDistance": 19
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -2.6133126347273947,
+          -23.284835903408577
+        ],
+        [
+          18.02207855076847,
+          -8.23819649764508
+        ],
+        [
+          6.199719017411464,
+          12.612146680981159
+        ],
+        [
+          -0.46379271957157575,
+          9.602818799114768
+        ],
+        [
+          0.6109672380063339,
+          7.023394899498242
+        ],
+        [
+          -3.903024583820886,
+          4.873874988248923
+        ],
+        [
+          -17.65995204081813,
+          -2.6494447161621624
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Only the standing villa relation 2434107 and exact PMTiles owner 52776560567355. The same villa has separate tile portions at the seam. Its garden, mapped paths, and independent buildings remain visible."
+    },
+    "source": "https://www.openstreetmap.org/relation/2434107",
+    "note": "The north-up OSM villa ring aligns with the stock PMTiles exterior and courtyard. The notched southern corner accommodates the tower and the entrance opens toward the garden approach. Footings follow the native terrace-to-hillside grade.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6b5031032a661b81321b93151dee49299ecce604359d4f548604aba39ed06ae5"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68,
+        "metallic": 0.08
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.91,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.54,
+    "module": "content/worldgen/source/places/sr/srb/villa_medicea_del_trebbio/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.08
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.08
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.077
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.08
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        8,
+        -2
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden-front-corbelled-tower-and-entrance",
+      "position": [
+        8,
+        2.7,
+        44
+      ],
+      "lookAt": [
+        -3,
+        9.1,
+        2
+      ],
+      "fov": 49
+    },
+    {
+      "name": "stone-portal-and-corbel-shadow",
+      "position": [
+        15,
+        3.5,
+        26
+      ],
+      "lookAt": [
+        2.4,
+        8.1,
+        9
+      ],
+      "fov": 55
+    },
+    {
+      "name": "hillside-corner-and-clay-roofs",
+      "position": [
+        35,
+        24,
+        28
+      ],
+      "lookAt": [
+        0,
+        8,
+        -2
+      ],
+      "fov": 51
+    },
+    {
+      "name": "open-court-and-north-foundation",
+      "position": [
+        -21,
+        33,
+        -37
+      ],
+      "lookAt": [
+        -1,
+        5,
+        -4
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "This interpretation follows the sunlit present-day masonry of the photographed elevations. Rear fenestration, concealed roof hips, courtyard floor level and individual stones are approximate.",
+    "The grade comes from the stock Terrarium display. Garden terraces, the chapel, farm buildings and independent site paths stay in the native map. Interior rooms and portable decorations are outside this exterior model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -18.373552322387695,
+      -9.089133262634277,
+      -23.935606002807617
+    ],
+    "max": [
+      18.64570426940918,
+      22.040000915527344,
+      13.533321380615234
+    ]
+  },
+  "size": [
+    37.019256591796875,
+    31.12913417816162,
+    37.46892738342285
+  ],
+  "mesh": {
+    "triangles": 6393,
+    "vertices": 15503,
+    "materials": 6,
+    "bytes": 638680,
+    "sha256": "sha256:5f2893274f6590ab7da0ffcbfb53c8e313bb2bb9dbc41eaf8772552ade946139"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

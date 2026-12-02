@@ -1,4 +1,5 @@
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
+import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 import {
   extrude,
   facade,
@@ -10,7 +11,6 @@ import {
   roundArch,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.94 },

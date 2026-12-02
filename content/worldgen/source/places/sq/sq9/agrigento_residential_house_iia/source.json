@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_residential_house_iia",
+  "kind": "static-structure",
+  "title": "House IIA, Agrigento Insula II",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_residential_house_iia",
+        "output": "assets/places/sq/sq9/agrigento_residential_house_iia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3d976aee9310bb83e9099d9b09c0876dc4d6e75d09ea2623726ccbf780e941f0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_residential_house_iia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "house-iia",
+        "path": "models/house-iia.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "neighbor-scopes.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

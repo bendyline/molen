@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vlkolinec_stone_granary",
+  "kind": "static-structure",
+  "title": "Vlkolínec Stone Granary",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vlkolinec_stone_granary",
+        "output": "assets/places/u2/u2t/vlkolinec_stone_granary/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b36f6eabc76c6fddc5bfb8c7312a44a28e6a9a593c3d618aac8ca03f480cabd7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vlkolinec_stone_granary",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "stone-granary",
+        "path": "models/stone-granary.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "preview.png",
+      "site-preview.png",
+      "placement-report.json",
+      "QA-REVIEW.md",
+      "qa.json"
+    ]
+  }
+}

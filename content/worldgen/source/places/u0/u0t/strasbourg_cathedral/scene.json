@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Strasbourg Cathedral",
+  "seed": "strasbourg_cathedral",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-117.21058914445715, 67, 178.78947897571956],
+    "lookAt": [-24.643167698764476, 63, 17.369924748558105],
+    "fov": 58
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.strasbourg_cathedral",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#888888", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.2449840719933605, 0.79, 0.6438033896070694],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

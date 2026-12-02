@@ -277,7 +277,9 @@ function fallen(out, form, level, index) {
 function build(out, level) {
   terrace(out, level);
   scoriaPillar(out, level);
-  sculptures.forEach((form, i) => fallen(out, form, level, i));
+  sculptures.forEach((form, i) => {
+    fallen(out, form, level, i);
+  });
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

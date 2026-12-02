@@ -1,0 +1,395 @@
+{
+  "id": "villa_medici_fiesole",
+  "planId": "villa_medici_fiesole",
+  "title": "Villa Medici in Fiesole",
+  "assetId": "molen.worldgen.structure.villa_medici_fiesole",
+  "category": "palaces",
+  "mapFeatureId": "way/182818249",
+  "wikidataId": "Q206365",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.289091975,
+    "latitude": 43.80567535
+  },
+  "visualBrief": "Present Renaissance villa above Fiesole’s terraced gardens. The west side has four recessed arches with vaulted soffits, pale limewash, pietra serena trim, and painted green shutters below a deep eave and terracotta hip roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srb/villa_medici_fiesole/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/0175/maps/",
+    "https://www.comune.fiesole.fi.it/vivere-il-comune/luoghi/villa-medici",
+    "https://www.visittuscany.com/en/attractions/villa-medici-in-fiesole/",
+    "https://www.openstreetmap.org/way/182818249"
+  ],
+  "geographicProposal": {
+    "id": "villa-medici-fiesole",
+    "title": "Villa Medici in Fiesole",
+    "asset": "molen.worldgen.structure.villa_medici_fiesole",
+    "anchor": [
+      11.289091975,
+      43.80567535
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 250.025883934503,
+    "bounds": [
+      11.288895305288664,
+      43.80553363500871,
+      11.289288694711336,
+      43.80581706524766
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q206365",
+      "names": [
+        "Villa Medici in Fiesole",
+        "Villa Medici",
+        "Villa Medicea",
+        "Villa Medici a Fiesole",
+        "Villa Medici de Fiesole",
+        "Villa Belcanto",
+        "Palagio di Fiesole"
+      ],
+      "maxDistance": 13
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.692866937710845,
+          -11.699792074586231
+        ],
+        [
+          11.734273748970171,
+          -13.854634504810965
+        ],
+        [
+          13.889116180044836,
+          11.572506182674969
+        ],
+        [
+          -11.753508749743649,
+          13.727348613410744
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Only the named villa way 182818249 and corresponding PMTiles owner 35184554907081. Nearby southern villa outbuilding, garden polygon and original hillside roads retain independent geometry."
+    },
+    "source": "https://www.openstreetmap.org/way/182818249",
+    "note": "Replace only the named standing villa. Keep the stock garden, roads and independently mapped building immediately to its south.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:06a52042dfd8b739f8e333c870c41d97864a534f17eae3389f2bbc66b7d13c07"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.09
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.81,
+        "metallic": 0.22
+      }
+    },
+    "errorMeters": 0.48,
+    "module": "content/worldgen/source/places/sr/srb/villa_medici_fiesole/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.09
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.81,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.09
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.81,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0.065
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.09
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.81,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0.022
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        7.5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "hillside-loggia-and-terracotta-roof",
+      "position": [
+        -46.4576099120488,
+        20,
+        32.04201119249391
+      ],
+      "lookAt": [
+        0,
+        7.9,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "garden-loggia-and-painted-shutters",
+      "position": [
+        -31.88545506140253,
+        5,
+        2.705135029398655
+      ],
+      "lookAt": [
+        -8.248530298721803,
+        7.2,
+        -1.407745684088007
+      ],
+      "fov": 56
+    },
+    {
+      "name": "via-vecchia-fiesolana-and-stone-doorway",
+      "position": [
+        -24.547953909164534,
+        7,
+        -22.0035896815391
+      ],
+      "lookAt": [
+        -6.813623457197616,
+        10.2,
+        -8.153191729839694
+      ],
+      "fov": 62
+    },
+    {
+      "name": "east-upslope-and-hipped-roof",
+      "position": [
+        34.167912742457645,
+        23,
+        24.19821767865973
+      ],
+      "lookAt": [
+        1.0960625177357122,
+        10,
+        -0.09298901663557876
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Observed garden and uphill roadside elevations guide the pale limewash and shutter placement. East and south façades, roof seams, and fine stone details are simplified.",
+    "Footing geometry reaches the stock hillside terrain inside the villa footprint. Garden earthworks and independent retaining walls, fountains, plants and annexes remain in their own map context."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.70363998413086,
+      -4.160406589508057,
+      -14.64860725402832
+    ],
+    "max": [
+      14.70376968383789,
+      18.34000015258789,
+      14.64860725402832
+    ]
+  },
+  "size": [
+    29.40740966796875,
+    22.500406742095947,
+    29.29721450805664
+  ],
+  "mesh": {
+    "triangles": 9146,
+    "vertices": 19616,
+    "materials": 6,
+    "bytes": 819780,
+    "sha256": "sha256:d30ae6fe4573dd92416ab8bfe021452ed0d09ac7e2bd140a88c6b8a6913e6c65"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_medicea_di_careggi",
+  "kind": "static-structure",
+  "title": "Villa Medicea di Careggi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_medicea_di_careggi",
+        "output": "assets/places/sp/spz/villa_medicea_di_careggi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c7ae513faac42ff6507cdc6c394be0c8b4241e29fbcc229483594ced61e989c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_medicea_di_careggi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "careggi-exterior",
+        "path": "models/careggi-exterior.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

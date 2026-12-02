@@ -149,37 +149,45 @@ export function bridgeDeckHeightFn(
     elevation: sample.elevation + (shifts[i] as number) * (sample.anchor ?? 0),
     station: distances[i] ?? 0,
   }));
+  const heightOnProfile = (x: number, z: number, p: ReturnType<typeof project>) => {
+    let low = 0,
+      high = profile.length - 1;
+    while (low + 1 < high) {
+      const mid = (low + high) >>> 1;
+      if ((profile[mid]?.station ?? 0) <= p.station) low = mid;
+      else high = mid;
+    }
+    const a = profile[low] as (typeof profile)[number],
+      b = profile[high] as (typeof profile)[number];
+    if (a.flatness === 0 && b.flatness === 0) return groundAt(x, z) + options.approachLift;
+    const t = Math.max(0, Math.min(1, (p.station - a.station) / (b.station - a.station || 1)));
+    const flatness = a.flatness + (b.flatness - a.flatness) * t;
+    return (
+      a.elevation +
+      (b.elevation - a.elevation) * t +
+      (groundAt(x, z) - groundAt(...p.point)) * (1 - flatness)
+    );
+  };
+  if (profile.length && !connections.length) return (x, z) => heightOnProfile(x, z, project(x, z));
+  const startStation = profile.length ? project(...a).station : 0;
+  const endStation = profile.length ? project(...b).station : path.length;
   return (x, z) => {
     const p = project(x, z);
-    if (profile.length) {
-      let low = 0,
-        high = profile.length - 1;
-      while (low + 1 < high) {
-        const mid = (low + high) >>> 1;
-        if ((profile[mid]?.station ?? 0) <= p.station) low = mid;
-        else high = mid;
-      }
-      const a = profile[low] as (typeof profile)[number],
-        b = profile[high] as (typeof profile)[number];
-      if (a.flatness === 0 && b.flatness === 0) return groundAt(x, z) + options.approachLift;
-      const t = Math.max(0, Math.min(1, (p.station - a.station) / (b.station - a.station || 1)));
-      const flatness = a.flatness + (b.flatness - a.flatness) * t;
-      return (
-        a.elevation +
-        (b.elevation - a.elevation) * t +
-        (groundAt(x, z) - groundAt(...p.point)) * (1 - flatness)
-      );
-    }
-    const t = p.station / (path.length || 1);
+    const t = Math.max(
+      0,
+      Math.min(1, (p.station - startStation) / (endStation - startStation || 1)),
+    );
     // Keeps the slab above terrain at crests without sagging into the river/valley.
     const lift = Math.min(
       clearance,
       startClearance + t * path.length * 0.12,
       endClearance + (1 - t) * path.length * 0.12,
     );
-    let height = options.groundApproach
-      ? groundAt(x, z) + options.approachLift
-      : Math.max(start + (end - start) * t, groundAt(...p.point) + lift);
+    let height = profile.length
+      ? heightOnProfile(x, z, p)
+      : options.groundApproach
+        ? groundAt(x, z) + options.approachLift
+        : Math.max(start + (end - start) * t, groundAt(...p.point) + lift);
     for (const connection of connections) {
       // A deck endpoint covers its entire width, then fades into the inferred approach.
       const distance = Math.hypot(x - connection.point[0], z - connection.point[1]);
@@ -214,12 +222,16 @@ export function bridgeDeckHeightFn(
         const nx = -ez / length,
           nz = ex / length;
         const offset = (x - connection.point[0]) * nx + (z - connection.point[1]) * nz;
-        const joinGround =
-          groundAt(connection.point[0] + nx * offset, connection.point[1] + nz * offset) +
-          options.approachLift;
+        // The sampled approach is inferred. Its cross-section must still meet the
+        // authored deck, even where the inferred road already had a height at the join.
+        const joinX = connection.point[0] + nx * offset;
+        const joinZ = connection.point[1] + nz * offset;
+        const joinHeight = profile.length
+          ? heightOnProfile(joinX, joinZ, project(joinX, joinZ))
+          : groundAt(joinX, joinZ) + options.approachLift;
         // Two distinct hints can overlap on a short approach. Retain each exact end.
         const endWeight = connections.length > 1 ? (atStart ? 1 - smooth(t) : smooth(t)) : 1;
-        height += (connection.elevation - joinGround) * weight * endWeight;
+        height += (connection.elevation - joinHeight) * weight * endWeight;
       } else height += (connection.elevation - height) * weight;
     }
     return height;

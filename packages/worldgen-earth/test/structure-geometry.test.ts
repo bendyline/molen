@@ -19,7 +19,7 @@ import {
   structureFootprint,
   withoutStructureRoads,
 } from '../src/client/structure-geometry';
-import type { StructurePlacement } from '../src/kernel/structure-index';
+import { createStructureIndex, type StructurePlacement } from '../src/kernel/structure-index';
 
 const entry: StructurePlacement = {
   id: 'bridge',
@@ -88,11 +88,14 @@ const context = {
   }),
 } as TerrainPyramidTileLayerContext;
 
-it('clips an explicitly selected approach when its bridge is outside the tile', () => {
+it.each([
+  { class: 'major_road' },
+  { class: 'path', subclass: 'steps' },
+])('clips an explicitly selected $class approach while preserving its neighbor', (kind) => {
   const tile = createEmptyTerrainSemanticTile();
   const approach = {
     id: 12,
-    class: 'major_road',
+    ...kind,
     lines: [
       [
         [0.55, 0.5],
@@ -141,10 +144,63 @@ it('clips an explicitly selected approach when its bridge is outside the tile', 
     ],
   ]);
   expect(kept?.bridgeConnections).toEqual([{ point: [0.75, 0.5], elevation: 8, radius: 20 }]);
-  expect(kept?.bridgeApproachProfile?.length).toBeGreaterThan(1);
+  if (kind.subclass === 'steps') expect(kept?.bridgeApproachProfile).toBeUndefined();
+  else expect(kept?.bridgeApproachProfile?.length).toBeGreaterThan(1);
   expect(other).toBe(neighbor);
   expect(covered).toBe(tunnel);
   expect(tile.transportation[0]).toBe(approach);
+});
+
+it('clips a selected paved crossing without imposing an approach grade', () => {
+  const tile = createEmptyTerrainSemanticTile();
+  const crossing = {
+    id: 12,
+    class: 'minor_road',
+    lines: [
+      [
+        [0.1, 0.5],
+        [0.9, 0.5],
+      ],
+    ] as [number, number][][],
+  };
+  const neighbor = { ...crossing, id: 13 };
+  tile.transportation.push(crossing, neighbor);
+  const portal: StructurePlacement = {
+    ...entry,
+    datum: 'sea-level',
+    bounds: [-0.001, -0.001, 0.001, 0.001],
+    replaceRoads: {
+      length: 40,
+      width: 20,
+      outline: [
+        [-20, -10],
+        [20, -10],
+        [20, 10],
+        [-20, 10],
+      ],
+      approachFeatureIds: [12],
+    },
+  };
+  const { entries } = createStructureIndex({
+    format: 'molen/structure-placements@1',
+    title: 'Portal',
+    entries: [portal],
+  });
+  const result = withoutStructureRoads(tile, context, entries, 1);
+  const [clipped, retained] = result.transportation;
+  expect(clipped?.lines).toEqual([
+    [
+      [0.1, 0.5],
+      [0.4, 0.5],
+    ],
+    [
+      [0.6, 0.5],
+      [0.9, 0.5],
+    ],
+  ]);
+  expect(clipped?.bridgeConnections).toBeUndefined();
+  expect(clipped?.bridgeApproachProfile).toBeUndefined();
+  expect(retained).toBe(neighbor);
 });
 
 it('suppresses only the paving area represented by a loaded bridge', () => {

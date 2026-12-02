@@ -197,9 +197,13 @@ the runtime cannot recover omitted OSM fields from a stripped vector tile.
 3. **Author bounded, individually reviewed batches.** Give each target a measured brief,
    original editable source, GLB, sidecar, preview and near/far visual QA. Compare the
    placed model's main materials and distinctive accents with the existing daylight photos
-   during that review, and record the result in its QA notes. Follow the
+   during that review. In its QA notes, describe the visible differences between materials and
+   why a muted palette fits when the reference supports it. Check the dominant colors at skyline
+   and district distances. Follow the
    [medium-fi palette check](../../../../docs-src/guide/medium-fi.md#review-before-submitting)
-   when a portable preview and the placed view differ. Finish concrete defects before
+   when a portable preview and the placed view differ. For an already reviewed asset that looks
+   off in the gallery, use the [matched-camera color check](../../../ASSET-PACKS.md#fast-authoring-loop)
+   and compare the affected surfaces with the original photos. Finish concrete defects before
    expanding the queue. Measure frame cost and add levels of detail where needed. Long
    structures also need tile clipping and terrain/road continuity checks. Keep site-specific
    art distinct from resizable procedural styles.

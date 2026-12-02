@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_ancient_gymnasium_auditorium",
+  "kind": "static-structure",
+  "title": "Ancient Gymnasium auditorium, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_auditorium",
+        "output": "assets/places/sq/sq9/agrigento_ancient_gymnasium_auditorium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04cce0aa992ce02f14661e85d995fa094a4b4acb6d6db0165fe82e26162c55e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_ancient_gymnasium_auditorium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "auditorium",
+        "path": "models/auditorium.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

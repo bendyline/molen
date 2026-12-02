@@ -1,0 +1,285 @@
+{
+  "id": "boboli_neptune_fountain",
+  "planId": "boboli_neptune_fountain",
+  "title": "Neptune Fountain, Boboli Gardens",
+  "assetId": "molen.worldgen.structure.boboli_neptune_fountain",
+  "category": "landmark",
+  "mapFeatureId": 17596534262405,
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.251872181892395,
+    "latitude": 43.76299530741554
+  },
+  "visualBrief": "Stoldo Lorenzi’s Neptune in pale patinated bronze leans over an asymmetric weathered stone island, trident pointing down. Pale marine figures and a broad scallop lead to the independently mapped garden basin.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srb/boboli_neptune_fountain/models/sculpture.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.uffizi.it/en/boboli-garden",
+    "https://www.uffizi.it/en/news/work-in-progress",
+    "https://www.openstreetmap.org/node/4348217989"
+  ],
+  "geographicProposal": {
+    "id": "boboli-neptune-fountain",
+    "title": "Neptune Fountain, Boboli Gardens",
+    "asset": "molen.worldgen.structure.boboli_neptune_fountain",
+    "anchor": [
+      11.251872181892395,
+      43.76299530741554
+    ],
+    "heading": -2.5990712121221806,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 98.27375216992576,
+    "bounds": [
+      11.251820482858136,
+      43.762956033223745,
+      11.251921198717639,
+      43.76303458160735
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Neptune Fountain, Boboli Gardens",
+        "Neptune",
+        "Fontana del Nettuno",
+        "Fontana di Nettuno",
+        "Boboli Fountain of Neptune"
+      ],
+      "maxDistance": 10
+    },
+    "source": "https://www.openstreetmap.org/node/4348217989",
+    "note": "The exact Neptune POI anchors the sculpture. The front scallop and bronze pose face the lower walk along the sight line from the amphitheatre. The rock footing straddles the stock water surface without replacing the surrounding basin or paths.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:71aec47340fc2e94a53a7e90cbc9bed307253142af1f427526baf7fdc46ab8b4"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.87,
+        "metallic": 0.18
+      }
+    },
+    "errorMeters": 0.36,
+    "module": "content/worldgen/source/places/sr/srb/boboli_neptune_fountain/models/sculpture.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.87,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.87,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.065
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.87,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.028
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.64,
+    "focus": {
+      "center": [
+        0,
+        2.7,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "neptune-and-trident-across-water",
+      "position": [
+        4.5,
+        3.3,
+        16.4
+      ],
+      "lookAt": [
+        0,
+        2.67,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "sage-bronze-and-leaning-pose",
+      "position": [
+        3.2,
+        5.36,
+        6.9
+      ],
+      "lookAt": [
+        -0.15,
+        4.9,
+        0.75
+      ],
+      "fov": 32
+    },
+    {
+      "name": "marble-attendants-and-scrolled-shell",
+      "position": [
+        -0.7,
+        1.9,
+        7.8
+      ],
+      "lookAt": [
+        0,
+        1.27,
+        1.12
+      ],
+      "fov": 36
+    },
+    {
+      "name": "rough-rock-and-native-waterline",
+      "position": [
+        13.2,
+        7.7,
+        17.4
+      ],
+      "lookAt": [
+        0.3,
+        2.43,
+        0.1
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The PMTiles fountain point and garden axis locate the sculptural island. Its height, bronze pose, trident, two lower marine figures, small shell and rough island outline are photo-based reconstructions. Fine anatomy, hair and mineral texture are approximate.",
+    "The model does not provide the surrounding basin water, shore, walk, railings, or fountain jets. The surrounding water remains native to PMTiles and its rendered level is a stock Terrarium estimate. Background garden features retain their own scope.",
+    "The coarse stock basin surface has a small outer-bank seam in the elevated contextual shots. The seam is present in the original stock terrain and is independent of the island geometry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2.2691993713378906,
+      -0.5040389895439148,
+      -2.585923433303833
+    ],
+    "max": [
+      2.153262138366699,
+      6.209473609924316,
+      3.1441965103149414
+    ]
+  },
+  "size": [
+    4.42246150970459,
+    6.713512599468231,
+    5.730119943618774
+  ],
+  "mesh": {
+    "triangles": 42560,
+    "vertices": 127146,
+    "materials": 3,
+    "bytes": 5090500,
+    "sha256": "sha256:f4579db0a6debd2a7e0ca3dcca6acf0c26f74694d474c9ed2e9b6bdc9fc8e00d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

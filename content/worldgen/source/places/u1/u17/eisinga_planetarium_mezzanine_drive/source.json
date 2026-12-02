@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eisinga_planetarium_mezzanine_drive",
+  "kind": "static-structure",
+  "title": "Eisinga Planetarium mezzanine drive",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eisinga_planetarium_mezzanine_drive",
+        "output": "assets/places/u1/u17/eisinga_planetarium_mezzanine_drive/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5513797e33053ae830447bf7c16418981d2d406d1a79f50fad12346c3b072aff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eisinga_planetarium_mezzanine_drive",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "qa.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "site-preview.png",
+      "preview.png"
+    ]
+  }
+}

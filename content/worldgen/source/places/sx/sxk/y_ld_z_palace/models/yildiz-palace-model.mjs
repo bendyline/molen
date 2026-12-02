@@ -385,4 +385,3 @@ export const buildDistrict = (out) => build(out, 1);
 export const buildStreet = (out) => build(out, 2);
 export const buildCloseup = (out) => build(out, 3);
 export const buildMaster = buildCloseup;
-

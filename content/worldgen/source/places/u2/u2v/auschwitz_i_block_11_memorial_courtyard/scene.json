@@ -1,0 +1,81 @@
+{
+  "format": "molen/scene@3",
+  "name": "Auschwitz I Block 11 memorial courtyard",
+  "seed": "auschwitz_i_block_11_memorial_courtyard",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -39,
+      40,
+      -12.7
+    ],
+    "lookAt": [
+      0,
+      1.5,
+      -12.7
+    ],
+    "fov": 50
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.auschwitz_i_block_11_memorial_courtyard",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#888888",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              -0.53,
+              0.77,
+              0.61
+            ],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

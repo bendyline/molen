@@ -1,0 +1,273 @@
+{
+  "id": "villa_la_magia_parterre_fountain",
+  "planId": "villa_la_magia_parterre_fountain",
+  "title": "Villa La Magia Parterre Fountain",
+  "assetId": "molen.worldgen.structure.villa_la_magia_parterre_fountain",
+  "category": "landmark",
+  "mapFeatureId": "node/2844094960",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.972151195948022,
+    "latitude": 43.85121552170378
+  },
+  "visualBrief": "A low circular limestone basin in the formal garden, with a weathered flared body, rounded light coping and small central fountain nozzle. The retained mapped water sits just below the stone lip.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/spz/villa_la_magia_parterre_fountain/models/parterre-basin.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/175/maps/",
+    "https://villegiardinimedicei.it/wp-content/uploads/2023/12/ville-medicee-guida_28_5_ita.pdf#page=51",
+    "https://www.comune.quarrata.pt.it/wp-content/uploads/2025/06/CS_Inaugurazione-Villa-La-Magia.pdf#page=5",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/node/2844094960"
+  ],
+  "geographicProposal": {
+    "id": "villa-la-magia-parterre-fountain",
+    "title": "Villa La Magia Parterre Fountain",
+    "asset": "molen.worldgen.structure.villa_la_magia_parterre_fountain",
+    "anchor": [
+      10.972151195948022,
+      43.85121552170378
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 71.50766407227431,
+    "bounds": [
+      10.972075561984488,
+      43.85116025840628,
+      10.972227116889497,
+      43.85127155245248
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Villa La Magia Parterre Fountain",
+        "Fontana centrale del giardino a parterres",
+        "Fontana del parterre di Villa La Magia"
+      ],
+      "maxDistance": 12
+    },
+    "source": "https://www.openstreetmap.org/node/2844094960",
+    "note": "Fit the low stone rim and central nozzle on the circular parterre pool, using the stock mapped water and its surface elevation. Preserve the garden, paths and adjacent buildings.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6b29c95c72039f3b5eefbe30fcb1611c0bf89ce18590b4402fea544b48dfd601"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "body": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "rim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.76
+      }
+    },
+    "errorMeters": 0.16,
+    "module": "content/worldgen/source/places/sp/spz/villa_la_magia_parterre_fountain/models/parterre-basin.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "body": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 0.074
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "body": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 0.039
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "body": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 0.021
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.73,
+    "focus": {
+      "center": [
+        0,
+        0.1,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stone-coping-from-the-garden",
+      "position": [
+        -0.7,
+        2.6,
+        12
+      ],
+      "lookAt": [
+        0,
+        0.05,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rounded-lip-and-water",
+      "position": [
+        -7.5,
+        5.2,
+        8.2
+      ],
+      "lookAt": [
+        0,
+        0.03,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "fountain-nozzle-and-pale-coping",
+      "position": [
+        3.2,
+        3.85,
+        -8.3
+      ],
+      "lookAt": [
+        0,
+        0.03,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "parterre-basin-in-context",
+      "position": [
+        -30,
+        18,
+        24
+      ],
+      "lookAt": [
+        2.1,
+        1.8,
+        -5
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The older garden guide photograph shows rough gray-buff limestone, dark moisture staining and a working central jet. The static render shows the fixed nozzle and retained water surface.",
+    "The water polygon is the geographic fit authority. The aerial image confirms a separate circular pool with the same garden relationships, with a small image-to-map offset. Restore the modeled edge around the mapped water without shifting that feature.",
+    "Stone wear and thickness are photo-scaled. The coarser terrain samples give the rim a noticeably taller downhill face. The separate paths, movable garden furniture and limonaie remain external to this bundle."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.176365852355957,
+      -0.9781492948532104,
+      -4.237366676330566
+    ],
+    "max": [
+      4.151473045349121,
+      0.23000000417232513,
+      4.173150062561035
+    ]
+  },
+  "size": [
+    8.327838897705078,
+    1.2081492990255356,
+    8.410516738891602
+  ],
+  "mesh": {
+    "triangles": 1084,
+    "vertices": 2152,
+    "materials": 3,
+    "bytes": 92976,
+    "sha256": "sha256:bbc8dd17815e0db926d977ba8d03f4eae4a8466e150e98ec8ba825d5b3839314"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -66,7 +66,11 @@ import { createEarthAirports, type EarthAirportIndex, type EarthAirports } from 
 import type { EarthFleetContent } from './fleet';
 import { type EarthLandcoverPatches, readEarthLandcoverPatches } from './landcover-patches';
 import { withModelArchives } from './model-archives';
-import { type EarthRoadAlignments, readEarthRoadAlignments } from './road-alignments';
+import {
+  type EarthRoadAlignmentDocument,
+  type EarthRoadAlignments,
+  readEarthRoadAlignments,
+} from './road-alignments';
 import type { EarthRoadSignContent } from './road-signs';
 import { type EarthSiteGrades, readEarthSiteGrades } from './site-grades';
 import { type EarthWaterFeatures, readEarthWaterFeatures } from './water-features';
@@ -200,7 +204,7 @@ export interface EarthContent {
   landcoverPatches?: EarthLandcoverPatches;
   siteGrades?: EarthSiteGrades;
   /** Source-checked corrections to selected mapped approaches and their landmark origins. */
-  roadAlignments?: EarthRoadAlignments;
+  roadAlignments?: EarthRoadAlignments | EarthRoadAlignmentDocument;
   /** Shared lettering faces loaded from the Earth pack, if available. */
   fonts?: FontLibrary;
   packs: PackSet;

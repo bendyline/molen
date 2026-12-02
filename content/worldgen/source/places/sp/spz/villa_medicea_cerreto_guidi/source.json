@@ -1,0 +1,50 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_medicea_cerreto_guidi",
+  "kind": "static-structure",
+  "title": "Villa Medicea di Cerreto Guidi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_medicea_cerreto_guidi",
+        "output": "assets/places/sp/spz/villa_medicea_cerreto_guidi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c0dfbf2861b97272779c90aa333e00d1270e76f2fc5fa35bfdd8f6f79ffb46d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_medicea_cerreto_guidi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "villa-exterior",
+        "path": "models/villa-exterior.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "review-scope.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

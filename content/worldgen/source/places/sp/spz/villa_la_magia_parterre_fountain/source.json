@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_la_magia_parterre_fountain",
+  "kind": "static-structure",
+  "title": "Villa La Magia Parterre Fountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_la_magia_parterre_fountain",
+        "output": "assets/places/sp/spz/villa_la_magia_parterre_fountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bbc8dd17815e0db926d977ba8d03f4eae4a8466e150e98ec8ba825d5b3839314"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_la_magia_parterre_fountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "parterre-basin",
+        "path": "models/parterre-basin.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png",
+      "QA-REVIEW.md"
+    ]
+  }
+}

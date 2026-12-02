@@ -1,0 +1,342 @@
+{
+  "id": "santa_luzia_governors_house",
+  "planId": "santa_luzia_governors_house",
+  "title": "Governor's House, Fort of Santa Luzia",
+  "assetId": "molen.worldgen.structure.santa_luzia_governors_house",
+  "category": "historic",
+  "mapFeatureId": "way/1151367908",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.158451425,
+    "latitude": 38.8729375
+  },
+  "visualBrief": "A pale golden limewashed square pavilion with a dark parapet, light casements, sculpted scallop-shell niches and a small rooftop lantern on a low stair plinth.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ey/eyf/santa_luzia_governors_house/models/governors-house.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/documents/117377",
+    "https://cm-elvas.pt/descobrir/cultura/museus/museu-militar-forte-de-santa-luzia/",
+    "https://commons.wikimedia.org/wiki/File:Casa_del_gobernador_en_el_fuerte_de_Santa_Luzia_de_Elvas,_Portugal.jpg",
+    "https://andarilho.pt/2024/06/28/o-sangue-que-faz-de-argila-e-outras-curiosidades-do-forte-de-santa-luzia-em-elvas/",
+    "https://www.openstreetmap.org/way/1151367908"
+  ],
+  "geographicProposal": {
+    "id": "santa-luzia-governors-house",
+    "title": "Governor's House, Fort of Santa Luzia",
+    "asset": "molen.worldgen.structure.santa_luzia_governors_house",
+    "anchor": [
+      -7.158451425,
+      38.8729375
+    ],
+    "heading": 0.1903718503031803,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 314.79,
+    "bounds": [
+      -7.158555688548456,
+      38.87285437582514,
+      -7.158349344806545,
+      38.87302944497307
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Governor's House, Fort of Santa Luzia",
+        "Casa do Governador",
+        "Casa do Governador do Forte de Santa Luzia",
+        "Governor House of Fort of Santa Luzia"
+      ],
+      "maxDistance": 13
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.822787,
+          -3.967649
+        ],
+        [
+          -3.825043,
+          3.967647
+        ],
+        [
+          3.827042,
+          3.968468
+        ],
+        [
+          3.820789,
+          -3.96847
+        ],
+        [
+          -2.78068,
+          -3.970891
+        ]
+      ],
+      "minimumCoverage": 0.91,
+      "basis": "Whole-building replacement for the exact small Casa do Governador outline. This mask lies wholly inside the older fort placement protected courtyard and excludes all neighboring buildings."
+    },
+    "source": "https://www.openstreetmap.org/way/1151367908",
+    "note": "Place only the independent decorated pavilion and its immediate doorstep inside the separately installed Fort of Santa Luzia. Retain the standing ramparts, both mapped passage profiles, neighbor buildings and every public route.",
+    "reviewSurface": "ground",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6df449edb5e9aa9b8cb085d2733f25c1dd9c82608c598ae3fc92d80c85a5f075"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "wood": {
+        "slot": "window",
+        "graph": "wood_plain",
+        "roughness": 0.8
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.37
+      }
+    },
+    "errorMeters": 0.65,
+    "module": "content/worldgen/source/places/ey/eyf/santa_luzia_governors_house/models/governors-house.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.37
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.37
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.37
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-entry-and-carved-shell",
+      "position": [
+        8,
+        3.4,
+        -17
+      ],
+      "lookAt": [
+        0,
+        3.45,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "south-west-casements-and-lantern",
+      "position": [
+        -15,
+        7.2,
+        17
+      ],
+      "lookAt": [
+        0,
+        3.58,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-lantern-and-stone-parapet",
+      "position": [
+        10.5,
+        13.5,
+        14
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "courtyard-and-fort-context",
+      "position": [
+        -32,
+        20,
+        -43
+      ],
+      "lookAt": [
+        0,
+        4.5,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "The owned exterior follows the exact rectangular mapped building. Its small immediate plinth and steps are based on daylight photographs.",
+    "The local grade uses stock courtyard terrain. The larger raised central redoubt, separate buildings, historical flags or interior circulation remain independent. Window and lantern dimensions are visual estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.523900032043457,
+      -0.27000001072883606,
+      -6.2380499839782715
+    ],
+    "max": [
+      4.543900012969971,
+      8.380000114440918,
+      4.6080498695373535
+    ]
+  },
+  "size": [
+    9.067800045013428,
+    8.650000125169754,
+    10.846099853515625
+  ],
+  "mesh": {
+    "triangles": 4620,
+    "vertices": 11528,
+    "materials": 5,
+    "bytes": 473764,
+    "sha256": "sha256:04396dbbd209fbd62fd254979a1fb74e131ec44cd8d035ff6b12628949ecae10"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

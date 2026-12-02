@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brancusi_endless_column",
+  "kind": "static-structure",
+  "title": "Endless Column of Târgu Jiu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brancusi_endless_column",
+        "output": "assets/places/u8/u80/brancusi_endless_column/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a3139c14e55907b71be554f73c3f2c76de72f2d9e8ddb09a1a4f07bd382a4890"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brancusi_endless_column",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "QA-REVIEW.md",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

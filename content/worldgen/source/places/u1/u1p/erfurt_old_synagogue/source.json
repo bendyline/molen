@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.erfurt_old_synagogue",
+  "kind": "static-structure",
+  "title": "Old Synagogue, Erfurt",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.erfurt_old_synagogue",
+        "output": "assets/places/u1/u1p/erfurt_old_synagogue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cdca677f58090c4bfe75221a13f5dfd753dbec10f853b011ba24e7403809cb67"
+      }
+    ],
+    "generators": [
+      {
+        "id": "erfurt_old_synagogue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

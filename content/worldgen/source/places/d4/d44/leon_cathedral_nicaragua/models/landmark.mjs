@@ -1,4 +1,8 @@
 import {
+  beam,
+  sphere,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
   fan,
   fbox,
   lathe,
@@ -9,10 +13,6 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import {
-  beam,
-  sphere,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {

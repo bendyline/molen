@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.van_nelle_factory_dispatch_hall",
+  "kind": "static-structure",
+  "title": "Van Nelle Factory Dispatch Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.van_nelle_factory_dispatch_hall",
+        "output": "assets/places/u1/u15/van_nelle_factory_dispatch_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3d2481201d21fee291935a1d6706fdc29a2ba54d3550477013349f0865bff588"
+      }
+    ],
+    "generators": [
+      {
+        "id": "van_nelle_factory_dispatch_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

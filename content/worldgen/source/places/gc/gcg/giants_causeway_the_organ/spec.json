@@ -1,0 +1,243 @@
+{
+  "id": "giants_causeway_the_organ",
+  "planId": "giants_causeway_the_organ",
+  "title": "The Organ at Giant’s Causeway",
+  "assetId": "molen.worldgen.structure.giants_causeway_the_organ",
+  "category": "natural-feature",
+  "mapFeatureId": "node/6660648939",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -6.503815054893494,
+    "latitude": 55.24142358471297
+  },
+  "visualBrief": "The Giant’s Organ on the east side of Port Noffer. Tall jointed basalt columns and light lichen stand above the coastal footpath, below a darker broken entablature and green slopes.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcg/giants_causeway_the_organ/models/organ-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/369/",
+    "https://whc.unesco.org/en/list/369/maps/",
+    "https://www.openstreetmap.org/node/6660648939",
+    "https://www.nationaltrust.org.uk/visit/northern-ireland/giants-causeway/giants-causeway-red-trail",
+    "https://whc.unesco.org/document/153286#page=1",
+    "https://www.geograph.org.uk/photo/817070",
+    "https://www.geograph.org.uk/photo/24215",
+    "https://www.tripadvisor.com/Attraction_Review-g186470-d8627206-Reviews-Causeway_Coast_Tours-Belfast_Northern_Ireland.html"
+  ],
+  "geographicProposal": {
+    "id": "giants-causeway-the-organ",
+    "title": "The Organ at Giant’s Causeway",
+    "asset": "molen.worldgen.structure.giants_causeway_the_organ",
+    "anchor": [
+      -6.503815054893494,
+      55.24142358471297
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 40,
+    "bounds": [
+      -6.503978135777095,
+      55.24121248327594,
+      -6.503511740206602,
+      55.24163917766993
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "The Organ at Giant’s Causeway",
+        "The Organ",
+        "The Giant’s Organ",
+        "Organ Pipes, Port Noffer"
+      ],
+      "maxDistance": 14
+    },
+    "source": "https://www.openstreetmap.org/node/6660648939",
+    "note": "The Organ’s mapped point, nearby bare rock and native cliff align with the exposed west-facing group. Narrow authoring limits preserve the lower visitor footway, upper clifftop trail and sea surface.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:04064a04b3b716fc2315e9b0dddc242653255a7d771a3557f4de4409ef69db35"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "basalt": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.44,
+    "module": "content/worldgen/source/places/gc/gcg/giants_causeway_the_organ/models/organ-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "basalt": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "basalt": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "basalt": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.04,
+    "cameraYaw": -1.62,
+    "focus": {
+      "center": [
+        -4,
+        7,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "pipes-above-the-green-coastal-bench",
+      "position": [
+        -51,
+        1,
+        8
+      ],
+      "lookAt": [
+        -5,
+        6,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "walkway-side-and-vertical-joints",
+      "position": [
+        -21,
+        2,
+        19
+      ],
+      "lookAt": [
+        -5,
+        5.8,
+        -1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "charcoal-basalt-and-pale-lichen",
+      "position": [
+        -17,
+        4.3,
+        -2
+      ],
+      "lookAt": [
+        -7,
+        6.3,
+        1.8
+      ],
+      "fov": 55
+    },
+    {
+      "name": "upper-entablature-and-cliff-transition",
+      "position": [
+        -21,
+        29,
+        -37
+      ],
+      "lookAt": [
+        -2,
+        10,
+        1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "registered-face-and-two-independent-paths",
+      "position": [
+        -64,
+        57,
+        36
+      ],
+      "lookAt": [
+        1,
+        14,
+        0
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "The modeled outcrop represents the independently mapped Organ face. Regional basalt cliffs, the Grand Causeway, Chimney Tops, the sea, and the lower and upper mapped footpaths retain their own representation.",
+    "The published organ-pipe height and original PMTiles named point locate the narrow exposed rock face. Individual columns, the underlying joints and the thin link into the adjoining stock cliff are reconstructed from ordinary photos and coarse terrain. The exact split between deposits is approximate.",
+    "Cool gray and charcoal basalt with conspicuous dusty pale lichen dominates ordinary daylight. Ochre-gray joints and muted green traces interrupt the face. The rock rises only within a bounded patch, with no ground, road, building or water cutouts."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.167993545532227,
+      -3.4194347858428955,
+      -21
+    ],
+    "max": [
+      14.399999618530273,
+      27.710660934448242,
+      20.799999237060547
+    ]
+  },
+  "size": [
+    22.5679931640625,
+    31.130095720291138,
+    41.79999923706055
+  ],
+  "mesh": {
+    "triangles": 25000,
+    "vertices": 51924,
+    "materials": 1,
+    "bytes": 2170816,
+    "sha256": "sha256:9915ffc248903b23d7dd2916856519bd7e7ceab0c09efdbef3285255cd29d014"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

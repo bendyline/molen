@@ -1,0 +1,266 @@
+{
+  "id": "epidaurus_great_altar",
+  "planId": "epidaurus_great_altar",
+  "title": "Great Altar of Epidaurus",
+  "assetId": "molen.worldgen.structure.epidaurus_great_altar",
+  "category": "ruins",
+  "mapFeatureId": "way/150017961",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.07462841272354,
+    "latitude": 37.598492246434205
+  },
+  "visualBrief": "Extant low courses and fragments of the Great Altar of Epidaurus, with irregular surviving beds, gaps and pale weathered limestone blocks seated on the native grade.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_great_altar/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.openstreetmap.org/way/150017961",
+    "https://commons.wikimedia.org/wiki/File:Altar_of_Asclepius_in_Epidauros,_091114.jpg",
+    "https://commons.wikimedia.org/wiki/File:Altar_of_Asclepius_in_Epidaurus,_202458.jpg"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-great-altar",
+    "title": "Great Altar of Epidaurus",
+    "asset": "molen.worldgen.structure.epidaurus_great_altar",
+    "anchor": [
+      23.07462841272354,
+      37.598492246434205
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 325.2937469482216,
+    "bounds": [
+      23.074546924023164,
+      37.598438034067456,
+      23.074709375976838,
+      37.598548365938335
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Great Altar of Epidaurus",
+        "Μέγας Βωμός",
+        "Great Altar of Asklepios",
+        "Great Altar of Asclepius"
+      ],
+      "maxDistance": 11
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.18722734339341,
+          -2.889138232880542
+        ],
+        [
+          -4.172938073075327,
+          4.034933616353227
+        ],
+        [
+          5.14088340106182,
+          2.665704433240389
+        ],
+        [
+          4.126594130743737,
+          -4.2472366055221595
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The exact native altar polygon matches the single archived shell 35184522106793. Keep the independently mapped Temple of Asklepios, adjacent sanctuaries, paths and ground."
+    },
+    "source": "https://www.openstreetmap.org/way/150017961",
+    "note": "The interleaved blocks and low masonry follow the OSM altar envelope and the exact Protomaps owner. Individual courses sit to the sampled Terrarium grade. Existing ground and neighboring buildings stay in the base map.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f5be91f0165dc864252e575495889cc45665705bd6c4413663552241e0fc482e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "exposed": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "bedding": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.32,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_great_altar/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "exposed": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "bedding": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "exposed": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "bedding": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.065
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "exposed": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "bedding": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.023
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 325.2937469482216,
+    "scale": 0.33,
+    "focus": {
+      "center": [
+        0,
+        0.18,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "open-footprint-and-courses",
+      "position": [
+        10,
+        11,
+        13
+      ],
+      "lookAt": [
+        0,
+        0.1,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "weathered-broken-blocks",
+      "position": [
+        -6,
+        2.65,
+        7
+      ],
+      "lookAt": [
+        -0.2,
+        0.22,
+        0.15
+      ],
+      "fov": 56
+    },
+    {
+      "name": "eastern-return-and-recesses",
+      "position": [
+        8,
+        2.5,
+        -4
+      ],
+      "lookAt": [
+        0,
+        0.3,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "native-foundation-overhead",
+      "position": [
+        0,
+        18,
+        3
+      ],
+      "lookAt": [
+        0,
+        0.1,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "Small fragment dimensions and positions are estimated from ordinary daylight photographs. Broad geometry follows the four mapped corners.",
+    "The model preserves open soil between the courses. Small grass tufts, the modern visitor sign and ropes remain outside the modeled masonry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.314464092254639,
+      -0.37667423486709595,
+      -3.688720226287842
+    ],
+    "max": [
+      4.184623718261719,
+      0.8056764602661133,
+      3.508665084838867
+    ]
+  },
+  "size": [
+    8.499087810516357,
+    1.1823506951332092,
+    7.197385311126709
+  ],
+  "mesh": {
+    "triangles": 1872,
+    "vertices": 3408,
+    "materials": 2,
+    "bytes": 147180,
+    "sha256": "sha256:091d2dd7bbee40728bbc8debaae4ed3f67e2c0808f1a8920252c3f124c4ef0a7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

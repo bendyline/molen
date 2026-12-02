@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_medicea_la_magia",
+  "kind": "static-structure",
+  "title": "Villa Medicea La Magia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_medicea_la_magia",
+        "output": "assets/places/sp/spz/villa_medicea_la_magia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad6d411ce48f01fccfadacdc1a79c87667aad3431dafee887e31fc6adf44a2f0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_medicea_la_magia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "magia-exterior",
+        "path": "models/magia-exterior.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

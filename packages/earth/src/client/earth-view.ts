@@ -228,7 +228,7 @@ import { createEarthTilePreloader } from './preload';
 import { createRegionalGroundColor } from './regional-ground';
 import { createEarthRoadAlignments } from './road-alignments';
 import { createEarthRoadSigns } from './road-signs';
-import { createEarthSiteGrading } from './site-grades';
+import { createEarthSiteGradingStages } from './site-grades';
 import { createSnowPace } from './snow';
 import { EarthVehicles } from './vehicles';
 import {
@@ -1571,6 +1571,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (worldgen !== undefined) parts.push(() => worldgen.dispose());
         let layers: TerrainPyramidTileLayer[] = [];
         let roadGrading: TerrainRoadGrading | undefined;
+        const siteGrading = createEarthSiteGradingStages(
+          content?.siteGrades,
+          pkg,
+          options.viewingDate,
+        );
         let provideTunnelHeights!: (source: TerrainPyramidHeightSource) => void;
         const tunnelHeightsReady = new Promise<TerrainPyramidHeightSource>((resolve) => {
           provideTunnelHeights = resolve;
@@ -1620,6 +1625,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 heights: {
                   load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
                 },
+                ...(siteGrading.correctReferenceGround !== undefined
+                  ? { correctReferenceGround: siteGrading.correctReferenceGround }
+                  : {}),
+                ...(roadAlignments?.tunnelPortalAt
+                  ? { portalAt: roadAlignments.tunnelPortalAt }
+                  : {}),
               },
               ...(options.roadGrading !== false
                 ? {
@@ -1628,6 +1639,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                         load: async (address, signal) =>
                           (await tunnelHeightsReady).load(address, signal),
                       },
+                      ...(siteGrading.correctReferenceGround !== undefined
+                        ? { correctReferenceGround: siteGrading.correctReferenceGround }
+                        : {}),
                       ...(typeof options.roadGrading === 'object' &&
                       options.roadGrading.earthworks !== undefined
                         ? { earthworks: options.roadGrading.earthworks }
@@ -1698,22 +1712,27 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 return {
                   visible: true,
                   renderer: withEarthAirports(
-                    withMapOverrides(
-                      withEarthShorelineRoadMask(
-                        observeSemanticTiles(
+                    withEarthLandcoverPatches(
+                      withMapOverrides(
+                        withEarthShorelineRoadMask(
                           observeSemanticTiles(
-                            ambientTiles !== undefined
-                              ? observeSemanticTiles(inner, ambientTiles)
-                              : inner,
-                            audioTerrain.observer,
+                            observeSemanticTiles(
+                              ambientTiles !== undefined
+                                ? observeSemanticTiles(inner, ambientTiles)
+                                : inner,
+                              audioTerrain.observer,
+                            ),
+                            locator.observer,
                           ),
-                          locator.observer,
+                          waterFeatures,
+                          pkg,
                         ),
-                        waterFeatures,
-                        pkg,
+                        overrideSet,
+                        { metersPerUnit },
                       ),
-                      overrideSet,
-                      { metersPerUnit },
+                      worldgen !== undefined ? landcoverPatches : undefined,
+                      metersPerUnit,
+                      'features',
                     ),
                     content?.airports,
                   ),
@@ -1763,7 +1782,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const groundGrading = composeEarthGroundGrading(
           roadGrading,
           content?.airports ? createAirportTerrainGrading(content.airports) : undefined,
-          createEarthSiteGrading(content?.siteGrades, pkg, options.viewingDate),
+          siteGrading.afterRoads,
+          siteGrading.beforeRoads,
         );
         if (roadGrading !== undefined) {
           const grading = roadGrading;

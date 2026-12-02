@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.targu_jiu_alley_of_chairs",
+  "kind": "static-structure",
+  "title": "Alley of Chairs, Târgu Jiu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.targu_jiu_alley_of_chairs",
+        "output": "assets/places/u8/u80/targu_jiu_alley_of_chairs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd8058fa560771a76aee984227c26badf57d7e6e277f8e059287304699bf9481"
+      }
+    ],
+    "generators": [
+      {
+        "id": "targu_jiu_alley_of_chairs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chairs",
+        "path": "models/chairs.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "site-preview.png",
+      "preview.png"
+    ]
+  }
+}

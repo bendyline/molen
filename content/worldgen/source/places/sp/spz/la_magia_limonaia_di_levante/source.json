@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_magia_limonaia_di_levante",
+  "kind": "static-structure",
+  "title": "Villa La Magia Limonaia di Levante",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_magia_limonaia_di_levante",
+        "output": "assets/places/sp/spz/la_magia_limonaia_di_levante/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4434a5fa7b722b66a05c76db5bbf9c7cc7094acd6f35870b72b93c14a67d343e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_magia_limonaia_di_levante",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

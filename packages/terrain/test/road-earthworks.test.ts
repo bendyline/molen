@@ -46,6 +46,37 @@ describe('road earthworks', () => {
   const hillside = (x: number, z: number): number =>
     z * 0.2 + 1.2 * Math.sin(x / 9) * Math.cos(z / 11);
 
+  it('cuts an over-high bench to a bounded absolute rail grade without adding fill', () => {
+    const ground = (x: number): number => 20 + 0.14 * x;
+    const line: TerrainSemanticPoint[] = [
+      [0.2, 0.5],
+      [0.8, 0.5],
+    ];
+    const feature = road(line, {
+      class: 'rail',
+      subclass: 'narrow_gauge',
+      bridgeApproachProfile: [
+        { point: line[0] as TerrainSemanticPoint, elevation: 50.32, flatness: 1 },
+        { point: line[1] as TerrainSemanticPoint, elevation: 50.32, flatness: 1 },
+      ],
+    });
+    const raw = field(ground);
+    const inferred = surface(
+      gradeRoadEarthworks(raw, roadEarthworkLines([feature], [0, 0], SIZE), ground),
+    );
+    const cut = surface(
+      gradeRoadEarthworks(
+        raw,
+        roadEarthworkLines([{ ...feature, cutGroundToGrade: true }], [0, 0], SIZE),
+        ground,
+      ),
+    );
+    expect(cut(100, 200)).toBeCloseTo(inferred(100, 200), 5);
+    expect(cut(275, 200)).toBeCloseTo(50, 3);
+    expect(inferred(275, 200)).toBeGreaterThan(58);
+    expect(cut(275, 310)).toBeCloseTo(inferred(275, 310), 5);
+  });
+
   it('levels a road across a hillside and leaves the hill beyond it alone', () => {
     const lines = roadEarthworkLines(
       [

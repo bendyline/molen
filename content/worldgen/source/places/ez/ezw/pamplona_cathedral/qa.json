@@ -114,7 +114,67 @@
         "hash": "sha256:6c2d379e5d608d34fd9bb05c48910636074a185e0c241d6bbb86c30936b4fe40"
       }
     ],
-    "notes": "The near model resolves seven shared graphs for coursed limestone, cut limestone, granite, tile, bronze, patterned glass and cloister ground."
+    "notes": "The near model resolves seven shared graphs for coursed limestone, cut limestone, granite, tile, bronze, patterned glass and cloister ground.",
+    "colorReview": {
+      "status": "passed",
+      "walls": "Pale warm buff limestone with lighter carved stone.",
+      "roof": "Cool gray and gray-olive weathered tiles on the nave and cloister, muted brown tiles on some adjoining ranges.",
+      "accents": "Dark ironwork and timber, shaded openings and a green cloister court.",
+      "comparisons": [
+        "The corrected placed view separates the cool nave and cloister roofs from pale stone and the warmer adjoining ranges. The original placed capture had nearly the same warm tone across roofs and walls.",
+        "The same-camera authored and Neutral previews match byte for byte. Under neutral daylight the corrected roof groups still separate. The roof tint correction is present in all four detail levels."
+      ],
+      "reviewedOn": "2026-12-02",
+      "inputHash": "sha256:9f8ba8af97a72a1ee4707fd1bd79bf5513b6868bf1935a16e8351f96f4a1d8b6",
+      "references": [
+        "https://www.catedraldepamplona.com/wp-content/uploads/FACHADAPORTADA.webp",
+        "https://www.catedraldepamplona.com/wp-content/uploads/CLAUSTROTXIKIOK.jpg",
+        "https://orain.eus/content/dam/edukiak/irudiak/2015/11/05/helidron_original_imagen.jpg",
+        "https://catedralespeninsulares.jimdofree.com/navarra/catedral-de-pamplona/"
+      ],
+      "inspectedFrames": [
+        {
+          "path": "site-preview.png",
+          "hash": "sha256:b4aecb12b08f77023c03b9189a674cd47fd4ad513d4eaee3d7db05017d1ef5ba"
+        },
+        {
+          "path": "shots/shared/native-pamplona-cathedral.png",
+          "hash": "sha256:6c2d379e5d608d34fd9bb05c48910636074a185e0c241d6bbb86c30936b4fe40"
+        }
+      ],
+      "portableComparison": {
+        "command": "node packages/worldgen/scripts/capture-structure-models.mjs --color-review --ids=pamplona_cathedral",
+        "sceneHash": "sha256:d61db929c0c2a7f834d5440afdf7c51d198ae762ff67a43c8da6b76690dd9571",
+        "camera": {
+          "mode": "fixed",
+          "position": [
+            91,
+            109,
+            129
+          ],
+          "lookAt": [
+            -13,
+            13,
+            2
+          ],
+          "fov": 54
+        },
+        "frames": [
+          {
+            "file": "01-authored-preview.png",
+            "hash": "sha256:9fc6a44dc2f3f4a6d5967342f8dbc122f2a9d215a42e237930bde37bc59e2674"
+          },
+          {
+            "file": "02-neutral-tone-mapping.png",
+            "hash": "sha256:9fc6a44dc2f3f4a6d5967342f8dbc122f2a9d215a42e237930bde37bc59e2674"
+          },
+          {
+            "file": "03-neutral-daylight.png",
+            "hash": "sha256:1a128f6d538ad04640cba1255d6791758b734bfdf114d7d8dd0b71a28b5cfd19"
+          }
+        ]
+      }
+    }
   },
   "geographicReview": {
     "status": "passed",

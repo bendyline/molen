@@ -282,6 +282,7 @@ export {
   type TerrainTileLoadState,
   type TerrainTileRetryOptions,
 } from './tile-retry';
+export type { TerrainTunnelPortal, TerrainTunnelPortalResolver } from './tunnel-portal';
 export {
   createTerrainTunnelObject,
   sampleTerrainTunnel,
@@ -372,6 +373,7 @@ export {
   createTerrainRoadGrading,
   type TerrainRoadGrading,
   type TerrainRoadGradingOptions,
+  type TerrainRoadGroundCorrection,
   withTerrainRoadGrading,
 } from './road-grading';
 export {

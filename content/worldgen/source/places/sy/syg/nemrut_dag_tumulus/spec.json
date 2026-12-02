@@ -1,0 +1,273 @@
+{
+  "id": "nemrut_dag_tumulus",
+  "planId": "nemrut_dag_tumulus",
+  "title": "Nemrut Dağ Tumulus",
+  "assetId": "molen.worldgen.structure.nemrut_dag_tumulus",
+  "category": "monument",
+  "mapFeatureId": "node/75969654",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 38.74083995819092,
+    "latitude": 37.98076472634551
+  },
+  "visualBrief": "The round-crested funerary mound of Antiochos I, with the pale, fine-textured loose limestone surface standing above the independently placed East and West Terrace sculptures.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sy/syg/nemrut_dag_tumulus/models/tumulus-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/448/",
+    "https://whc.unesco.org/en/list/448/maps/",
+    "https://services6.arcgis.com/eMd5K6XXEvJETxfQ/arcgis/rest/services/prd_whc_sites_dossiers_elements_v2_view/FeatureServer/1/query?where=property_id%3D448&outSR=4326&outFields=*&f=geojson",
+    "https://www.openstreetmap.org/node/75969654",
+    "https://nemrut.org.tr/en/about-nemrut/",
+    "https://commons.wikimedia.org/wiki/File:West_terrace_of_Mount_Nemrut_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:NemrutTumulusundAufstieg.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nemrut_Mountain_Peak.JPG"
+  ],
+  "geographicProposal": {
+    "id": "nemrut-dag-tumulus",
+    "title": "Nemrut Dağ Tumulus",
+    "asset": "molen.worldgen.structure.nemrut_dag_tumulus",
+    "anchor": [
+      38.74083995819092,
+      37.98076472634551
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2155.7508799081625,
+    "bounds": [
+      38.739996595291764,
+      37.9799569065589,
+      38.74164881273166,
+      37.98136659348512
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Nemrut Dağ Tumulus",
+        "Mount Nemrut Tumulus",
+        "The Mount Nemrut Tumulus",
+        "Nemrut Dağı tümülüsü"
+      ],
+      "maxDistance": 18
+    },
+    "source": "https://www.openstreetmap.org/node/75969654",
+    "note": "The bounded mound is anchored to the mapped summit and follows the aerially traced stone toe. Active perimeter paths, the East and West sculptures, the Stepped Altar and the original map features remain independent. Fine historic traces climbing the slope retain their vector identity.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9e5671c2a46ef764e719a5e5ac110f2af1621b7bfd4f9a25b5206e63e9f99fb9"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "chips": {
+        "slot": "roof",
+        "graph": "gravel",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "limestone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.85,
+    "module": "content/worldgen/source/places/sy/syg/nemrut_dag_tumulus/models/tumulus-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "chips": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "limestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.52
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "chips": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "limestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.28
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "chips": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "limestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.12
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        21,
+        4
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rounded-mound-and-west-colossi",
+      "position": [
+        -135,
+        11,
+        107
+      ],
+      "lookAt": [
+        -14,
+        19,
+        9
+      ],
+      "fov": 59
+    },
+    {
+      "name": "east-colossi-and-summit-profile",
+      "position": [
+        128,
+        20,
+        -71
+      ],
+      "lookAt": [
+        18,
+        20,
+        -2
+      ],
+      "fov": 58
+    },
+    {
+      "name": "small-limestone-scree-and-worn-rills",
+      "position": [
+        -64,
+        11,
+        -58
+      ],
+      "lookAt": [
+        -39,
+        28,
+        -29
+      ],
+      "fov": 51
+    },
+    {
+      "name": "south-approach-scree-above-the-stock-ridge",
+      "position": [
+        41,
+        18,
+        181
+      ],
+      "lookAt": [
+        2,
+        24,
+        -5
+      ],
+      "fov": 55
+    },
+    {
+      "name": "summit-and-independent-terraces",
+      "position": [
+        14,
+        181,
+        46
+      ],
+      "lookAt": [
+        3,
+        6,
+        7
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "The modeled monument covers the standing loose-stone mound. Both sculpture terraces, the Stepped Altar, their courts, and the surrounding stock landscape retain independent ownership. No subsurface tomb or excavated void is interpreted.",
+    "The reconstructed crest rises approximately 50 m above the mean of the installed East and West Terrace reference elevations. Its 141 × 153 m ground envelope follows the registered overhead shape and guards the edge of the installed contexts. This native relief is not a survey of individual slope or foundation levels.",
+    "The standard height model understates the local peak. Authored scree rises above it and merges below its surface at the bounded toe. The geographic model uses the standard archived viewer datum. Other host terrain can differ.",
+    "Mapped road geometries and active perimeter footway rendering are retained. Historical or worn summit trace segments from the original generic path record may be occluded by the corrected steep mound, as the old vectors use the original coarse ground grade. The mound is not a new climbable public footway.",
+    "Color follows ordinary daylight: a warm gray-buff field, paler dry chips, and restrained cooler shadow/rill variation. Raking sun produces stronger warmth and dark bands than the underlying material. The fine stone grain uses the shared gravel graph, with independent irregular fragments using the shared porous-limestone graph at nearer tiers."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -72,
+      -11.050379753112793,
+      -65
+    ],
+    "max": [
+      68.97209930419922,
+      50.04912185668945,
+      87.92669677734375
+    ]
+  },
+  "size": [
+    140.97209930419922,
+    61.099501609802246,
+    152.92669677734375
+  ],
+  "mesh": {
+    "triangles": 39120,
+    "vertices": 117360,
+    "materials": 2,
+    "bytes": 4696384,
+    "sha256": "sha256:8dd60298cfefa535bb94a1c238c47074fa74305a7924132d7385fde4a66cadc8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

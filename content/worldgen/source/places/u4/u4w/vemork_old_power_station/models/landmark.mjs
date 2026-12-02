@@ -226,7 +226,9 @@ function squaredRow(
     [
       [x0, x - r],
       [x + r, x1],
-    ].forEach(([p, q]) => panel(out, slot, F, p, q, y0, y1, 0, wall));
+    ].forEach(([p, q]) => {
+      panel(out, slot, F, p, q, y0, y1, 0, wall);
+    });
     panel(
       out,
       i === doorAt ? 'wood' : 'glass',

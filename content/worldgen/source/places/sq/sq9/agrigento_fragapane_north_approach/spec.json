@@ -1,0 +1,241 @@
+{
+  "id": "agrigento_fragapane_north_approach",
+  "planId": "agrigento_fragapane_north_approach",
+  "title": "Grotta Fragapane north approach, Agrigento",
+  "assetId": "molen.worldgen.structure.agrigento_fragapane_north_approach",
+  "category": "ruins",
+  "mapFeatureId": "node/4065506182",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.589666783809662,
+    "latitude": 37.29016018356389
+  },
+  "visualBrief": "The surviving rock margins along the open-air northern approach (dromos) to Grotta Fragapane, south of the modern short footpath and north of Via Sacra. This is part of the early Christian necropolis at Agrigento.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_fragapane_north_approach/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/831/",
+    "https://www2.regione.sicilia.it/beniculturali/dirbenicult/musei/cartedelleareearcheologiche/ValleDeiTempliAgrigento.pdf#page=23",
+    "https://artsandculture.google.com/story/gAVhzyTRia5jJQ?hl=it",
+    "https://iris.unipa.it/retrieve/e3ad8916-87fc-da0e-e053-3705fe0a2b96/agrigento.pdf#page=7",
+    "https://www.openstreetmap.org/node/4065506182",
+    "https://www.theworldofsicily.com/luoghi-di-interesse/agrigento/necropoli-paleocristiana-della-valle-dei-templi/",
+    "https://www.google.com/maps/@37.29018,13.58966,113m/data=!3m1!1e3"
+  ],
+  "geographicProposal": {
+    "id": "agrigento-fragapane-north-approach",
+    "title": "Grotta Fragapane north approach, Agrigento",
+    "asset": "molen.worldgen.structure.agrigento_fragapane_north_approach",
+    "anchor": [
+      13.589666783809662,
+      37.29016018356389
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 86.88591003417969,
+    "bounds": [
+      13.589622743416461,
+      37.29008993704643,
+      13.5897175297254,
+      37.29023363091795
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Grotta Fragapane north approach, Agrigento",
+        "Grotta Fragapane",
+        "Necropoli Paleocristiana"
+      ],
+      "maxDistance": 9
+    },
+    "source": "https://www.openstreetmap.org/node/4065506182",
+    "note": "Only the visible north dromos rock margins are additive on the stock contour. Preserve the neighboring ancient cuttings, the Via Sacra, footpaths and wider ridge.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1c719a5b6eaf4cde79a612bffd3a4fb829eea87e30d9bf1842a065d14d283efa"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "worn": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.98,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.26,
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_fragapane_north_approach/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "worn": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.123
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "worn": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.055
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "worn": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.1,
+    "focus": {
+      "center": [
+        0.2,
+        0.1,
+        -0.1
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "dromos-looking-south",
+      "position": [
+        -0.55,
+        2.28,
+        -8.5
+      ],
+      "lookAt": [
+        0.22,
+        -0.18,
+        0.7
+      ],
+      "fov": 56
+    },
+    {
+      "name": "wear-and-cut-faces",
+      "position": [
+        1.12,
+        1.95,
+        5.85
+      ],
+      "lookAt": [
+        0.12,
+        -0.08,
+        -1.35
+      ],
+      "fov": 52
+    },
+    {
+      "name": "north-approach-plan-and-via-sacra",
+      "position": [
+        4.5,
+        24.5,
+        2.8
+      ],
+      "lookAt": [
+        0.4,
+        -0.1,
+        0.8
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The scope follows two observable rock margins around the open route in the aboveground sub divo field. The eastern margin is 11.8 m and the western margin is 5.7 m along north–south projection. Current overhead calibrates their approximate position and visible daylight pictures guide the rock shape and color.",
+    "Surface relief is estimated within 0.08–0.44 m above the stock contour. Individual graves, the shadow-obscured south threshold, the southern cliff entrances and the subterranean passages remain pending.",
+    "The historic open route is visible through the authored margins. Stock Via Sacra, adjacent footpaths, rock cuttings and wider grade are preserved."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1.9003620147705078,
+      -0.41919219493865967,
+      -6.17617654800415
+    ],
+    "max": [
+      2.494225025177002,
+      0.42498353123664856,
+      5.701086044311523
+    ]
+  },
+  "size": [
+    4.39458703994751,
+    0.8441757261753082,
+    11.877262592315674
+  ],
+  "mesh": {
+    "triangles": 576,
+    "vertices": 1728,
+    "materials": 2,
+    "bytes": 71160,
+    "sha256": "sha256:904541fdd987c9abcfb394363d67941e2fc56bf9be8f0644d5fd98396d9a556b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.little_picket_rock",
+  "kind": "static-structure",
+  "title": "Little Picket Rock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.little_picket_rock",
+        "output": "assets/places/gc/gcj/little_picket_rock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df4cf3bea74b979e41f5820a91f34565fe1f456d9a66a8f5126e0d22a359fa7d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "little_picket_rock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "little-picket-sandstone",
+        "path": "models/little-picket-sandstone.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "stack-controls.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

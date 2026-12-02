@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.van_nelle_factory_curved_office",
+  "kind": "static-structure",
+  "title": "Van Nelle Factory curved administration building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.van_nelle_factory_curved_office",
+        "output": "assets/places/u1/u15/van_nelle_factory_curved_office/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5d78c920c3bef389753863b5298ebcd059f2edb1e43f6ee216e96f502c56b116"
+      }
+    ],
+    "generators": [
+      {
+        "id": "van_nelle_factory_curved_office",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

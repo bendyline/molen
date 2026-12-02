@@ -323,11 +323,15 @@ function stepRun(out, info, level) {
 }
 
 function build(out, level) {
-  segments.forEach((wall, i) => ruinWall(out, wall, level, i));
+  segments.forEach((wall, i) => {
+    ruinWall(out, wall, level, i);
+  });
   bases.forEach((item, i) => {
     if (level > 0 || item.h > 0.4) base(out, item, level, i);
   });
-  steps.forEach((item) => stepRun(out, item, level));
+  steps.forEach((item) => {
+    stepRun(out, item, level);
+  });
 }
 
 export const buildSkyline = (out) => build(out, 0);

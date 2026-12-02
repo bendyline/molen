@@ -43,7 +43,10 @@ interface Request {
    * cloning a decoded town tile whole cost the main thread 5-10 ms. */
   packet?: TerrainSemanticTilePacket;
   tile?: TerrainSemanticTile;
-  context: Omit<TerrainPyramidTileLayerContext, 'heightfield' | 'signal' | 'admission'>;
+  context: Omit<
+    TerrainPyramidTileLayerContext,
+    'heightfield' | 'signal' | 'admission' | 'priority' | 'sampleSourceHeight'
+  >;
   ground: {
     samples: Float32Array;
     cols: number;
@@ -260,6 +263,7 @@ export function createTerrainSurfaceWorkerBridge(
         signal: _signal,
         admission: _admission,
         priority: _priority,
+        sampleSourceHeight: _sampleSourceHeight,
         ...context
       } = job.context;
       const { fonts, routeShields, ...options } = job.options;

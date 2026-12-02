@@ -1,6 +1,10 @@
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
-import { quad4, rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import {
+  quad4,
+  rgb,
+  tri,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import controls from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {
@@ -196,7 +200,9 @@ function drops(out, path, lod) {
         );
         if (lod >= 2) {
           const mid = (left + right) / 2;
-          tri(out, 'foam',
+          tri(
+            out,
+            'foam',
             mouth(left, reach * 0.51, 0.17),
             mouth(mid, reach, 0.16),
             mouth(right, reach * 0.35, 0.17),

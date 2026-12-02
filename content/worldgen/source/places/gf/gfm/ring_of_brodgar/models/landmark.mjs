@@ -181,7 +181,9 @@ function stone(out, row, index, detail) {
 
 function assemble(out, level) {
   earthworks(out, level);
-  stones.forEach((row, index) => stone(out, row, index, level));
+  stones.forEach((row, index) => {
+    stone(out, row, index, level);
+  });
 }
 
 export const buildSkyline = (out) => assemble(out, 0);

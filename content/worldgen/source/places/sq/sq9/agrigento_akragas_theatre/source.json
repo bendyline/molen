@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_akragas_theatre",
+  "kind": "static-structure",
+  "title": "Ancient Theatre of Akragas, exposed excavations",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_akragas_theatre",
+        "output": "assets/places/sq/sq9/agrigento_akragas_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45e5a01b4394c1583b96fa527404c63881f6b2e2de752b5cc7f551b6dac8b9c4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_akragas_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "excavations",
+        "path": "models/excavations.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md",
+      "site-preview.png",
+      "preview.png"
+    ]
+  }
+}

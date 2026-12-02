@@ -1,4 +1,7 @@
-import { buildWestBankTemple, surfaces } from '../../../../../structure-catalog/west-bank-temple-geometry.mjs';
+import {
+  buildWestBankTemple,
+  surfaces,
+} from '../../../../../structure-catalog/west-bank-temple-geometry.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 
 export { surfaces };

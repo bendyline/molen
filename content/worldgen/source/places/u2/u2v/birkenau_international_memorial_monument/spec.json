@@ -1,0 +1,299 @@
+{
+  "id": "birkenau_international_memorial_monument",
+  "planId": "birkenau_international_memorial_monument",
+  "title": "Birkenau International Memorial monument",
+  "assetId": "molen.worldgen.structure.birkenau_international_memorial_monument",
+  "category": "landmark",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.168980717658997,
+    "latitude": 50.034755636916714
+  },
+  "visualBrief": "Preserved Birkenau International Memorial: two-panel stone pylon, curved central sculpture and unequal uprights, long low abstract stone frieze, shallow terraces and dark tablet row west of the preserved railway terminus.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2v/birkenau_international_memorial_monument/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Memorial_Birkenau_2018_3.jpg",
+    "https://www.auschwitz.org/en/gallery/memorial/international-monument/"
+  ],
+  "geographicProposal": {
+    "id": "birkenau-international-memorial-monument",
+    "title": "Birkenau International Memorial monument",
+    "asset": "molen.worldgen.structure.birkenau_international_memorial_monument",
+    "anchor": [
+      19.168980717658997,
+      50.034755636916714
+    ],
+    "heading": 1.5513687195519177,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 237.63696289058498,
+    "bounds": [
+      19.1687966231489,
+      50.03421430326491,
+      19.169192777726323,
+      50.03529661544933
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "source": "https://build.protomaps.com/20261130.pmtiles",
+    "note": "Exact memorial POI and plaza frame; photograph-derived medium-fi sculpture footprint. Preserve native paths, rail terminus, independent ruins, terrain and water.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ad9378d22dab3c567cea4e90fada1a7db3d136c74febe816c60d9f0d09efb8c8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 1
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone",
+        "roughness": 1
+      },
+      "edge": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      },
+      "tablet": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.65
+      },
+      "cap": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.72
+      }
+    },
+    "errorMeters": 0.3,
+    "module": "content/worldgen/source/places/u2/u2v/birkenau_international_memorial_monument/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 1
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "tablet": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.65
+          },
+          "cap": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 1
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "tablet": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.65
+          },
+          "cap": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 1
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "tablet": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.65
+          },
+          "cap": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4,
+        -3
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        0,
+        3,
+        32
+      ],
+      "lookAt": [
+        0,
+        5,
+        -4
+      ],
+      "fov": 55
+    },
+    {
+      "name": "central-sculpture",
+      "position": [
+        8,
+        3,
+        10
+      ],
+      "lookAt": [
+        0,
+        4,
+        -2
+      ],
+      "fov": 55
+    },
+    {
+      "name": "tablets",
+      "position": [
+        -30,
+        3,
+        12
+      ],
+      "lookAt": [
+        0,
+        4,
+        -3
+      ],
+      "fov": 55
+    },
+    {
+      "name": "whole-monument",
+      "position": [
+        90,
+        68,
+        105
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The memorial point and surrounding plaza are exact archived map features. The sculpture itself is a medium-fi proportional reconstruction from ordinary daylight photographs: its 10.4 m pylon height, low frieze dimensions and individual abstract pieces are estimates, not surveyed dimensions. The plaza polygon is not used as the sculpture footprint.",
+    "The low terraces follow the cached stock terrain. Their finish lies at DEM +0.395 m before 0.15/0.30 m steps, above the existing semantic area (+0.38 m). Mapped pedestrian crossings remain open with a 2.4 m centerline clearance plus geometry radius; the rail terminus remains east of the sculpture. Those route gaps are conservative map-preservation decisions, not claimed as a measured monument plan.",
+    "The preserved exterior includes the two-panel pylon, curved central composition, asymmetric low stone groups, terraces and dark tablets. Small inscription relief is represented by line bands without fabricated readable wording. Temporary wreaths, flags, interiors, independent watchtowers and nearby crematorium ruins are not reconstructed by this asset."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -60,
+      -0.8618125319480896,
+      -12
+    ],
+    "max": [
+      60,
+      11.269669532775879,
+      10
+    ]
+  },
+  "size": [
+    120,
+    12.131482064723969,
+    22
+  ],
+  "mesh": {
+    "triangles": 6610,
+    "vertices": 14824,
+    "materials": 4,
+    "bytes": 615852,
+    "sha256": "sha256:df6765cfe5b4def66e0ff77939977ef6aca5e2738dddff756967354e85878fbf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -324,7 +324,9 @@ function statue(out, record, index, level) {
 
 function build(out, level) {
   stage(out, level);
-  moai.forEach((m, i) => statue(out, m, i, level));
+  moai.forEach((m, i) => {
+    statue(out, m, i, level);
+  });
   cobbles(out, level);
 }
 

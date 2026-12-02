@@ -136,7 +136,9 @@ function archRecess(
     [left, a, base, top],
     [b, right, base, top],
     [a, b, base, lo],
-  ].forEach(([a, b, y0, y1]) => panel(out, 'ashlar', f, a, b, y0, y1, 0, paint));
+  ].forEach(([a, b, y0, y1]) => {
+    panel(out, 'ashlar', f, a, b, y0, y1, 0, paint);
+  });
   for (let i = 0; i < profile.length - 1; i++)
     faceAbove(profile[i], profile[i + 1], 0, 'ashlar', paint);
   const outline = [[a, lo], [b, lo], ...profile.toReversed()];

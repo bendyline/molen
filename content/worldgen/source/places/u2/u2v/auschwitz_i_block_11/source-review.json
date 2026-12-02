@@ -1,0 +1,97 @@
+{
+  "status": "reviewed-medium-fi-exterior",
+  "model": "auschwitz_i_block_11",
+  "sourceHash": "sha256:104e6360f775151081e74dae51e6e892637bb1b0ce11e74f8d68fcee5c00b990",
+  "runtimeHash": "sha256:85faf5d21e2f5bacfe40ac6297453638fd83108727638f4cf076714f6cbd9e0e",
+  "levels": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:a886654c1660b2b0213f8fc181830558ea10e61524d98eed5546be373030baea",
+      "bytes": 30332,
+      "gzipBytes": 5019,
+      "triangles": 298,
+      "cpuBytes": 23100,
+      "gpuBytes": 23100,
+      "errorMeters": 0.3,
+      "drawCalls": 6
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:4b60e42ada92405fd943027c7db45e361bc5494917d6890ab39adfcf3a1b9adb",
+      "bytes": 96896,
+      "gzipBytes": 15479,
+      "triangles": 1164,
+      "cpuBytes": 89604,
+      "gpuBytes": 89604,
+      "errorMeters": 0.16,
+      "drawCalls": 6
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:4384b7e75f23c5844b343fd58199cad8692745466a9908c20cb57b1a60800c02",
+      "bytes": 332500,
+      "gzipBytes": 47353,
+      "triangles": 4216,
+      "cpuBytes": 325176,
+      "gpuBytes": 325176,
+      "errorMeters": 0.07,
+      "drawCalls": 6
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:c34fddaff222fc04b58f1fdbdc3528b5f72d5dd9497e9c4059758725f0fcd810",
+      "bytes": 500992,
+      "gzipBytes": 65674,
+      "triangles": 6376,
+      "cpuBytes": 493656,
+      "gpuBytes": 493656,
+      "errorMeters": 0.03,
+      "drawCalls": 6
+    }
+  ],
+  "scope": "Preserved Auschwitz I Block 11 memorial exterior, with its elongated brick mass, hipped roof and chimney row, short-end entrance and steps, small high upper openings, barred lower windows and concrete basement covers.",
+  "geographicReview": {
+    "status": "passed",
+    "placement": "content/earth/source/placements/u2/u2v/auschwitz-i-block-11.json",
+    "placementHash": "sha256:10907d3920cec8617edd016b4496fd82b62c0f13b3213aa7cf903289bdab8bd8",
+    "compiledPlacementHash": "sha256:1f9927107b0bad7e4448c9a6c92d348bd5789713fc6756b07c45fbb9d01cf275",
+    "notes": "The named PMTiles feature 35184402034401 supplies the exact footprint, signed long axis and 12 m tagged height. The northwest short-end entrance agrees with the photo and independently mapped access path; the courtyard is northeast (-Z). Stock Terrarium varies approximately 0.385 m across the footprint. Six foundation contacts pass without changing terrain. The live semantic renderer retires exactly one owned block only after model load, retains 22 independent building records, preserves every road vertex, and leaves 275 nearby through-route probes clear. The source entrance branches lead to the photo-observed exterior steps; no interior or physics navigation is claimed. A failed-load phase restores all 23 procedural shells. All model geometry disposes on unload while the ground remains."
+  },
+  "daylight": {
+    "observationFile": "reference-observations.json",
+    "notes": "Compared the two unmodified Paweł Sawicki / Auschwitz-Birkenau State Museum daylight photographs with all twelve native views and three portable views. Corrected an initially too-orange brick tint to subdued rose-brown (#a59690), and shifted the roof to dark gray-brown (#655e60). Shared brick and tile remain distinct; the photograph’s bright courtyard side and shaded entrance were treated as lighting differences, not different wall paint. Gray concrete (#96968b), brown frames (#746955), dark gray-green iron, muted glazing and the small pale 11 numeral plaque retain their contrast at street/district/skyline scales and afternoon lighting. Fine weathering and mottled individual brick colors are simplified in medium-fi. Portable fallback retains the same tint hierarchy without the shared graph microtexture.",
+    "inspectedFrames": [
+      "shots/review/stock.png",
+      "shots/review/context.png",
+      "shots/review/map.png",
+      "shots/review/front.png",
+      "shots/review/court.png",
+      "shots/review/reverse.png",
+      "shots/review/steps.png",
+      "shots/review/skyline.png",
+      "shots/review/district.png",
+      "shots/review/street.png",
+      "shots/review/closeup.png",
+      "shots/review/afternoon.png",
+      "shots/review/portable-front.png",
+      "shots/review/portable-oblique.png",
+      "shots/review/portable-reverse.png"
+    ]
+  },
+  "preview": {
+    "path": "preview.png",
+    "hash": "sha256:fddd973f0a7dc64782fa46f74bf94a386ab3a4a6f8415513043de019644cf32a",
+    "origin": "sha256:d16f408380f5a7b59a7762c3316607c642f82c1b6d2ff4fff4df6febbe9da651",
+    "resizedWidth": 1024
+  },
+  "limits": [
+    "The exact archived standing building footprint and tagged 12 m height control the scale. Eave height, individual window and chimney dimensions, roof pitch and exterior details are medium-fi estimates from the Museum’s two daylight photographs.",
+    "The model depicts the preserved memorial exterior. Neighboring Block 10, the courtyard walls and memorial, surrounding blocks and visitor routes remain separate mapped features. It does not reconstruct camp activity or interiors.",
+    "The small mapped southwest projection is represented as a low service access. The reverse elevation repeats the visible exterior vocabulary where the two photographs do not show it; it is not claimed as a measured elevation.",
+    "The source uses an approximately 0.45 m buried footing to follow the unchanged stock Terrarium slope; no terrain, water or road deformation is introduced."
+  ]
+}

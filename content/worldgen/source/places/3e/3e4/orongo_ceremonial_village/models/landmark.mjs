@@ -180,7 +180,9 @@ function enclosure(out, house, level) {
 }
 
 function build(out, level) {
-  houses.forEach((h) => enclosure(out, h, level));
+  houses.forEach((h) => {
+    enclosure(out, h, level);
+  });
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

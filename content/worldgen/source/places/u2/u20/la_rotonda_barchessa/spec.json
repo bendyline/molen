@@ -1,0 +1,409 @@
+{
+  "id": "la_rotonda_barchessa",
+  "planId": "la_rotonda_barchessa",
+  "title": "La Rotonda Barchessa",
+  "assetId": "molen.worldgen.structure.la_rotonda_barchessa",
+  "category": "palaces",
+  "mapFeatureId": "way/114818963",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.5592762,
+    "latitude": 45.53200885
+  },
+  "visualBrief": "Scamozzi’s standing barchessa along the avenue at La Rotonda, with a warm terracotta courtyard loggia, a row of open limestone arches and visible wooden beams, an ochre and gray rear approach wall, and a long weathered tile roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u20/la_rotonda_barchessa/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/114818963",
+    "https://www.vicenzavillepalladio.it/ville-monumenti/villa-la-rotonda/",
+    "https://www.villalarotonda.it/visita/",
+    "https://www.google.com/maps/@45.53200885,11.5592762,84m/data=!3m1!1e3",
+    "https://whc.unesco.org/document/101226",
+    "https://www.villalarotonda.it/almerico/"
+  ],
+  "geographicProposal": {
+    "id": "la-rotonda-barchessa",
+    "title": "La Rotonda Barchessa",
+    "asset": "molen.worldgen.structure.la_rotonda_barchessa",
+    "anchor": [
+      11.5592762,
+      45.53200885
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 47.252371169502666,
+    "bounds": [
+      11.558857697502548,
+      45.53175101345566,
+      11.559663816135979,
+      45.532247035948885
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "La Rotonda Barchessa",
+        "Barchessa della Rotonda",
+        "Barchessa della Villa Almerico Capra",
+        "Scamozzi service wing",
+        "La Rotonda service range"
+      ],
+      "maxDistance": 18
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -29.81046168080803,
+          -17.207020681392496
+        ],
+        [
+          -13.914303025802568,
+          -23.481820152463033
+        ],
+        [
+          26.8718935232246,
+          15.42193656103127
+        ],
+        [
+          16.62305439039213,
+          25.46161570918845
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Exact OSM way/114818963 and PMTiles archive building/35184486907795 ring. Neither the separate villa nor the courtyard and avenue routes is this owner."
+    },
+    "source": "https://www.openstreetmap.org/way/114818963",
+    "note": "Replace only the generic barchessa shell. Retain the reviewed main villa and existing route treatment, source footways in the open arcade and along the approach, and all independent structures and terrain.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:8bfa72a0cf93b7c66d5d9626558302bd030c67a677a66d9c984269a5b269a4fe"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "opening": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.8,
+    "module": "content/worldgen/source/places/u2/u20/la_rotonda_barchessa/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "opening": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "opening": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.135
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "opening": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.046
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.56,
+    "focus": {
+      "center": [
+        0,
+        3.4,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "daylit-open-arcade-and-terracotta-roof",
+      "position": [
+        -2.7600291220145863,
+        11,
+        45.3693976072598
+      ],
+      "lookAt": [
+        0.13878197749461574,
+        3.3,
+        4.240370215290486
+      ],
+      "fov": 52
+    },
+    {
+      "name": "lower-loggia-stone-arches-and-wood",
+      "position": [
+        16.629993689186055,
+        1.65,
+        21.741511214670247
+      ],
+      "lookAt": [
+        -2.961570715218767,
+        2.65,
+        4.624835013139236
+      ],
+      "fov": 60
+    },
+    {
+      "name": "pale-approach-wall-and-statuary",
+      "position": [
+        25.67352458756728,
+        5,
+        6.234591827183117
+      ],
+      "lookAt": [
+        -0.4605442220806326,
+        3.76,
+        -9.74822542925163
+      ],
+      "fov": 58
+    },
+    {
+      "name": "roof-and-both-mapped-end-walls",
+      "position": [
+        -12.520742893568396,
+        57,
+        -58.31149970111518
+      ],
+      "lookAt": [
+        1.459717397595034,
+        3,
+        1.3671960792652902
+      ],
+      "fov": 48
+    },
+    {
+      "name": "range-and-villa-on-the-rising-axis",
+      "position": [
+        -28.839587794225274,
+        42,
+        48.34540490945517
+      ],
+      "lookAt": [
+        31.245142070798614,
+        4,
+        25.154345488913254
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The main standing barchessa range is modeled independently from the installed villa, the mapped courtyard and visitor routes, and the chapel across Via della Rotonda.",
+    "The published World Heritage map boundary touches or crosses the whole mapped building at its northwest end. The municipality and estate operator identify it with La Rotonda. Scope here is the entire standing range as associated estate fabric.",
+    "Ordinary daylight photographs inform the stone reveals, two-color plaster, exposed wood and dark tiles. Exact statuary poses, upper eave details, individual weathering and unobserved enclosed interiors are simplified.",
+    "The arched porch follows the stock Terrarium hillside in a near-horizontal sequence of short graded runs. Individual ramp and paving grades are stock-elevation approximations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -30.232248306274414,
+      -2.5,
+      -24.04529571533203
+    ],
+    "max": [
+      27.46527862548828,
+      9.001137733459473,
+      25.894357681274414
+    ]
+  },
+  "size": [
+    57.697526931762695,
+    11.501137733459473,
+    49.939653396606445
+  ],
+  "mesh": {
+    "triangles": 7320,
+    "vertices": 14972,
+    "materials": 6,
+    "bytes": 630676,
+    "sha256": "sha256:3035c860b7a0fc7a7c48c2b2ea6bacc21cba6bb8e0b05b217909ceae9e399869"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

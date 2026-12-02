@@ -1,0 +1,253 @@
+{
+  "id": "epidaurus_maleatas_north_stoa",
+  "planId": "epidaurus_maleatas_north_stoa",
+  "title": "North Stoa of Apollo Maleatas",
+  "assetId": "molen.worldgen.structure.epidaurus_maleatas_north_stoa",
+  "category": "ruins",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.085771341463417,
+    "latitude": 37.599548750000004
+  },
+  "visualBrief": "The extant north stoa with a long weathered retaining wall, projecting stone piers, end returns and broken low footings facing the open precinct.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_maleatas_north_stoa/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.openstreetmap.org/node/8530314851",
+    "https://www.argolisculture.gr/en/list-of-monuments/sanctuary-of-apollo-maleatas-epidavros/",
+    "https://gis.ktimanet.gr/wms/wmsopen/index.html",
+    "https://commons.wikimedia.org/wiki/File:Plan_of_Sanctuary_of_Apollo_Maleatas.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Apollo_Maleatas_2.JPG",
+    "https://gis.ktimanet.gr/wms/wmsopen/wmsserver.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=KTBASEMAP&STYLES=&SRS=EPSG:4326&BBOX=23.08472,37.59848,23.08705,37.60004&WIDTH=1230&HEIGHT=1040&FORMAT=image/jpeg"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-maleatas-north-stoa",
+    "title": "North Stoa of Apollo Maleatas",
+    "asset": "molen.worldgen.structure.epidaurus_maleatas_north_stoa",
+    "anchor": [
+      23.085771341463417,
+      37.599548750000004
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 412.276896888422,
+    "bounds": [
+      23.085487250530434,
+      37.59947303422557,
+      23.086055432396396,
+      37.599624465819254
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "North Stoa of Apollo Maleatas",
+        "North retaining wall and stoa",
+        "Apollo Maleatas North Stoa"
+      ],
+      "maxDistance": 8
+    },
+    "source": "https://gis.ktimanet.gr/wms/wmsopen/wmsserver.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=KTBASEMAP&STYLES=&SRS=EPSG:4326&BBOX=23.08472,37.59848,23.08705,37.60004&WIDTH=1230&HEIGHT=1040&FORMAT=image/jpeg",
+    "note": "The PMTiles archaeological point identifies the wider sanctuary. The visible stoa is independently centered on the northern retaining line in the public aerial photograph. The four mapped shelters and both PMTiles routes remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7fee98853f9f039d94502809e89c7fcb69b956ae36adfe0e3f7785b42337d406"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "exposed": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.55,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_maleatas_north_stoa/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.028
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 412.276896888422,
+    "scale": 0.95,
+    "focus": {
+      "center": [
+        0,
+        0.32,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stoa-over-open-hillside",
+      "position": [
+        -36,
+        20,
+        -27
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "ashlar-projections-and-backing",
+      "position": [
+        -8,
+        2.7,
+        -15
+      ],
+      "lookAt": [
+        5,
+        1.5,
+        -3.2
+      ],
+      "fov": 56
+    },
+    {
+      "name": "south-colonnade-footings",
+      "position": [
+        14,
+        9,
+        14
+      ],
+      "lookAt": [
+        1,
+        0.35,
+        0.6
+      ],
+      "fov": 55
+    },
+    {
+      "name": "footprint-from-above",
+      "position": [
+        -0.25,
+        42,
+        6
+      ],
+      "lookAt": [
+        0,
+        0.3,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The 45 metre extent and alignment use the visible aerial outline. Course heights, pier spacing and missing block positions are visual estimates.",
+    "The standard terrain samples show a hillside grade along the surviving ruin. The wall and open footings follow this stock grade. Adjoining ancient precinct remains and protective shelters have separate scopes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -22.414302825927734,
+      -5.293436050415039,
+      -5.959205150604248
+    ],
+    "max": [
+      22.572763442993164,
+      4.91952657699585,
+      5.662193298339844
+    ]
+  },
+  "size": [
+    44.9870662689209,
+    10.212962627410889,
+    11.621398448944092
+  ],
+  "mesh": {
+    "triangles": 11136,
+    "vertices": 20240,
+    "materials": 2,
+    "bytes": 864312,
+    "sha256": "sha256:b5d571f98b1a2e80ab312fce438bfcf5192e90c1297b0cc7f349789b0d798230"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

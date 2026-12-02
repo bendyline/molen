@@ -1,0 +1,43 @@
+{
+  "format": "molen/scene@3",
+  "name": "Auschwitz II–Birkenau memorial gatehouse",
+  "seed": "birkenau_memorial_gatehouse",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": { "mode": "fixed", "position": [0.3, 4.1, -67], "lookAt": [0, 6.8, 0], "fov": 44 },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.birkenau_memorial_gatehouse",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#e8f1f9", "ground": "#abb1b4", "intensity": 2.2 },
+          "sun": {
+            "direction": [-0.52, 0.75, -0.39],
+            "color": "#ffffff",
+            "intensity": 3.45,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.05,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

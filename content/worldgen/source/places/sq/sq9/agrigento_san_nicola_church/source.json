@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_san_nicola_church",
+  "kind": "static-structure",
+  "title": "Church of San Nicola, Agrigento",
+  "files": {
+    "definitions": [
+      "scene.json",
+      "spec.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_san_nicola_church",
+        "output": "assets/places/sq/sq9/agrigento_san_nicola_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5f5ebb358c5641ce4fd0c02ed60834733e9df00acc6b8f0a13edc781fe39d18"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_san_nicola_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-nicola",
+        "path": "models/san-nicola.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "neighbor-scopes.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

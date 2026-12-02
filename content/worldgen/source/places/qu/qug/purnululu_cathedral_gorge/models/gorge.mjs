@@ -1,7 +1,7 @@
-import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
-import fit from '../gorge-fit.json' with { type: 'json' };
+import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import survey from '../gorge-controls.json' with { type: 'json' };
+import fit from '../gorge-fit.json' with { type: 'json' };
 
 export const surfaces = {
   rock: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.97 },

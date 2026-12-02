@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.targu_jiu_gate_bench_south",
+  "kind": "static-structure",
+  "title": "Gate of the Kiss south stone bench, Târgu Jiu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.targu_jiu_gate_bench_south",
+        "output": "assets/places/u8/u80/targu_jiu_gate_bench_south/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:888c71df04b2aec36df696f2f6c9a9fa31767c52562a83f596ad038a949abe68"
+      }
+    ],
+    "generators": [
+      {
+        "id": "targu_jiu_gate_bench_south",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "source-review.json",
+      "qa.json",
+      "placement-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "preview.png"
+    ]
+  }
+}

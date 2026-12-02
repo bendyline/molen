@@ -1,10 +1,10 @@
-import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import {
   facade,
   quad4,
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {
@@ -139,7 +139,9 @@ function slab(out, stela, index, level) {
   }
 }
 function draw(out, level) {
-  site.stones.forEach((s, i) => slab(out, s, i, level));
+  site.stones.forEach((s, i) => {
+    slab(out, s, i, level);
+  });
 }
 export const buildSkyline = (out) => draw(out, 0);
 export const buildDistrict = (out) => draw(out, 1);

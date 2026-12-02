@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_house_of_the_gazelle",
+  "kind": "static-structure",
+  "title": "House of the Gazelle, Agrigento Insula I",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_house_of_the_gazelle",
+        "output": "assets/places/sq/sq9/agrigento_house_of_the_gazelle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a2ff1080f38f688641a3fcc3e6941da6d29aa6f9185633bcfa1956c008a4b67"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_house_of_the_gazelle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "gazelle",
+        "path": "models/house-of-the-gazelle.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "neighbor-scopes.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

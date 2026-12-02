@@ -1,0 +1,277 @@
+{
+  "id": "agrigento_temple_of_concordia",
+  "planId": "agrigento_temple_of_concordia",
+  "title": "Temple of Concordia, Agrigento",
+  "assetId": "molen.worldgen.structure.agrigento_temple_of_concordia",
+  "category": "temples",
+  "mapFeatureId": "way/255793167",
+  "wikidataId": "Q3983202",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.592072375,
+    "latitude": 37.28965595
+  },
+  "visualBrief": "The standing roofless Doric temple at Agrigento, with six-column fronts, thirteen-column flank rows, stepped podium, surviving pediments, fluted shafts and later arched cella openings.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_temple_of_concordia/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/831/",
+    "https://www2.regione.sicilia.it/beniculturali/dirbenicult/musei/cartedelleareearcheologiche/ValleDeiTempliAgrigento.pdf#page=21",
+    "https://www.openstreetmap.org/way/255793167",
+    "https://www.exploringbuildinghistory.co.uk/greek-temples-the-18th-c-grand-tour-learning-about-the-doric-order/",
+    "https://www.didatticarte.it/Blog/?p=7992",
+    "https://www.freepik.com/premium-video/aerial-top-down-shot-famous-greek-temple-concordia-agrigento-sicily-island-italy_936388"
+  ],
+  "geographicProposal": {
+    "id": "agrigento-temple-of-concordia",
+    "title": "Temple of Concordia, Agrigento",
+    "asset": "molen.worldgen.structure.agrigento_temple_of_concordia",
+    "anchor": [
+      13.592072375,
+      37.28965595
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 96.8489,
+    "bounds": [
+      13.591807617404033,
+      37.289548334430584,
+      13.592337082575577,
+      37.289763565659236
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q3983202",
+      "names": [
+        "Temple of Concordia, Agrigento",
+        "Tempio della Concordia",
+        "Temple of Concordia"
+      ],
+      "maxDistance": 18
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -21.44796,
+          -9.69037
+        ],
+        [
+          21.31954,
+          -9.9798
+        ],
+        [
+          21.44353,
+          9.69036
+        ],
+        [
+          -21.31511,
+          9.97979
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the aligned PMTiles temple and its own overlapping archived building parts."
+    },
+    "source": "https://www.openstreetmap.org/way/255793167",
+    "note": "Orient the roofless model along the mapped temple, with the east front facing 89.61 degrees. Separate neighboring geometries and Via Sacra remain active. The graded foundation returns below the stock terrain.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e2bd70774961154c623a8506d97930b7d7395862e182eb53579b1cae937f33f0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "weathered": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.18,
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_temple_of_concordia/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.55
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.065
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.95,
+    "focus": {
+      "center": [
+        0,
+        4.6,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "six-column-east-front",
+      "position": [
+        36,
+        9,
+        21
+      ],
+      "lookAt": [
+        0,
+        4.6,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "open-roof-and-peristyle",
+      "position": [
+        -28,
+        35,
+        -37
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "west-pediment-and-shell-limestone",
+      "position": [
+        -34,
+        5,
+        9
+      ],
+      "lookAt": [
+        -8,
+        5.1,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "cella-and-christian-period-arches",
+      "position": [
+        -2,
+        8,
+        22
+      ],
+      "lookAt": [
+        4,
+        4.4,
+        -0.1
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The park plan dimensions set the stylobate and cella. Erosion, channel widths, stone courses and the damaged ends of interior walls are visual approximations.",
+    "The stock Terrarium supplies the local grade. Bench-fit models do not describe surveyed historic pavement levels."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -21.387752532958984,
+      -2.0399999618530273,
+      -9.926405906677246
+    ],
+    "max": [
+      21.387752532958984,
+      12.329999923706055,
+      9.926405906677246
+    ]
+  },
+  "size": [
+    42.77550506591797,
+    14.369999885559082,
+    19.852811813354492
+  ],
+  "mesh": {
+    "triangles": 56472,
+    "vertices": 112948,
+    "materials": 2,
+    "bytes": 4745848,
+    "sha256": "sha256:5422b0c344ab94d7f62a40455d677ea997285cca14e3015f9421098f42e4cc48"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

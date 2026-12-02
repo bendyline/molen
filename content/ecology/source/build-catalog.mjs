@@ -271,6 +271,12 @@ const plants = [
   plant('fruit_tree', 'Cultivated fruit tree form', 'broadleaf', 'round', 4.5, 4.5, '#7d9853', {
     crownBase: 0.3,
   }),
+  plant('citrus', 'Evergreen citrus orchard tree', 'broadleaf', 'round', 3.7, 4, '#557746', {
+    bark: '#70634f',
+    crownBase: 0.24,
+    stemRadius: 0.14,
+    taxa: ['citrus'],
+  }),
   plant('spruce', 'Boreal spruce form', 'conifer', 'columnar', 17, 5, '#426b56'),
   plant('fir', 'Mountain fir form', 'conifer', 'columnar', 20, 6, '#1f393a'),
   plant('pine', 'Temperate pine form', 'conifer', 'round', 18, 7, '#69844e', { crownBase: 0.32 }),

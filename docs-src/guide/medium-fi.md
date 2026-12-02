@@ -737,20 +737,35 @@ record the completed result once. Revisit it when a defect or relevant change wa
 2. **Budget.** Record triangles, materials and draw calls per level, and check them against the
    tables above. A level far over target usually means the master repeats a framed part per
    cell or per floor; find the helper that emits most of the triangles before tuning anything.
-3. **Palette and material accuracy.** Every large surface falls inside its band. For a real
-   structure, compare the roof, walls and recognizable accents with the daylight reference
-   photos from the build. Check material, hue and relative lightness between surfaces. A nearly
-   uniform earth or stone palette can be accurate. Preserve the contrast the photos show, such
-   as weathered roof tiles over pale stone or painted wood against mud brick. Hex palettes are
-   sRGB, and colors moved into a GLB are converted to linear.
-   Check the placed view with shared materials and make sure those distinctions still read at
-   skyline and district distances as surface detail drops away. If a thumbnail looks muddy or
-   washed out, keep the model and camera fixed and try neutral tone mapping and neutral daylight
-   as separate changes. If the mismatch persists, compare the portable and shared-material
-   renders under the same lighting to check the authored colors and shared-material tinting.
-   Record the observed colors and any correction in the existing model review. For previously
-   approved assets, reuse the original photos and do a targeted color pass where a visible
-   mismatch warrants it.
+3. **Palette and material accuracy.** Check large surfaces against their palette bands. For a
+   real structure, compare walls, roofs and recognizable accents with the daylight photos
+   already used for the build. Judge hue, relative lightness and warmth within the same photo to
+   account for lighting and camera white balance. A subdued stone or earth palette passes when
+   it preserves the contrasts the photos show, such as weathered roof tiles over pale stone or
+   dark wood against mud brick. For a ruin, match the surviving surfaces, including any visible
+   plaster, pigment or restoration stone. Use evidence for the period depicted in a historical
+   reconstruction. Judge the landmark separately from neighboring buildings, terrain and haze.
+   Hex palettes are sRGB, and GLB vertex colors are linear.
+
+   Use the placed Earth view with shared materials. Check that the dominant surfaces keep their
+   color relationships at district and skyline distance. Inspect small details such as painted
+   shutters, glazed tiles and surviving pigment in a street or detail view where they resolve.
+   If a large surface changes color between levels, compare its material binding and tint with
+   the master. In the existing QA notes, record the dominant colors, distinctive accents and any
+   correction or uncertain surface. Point to the reference photo and rendered view that support
+   the decision. In a structured `qa.json`, put this finding in `sharedSurfaceReview.colorReview`
+   with its own `status` (`passed` or `pending`). Record the finish, the views that support the
+   judgment and the source of any remaining mismatch. For a mostly single-color structure,
+   identify the material and the smaller contrasts that remain visible. If references show
+   different restoration finishes, record which one the model represents.
+
+   For previously approved models, skim the existing gallery previews and open a focused color
+   review when a visible mismatch calls for one. Keep the model and camera fixed and compare the
+   authored preview, Neutral tone mapping, then neutral daylight. If the surface faces away
+   from the sun, make one more capture with the sun on the camera side. If the mismatch persists,
+   compare portable and shared-material views under the same light. Record whether the fix
+   belongs to the preview setup, the authored palette, or a shared material or detail level.
+   A color finding on an existing model can reuse the current geographic and geometry evidence.
 4. **Context.** View the model in an Earth scene beside procedural buildings at three distances
    (street, block, skyline), and at noon and late afternoon. It should look like it belongs.
    Neither the brightest nor the dullest thing in the frame, unless it is meant to be.

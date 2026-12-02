@@ -5,6 +5,7 @@ import { joinTerrainLines, sampleTerrainLine, terrainLinePath } from './line-pat
 import { TerrainSurfaceMeshBuilder } from './linear-features';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { type TerrainPyramidTileAddress, terrainPyramidTileKey } from './pyramid-types';
+import type { TerrainRoadGroundCorrection } from './road-grading';
 import type { TerrainSemanticTileRenderer, TerrainSemanticTileSource } from './semantic-client';
 import { clipTerrainSemanticLine } from './semantic-overzoom';
 import {
@@ -17,16 +18,30 @@ import {
 import { knownTerrainRootOffset, terrainRootOffset } from './tagged-objects';
 import { clipTerrainSurfacePolygon } from './terrain-drape';
 import { transportKind, transportSurfaceLift, transportWidth } from './transport-features';
+import { fitTerrainTunnelPortal, type TerrainTunnelPortalResolver } from './tunnel-portal';
 
 export interface TerrainTunnelClearance {
   floor: number;
   ceiling: number;
 }
-interface TunnelSegment extends TerrainTunnelClearance {
+interface TunnelSection {
+  width: number;
+  spring: number;
+  rise: number;
+}
+interface TunnelSegment {
   a: TerrainSemanticPoint;
   b: TerrainSemanticPoint;
+  floor: number;
   endFloor: number;
-  width: number;
+  section: TunnelSection;
+  endSection?: TunnelSection;
+}
+
+function headroomAt(section: TunnelSection, distance: number): number {
+  if (section.rise === 0) return section.spring;
+  const offset = (2 * distance) / section.width;
+  return section.spring + section.rise * Math.sqrt(Math.max(0, 1 - offset * offset));
 }
 const segments = new WeakMap<THREE.Object3D, TunnelSegment[]>();
 const tileSizes = new WeakMap<THREE.Object3D, number>();
@@ -160,8 +175,13 @@ export function sampleTerrainTunnel(
       if (t < 0 || t > 1) continue;
       const distance = Math.hypot(local.x - s.a[0] - dx * t, local.z - s.a[1] - dz * t);
       const floor = s.floor + (s.endFloor - s.floor) * t;
-      const ceiling = floor + s.ceiling - s.floor;
-      if (distance > s.width / 2 || local.y < floor - 1 || local.y > ceiling) continue;
+      const { section, endSection } = s;
+      const width = endSection ? Math.min(section.width, endSection.width) : section.width;
+      if (distance > width / 2 || local.y < floor - 1) continue;
+      const headroom = headroomAt(section, distance);
+      const ceiling =
+        floor + (endSection ? Math.min(headroom, headroomAt(endSection, distance)) : headroom);
+      if (local.y > ceiling) continue;
       let floorY: number, ceilingY: number;
       if (offset !== null) {
         floorY = floor + offset.y;
@@ -189,6 +209,8 @@ export function createTerrainTunnelObject(
   context: TerrainPyramidTileLayerContext,
   groundAt: (x: number, z: number) => number | undefined = (x, z) =>
     context.heightfield.sampleHeight(context.origin[0] + x, context.origin[1] + z),
+  portalAt?: TerrainTunnelPortalResolver,
+  liningIsVisible?: (placementId: string) => boolean,
 ): THREE.Group {
   const group = new THREE.Group();
   group.name = 'terrain:tunnels';
@@ -204,10 +226,10 @@ export function createTerrainTunnelObject(
     const width = transportWidth(feature, kind);
     const height = feature.tunnelClearance ?? (kind === 'path' ? 3.5 : kind === 'rail' ? 6 : 6.5);
     for (const line of feature.lines) {
-      const path = terrainLinePath(line, context.tileSize);
-      if (!path.length) continue;
-      const a = path.points[0] as TerrainSemanticPoint,
-        b = path.points.at(-1) as TerrainSemanticPoint;
+      const native = terrainLinePath(line, context.tileSize);
+      if (!native.length) continue;
+      const a = native.points[0] as TerrainSemanticPoint,
+        b = native.points.at(-1) as TerrainSemanticPoint;
       const startGround = groundAt(...a),
         endGround = groundAt(...b);
       if (
@@ -219,15 +241,36 @@ export function createTerrainTunnelObject(
         feature.tunnelFloorElevation ?? (startGround as number) + transportSurfaceLift(kind);
       const endY =
         feature.tunnelFloorElevation ?? (endGround as number) + transportSurfaceLift(kind);
-      const floorAt = (d: number): number => startY + ((endY - startY) * d) / path.length;
+      const [ox, oz] = context.origin;
+      const portal = portalAt?.(context.pyramid, [ox + a[0], oz + a[1]], [ox + b[0], oz + b[1]]);
+      const fit = portal
+        ? fitTerrainTunnelPortal(
+            native,
+            context.origin,
+            context.tileSize,
+            portal,
+            width,
+            height,
+            portal.end === 0 ? endY : startY,
+          )
+        : undefined;
+      const path = fit?.path ?? native;
+      const floorAt = fit?.floor ?? ((d: number) => startY + ((endY - startY) * d) / path.length);
+      const stockSection = { width, spring: height, rise: 0 };
+      const lining =
+        fit && portal?.liningPlacement && liningIsVisible?.(portal.liningPlacement)
+          ? portal
+          : undefined;
       for (let i = 1; i < path.distances.length; i++) {
         const end = path.distances[i] as number;
         for (let d = path.distances[i - 1] as number; d < end; d += 6) {
           const next = Math.min(end, d + 6);
-          const left0 = sampleTerrainLine(path, d, -width / 2),
-            right0 = sampleTerrainLine(path, d, width / 2);
-          const left1 = sampleTerrainLine(path, next, -width / 2),
-            right1 = sampleTerrainLine(path, next, width / 2);
+          const section0 = fit?.section(d) ?? stockSection;
+          const section1 = fit?.section(next) ?? stockSection;
+          const left0 = sampleTerrainLine(path, d, -section0.width / 2),
+            right0 = sampleTerrainLine(path, d, section0.width / 2);
+          const left1 = sampleTerrainLine(path, next, -section1.width / 2),
+            right1 = sampleTerrainLine(path, next, section1.width / 2);
           if (
             Math.max(left0.x, right0.x, left1.x, right1.x) < 0 ||
             Math.min(left0.x, right0.x, left1.x, right1.x) > context.tileSize ||
@@ -241,17 +284,54 @@ export function createTerrainTunnelObject(
             r0: [number, number, number] = [right0.x, y0, right0.z];
           const l1: [number, number, number] = [left1.x, y1, left1.z],
             r1: [number, number, number] = [right1.x, y1, right1.z];
-          const top = (p: [number, number, number]): [number, number, number] => [
-            p[0],
-            p[1] + height,
-            p[2],
-          ];
           // Face normals point into the bore: collision raycasts cull back faces,
           // and capsule contacts must push walkers away from walls and onto the floor.
-          builder.face([l0, r0, r1, l1], asphalt);
-          builder.face([l0, l1, top(l1), top(l0)], concrete);
-          builder.face([r0, top(r0), top(r1), r1], concrete);
-          builder.face([top(l0), top(l1), top(r1), top(r0)], concrete);
+          const covered = lining !== undefined && next <= lining.liningLength + 1e-6;
+          const halfFloor = covered ? (lining.liningFloorWidth ?? 0) / 2 : 0;
+          if (halfFloor > 0) {
+            const edge = (station: number, offset: number, y: number): [number, number, number] => {
+              const p = sampleTerrainLine(path, station, offset);
+              return [p.x, y, p.z];
+            };
+            builder.face([l0, edge(d, -halfFloor, y0), edge(next, -halfFloor, y1), l1], asphalt);
+            builder.face([edge(d, halfFloor, y0), r0, r1, edge(next, halfFloor, y1)], asphalt);
+          } else {
+            builder.face([l0, r0, r1, l1], asphalt);
+          }
+          if (!covered) {
+            const lTop0: [number, number, number] = [l0[0], y0 + section0.spring, l0[2]],
+              rTop0: [number, number, number] = [r0[0], y0 + section0.spring, r0[2]],
+              lTop1: [number, number, number] = [l1[0], y1 + section1.spring, l1[2]],
+              rTop1: [number, number, number] = [r1[0], y1 + section1.spring, r1[2]];
+            builder.face([l0, l1, lTop1, lTop0], concrete);
+            builder.face([r0, rTop0, rTop1, r1], concrete);
+            if (section0.rise === 0 && section1.rise === 0) {
+              builder.face([lTop0, lTop1, rTop1, rTop0], concrete);
+            } else {
+              const arch = (
+                station: number,
+                u: number,
+                y: number,
+                section: typeof stockSection,
+              ): [number, number, number] => {
+                const p = sampleTerrainLine(path, station, (u * section.width) / 2);
+                return [p.x, y + section.spring + section.rise * Math.sqrt(1 - u * u), p.z];
+              };
+              for (let band = 0; band < 12; band++) {
+                const u = band / 6 - 1,
+                  v = (band + 1) / 6 - 1;
+                builder.face(
+                  [
+                    arch(d, u, y0, section0),
+                    arch(next, u, y1, section1),
+                    arch(next, v, y1, section1),
+                    arch(d, v, y0, section0),
+                  ],
+                  concrete,
+                );
+              }
+            }
+          }
           // The roof retains ground above it. Only portal/cut-and-cover terrain below it opens.
           const outline = clipTerrainSurfacePolygon(
             [
@@ -264,7 +344,9 @@ export function createTerrainTunnelObject(
           );
           if (outline.length >= 3) {
             openings.push(outline);
-            ceilings.push(Math.min(y0, y1) + height);
+            ceilings.push(
+              Math.min(y0 + section0.spring + section0.rise, y1 + section1.spring + section1.rise),
+            );
           }
           const p0 = sampleTerrainLine(path, d),
             p1 = sampleTerrainLine(path, next);
@@ -273,8 +355,8 @@ export function createTerrainTunnelObject(
             b: [p1.x, p1.z],
             floor: y0,
             endFloor: y1,
-            ceiling: y0 + height,
-            width,
+            section: section0,
+            ...(section1 !== section0 ? { endSection: section1 } : {}),
           });
         }
       }
@@ -328,6 +410,8 @@ export function withTerrainTunnels(
   source: TerrainSemanticTileSource,
   heights: TerrainPyramidHeightSource,
   minLevel: number,
+  correctReferenceGround?: TerrainRoadGroundCorrection,
+  portalAt?: TerrainTunnelPortalResolver,
 ): TerrainSemanticTileRenderer {
   const owned = new WeakMap<THREE.Object3D, THREE.Object3D>();
   return {
@@ -340,36 +424,74 @@ export function withTerrainTunnels(
         const passages = inner && surfacePassageIds.get(inner);
         if (!tile.transportation.some((f) => isBoredTunnel(f, passages))) return inner;
         const routes = await completeRoutes(tile, context, source, passages);
-        const fields = new Map([[terrainPyramidTileKey(context.address), context.heightfield]]);
+        const currentKey = terrainPyramidTileKey(context.address);
+        const referenceFields = new Map<string, typeof context.heightfield>();
         const addresses = new Map<string, TerrainPyramidTileAddress>();
+        const correctedPortals = new Map<string, ReturnType<TerrainRoadGroundCorrection>>();
+        const portalKey = (x: number, z: number): string => `${x}/${z}`;
+        const [originX, originZ] = context.origin;
+        const { tileSize } = context;
         for (const f of routes.transportation)
-          for (const line of f.lines)
-            for (const p of [line[0], line.at(-1)] as TerrainSemanticPoint[]) {
+          for (const line of f.lines) {
+            const ends = [line[0], line.at(-1)] as [TerrainSemanticPoint, TerrainSemanticPoint];
+            // If one portal uses a repaired provider surface, grade both ends from the same
+            // source on every tile. The locally rendered mesh can be coarser or road-graded.
+            const corrections = correctReferenceGround
+              ? ends.map(([x, z]) => {
+                  const wx = originX + x * tileSize;
+                  const wz = originZ + z * tileSize;
+                  return correctReferenceGround(context.pyramid, [wx, wz, wx, wz]);
+                })
+              : undefined;
+            const useReference = corrections?.some(Boolean);
+            for (const [index, p] of ends.entries()) {
               const address = {
                 level: context.address.level,
                 x: context.address.x + Math.floor(p[0]),
                 z: context.address.z + Math.floor(p[1]),
               };
-              addresses.set(terrainPyramidTileKey(address), address);
+              const key = terrainPyramidTileKey(address);
+              if (key !== currentKey || useReference) addresses.set(key, address);
+              if (useReference) {
+                correctedPortals.set(
+                  portalKey(p[0] * tileSize, p[1] * tileSize),
+                  corrections?.[index],
+                );
+              }
             }
+          }
         await Promise.all(
           [...addresses].map(async ([key, address]) => {
-            if (fields.has(key)) return;
             const field = await heights.load(address, context.signal);
-            if (field) fields.set(key, field);
+            if (field) referenceFields.set(key, field);
           }),
         );
         context.signal.throwIfAborted();
-        const tunnels = createTerrainTunnelObject(routes, context, (x, z) => {
+        const groundAt = (x: number, z: number): number | undefined => {
           const address = {
             level: context.address.level,
             x: context.address.x + Math.floor(x / context.tileSize),
             z: context.address.z + Math.floor(z / context.tileSize),
           };
-          return fields
-            .get(terrainPyramidTileKey(address))
-            ?.sampleHeight(context.origin[0] + x, context.origin[1] + z);
-        });
+          const key = terrainPyramidTileKey(address);
+          const wx = originX + x;
+          const wz = originZ + z;
+          const portal = portalKey(x, z);
+          const field =
+            key === currentKey && !correctedPortals.has(portal)
+              ? context.heightfield
+              : referenceFields.get(key);
+          const raw = field?.sampleHeight(wx, wz);
+          const correct = correctedPortals.get(portal);
+          return raw !== undefined && correct ? correct(wx, wz, raw) : raw;
+        };
+        const tunnels = createTerrainTunnelObject(
+          routes,
+          context,
+          groundAt,
+          portalAt,
+          (id) => inner?.getObjectByName(`structure:${id}`) !== undefined,
+        );
         const group = new THREE.Group();
         if (inner) {
           group.add(inner);

@@ -8,6 +8,8 @@ import {
 import {
   createEmptyTerrainSemanticTile,
   isDegenerateRing,
+  landcoverAppearance,
+  pointInPolygon,
   polygonBounds,
   type TerrainLandcoverFeature,
   type TerrainSemanticPolygon,
@@ -21,18 +23,95 @@ type LandcoverPatch = {
   cover: string;
   outline: TerrainSemanticRing;
   overlapClasses?: readonly string[];
+  vegetation?: { kind: 'wood' | 'authored' } | { kind: 'orchard'; crop: string; rowAngle: number };
+  /** Named trees already drawn by authored geometry inside the patch. */
+  suppressTreeIds?: readonly (number | string)[];
+};
+
+type NativeLandcoverPalette = {
+  id: string;
+  featureId: number | string;
+  class: string;
+  /** [west, south, east, north] in WGS84. */
+  bounds: readonly [number, number, number, number];
+  color: string;
+  detail?: readonly [number, number];
 };
 
 export type EarthLandcoverPatches = {
   colors: Readonly<Record<string, string>>;
   patches: readonly LandcoverPatch[];
+  nativePalettes?: readonly NativeLandcoverPalette[];
 };
 
 const label = /^[a-z][a-z0-9_-]*$/;
 const color = /^#[0-9a-f]{6}$/i;
 
+function validClippedPolygons(
+  polygons: readonly TerrainSemanticPolygon[],
+): TerrainSemanticPolygon[] {
+  return polygons.flatMap(({ outer, holes }) => {
+    if (isDegenerateRing(outer)) return [];
+    const inner = holes?.filter((ring) => !isDegenerateRing(ring));
+    return [{ outer, ...(inner?.length ? { holes: inner } : {}) }];
+  });
+}
+
+function readNativePalettes(value: unknown, ids: Set<string>): readonly NativeLandcoverPalette[] {
+  if (!Array.isArray(value)) throw new Error('Invalid native landcover palette list');
+  return value.map((entry: unknown): NativeLandcoverPalette => {
+    const record = entry as Partial<NativeLandcoverPalette> | null;
+    const { id, featureId, class: classification, bounds, color: albedo, detail } = record ?? {};
+    if (
+      typeof id !== 'string' ||
+      !label.test(id) ||
+      ids.has(id) ||
+      !(
+        (typeof featureId === 'number' && Number.isSafeInteger(featureId) && featureId >= 0) ||
+        (typeof featureId === 'string' &&
+          featureId.length > 0 &&
+          featureId.length <= 128 &&
+          featureId.trim() === featureId)
+      ) ||
+      typeof classification !== 'string' ||
+      !label.test(classification) ||
+      typeof albedo !== 'string' ||
+      !color.test(albedo) ||
+      bounds === undefined ||
+      !Array.isArray(bounds) ||
+      bounds.length !== 4 ||
+      !bounds.every(Number.isFinite) ||
+      bounds[0] < -180 ||
+      bounds[2] > 180 ||
+      bounds[1] < -85.05112878 ||
+      bounds[3] > 85.05112878 ||
+      bounds[0] >= bounds[2] ||
+      bounds[1] >= bounds[3] ||
+      (detail !== undefined &&
+        (!Array.isArray(detail) ||
+          detail.length !== 2 ||
+          !detail.every((weight) => Number.isFinite(weight) && weight >= 0 && weight <= 1)))
+    )
+      throw new Error(`Invalid or duplicate native landcover palette: ${id}`);
+    ids.add(id);
+    return {
+      id,
+      featureId,
+      class: classification,
+      bounds,
+      color: albedo,
+      ...(detail === undefined ? {} : { detail }),
+    };
+  });
+}
+
 export function readEarthLandcoverPatches(value: unknown): EarthLandcoverPatches {
-  const doc = value as { format?: unknown; colors?: unknown; patches?: unknown } | null;
+  const doc = value as {
+    format?: unknown;
+    colors?: unknown;
+    patches?: unknown;
+    nativePalettes?: unknown;
+  } | null;
   if (
     doc?.format !== 'molen/earth-landcover-patches@1' ||
     !doc.colors ||
@@ -52,6 +131,8 @@ export function readEarthLandcoverPatches(value: unknown): EarthLandcoverPatches
   const ids = new Set<string>();
   const patches = doc.patches.map((entry: unknown): LandcoverPatch => {
     const patch = entry as Partial<LandcoverPatch> | null;
+    const vegetation = patch?.vegetation;
+    const treeIds = patch?.suppressTreeIds;
     if (
       !patch ||
       typeof patch.id !== 'string' ||
@@ -62,6 +143,25 @@ export function readEarthLandcoverPatches(value: unknown): EarthLandcoverPatches
       (patch.overlapClasses !== undefined &&
         (!Array.isArray(patch.overlapClasses) ||
           !patch.overlapClasses.every((name) => typeof name === 'string' && label.test(name)))) ||
+      (treeIds !== undefined &&
+        (vegetation?.kind !== 'authored' ||
+          !Array.isArray(treeIds) ||
+          !treeIds.every(
+            (id) =>
+              (typeof id === 'number' && Number.isSafeInteger(id) && id >= 0) ||
+              (typeof id === 'string' && id.length > 0 && id.trim() === id),
+          ))) ||
+      (vegetation !== undefined &&
+        vegetation?.kind !== 'wood' &&
+        vegetation?.kind !== 'authored' &&
+        !(
+          vegetation?.kind === 'orchard' &&
+          typeof vegetation.crop === 'string' &&
+          label.test(vegetation.crop) &&
+          Number.isFinite(vegetation.rowAngle) &&
+          vegetation.rowAngle >= 0 &&
+          vegetation.rowAngle < 180
+        )) ||
       !Array.isArray(patch.outline) ||
       patch.outline.length > 512 ||
       patch.outline.some(
@@ -81,9 +181,17 @@ export function readEarthLandcoverPatches(value: unknown): EarthLandcoverPatches
       cover: patch.cover,
       outline: patch.outline,
       ...(patch.overlapClasses === undefined ? {} : { overlapClasses: patch.overlapClasses }),
+      ...(vegetation === undefined ? {} : { vegetation }),
+      ...(treeIds === undefined ? {} : { suppressTreeIds: treeIds }),
     };
   });
-  return { colors, patches };
+  return {
+    colors,
+    patches,
+    ...(doc.nativePalettes === undefined
+      ? {}
+      : { nativePalettes: readNativePalettes(doc.nativePalettes, ids) }),
+  };
 }
 
 /**
@@ -94,31 +202,64 @@ export function withEarthLandcoverPatches(
   renderer: TerrainSemanticTileRenderer,
   catalog: EarthLandcoverPatches | undefined,
   metersPerUnit: number,
+  layer: 'landcover' | 'features' = 'landcover',
 ): TerrainSemanticTileRenderer {
-  if (!catalog?.patches.length) return renderer;
-  const patches = catalog.patches.map(({ id, cover, outline, overlapClasses }) => {
-    const ring = outline.map(([lon, lat]) => wgs84ToWorld(metersPerUnit, lon, lat));
-    return {
-      id,
-      cover,
-      overlap: new Set(overlapClasses),
-      ring,
-      bounds: polygonBounds({ outer: ring }),
-    };
-  });
+  const patches = (catalog?.patches ?? [])
+    .filter(({ vegetation }) => layer === 'landcover' || vegetation !== undefined)
+    .map(({ id, cover, outline, overlapClasses, vegetation, suppressTreeIds }) => {
+      const ring = outline.map(([lon, lat]) => wgs84ToWorld(metersPerUnit, lon, lat));
+      return {
+        id: `earth-cover:${id}`,
+        cover,
+        overlap: new Set(overlapClasses),
+        vegetation,
+        treeIds: layer === 'landcover' && suppressTreeIds?.length ? new Set(suppressTreeIds) : null,
+        anchor: outline[0],
+        ring,
+        bounds: polygonBounds({ outer: ring }),
+      };
+    });
+  const nativePalettes =
+    layer === 'landcover'
+      ? (catalog?.nativePalettes ?? []).map(({ bounds: [w, s, e, n], ...palette }) => ({
+          ...palette,
+          bounds: [
+            ...wgs84ToWorld(metersPerUnit, w, n),
+            ...wgs84ToWorld(metersPerUnit, e, s),
+          ] as const,
+        }))
+      : [];
+  if (!patches.length && !nativePalettes.length) return renderer;
 
   const apply = (tile: TerrainSemanticTile, context: TerrainPyramidTileLayerContext) => {
     const [x, z] = context.origin;
     const size = context.tileSize;
     const extra: TerrainLandcoverFeature[] = [];
+    let landcover = tile.landcover;
+    let pois = tile.pois;
     for (const {
       id,
       cover,
       overlap,
+      vegetation,
+      treeIds,
+      anchor,
       ring,
       bounds: [left, top, right, bottom],
     } of patches) {
       if (right <= x || left >= x + size || bottom <= z || top >= z + size) continue;
+      // The feature layer still receives the original POI. Omit only its duplicate outdoor tree.
+      if (treeIds && pois) {
+        const footprint = { outer: ring };
+        const filtered = pois.filter(
+          (poi) =>
+            poi.class !== 'tree' ||
+            poi.id === undefined ||
+            !treeIds.has(poi.id) ||
+            !pointInPolygon([x + poi.point[0] * size, z + poi.point[1] * size], footprint),
+        );
+        if (filtered.length !== pois.length) pois = filtered;
+      }
       let polygons: TerrainSemanticPolygon[] = clipTerrainPolygonToTile({
         outer: ring.map(([px, pz]) => [(px - x) / size, (pz - z) / size]),
       });
@@ -134,11 +275,73 @@ export function withEarthLandcoverPatches(
         for (const water of feature.polygons ?? [])
           polygons = polygons.flatMap((polygon) => subtractTerrainPolygon(polygon, water));
       }
-      if (polygons.length)
-        extra.push({ id: `earth-cover:${id}`, class: 'barren', subclass: cover, polygons });
+      // Native vector outlines can share a boundary with the patch to within rounding error.
+      polygons = validClippedPolygons(polygons);
+      if (!polygons.length) continue;
+      extra.push({
+        id,
+        class: vegetation?.kind === 'authored' ? 'barren' : (vegetation?.kind ?? 'barren'),
+        subclass: cover,
+        polygons,
+        ...(vegetation?.kind === 'orchard'
+          ? {
+              crop: vegetation.crop,
+              agriculture: {
+                fieldId: id,
+                source: 'earth-landcover-patches',
+                rowAngle: vegetation.rowAngle,
+                anchor,
+              },
+            }
+          : {}),
+      });
+      if (vegetation) {
+        landcover = landcover.flatMap((feature) => {
+          if (!overlap.has(feature.subclass ?? feature.class)) return [feature];
+          const remaining = validClippedPolygons(
+            polygons.reduce(
+              (parts, crop) => parts.flatMap((part) => subtractTerrainPolygon(part, crop)),
+              feature.polygons,
+            ),
+          );
+          return remaining.length ? [{ ...feature, polygons: remaining }] : [];
+        });
+      }
     }
-    if (!extra.length) return tile;
-    const edited = { ...tile, landcover: [...tile.landcover, ...extra] };
+    // Annotate matching features after polygon edits. The landcover painter consumes this
+    // metadata. Classification, vegetation, feature order and all original geometry stay intact.
+    const localPalettes = nativePalettes.filter(
+      ({ bounds: [left, top, right, bottom] }) =>
+        right > x && left < x + size && bottom > z && top < z + size,
+    );
+    let painted = false;
+    if (localPalettes.length) {
+      landcover = landcover.map((feature) => {
+        const palettes = localPalettes.filter(
+          (palette) => palette.featureId === feature.id && palette.class === feature.class,
+        );
+        if (!palettes.length) return feature;
+        painted = true;
+        const appearance = landcoverAppearance(feature);
+        return {
+          ...feature,
+          landcoverPaletteAreas: [
+            ...palettes.map(({ bounds, color, detail }) => ({
+              bounds,
+              colors: { [appearance]: color },
+              ...(detail === undefined ? {} : { detail: { [appearance]: detail } }),
+            })),
+            ...(feature.landcoverPaletteAreas ?? []),
+          ],
+        };
+      });
+    }
+    if (!extra.length && !painted && pois === tile.pois) return tile;
+    const edited = {
+      ...tile,
+      landcover: extra.length ? [...landcover, ...extra] : landcover,
+      ...(pois !== tile.pois ? { pois } : {}),
+    };
     deriveTerrainSemanticTilePacket(tile, edited);
     return edited;
   };

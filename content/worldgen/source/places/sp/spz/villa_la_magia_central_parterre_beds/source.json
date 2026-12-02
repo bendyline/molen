@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
+  "kind": "static-structure",
+  "title": "Villa La Magia four central parterre beds",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
+        "output": "assets/places/sp/spz/villa_la_magia_central_parterre_beds/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c383d0cb5c164fc08482ba7e54e36aa6a4acea2c4cf9e457c9ce993aa3f6051"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_la_magia_central_parterre_beds",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "parterre-beds",
+        "path": "models/parterre-beds.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-water.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png",
+      "QA-REVIEW.md"
+    ]
+  }
+}

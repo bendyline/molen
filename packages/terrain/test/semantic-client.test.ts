@@ -589,9 +589,15 @@ describe('normalized semantic mesh adapter', () => {
   });
 
   it('draws the sea as one flat level in every tile, above noisy coastal bathymetry', () => {
-    const levels = [0.02, 0.4].map((floor) => {
+    const levels = [
+      { floor: 0.02, waterClass: 'ocean' },
+      { floor: 0.4, waterClass: 'ocean' },
+      { floor: 0.8, waterClass: 'ocean' },
+      { floor: 0.7, waterClass: 'sea' },
+      { floor: 0.7, waterClass: 'lake' },
+    ].map(({ floor, waterClass }) => {
       const ctx = context();
-      // Heights normalized over -20..20 m: a floor of -19 m or -4 m, with +1.2 m shoreline noise.
+      // Heights normalized over -20..20 m, including false seabed elevations of +8 and +12 m.
       const samples = new Float32Array(81).fill(floor);
       samples[40] = (1.2 + 20) / 40;
       ctx.heightfield = new Heightfield(samples, 9, 9, {
@@ -602,7 +608,7 @@ describe('normalized semantic mesh adapter', () => {
       const tile = semanticTile();
       tile.water = [
         {
-          class: 'ocean',
+          class: waterClass,
           polygons: [
             {
               outer: [
@@ -627,8 +633,8 @@ describe('normalized semantic mesh adapter', () => {
       return y;
     });
     // 1.5 m over sea level plus the 0.65 m water offset, whatever the depth, covering the +1.2 m.
-    expect(levels[0]).toBeCloseTo(2.15, 6);
-    expect(levels[1]).toBeCloseTo(2.15, 6);
+    for (const level of levels.slice(0, 4)) expect(level).toBeCloseTo(2.15, 6);
+    expect(levels[4]).toBeCloseTo(8.65, 6);
   });
 
   it('connects source and renderer lifecycles through a generic adaptive layer', async () => {

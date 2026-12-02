@@ -1,0 +1,577 @@
+{
+  "format": "molen/structure-terrain-placement-review@1",
+  "id": "verona_scaliger_bridge",
+  "reviewed": "2026-12-02",
+  "status": "revised-source-access-fit-pending",
+  "sourceHash": "sha256:76388c334bd3fa70a79a449c31ffbcdb1b841bee5b9e1dd5127b2e95cf224bec",
+  "runtimeHash": "sha256:08ee10282d870a21a5d43b5d116886d544b85cd45a7be2f81faf24b8d7b7ed2b",
+  "sourceEvidence": {
+    "url": "https://idt2.regione.veneto.it/idt/download/layerDownload/downloadDtmLidar5?dataDtmLidarId=3119",
+    "publication": "https://idt2.regione.veneto.it/nuovo-dtm-derivato-da-dati-lidar/",
+    "tile": "12_2K_3240",
+    "sha256": "sha256:f070bdfe18a69fef71af85b7d498ba83456fde89bd3f3b84c96e387e3d470aca",
+    "crs": "EPSG:7795",
+    "cellMeters": 5,
+    "attribution": "Regione del Veneto – L.R. n. 28/76 – Formazione della Carta Tecnica Regionale",
+    "terms": "https://idt2.regione.veneto.it/condizioni_utilizzo_geoportale/",
+    "method": "Bilinear sampling of the cached public ASCII terrain tile, transformed from WGS84 to EPSG:7795 with pyproj. This is bare-earth terrain: the bridge deck is removed. Do not call its endpoint pixels measured deck heights."
+  },
+  "findings": {
+    "stockTerrarium": "The archived stock tiles flatten river and approaches near57m. This is a terrain resolution problem, not an incorrect longitude/latitude projection.",
+    "lidarRiverMeters": [
+      54.2,
+      54.4
+    ],
+    "northPublicPathMeters": [
+      62.2,
+      62.4
+    ],
+    "castleCourtMeters": [
+      59.3,
+      59.6
+    ],
+    "correctedAutomaticWaterStageMeters": [
+      54.99280161124061,
+      54.898837460876614
+    ],
+    "proposedStage54_3": "Diagnostic only. A flat54.3m stage exposes a thin strip of terrain at or just above the LiDAR river plane. Prefer ordinary terrain-derived water with the corrected channel, or a separately reviewed water treatment; do not activate a one-patch lowered river.",
+    "profile": "The current near-flat deck rises toward its north end because it was fitted to coarse DEM endpoint pixels. At datum62m the smallest opening is only1m above the diagnostic water and both pale pier courses disappear. At datum64.5m the three openings read better against the existing daylight photos, but the north deck is65.110m, about2.7–2.9m above the nearby public path.",
+    "exactEndpointPixels": "The north and south mapped span ends straddle the bank and river, so interpolated bare-earth endpoint samples are lower than the adjacent dry public paths. They cannot define the bridge deck or castle gate floor.",
+    "color": "The inspected shared-material views preserve warm buff voussoirs and muted clay-red brick. The missing pale pier area in the raised-stage renders is immersion/geometry, not a dark shared texture. Do not compensate by recoloring the brick or water."
+  },
+  "correctionProposal": {
+    "status": "descending-deck-and-masonry-applied-in-source-access-not-approved",
+    "referenceDatum": 64.5,
+    "deckControlsAbsolute": [
+      [
+        34,
+        64.37
+      ],
+      [
+        53,
+        63.03
+      ],
+      [
+        61.841420175088075,
+        62.37
+      ]
+    ],
+    "deckControlsNative": [
+      [
+        34,
+        -0.13
+      ],
+      [
+        53,
+        -1.47
+      ],
+      [
+        61.841420175088075,
+        -2.13
+      ]
+    ],
+    "controlBasis": "Candidate descending northern approach: keep main/middle spans, taper the last27.84m to the measured north-path crest. These are proposed geometry controls, not a surveyed bridge profile; compare the slope with both existing photos before adopting.",
+    "masonryControl": {
+      "diagnosticWaterAbsolute": 54.3,
+      "nativeWaterY": -10.2,
+      "stoneTopsAbsolute": [
+        58.85,
+        58.6
+      ],
+      "basis": "If datum64.5 survives profile review, move the pale pier course tops to the documented4.55/4.30m photo-relative heights above this diagnostic stage. Existing geometry ties them to the obsolete relative-water datum."
+    },
+    "sourceFunctions": [
+      {
+        "file": "site-controls.json",
+        "field": "design.deckProfile",
+        "effect": "Author the descending northern deck control points; preserve exact mapped plan/widths and all three unequal spans."
+      },
+      {
+        "file": "site-controls.json",
+        "field": "design.waterY",
+        "effect": "Separate the photographed stone-course reference from any renderer water-stage override."
+      },
+      {
+        "file": "models/scaliger-bridge.mjs",
+        "functions": [
+          "deck",
+          "arch",
+          "wallsAtEnds",
+          "masonryBase",
+          "pavedDeck",
+          "parapets",
+          "buildMaster"
+        ],
+        "effect": "Deck-following spandrels/parapets and wet pier courses derive from these site controls; inspect positive arch/spandrel thickness after any slope edit."
+      },
+      {
+        "file": "site-controls.json",
+        "field": "bridge.replaceRoads",
+        "effect": "Rebuild deckProfile/deckHeights from the same authored controls; do not leave replacement road heights tied to the old flat deck."
+      }
+    ],
+    "northConnection": "North deck now ends at62.37m and descends over its last27.84m. The unchanged native footway immediately beyond it is about1.95m lower in the cached-grading fixture. The short abutment contact still needs a bounded real access solution; no false ground pad was created.",
+    "southConnection": "South deck remains63.89m, with the mapped native passage surface about6.87m lower immediately beyond it. An experimental portal approach-height hint raised too much of the court and was removed. No stair flight or long court ramp was invented; retain the exact road and castle shell until the raised passage is represented.",
+    "terrain": "Scratch site-grades.proposed.json is a320m square official-DTM grid with30m boundary blend, tested through createEarthSiteGrading. Do not publish this correction until the complete two-bank profile is approved; test adjacent stock tiles and the perimeter water continuity first."
+  },
+  "protectionProof": {
+    "replacement": "Only the exact bridge building35184488723279 and locally clipped crossing35184396004290 retire after successful GLB loading; unrelated roads and castle shells remain.",
+    "failure": "Induced model failure before and after the successful load restores original road input and procedural bridge ownership.",
+    "portal": "Exact mapped castle tunnel35185243906940 remains the designated surface passage;12 ray probes are clear. This proves clearance, not its real floor elevation.",
+    "water": "The archived water geometry/metadata stays byte-identical. The54.3m stage exists only in scratch render options; canonical water configuration is unchanged.",
+    "registry": "No placement, shared index, terrain document or readiness ledger was changed."
+  },
+  "validation": {
+    "report": ".artifacts/unesco-verona-scaliger-closeout/validation.json",
+    "sha256": "sha256:a98cc60453dba9264f99b50c5d5724c2081391dea7e57658e82f0b069d3fda7f",
+    "gltfFiles": 6,
+    "errors": 0,
+    "warnings": 0,
+    "deterministicGenerator": true,
+    "perRun": {
+      "walkSamples": 495,
+      "openVaultProbes": 9,
+      "castlePassageProbes": 12,
+      "browserErrors": 0
+    },
+    "runs": [
+      {
+        "datum": 62,
+        "nativeEndpoints": [
+          {
+            "x": -61.841420175088075,
+            "h": 56.545344319258476,
+            "deck": 61.38960879654538
+          },
+          {
+            "x": 61.841420175088075,
+            "h": 59.88672141557699,
+            "deck": 62.610123961684835
+          }
+        ],
+        "archClearance": [
+          {
+            "span": [
+              -61.13,
+              -12.23
+            ],
+            "crown": 60.7,
+            "water": 54.3,
+            "clearance": 6.400000000000006
+          },
+          {
+            "span": [
+              0.05,
+              27.26
+            ],
+            "crown": 57.51,
+            "water": 54.3,
+            "clearance": 3.210000000000001
+          },
+          {
+            "span": [
+              33.59,
+              58.04
+            ],
+            "crown": 55.300000000000004,
+            "water": 54.3,
+            "clearance": 1.000000000000007
+          }
+        ],
+        "hash": "sha256:fc2b7008a889550f37e8bed2e4b8babe7699991d8565dc3129651b324008f2ad",
+        "file": ".artifacts/unesco-verona-scaliger-closeout/datum-62-proof.json"
+      },
+      {
+        "datum": 64.5,
+        "nativeEndpoints": [
+          {
+            "x": -61.841420175088075,
+            "h": 56.54534462418777,
+            "deck": 63.88960879654538
+          },
+          {
+            "x": 61.841420175088075,
+            "h": 59.886720838747884,
+            "deck": 65.11012396168483
+          }
+        ],
+        "archClearance": [
+          {
+            "span": [
+              -61.13,
+              -12.23
+            ],
+            "crown": 63.2,
+            "water": 54.3,
+            "clearance": 8.900000000000006
+          },
+          {
+            "span": [
+              0.05,
+              27.26
+            ],
+            "crown": 60.01,
+            "water": 54.3,
+            "clearance": 5.710000000000001
+          },
+          {
+            "span": [
+              33.59,
+              58.04
+            ],
+            "crown": 57.800000000000004,
+            "water": 54.3,
+            "clearance": 3.500000000000007
+          }
+        ],
+        "hash": "sha256:02873d4b5f0487c42f366703634f43c4d23b4dbba64c5da1147a6206bf79e8b1",
+        "file": ".artifacts/unesco-verona-scaliger-closeout/datum-64.5-proof.json"
+      }
+    ]
+  },
+  "inspectedFrames": [
+    {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revised-64.5-stock.png",
+      "sha256": "sha256:e56a529986b47f53816efc9f677734d51fa0b8f5ea79ff4d7c1b5d4cb513e587"
+    },
+    {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revised-64.5-view0.png",
+      "sha256": "sha256:6e86267163c19903dcc65164d8b7ca03762f5d3596c0d5830b92f51a238e3c73"
+    },
+    {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revised-64.5-view1.png",
+      "sha256": "sha256:a15fb9da4bdb8b416e893e35e81bda936024619b5fad25b5661f118fc879e751"
+    },
+    {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revised-64.5-view2.png",
+      "sha256": "sha256:cdd4cc9a47ff430fb3401e2461c08235c1a65ee4d89a64873be76d5556d5b8dd"
+    },
+    {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revised-64.5-view3.png",
+      "sha256": "sha256:4be3abcbd13656b11c2d53ab1a0b38f8467b5973eea1288883993a14fc2bf48a"
+    },
+    {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revised-64.5-lane.png",
+      "sha256": "sha256:482e00b17c2ba2f1c228dbdf7ccec33c7967ea06b0d1987ba7ae5ff36f916c49"
+    },
+    {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revised-64.5-ensemble.png",
+      "sha256": "sha256:7a5c35b0dd9bd05806306e67c82ff1f7f82c8050dcb78c5fd98d5e49dd7734df"
+    },
+    {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revised-64.5-court.png",
+      "sha256": "sha256:c03fba833139fc4a7a0026eb222cf8b181715e59373eee040b483c9afc4d011d"
+    },
+    {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revised-64.5-southAccess.png",
+      "sha256": "sha256:17746829d1789afa44fe58d2ec6f4635018f1666e3bc8927fe38686ec11eefae"
+    },
+    {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revised-64.5-northAccess.png",
+      "sha256": "sha256:877f3e5cbec7096794658bd98c8da9f27e3e6ee8ab5fb68324191ad4bb6afcc3"
+    }
+  ],
+  "commands": [
+    "node content/worldgen/source/places/u0/u0p/verona_scaliger_bridge/models/generate.mjs --check",
+    "node packages/worldgen/scripts/import-structure-models.mjs --ids=verona_scaliger_bridge",
+    "node packages/tooling/scripts/generate-landmark-lods.mjs --ids=verona_scaliger_bridge",
+    "node .artifacts/unesco-verona-scaliger-closeout/prepare-revised.mjs",
+    "node .artifacts/unesco-verona-scaliger-closeout/capture-revised.mjs",
+    "node .artifacts/unesco-verona-scaliger-closeout/finalize-revision.mjs"
+  ],
+  "previousDiagnostic": {
+    "sourceHash": "sha256:e055dc4c3e3b712a433e03ec378785fa220ff1c7af7d3fbb4e9f0dc41347a5f4",
+    "runtimeHash": "sha256:df1b4d776852bfc436c79c40b9972631c341fa839d9feff524f4a1bd74209371",
+    "validation": {
+      "report": ".artifacts/unesco-verona-scaliger-closeout/validation.json",
+      "sha256": "sha256:a98cc60453dba9264f99b50c5d5724c2081391dea7e57658e82f0b069d3fda7f",
+      "gltfFiles": 6,
+      "errors": 0,
+      "warnings": 0,
+      "deterministicGenerator": true,
+      "perRun": {
+        "walkSamples": 495,
+        "openVaultProbes": 9,
+        "castlePassageProbes": 12,
+        "browserErrors": 0
+      },
+      "runs": [
+        {
+          "datum": 62,
+          "nativeEndpoints": [
+            {
+              "x": -61.841420175088075,
+              "h": 56.545344319258476,
+              "deck": 61.38960879654538
+            },
+            {
+              "x": 61.841420175088075,
+              "h": 59.88672141557699,
+              "deck": 62.610123961684835
+            }
+          ],
+          "archClearance": [
+            {
+              "span": [
+                -61.13,
+                -12.23
+              ],
+              "crown": 60.7,
+              "water": 54.3,
+              "clearance": 6.400000000000006
+            },
+            {
+              "span": [
+                0.05,
+                27.26
+              ],
+              "crown": 57.51,
+              "water": 54.3,
+              "clearance": 3.210000000000001
+            },
+            {
+              "span": [
+                33.59,
+                58.04
+              ],
+              "crown": 55.300000000000004,
+              "water": 54.3,
+              "clearance": 1.000000000000007
+            }
+          ],
+          "hash": "sha256:fc2b7008a889550f37e8bed2e4b8babe7699991d8565dc3129651b324008f2ad",
+          "file": ".artifacts/unesco-verona-scaliger-closeout/datum-62-proof.json"
+        },
+        {
+          "datum": 64.5,
+          "nativeEndpoints": [
+            {
+              "x": -61.841420175088075,
+              "h": 56.54534462418777,
+              "deck": 63.88960879654538
+            },
+            {
+              "x": 61.841420175088075,
+              "h": 59.886720838747884,
+              "deck": 65.11012396168483
+            }
+          ],
+          "archClearance": [
+            {
+              "span": [
+                -61.13,
+                -12.23
+              ],
+              "crown": 63.2,
+              "water": 54.3,
+              "clearance": 8.900000000000006
+            },
+            {
+              "span": [
+                0.05,
+                27.26
+              ],
+              "crown": 60.01,
+              "water": 54.3,
+              "clearance": 5.710000000000001
+            },
+            {
+              "span": [
+                33.59,
+                58.04
+              ],
+              "crown": 57.800000000000004,
+              "water": 54.3,
+              "clearance": 3.500000000000007
+            }
+          ],
+          "hash": "sha256:02873d4b5f0487c42f366703634f43c4d23b4dbba64c5da1147a6206bf79e8b1",
+          "file": ".artifacts/unesco-verona-scaliger-closeout/datum-64.5-proof.json"
+        }
+      ]
+    },
+    "inspectedFrames": [
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-62-stock.png",
+        "sha256": "sha256:a50a787623f9eb7f40d5b9653ae2bc964baf7d96d325ef6e637dfc61d462c29d"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-62-view0.png",
+        "sha256": "sha256:baf166145baf0eba4546ccc072f1bea8621a28e9c7c6bfc32863650ca80801e9"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-62-view1.png",
+        "sha256": "sha256:586bc9796656ce6cc81a72facd14d58a36214a710534efc56295180e6f960df3"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-62-view2.png",
+        "sha256": "sha256:0a16c46139fbb0f938f462105bf6b5c823364b1df563f29b5e906504fe347ea8"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-62-view3.png",
+        "sha256": "sha256:089ee869a28dae91b5bfa62ce68b33c6527ede669af0c20f0ba899ead702342d"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-62-lane.png",
+        "sha256": "sha256:dc3adc9f6060eedbf3d77adec36072df18d50f9a75784268ff12e904e87685d7"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-62-ensemble.png",
+        "sha256": "sha256:9c2b83322ac0f0c4f42447be62112ea239769bb70b5ba1d9ea435d48114d355a"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-62-court.png",
+        "sha256": "sha256:2b51073a624e19ea2696e39b8618e7070307ad4780b0424529b6320f83231e1a"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-64.5-stock.png",
+        "sha256": "sha256:4600f0ec68b5847174e42171d300002d9befebd27b1868effb0246b0c3afdc03"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-64.5-view0.png",
+        "sha256": "sha256:3fe0d8cf1b6c9cb561da564c7b3840ae3ced59a0b98d3f6ad18e1aa1101fb548"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-64.5-view1.png",
+        "sha256": "sha256:82fa745647c5ff10f2d41dde63cc51f19301594070a2009951a7f168359ab757"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-64.5-view2.png",
+        "sha256": "sha256:4982e7fcebd2c81681e6be7004d82db5879b1443713cfbfcb18c092e0f521f65"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-64.5-view3.png",
+        "sha256": "sha256:68ee0eb991c7b26c8b2c32e168b26110ca22eefa4b4d35e11d1d407eff999119"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-64.5-lane.png",
+        "sha256": "sha256:0e047cf5c56403af41e3c0ad64e32b5895cb65a0b3ddf14a43fee269cd96d4f8"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-64.5-ensemble.png",
+        "sha256": "sha256:2e60557ee5a25c8416f5ceee6c4da94c58283e8aecdf5a96982ca192e3d7dacb"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-closeout/datum-64.5-court.png",
+        "sha256": "sha256:0092788266a20fe3d4794809cb3f14e5c5ae9ce3854ae609329fa9a770a7db50"
+      }
+    ]
+  },
+  "revision": {
+    "reviewed": "2026-12-02",
+    "sourceChanges": [
+      "Descending north deck controls applied in design.deckProfile.",
+      "Pier-course reference moved from native−13.25m to−10.2m; this does not change renderer water.",
+      "Paved deck and parapets include every grade break at all four detail levels.",
+      "Skyline crenel spacing adjusted to retain the1000-triangle budget.",
+      "Portable review heightfield now uses the same cached official-DTM diagnostic; canonical world terrain remains untouched."
+    ],
+    "sourceHashes": {
+      "master": "sha256:76388c334bd3fa70a79a449c31ffbcdb1b841bee5b9e1dd5127b2e95cf224bec",
+      "runtime": "sha256:08ee10282d870a21a5d43b5d116886d544b85cd45a7be2f81faf24b8d7b7ed2b"
+    },
+    "lodTriangles": [
+      994,
+      2450,
+      6614,
+      7512
+    ],
+    "visual": "All10current runtime frames inspected. Warm buff ashlar and voussoirs remain clearly lighter than muted clay-red brick in ordinary daylight. The revised slope and three unequal openings are legible at bridge and district distance. The north access image exposes a real contact seam; the south image/road probes retain the separate castle context. These are not placement-approved renders.",
+    "accessHeightDiscontinuities": {
+      "north": 1.9476408011000572,
+      "south": 6.873197744757142
+    },
+    "tests": {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revised-64.5-proof.json",
+      "sha256": "sha256:35b2b80b67b6c349423320fc244e1244cd2969039201d7550ea6cdc6235aa9d5",
+      "walkSamples": 495,
+      "openVaultProbes": 9,
+      "clearPassageProbes": 12,
+      "restoredRoads": true,
+      "browserErrors": 0
+    },
+    "validation": {
+      "path": ".artifacts/unesco-verona-scaliger-closeout/revision/validation.json",
+      "sha256": "sha256:84e6038a7ffe7d6b4d3d4fbefd72eafc2f9570a74855cacb4793b46d0a1b4ed7"
+    },
+    "canonicalPlacement": {
+      "status": "draft",
+      "elevation": 57.16856779963052,
+      "sha256": "sha256:8e8c8d6fdda6079bac7b61ff30aa116a5f37f30ba402638f3c7f89ecd9992c36",
+      "sourceProposalElevation": 64.5,
+      "accessHeightDiscontinuities": {
+        "north": 1.9476408011000572,
+        "south": 6.873197744757142
+      }
+    }
+  },
+  "northFootwayTrial": {
+    "status": "candidate-fit-within-central-two-metres",
+    "date": "2026-12-02",
+    "sourceHash": "sha256:76388c334bd3fa70a79a449c31ffbcdb1b841bee5b9e1dd5127b2e95cf224bec",
+    "runtimeHash": "sha256:08ee10282d870a21a5d43b5d116886d544b85cd45a7be2f81faf24b8d7b7ed2b",
+    "fixture": "Cached mapped semantics and Veneto terrain",
+    "checkpoint": {
+      "path": ".artifacts/unesco-verona-scaliger-fit/north-fit-checkpoint.json",
+      "sha256": "sha256:96bafe7e199681388437a101d88fb6897d9d6a6744abf9770114153b87991da8"
+    },
+    "exactFeature": {
+      "id": 35184391813070,
+      "coordinates": [
+        [
+          10.987175703048706,
+          45.44101511023224
+        ],
+        [
+          10.987138152122496,
+          45.44127858312614
+        ]
+      ],
+      "lengthMeters": 29.47630932466101
+    },
+    "benchWidthMeters": 6,
+    "gradeMeters": [
+      62.37,
+      61.45168615267034
+    ],
+    "observedJoinDifferenceMeters": [
+      0.00588,
+      0.00633
+    ],
+    "inspectedFrames": [
+      {
+        "path": ".artifacts/unesco-verona-scaliger-fit/baseline-view0.png",
+        "hash": "sha256:6e86267163c19903dcc65164d8b7ca03762f5d3596c0d5830b92f51a238e3c73"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-fit/baseline-northPlan.png",
+        "hash": "sha256:474f23e27425dc25495fda9cc67824c0efe33dbdf391fe6585c47c85eb523280"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-fit/baseline-northJoin.png",
+        "hash": "sha256:941636ed5c3de3b292d0338f9b1e46ed55d6ad4e92eebba7378d82b6f4316c89"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-fit/baseline-southAccess.png",
+        "hash": "sha256:17746829d1789afa44fe58d2ec6f4635018f1666e3bc8927fe38686ec11eefae"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-fit/candidate-view0.png",
+        "hash": "sha256:9996c53d7abd8bb57b53daeb97480f8ae815b053ff6e57d86da214ab57ddd4ec"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-fit/candidate-northPlan.png",
+        "hash": "sha256:1a1c6d8aaf4568e66a5c562baaa6df20bfb13a0b2e818e99d43254defbb86403"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-fit/candidate-northJoin.png",
+        "hash": "sha256:8aebbcef2ab0bd19825e7decb75e6b56a69d703a1ad71ca366dd678ff1c44224"
+      },
+      {
+        "path": ".artifacts/unesco-verona-scaliger-fit/candidate-southAccess.png",
+        "hash": "sha256:17746829d1789afa44fe58d2ec6f4635018f1666e3bc8927fe38686ec11eefae"
+      }
+    ],
+    "notes": "The central walking lane joins the main deck with 27 support probes passed. Castle shells, water and unrelated transportation remain intact. Both outer edges lack footway hits and the south seam is still 6.87 m. Native stock viewer fit and fallback remain open before enabling the placement."
+  }
+}

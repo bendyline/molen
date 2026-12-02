@@ -278,10 +278,34 @@ hashes. During geometry iteration, inspect the silhouette and affected detail vi
 model's geometry is stable, capture and inspect its complete required portable/shared-material
 review set. For real structures, compare the roof, walls and distinctive accents against the
 daylight photos already used for the model. Review color in the placed, shared-material view
-as part of this pass and record the result in the existing QA notes. For an accepted model
-with a reported color mismatch, reuse the reference photos and placement evidence. Compare
-matched views and check the affected levels after a correction. See the
+as part of this pass. In the existing QA notes, name the main surface colors and any recognizable
+accents, and record the correction or the photographic basis for a muted palette. Check that the
+same material distinctions are visible at skyline and district distances. For an accepted model
+with a visible mismatch, start with its current preview and the original reference photos. Reuse
+the placement evidence for a targeted color review. If several thumbnails share a cast, test the
+preview lighting and tone mapping on one representative model with a fixed camera before
+changing individual materials. Compare matched views and check the affected levels after a
+correction. See the
 [medium-fi review checklist](../docs-src/guide/medium-fi.md#review-before-submitting).
+
+To diagnose a gallery thumbnail, render the authored stage, neutral tone mapping, and a
+neutral daylight stage with the same asset and camera.
+
+```sh
+node packages/worldgen/scripts/capture-structure-models.mjs --color-review --ids=pamplona_cathedral
+```
+
+The three diagnostic images and a `comparison.json` with model and image hashes and camera
+settings go in `.artifacts/structure-color-review/<id>/`. If the visible
+façade is in shade, add `--front-light` to capture a fourth image with neutral sunlight from
+the camera side at the same sun elevation. To compare a surface obscured in the gallery angle,
+add `--camera=<name>` using a view from the model's `spec.json` `qaCameras`. The detail images go
+in the named subfolder. Compare these views with the existing daylight photos and placed view.
+Record the observed wall, roof and accent colors and any follow-up in the existing QA notes.
+For a structured record, use `sharedSurfaceReview.colorReview`. Include the daylight references
+and inspected views with the finding. A pending finding should name the surface to revisit and
+whether the comparison points to the preview, authored palette, shared material or detail level.
+
 Re-render when geometry, materials, placement or capture behavior changes; do not
 re-render unchanged models. Placement changes additionally require a geographic fit review.
 Register new recipes before the final captures: review input hashes include the recipe files

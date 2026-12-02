@@ -50,7 +50,10 @@ interface Request {
   packet?: TerrainSemanticTilePacket;
   /** Otherwise the land cover alone, its building coverage measured by the host. */
   tile?: TerrainSemanticTile;
-  context: Omit<TerrainPyramidTileLayerContext, 'heightfield' | 'signal' | 'admission'>;
+  context: Omit<
+    TerrainPyramidTileLayerContext,
+    'heightfield' | 'signal' | 'admission' | 'priority' | 'sampleSourceHeight'
+  >;
   ground: {
     samples: Float32Array;
     cols: number;
@@ -279,7 +282,14 @@ export function createTerrainLandcoverWorkerBridge(
   return {
     generate(tile, context, options) {
       if (disposed || context.signal.aborted) return Promise.resolve(undefined);
-      const { heightfield, signal, admission: _admission, priority, ...rest } = context;
+      const {
+        heightfield,
+        signal,
+        admission: _admission,
+        priority,
+        sampleSourceHeight: _sampleSourceHeight,
+        ...rest
+      } = context;
       const packet = terrainSemanticTilePacket(tile);
       const raster = landcoverRasterSize(
         options.landcoverRaster,

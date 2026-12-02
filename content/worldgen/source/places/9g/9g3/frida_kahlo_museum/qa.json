@@ -1,16 +1,16 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.frida_kahlo_museum",
-  "inputHash": "sha256:b17086330e07263d7dbc57a460bdcae4863ca3d77173e435c2c5b04894b9d675",
+  "inputHash": "sha256:b45639b362aa16c4db05236d2022e29d6705cd952392e44e8620baf3baa3f8fe",
   "sourceHash": "sha256:aed669c984be1be7df22431c6e0dd6c52396ebc483d689e6f53d48290fde05a4",
   "runtimeHash": "sha256:2eb2c05bf77228566078486e6eeb0c4b2078771264ac0acf3b8b1a0ae4ccfdce",
   "reviewedOn": "2026-11-27",
   "notes": "The Casa Azul in Coyoacán has cobalt courtyard walls, rust-red trim, green barred windows and a low garden threaded between painted and dark volcanic-stone wings.",
-  "captureReportHash": "sha256:da2fae4919421ea27f368383025ac4d3f9529bb73f161e49bbc15adea5349e00",
+  "captureReportHash": "sha256:1e183150b8a2adc54655de2787c08b6eecd949f9b1bcdceee9fbb326ecdc09fc",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:b17086330e07263d7dbc57a460bdcae4863ca3d77173e435c2c5b04894b9d675",
-    "captureReportHash": "sha256:da2fae4919421ea27f368383025ac4d3f9529bb73f161e49bbc15adea5349e00",
+    "inputHash": "sha256:b45639b362aa16c4db05236d2022e29d6705cd952392e44e8620baf3baa3f8fe",
+    "captureReportHash": "sha256:1e183150b8a2adc54655de2787c08b6eecd949f9b1bcdceee9fbb326ecdc09fc",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -59,8 +59,47 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:b17086330e07263d7dbc57a460bdcae4863ca3d77173e435c2c5b04894b9d675",
-    "captureReportHash": "sha256:3378553019d205e32b340dab05d0825cbdd8c648db3271119e039eea9a68751d",
+    "inputHash": "sha256:b45639b362aa16c4db05236d2022e29d6705cd952392e44e8620baf3baa3f8fe",
+    "colorReview": {
+      "status": "pending",
+      "reviewedOn": "2026-12-02",
+      "inputHash": "sha256:b45639b362aa16c4db05236d2022e29d6705cd952392e44e8620baf3baa3f8fe",
+      "walls": "The daylight street photo shows vivid cobalt plaster above a charcoal volcanic-stone base. The modeled plaster reads darker in the portable and shared views.",
+      "accents": "The photo shows red lintels and trim and green barred windows and doors. The model preserves those colors, though the red reads more muted.",
+      "comparisons": [
+        "Neutral tone mapping and daylight remove the brown surround and separate the blue walls from the warm roof. At the same street camera, neutral front light still leaves the cobalt darker than in the daylight street photo.",
+        "The shared stucco retains a similarly dark cobalt. A scratch adjustment to the cobalt and red tint is closer to the street photo at the same front-lit camera. Geometry and bounds match the current model. The adjusted tint needs a shared-material check before color approval. Roof finish remains outside this street comparison."
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Fachada_Museo_Frida_Kahlo.jpg"
+      ],
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/londres-facade-and-green-door.png",
+          "hash": "sha256:34dc2c532a21b8fcf10935af8afc9484d9093951008c73d647b5eadd6182ef00"
+        }
+      ],
+      "portableComparison": {
+        "command": "node packages/worldgen/scripts/capture-structure-models.mjs --color-review --front-light --camera=londres-facade-and-green-door --ids=frida_kahlo_museum",
+        "sceneHash": "sha256:4a3005350029611390438dfd8cb8f47b5660c460ce907ca0f2785763defa2524",
+        "frames": [
+          {
+            "file": "01-authored-preview.png",
+            "hash": "sha256:95d23ab4de22867e35ffecab59254b6b3757936c34553ff22dcab8e33606438a"
+          },
+          {
+            "file": "04-neutral-front-light.png",
+            "hash": "sha256:1fddf56cf2bf1e203f9a6b820cb22873199b218bbd2d314628db31415eb93e58"
+          }
+        ]
+      },
+      "tintTrial": {
+        "masterHash": "sha256:cf4e9d35cf35066ebe3d63d552bf77e55e83c252ea8a2f77601730c76f81ca04",
+        "frameHash": "sha256:a9f5e61b073f8aafbec6e61011f2d5bd71dbac2ba81016fdfde77f19b632fd0c",
+        "sourceSwatches": { "cobalt": "#2166d9", "shade": "#1c52ba", "highlight": "#2b71e5", "redTrim": "#b7402b" }
+      }
+    },
+    "captureReportHash": "sha256:60aedbc8cd6b339ccafa26edd34521f75d08f028fa71edf376efe4569aa2cb9b",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -138,12 +177,12 @@
   "fidelityReview": {
     "status": "passed",
     "target": "medium-fi",
-    "inputHash": "sha256:b17086330e07263d7dbc57a460bdcae4863ca3d77173e435c2c5b04894b9d675",
+    "inputHash": "sha256:b45639b362aa16c4db05236d2022e29d6705cd952392e44e8620baf3baa3f8fe",
     "notes": "The Casa Azul in Coyoacán has cobalt courtyard walls, rust-red trim, green barred windows and a low garden threaded between painted and dark volcanic-stone wings."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:b17086330e07263d7dbc57a460bdcae4863ca3d77173e435c2c5b04894b9d675",
+    "inputHash": "sha256:b45639b362aa16c4db05236d2022e29d6705cd952392e44e8620baf3baa3f8fe",
     "captureReportHash": "sha256:ad06a87e271174bf68b1438aaf293dc6f3aa580f360078c5130641437bcbda8f",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
@@ -308,7 +347,7 @@
   },
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:b17086330e07263d7dbc57a460bdcae4863ca3d77173e435c2c5b04894b9d675",
+    "inputHash": "sha256:b45639b362aa16c4db05236d2022e29d6705cd952392e44e8620baf3baa3f8fe",
     "placementId": "frida-kahlo-museum",
     "placementHash": "sha256:08965277060c033dddb7877445754cfa56589f3e200675fb2a7aa29ef8537e7d",
     "reportHash": "sha256:5f56004df3c4408ada8cee7315b42c214f1e25e1e10485e601a5fe4d5c393116",
@@ -316,7 +355,7 @@
   },
   "geometryValidation": {
     "status": "passed",
-    "inputHash": "sha256:b17086330e07263d7dbc57a460bdcae4863ca3d77173e435c2c5b04894b9d675",
+    "inputHash": "sha256:b45639b362aa16c4db05236d2022e29d6705cd952392e44e8620baf3baa3f8fe",
     "results": [
       {
         "name": "source",

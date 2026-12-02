@@ -130,7 +130,10 @@ const rings = (m) =>
 const pt = (p, r, y) => edge(p.c * r, p.s * r, y);
 const band = (o, slot, a, b, ia, ib, oa, ob, ya, yb, za, zb, color) =>
   quad4(o, slot, pt(a, ia, ya), pt(b, ib, yb), pt(b, ob, zb), pt(a, oa, za), color);
-const around = (rows, f) => rows.forEach((a, i) => f(a, rows[(i + 1) % rows.length], i));
+const around = (rows, f) =>
+  rows.forEach((a, i) => {
+    f(a, rows[(i + 1) % rows.length], i);
+  });
 
 function bowlShell(o, rows, level) {
   around(rows, (a, b, i) => {

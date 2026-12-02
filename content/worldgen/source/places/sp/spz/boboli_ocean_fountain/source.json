@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boboli_ocean_fountain",
+  "kind": "static-structure",
+  "title": "Fontana dell'Oceano, Boboli Gardens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boboli_ocean_fountain",
+        "output": "assets/places/sp/spz/boboli_ocean_fountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa353517ef4ca76ec9325bc15460dedb038c8a3f709ff4cc075b6754a4e68cb8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boboli_ocean_fountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sculpture",
+        "path": "models/sculpture.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

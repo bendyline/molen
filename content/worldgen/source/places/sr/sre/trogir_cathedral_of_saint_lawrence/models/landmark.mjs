@@ -608,9 +608,9 @@ function balconyFlag(out, level) {
     quad4(out, 'flag', ...face, tint);
     quad4(out, 'flag', ...face.toReversed(), tint);
   };
-  [rgb('c04348'), rgb('dfded4'), rgb('415f93')].forEach((tint, i) =>
-    patch(0, 1, i / 3, (i + 1) / 3, tint, 0),
-  );
+  [rgb('c04348'), rgb('dfded4'), rgb('415f93')].forEach((tint, i) => {
+    patch(0, 1, i / 3, (i + 1) / 3, tint, 0);
+  });
   if (level === 3)
     for (let i = 0; i < 5; i++)
       for (let j = 0; j < 5; j++) {

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_medicea_poggio_a_caiano",
+  "kind": "static-structure",
+  "title": "Villa Medicea di Poggio a Caiano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_medicea_poggio_a_caiano",
+        "output": "assets/places/sp/spz/villa_medicea_poggio_a_caiano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2eddda7d2c923f4dce4592b067ac25ccdabc318108273ec25414e662f6eb613"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_medicea_poggio_a_caiano",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "villa-exterior",
+        "path": "models/villa-exterior.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

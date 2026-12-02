@@ -98,7 +98,7 @@ describe('landmark ground reference', () => {
       expect.objectContaining({ signal: tile.signal }),
     );
   });
-  it('requires a cross-tile host sampler for every extended terrain piece', async () => {
+  it('uses the same reference for every extended piece and honors a host override', async () => {
     const extended: StructurePlacement = { ...entry, bounds: [-0.001, -0.001, 0.002, 0.001] };
     expect(getSchema('structure-placements')?.zod.safeParse(catalog(extended)).success).toBe(true);
     expect(() => createStructureIndex(catalog(extended))).not.toThrow();
@@ -118,9 +118,21 @@ describe('landmark ground reference', () => {
     expect(await resolveStructureElevation(extended, b, 1)).toBeUndefined();
     expect(first).not.toHaveBeenCalled();
     expect(second).not.toHaveBeenCalled();
+    const source = vi.fn(async (_x: number, _z: number) => 60);
+    a.sampleSourceHeight = source;
+    expect(await resolveStructureElevation(extended, a, 1)).toBe(52);
+    expect(await resolveStructureElevation(extended, { ...b, sampleSourceHeight: source }, 1)).toBe(
+      52,
+    );
+    expect(source.mock.calls).toHaveLength(2);
+    expect(source.mock.calls[0]).toEqual(source.mock.calls[1]);
+    expect(source.mock.calls[0]?.[0]).toBeCloseTo(150);
+    expect(source.mock.calls[0]?.[1]).toBeCloseTo(50);
     const sample = vi.fn(async (_coordinate: readonly [number, number]) => 53);
     expect(await resolveStructureElevation(extended, a, 1, sample)).toBe(45);
     expect(await resolveStructureElevation(extended, b, 1, sample)).toBe(45);
+    expect(await resolveStructureElevation(extended, a, 1, () => undefined)).toBeUndefined();
+    expect(source).toHaveBeenCalledTimes(2);
     expect(sample.mock.calls.map((call) => call[0])).toEqual([reference.anchor, reference.anchor]);
   });
   it('retains local terrain and absolute datum behavior, with explicit missing coverage', async () => {
@@ -377,9 +389,10 @@ describe('landmark ground reference', () => {
     }
   });
   it.each([
-    false,
-    true,
-  ])('keeps extended reference pieces and road fallback coherent (host: %s)', async (host) => {
+    'unavailable',
+    'source',
+    'host',
+  ])('keeps extended reference pieces and road fallback coherent (%s)', async (mode) => {
     const load = vi.fn(async () =>
       new THREE.Group().add(
         new THREE.Mesh(new THREE.BoxGeometry(180, 2, 10), new THREE.MeshStandardMaterial()),
@@ -395,7 +408,7 @@ describe('landmark ground reference', () => {
     const r = createWorldgenSemanticRenderers(pack, {
       structures: createStructureIndex(catalog(extended)),
       structureObjects: models,
-      ...(host ? { sampleStructureTerrain: async () => 53 } : {}),
+      ...(mode === 'host' ? { sampleStructureTerrain: async () => 53 } : {}),
       roads: {
         surfaceRenderer: {
           createTileAsync: async (tile: TerrainSemanticTile) => {
@@ -434,6 +447,7 @@ describe('landmark ground reference', () => {
         const ctx = {
           ...context(),
           origin: [offset, 0] as [number, number],
+          ...(mode === 'source' ? { sampleSourceHeight: async () => 53 } : {}),
           heightfield: new Heightfield(new Float32Array(9), 3, 3, {
             origin: [offset, 0],
             worldSize: [100, 100],
@@ -443,10 +457,10 @@ describe('landmark ground reference', () => {
         const out = await r.humanFeatures.createTile(tile, ctx);
         if (out) outputs.push(out);
         const piece = out?.getObjectByName('structure:bridge');
-        if (host) expect(piece?.userData.structureElevation).toBe(45);
+        if (mode !== 'unavailable') expect(piece?.userData.structureElevation).toBe(45);
         else expect(piece).toBeUndefined();
       }
-      if (host) {
+      if (mode !== 'unavailable') {
         expect(load).toHaveBeenCalledTimes(1);
         expect(seen[0]?.transportation).toHaveLength(0);
         expect(seen[1]?.transportation[0]?.bridgeConnections?.map((c) => c.elevation)).toEqual([

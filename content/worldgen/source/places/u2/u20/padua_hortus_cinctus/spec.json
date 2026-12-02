@@ -1,0 +1,451 @@
+{
+  "id": "padua_hortus_cinctus",
+  "planId": "padua_hortus_cinctus",
+  "title": "Hortus Cinctus, Botanical Garden of Padua",
+  "assetId": "molen.worldgen.structure.padua_hortus_cinctus",
+  "category": "landmark",
+  "mapFeatureId": "way/1485806608",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.8807572,
+    "latitude": 45.3991155
+  },
+  "visualBrief": "The original circular walled botanical garden, with four open wrought-iron entrances, weathered stone piers and ornamental urns, a pale stone balustrade, small low plant beds and the geometric interior paths.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u20/padua_hortus_cinctus/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/824/",
+    "https://heritage.unipd.it/en/ortobotanico/",
+    "https://ortobotanico1545.it/wp-content/uploads/2025/10/allegato_4_manufatti_antichi_redux-1.pdf#page=20",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://build.protomaps.com/20261130.pmtiles"
+  ],
+  "geographicProposal": {
+    "id": "padua-hortus-cinctus",
+    "title": "Hortus Cinctus, Botanical Garden of Padua",
+    "asset": "molen.worldgen.structure.padua_hortus_cinctus",
+    "anchor": [
+      11.8807572,
+      45.3991155
+    ],
+    "heading": -0.1466076571675237,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 13.9786,
+    "bounds": [
+      11.88015241249367,
+      45.39867193875268,
+      11.881343786865276,
+      45.39951886423111
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Hortus Cinctus, Botanical Garden of Padua",
+        "Orto rinascimentale",
+        "Hortus Cinctus"
+      ],
+      "maxDistance": 20
+    },
+    "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "note": "Place the exact circular garden on the aerially registered central crossroads and gateway axis. Preserve native buildings, aquatic beds and the ground outside the ring.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6113ae5d8fa4bae41e1af3c32c2c32b249eeb9719d466fe1c39e3b71d5e1cea5",
+    "groundCutout": {
+      "outline": [
+        [
+          1.812622310454148,
+          1.2122580627385076
+        ],
+        [
+          1.0143580627385076,
+          2.010522310454148
+        ],
+        [
+          -0.11455806273850738,
+          2.010522310454148
+        ],
+        [
+          -0.912822310454148,
+          1.2122580627385076
+        ],
+        [
+          -0.9128223104541482,
+          0.08334193726149275
+        ],
+        [
+          -0.11455806273850827,
+          -0.7149223104541477
+        ],
+        [
+          1.0143580627385078,
+          -0.7149223104541479
+        ],
+        [
+          1.8126223104541477,
+          0.08334193726149164
+        ]
+      ],
+      "preservePaving": true,
+      "pavingOutlines": [
+        [
+          [
+            -2.92,
+            -2.92
+          ],
+          [
+            -20.5,
+            -2.92
+          ],
+          [
+            -20.5,
+            -20.5
+          ],
+          [
+            -2.92,
+            -20.5
+          ]
+        ],
+        [
+          [
+            2.92,
+            2.92
+          ],
+          [
+            20.5,
+            2.92
+          ],
+          [
+            20.5,
+            20.5
+          ],
+          [
+            2.92,
+            20.5
+          ]
+        ],
+        [
+          [
+            -2.92,
+            2.92
+          ],
+          [
+            -20.5,
+            2.92
+          ],
+          [
+            -20.5,
+            20.5
+          ],
+          [
+            -2.92,
+            20.5
+          ]
+        ],
+        [
+          [
+            2.92,
+            -2.92
+          ],
+          [
+            20.5,
+            -2.92
+          ],
+          [
+            20.5,
+            -20.5
+          ],
+          [
+            2.92,
+            -20.5
+          ]
+        ]
+      ],
+      "basis": "The geometric planting quarters in the University of Padua daylight aerial are open gravel and planting beds. Clip only their generic widened paving. Keep the original footpath geometry, the gravel cross, access paths and independently mapped aquatic beds. The small central opening is the interior of the visible octagonal basin."
+    }
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "cut": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.88
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.2
+      },
+      "path": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.97
+      },
+      "soil": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.96
+      },
+      "foliage": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 0.66,
+    "module": "content/worldgen/source/places/u2/u20/padua_hortus_cinctus/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.2
+          },
+          "path": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.96
+          },
+          "foliage": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.26
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.2
+          },
+          "path": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.96
+          },
+          "foliage": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.2
+          },
+          "path": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.96
+          },
+          "foliage": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "circular-wall-and-four-quarters",
+      "position": [
+        -69,
+        73,
+        63
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "west-gate-stone-urns-and-iron",
+      "position": [
+        -54,
+        2.45,
+        -3
+      ],
+      "lookAt": [
+        -41,
+        1.95,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "gravel-cross-and-geometric-beds",
+      "position": [
+        -13,
+        32,
+        0
+      ],
+      "lookAt": [
+        3,
+        0,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "east-and-north-open-entrances",
+      "position": [
+        47,
+        21,
+        -36
+      ],
+      "lookAt": [
+        18,
+        0,
+        -14
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "Exterior only. The path geometry follows the aerial photograph. Plant beds represent their geometry and broad growing-season appearance, with generalized low vegetation instead of a botanical inventory.",
+    "Ring elevation follows stock Terrarium. The known gate ornaments are represented by simplified wrought leaves. The limits of the property also include the exterior collections, historic trees and other buildings that are outside this circular model.",
+    "Conserve independently mapped ponds, buildings, paths and fountains. This model includes the photographed octagonal basin and its masonry surround."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -45,
+      -0.844102144241333,
+      -45
+    ],
+    "max": [
+      45,
+      4.7533135414123535,
+      45
+    ]
+  },
+  "size": [
+    90,
+    5.5974156856536865,
+    90
+  ],
+  "mesh": {
+    "triangles": 25366,
+    "vertices": 54700,
+    "materials": 5,
+    "bytes": 2276848,
+    "sha256": "sha256:db982a2f46655d67280867d9355cbd8aa3f6956ddef02303a4000838146ec09f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

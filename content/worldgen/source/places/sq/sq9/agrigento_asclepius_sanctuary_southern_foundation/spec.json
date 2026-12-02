@@ -1,0 +1,239 @@
+{
+  "id": "agrigento_asclepius_sanctuary_southern_foundation",
+  "planId": "agrigento_asclepius_sanctuary_southern_foundation",
+  "title": "Southern foundation at the Sanctuary of Asclepius, Agrigento",
+  "assetId": "molen.worldgen.structure.agrigento_asclepius_sanctuary_southern_foundation",
+  "category": "ruins",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.589580953121185,
+    "latitude": 37.28244732123384
+  },
+  "visualBrief": "A small independently visible stone foundation south of Temple H in the Sanctuary of Asclepius. Its worn low courses form an uneven quadrangular outline around an open center.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_asclepius_sanctuary_southern_foundation/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/831/",
+    "https://whc.unesco.org/en/documents/121522",
+    "https://www2.regione.sicilia.it/beniculturali/dirbenicult/musei/cartedelleareearcheologiche/ValleDeiTempliAgrigento.pdf#page=32",
+    "https://www.openstreetmap.org/way/366700381",
+    "https://www.google.com/maps/@37.28244,13.58954,87m/data=!3m1!1e3",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/203552/281935"
+  ],
+  "geographicProposal": {
+    "id": "agrigento-asclepius-sanctuary-southern-foundation",
+    "title": "Southern foundation at the Sanctuary of Asclepius, Agrigento",
+    "asset": "molen.worldgen.structure.agrigento_asclepius_sanctuary_southern_foundation",
+    "anchor": [
+      13.589580953121185,
+      37.28244732123384
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 27.75387191772461,
+    "bounds": [
+      13.58953825614706,
+      37.28241014805929,
+      13.58962365009531,
+      37.28248182677113
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Southern foundation at the Sanctuary of Asclepius, Agrigento",
+        "Southern foundation at the Sanctuary of Asclepius",
+        "Fondazione a sud del Tempio di Esculapio"
+      ],
+      "maxDistance": 0.8
+    },
+    "source": "https://www.google.com/maps/@37.28244,13.58954,87m/data=!3m1!1e3",
+    "note": "Keep the existing Temple H replacement independent. The low exposed foundation is additive on stock terrain and keeps the visible dirt approach south of the terrace.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2764f8ac5ac0e68538b94b762d739395aaacaff24b6816a81b0e0ab5e998bc94"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "coping": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.24,
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_asclepius_sanctuary_southern_foundation/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.049
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.019
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.8,
+    "focus": {
+      "center": [
+        0,
+        0.12,
+        0.1
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-foundation-and-temple-gap",
+      "position": [
+        3.8,
+        2.45,
+        5.05
+      ],
+      "lookAt": [
+        0.05,
+        0.23,
+        -0.12
+      ],
+      "fov": 55
+    },
+    {
+      "name": "weathered-blocks-and-open-center",
+      "position": [
+        -3.25,
+        1.15,
+        3.4
+      ],
+      "lookAt": [
+        0.2,
+        0.13,
+        0.1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "detached-outline-from-above",
+      "position": [
+        2.45,
+        8.1,
+        1.8
+      ],
+      "lookAt": [
+        0,
+        0.1,
+        -0.52
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The archaeological purpose and original construction height remain uncertain. The asset represents only the exposed stone bands about 3.6 × 4.0 m overall. The courses and 0.18–0.26 m crest relief are photograph-based approximations.",
+    "The detached feature is registered from two independent overhead views and the park oblique. The continuing cistern, perimeter and room traces, stoa, naiskos and other precinct features remain pending.",
+    "The existing standing temple, its front steps, native ridge and curving dirt route remain in use. The modern overhead does not resolve further buried fabric."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1.7818135023117065,
+      -0.10337290912866592,
+      -1.8424999713897705
+    ],
+    "max": [
+      1.6798546314239502,
+      0.3348786532878876,
+      2.1378252506256104
+    ]
+  },
+  "size": [
+    3.4616681337356567,
+    0.4382515624165535,
+    3.980325222015381
+  ],
+  "mesh": {
+    "triangles": 896,
+    "vertices": 1792,
+    "materials": 2,
+    "bytes": 77324,
+    "sha256": "sha256:7a2147b4e125605549c4e3f7d5003284736b5e7229113b29ac614bfc0087dcd0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

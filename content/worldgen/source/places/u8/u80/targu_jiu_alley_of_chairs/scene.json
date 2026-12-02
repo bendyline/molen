@@ -1,0 +1,81 @@
+{
+  "format": "molen/scene@3",
+  "name": "Alley of Chairs, Târgu Jiu",
+  "seed": "targu_jiu_alley_of_chairs",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      12,
+      40,
+      48
+    ],
+    "lookAt": [
+      0,
+      0.25,
+      0
+    ],
+    "fov": 58
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.targu_jiu_alley_of_chairs",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#e5ecf4",
+            "ground": "#888e96",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              -0.55,
+              0.69,
+              -0.3
+            ],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

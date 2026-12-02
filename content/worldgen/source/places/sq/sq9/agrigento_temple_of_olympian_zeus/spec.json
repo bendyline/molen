@@ -1,0 +1,271 @@
+{
+  "id": "agrigento_temple_of_olympian_zeus",
+  "planId": "agrigento_temple_of_olympian_zeus",
+  "title": "Temple of Olympian Zeus, Agrigento",
+  "assetId": "molen.worldgen.structure.agrigento_temple_of_olympian_zeus",
+  "category": "ruins",
+  "mapFeatureId": "node/918323935",
+  "wikidataId": "Q2000309",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.584213,
+    "latitude": 37.290828
+  },
+  "visualBrief": "The surviving low, open ruins of Temple B at Agrigento, with stepped limestone fragments, an exposed cella return, angular collapse piles and several fallen rounded architectural pieces.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_temple_of_olympian_zeus/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/831/",
+    "https://www2.regione.sicilia.it/beniculturali/dirbenicult/musei/cartedelleareearcheologiche/ValleDeiTempliAgrigento.pdf#page=12",
+    "https://www.parchium.it/it/visitare-la-valle-dei-templi/standard/poi/201/",
+    "https://www.unipa.it/dipartimenti/cultureesocieta/Missioni-Archeologiche/Missioni-in-Sicilia/Agrigento/",
+    "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer",
+    "https://www.openstreetmap.org/node/918323935",
+    "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/19/203537/281927"
+  ],
+  "geographicProposal": {
+    "id": "agrigento-temple-of-olympian-zeus",
+    "title": "Temple of Olympian Zeus, Agrigento",
+    "asset": "molen.worldgen.structure.agrigento_temple_of_olympian_zeus",
+    "anchor": [
+      13.584213,
+      37.290828
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 73.44716,
+    "bounds": [
+      13.58365789902943,
+      37.29050751710299,
+      13.585107325809757,
+      37.291204708975286
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q2000309",
+      "names": [
+        "Temple of Olympian Zeus, Agrigento",
+        "Tempio di Giove Olimpico",
+        "Tempio di Zeus Olimpico",
+        "Olympieion at Agrigento"
+      ],
+      "maxDistance": 30
+    },
+    "source": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/19/203537/281927",
+    "note": "Additive exposed ruins on stock Terrarium at the mapped archaeological point. Preserve all routes, surrounding archaeological features and both telamon exhibit sites. Separate eastern altar outside the trace.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:50473e4f8058e23e1cb127a2a1ece04b951b51cbd91004c1cf6a3d6975a02b09"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "exposed": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.12,
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_temple_of_olympian_zeus/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.56
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.75,
+    "focus": {
+      "center": [
+        14,
+        1.1,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "surviving-platform-and-ruin-field",
+      "position": [
+        12,
+        53,
+        103
+      ],
+      "lookAt": [
+        15,
+        -0.4,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "stepped-cella-return",
+      "position": [
+        59,
+        7,
+        17
+      ],
+      "lookAt": [
+        47,
+        1,
+        3
+      ],
+      "fov": 51
+    },
+    {
+      "name": "fallen-architectural-blocks",
+      "position": [
+        -19,
+        6,
+        24
+      ],
+      "lookAt": [
+        -14,
+        1.5,
+        11
+      ],
+      "fov": 54
+    },
+    {
+      "name": "broken-courses-and-open-visitor-aisle",
+      "position": [
+        -45,
+        12,
+        -35
+      ],
+      "lookAt": [
+        -6,
+        0.5,
+        -11
+      ],
+      "fov": 52
+    },
+    {
+      "name": "outer-stone-lines-from-above",
+      "position": [
+        14,
+        106,
+        -35
+      ],
+      "lookAt": [
+        16,
+        0,
+        -1
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Aerial registration controls the visible course groups. Height, stone count, battered corners and the shapes of individual collapsed fragments are photo-based estimates.",
+    "Only exposed portions of the temple platform and collapse field are represented. Routes and stock terrain stay in place. The detached eastern altar, recumbent cast and reconstructed upright telamon are separate targets."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -46.019020080566406,
+      -2.1653802394866943,
+      -36.19340133666992
+    ],
+    "max": [
+      75.18157196044922,
+      3.955840587615967,
+      31.315603256225586
+    ]
+  },
+  "size": [
+    121.20059204101562,
+    6.121220827102661,
+    67.50900459289551
+  ],
+  "mesh": {
+    "triangles": 14692,
+    "vertices": 25392,
+    "materials": 2,
+    "bytes": 1092468,
+    "sha256": "sha256:01fd4d0d749ead450d40785c00cc57e6eff6f746cc0671fbcf477e24baec0457"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

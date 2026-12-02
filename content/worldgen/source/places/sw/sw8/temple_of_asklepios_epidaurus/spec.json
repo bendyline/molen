@@ -1,0 +1,296 @@
+{
+  "id": "temple_of_asklepios_epidaurus",
+  "planId": "temple_of_asklepios_epidaurus",
+  "title": "Temple of Asklepios, Epidaurus",
+  "assetId": "molen.worldgen.structure.temple_of_asklepios_epidaurus",
+  "category": "ruins",
+  "mapFeatureId": "way/150017964",
+  "wikidataId": "Q17587201",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.074505031108856,
+    "latitude": 37.59862825459719
+  },
+  "visualBrief": "Surviving foundations of the Temple of Asklepios at Epidaurus with a low three-sided stone rim, an open earth floor, and broken eastern stone beds and fragments.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/temple_of_asklepios_epidaurus/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.argolisculture.gr/media/1581/sanctuary-of-asklepios-at-epidavros.pdf#page=4",
+    "https://www.greekunescomonuments.gr/en/monument/sanctuary-of-asklepios-at-epidaurus/",
+    "https://dspace.lib.ntua.gr/xmlui/handle/123456789/56917?show=full",
+    "https://commons.wikimedia.org/wiki/File:Temple_of_Asclepius_at_Epidaurus_Asclepieion.jpg",
+    "https://commons.wikimedia.org/wiki/File:Temple_of_Asclepius%2C_Epidaurus%2C_202455.jpg",
+    "https://visitworldheritage.com/en/eu/epidaurus-revisited-and-the-history-of-health-by-vasileios-lambrinoudakis/53759886-df5b-4ee3-8d87-ac2d16ed49bc",
+    "https://gis.ktimanet.gr/wms/wmsopen/index.html",
+    "https://www.openstreetmap.org/way/150017964"
+  ],
+  "geographicProposal": {
+    "id": "temple-of-asklepios-epidaurus",
+    "title": "Temple of Asklepios, Epidaurus",
+    "asset": "molen.worldgen.structure.temple_of_asklepios_epidaurus",
+    "anchor": [
+      23.074505031108856,
+      37.59862825459719
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 324.4368133544716,
+    "bounds": [
+      23.074310723981714,
+      37.598523034452576,
+      23.074698376018286,
+      37.5987343656448
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q17587201",
+      "names": [
+        "Temple of Asklepios, Epidaurus",
+        "Ναός Ασκληπιού",
+        "Temple of Asclepius",
+        "Temple of Asklepios",
+        "Tempel des Asclepios"
+      ],
+      "maxDistance": 28
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -15.140345609176164,
+          -4.731358003245547
+        ],
+        [
+          12.301530807455633,
+          -9.699283904240888
+        ],
+        [
+          15.140345609176164,
+          4.731358004928675
+        ],
+        [
+          -12.53809870759901,
+          9.699283906485059
+        ]
+      ],
+      "minimumCoverage": 0.91,
+      "basis": "Exact four-corner archived Protomaps shell 35184522106796. Adjacent sanctuary footprints and all native ground and paths retain their own map geometry."
+    },
+    "source": "https://www.openstreetmap.org/way/150017964",
+    "note": "Extant foundations at the exact mapped Temple of Asklepios POI. Native sanctuary ground, paths, Tholos, Abaton and Great Altar retain independent ownership.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e54ac0e06ec7fdca4ff042a7c33e93986e7865ff24224bc6533b84c66ed06831"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "pale": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "poros": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.24,
+    "module": "content/worldgen/source/places/sw/sw8/temple_of_asklepios_epidaurus/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "poros": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "poros": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.055
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "poros": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.02
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.25,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-foundation-beds",
+      "position": [
+        24.83768174286272,
+        4.4,
+        7.961128415009015
+      ],
+      "lookAt": [
+        4.221421329471118,
+        0.32,
+        -0.2638218320880664
+      ],
+      "fov": 47
+    },
+    {
+      "name": "open-footprint-and-courses",
+      "position": [
+        -14.107870812136117,
+        19,
+        22.91217975549419
+      ],
+      "lookAt": [
+        0,
+        0.21,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "west-stone-rim",
+      "position": [
+        -19.24516420480435,
+        2.6,
+        -5.730938381287762
+      ],
+      "lookAt": [
+        -8.436197360219083,
+        -0.1,
+        -1.6592390121476064
+      ],
+      "fov": 49
+    },
+    {
+      "name": "eastern-fragments-and-joints",
+      "position": [
+        13.925238649439732,
+        3.1,
+        -9.459795376018974
+      ],
+      "lookAt": [
+        7.904259080596384,
+        0.55,
+        -2.3606542285581766
+      ],
+      "fov": 52
+    },
+    {
+      "name": "native-foundation-overhead",
+      "position": [
+        0.07196785599788569,
+        37,
+        0.39347252471178673
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The terrain tile is coarser than the masonry. Heights and exposed course and fragment positions are estimated from public daylight photographs over the stock grade.",
+    "The sanctuary ground and nearby structures retain their map sources. The source models the visible foundation beds, with the lost columned upper temple and proposed restoration outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.538654327392578,
+      -1.0726836919784546,
+      -8.568534851074219
+    ],
+    "max": [
+      14.435477256774902,
+      1.1239744424819946,
+      9.232531547546387
+    ]
+  },
+  "size": [
+    28.97413158416748,
+    2.196658134460449,
+    17.801066398620605
+  ],
+  "mesh": {
+    "triangles": 8756,
+    "vertices": 15920,
+    "materials": 2,
+    "bytes": 680236,
+    "sha256": "sha256:547cf226e910371937a62d5f540f6cf399c894ef2f16d2688e6f357a354152f3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

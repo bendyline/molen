@@ -1,0 +1,52 @@
+{
+  "format": "molen/scene@3",
+  "name": "Oratory of Phalaris, Agrigento neutral study",
+  "seed": "agrigento_oratory_of_phalaris",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": { "mode": "fixed", "position": [7, 5.1, 20], "lookAt": [0, 3.2, 2], "fov": 43 },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.agrigento_oratory_of_phalaris",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [0.44, 0.75, 0.5],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.79, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [155, 1.18, 155] },
+          "materialRef": "palette:#b7b6af",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "format": "molen/scene@3",
+  "name": "Gate of the Kiss south stone bench, Târgu Jiu",
+  "seed": "targu_jiu_gate_bench_south",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      2.7,
+      1.5,
+      3.2
+    ],
+    "lookAt": [
+      0,
+      0.42,
+      0
+    ],
+    "fov": 43
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.targu_jiu_gate_bench_south",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#e8f1f9",
+            "ground": "#abb1b4",
+            "intensity": 2.2
+          },
+          "sun": {
+            "direction": [
+              103.40470262655154,
+              80,
+              48.03610594869699
+            ],
+            "color": "#ffffff",
+            "intensity": 3.45,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.05,
+          "shadows": "high"
+        }
+      }
+    }
+  ]
+}

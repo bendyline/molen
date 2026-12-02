@@ -563,7 +563,9 @@ function belfry(o, level) {
 export function buildLevel(out, level) {
   nave(out, level);
   facade(out, level);
-  domes.forEach((d, i) => dome(out, level, d, i));
+  domes.forEach((d, i) => {
+    dome(out, level, d, i);
+  });
   belfry(out, level);
 }
 export const buildSkyline = (o) => buildLevel(o, 0);

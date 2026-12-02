@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_residential_house_iiim",
+  "kind": "static-structure",
+  "title": "House III M, Agrigento Insula III",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_residential_house_iiim",
+        "output": "assets/places/sq/sq9/agrigento_residential_house_iiim/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c74e7080ac2ce1ef6ac763277647748e21784fd13a0c8704599dc3c02c91fb9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_residential_house_iiim",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "house-iiim",
+        "path": "models/house-iiim.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "neighbor-scopes.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

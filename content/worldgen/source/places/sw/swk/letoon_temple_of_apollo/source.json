@@ -1,0 +1,59 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.letoon_temple_of_apollo",
+  "kind": "static-structure",
+  "title": "Temple of Apollo at Letoon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "terrain-portable.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.letoon_temple_of_apollo",
+        "output": "assets/places/sw/swk/letoon_temple_of_apollo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0dbbeb3e96ee90e8a408d0285cab03dc6f9397f6dd75ccb54282afeee8e9581"
+      }
+    ],
+    "generators": [
+      {
+        "id": "letoon_temple_of_apollo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      },
+      {
+        "id": "portable-site-heightfield",
+        "path": "terrain-portable.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

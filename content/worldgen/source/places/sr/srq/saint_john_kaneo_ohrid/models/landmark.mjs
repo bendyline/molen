@@ -1,3 +1,4 @@
+import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 import {
   extrude,
   fbox,
@@ -9,7 +10,6 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {

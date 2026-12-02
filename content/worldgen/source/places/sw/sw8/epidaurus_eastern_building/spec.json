@@ -1,0 +1,272 @@
+{
+  "id": "epidaurus_eastern_building",
+  "planId": "epidaurus_eastern_building",
+  "title": "Eastern Building at Epidaurus",
+  "assetId": "molen.worldgen.structure.epidaurus_eastern_building",
+  "category": "ruins",
+  "mapFeatureId": "way/150017954",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.074893951416016,
+    "latitude": 37.59851774798368
+  },
+  "visualBrief": "The Eastern Building with an open court, surviving west propylon stumps, low north shrine and the longer standing south wall.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_eastern_building/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.openstreetmap.org/way/150017954",
+    "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Asclepius_at_Epidaurus_-_Buildung_%22E%22.jpg"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-eastern-building",
+    "title": "Eastern Building at Epidaurus",
+    "asset": "molen.worldgen.structure.epidaurus_eastern_building",
+    "anchor": [
+      23.074893951416016,
+      37.59851774798368
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 326.79357910160525,
+    "bounds": [
+      23.07470362401539,
+      37.598379734718634,
+      23.075086275984606,
+      37.598655565476065
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Eastern Building at Epidaurus",
+        "Ανατολικό Κτίσμα",
+        "Building E",
+        "Edificio orientale"
+      ],
+      "maxDistance": 19
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -14.786693404048433,
+          -5.994781205218398
+        ],
+        [
+          -8.789158904211295,
+          13.363669633342662
+        ],
+        [
+          14.9628416949846,
+          6.005459895916112
+        ],
+        [
+          8.974127098926452,
+          -13.341876173984483
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only archive building 35184522106786 within the exact mapped Eastern Building footprint. Retain all separately mapped ruins, paths and stock ground."
+    },
+    "source": "https://www.openstreetmap.org/way/150017954",
+    "note": "The exact OSM four-corner footprint and matching Protomaps shell define the visible Building E. The old entry and open court are independently fitted to standard Terrarium.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:67feaa4108e83677990c92723dac014e05ed0dd4935a1c68c89f8f816ad98d8b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "exposed": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.46,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_eastern_building/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.085
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.028
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 326.79357910160525,
+    "scale": 0.7,
+    "focus": {
+      "center": [
+        0,
+        0.39,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "court-and-portico",
+      "position": [
+        -27,
+        16,
+        21
+      ],
+      "lookAt": [
+        0,
+        0.5,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "west-jamb-and-column-bases",
+      "position": [
+        -16,
+        2.9,
+        5.5
+      ],
+      "lookAt": [
+        -6,
+        1,
+        0.2
+      ],
+      "fov": 49
+    },
+    {
+      "name": "open-chambers-and-south-wall",
+      "position": [
+        11.6,
+        5.2,
+        14
+      ],
+      "lookAt": [
+        0.2,
+        0.25,
+        2
+      ],
+      "fov": 58
+    },
+    {
+      "name": "footprint-from-above",
+      "position": [
+        1,
+        27,
+        3
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Individual fragment locations and some of the inner courses are visual estimates. Adjacent arc benches and the Temple of Artemis retain their own map geometry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.24510383605957,
+      -1.0516055822372437,
+      -11.518105506896973
+    ],
+    "max": [
+      13.30060863494873,
+      1.3460744619369507,
+      11.306310653686523
+    ]
+  },
+  "size": [
+    26.5457124710083,
+    2.3976800441741943,
+    22.824416160583496
+  ],
+  "mesh": {
+    "triangles": 6824,
+    "vertices": 12344,
+    "materials": 2,
+    "bytes": 528312,
+    "sha256": "sha256:38145c9dd11052ae695fe8e480510ec52e9b44620c315118d7dda32a4016fc2c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

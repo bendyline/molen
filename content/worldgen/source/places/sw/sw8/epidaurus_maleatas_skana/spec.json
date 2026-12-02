@@ -1,0 +1,249 @@
+{
+  "id": "epidaurus_maleatas_skana",
+  "planId": "epidaurus_maleatas_skana",
+  "title": "Skana of Apollo Maleatas",
+  "assetId": "molen.worldgen.structure.epidaurus_maleatas_skana",
+  "category": "ruins",
+  "mapFeatureId": "node/8530314851",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.086073542769306,
+    "latitude": 37.59930830246084
+  },
+  "visualBrief": "Roofless Skana rooms on the sloping Apollo Maleatas site, with a high weathered west wall, lower compartment divisions, pale ashlar fragments and a circular opening in its square stone surround.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_maleatas_skana/models/skana.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.openstreetmap.org/node/8530314851",
+    "https://www.argolisculture.gr/en/list-of-monuments/sanctuary-of-apollo-maleatas-epidavros/",
+    "https://gis.ktimanet.gr/wms/wmsopen/index.html",
+    "https://commons.wikimedia.org/wiki/File:Plan_of_Sanctuary_of_Apollo_Maleatas.jpg",
+    "https://visitworldheritage.com/en/eu/asclepieion-of-epidaurus-the-sacred-centre-of-healing/082e918b-c288-4134-ae11-a4242252b9b8",
+    "https://pausanias-footsteps.nl/regios/argolis/apollo-maleatas/?lang=en",
+    "https://chronique.efa.gr/?id=16379&r=report"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-maleatas-skana",
+    "title": "Skana of Apollo Maleatas",
+    "asset": "molen.worldgen.structure.epidaurus_maleatas_skana",
+    "anchor": [
+      23.086073542769306,
+      37.59930830246084
+    ],
+    "heading": -0.5906203985458611,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        23.086073542769306,
+        37.59930830246084
+      ],
+      "modelHeight": 0,
+      "basis": "Standard z15 Terrarium at the photo-registered room center, 420.604 m."
+    },
+    "bounds": [
+      23.08593053268331,
+      37.59916933919881,
+      23.08622009093156,
+      37.59944096264727
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/node/8530314851",
+    "note": "Photo-registered Skana visible masonry only. No overlapping shell. The cistern cap, fountain, Roman entrance and Muses enclosure remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c96aa460360f6fccbf4f1bf2de2e4a550eaa3704ccb1c3f0e45af4d320f93214"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 0.41,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_maleatas_skana/models/skana.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.084
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.038
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.85,
+    "focus": {
+      "center": [
+        0,
+        0.38,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rooms-and-west-wall",
+      "position": [
+        -16.7,
+        10.8,
+        16.1
+      ],
+      "lookAt": [
+        -0.6,
+        0.3,
+        0.35
+      ],
+      "fov": 47
+    },
+    {
+      "name": "south-square-and-circular-opening",
+      "position": [
+        12.2,
+        6.8,
+        14.1
+      ],
+      "lookAt": [
+        5,
+        1.05,
+        7.5
+      ],
+      "fov": 44
+    },
+    {
+      "name": "retaining-wall-and-open-court",
+      "position": [
+        -14,
+        3.9,
+        -4.6
+      ],
+      "lookAt": [
+        -6.4,
+        0.68,
+        -2.5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "open-room-plan-and-cistern-gap",
+      "position": [
+        -1.1,
+        31,
+        9.3
+      ],
+      "lookAt": [
+        0,
+        0.34,
+        0.3
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The archived sanctuary node identifies the compound. The Skana footprint and anchor are photo-registered estimates using the Cadastre and oblique daylight aerial. There is no separate native building shell at the Skana.",
+    "The preserved rooms and high west wall are exterior visible fabric. Exact crown heights, block edges and tree-obscured partitions are approximations from the plan and daylight views.",
+    "The circular South Room opening preserves an open rim above the sampled grade. Its underground depth and deposits are outside the model scope.",
+    "The propylon threshold, Muses enclosure, fountain and the installed cistern cap lie in independent spaces. The stock hillside and paths remain in place."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.287881851196289,
+      -2.9290311336517334,
+      -9.67424201965332
+    ],
+    "max": [
+      10.709559440612793,
+      3.6475393772125244,
+      10.581225395202637
+    ]
+  },
+  "size": [
+    20.997441291809082,
+    6.576570510864258,
+    20.255467414855957
+  ],
+  "mesh": {
+    "triangles": 3372,
+    "vertices": 6744,
+    "materials": 2,
+    "bytes": 285276,
+    "sha256": "sha256:e126fffb1d07b2f56f1ec5af19907eadc0059ee909444f15effb6bff6469b6e7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

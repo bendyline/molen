@@ -1,0 +1,264 @@
+{
+  "id": "agrigento_residential_house_iic",
+  "planId": "agrigento_residential_house_iic",
+  "title": "House IIC, Agrigento Insula II",
+  "assetId": "molen.worldgen.structure.agrigento_residential_house_iic",
+  "category": "landmark",
+  "mapFeatureId": "way/217850896",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.591707499999998,
+    "latitude": 37.297487499999995
+  },
+  "visualBrief": "House IIC preserves a long narrow open peristyle with three standing shafts and stretches of weathered calcarenite wall between Cardo II and the median ambitus.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_residential_house_iic/models/house-iic.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/831/",
+    "https://www.openstreetmap.org/way/217850896",
+    "https://etd.adm.unipi.it/t/etd-09052016-134404",
+    "https://fileserver-az.core.ac.uk/download/79622601.pdf#page=89",
+    "https://map.sitr.regione.sicilia.it/gis/rest/services/ortofoto/ortofoto_2019_20cm_sicilia/ImageServer",
+    "https://www.roamintheempire.com/index.php/2025/04/16/agrigentum-part-iv/",
+    "https://www2.regione.sicilia.it/beniculturali/dirbenicult/musei/cartedelleareearcheologiche/ValleDeiTempliAgrigento.pdf#page=26"
+  ],
+  "geographicProposal": {
+    "id": "agrigento-residential-house-iic",
+    "title": "House IIC, Agrigento Insula II",
+    "asset": "molen.worldgen.structure.agrigento_residential_house_iic",
+    "anchor": [
+      13.591707499999998,
+      37.297487499999995
+    ],
+    "bounds": [
+      13.591514847419155,
+      37.29729424997772,
+      13.591813144978534,
+      37.29770174473326
+    ],
+    "heading": 0.18500490071139894,
+    "orientation": "fixed",
+    "minLevel": 15,
+    "datum": "sea-level",
+    "elevation": 135.55036,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/217850896",
+    "note": "Exposed walls, court and three standing columns of House IIC. Preserve Cardo II, the two ambitus lanes, House IIB and IID, and independent shelters.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:acaa189db3f54af4a9d1e693dd479d2b5d1fbbd32839eafae5a623c8a9d5103a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "fill": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.44,
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_residential_house_iic/models/house-iic.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "fill": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "fill": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "fill": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -1.1,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.24,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "cryptoportico-from-cardo-ii",
+      "position": [
+        -26,
+        15,
+        20
+      ],
+      "lookAt": [
+        -4,
+        0,
+        -1
+      ],
+      "fov": 47
+    },
+    {
+      "name": "long-peristyle-from-above",
+      "position": [
+        -3,
+        44,
+        2.5
+      ],
+      "lookAt": [
+        -3,
+        0,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "three-shafts-and-stone-courses",
+      "position": [
+        5.2,
+        2.9,
+        4
+      ],
+      "lookAt": [
+        -1.25,
+        1.15,
+        -4
+      ],
+      "fov": 51
+    },
+    {
+      "name": "open-ambitus-and-south-paving",
+      "position": [
+        10.5,
+        6.2,
+        16
+      ],
+      "lookAt": [
+        -1.2,
+        0.3,
+        5.9
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "Basile’s measured study establishes the west-half parcel and the 13.03-by-5.21 m peristyle between the two ambitus lanes and House IID. The model follows exposed archaeological traces and omits the external stock paths and independent surrounding fabric.",
+    "The two visitor angles establish three visible standing shafts. Exact heights, surviving column collars, erosion and smaller visible floor fragments remain approximate.",
+    "The visible court remains open on the standard Terrarium grade. The historic covered corridor, underlying depths, enclosed pavements and archaeological microterraces are beyond the present exposed-surface scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.617499351501465,
+      -1.4275870323181152,
+      -21.217483520507812
+    ],
+    "max": [
+      4.567490100860596,
+      3.304764986038208,
+      17.72749137878418
+    ]
+  },
+  "size": [
+    16.18498945236206,
+    4.732352018356323,
+    38.94497489929199
+  ],
+  "mesh": {
+    "triangles": 7708,
+    "vertices": 14842,
+    "materials": 3,
+    "bytes": 629324,
+    "sha256": "sha256:a76a3d7b702f6d8a9cd20fe13616825378cd8c12c3be950341c8dd62d4bfe984"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

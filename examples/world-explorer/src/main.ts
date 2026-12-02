@@ -30,7 +30,7 @@ import {
   createEarthFog,
   createEarthRoadAlignments,
   createEarthRoadSigns,
-  createEarthSiteGrading,
+  createEarthSiteGradingStages,
   createEarthSky,
   createEarthTilePreloader,
   createEarthWorldgen,
@@ -1119,6 +1119,7 @@ async function main(): Promise<void> {
   );
   let realSemanticLayers: TerrainPyramidTileLayer[] = [];
   let roadGrading: TerrainRoadGrading | undefined;
+  const siteGrading = createEarthSiteGradingStages(content.siteGrades, loaded.descriptor);
   let provideTunnelHeights!: (source: TerrainPyramidHeightSource) => void;
   const tunnelHeightsReady = new Promise<TerrainPyramidHeightSource>((resolve) => {
     provideTunnelHeights = resolve;
@@ -1183,6 +1184,10 @@ async function main(): Promise<void> {
           heights: {
             load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
           },
+          ...(siteGrading.correctReferenceGround !== undefined
+            ? { correctReferenceGround: siteGrading.correctReferenceGround }
+            : {}),
+          ...(roadAlignments?.tunnelPortalAt ? { portalAt: roadAlignments.tunnelPortalAt } : {}),
         },
         // Level the ground under roads and stack bridges clear of what they cross, read with
         // each tile's neighbors. ?roadGrading=0 turns both off, ?earthworks=0 the leveling only.
@@ -1192,6 +1197,9 @@ async function main(): Promise<void> {
                 heights: {
                   load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
                 },
+                ...(siteGrading.correctReferenceGround !== undefined
+                  ? { correctReferenceGround: siteGrading.correctReferenceGround }
+                  : {}),
                 earthworks: params.get('earthworks') !== '0',
               },
             }
@@ -1237,7 +1245,14 @@ async function main(): Promise<void> {
                   content.airports,
                 ),
               },
-              featuresLayer: { renderer: observeRoads(worldgen.humanFeatures) },
+              featuresLayer: {
+                renderer: withEarthLandcoverPatches(
+                  observeRoads(worldgen.humanFeatures),
+                  landcoverPatches,
+                  metersPerUnit,
+                  'features',
+                ),
+              },
             }
           : {
               landcoverLayer: {
@@ -1433,7 +1448,8 @@ async function main(): Promise<void> {
   const groundGrading = composeEarthGroundGrading(
     roadGrading,
     content.airports ? createAirportTerrainGrading(content.airports) : undefined,
-    createEarthSiteGrading(content.siteGrades, loaded.descriptor),
+    siteGrading.afterRoads,
+    siteGrading.beforeRoads,
   );
   const pyramidEarth: TerrainPackagePyramidStream | undefined = adaptive
     ? await createTerrainPackagePyramidStream(loaded.descriptor, {

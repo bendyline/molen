@@ -1,0 +1,241 @@
+{
+  "id": "giants_causeway_the_boot",
+  "planId": "giants_causeway_the_boot",
+  "title": "Giant’s Boot at Port Noffer",
+  "assetId": "molen.worldgen.structure.giants_causeway_the_boot",
+  "category": "natural-feature",
+  "mapFeatureId": "node/692182593",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -6.508278250694275,
+    "latitude": 55.23990507965726
+  },
+  "visualBrief": "Giant’s Boot, the low, round basalt boulder at Port Noffer, with an upturned northwest toe, high fractured heel, pale lichen patches and dark damp sole at the shore.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcg/giants_causeway_the_boot/models/boot-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/369/",
+    "https://whc.unesco.org/en/list/369/maps/",
+    "https://www.openstreetmap.org/node/692182593",
+    "https://www.nationaltrust.org.uk/visit/northern-ireland/giants-causeway/visiting-giants-causeway-with-family",
+    "https://www.geograph.org.uk/photo/7097975",
+    "https://commons.wikimedia.org/wiki/File:Giant%27s_Boot.jpg"
+  ],
+  "geographicProposal": {
+    "id": "giants-causeway-the-boot",
+    "title": "Giant’s Boot at Port Noffer",
+    "asset": "molen.worldgen.structure.giants_causeway_the_boot",
+    "anchor": [
+      -6.508278250694275,
+      55.23990507965726
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2.36328,
+    "bounds": [
+      -6.508328948257049,
+      55.23987711720581,
+      -6.508228531248557,
+      55.23993301126994
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Giant’s Boot at Port Noffer",
+        "Giant's Boot",
+        "Giant’s Boot",
+        "The Boot"
+      ],
+      "maxDistance": 7
+    },
+    "source": "https://www.openstreetmap.org/node/692182593",
+    "note": "The original OSM and archived PMTiles Giant’s Boot pins agree within a few centimetres. Local Terrarium samples set the base against the shore; a roughly northwest toe faces the nearby water in daylight. No native path, terrain, building or water masking.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a4e4603faad430bf62068b8d9a47ce07c06aa9da8d43c537979f6918a3a231a1"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "basalt": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.93,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.125,
+    "module": "content/worldgen/source/places/gc/gcg/giants_causeway_the_boot/models/boot-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "basalt": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.07
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "basalt": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.034
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "basalt": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.018
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.19,
+    "focus": {
+      "center": [
+        0,
+        0.81,
+        0
+      ]
+    },
+    "cameraYaw": -1.35,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "visitor-side-heel-and-upturned-toe",
+      "position": [
+        -2.25,
+        1.6,
+        3.1
+      ],
+      "lookAt": [
+        0,
+        0.82,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "west-side-lichen-and-wet-basalt",
+      "position": [
+        -3.5,
+        2.65,
+        0.38
+      ],
+      "lookAt": [
+        0,
+        0.87,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "northwest-toe-and-heel-shoulders",
+      "position": [
+        -2.7,
+        2.68,
+        -2.6
+      ],
+      "lookAt": [
+        0,
+        0.83,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "bounded-contact-and-retained-footway",
+      "position": [
+        -4,
+        7.2,
+        10
+      ],
+      "lookAt": [
+        0,
+        0.1,
+        3
+      ],
+      "fov": 54
+    },
+    {
+      "name": "port-noffer-location",
+      "position": [
+        -17,
+        28,
+        34
+      ],
+      "lookAt": [
+        0,
+        0.35,
+        5
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The named original OSM and archived PMTiles points identify the Boot within their shared point tolerance. The roughly two-metre form, approximate northwest toe and close contact stones follow current-form photographs. The ordinary overhead image cannot distinguish the Boot from every nearby boulder with survey precision.",
+    "The Boot’s cool ash-gray and charcoal basalt, pale gray-white lichen and soft ochre or olive patches follow the daylight references. The dark undersides and thin fracture seams remain local to the rock.",
+    "Reconstruction covers one boulder and its immediate rock contacts. The adjacent independent boulder, surrounding foreshore, two retained archived paths, water and other named outcrops keep their own representation. No cutout or route replacement is applied."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1.1153850555419922,
+      -0.23954758048057556,
+      -1.142622470855713
+    ],
+    "max": [
+      1.0765124559402466,
+      2.1318047046661377,
+      1.0310946702957153
+    ]
+  },
+  "size": [
+    2.1918975114822388,
+    2.3713522851467133,
+    2.1737171411514282
+  ],
+  "mesh": {
+    "triangles": 6104,
+    "vertices": 18000,
+    "materials": 1,
+    "bytes": 722808,
+    "sha256": "sha256:e7a3ad8943140c8e7d606a97e82f7614a84480ed4a0f60a380128f156afc8c68"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -270,13 +270,14 @@ function merlon(out, a, b, z, side, height, stage, tint) {
 }
 function parapets(out, stage) {
   const [a, b] = endpoints;
-  const pitch = stage === 0 ? 5.52 : stage === 1 ? 3.25 : 2.54;
+  const pitch = stage === 0 ? 5.85 : stage === 1 ? 3.25 : 2.54;
   for (const side of [-1, 1]) {
     // Seat the parapet inside the outer masonry so its toe covers the deck joint.
     const z = (x) => edge(x, side) - 0.02 * side;
-    for (let i = 1; i < edges.length; i++) {
-      const x = edges[i - 1][0],
-        xx = edges[i][0];
+    const stations = [...new Set([...edges, ...deckProfile].map(([x]) => x))].sort((a, b) => a - b);
+    for (let i = 1; i < stations.length; i++) {
+      const x = stations[i - 1],
+        xx = stations[i];
       lip(out, x, xx, z, side, -0.35, 1.48, C.red);
       if (stage >= 2) {
         panelAt(
@@ -308,9 +309,18 @@ function pavedDeck(out, stage) {
     n = [10, 20, 44, 63][stage];
   const cols = stage >= 2 ? [-1, -0.63, -0.34, 0.34, 0.63, 1] : [-1, 1];
   const z = (x, s) => (s < 0 ? (edge(x, -1) + 0.72) * -s : (edge(x, 1) - 0.72) * s);
-  for (let j = 0; j < n; j++) {
-    const i = blend(a, b, j / n),
-      k = blend(a, b, (j + 1) / n);
+  // Preserve authored grade breaks at every LOD; a uniform tessellation otherwise
+  // bridges over a kink and opens a narrow gap beside the parapet.
+  const stations = [
+    ...new Set([
+      ...Array.from({ length: n + 1 }, (_, i) => blend(a, b, i / n)),
+      ...deckProfile.map(([x]) => x),
+      ...edges.map(([x]) => x),
+    ]),
+  ].sort((a, b) => a - b);
+  for (let j = 0; j + 1 < stations.length; j++) {
+    const i = stations[j],
+      k = stations[j + 1];
     for (let q = 0; q < cols.length - 1; q++) {
       const [l, r] = [cols[q], cols[q + 1]];
       ledge(

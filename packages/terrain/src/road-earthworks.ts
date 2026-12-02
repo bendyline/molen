@@ -7,7 +7,9 @@
  * ground beside them cut or filled to meet them. This grades a tile's heightfield the same way,
  * so the terrain mesh, everything draped on it and everything that drives on it agree.
  */
+import { bridgeDeckHeightFn } from './bridge-profile';
 import { Heightfield } from './heightfield';
+import { terrainLinePath } from './line-path';
 import { pointInPolygon, polygonBounds } from './polygon';
 import {
   type TerrainPyramidDescriptor,
@@ -22,7 +24,12 @@ import type {
   TerrainSemanticPolygon,
   TerrainTransportationFeature,
 } from './semantic-types';
-import { isAeroway, transportKind, transportWidth } from './transport-features';
+import {
+  isAeroway,
+  transportKind,
+  transportSurfaceLift,
+  transportWidth,
+} from './transport-features';
 
 /** Meters either way along a road over which its profile is averaged. */
 export const ROAD_PROFILE_WINDOW = 30;
@@ -56,6 +63,8 @@ export interface RoadEarthworkLine {
    * one tile are graded into that tile and each of its neighbors.
    */
   heights: Float32Array;
+  /** Allow absolute ground alignments to cap the inferred bench without adding fill. */
+  heightCeilings?: Float32Array;
 }
 
 /**
@@ -71,7 +80,7 @@ export interface RoadEarthworksRequest {
   surfaceResolution: number;
   maxSpacing: number;
   /** The ways that reach the tile (`roadEarthworkLineReaches`), its own and its neighbors'. */
-  lines: readonly Pick<RoadEarthworkLine, 'points' | 'halfWidth' | 'bounds'>[];
+  lines: readonly Pick<RoadEarthworkLine, 'points' | 'halfWidth' | 'bounds' | 'heightCeilings'>[];
   /** The tile's mapped water, tile-normalized: left as it is, except under a road. */
   water: readonly TerrainSemanticPolygon[];
   /** The elevation level the reference ground is read at, and how far past the tile, meters. */
@@ -153,9 +162,30 @@ export function roadEarthworkLines(
   for (const feature of features) {
     if (!graded(feature)) continue;
     const halfWidth = gradedHalfWidth(feature);
+    const profile = feature.cutGroundToGrade ? feature.bridgeApproachProfile : undefined;
+    const profilePath = profile
+      ? terrainLinePath(
+          profile.map((v) => v.point),
+          tileSize,
+        )
+      : undefined;
+    const ceiling =
+      profilePath && profile && profilePath.points.length >= 2
+        ? bridgeDeckHeightFn(profilePath, () => 0, {
+            clearance: 0,
+            approachLift: 0,
+            connects: [false, false],
+            approachProfile: profile.map(({ point, elevation }) => ({
+              point: [point[0] * tileSize, point[1] * tileSize],
+              elevation: elevation - transportSurfaceLift(transportKind(feature)),
+              flatness: 1,
+            })),
+          })
+        : undefined;
     for (const line of feature.lines)
       for (const piece of clipRoadLine(line, clip)) {
         const stations: number[] = [];
+        const ceilings: number[] = [];
         const bounds: [number, number, number, number] = [
           Number.POSITIVE_INFINITY,
           Number.POSITIVE_INFINITY,
@@ -164,6 +194,7 @@ export function roadEarthworkLines(
         ];
         const add = (x: number, z: number): void => {
           stations.push(x, z);
+          if (ceiling) ceilings.push(ceiling(x - origin[0], z - origin[1]));
           bounds[0] = Math.min(bounds[0], x);
           bounds[1] = Math.min(bounds[1], z);
           bounds[2] = Math.max(bounds[2], x);
@@ -188,6 +219,7 @@ export function roadEarthworkLines(
           halfWidth,
           bounds,
           heights: new Float32Array(stations.length / 2).fill(Number.NaN),
+          ...(ceiling ? { heightCeilings: Float32Array.from(ceilings) } : {}),
         });
       }
   }
@@ -423,6 +455,7 @@ export async function gradeRoadEarthworksRequest(
       points: line.points,
       halfWidth: line.halfWidth,
       bounds: line.bounds,
+      ...(line.heightCeilings ? { heightCeilings: line.heightCeilings } : {}),
       // Profiles are a function of the reference ground alone: read again here, the same.
       heights: new Float32Array(line.points.length >> 1).fill(Number.NaN),
     });
@@ -495,6 +528,7 @@ export function beginRoadEarthworks(
           dx / length,
           dz / length,
         );
+        height = Math.min(height, line.heightCeilings?.[i] ?? Infinity);
         heights[i] = height;
       }
       return height;

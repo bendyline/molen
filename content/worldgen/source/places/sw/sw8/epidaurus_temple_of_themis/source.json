@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_temple_of_themis",
+  "kind": "static-structure",
+  "title": "Temple of Themis at Epidaurus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_temple_of_themis",
+        "output": "assets/places/sw/sw8/epidaurus_temple_of_themis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee57efcce35191f21189dab579f7417522669366ca3c6fe585e3289d54dca325"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_temple_of_themis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "themis",
+        "path": "models/themis.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "source-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -145,7 +145,11 @@ merging, releases) are managed by the owner. Read-only inspection (`git status`,
   follow [docs-site/STYLE.md](docs-site/STYLE.md), which `pnpm docs:site:check` enforces.
 - **Model-only iteration is a targeted loop**: for structure recipes, specs and model metadata,
   generate/import only the changed IDs, validate their geometry and source/runtime hashes, and
-  inspect the affected renders and shared-material bindings. Reuse current package builds.
+  inspect the affected renders and shared-material bindings. Compare walls, roofs and distinctive
+  accents with the same daylight photos during the placed review, including at skyline and
+  district distances. Record the observed colors and the basis for any muted palette in the
+  existing QA notes. Use the [matched-camera color check](content/ASSET-PACKS.md#fast-authoring-loop)
+  for an older preview with a visible mismatch. Reuse current package builds.
   Do not run the repository-wide suite above, npm audit, documentation builds, packed-install
   smoke tests, or every model generator after each model or chat turn. Refresh catalogs and the
   lock for a meaningful batch; use the full source rebuild once at a batch milestone to prove

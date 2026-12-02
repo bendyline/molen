@@ -1,0 +1,81 @@
+{
+  "format": "molen/scene@3",
+  "name": "Hôtel Solvay, Brussels",
+  "seed": "brussels_hotel_solvay",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -23.13730882049477,
+      7,
+      13.030922474830968
+    ],
+    "lookAt": [
+      -8.967795666440873,
+      8.8,
+      5.8368348344770125
+    ],
+    "fov": 63
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.brussels_hotel_solvay",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#e5ecf4",
+            "ground": "#888e96",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              -0.5759134392595476,
+              0.91,
+              0.1600740781021065
+            ],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

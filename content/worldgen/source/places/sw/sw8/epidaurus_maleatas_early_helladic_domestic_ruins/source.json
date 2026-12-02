@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_maleatas_early_helladic_domestic_ruins",
+  "kind": "static-structure",
+  "title": "Early Helladic domestic ruins at Apollo Maleatas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "foundation-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_maleatas_early_helladic_domestic_ruins",
+        "output": "assets/places/sw/sw8/epidaurus_maleatas_early_helladic_domestic_ruins/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c6594aa1ebdf9e2d867f580be839b2014f5d88f00c455c2f355f7bd691620526"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_maleatas_early_helladic_domestic_ruins",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

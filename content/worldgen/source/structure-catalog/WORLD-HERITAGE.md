@@ -59,10 +59,20 @@ existing ID and set `owner` before work starts. Keep separately located members 
 
 During the placed visual review, compare the dominant materials and distinctive accents with the
 daylight photos used for the brief. Check that the same color relationships survive in the shared
-materials at district and skyline distances. Record the observed palette in the existing QA notes,
-including when a muted earth or stone palette matches the site. If an earlier review shows a
-visible mismatch, reuse its references for a targeted check of the model and preview lighting.
-Follow the [medium-fi palette check](../../../../docs-src/guide/medium-fi.md#review-before-submitting).
+materials at district and skyline distances. Record the observed colors of the major surfaces
+and accents, the inspected views and a `passed` or `pending` finding in
+`sharedSurfaceReview.colorReview` in the model's QA record. A muted earth or stone palette can
+pass when it matches the site. For a ruin, include the surviving pigment, plaster or restoration materials
+visible in the photos. Do this in the same pass that checks geometry and geographic fit, using
+the existing review cameras and photos. See the
+[medium-fi palette check](../../../../docs-src/guide/medium-fi.md#review-before-submitting).
+
+For an earlier model with a visible mismatch, reuse its reference photos. Compare the original
+preview and neutral daylight with the same camera, then check the placed shared-material view.
+Record whether the discrepancy came from lighting, the authored colors, or a material binding
+or detail level. When the issue is limited to the preview, refresh its image and evidence using
+the current model and placement. See the
+[matched-camera capture command](../../../ASSET-PACKS.md#fast-authoring-loop).
 
 Once the import, placement and render checks pass, record the asset, bundle, placement and QA
 paths and set the target to `reviewed`. The refresh checks the recorded model and review hashes

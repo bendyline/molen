@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.woerlitz_st_petri_church",
+  "kind": "static-structure",
+  "title": "St. Petri Church, Wörlitz",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.woerlitz_st_petri_church",
+        "output": "assets/places/u3/u30/woerlitz_st_petri_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:529a4ecd3337fd14850b330a728c442d1a9954801830e6e90a7b8095e7d6e934"
+      }
+    ],
+    "generators": [
+      {
+        "id": "woerlitz_st_petri_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

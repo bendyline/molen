@@ -1,0 +1,71 @@
+{
+  "status": "reviewed-medium-fi-exterior",
+  "model": "alta_hjemmeluft_west_boardwalk",
+  "sourceHash": "sha256:7f325175a5180be9c46ac8b771299ca7e9e19b026fe7947a19203f173115c1a7",
+  "runtimeHash": "sha256:6ee2292d4ffdcfef2be5b1ce77c63c8e0db74deea0cb5dc31b500ff577f7c411",
+  "scope": "Only the mapped 565.95 m western Hjemmeluft visitor boardwalk, merged from two clipped lines of archived feature 35184571210150. A continuous 1.8 m deck, pale 1.02 m railings, low terrain-following posts and the one-sided middle-path opening are reconstructed at medium fidelity from the existing Museum aerial. Construction dimensions and spacing are photo estimates; route coordinates are archived map evidence.",
+  "colorNotes": "Compared the cached ordinary Alta Museum daylight aerial (Karin Tansem) with all five native views and three isolated views. The weathered medium-gray deck (#93948e), pale warm-gray rails (#cbc9bf) and darker supports (#777970) retain the photographed contrast. The shared neutral wood_plain grain repeats in metres across all slots and tiers; no copied photograph, embedded texture image, golden fresh-timber tint or concrete material replaces the timber. The stronger isolated lighting brightens the rails, while the normal July Earth view keeps them pale gray. Existing rock, shoreline and woodland colors were not altered or approved by this model pass.",
+  "placementNotes": "Retained stock z14 Terrarium determines the absolute deck profile; no bare-terrain or water adjustment is installed. Two exact source-grade rows (41 and 24 vertices) replace the generic 3 m inferred bridge rise only on their matching western line geometry. The narrow model mask removes only that bridge strip. All unrelated road geometry/properties, buildings, landcover and water pass before/after comparison; 15 independent eastern bridge lines across the compared tile levels remain unchanged. The east footway retains its geometry and receives only a 20 m junction-height hint. Across five native views, 407 ground contacts agree with authored samples within 1.4 cm; the middle, south and east access steps are -1.21 mm, -4.48 mm and +0.002 mm after the native 0.43 m paving lift. The middle railing is open toward its actual path. The cached package is the tested elevation basis; a different host terrain source should replay these contacts.",
+  "levels": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:05b6f05a6e8ee0e85a6086a79b1edf8d03b3370aadbce68a46b59df9bf4ea126",
+      "bytes": 77912,
+      "gzipBytes": 33874,
+      "triangles": 978,
+      "cpuBytes": 75204,
+      "gpuBytes": 75204,
+      "errorMeters": 0.7,
+      "drawCalls": 2
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:9152e632c242c7601c08d16a205cf0d6b6b6c199a21c286ca12dafffc954e554",
+      "bytes": 211812,
+      "gzipBytes": 68282,
+      "triangles": 2688,
+      "cpuBytes": 209088,
+      "gpuBytes": 209088,
+      "errorMeters": 0.35,
+      "drawCalls": 2
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:742685dadeec04c554693b2a82b64c8b3e1dbbee4d17637cc9a974a8d3ad02cd",
+      "bytes": 758800,
+      "gzipBytes": 192207,
+      "triangles": 9688,
+      "cpuBytes": 754872,
+      "gpuBytes": 754872,
+      "errorMeters": 0.16,
+      "drawCalls": 3
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:75a5e411f36cba7127152d697d39336eaa7808ecc3800ce5e7a2bde07bb5d9e9",
+      "bytes": 5118560,
+      "gzipBytes": 1232183,
+      "triangles": 62600,
+      "cpuBytes": 5114592,
+      "gpuBytes": 5114592,
+      "errorMeters": 0.03,
+      "drawCalls": 3
+    }
+  ],
+  "preview": {
+    "path": "preview.png",
+    "hash": "sha256:ec9bbbff6529c56fadadc570a571af904c913f6404c2d390f9387e2cfa47decf"
+  },
+  "limitations": [
+    "This target is only the western565.95m visitor boardwalk, joining the exact two clipped Protomaps lines. The separately mapped eastern network and wider UNESCO rock-art property remain outside this model.",
+    "The1.8m deck width,1.02m pale railing, post/picket spacing and weathered-gray palette are medium-fi estimates from the existing ordinary Alta Museum aerial. The route is mapped; these construction dimensions are not a measured survey.",
+    "Deck elevation follows the retained z14 Terrarium grid without changing terrain or shore. The two ends and middle path opening include the actual native paving lift0.43m; exact bridge-grade rows prevent the generic3m inferred bridge rise. A host with different terrain should replay the contact check.",
+    "The rock terraces, nearby museum architecture, tree-cover omission and shore palette remain independent scopes. The boardwalk does not repair or claim to review them.",
+    "The current structure streamer selects detail by instance-anchor distance. Near the western end of this long asset it can choose the sparse district rails despite a nearby deck; all four authored levels remain valid, but more local detail selection is a separate engine improvement.",
+    "The wider UNESCO rock-art property, eastern boardwalk network, woodland omission, rock terrace fidelity and independent museum architecture remain outside this reviewed target. Native proof uses the normal Earth viewer with current installed content overrides against the cached stock archives; hosted public packs are refreshed separately at the batch boundary."
+  ]
+}

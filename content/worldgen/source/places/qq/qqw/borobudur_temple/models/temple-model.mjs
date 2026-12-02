@@ -13,12 +13,13 @@ export const surfaces = {
 };
 
 const TAU = 2 * Math.PI;
-const wall = rgb('988c74');
-const bands = rgb('aca08a');
-const relief = rgb('817e71');
-const paving = rgb('b1a690');
-const inset = rgb('6f6c60');
-const paint = ['918773', 'a69b86', '9d957f', '938e81', 'a49d8b'].map(rgb);
+// Weathered andesite, with lighter worn edges and warmer patches on exposed faces.
+const wall = rgb('656663');
+const bands = rgb('7c7d76');
+const relief = rgb('626460');
+const paving = rgb('7e7d75');
+const inset = rgb('555753');
+const paint = ['696b67', '817e73', '757772', '646663', '77766e'].map(rgb);
 const terraces = [
   [59.5, 0.23, 3.21, 5.3],
   [54.0, 3.2, 6.76, 5.9],

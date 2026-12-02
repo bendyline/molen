@@ -1,0 +1,43 @@
+{
+  "format": "molen/scene@3",
+  "name": "Aia Piccola trulli above eastern Via Duca degli Abruzzi",
+  "seed": "alberobello_aia_piccola_eastern_abruzzi_trulli",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": { "mode": "fixed", "position": [24, 37, 29], "lookAt": [0, 1.9, 0], "fov": 44 },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.alberobello_aia_piccola_eastern_abruzzi_trulli",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#8b8b8b", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.69, 0.82, -0.61],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

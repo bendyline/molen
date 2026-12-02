@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.birkenau_international_memorial_monument",
+  "kind": "static-structure",
+  "title": "Birkenau International Memorial monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.birkenau_international_memorial_monument",
+        "output": "assets/places/u2/u2v/birkenau_international_memorial_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df6765cfe5b4def66e0ff77939977ef6aca5e2738dddff756967354e85878fbf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "birkenau_international_memorial_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "source-review.json",
+      "qa.json",
+      "placement-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "preview.png"
+    ]
+  }
+}

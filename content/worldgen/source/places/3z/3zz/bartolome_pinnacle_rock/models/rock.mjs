@@ -1,6 +1,6 @@
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
-import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
+import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
   tuff: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.97 },

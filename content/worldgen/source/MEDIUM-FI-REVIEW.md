@@ -32,7 +32,7 @@ Before this pass the World Explorer read as drab and dusty. The causes, in order
 
 | Area | Change | Files |
 | --- | --- | --- |
-| Shared look | One rig for every Earth host: `EARTH_SKY_PALETTE`, `EARTH_LIGHTING` (sun 3.5, sky fill 2), Neutral tone mapping at exposure 1, `EARTH_WATER_COLOR`, `earthHazeColor` | `packages/earth/src/client/look.ts`, `earth-view.ts`, `atmosphere.ts` |
+| Shared look | One rig for every Earth host: `EARTH_SKY_PALETTE`, `EARTH_LIGHTING` (sun 4.9, sky fill 1.4), ACES tone mapping at exposure 1.05, `EARTH_WATER_COLOR`, `earthHazeColor` | `packages/earth/src/client/look.ts`, `earth-view.ts`, `atmosphere.ts` |
 | Sky fill | The sky reflection map is scaled by the ambient intensity ÷ π, matching `reflectionStateFromLights` | `packages/client/src/sky/visual.ts` |
 | Tone mapping | `toneMapping: 'neutral'` (Khronos PBR Neutral) added to the environment schema and client | `packages/schema/src/components.ts`, `packages/client/src/three/environment.ts` |
 | Color space | Procedural vertex colors, building cells, placement tints and terrain bands are decoded from sRGB; kernel constants re-expressed as sRGB | `worldgen` `color-attribute.ts`, `building-cells.ts`, `instanced-box.ts`, `recipe.ts`, `building.ts`; `terrain` `splat.ts` |
@@ -136,11 +136,86 @@ stainless steel and correct). `.artifacts/medium-fi/report.json` holds the per-m
 - For landmark color, compare walls, roofs and distinctive accents with the same daylight photos
   used to build the model. Record an intentionally muted material palette when the photos support
   it. Use the [medium-fi review checklist](../../../docs-src/guide/medium-fi.md#review-before-submitting).
-- Two reviews found different causes for a similar tan cast. Pamplona Cathedral needed cooler,
-  darker roof colors alongside its buff limestone walls. Liberty Stadium's portable preview
-  needed neutral daylight and tone mapping to show the authored gray canopies, pale cladding and
-  green pitch. Compare the [cathedral review](places/ez/ezw/pamplona_cathedral/QA-REVIEW.md)
-  and [stadium review](places/gc/gcj/liberty_stadium/QA-REVIEW.md).
+- Pamplona Cathedral's older placed view showed nearly the same warmth on the main roofs and
+  the limestone. Correcting the roof palette brought back the contrast between the cool nave
+  and cloister roofs, pale façades and warmer adjoining ranges. The current isolated preview
+  already uses Neutral tone mapping. A fresh comparison with the same camera produced identical
+  images before and after setting Neutral. The neutral daylight view still shows the cooler and
+  warmer roof groups against the pale stone.
+  See the [daylight observations](places/ez/ezw/pamplona_cathedral/reference-observations.json)
+  and [current placed preview](places/ez/ezw/pamplona_cathedral/site-preview.png).
+- The Great Mosque of Djenné is an example of an intentionally earth-toned model. Its warm mud
+  plaster dominates the daylight references. Dark projecting timber and pale finials still read
+  against it. See the [mosque review](places/ef/efk/great_mosque_of_djenne/QA-REVIEW.md) and the
+  [UNESCO record of mud plaster and annual resurfacing](https://whc.unesco.org/en/urban-heritage-atlas/djenne/).
+- Liberty Stadium's older portable preview needed neutral daylight and tone mapping to show the
+  authored gray canopies, pale cladding and green pitch. The current authored preview, Neutral
+  comparison and neutral daylight comparison produce identical images. See the
+  [stadium review](places/gc/gcj/liberty_stadium/QA-REVIEW.md).
+- The Palace of Mafra's older warm portable preview softened the contrast between the ochre
+  wings and the pale limestone basilica. The refreshed neutral gallery and shared-material
+  views show that distinction, along with the gray roofs and red-brown window frames seen in
+  the photographs. The ochre and pale stone remain distinct at all four levels. See the
+  [palace color review](places/ey/eyc/palace_of_mafra/qa.json).
+- Tikal's Temple of the Great Jaguar now has gray limestone terraces and stairs, a lighter
+  dressed sanctuary and a darker roof comb. In matched neutral light, the corrected model reads
+  closer to the weathered stone in the daylight photos. Shared-material views show the variation
+  in the masonry, and all four levels retain the contrast between the major stone surfaces. See the
+  [temple QA record](places/d5/d50/tikal_temple_of_the_great_jaguar/qa.json).
+- At the Capilla de San Ildefonso in Alcalá, the fixed portal camera preserves the cool ashlar,
+  warm carved portal and dark wood in both the authored and neutral daylight previews. The
+  placed shared-material view also shows the limestone courses visible in the reference photo.
+  See the [chapel review](places/ez/ezj/capilla_de_san_ildefonso_alcala/qa.json) and
+  [reference observations](places/ez/ezj/capilla_de_san_ildefonso_alcala/reference-observations.json).
+- At Potala Palace the fixed-camera test shows how the portable preview softens the red and
+  white contrast. The placed gallery view preserves that contrast, with a brighter and warmer
+  upper façade than in the photographs. The skyline retains the red and white masses and the
+  district view shows the gilt roofs. See the [palace review](places/wj/wj2/potala_palace/QA-REVIEW.md).
+- Rila Monastery's old portable stage muted the distinction between terracotta roofs and the
+  green roof of the Nativity Church. The refreshed neutral daylight preview shows the contrast,
+  which also holds in the shared-material district and skyline views. The entry records the
+  simplified portico bands and fresco surfaces for future work.
+  [Rila review](places/sx/sx2/rila_monastery_main_complex/QA-REVIEW.md)
+- Casa Batlló's older preview put the street façade in shade. A fixed-camera comparison confirmed
+  that white light from the camera side restores the blue, green and lilac mosaic against the
+  pale stone and dark green shutters. The updated gallery uses that lighting. See the
+  [current preview](places/sp/sp3/casa_batllo_barcelona/preview.png) and
+  [model review](places/sp/sp3/casa_batllo_barcelona/qa.json).
+- Hôtel Tassel's matched balcony close-up and placed view both show olive ironwork, buff
+  limestone, pale carved columns and dark oak. The ironwork looks grayer in the placed view,
+  closer to the reference. The model's glazing reads darker and more uniform than the varied
+  reflections in the daylight photo. See the [placed preview](places/u1/u15/brussels_hotel_tassel/site-preview.png)
+  and [reference observations](places/u1/u15/brussels_hotel_tassel/reference-observations.json).
+- Hôtel Solvay's restored façade retains the contrast between cream ashlar, dark slate and
+  cool window banks in the district and skyline views. The shared-material street view also
+  shows the amber oak and warmer balcony metalwork. Individual railing details read in the
+  close-up. See the [model review](places/u1/u15/brussels_hotel_solvay/qa.json) and
+  the [2024 restoration photographs](https://hotelsolvay.be/en/pages/histoire).
+- The Taj Mahal and Hawa Mahal spot checks show different materials through the warm preview
+  stages. The Taj Mahal reads as near-white marble under neutral daylight and in the shared
+  view. Hawa Mahal keeps its pink street screen, cream wings and green window accents. See the
+  [Taj Mahal review](places/ts/tsz/taj_mahal_mausoleum_agra/qa.json) and
+  [Hawa Mahal review](places/ts/tsv/hawa_mahal/QA-REVIEW.md).
+- At Évora the neutral ground makes the edge of the cathedral clearer. The placed review
+  records warm honey-gray granite, lighter carved stone, darker terrace paving, and blue-gray
+  and amber accents. See the [Évora review](places/ey/eyf/evora_cathedral/qa.json).
+- At Suso, Neutral makes the terracotta eaves easier to distinguish from the masonry. At
+  Agrigento House III M, the muted red floor remnant is clearest in the shared-material closeup.
+  Both models retain warm stone colors supported by daylight photos.
+  See the [Suso review](places/ez/ezt/san_millan_suso_monastery/qa.json) and the
+  [Agrigento review](places/sq/sq9/agrigento_residential_house_iiim/qa.json).
+- The Penha Building keeps its yellow plaster, ivory trim, dark green shutters and clay roof.
+  The Letoon Nymphaeum keeps its pale coping and warmer gravel. These distinctions are visible
+  in the district and skyline models of both sites.
+  [Penha review](places/d6/d6n/penha_building_willemstad/qa.json) ·
+  [Letoon review](places/sw/swk/letoon_nymphaeum/qa.json)
+- Florence Cathedral retains the red tile, pale dome ribs and cream marble in the fixed-camera
+  neutral daylight view. Green outlines and pink insets read in the shared close-up. The skyline
+  keeps the large red and pale masses. [Florence review](places/sr/srb/florence_cathedral/qa.json)
+- Borobudur's terraces and stupas now match the gray volcanic stone in the daylight references.
+  Worn paving and edges retain a warmer tint across the shared-material views and all four detail
+  levels. The neutral gallery preview uses the same camera as the earlier color comparison.
+  [Borobudur color review](places/qq/qqw/borobudur_temple/qa.json)
 
 ### Seattle
 
@@ -204,6 +279,15 @@ are exterior approximations. The source bundles record the terrain and map refer
     author those facades as connected surfaces, or give the generator a massing fallback (the
     skyline's convex derivative with more cells) for a district that is still twice its target
     after pruning. The second changes the recipe, so every model's levels rebuild.
+12. **Color in earlier landmark previews.** Skim each family using its existing gallery images.
+    Start with buildings whose documented finishes are easy to recognize. Use the matched-camera
+    color check for a visible mismatch and inspect other models made with the same preview setup
+    or recipe when it reveals a shared cause. A scan of 4,830 place preview scenes on 2026-12-01
+    found 2,285 with AgX and the warm `#fff1d3` sun used in the old Rila and Liberty previews,
+    and 2,250 with Neutral and a warm `#fff1d8` sun. Use both groups when sampling older previews.
+    These are counts of scene settings. The gallery can instead show a placed or shared-material
+    image, and photo comparison determines whether the palette needs work. Record findings in
+    the existing QA notes.
 
 ## How to reproduce the captures
 

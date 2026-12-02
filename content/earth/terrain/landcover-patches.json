@@ -1,15 +1,633 @@
 {
   "format": "molen/earth-landcover-patches@1",
   "colors": {
+    "orellan_viewpoint_sparse_scrub": "#858167",
+    "las_valinas_conglomerate": "#b66f47",
+    "elvas_santa_luzia_straw": "#a89b71",
+    "gravel": "#b6b0a2",
     "peridotite": "#a77550",
     "cahokia_mown_lawn": "#8b9b60",
     "thingvellir_turf": "#818950",
     "uluru_weathered_sandstone": "#ab5e43",
     "kata_tjuta_weathered_conglomerate": "#935746",
     "chesil_gray_beige_shingle": "#bab2a8",
-    "ladram_otter_sandstone": "#a7673f"
+    "ladram_otter_sandstone": "#a7673f",
+    "kolymbethra_citrus": "#849454",
+    "kolymbethra_orchard": "#879365",
+    "kolymbethra_riparian": "#516947",
+    "san_nicola_grove_understory": "#777c56",
+    "saaz_hop_soil": "#74634f",
+    "saaz_bare_training_soil": "#a28d72",
+    "picket_tidal_sandstone": "#63483d"
   },
+  "nativePalettes": [
+    {
+      "id": "benbane-head-lower-basalt-shelf",
+      "featureId": 35184811076912,
+      "class": "bare_rock",
+      "bounds": [-6.48596, 55.24995, -6.48389, 55.25165],
+      "color": "#555753",
+      "detail": [0.13, 0.04],
+      "reference": "https://commons.wikimedia.org/wiki/File:Benbane_Head_-_geograph.org.uk_-_232365.jpg",
+      "basis": "Dark, mildly warm gray exposed lower basalt on the foreshore, below the grassy ledges and lighter cliff crown. Match only the mapped bare-rock feature."
+    },
+    {
+      "id": "seravezza-palace-garden-meadow",
+      "featureId": 35184554294127,
+      "class": "meadow",
+      "bounds": [10.22945, 43.99338, 10.23243, 43.99396],
+      "color": "#58723e",
+      "detail": [0, 0],
+      "reference": "https://www.palazzomediceo.it/palazzo.php",
+      "basis": "Muted green mown grass on the native meadow in daylight photos. The archived lawn footprint and paths are independent of the palace mesh."
+    },
+    {
+      "id": "boschplaat-western-saltmarsh",
+      "featureId": 52776559772809,
+      "class": "wetland",
+      "bounds": [5.4175, 53.409, 5.461, 53.4356],
+      "color": "#786b45",
+      "detail": [0.34, 0.05],
+      "reference": "https://www.openstreetmap.org/relation/1639561",
+      "basis": "Muted rusty olive for the named western Boschplaat saltmarsh, compared with the existing daylight photo."
+    },
+    {
+      "id": "boschplaat-de-groede",
+      "featureId": 52776564616976,
+      "class": "wetland",
+      "bounds": [5.4175, 53.409, 5.461, 53.4356],
+      "color": "#7e7351",
+      "detail": [0.31, 0.07],
+      "reference": "https://www.openstreetmap.org/relation/6483728",
+      "basis": "Muted olive-brown for the separate De Groede coastal marsh within the reviewed western window."
+    },
+    {
+      "id": "boschplaat-oude-scherm-grass",
+      "featureId": 35184491294790,
+      "class": "grass",
+      "bounds": [5.4175, 53.409, 5.461, 53.4356],
+      "color": "#92844f",
+      "detail": [0.34, 0.04],
+      "reference": "https://commons.wikimedia.org/wiki/File:Boschplaat.jpg",
+      "basis": "Mature straw-olive grass at the geolocated Oude Scherm photo station."
+    },
+    {
+      "id": "hjemmeluft-bay-shingle",
+      "featureId": 35185182402185,
+      "class": "beach",
+      "bounds": [23.1749, 69.9493, 23.192, 69.9518],
+      "color": "#85847a",
+      "detail": [0.29, 0.045],
+      "reference": "https://www.altamuseum.no/en/the-rock-art-of-alta/rock-art-sites/hjemmeluft",
+      "basis": "The daylight bay photograph shows a narrow dark gray and beige stony inner shore with vegetation behind it. The original mapped beach ring defines the material boundary."
+    },
+    {
+      "id": "hjemmeluft-east-headland-rock",
+      "featureId": 35185180586385,
+      "class": "bare_rock",
+      "bounds": [23.1916, 69.9532, 23.2045, 69.9575],
+      "color": "#777b7c",
+      "detail": [0.32, 0.04],
+      "reference": "https://www.altamuseum.no/en/the-rock-art-of-alta/rock-art-sites/hjemmeluft",
+      "basis": "Muted cool gray exposed rock around the headland, informed by the public daylight bay view. The archived bare-rock ring avoids expanding onto independent woodland or paths."
+    },
+    {
+      "id": "targu-jiu-endless-column-park-lawn",
+      "featureId": 35184621816711,
+      "class": "park",
+      "bounds": [23.28411430120468, 45.036299360226536, 23.289290964603424, 45.038217479171436],
+      "color": "#7f9454",
+      "detail": [0, 0],
+      "reference": "https://fotografie.at/galerie/image/469921-endlose-s%C3%A4ule/",
+      "basis": "Maintained green grass in the existing ordinary daylight photograph. Muted medium-fi lawn palette on only the mapped Endless Column park; all native paths, vegetation placement, classification and park geometry retained."
+    },
+    {
+      "id": "charmouth-st-gabriels-mixed-shore",
+      "featureId": 35184549772105,
+      "class": "beach",
+      "bounds": [-2.903, 50.723, -2.8343, 50.7341],
+      "color": "#9f8e77",
+      "detail": [0, 0],
+      "reference": "https://dorset-nl.org.uk/location/charmouth/",
+      "basis": "The ordinary daylight view toward Golden Cap shows a muted warm gray-beige mixture of shingle and sand. Preserve the exact archived beach, water and cliff boundaries; this is dry-beach albedo, not a tidal wet-sand simulation."
+    },
+    {
+      "id": "charmouth-char-mouth-east-shore",
+      "featureId": 35184673740748,
+      "class": "beach",
+      "bounds": [-2.903, 50.723, -2.8343, 50.7341],
+      "color": "#b1a188",
+      "detail": [0, 0],
+      "reference": "https://charmouth.org/chcc/local-facilities/",
+      "basis": "The Heritage Centre daylight beach view shows beige sand with pale and dark pebbles beside the green picnic bank. Retain the mapped River Char channel and grass."
+    },
+    {
+      "id": "golden-cap-seatown-shingle-edge",
+      "featureId": 35185339732816,
+      "class": "beach",
+      "bounds": [-2.903, 50.723, -2.8343, 50.7341],
+      "color": "#89634b",
+      "detail": [0, 0],
+      "reference": "https://www.nationaltrust.org.uk/holidays/dorset/downhouse-farm-cottage",
+      "basis": "The already reviewed daylight view from Seatown shows russet shingle beneath gray lower beds. This exact beach fragment is independent of the approved Golden Cap cliff model."
+    }
+  ],
   "patches": [
+    {
+      "id": "orellan-viewpoint-open-rim",
+      "cover": "orellan_viewpoint_sparse_scrub",
+      "outline": [
+        [-6.7521202736, 42.4571957514],
+        [-6.7518402291, 42.4572676163],
+        [-6.7516332397, 42.4572047345],
+        [-6.7514384261, 42.4571418526],
+        [-6.751365371, 42.457034055],
+        [-6.7513531952, 42.4568813414],
+        [-6.7514627778, 42.4568004929],
+        [-6.7516941189, 42.4567915097],
+        [-6.7519619875, 42.456755577],
+        [-6.7521080977, 42.4568454087],
+        [-6.7521811528, 42.4570160887]
+      ],
+      "overlapClasses": ["bare_rock", "forest", "wood", "scrub", "nature_reserve"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://whc.unesco.org/en/list/803/",
+      "basis": "The photographed open public overlook and immediate drop expose muted dry scrub and rock. Prevent a procedural chestnut canopy at the mapped outlook while keeping the surrounding forest and paths."
+    },
+    {
+      "id": "las-valinas-conglomerate-1",
+      "cover": "las_valinas_conglomerate",
+      "outline": [
+        [-6.752743311, 42.457375146],
+        [-6.75276848, 42.457337922],
+        [-6.752843105, 42.457330478],
+        [-6.752886868, 42.457306726],
+        [-6.75294163, 42.457290222],
+        [-6.753014368, 42.457305526],
+        [-6.753077586, 42.457320015],
+        [-6.753134248, 42.457341854],
+        [-6.753189747, 42.457356145],
+        [-6.753268989, 42.457354966],
+        [-6.753327409, 42.457384754],
+        [-6.75335677, 42.457426655],
+        [-6.753416167, 42.457461211],
+        [-6.753450466, 42.457504101],
+        [-6.753446554, 42.457546437],
+        [-6.753426096, 42.457583093],
+        [-6.753367031, 42.457603135],
+        [-6.75333639, 42.457627127],
+        [-6.753331504, 42.457668545],
+        [-6.753278569, 42.457681302],
+        [-6.753221201, 42.457686032],
+        [-6.753172736, 42.457709725],
+        [-6.753107888, 42.457716864],
+        [-6.753034845, 42.45771536],
+        [-6.75296516, 42.45769058],
+        [-6.75292716, 42.457638983],
+        [-6.752881549, 42.457607162],
+        [-6.752825488, 42.457578415],
+        [-6.752816698, 42.457537313],
+        [-6.752808466, 42.457501103],
+        [-6.752787687, 42.457464762],
+        [-6.752774289, 42.457425941]
+      ],
+      "overlapClasses": ["scrub", "forest", "wood", "bare_rock", "nature_reserve"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=CI027",
+      "basis": "Warm orange-red exposed conglomerate on the documented peak, with the surrounding woodland, paths and grass hollows kept separate."
+    },
+    {
+      "id": "las-valinas-conglomerate-2",
+      "cover": "las_valinas_conglomerate",
+      "outline": [
+        [-6.754730988, 42.457142395],
+        [-6.754706191, 42.457096308],
+        [-6.754728725, 42.457049571],
+        [-6.754724826, 42.457006167],
+        [-6.754731902, 42.456963817],
+        [-6.754770771, 42.45693692],
+        [-6.754805957, 42.456913778],
+        [-6.754849143, 42.45690314],
+        [-6.754882918, 42.45688471],
+        [-6.754910835, 42.456838828],
+        [-6.754961565, 42.456832609],
+        [-6.755013035, 42.456852524],
+        [-6.755067763, 42.456852995],
+        [-6.75511955, 42.456873838],
+        [-6.755159038, 42.456910598],
+        [-6.755186567, 42.456952453],
+        [-6.755181723, 42.457001797],
+        [-6.755193904, 42.457038273],
+        [-6.75523307, 42.457076206],
+        [-6.755227492, 42.457116124],
+        [-6.755212944, 42.457152426],
+        [-6.755214313, 42.457198004],
+        [-6.755194274, 42.457237385],
+        [-6.755166553, 42.457276472],
+        [-6.755116242, 42.457291866],
+        [-6.755052488, 42.457266318],
+        [-6.755005654, 42.457263435],
+        [-6.754957909, 42.457268895],
+        [-6.754915246, 42.457240925],
+        [-6.754876051, 42.457216766],
+        [-6.75483445, 42.457195296],
+        [-6.754792831, 42.457168779]
+      ],
+      "overlapClasses": ["scrub", "forest", "wood", "bare_rock", "nature_reserve"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=CI027",
+      "basis": "Warm orange-red exposed conglomerate on the documented peak, with the surrounding woodland, paths and grass hollows kept separate."
+    },
+    {
+      "id": "las-valinas-conglomerate-3",
+      "cover": "las_valinas_conglomerate",
+      "outline": [
+        [-6.755600857, 42.458127441],
+        [-6.755571835, 42.458089109],
+        [-6.755603353, 42.458033653],
+        [-6.755604183, 42.4579916],
+        [-6.755619113, 42.45794813],
+        [-6.755660419, 42.457907609],
+        [-6.755699248, 42.457870145],
+        [-6.755757902, 42.457844629],
+        [-6.755800138, 42.457812614],
+        [-6.755834981, 42.457754064],
+        [-6.755901871, 42.457728288],
+        [-6.755970233, 42.45772747],
+        [-6.756039744, 42.457714312],
+        [-6.756101778, 42.457722289],
+        [-6.75615512, 42.457739685],
+        [-6.75619238, 42.457768895],
+        [-6.756183303, 42.457820665],
+        [-6.756201952, 42.457850344],
+        [-6.75625586, 42.457872104],
+        [-6.756255077, 42.457912872],
+        [-6.756243458, 42.457955052],
+        [-6.756236392, 42.458000062],
+        [-6.756203593, 42.458044717],
+        [-6.756170544, 42.458094425],
+        [-6.756104344, 42.458126988],
+        [-6.756021279, 42.458123321],
+        [-6.755961915, 42.45813733],
+        [-6.755901685, 42.45815936],
+        [-6.7558452, 42.458153642],
+        [-6.755789384, 42.458150981],
+        [-6.755737375, 42.458141284],
+        [-6.755684466, 42.458129018]
+      ],
+      "overlapClasses": ["scrub", "forest", "wood", "bare_rock", "nature_reserve"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=CI027",
+      "basis": "Warm orange-red exposed conglomerate on the documented peak, with the surrounding woodland, paths and grass hollows kept separate."
+    },
+    {
+      "id": "las-valinas-conglomerate-4",
+      "cover": "las_valinas_conglomerate",
+      "outline": [
+        [-6.759310364, 42.456910563],
+        [-6.759304999, 42.456856554],
+        [-6.759374546, 42.456800618],
+        [-6.759410484, 42.456753095],
+        [-6.75946293, 42.456710306],
+        [-6.75951928, 42.456671067],
+        [-6.759577628, 42.456632329],
+        [-6.759666631, 42.456619638],
+        [-6.75973613, 42.456591143],
+        [-6.759813759, 42.456531158],
+        [-6.75991167, 42.456518989],
+        [-6.759998838, 42.45653371],
+        [-6.760081682, 42.456548471],
+        [-6.760138188, 42.456582926],
+        [-6.760199745, 42.456611045],
+        [-6.76023315, 42.456651946],
+        [-6.760191715, 42.456709418],
+        [-6.760203691, 42.456747616],
+        [-6.760257151, 42.456787508],
+        [-6.760244286, 42.456836109],
+        [-6.760217022, 42.456886443],
+        [-6.760164272, 42.456933675],
+        [-6.760087869, 42.456971],
+        [-6.760022182, 42.457020741],
+        [-6.759923764, 42.457038662],
+        [-6.75982733, 42.457012034],
+        [-6.759749322, 42.457012336],
+        [-6.759667426, 42.457019227],
+        [-6.75959424, 42.457007859],
+        [-6.759513665, 42.456998716],
+        [-6.759463047, 42.456967045],
+        [-6.759410643, 42.456935525]
+      ],
+      "overlapClasses": ["scrub", "forest", "wood", "bare_rock", "nature_reserve"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=CI027",
+      "basis": "Warm orange-red exposed conglomerate on the documented peak, with the surrounding woodland, paths and grass hollows kept separate."
+    },
+    {
+      "id": "las-valinas-conglomerate-5",
+      "cover": "las_valinas_conglomerate",
+      "outline": [
+        [-6.762533569, 42.457114057],
+        [-6.762611954, 42.457094406],
+        [-6.762711956, 42.45711486],
+        [-6.762797143, 42.457132799],
+        [-6.762877681, 42.457165806],
+        [-6.762953487, 42.457171102],
+        [-6.763038306, 42.457185569],
+        [-6.763097927, 42.45724934],
+        [-6.763172941, 42.457291265],
+        [-6.763281689, 42.457331979],
+        [-6.763339342, 42.457402985],
+        [-6.763366364, 42.457477187],
+        [-6.763353457, 42.457543202],
+        [-6.763308691, 42.457591774],
+        [-6.763311898, 42.457653833],
+        [-6.763280098, 42.45770128],
+        [-6.763191787, 42.457701493],
+        [-6.76314833, 42.45773378],
+        [-6.763108321, 42.457783904],
+        [-6.763038523, 42.457806856],
+        [-6.762954262, 42.457819646],
+        [-6.762861816, 42.457776118],
+        [-6.762782389, 42.457719439],
+        [-6.762688877, 42.457690765],
+        [-6.762625806, 42.457624965],
+        [-6.76261294, 42.457546702],
+        [-6.762578378, 42.457488256],
+        [-6.762544332, 42.457429859],
+        [-6.7625016, 42.457365604],
+        [-6.762456254, 42.457289913],
+        [-6.762495609, 42.457240697],
+        [-6.762528877, 42.457191722]
+      ],
+      "overlapClasses": ["scrub", "forest", "wood", "bare_rock", "nature_reserve"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=CI027",
+      "basis": "Warm orange-red exposed conglomerate on the documented peak, with the surrounding woodland, paths and grass hollows kept separate."
+    },
+    {
+      "id": "las-valinas-conglomerate-6",
+      "cover": "las_valinas_conglomerate",
+      "outline": [
+        [-6.761646792, 42.459373276],
+        [-6.761691573, 42.459317284],
+        [-6.76176689, 42.459277943],
+        [-6.761843685, 42.459249747],
+        [-6.761926736, 42.459237669],
+        [-6.761977125, 42.459194217],
+        [-6.762045947, 42.45915482],
+        [-6.762135194, 42.459172516],
+        [-6.76222105, 42.459167098],
+        [-6.762324537, 42.45915213],
+        [-6.762414388, 42.459180865],
+        [-6.762489858, 42.459224437],
+        [-6.762517593, 42.459290235],
+        [-6.762512501, 42.459354787],
+        [-6.762563775, 42.459401546],
+        [-6.762580169, 42.459456539],
+        [-6.762529058, 42.45950522],
+        [-6.762523988, 42.459557121],
+        [-6.7625207, 42.459617158],
+        [-6.762491045, 42.459676346],
+        [-6.762441975, 42.459735657],
+        [-6.762337353, 42.459741349],
+        [-6.762238973, 42.459731418],
+        [-6.762153767, 42.459754774],
+        [-6.762064989, 42.459735075],
+        [-6.76199812, 42.459686312],
+        [-6.761931345, 42.45965738],
+        [-6.761870267, 42.459624242],
+        [-6.761784337, 42.45959913],
+        [-6.7616899, 42.459562021],
+        [-6.761688964, 42.459497577],
+        [-6.761684431, 42.459438244]
+      ],
+      "overlapClasses": ["scrub", "forest", "wood", "bare_rock", "nature_reserve"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=CI027",
+      "basis": "Warm orange-red exposed conglomerate on the documented peak, with the surrounding woodland, paths and grass hollows kept separate."
+    },
+    {
+      "id": "las-valinas-conglomerate-7",
+      "cover": "las_valinas_conglomerate",
+      "outline": [
+        [-6.759487846, 42.45963782],
+        [-6.759466908, 42.459585417],
+        [-6.759442478, 42.45953711],
+        [-6.759465184, 42.459480501],
+        [-6.759507561, 42.459430753],
+        [-6.759475961, 42.459377538],
+        [-6.759471595, 42.459314147],
+        [-6.759530324, 42.459266339],
+        [-6.759586297, 42.459216578],
+        [-6.759660168, 42.45918079],
+        [-6.7597398, 42.459154824],
+        [-6.759822143, 42.459129943],
+        [-6.759897306, 42.459163613],
+        [-6.759950731, 42.45920441],
+        [-6.760025608, 42.459198522],
+        [-6.760093439, 42.459213225],
+        [-6.760142824, 42.459247064],
+        [-6.760196958, 42.459281608],
+        [-6.760219041, 42.459332177],
+        [-6.760261147, 42.459381942],
+        [-6.760289035, 42.459443012],
+        [-6.76021199, 42.459499766],
+        [-6.760137355, 42.459542246],
+        [-6.760097759, 42.459590876],
+        [-6.76003493, 42.459625873],
+        [-6.759971845, 42.459658434],
+        [-6.759902496, 42.459681755],
+        [-6.75983012, 42.459684647],
+        [-6.759750217, 42.459729276],
+        [-6.759652569, 42.459759838],
+        [-6.759590266, 42.459717333],
+        [-6.759537408, 42.459676826]
+      ],
+      "overlapClasses": ["scrub", "forest", "wood", "bare_rock", "nature_reserve"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=CI027",
+      "basis": "Warm orange-red exposed conglomerate on the documented peak, with the surrounding woodland, paths and grass hollows kept separate."
+    },
+    {
+      "id": "brancusi_table_of_silence_gravel",
+      "cover": "gravel",
+      "outline": [
+        [23.266727893214, 45.039639555751],
+        [23.266724544026, 45.039631868179],
+        [23.266718493163, 45.039625055075],
+        [23.266710152981, 45.039619580739],
+        [23.266700091851, 45.03961581824],
+        [23.266688995421, 45.039614023985],
+        [23.266677619895, 45.039614320249],
+        [23.266666740496, 45.039616686844],
+        [23.266657098637, 45.039620962488],
+        [23.266649351395, 45.039626855805],
+        [23.266644026732, 45.039633965175],
+        [23.266641487514, 45.039641806105],
+        [23.266641906786, 45.039649844249],
+        [23.266645255974, 45.039657531821],
+        [23.266651306837, 45.039664344925],
+        [23.266659647019, 45.039669819261],
+        [23.266669708149, 45.03967358176],
+        [23.266680804579, 45.039675376015],
+        [23.266692180105, 45.039675079751],
+        [23.266703059504, 45.039672713156],
+        [23.266712701363, 45.039668437512],
+        [23.266720448605, 45.039662544195],
+        [23.266725773268, 45.039655434825],
+        [23.266728312486, 45.039647593895]
+      ],
+      "overlapClasses": ["wood"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://hypeart.com/2024/7/constantin-brancusi-public-sculptures-unesco-world-heritage",
+      "basis": "Daylight photographs show pale gray-beige gravel immediately surrounding the table and twelve seats. This 3.43 m radius is bounded within their clearing and ends before native path centerlines, the riverbank and adjacent park."
+    },
+    {
+      "id": "woerlitz_kitchen_courtyard_gravel",
+      "cover": "gravel",
+      "outline": [
+        [12.421923500004647, 51.84553459997834],
+        [12.421827500004783, 51.84544749998212],
+        [12.422011042016829, 51.84537370512506],
+        [12.422106309535934, 51.845461866318644]
+      ],
+      "overlapClasses": ["park"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://www.mz.de/kultur/geschaeft-weicht-welterbezentrum-gartenladen-in-worlitzer-gartenreich-gekundigt-1705355",
+      "basis": "The daylight photo shows tan-gray courtyard hardstanding inside the two kitchen wings. The PMTiles-matched outline ends behind the wings, at least 2.42 m from the nearest mapped public path centerline. Only native park cover is replaced."
+    },
+    {
+      "id": "fort_of_santa_luzia_dry_grounds",
+      "cover": "elvas_santa_luzia_straw",
+      "outline": [
+        [-7.1593692, 38.8735991],
+        [-7.1593735, 38.8735654],
+        [-7.159392, 38.8734511],
+        [-7.159666, 38.8734655],
+        [-7.1597581, 38.8734697],
+        [-7.1598085, 38.873472],
+        [-7.1595854, 38.8731254],
+        [-7.1593796, 38.8728057],
+        [-7.1595467, 38.8726886],
+        [-7.1595845, 38.8726596],
+        [-7.1593348, 38.8725979],
+        [-7.1593684, 38.8723295],
+        [-7.1594371, 38.8717863],
+        [-7.1588784, 38.8720062],
+        [-7.1585411, 38.8721368],
+        [-7.1582167, 38.8719579],
+        [-7.1579186, 38.8717884],
+        [-7.1578778, 38.8718754],
+        [-7.1577406, 38.8721986],
+        [-7.1573043, 38.8721705],
+        [-7.1569269, 38.8721484],
+        [-7.1570304, 38.8723054],
+        [-7.1572531, 38.8726085],
+        [-7.1568626, 38.8727647],
+        [-7.1567273, 38.8728268],
+        [-7.157194, 38.8730822],
+        [-7.1574786, 38.873243],
+        [-7.1574538, 38.8734973],
+        [-7.1574033, 38.8739375],
+        [-7.1574502, 38.8739154],
+        [-7.157908, 38.8737],
+        [-7.1578657, 38.87364],
+        [-7.1585044, 38.8733492],
+        [-7.1585734, 38.8734806],
+        [-7.1586783, 38.8734045],
+        [-7.1591813, 38.8734825],
+        [-7.159183, 38.8735527],
+        [-7.1592901, 38.8735807]
+      ],
+      "overlapClasses": [
+        "open_ground",
+        "grassland",
+        "scrub",
+        "meadow",
+        "urban_ground",
+        "residential"
+      ],
+      "vegetation": {
+        "kind": "authored"
+      }
+    },
+    {
+      "id": "padua-goethe-palm-greenhouse",
+      "cover": "gravel",
+      "outline": [
+        [11.8810252, 45.3994288],
+        [11.8810343, 45.3994279],
+        [11.8810394, 45.3994265],
+        [11.8810426, 45.3994257],
+        [11.8810504, 45.3994223],
+        [11.881057, 45.3994178],
+        [11.8810619, 45.3994126],
+        [11.8810654, 45.3994066],
+        [11.8810669, 45.3994003],
+        [11.8810666, 45.3993939],
+        [11.8810645, 45.3993878],
+        [11.8810604, 45.399382],
+        [11.8810549, 45.3993769],
+        [11.8810479, 45.3993728],
+        [11.8810398, 45.3993697],
+        [11.8810313, 45.3993679],
+        [11.8810221, 45.3993675],
+        [11.8810131, 45.3993684],
+        [11.8810045, 45.3993706],
+        [11.8809969, 45.3993741],
+        [11.8809903, 45.3993785],
+        [11.8809852, 45.3993839],
+        [11.8809819, 45.3993898],
+        [11.8809802, 45.3993961],
+        [11.8809806, 45.3994025],
+        [11.8809817, 45.3994054],
+        [11.8809829, 45.3994087],
+        [11.8809867, 45.3994145],
+        [11.8809924, 45.3994194],
+        [11.8809994, 45.3994236],
+        [11.8810073, 45.3994266],
+        [11.8810162, 45.3994284]
+      ],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "suppressTreeIds": [17592912946080],
+      "reference": "https://ortobotanico1545.it/en/goethes-palm/",
+      "basis": "The public tree point lies inside the mapped octagonal greenhouse. Its named palm is included behind the greenhouse glazing."
+    },
+    {
+      "id": "seravezza-west-palace-gravel-sill",
+      "cover": "gravel",
+      "outline": [
+        [10.231717463913707, 43.99383723062021],
+        [10.231817502442953, 43.99385651875706],
+        [10.231825102100645, 43.99383706014548],
+        [10.231725739096529, 43.99381604234706]
+      ],
+      "overlapClasses": ["meadow"],
+      "reference": "https://www.palazzomediceo.it/palazzo.php",
+      "basis": "Extend the gravel surface across the photographed 8 m last stretch between the native footway and the western doorway. Keep the original footway, meadow, ground elevations and house ownership intact."
+    },
     {
       "id": "gros-morne-tablelands",
       "cover": "peridotite",
@@ -1771,6 +2389,1217 @@
       ],
       "basis": "The exact cliff crest, mainland coastline and beach polygon bound this exposed red sandstone face. Retain the mapped beach, tidal water, clifftop route and independently mapped rock stacks.",
       "reference": "https://www.openstreetmap.org/way/884677754"
+    },
+    {
+      "id": "kolymbethra-citrus-bench-east",
+      "cover": "kolymbethra_citrus",
+      "outline": [
+        [13.58173, 37.292246667],
+        [13.581883333, 37.292243333],
+        [13.582156667, 37.292273333],
+        [13.58238, 37.29228],
+        [13.58256, 37.2923],
+        [13.58275, 37.292306667],
+        [13.582806667, 37.29226],
+        [13.5827, 37.292186667],
+        [13.582583333, 37.292163333],
+        [13.58245, 37.292136667],
+        [13.582283333, 37.292133333],
+        [13.582116667, 37.292126667],
+        [13.582036667, 37.2921],
+        [13.581883333, 37.2921],
+        [13.581776667, 37.292146667]
+      ],
+      "overlapClasses": ["garden"],
+      "vegetation": {
+        "kind": "orchard",
+        "crop": "citrus",
+        "rowAngle": 174
+      },
+      "basis": "Vegetation band drawn from the 2019 regional orthophoto and clipped to the archived Kolymbethra garden. Plant spacing and individual species are representative.",
+      "reference": "https://fondoambiente.it/luoghi/giardino-della-kolymbethra"
+    },
+    {
+      "id": "kolymbethra-lower-west-orchard",
+      "cover": "kolymbethra_orchard",
+      "outline": [
+        [13.58041, 37.291676667],
+        [13.580446667, 37.291766667],
+        [13.58055, 37.29184],
+        [13.580696667, 37.291936667],
+        [13.580783333, 37.291953333],
+        [13.580916667, 37.292006667],
+        [13.58102, 37.291996667],
+        [13.581126667, 37.291936667],
+        [13.5811, 37.291883333],
+        [13.58095, 37.29179],
+        [13.58083, 37.29173],
+        [13.580676667, 37.29166],
+        [13.580543333, 37.29159],
+        [13.580433333, 37.29162]
+      ],
+      "overlapClasses": ["garden"],
+      "vegetation": {
+        "kind": "orchard",
+        "crop": "fruit",
+        "rowAngle": 143
+      },
+      "basis": "Vegetation band drawn from the 2019 regional orthophoto and clipped to the archived Kolymbethra garden. Plant spacing and individual species are representative.",
+      "reference": "https://fondoambiente.it/luoghi/giardino-della-kolymbethra"
+    },
+    {
+      "id": "kolymbethra-ravine-woodland",
+      "cover": "kolymbethra_riparian",
+      "outline": [
+        [13.579743333, 37.291546667],
+        [13.579983333, 37.291676667],
+        [13.58015, 37.29179],
+        [13.580243333, 37.291893333],
+        [13.580275104, 37.291910891],
+        [13.580313921, 37.291928103],
+        [13.580316232, 37.29193362],
+        [13.58037, 37.291963333],
+        [13.580496667, 37.292066667],
+        [13.580646667, 37.292116667],
+        [13.580836667, 37.29219],
+        [13.581003333, 37.292233333],
+        [13.58117, 37.29226],
+        [13.581316667, 37.292273333],
+        [13.581423333, 37.292243333],
+        [13.581546667, 37.292193333],
+        [13.581676667, 37.292166667],
+        [13.581843333, 37.292116667],
+        [13.581846629, 37.292116058],
+        [13.581883333, 37.2921],
+        [13.581933611, 37.2921],
+        [13.58206, 37.292076667],
+        [13.582306667, 37.29209],
+        [13.58253, 37.29214],
+        [13.582658586, 37.292178384],
+        [13.5827, 37.292186667],
+        [13.582710488, 37.292193877],
+        [13.582753333, 37.292206667],
+        [13.58292, 37.292296667],
+        [13.583043333, 37.292433333],
+        [13.5832, 37.292476667],
+        [13.583206667, 37.292246667],
+        [13.58307, 37.292173333],
+        [13.582883333, 37.292063333],
+        [13.582626667, 37.291973333],
+        [13.582466667, 37.291936667],
+        [13.582253333, 37.291916667],
+        [13.582016667, 37.29193],
+        [13.58185, 37.291953333],
+        [13.581623333, 37.292013333],
+        [13.58148, 37.292083333],
+        [13.58133, 37.29209],
+        [13.58114, 37.292093333],
+        [13.58099, 37.292053333],
+        [13.580823333, 37.291976667],
+        [13.580791156, 37.291956463],
+        [13.580783333, 37.291953333],
+        [13.580696667, 37.291936667],
+        [13.58055, 37.29184],
+        [13.580446667, 37.291766667],
+        [13.580441347, 37.29175361],
+        [13.58036, 37.291696667],
+        [13.580203333, 37.2916],
+        [13.58002, 37.29151],
+        [13.579856667, 37.29143]
+      ],
+      "overlapClasses": ["garden"],
+      "vegetation": {
+        "kind": "wood"
+      },
+      "basis": "Vegetation band drawn from the 2019 regional orthophoto and clipped to the archived Kolymbethra garden. Plant spacing and individual species are representative.",
+      "reference": "https://fondoambiente.it/luoghi/giardino-della-kolymbethra"
+    },
+    {
+      "id": "agrigento-san-nicola-visitor-grove",
+      "cover": "san_nicola_grove_understory",
+      "vegetation": {
+        "kind": "wood"
+      },
+      "overlapClasses": ["garden"],
+      "outline": [
+        [13.58968873, 37.29673452],
+        [13.589742, 37.296743],
+        [13.58978662, 37.2967236],
+        [13.58983269, 37.29670663],
+        [13.5898802, 37.29670905],
+        [13.58991331, 37.29668238],
+        [13.58993491, 37.29666541],
+        [13.58992771, 37.29661812],
+        [13.58989604, 37.29658902],
+        [13.58986292, 37.29657083],
+        [13.58981686, 37.29655992],
+        [13.58977079, 37.2965672],
+        [13.58972184, 37.29657811],
+        [13.58967289, 37.29657811],
+        [13.58964554, 37.29659993],
+        [13.58964986, 37.29663873],
+        [13.58966713, 37.29667996]
+      ],
+      "basis": "Evergreen crowns within the planted strip east of the curved museum footpath, opposite the church east wall, visible in the current overhead view and corroborated along its west margin by the 2019 regional orthophoto. Stop inside the crown line and preserve the church threshold, paving and stock grade.",
+      "reference": "https://map.sitr.regione.sicilia.it/gis/rest/services/ortofoto/ortofoto_2019_20cm_sicilia/ImageServer"
+    },
+    {
+      "id": "saaz-steknik-hop-303322322",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.61979603767395, 50.31690458152906],
+        [13.619970381259918, 50.31652607335502],
+        [13.620630204677582, 50.31651750978679],
+        [13.620730732633548, 50.31729850086285],
+        [13.620732128620148, 50.31729850086285],
+        [13.620984256267548, 50.31924235934298],
+        [13.62005889415741, 50.31933826572131],
+        [13.620015978813171, 50.318954639046865],
+        [13.61991673707962, 50.31784998244646],
+        [13.619844317436218, 50.31729850086285],
+        [13.619846010789537, 50.31729850086285]
+      ],
+      "basis": "Exact archived farmland boundary and visible soil in the daylight orthophoto. The paired model supplies the trellises and recorded bine cover on the retained native terrain.",
+      "reference": "https://geoportal.gov.cz/php/micka/en/record/basic/CZ-CUZK-AGS-ORTOFOTO"
+    },
+    {
+      "id": "saaz-steknik-hop-333100057",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.620630204677582, 50.31651750978679],
+        [13.62141877412796, 50.31651408435911],
+        [13.62153407276426, 50.31729850086285],
+        [13.6215341091156, 50.31729850086285],
+        [13.621622622013092, 50.3178979370644],
+        [13.621684312820435, 50.31839974498649],
+        [13.621767461299896, 50.319160153721754],
+        [13.620984256267548, 50.31924235934298],
+        [13.620760562914672, 50.317517724121814],
+        [13.620758950710297, 50.317517724121814]
+      ],
+      "basis": "Exact archived farmland boundary and visible soil in the daylight orthophoto. The paired model supplies the trellises and recorded bine cover on the retained native terrain.",
+      "reference": "https://geoportal.gov.cz/php/micka/en/record/basic/CZ-CUZK-AGS-ORTOFOTO"
+    },
+    {
+      "id": "saaz-steknik-hop-303321860",
+      "cover": "saaz_bare_training_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.621515333652496, 50.316668228362005],
+        [13.622210025787354, 50.316630548763015],
+        [13.622387051582336, 50.31668878085793],
+        [13.622400462627411, 50.316884029126356],
+        [13.622510433197021, 50.31689087992825],
+        [13.62255871295929, 50.31717347464527],
+        [13.622671365737915, 50.31717861271548],
+        [13.622697843996134, 50.31729850086285],
+        [13.622698187828064, 50.31729850086285],
+        [13.622730374336243, 50.317445791601415],
+        [13.622821569442749, 50.3174389408795],
+        [13.622875213623047, 50.31782224861847],
+        [13.622875213623047, 50.31782086711908],
+        [13.623046875, 50.319048833383164],
+        [13.622950315475464, 50.31906082173987],
+        [13.621839880943298, 50.31912418871781],
+        [13.621598482131958, 50.31729850086285],
+        [13.621598914939032, 50.31729850086285]
+      ],
+      "basis": "Exact archived farmland boundary and visible soil in the daylight orthophoto. The paired model supplies the trellises and recorded bine cover on the retained native terrain.",
+      "reference": "https://geoportal.gov.cz/php/micka/en/record/basic/CZ-CUZK-AGS-ORTOFOTO"
+    },
+    {
+      "id": "saaz-steknik-hop-303322329",
+      "cover": "saaz_bare_training_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.62043708562851, 50.32108509803885],
+        [13.622035682201385, 50.32098234497366],
+        [13.622220754623413, 50.32246710518032],
+        [13.621965944766998, 50.32264177980244],
+        [13.621633350849152, 50.32314182517149],
+        [13.621024489402771, 50.3230955883204],
+        [13.620906472206116, 50.32302023928159],
+        [13.620737493038177, 50.32286440339041],
+        [13.620592653751373, 50.321674211325075],
+        [13.620477318763733, 50.32133170448901]
+      ],
+      "basis": "Exact archived farmland boundary and visible soil in the daylight orthophoto. The paired model supplies the trellises and recorded bine cover on the retained native terrain.",
+      "reference": "https://geoportal.gov.cz/php/micka/en/record/basic/CZ-CUZK-AGS-ORTOFOTO"
+    },
+    {
+      "id": "saaz-steknik-hop-303321345",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.620120584964752, 50.319357104451484],
+        [13.621783554553986, 50.31919269346383],
+        [13.622035682201385, 50.32098234497366],
+        [13.62043708562851, 50.32108509803885],
+        [13.620351254940033, 50.32049255231004],
+        [13.620265424251556, 50.320470288887236]
+      ],
+      "basis": "Exact archived farmland boundary and visible soil in the daylight orthophoto. The paired model supplies the trellises and recorded bine cover on the retained native terrain.",
+      "reference": "https://geoportal.gov.cz/php/micka/en/record/basic/CZ-CUZK-AGS-ORTOFOTO"
+    },
+    {
+      "id": "saaz-steknik-hop-303321656",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.622081279754639, 50.32087102890236],
+        [13.623202443122864, 50.32080766425307],
+        [13.623218536376953, 50.32092925580295],
+        [13.623218536376953, 50.32092945951502],
+        [13.62340360879898, 50.322330105027476],
+        [13.623218536376953, 50.32233910219272],
+        [13.623218536376953, 50.32234038005262],
+        [13.622843027114868, 50.322357505089656],
+        [13.622277081012726, 50.32242086767286]
+      ],
+      "basis": "Exact archived farmland boundary and visible soil in the daylight orthophoto. The paired model supplies the trellises and recorded bine cover on the retained native terrain.",
+      "reference": "https://geoportal.gov.cz/php/micka/en/record/basic/CZ-CUZK-AGS-ORTOFOTO"
+    },
+    {
+      "id": "saaz-steknik-hop-1244940066",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.621853291988373, 50.319199543932996],
+        [13.622982501983643, 50.319112200377106],
+        [13.623202443122864, 50.32080766425307],
+        [13.622875213623047, 50.32082650240085],
+        [13.622875213623047, 50.320826158241616],
+        [13.622081279754639, 50.32087102890236]
+      ],
+      "basis": "Exact archived farmland boundary and visible soil in the daylight orthophoto. The paired model supplies the trellises and recorded bine cover on the retained native terrain.",
+      "reference": "https://geoportal.gov.cz/php/micka/en/record/basic/CZ-CUZK-AGS-ORTOFOTO"
+    },
+    {
+      "id": "saaz-steknik-hop-303321861",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.617486655712128, 50.32495187691859],
+        [13.617709903201746, 50.32453233463775],
+        [13.617709279060364, 50.32453233463775],
+        [13.617819249629974, 50.324326843189766],
+        [13.61881971359253, 50.32453233463775],
+        [13.618819546770018, 50.32453233463775],
+        [13.620061576366425, 50.324787485282485],
+        [13.619884550571442, 50.325114555582076],
+        [13.619578778743744, 50.32522586171518],
+        [13.619479537010193, 50.32520873771168],
+        [13.619168400764465, 50.32531319403711]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321862",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.618095517158508, 50.3238113982317],
+        [13.618328869342804, 50.32339869574716],
+        [13.621255159378052, 50.3240631278631],
+        [13.620954751968384, 50.32447924943213]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321729",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.618328869342804, 50.32339869574716],
+        [13.618741929531097, 50.322657192238296],
+        [13.620539009571075, 50.32306990116149],
+        [13.621059358119965, 50.32321546154512],
+        [13.621464371681213, 50.32332163472023],
+        [13.621598482131958, 50.32336444641729],
+        [13.621630668640137, 50.32342095779836],
+        [13.621606528759003, 50.323474044186014],
+        [13.621477782726288, 50.32369666387572],
+        [13.621252477169037, 50.32406141542114]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321751",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.613956868648529, 50.315805015508374],
+        [13.614375293254852, 50.31481846734039],
+        [13.617105782032013, 50.31529804192351],
+        [13.61666053533554, 50.31629656919364]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321752",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.61666053533554, 50.31629656919364],
+        [13.617105782032013, 50.31529804192351],
+        [13.618932366371155, 50.31565086870657],
+        [13.618927001953125, 50.31572109120046],
+        [13.62019032239914, 50.31595402360833],
+        [13.619946241378784, 50.316503808074486],
+        [13.619769215583801, 50.31686518941615]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-1244940075",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.611626029014587, 50.31541108379926],
+        [13.612080853788, 50.31440354877012],
+        [13.612272441387177, 50.31397748737413],
+        [13.612894713878632, 50.312583243414196],
+        [13.614208996295929, 50.31283160681758],
+        [13.613997101783752, 50.31331633993],
+        [13.61293762922287, 50.31564744321642],
+        [13.611888885498047, 50.3154590408775],
+        [13.611888885498047, 50.31545861644773]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321342",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.614388704299927, 50.3241162135335],
+        [13.614627420902252, 50.32362131578978],
+        [13.615166544914246, 50.32340212067879],
+        [13.617961406707764, 50.324051140768034],
+        [13.617826313316229, 50.32431314372832],
+        [13.617827296257019, 50.32431314372832],
+        [13.617819249629974, 50.324326843189766],
+        [13.61755907535553, 50.324813171513114],
+        [13.616280105515777, 50.32453233463775],
+        [13.616279661655426, 50.32453233463775],
+        [13.616075720689862, 50.32448745570934],
+        [13.615281879901886, 50.32431314372832],
+        [13.615283603877492, 50.32431314372832]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321343",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.615220189094543, 50.32337985861878],
+        [13.615424036979675, 50.32322402390673],
+        [13.615716397762299, 50.32290721549933],
+        [13.615780770778656, 50.32281987875626],
+        [13.618328869342804, 50.32339869574716],
+        [13.617980182170868, 50.32401346702099]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321344",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.615780770778656, 50.32281987875626],
+        [13.61618846654892, 50.32207322867657],
+        [13.618741929531097, 50.322657192238296],
+        [13.618328869342804, 50.32339869574716]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321865",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.61429750919342, 50.318329526449276],
+        [13.61466497182846, 50.31729850086285],
+        [13.614665123803642, 50.31729850086285],
+        [13.615110218524933, 50.31604651115961],
+        [13.616338670253754, 50.31626574019205],
+        [13.615975811668946, 50.31729850086285],
+        [13.615976572036743, 50.31729850086285],
+        [13.615222871303558, 50.31945129799027],
+        [13.61457645893097, 50.319350254005],
+        [13.614383339881897, 50.3185007909922]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321470",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.615198731422424, 50.319519802264836],
+        [13.61589980588773, 50.317517724121814],
+        [13.615898787975311, 50.317517724121814],
+        [13.616338670253754, 50.31626574019205],
+        [13.618009686470032, 50.31656889117295],
+        [13.617671728134155, 50.317517724121814],
+        [13.617671710710889, 50.317517724121814],
+        [13.61691802740097, 50.319641397109166],
+        [13.616695404052734, 50.31965338531643],
+        [13.616201877593994, 50.319603719866706],
+        [13.615735173225403, 50.31956261738634],
+        [13.615359663963318, 50.31953350310795]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321471",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.617441058158875, 50.318170249870604],
+        [13.61772004501729, 50.31738857778855],
+        [13.618009686470032, 50.31656889117295],
+        [13.619128167629242, 50.31677270345756],
+        [13.618936978096627, 50.31729850086285],
+        [13.618937730789185, 50.31729850086285],
+        [13.618575632572174, 50.318295273466646],
+        [13.618578314781189, 50.318295273466646],
+        [13.6185622215271, 50.31833808969108]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321472",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.616920709609985, 50.31963797190653],
+        [13.617172837257385, 50.31892209914187],
+        [13.617441058158875, 50.318170249870604],
+        [13.6185622215271, 50.31833808969108],
+        [13.618028461933136, 50.319814369520714],
+        [13.617580533027649, 50.31969106251947],
+        [13.617336452007294, 50.319649960114646]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303763748",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.609633147716522, 50.32416587426826],
+        [13.610126674175262, 50.32262122988024],
+        [13.612218797206879, 50.32288666569187],
+        [13.611888885498047, 50.32394325677632],
+        [13.611888885498047, 50.323940990076],
+        [13.61177243381654, 50.32431314372832],
+        [13.611773550510406, 50.32431314372832],
+        [13.611733317375183, 50.3244381511677],
+        [13.610767722129822, 50.32431314372832],
+        [13.610769090032232, 50.32431314372832]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303763723",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.610126674175262, 50.32262122988024],
+        [13.610539734363556, 50.3213265668677],
+        [13.611888885498047, 50.32149994016671],
+        [13.611888885498047, 50.32149953314709],
+        [13.612634539604187, 50.32159543497133],
+        [13.612232208251953, 50.32284501308798],
+        [13.612232208251953, 50.32284556605029],
+        [13.612218797206879, 50.32288666569187],
+        [13.611888885498047, 50.32284556605029],
+        [13.611888885498047, 50.32284480850619]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303763725",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.610539734363556, 50.3213265668677],
+        [13.611043989658356, 50.31972702709456],
+        [13.611140549182892, 50.3197458656706],
+        [13.611365854740143, 50.319817794710644],
+        [13.61195594072342, 50.32002501824124],
+        [13.612363636493683, 50.320186001186954],
+        [13.612993955612183, 50.320483989456335],
+        [13.612634539604187, 50.32159543497133],
+        [13.612232208251953, 50.32154368938271],
+        [13.612232208251953, 50.32154405901815]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-1244940076",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.612218797206879, 50.32288666569187],
+        [13.613010048866272, 50.3204326123018],
+        [13.613259494304657, 50.320632982890515],
+        [13.613508939743042, 50.32088472935601],
+        [13.61366182565689, 50.321169012877306],
+        [13.613659143447876, 50.321372805439665],
+        [13.613594770431519, 50.3217101743997],
+        [13.613691329956055, 50.321722162085166],
+        [13.613350689411163, 50.32303051415752],
+        [13.613313138484955, 50.32302537671984],
+        [13.612232208251953, 50.32288836558192],
+        [13.612232208251953, 50.3228883781762]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321750",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.611706495285034, 50.31697308947375],
+        [13.611888885498047, 50.31647038765441],
+        [13.611888885498047, 50.316467841060756],
+        [13.612232208251953, 50.315522412656634],
+        [13.612237572669983, 50.315522412656634],
+        [13.613629639148712, 50.31577418618801],
+        [13.613157570362091, 50.31712551929647],
+        [13.613095879554749, 50.31709126544632],
+        [13.612747192382812, 50.317012481497216],
+        [13.612256348133087, 50.31695253710072],
+        [13.612232208251953, 50.31695366223067],
+        [13.612232208251953, 50.31695424979878],
+        [13.61182451248169, 50.31697308947375]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321863",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.613157570362091, 50.31712380660457],
+        [13.613629639148712, 50.31577418618801],
+        [13.615110218524933, 50.31604651115961],
+        [13.614587187767029, 50.317517724121814],
+        [13.614586558101212, 50.317517724121814],
+        [13.614367246627808, 50.318130858806455],
+        [13.614184856414795, 50.31810516896442],
+        [13.613769114017487, 50.31756396639889],
+        [13.613626956939697, 50.317411537982],
+        [13.613466024398804, 50.31729850086285],
+        [13.613467890291957, 50.31729850086285],
+        [13.613460659980774, 50.31729336280557],
+        [13.613267540931702, 50.31717518733541]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-333100052",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.610376119613647, 50.3151935635872],
+        [13.61068993806839, 50.314534145839104],
+        [13.610582649707794, 50.31451530519763],
+        [13.61093133687973, 50.313725704327794],
+        [13.611888885498047, 50.3139059943513],
+        [13.611888885498047, 50.31390554949698],
+        [13.612272441387177, 50.31397748737413],
+        [13.611888885498047, 50.314828743989324],
+        [13.611888885498047, 50.314828057241705],
+        [13.611626029014587, 50.31541108379926]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-333100047",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.61104130744934, 50.31374625809585],
+        [13.611196875572205, 50.31338314021883],
+        [13.61145168542862, 50.31282475543077],
+        [13.611636757850647, 50.31237256171704],
+        [13.612232208251953, 50.31247190767428],
+        [13.612232208251953, 50.31247267953638],
+        [13.612894713878632, 50.312583243414196],
+        [13.612272441387177, 50.31397748737413],
+        [13.612232208251953, 50.31396994144296],
+        [13.612232208251953, 50.31397063615245]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321645",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.613889813423157, 50.32498441269584],
+        [13.614168509183614, 50.324500048734144],
+        [13.614388704299927, 50.3241162135335],
+        [13.616075720689928, 50.32448745570935],
+        [13.61755907535553, 50.324813171513114],
+        [13.61743837594986, 50.32504092215075],
+        [13.617124557495117, 50.32503064770938],
+        [13.617092370986938, 50.325109418369635],
+        [13.616829514503479, 50.32505633380859],
+        [13.616762459278107, 50.325109418369635],
+        [13.616507649421692, 50.32505975862077],
+        [13.616496920585632, 50.325135104426266],
+        [13.616180419921875, 50.32507688267796],
+        [13.616121411323547, 50.325145378845036],
+        [13.615904152393341, 50.32509229432415],
+        [13.615869283676147, 50.32515222845632],
+        [13.615584969520569, 50.325090581919284],
+        [13.615515232086182, 50.325167640078064],
+        [13.615212142467499, 50.325102568752186],
+        [13.615153133869171, 50.325174489686134],
+        [13.614761531352997, 50.325090581919284],
+        [13.614723980426788, 50.325159078066605],
+        [13.614335060119629, 50.325090581919284]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303322327",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.615257740020752, 50.32034013328365],
+        [13.615686893463135, 50.31972702709456],
+        [13.615971207618713, 50.319749290865474],
+        [13.616952896118164, 50.31977669241539],
+        [13.617100417613983, 50.31979381837604],
+        [13.616558611392975, 50.32078368841778],
+        [13.616164326667786, 50.320708335713874],
+        [13.615955114364624, 50.3206055818342],
+        [13.615399897098541, 50.3204343248745],
+        [13.61531674861908, 50.32039836083459]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321859",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.617819249629974, 50.324326843189766],
+        [13.617980182170868, 50.32401346702099],
+        [13.618044555187225, 50.32390387049611],
+        [13.620796501636505, 50.324489523992696],
+        [13.620761632919312, 50.32453233463775],
+        [13.620761320069898, 50.32453233463775],
+        [13.620482683181763, 50.32487139358446],
+        [13.620061576366425, 50.324787485282485]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-1244940046",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.629299104213715, 50.32305620133772],
+        [13.629328608512878, 50.32302366424048],
+        [13.629342019557953, 50.322996264562335],
+        [13.629328608512878, 50.32261780489233],
+        [13.629352748394012, 50.322607529927154],
+        [13.629610240459442, 50.32263321733592],
+        [13.630154728889465, 50.322665754700495],
+        [13.630742132663727, 50.32269315456918],
+        [13.63077700138092, 50.32275651670494],
+        [13.630768954753876, 50.322879815754106],
+        [13.630752861499786, 50.32332334718885],
+        [13.630734086036682, 50.32344664476753],
+        [13.630723357200623, 50.32346034447875],
+        [13.630726039409637, 50.323576791864696],
+        [13.629384934902191, 50.323443219839106],
+        [13.629358112812042, 50.3234260951933],
+        [13.629355430603027, 50.32337300875207],
+        [13.629344701766968, 50.32333704693559]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303321864",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.629232048988342, 50.32180265075229],
+        [13.629240095615387, 50.321410481279855],
+        [13.632303178310394, 50.32129916621125],
+        [13.632321953773499, 50.3216913366021]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-303322344",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.629240095615387, 50.321410481279855],
+        [13.629245460033417, 50.32111934901121],
+        [13.62939566373825, 50.32110907372211],
+        [13.629435896873474, 50.32102002112336],
+        [13.629631698131561, 50.32100632070873],
+        [13.62965852022171, 50.32086760378837],
+        [13.632254898548126, 50.32074429951925],
+        [13.632303178310394, 50.32129916621125]
+      ],
+      "basis": "The town hop map identifies these archived plots as hop fields. The orthophoto establishes the planted row directions and native bounds.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "big-picket-authored-sandstone",
+      "cover": "picket_tidal_sandstone",
+      "outline": [
+        [-3.2688671350479126, 50.66446157528518],
+        [-3.2688349485397334, 50.66449897850379],
+        [-3.268330693244934, 50.664362966656924],
+        [-3.268303871154785, 50.66424735627739],
+        [-3.268405795097351, 50.66418615066709],
+        [-3.2686364650726314, 50.664230354726996]
+      ],
+      "overlapClasses": ["grass", "scrub", "bare_rock", "wood", "forest"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://www.geograph.org.uk/photo/7144308",
+      "basis": "The dry sandstone body is supplied by the separate authored model. Within only the northern High Peak dry ring, use bare sandstone cover and no generic trees, keeping the nearby smaller rock, tidal and trail features."
+    },
+    {
+      "id": "saaz-steknik-hop-relation-4038730-1",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.618740504530185, 50.317841419116746],
+        [13.618858093416632, 50.317517724121814],
+        [13.618857264518738, 50.317517724121814],
+        [13.619128167629242, 50.31677270345756],
+        [13.61980140209198, 50.31689087992825],
+        [13.61979603767395, 50.31690458152906],
+        [13.619873821735382, 50.317517724121814],
+        [13.619873105469603, 50.317517724121814],
+        [13.619915612557419, 50.317841419116746]
+      ],
+      "basis": "The municipal hop layer and registered daylight orthophoto identify this compound parcel as exposed hop rows. The archived interior building enclave is excluded; the pieces join without filling it.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-relation-4038730-2",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.618708152172786, 50.3179304776705],
+        [13.618740504530185, 50.317841419116746],
+        [13.61931324005127, 50.317841419116746],
+        [13.619273006916046, 50.317848269780654],
+        [13.619235455989838, 50.31786882176641],
+        [13.619235455989838, 50.317892799071956],
+        [13.619254231452942, 50.317928765007565],
+        [13.619273006916046, 50.3179304776705]
+      ],
+      "basis": "The municipal hop layer and registered daylight orthophoto identify this compound parcel as exposed hop rows. The archived interior building enclave is excluded; the pieces join without filling it.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-relation-4038730-3",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.619273006916046, 50.3179304776705],
+        [13.619305193424225, 50.317923627018445],
+        [13.619337379932404, 50.3178979370644],
+        [13.619340062141418, 50.317872247096545],
+        [13.61931324005127, 50.317841419116746],
+        [13.619915612557419, 50.317841419116746],
+        [13.61991673707962, 50.31784998244646],
+        [13.619923968725702, 50.3179304776705]
+      ],
+      "basis": "The municipal hop layer and registered daylight orthophoto identify this compound parcel as exposed hop rows. The archived interior building enclave is excluded; the pieces join without filling it.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "saaz-steknik-hop-relation-4038730-4",
+      "cover": "saaz_hop_soil",
+      "vegetation": {
+        "kind": "authored"
+      },
+      "overlapClasses": ["farmland"],
+      "outline": [
+        [13.618028461933136, 50.319814369520714],
+        [13.618578314781189, 50.318295273466646],
+        [13.618575632572174, 50.318295273466646],
+        [13.618708152172786, 50.3179304776705],
+        [13.619923968725702, 50.3179304776705],
+        [13.620015978813171, 50.318954639046865],
+        [13.620150089263916, 50.32014832437616],
+        [13.619986474514008, 50.32023224086845]
+      ],
+      "basis": "The municipal hop layer and registered daylight orthophoto identify this compound parcel as exposed hop rows. The archived interior building enclave is excluded; the pieces join without filling it.",
+      "reference": "https://zatec-mapa.movisio.com/en"
+    },
+    {
+      "id": "targu_jiu_alley_of_chairs_gravel",
+      "cover": "gravel",
+      "outline": [
+        [23.268665503652482, 45.03935429600096],
+        [23.2686183361546, 45.039360004211396],
+        [23.26855494245383, 45.03936780344627],
+        [23.26829475150795, 45.03939950235845],
+        [23.267212151573155, 45.03953150241993],
+        [23.26687565541408, 45.03957250197337],
+        [23.266890344585917, 45.039632698010784],
+        [23.267226848426855, 45.03959169756425],
+        [23.268309448492044, 45.03945969762571],
+        [23.268569657546173, 45.03942799653793],
+        [23.268633063845407, 45.039420195772756],
+        [23.268680096347524, 45.03941450398318]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://www.openstreetmap.org/way/269780520",
+      "basis": "Exact mapped central Alley of Chairs, linked between gate passage and table-side fork. Clear width 6.8 m reconstructed from ordinary gate/axis daylight photographs and documented 10 m overall stool corridor; no seat recesses or surrounding park included."
+    },
+    {
+      "id": "targu-jiu-chair-recess-26-north",
+      "cover": "gravel",
+      "outline": [
+        [23.268402132451126, 45.03944767717739],
+        [23.268346257573036, 45.0394544843737],
+        [23.2683498431227, 45.039469179573615],
+        [23.26840571800079, 45.03946237237907]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://whc.unesco.org/document/199114#page=20",
+      "basis": "Approximate rectangular gravel recess of a three-chair group on the documented 70 m Alley of Chairs band. The central mapped path is retained."
+    },
+    {
+      "id": "targu-jiu-chair-recess-26-south",
+      "cover": "gravel",
+      "outline": [
+        [23.268387790252483, 45.03938889633302],
+        [23.26833191537439, 45.03939570353633],
+        [23.26832832982473, 45.03938100831755],
+        [23.268384204702823, 45.039374201112494]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://whc.unesco.org/document/199114#page=20",
+      "basis": "Approximate rectangular gravel recess of a three-chair group on the documented 70 m Alley of Chairs band. The central mapped path is retained."
+    },
+    {
+      "id": "targu-jiu-chair-recess-42-5-north",
+      "cover": "gravel",
+      "outline": [
+        [23.268195428831113, 45.03947287105495],
+        [23.26813955527088, 45.03947968364725],
+        [23.26814314366436, 45.039494378494105],
+        [23.26819901722459, 45.03948756590353]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://whc.unesco.org/document/199114#page=20",
+      "basis": "Approximate rectangular gravel recess of a three-chair group on the documented 70 m Alley of Chairs band. The central mapped path is retained."
+    },
+    {
+      "id": "targu-jiu-chair-recess-42-5-south",
+      "cover": "gravel",
+      "outline": [
+        [23.268181075257193, 45.039414091622874],
+        [23.268125201696964, 45.039420904222176],
+        [23.26812161330349, 45.039406209356464],
+        [23.268177486863713, 45.03939939675541]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://whc.unesco.org/document/199114#page=20",
+      "basis": "Approximate rectangular gravel recess of a three-chair group on the documented 70 m Alley of Chairs band. The central mapped path is retained."
+    },
+    {
+      "id": "targu-jiu-chair-recess-59-north",
+      "cover": "gravel",
+      "outline": [
+        [23.267988721713685, 45.03949807458749],
+        [23.26793284815346, 45.0395048871768],
+        [23.26793643654694, 45.039519582017185],
+        [23.26799231010716, 45.039512769429614]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://whc.unesco.org/document/199114#page=20",
+      "basis": "Approximate rectangular gravel recess of a three-chair group on the documented 70 m Alley of Chairs band. The central mapped path is retained."
+    },
+    {
+      "id": "targu-jiu-chair-recess-59-south",
+      "cover": "gravel",
+      "outline": [
+        [23.267974368139768, 45.039439295181296],
+        [23.267918494579543, 45.03944610777762],
+        [23.267914906186068, 45.0394314129184],
+        [23.26797077974629, 45.03942460032032]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://whc.unesco.org/document/199114#page=20",
+      "basis": "Approximate rectangular gravel recess of a three-chair group on the documented 70 m Alley of Chairs band. The central mapped path is retained."
+    },
+    {
+      "id": "targu-jiu-chair-recess-75-5-north",
+      "cover": "gravel",
+      "outline": [
+        [23.267782014596264, 45.039523278108945],
+        [23.26772614103604, 45.039530090695244],
+        [23.26772972942951, 45.039544785529145],
+        [23.267785602989736, 45.03953797294458]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://whc.unesco.org/document/199114#page=20",
+      "basis": "Approximate rectangular gravel recess of a three-chair group on the documented 70 m Alley of Chairs band. The central mapped path is retained."
+    },
+    {
+      "id": "targu-jiu-chair-recess-75-5-south",
+      "cover": "gravel",
+      "outline": [
+        [23.267767661022344, 45.03946449872865],
+        [23.26771178746212, 45.03947131132195],
+        [23.267708199068643, 45.03945661646919],
+        [23.267764072628864, 45.039449803874135]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://whc.unesco.org/document/199114#page=20",
+      "basis": "Approximate rectangular gravel recess of a three-chair group on the documented 70 m Alley of Chairs band. The central mapped path is retained."
+    },
+    {
+      "id": "targu-jiu-chair-recess-92-north",
+      "cover": "gravel",
+      "outline": [
+        [23.26757530747884, 45.03954848161928],
+        [23.267519433918615, 45.0395552942026],
+        [23.26752302231209, 45.039569989030014],
+        [23.267578895872315, 45.039563176448446]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://whc.unesco.org/document/199114#page=20",
+      "basis": "Approximate rectangular gravel recess of a three-chair group on the documented 70 m Alley of Chairs band. The central mapped path is retained."
+    },
+    {
+      "id": "targu-jiu-chair-recess-92-south",
+      "cover": "gravel",
+      "outline": [
+        [23.267560953904923, 45.03948970226488],
+        [23.267505080344698, 45.03949651485518],
+        [23.26750149195122, 45.03948182000888],
+        [23.267557365511443, 45.03947500741683]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://whc.unesco.org/document/199114#page=20",
+      "basis": "Approximate rectangular gravel recess of a three-chair group on the documented 70 m Alley of Chairs band. The central mapped path is retained."
+    },
+    {
+      "id": "targu-jiu-gate-bench-north-gravel-pad",
+      "cover": "gravel",
+      "outline": [
+        [23.268688964139173, 45.039449249362846],
+        [23.2687190421981, 45.03944563095382],
+        [23.26871543635079, 45.03943066476815],
+        [23.26868535829187, 45.03943428317812]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://www.gorjeanul.ro/actualitate/pulsul-zilei/interventie-de-urgenta-la-banca-de-piatra-de-langa-poarta-sarutului/",
+      "basis": "Bounded photo-derived gravel immediately beneath and in front of the independently placed north Gate of the Kiss bench. Approximate pad width 2.40 m and depth 1.69 m. Native routes, trees outside this small pad, bare terrain and the independent gate/Alley remain unchanged."
+    },
+    {
+      "id": "targu-jiu-gate-bench-south-gravel-pad",
+      "cover": "gravel",
+      "outline": [
+        [23.268682698080667, 45.03931646082933],
+        [23.26866277140796, 45.039318858025794],
+        [23.26866635591146, 45.03933373565238],
+        [23.268686282584166, 45.03933133845656]
+      ],
+      "overlapClasses": ["wood", "park", "village_green", "residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://www.gorjeanul.ro/actualitate/pulsul-zilei/interventie-de-urgenta-la-banca-de-piatra-de-langa-poarta-sarutului/",
+      "basis": "Bounded photo-derived gravel immediately beneath and in front of the independently placed south Gate of the Kiss bench. Approximate pad width 1.59 m and depth 1.68 m. Native routes, trees outside this small pad, bare terrain and the independent gate/Alley remain unchanged."
     }
   ]
 }

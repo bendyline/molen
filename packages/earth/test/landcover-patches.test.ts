@@ -132,6 +132,33 @@ it('fills an otherwise empty local tile and delegates elsewhere', () => {
   expect(createEmptyTile).toHaveBeenCalledOnce();
 });
 
+it('omits only the authored tree stand-in within its patch from the landcover layer', () => {
+  const tile = createEmptyTerrainSemanticTile();
+  tile.pois = [
+    { id: 1, class: 'tree', point: [0.6, 0.5] },
+    { id: 2, class: 'tree', point: [0.1, 0.5] },
+    { id: 3, class: 'tree', point: [0.7, 0.5] },
+    { id: 1, class: 'fountain', point: [0.6, 0.5] },
+  ];
+  const patch = { ...doc.patches[0], suppressTreeIds: [1, 2] };
+  expect(() => readEarthLandcoverPatches({ ...doc, patches: [patch] })).toThrow();
+  const catalog = readEarthLandcoverPatches({
+    ...doc,
+    patches: [{ ...patch, vegetation: { kind: 'authored' } }],
+  });
+  const createTile = vi.fn();
+  withEarthLandcoverPatches({ createTile }, catalog, scale).createTile(tile, context(0));
+  withEarthLandcoverPatches({ createTile }, catalog, scale, 'features').createTile(
+    tile,
+    context(0),
+  );
+  withEarthLandcoverPatches({ createTile }, catalog, scale).createTile(tile, context(300));
+  expect(createTile.mock.calls[0]?.[0].pois).toEqual(tile.pois.slice(1));
+  expect(createTile.mock.calls[1]?.[0].pois).toBe(tile.pois);
+  expect(createTile.mock.calls[2]?.[0]).toBe(tile);
+  expect(tile.pois).toHaveLength(4);
+});
+
 it('overlays specified cover classes while preserving other physical cover', () => {
   const tile = createEmptyTerrainSemanticTile();
   const reserve = {
@@ -178,6 +205,152 @@ it('overlays specified cover classes while preserving other physical cover', () 
   const cover = edited.landcover.find((feature) => feature.id === 'earth-cover:tablelands');
   expect(cover?.polygons.some((polygon) => pointInPolygon([0.5, 0.5], polygon))).toBe(true);
   expect(cover?.polygons.some((polygon) => pointInPolygon([0.8, 0.6], polygon))).toBe(false);
+});
+
+it('sends planted plots to both render layers and replaces only the overlapping garden cover', () => {
+  const tile = createEmptyTerrainSemanticTile();
+  tile.landcover = [
+    {
+      id: 'garden',
+      class: 'garden',
+      polygons: [
+        {
+          outer: [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ],
+        },
+      ],
+    },
+  ];
+  tile.water = [
+    {
+      id: 'pool',
+      polygons: [
+        {
+          outer: [
+            [0.45, 0.3],
+            [0.55, 0.3],
+            [0.55, 0.5],
+            [0.45, 0.5],
+          ],
+        },
+      ],
+    },
+  ];
+  const native = structuredClone(tile);
+  const chart = {
+    ...doc,
+    colors: { ...doc.colors, citrus: '#849454' },
+    patches: [
+      ...doc.patches,
+      {
+        id: 'citrus-grove',
+        cover: 'citrus',
+        outline: outline.map(([x, z]) => worldToWgs84(scale, x, z)),
+        overlapClasses: ['garden'],
+        vegetation: { kind: 'orchard', crop: 'citrus', rowAngle: 31 },
+      },
+    ],
+  };
+  const catalog = readEarthLandcoverPatches(chart);
+  const createTile = vi.fn();
+  const renderer = withEarthLandcoverPatches({ createTile }, catalog, scale, 'features');
+  renderer.createTile(tile, context(0));
+  renderer.createTile(tile, context(100));
+  const west = createTile.mock.calls[0]?.[0] as typeof tile;
+  const east = createTile.mock.calls[1]?.[0] as typeof tile;
+  const [garden, orchard] = west.landcover;
+  expect(orchard).toMatchObject({
+    class: 'orchard',
+    subclass: 'citrus',
+    crop: 'citrus',
+    agriculture: { fieldId: 'earth-cover:citrus-grove', rowAngle: 31 },
+  });
+  expect(east.landcover.at(-1)?.agriculture).toEqual(orchard?.agriculture);
+  expect(orchard?.polygons.some((polygon) => pointInPolygon([0.4, 0.65], polygon))).toBe(true);
+  expect(orchard?.polygons.some((polygon) => pointInPolygon([0.5, 0.4], polygon))).toBe(false);
+  expect(garden?.polygons.some((polygon) => pointInPolygon([0.4, 0.65], polygon))).toBe(false);
+  expect(garden?.polygons.some((polygon) => pointInPolygon([0.15, 0.65], polygon))).toBe(true);
+  expect(west.water).toBe(tile.water);
+  expect(west.transportation).toBe(tile.transportation);
+  expect(tile).toEqual(native);
+});
+
+it('keeps authored fields on stock terrain without inferred crops in either semantic layer', () => {
+  const tile = createEmptyTerrainSemanticTile();
+  tile.landcover = [
+    {
+      id: 21,
+      class: 'farmland',
+      polygons: [
+        {
+          outer: [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ],
+        },
+      ],
+    },
+    {
+      id: 22,
+      class: 'farmland',
+      // This surveyed edge meets the patch edge, within vector coordinate rounding.
+      polygons: [
+        {
+          outer: [
+            [0.2999999999999, 0.2],
+            [0.75, 0.2],
+            [0.75, 0.7],
+            [0.2999999999999, 0.7],
+          ],
+        },
+      ],
+    },
+  ];
+  const chart = readEarthLandcoverPatches({
+    ...doc,
+    colors: { tilled_soil: '#786752' },
+    patches: [
+      {
+        ...doc.patches[0],
+        id: 'hop-field',
+        cover: 'tilled_soil',
+        overlapClasses: ['farmland'],
+        vegetation: { kind: 'authored' },
+      },
+    ],
+  });
+  for (const layer of ['landcover', 'features'] as const) {
+    const createTile = vi.fn();
+    const renderer = withEarthLandcoverPatches({ createTile }, chart, scale, layer);
+    renderer.createTile(tile, context(0));
+    renderer.createTile(tile, context(300));
+    const edited = createTile.mock.calls[0]?.[0] as typeof tile;
+    const [field, soil] = edited.landcover;
+    const contains = (feature: typeof soil, point: [number, number]) =>
+      feature?.polygons.some((polygon) => pointInPolygon(point, polygon));
+    expect(soil).toMatchObject({
+      id: 'earth-cover:hop-field',
+      class: 'barren',
+      subclass: 'tilled_soil',
+    });
+    expect(soil?.agriculture).toBeUndefined();
+    expect(contains(soil, [0.65, 0.5])).toBe(true);
+    expect(contains(field, [0.65, 0.5])).toBe(false);
+    expect(contains(field, [0.15, 0.5])).toBe(true);
+    expect(field?.id).toBe(21);
+    expect(edited.landcover.some(({ id }) => id === 22)).toBe(false);
+    expect(edited.buildings).toBe(tile.buildings);
+    expect(edited.water).toBe(tile.water);
+    expect(edited.transportation).toBe(tile.transportation);
+    expect(createTile.mock.calls[1]?.[0]).toBe(tile);
+  }
+  expect(tile.landcover).toHaveLength(2);
 });
 
 it('rejects missing palette colors, duplicate IDs, and degenerate outlines', () => {

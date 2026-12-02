@@ -419,7 +419,9 @@ function crest(out, level) {
 }
 function build(out, level) {
   shaft(out, level);
-  bands.forEach(([y, h, k], i) => decoratedBand(out, y, h, k, level, i));
+  bands.forEach(([y, h, k], i) => {
+    decoratedBand(out, y, h, k, level, i);
+  });
   collar(out, level);
   lantern(out, level);
   collar(out, level, true);

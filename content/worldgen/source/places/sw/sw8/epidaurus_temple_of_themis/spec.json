@@ -1,0 +1,284 @@
+{
+  "id": "epidaurus_temple_of_themis",
+  "planId": "epidaurus_temple_of_themis",
+  "title": "Temple of Themis at Epidaurus",
+  "assetId": "molen.worldgen.structure.epidaurus_temple_of_themis",
+  "category": "ruins",
+  "mapFeatureId": "way/150017966",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.075320422649384,
+    "latitude": 37.59846249461542
+  },
+  "visualBrief": "The roofless limestone foundation beds, interrupted perimeter and scattered ashlar at the small northern temple mapped as the Temple of Themis. The low sill and drafted fragments sit close to grade with open ground between them.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_temple_of_themis/models/themis.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.openstreetmap.org/way/150017966",
+    "https://www.argolisculture.gr/media/1581/sanctuary-of-asklepios-at-epidavros.pdf#page=6",
+    "https://www.asclepiades.gr/2020/05/18/αφροδίτη-θέμις-ναοί-λ-l/",
+    "https://www.oeaw.ac.at/fileadmin/Institute/IKAnt/PDF/Veranstaltungen/2018/Einladung_Lambrinoudakis_Prignitz.pdf",
+    "https://www.openstreetmap.org/way/150017975"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-temple-of-themis",
+    "title": "Temple of Themis at Epidaurus",
+    "asset": "molen.worldgen.structure.epidaurus_temple_of_themis",
+    "anchor": [
+      23.075320422649384,
+      37.59846249461542
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        23.075320422649384,
+        37.59846249461542
+      ],
+      "modelHeight": 0,
+      "basis": "Standard z15 Terrarium at the native temple POI, 328.827 m."
+    },
+    "bounds": [
+      23.07526559860483,
+      37.598426105052894,
+      23.075375601395166,
+      37.59849819494461
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Ναός Θέμιδος",
+        "Tempel der Themis",
+        "Temple of Themis"
+      ],
+      "maxDistance": 6
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.494800116395746,
+          -1.4194105599316837
+        ],
+        [
+          3.0753895533234052,
+          -3.7850948341520936
+        ],
+        [
+          4.494800116395746,
+          1.419410564420037
+        ],
+        [
+          -3.0753895533234052,
+          3.785094835835226
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Exact archive shell 35184522106798. Its boundary is independent from Roman Building shell 35184522106807."
+    },
+    "source": "https://www.openstreetmap.org/way/150017966",
+    "note": "The roofless mapped limestone beds only. Native paths, stock terrain and the independently mapped Roman Building remain.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b2ebbc7bbcfafffb9444c4364f8f4571f60c5ecbf33a5ed20e11c1c56ec13c31"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "exposed": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.28,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_temple_of_themis/models/themis.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.123
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.052
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.022
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.64,
+    "focus": {
+      "center": [
+        0,
+        0.14,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "broken-sill-and-tilted-ashlar",
+      "position": [
+        7.6,
+        3.1,
+        4.35
+      ],
+      "lookAt": [
+        0.65,
+        0.1,
+        -0.2
+      ],
+      "fov": 49
+    },
+    {
+      "name": "west-beds-and-scattered-fragments",
+      "position": [
+        -8.5,
+        2.7,
+        3.5
+      ],
+      "lookAt": [
+        -0.33,
+        0.04,
+        0.27
+      ],
+      "fov": 51
+    },
+    {
+      "name": "open-foundations-from-above",
+      "position": [
+        8.6,
+        12.6,
+        -2.55
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "northwest-boundary-and-roman-ruin",
+      "position": [
+        7,
+        8.3,
+        -9
+      ],
+      "lookAt": [
+        -4.3,
+        0.12,
+        -2.5
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "The catalog follows the OSM name Temple of Themis. The 2017–18 investigation identifies the mapped northern Temple L foundations as the Temple of Aphrodite in a sanctuary shared with Themis. The model scope is the mapped ruin fabric.",
+    "Block relief, wear and the orientation of loose elements are photo estimates. Orthophoto tree shadow limits the visibility of individual remains at the eastern edge.",
+    "The binding follows the standard Terrarium ground and the exact native Protomaps shell. The nearby Roman ruin, footways and surrounding grade keep their own records."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.062417507171631,
+      -0.31249189376831055,
+      -2.3417630195617676
+    ],
+    "max": [
+      3.9418747425079346,
+      0.4981744885444641,
+      3.183941125869751
+    ]
+  },
+  "size": [
+    8.004292249679565,
+    0.8106663823127747,
+    5.5257041454315186
+  ],
+  "mesh": {
+    "triangles": 2024,
+    "vertices": 3680,
+    "materials": 2,
+    "bytes": 158788,
+    "sha256": "sha256:ee57efcce35191f21189dab579f7417522669366ca3c6fe585e3289d54dca325"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

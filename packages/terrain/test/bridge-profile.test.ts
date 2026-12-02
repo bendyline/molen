@@ -119,6 +119,37 @@ describe('authored bridge ground approaches', () => {
     expect(height(10, 0)).toBeGreaterThan(6.32);
     expect(height(10, 0)).toBeLessThan(22);
   });
+
+  it('pins authored cross-sections when inferred approach samples exist at the endpoints', () => {
+    const path = terrainLinePath(
+      [
+        [0, 0],
+        [1, 0],
+      ],
+      40,
+    );
+    const ground = (x: number, z: number) => 8 + x * 0.1 + z * 0.15;
+    const height = bridgeDeckHeightFn(path, ground, {
+      clearance: 6,
+      approachLift: 0.32,
+      connects: [true, true],
+      groundApproach: true,
+      approachProfile: [
+        { point: [0, 0], elevation: 18, flatness: 0.5 },
+        { point: [20, 0], elevation: 10.32, flatness: 0 },
+        { point: [40, 0], elevation: 19, flatness: 1 },
+      ],
+      connections: [
+        { point: [0, 0], elevation: 12, radius: 12 },
+        { point: [40, 0], elevation: 14, radius: 12 },
+      ],
+    });
+    for (const z of [-4, 0, 4]) {
+      expect(height(0, z)).toBeCloseTo(12);
+      expect(height(40, z)).toBeCloseTo(14);
+    }
+    expect(height(20, 0)).toBeCloseTo(10.32);
+  });
 });
 
 describe('profiles graded over other ground than is drawn', () => {

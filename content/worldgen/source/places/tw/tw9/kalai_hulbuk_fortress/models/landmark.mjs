@@ -747,7 +747,9 @@ function build(out, lod) {
     segmentCurtain(out, wall, lod);
     returnJoin(out, wall, walls[(i + 1) % walls.length]);
   }
-  turrets.forEach((t, i) => turret(out, t, lod, i));
+  turrets.forEach((t, i) => {
+    turret(out, t, lod, i);
+  });
   passage(out, lod);
   banner(out, lod);
   gateDetail(out, lod);

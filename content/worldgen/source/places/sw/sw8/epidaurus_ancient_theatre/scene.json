@@ -1,0 +1,56 @@
+{
+  "format": "molen/scene@3",
+  "name": "Ancient Theatre of Epidaurus",
+  "seed": "epidaurus_ancient_theatre",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [4.914378729321513, 83, -124.08424367001733],
+    "lookAt": [1.4143151476777316, 6, -0.3233873586437692],
+    "fov": 43
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.epidaurus_ancient_theatre",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#e5edf3", "ground": "#797979", "intensity": 1.25 },
+          "sun": {
+            "direction": [0.59, 0.73, -0.36],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -6.85, 0], "scale": [220, 0.2, 220] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#858991",
+          "shadows": { "cast": false, "receive": true }
+        }
+      }
+    }
+  ]
+}

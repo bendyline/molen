@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.makli_jamia_masjid_mai_makli",
+  "kind": "static-structure",
+  "title": "Jamia Masjid Mai Makli ruins",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.makli_jamia_masjid_mai_makli",
+        "output": "assets/places/ts/ts2/makli_jamia_masjid_mai_makli/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2154934ab986abae9864ecc5ac1fc243415c8f4bb9ada71648bf9549871b3552"
+      }
+    ],
+    "generators": [
+      {
+        "id": "makli_jamia_masjid_mai_makli",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mai-makli-mosque",
+        "path": "models/mai-makli-mosque.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

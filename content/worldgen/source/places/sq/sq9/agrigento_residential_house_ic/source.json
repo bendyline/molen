@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_residential_house_ic",
+  "kind": "static-structure",
+  "title": "House IC and Vano S, Agrigento Insula I",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_residential_house_ic",
+        "output": "assets/places/sq/sq9/agrigento_residential_house_ic/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df21b014e0ba0e7b180e836f64c80b6ab3039d680ef0bb192a7c3c6b4424c3e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_residential_house_ic",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "house-ic",
+        "path": "models/house-ic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "neighbor-scopes.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

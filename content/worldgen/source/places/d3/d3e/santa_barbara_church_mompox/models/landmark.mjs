@@ -1,7 +1,7 @@
 import {
   facade,
-  fbox,
   fan,
+  fbox,
   lathe,
   quad4,
   rgb,

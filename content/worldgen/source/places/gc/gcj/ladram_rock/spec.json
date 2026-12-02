@@ -1,0 +1,346 @@
+{
+  "id": "ladram_rock",
+  "planId": "ladram_rock",
+  "title": "Ladram Rock, Ladram Bay",
+  "assetId": "molen.worldgen.structure.ladram_rock",
+  "category": "natural-rock-formation",
+  "mapFeatureId": "way/224009541",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.278056611764707,
+    "latitude": 50.65895925882353
+  },
+  "visualBrief": "The independent beach-facing Ladram Rock sea stack, with warm eroded sandstone courses, a dark marine foot and uneven scrub on the shelves and crown.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcj/ladram_rock/models/ladram-sandstone.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1029/maps/",
+    "https://jncc.gov.uk/jncc-assets/GCR/gcr-site-account-1839.pdf",
+    "https://www.geograph.org.uk/photo/5166892",
+    "https://www.geograph.org.uk/photo/4036354",
+    "https://www.openstreetmap.org/way/224009541"
+  ],
+  "geographicProposal": {
+    "id": "ladram-rock",
+    "title": "Ladram Rock, Ladram Bay",
+    "asset": "molen.worldgen.structure.ladram_rock",
+    "anchor": [
+      -3.278056611764707,
+      50.65895925882353
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -3.2782617498547215,
+      50.65882088794023,
+      -3.2778402875750885,
+      50.6590863644616
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Ladram Rock, Ladram Bay",
+        "Ladram Rock"
+      ],
+      "maxDistance": 12
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -12.47645600544638,
+          -7.2281620586290956
+        ],
+        [
+          -10.962202624272322,
+          -9.310260460246354
+        ],
+        [
+          -8.880104225128889,
+          -8.74241543887183
+        ],
+        [
+          -5.662315790134016,
+          -11.960203877650201
+        ],
+        [
+          -3.580217391019687,
+          -12.149485548492521
+        ],
+        [
+          2.8553594789700583,
+          -7.2281620586290956
+        ],
+        [
+          3.9910495148506016,
+          -4.578218638896942
+        ],
+        [
+          7.776682967727538,
+          -0.41402184404432774
+        ],
+        [
+          8.723091331019532,
+          3.750174953136593
+        ],
+        [
+          12.887288129219087,
+          9.239343461580575
+        ],
+        [
+          13.265851474541705,
+          12.45713189477101
+        ],
+        [
+          11.751598093367647,
+          13.403540261555463
+        ],
+        [
+          5.5053028959955554,
+          10.753596840426326
+        ],
+        [
+          0.20541606191545725,
+          10.375033496879041
+        ],
+        [
+          -6.230160808074288,
+          4.69658331386745
+        ],
+        [
+          -6.7980058260436635,
+          1.8573582274839282
+        ],
+        [
+          -12.097892660152866,
+          -5.524627007544041
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Remove the softened stock elevation only inside the matching PMTiles offshore dry ring. The sandstone surface closes the ring at the rendered sea line and preserves the rest of the terrain and the entire ocean polygon."
+    },
+    "source": "https://www.openstreetmap.org/way/224009541",
+    "note": "The sea-level foot follows the single detached dry ring of Ladram Rock in archived PMTiles, which also identifies the independent east headland and water gap. Neighboring stacked formations and the beach remain original terrain.",
+    "reviewSurface": "water",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0a67f544730ad190ac55f1f064a91269e9d2e79d46a4e3e9e00a1e89cc5bb7c8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "wet": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.87
+      },
+      "growth": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 1.1,
+    "module": "content/worldgen/source/places/gc/gcj/ladram_rock/models/ladram-sandstone.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.54
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.09
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        8,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "beach-and-detached-sandstone",
+      "position": [
+        -72,
+        7,
+        35
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "cap-and-wet-foot-from-sea",
+      "position": [
+        55,
+        8,
+        38
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "northern-shoulder-and-bed-courses",
+      "position": [
+        21,
+        19,
+        -60
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "detached-footprint-and-clear-water",
+      "position": [
+        23,
+        49,
+        24
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "The mapped dry PMTiles polygon defines the sea-level footprint and its orientation. Height and edge relief are estimated from the ordinary photographs. Tide and seasonal growth vary.",
+    "Only this independent offshore stack is modeled. The neighboring formations, mainland cliff and beach remain stock terrain and mapped shoreline."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.775891304016113,
+      -1.2000000476837158,
+      -12.92294979095459
+    ],
+    "max": [
+      14.097596168518066,
+      23.345169067382812,
+      13.792455673217773
+    ]
+  },
+  "size": [
+    26.87348747253418,
+    24.54516911506653,
+    26.715405464172363
+  ],
+  "mesh": {
+    "triangles": 12079,
+    "vertices": 25869,
+    "materials": 3,
+    "bytes": 1078728,
+    "sha256": "sha256:5ca6f914d0ff69f1d4082ba0b50d916f7f9a458d0130ff8ab5fb51f3f1a65f63"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

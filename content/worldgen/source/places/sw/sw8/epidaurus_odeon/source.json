@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_odeon",
+  "kind": "static-structure",
+  "title": "Roman Odeon of Epidaurus, Greece",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_odeon",
+        "output": "assets/places/sw/sw8/epidaurus_odeon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb2d2c08eaf22f9ad334e2d53cafb49848ed289cffbc8024093a473531a307db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_odeon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "odeon",
+        "path": "models/odeon.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "source-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

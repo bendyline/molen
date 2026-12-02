@@ -5,14 +5,16 @@
   "componentId": "773bis",
   "status": "reviewed",
   "coverage": "partial",
-  "reviewedOn": "2026-11-30",
-  "scope": "The mapped Cirque de Gavarnie amphitheatre, its northern public approach and the Échelle des Sarradets balcony. The stock parent-terrain views are verified. Detailed cliff, waterfall and higher-resolution live-stream fidelity remain open.",
+  "reviewedOn": "2026-12-01",
+  "scope": "Stock and adaptive native views of the mapped Cirque de Gavarnie amphitheatre, northern public approach and Échelle des Sarradets balcony. Missing fine elevation uses stock parent relief and exact fine vector tiles. The freefall curtain and cliff ledges remain pending.",
   "references": [
     "https://whc.unesco.org/en/list/773/",
     "https://whc.unesco.org/en/list/773/maps/",
     "https://pyrenees-parcnational.fr/votre-visite/decouvrir-le-parc-national/patrimoine-mondial-pyrenees-mont-perdu",
     "https://www.openstreetmap.org/way/326228282",
-    "https://commons.wikimedia.org/wiki/File:Grande_cascade_et_pics_de_la_Cascade_%C3%A0_Gavarnie.jpg"
+    "https://commons.wikimedia.org/wiki/File:Grande_cascade_et_pics_de_la_Cascade_%C3%A0_Gavarnie.jpg",
+    "https://www.espritparcnational.com/choisir-destination/pyrenees/gavarnie-coeur-geants-pyreneens",
+    "https://commons.wikimedia.org/wiki/File:Circo_de_Gavarnie.jpg"
   ],
   "referencesSeen": [
     {
@@ -22,6 +24,14 @@
       "photographedOn": "2013-07-30",
       "sha256": "sha256:a1d54d526f4ad038792f851be6403a7290a1a918fb105bdfc74a2fd71dcc5d42",
       "observation": "The daylight image shows dark blue-gray shadowed limestone with sharp ledges and vertical seams, sparse pale snow in high gullies, a muted olive turf foreground and a thin pale cascade ribbon."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Circo_de_Gavarnie.jpg",
+      "credit": "Guimir",
+      "license": "CC BY-SA 3.0",
+      "photographedOn": "2010-08-18",
+      "sha256": "sha256:5b275d400ceb0ea82c899daf0907f2627095e40029639f274949a68e67ea5e6f",
+      "observation": "The cirque floor exposes vivid grass, buff-gray scree and scattered dark rock. The walls show charcoal, blue-gray shadow and cooler pale gray strata, with isolated snow. The prominent white chute falls almost vertically onto a ledge and continues as narrower lower water. Smaller side cascades remain distinct."
     }
   ],
   "sources": {
@@ -385,16 +395,350 @@
       "pitch": -0.1663107084138333,
       "settledLayers": true,
       "partialRangeResponses": 26
+    },
+    {
+      "name": "adaptive-north-public-approach",
+      "frame": "recheck/adaptive-north-public-approach.png",
+      "sha256": "sha256:07bd3cb964e85516ea178e9ba2284769bf266907fef61c59cd395da7c7fc6cc1",
+      "renderer": "Molen World Explorer with sparse native z13–14 archives",
+      "camera": [
+        -0.010520000000000002,
+        42.71590000000001,
+        1425.8619689522277
+      ],
+      "yaw": 1.3948695744357935,
+      "pitch": 0.31244502006962804,
+      "residentTiles": 39,
+      "settledLayers": true,
+      "partialRangeResponses": 115,
+      "exactTileFallbacks": [
+        [
+          8191,
+          6037,
+          4095,
+          3018
+        ],
+        [
+          8191,
+          6038,
+          4095,
+          3019
+        ],
+        [
+          8192,
+          6038,
+          4096,
+          3019
+        ],
+        [
+          8191,
+          6039,
+          4095,
+          3019
+        ],
+        [
+          8192,
+          6039,
+          4096,
+          3019
+        ],
+        [
+          8191,
+          6040,
+          4095,
+          3020
+        ],
+        [
+          8192,
+          6040,
+          4096,
+          3020
+        ],
+        [
+          8192,
+          6037,
+          4096,
+          3018
+        ],
+        [
+          8191,
+          6036,
+          4095,
+          3018
+        ],
+        [
+          8192,
+          6036,
+          4096,
+          3018
+        ]
+      ]
+    },
+    {
+      "name": "adaptive-sarradets-balcony",
+      "frame": "recheck/adaptive-sarradets-balcony.png",
+      "sha256": "sha256:be10009e0810e4a4778d28767f7c39c0c9b6a01ad37ce05ee2bc9a8bbc732a8f",
+      "renderer": "Molen World Explorer with sparse native z13–14 archives",
+      "camera": [
+        -0.018153000000000002,
+        42.695621,
+        2216.1893116412434
+      ],
+      "yaw": 0.5899617232530543,
+      "pitch": 0.09437885625647956,
+      "residentTiles": 32,
+      "settledLayers": true,
+      "partialRangeResponses": 83,
+      "exactTileFallbacks": [
+        [
+          8191,
+          6039,
+          4095,
+          3019
+        ],
+        [
+          8191,
+          6038,
+          4095,
+          3019
+        ],
+        [
+          8191,
+          6040,
+          4095,
+          3020
+        ],
+        [
+          8192,
+          6039,
+          4096,
+          3019
+        ],
+        [
+          8192,
+          6038,
+          4096,
+          3019
+        ],
+        [
+          8192,
+          6040,
+          4096,
+          3020
+        ],
+        [
+          8192,
+          6037,
+          4096,
+          3018
+        ],
+        [
+          8192,
+          6036,
+          4096,
+          3018
+        ]
+      ]
+    },
+    {
+      "name": "adaptive-amphitheatre-overview",
+      "frame": "recheck/adaptive-amphitheatre-overview.png",
+      "sha256": "sha256:79f048b9ed0fb2603ea5be7311c6722b9d194988dd48e174e41ce9a8cc439f62",
+      "renderer": "Molen World Explorer with sparse native z13–14 archives",
+      "camera": [
+        -0.013999999999999997,
+        42.73299999999999,
+        2910
+      ],
+      "yaw": 1.4718311069467338,
+      "pitch": -0.1663107084138333,
+      "residentTiles": 40,
+      "settledLayers": true,
+      "partialRangeResponses": 111,
+      "exactTileFallbacks": [
+        [
+          8191,
+          6036,
+          4095,
+          3018
+        ],
+        [
+          8191,
+          6037,
+          4095,
+          3018
+        ],
+        [
+          8192,
+          6037,
+          4096,
+          3018
+        ],
+        [
+          8191,
+          6038,
+          4095,
+          3019
+        ],
+        [
+          8192,
+          6038,
+          4096,
+          3019
+        ],
+        [
+          8191,
+          6039,
+          4095,
+          3019
+        ],
+        [
+          8192,
+          6039,
+          4096,
+          3019
+        ],
+        [
+          8192,
+          6036,
+          4096,
+          3018
+        ]
+      ]
     }
   ],
   "observations": [
     "The northern approach and overhead view show the enclosed amphitheatre above the grassy valley and the Gave de Gavarnie. The original vector data preserves separate path, waterfall point, river and summit identities.",
     "The photo-position view separates dark cliffs, pale patches and olive forefield in daylight. Its rendered cliff faces are too continuous and rounded. The stock lighting makes the stone warmer in some areas and the cover spreads green onto parts of the wall that read as exposed gray limestone in the photograph.",
     "The exact Grande Cascade point remains present in the archive. The tested native viewer has only narrow draped drainage lines and does not show the distinct pale free-falling curtain.",
-    "Ten fine elevation tiles spanning the prime-meridian columns, including the Cirque and northern approach, contain identical opaque black no-data pixels. The test uses valid z13 terrain. It does not change the host source or declare the affected higher-zoom coverage fixed."
+    "Ten fine elevation tiles spanning the prime-meridian columns, including the Cirque and northern approach, contain identical opaque black no-data pixels. The test uses valid z13 terrain. It does not change the host source or declare the affected higher-zoom coverage fixed.",
+    "All three adaptive views settle with clean coverage and no layer errors. The entry, Échelle des Sarradets viewpoint and overhead basin preserve the split footpaths, ridge forms and separate Gave drainage. The unmodified parent controls supply the only valid stock geometry at the waterfall. The native view still rounds the rock faces and spreads green cover beyond the distinct charcoal and gray limestone in both daylight photos.",
+    "The cascade point identifies a single nearest drainage branch. That branch shares a vector representative ID with 25 other archived line parts. The chosen steep coarse section drops 272.845 m along 191.723 m of stock terrain line. A thin pale modeled ribbon would need verified separate lip and toe controls. The visible main chute in the Sarradets photograph is much closer to vertical than the stock profile.",
+    "The same north approach page drops from mixed z13–14 to z13 overhead and returns to mixed terrain with settled coverage. The fallback tile counter and camera poses are recorded in the two recaptured frames."
   ],
   "openFidelityWork": [
-    "Have the host use valid parents in the measured no-data region and verify zoom transitions with one approach view.",
-    "Scope the Grande Cascade as an independent feature with mapped endpoints and photographed freefall, preserving the Gave and walking routes. Revisit the most conspicuously rounded limestone ledges only if a narrow geographic source can support a correction."
-  ]
+    "The source host needs to omit the measured no-data elevation tiles, treating them as unavailable for parent fallback. This replay exercises that behavior in a scoped local archive.",
+    "A separate Grande Cascade model requires photo-registered lip, first contact and lower release controls against finer local relief. The published 422 m describes the full cascade, including its separate drops. Preserve the Gave, other streams and paths.",
+    "Resolve the rounded cliff strata, cool stone color and abrupt cover transitions only with suitable terrain and land-cover controls. The stock source shows the travel route and overall amphitheatre without enough detail to close site coverage."
+  ],
+  "adaptiveTerrainProof": {
+    "fixture": "sha256:e4ca52902f713b6b9c1f00733b607869508103d95416a798c3b4ef1416893545",
+    "replay": "sha256:4abd3221fe5ca8f1854aea24dbdc264a0d5bc415e96196212e1e95ee430b15f8",
+    "nativeArchives": [
+      {
+        "path": "elevation.pmtiles",
+        "bytes": 4093732,
+        "sha256": "df851ee3010f8c14c6ba307d492c4203c150a43c4a32e999cbd6f079a6ff84a3"
+      },
+      {
+        "path": "world.pmtiles",
+        "bytes": 463676,
+        "sha256": "fa53d10b6079fbb0a4afadaa20b3250b37bd00333c1fecc096d6f14761e4d9a8"
+      }
+    ],
+    "elevation": {
+      "stockZ13": 12,
+      "stockZ14": 25,
+      "z14NoDataOmitted": 10,
+      "fineBoundaryVerticesReusedFromParent": 2570,
+      "z15TestedNearCascade": 8,
+      "z15FullyNoData": 8,
+      "z15List": "sha256:5acf2169a511e3eaf9e495d3ee54187aa18881bbff0918ec9364743da089d019"
+    },
+    "vectors": {
+      "stockZ13": 12,
+      "stockZ14": 35,
+      "source": "https://build.protomaps.com/20261128.pmtiles",
+      "independentPublicRouteIds": [
+        35184499213226,
+        35184377200890,
+        35184744857616,
+        35184380597470,
+        35184380249013
+      ],
+      "independentGaveRiverIds": [
+        35184486117360,
+        35184551734555
+      ]
+    },
+    "optionalLiveZoomTransition": [
+      {
+        "name": "far",
+        "frame": "recheck/approach-far.png",
+        "sha256": "sha256:0de14847d620b73c4bfe678bf11e7706bfbb69e4104b4be682f1a2a1803b8daf",
+        "ranges": 115,
+        "nativeFallbackEvents": 10,
+        "displayedLevels": [
+          13,
+          13
+        ]
+      },
+      {
+        "name": "returned",
+        "frame": "recheck/approach-returned.png",
+        "sha256": "sha256:07bd3cb964e85516ea178e9ba2284769bf266907fef61c59cd395da7c7fc6cc1",
+        "ranges": 115,
+        "nativeFallbackEvents": 10,
+        "displayedLevels": [
+          13,
+          14
+        ]
+      }
+    ]
+  },
+  "separateGrandeCascadeScope": {
+    "identity": {
+      "archivePointId": 17598119014696,
+      "streamRepresentativeId": 35184499213220,
+      "approximateBranchVertexDistanceMetres": 0.31,
+      "otherPartsSharingRepresentativeId": 25
+    },
+    "stockFlow": "sha256:20f0fa19a5876c5fe05e20e773852660dd15e0a362e4dddf7d6f0de685c3a4ec",
+    "publishedOverallMultipleDropHeightMetres": 422,
+    "stockComparison": {
+      "upperControl": {
+        "index": 8,
+        "coordinate": [
+          -0.004017949104309082,
+          42.69310954705003
+        ],
+        "local": [
+          35.33241247070567,
+          23.481789656268095
+        ],
+        "height": 2200.931,
+        "distanceFromTag": 42.424,
+        "horizontalSegment": 57.134,
+        "deltaFromPrevious": -75.555,
+        "pitch": 52.904
+      },
+      "lowerControl": {
+        "index": 17,
+        "coordinate": [
+          -0.005568265914916992,
+          42.694312097513546
+        ],
+        "local": [
+          -91.51314285890848,
+          -110.38635697111623
+        ],
+        "height": 1928.086,
+        "distanceFromTag": 143.387,
+        "horizontalSegment": 9.424,
+        "deltaFromPrevious": -13.568,
+        "pitch": 55.217
+      },
+      "planDistanceMetres": 184.419,
+      "dropMetres": 272.845,
+      "intervalPitchDegrees": [
+        48.462,
+        57.88
+      ],
+      "viewAxisAngularDriftDegrees": 5.536,
+      "viewAxisChangeInAltitudeDegrees": 14.75,
+      "stockDriftToRiseRatio": 0.375,
+      "roughPhotoDriftToRiseRatio": 0.038
+    },
+    "coverage": "placement controls only"
+  }
 }

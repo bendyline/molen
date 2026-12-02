@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_san_nicola_bouleuterion",
+  "kind": "static-structure",
+  "title": "San Nicola Bouleuterion, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_san_nicola_bouleuterion",
+        "output": "assets/places/sq/sq9/agrigento_san_nicola_bouleuterion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fb85a569fce41ccdf1eb494a8dd33a811ddb0bdc75b47996bd864dc4f498e1d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_san_nicola_bouleuterion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "bouleuterion",
+        "path": "models/bouleuterion.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "neighbor-scopes.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -54,6 +54,7 @@ function context(): TerrainPyramidTileLayerContext {
       { origin: [1000, 2000], worldSize: [200, 200], height: { min: 0, max: 20 } },
     ),
     signal: new AbortController().signal,
+    sampleSourceHeight: async () => 41,
     admission: { run: async (task) => task() },
   };
 }

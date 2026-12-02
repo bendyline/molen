@@ -5,12 +5,12 @@ import {
   loft,
   normalize,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import {
   mix,
   palette,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   steel: surface('trim', 'metal_painted', 0.82, 0.16),

@@ -1,16 +1,16 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.liberty_stadium",
-  "inputHash": "sha256:5447e08fcbf441f057835b05318b57d9d8334b3609ab9d7c136902bfcede765d",
+  "inputHash": "sha256:65aae3fd96c121a959e5fbdbade10e5e6270975ef0bb55393019f09d61a07ebb",
   "sourceHash": "sha256:bc75843998bdb436d5ab182000dfbdb869c0990451d84028925dd27a3d3fe326",
   "runtimeHash": "sha256:87a384249c9334e6fdaad7a797003a4e90579ef846126521846f936f8e10b41e",
   "reviewedOn": "2026-11-30",
   "notes": "The Liberty Stadium in Swansea, with white cladding and raised west-stand bays, continuous grey canopies, exposed triangular roof supports and black-and-white seating.",
-  "captureReportHash": "sha256:625ff00da44b74f841603d6d3e975a1da9d07f34e242fcec44fe3b186252e4c5",
+  "captureReportHash": "sha256:bea717192b990c43a0d630cc87b7275978a6b0087f34b32892c81143705a6cad",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:5447e08fcbf441f057835b05318b57d9d8334b3609ab9d7c136902bfcede765d",
-    "captureReportHash": "sha256:625ff00da44b74f841603d6d3e975a1da9d07f34e242fcec44fe3b186252e4c5",
+    "inputHash": "sha256:65aae3fd96c121a959e5fbdbade10e5e6270975ef0bb55393019f09d61a07ebb",
+    "captureReportHash": "sha256:bea717192b990c43a0d630cc87b7275978a6b0087f34b32892c81143705a6cad",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -59,8 +59,8 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:5447e08fcbf441f057835b05318b57d9d8334b3609ab9d7c136902bfcede765d",
-    "captureReportHash": "sha256:3e21cbc2926205ee7eb44e48945e5560d066a192bc04f26f1135d6e4b16bc028",
+    "inputHash": "sha256:65aae3fd96c121a959e5fbdbade10e5e6270975ef0bb55393019f09d61a07ebb",
+    "captureReportHash": "sha256:3b18ae85b944298bd1c2a1c9c6d65ade5046b0456ddba8941cd3798221431aff",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -121,17 +121,79 @@
     },
     "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
     "placementHash": "sha256:7c7dfc09db4835d411d67d2a9a9ff01473f3ac55a42b6f1f8dc291b86b6a0f97",
-    "notes": "Shared graphs bind in the Earth renderer. Unloading disposes the geometry and restores the ground."
+    "notes": "Shared graphs bind in the Earth renderer. Unloading disposes the geometry and restores the ground.",
+    "colorReview": {
+      "status": "passed",
+      "walls": "Pale cladding and white-painted steel trusses.",
+      "roof": "Continuous cool gray metal canopies.",
+      "accents": "Green turf, black-and-white seating and dark glazing.",
+      "comparisons": [
+        "With the previous asset and camera held fixed, Neutral tone mapping restored the turf green. The white sun and neutral ground removed the remaining warm cast from the portable overview.",
+        "The current overview and both fixed-camera controls match byte for byte. Shared-material views retain the cool roof, pale cladding and green pitch."
+      ],
+      "reviewedOn": "2026-12-02",
+      "inputHash": "sha256:65aae3fd96c121a959e5fbdbade10e5e6270975ef0bb55393019f09d61a07ebb",
+      "references": [
+        "https://www.geograph.org.uk/photo/6000416",
+        "https://commons.wikimedia.org/wiki/File:Liberty_Stadium_interior_-_1.jpg"
+      ],
+      "inspectedFrames": [
+        {
+          "path": "preview.png",
+          "hash": "sha256:b553968e1bf7be0b5b98ec5c7e44065723965fc33969e83c67dc13e248fa5f3f"
+        },
+        {
+          "path": "shots/shared/angle-0.png",
+          "hash": "sha256:3cce26647d3cee9f0c8b59cd38bccc3d73a31441bdc7b1a78eab9c72fcf18ec5"
+        },
+        {
+          "path": "shots/shared/black-and-white-seats-beneath-cantilever.png",
+          "hash": "sha256:926a46b2e56e5df0a179e07d20d314176e448529f4e253dbb4fb4cdf6e449dd7"
+        }
+      ],
+      "portableComparison": {
+        "command": "node packages/worldgen/scripts/capture-structure-models.mjs --color-review --ids=liberty_stadium",
+        "sceneHash": "sha256:73a65ab03195e08049a0a19dbdb8b6127219447325e5bbe1ae04db93f66cc494",
+        "camera": {
+          "mode": "fixed",
+          "position": [
+            -142.334034,
+            125.506343,
+            -135.165538
+          ],
+          "lookAt": [
+            33.371585,
+            11.506343,
+            -63.488975
+          ],
+          "fov": 58
+        },
+        "frames": [
+          {
+            "file": "01-authored-preview.png",
+            "hash": "sha256:5d19e419cb027383d6a66dc43af1557048c3f6c7872bf86b7fb36cdff888406c"
+          },
+          {
+            "file": "02-neutral-tone-mapping.png",
+            "hash": "sha256:5d19e419cb027383d6a66dc43af1557048c3f6c7872bf86b7fb36cdff888406c"
+          },
+          {
+            "file": "03-neutral-daylight.png",
+            "hash": "sha256:5d19e419cb027383d6a66dc43af1557048c3f6c7872bf86b7fb36cdff888406c"
+          }
+        ]
+      }
+    }
   },
   "fidelityReview": {
     "status": "passed",
     "target": "medium-fi",
-    "inputHash": "sha256:5447e08fcbf441f057835b05318b57d9d8334b3609ab9d7c136902bfcede765d",
+    "inputHash": "sha256:65aae3fd96c121a959e5fbdbade10e5e6270975ef0bb55393019f09d61a07ebb",
     "notes": "The Liberty Stadium in Swansea, with white cladding and raised west-stand bays, continuous grey canopies, exposed triangular roof supports and black-and-white seating."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:5447e08fcbf441f057835b05318b57d9d8334b3609ab9d7c136902bfcede765d",
+    "inputHash": "sha256:65aae3fd96c121a959e5fbdbade10e5e6270975ef0bb55393019f09d61a07ebb",
     "captureReportHash": "sha256:26a80b321f04a3993de0aad0ea5b072519b656bf7e18ee91d04ed03b1fc69ab5",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
@@ -296,7 +358,7 @@
   },
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:5447e08fcbf441f057835b05318b57d9d8334b3609ab9d7c136902bfcede765d",
+    "inputHash": "sha256:65aae3fd96c121a959e5fbdbade10e5e6270975ef0bb55393019f09d61a07ebb",
     "placementId": "liberty-stadium",
     "placementHash": "sha256:7c7dfc09db4835d411d67d2a9a9ff01473f3ac55a42b6f1f8dc291b86b6a0f97",
     "reportHash": "sha256:0b4112cb03b952c9c2d65494ffc0c92c76b48f4463587a1f404a793ac8d4e851",
@@ -304,7 +366,7 @@
   },
   "geometryValidation": {
     "status": "passed",
-    "inputHash": "sha256:5447e08fcbf441f057835b05318b57d9d8334b3609ab9d7c136902bfcede765d",
+    "inputHash": "sha256:65aae3fd96c121a959e5fbdbade10e5e6270975ef0bb55393019f09d61a07ebb",
     "results": [
       {
         "name": "source",
