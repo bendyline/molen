@@ -1540,6 +1540,8 @@ profiles.push({
   priority: 50,
   match: { regions: ['site.stockholm.skogskyrkogarden'] },
   scatter: stockholmWoodland,
+  // Every habitat carries a farmland mix; this one keeps the surrounding temperate defaults.
+  agriculture: agricultureForHabitat('temperate'),
 });
 
 const agriculturalProfiles = agricultureOverrides(

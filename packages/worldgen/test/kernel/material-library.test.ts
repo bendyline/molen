@@ -40,9 +40,9 @@ function value(image: RGBAImage, u: number, v: number): number {
 }
 
 describe('canonical construction material library', () => {
-  it('ships 71 shared square materials with independently usable surface response', async () => {
+  it('ships 73 shared square materials with independently usable surface response', async () => {
     const files = (await readdir(materialDir)).filter((name) => name.endsWith('.matgraph.json'));
-    expect(files.length).toBe(71);
+    expect(files.length).toBe(73);
     const style = JSON.parse(await readFile(resolve(materialDir, '../stylepack.json'), 'utf8'));
     expect(Object.values(style.materials).sort()).toEqual(
       files.map((name) => `materials/${name}`).sort(),
