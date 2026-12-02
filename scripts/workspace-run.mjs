@@ -105,6 +105,13 @@ export function report(run, { bail, status }) {
       `\n${script}: ${failed.length} of the ${plural(packages.length, 'package')} that ran ` +
         `failed: ${dirs(failed)}.`,
     );
+    // Even with --no-bail, pnpm never starts a package that depends on a failed one, and says
+    // nothing about it: a fix can uncover failures there.
+    const rerun = failed.map((pkg) => `--filter "...{./${pkg.dir}}"`).join(' ');
+    console.log(
+      `pnpm skipped the packages that depend on ${failed.length === 1 ? 'it' : 'them'}; after a ` +
+        `fix, this runs them too: node scripts/workspace-run.mjs --no-bail ${rerun} ${script}`,
+    );
   }
 }
 

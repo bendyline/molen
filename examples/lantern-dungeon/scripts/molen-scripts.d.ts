@@ -1002,6 +1002,7 @@ type MolenCuesData = {
         easing?: 'linear' | 'smooth';
         delay?: number;
         loop?: 'none' | 'loop' | 'pingpong';
+        face?: 'travel';
         emitOnComplete?: string;
       };
     } | {
@@ -1400,6 +1401,7 @@ type MolenLiveryData = {
     }>;
   graphics?: Record<string, {
       label?: string;
+      aspect?: number;
       shapes: {
         color: string;
         points: [number, number][];
@@ -1441,6 +1443,7 @@ type MolenLiveryData = {
       anchor: string;
       graphic: {
         label?: string;
+        aspect?: number;
         shapes: {
           color: string;
           points: [number, number][];
@@ -1449,6 +1452,22 @@ type MolenLiveryData = {
       } | string;
       flip?: boolean;
     }[];
+  }[];
+  roles?: Record<string, {
+      anchors: string[];
+      avoid?: string[];
+    }[]>;
+  markings?: {
+    role: string;
+    graphic: {
+      label?: string;
+      aspect?: number;
+      shapes: {
+        color: string;
+        points: [number, number][];
+        holes?: [number, number][][];
+      }[];
+    };
   }[];
 };
 /** Parent-relative transform for entities carrying `parent`. */
@@ -1494,6 +1513,7 @@ type MolenMountableData = {
   entries?: [number, number, number][];
   exits: [number, number, number][];
   reach: number;
+  title?: string;
 };
 /** Rider-to-mount relationship. Occupied seats are exclusive; mounted characters bypass walking physics. */
 type MolenMountedData = {
@@ -1529,6 +1549,7 @@ type MolenPathData = {
   easing?: 'linear' | 'smooth';
   delay?: number;
   loop?: 'none' | 'loop' | 'pingpong';
+  face?: 'travel';
   emitOnComplete?: string;
   origin?: [number, number, number];
   elapsed?: number;
@@ -1676,6 +1697,7 @@ type MolenRulesData = {
         easing?: 'linear' | 'smooth';
         delay?: number;
         loop?: 'none' | 'loop' | 'pingpong';
+        face?: 'travel';
         emitOnComplete?: string;
       };
     } | {

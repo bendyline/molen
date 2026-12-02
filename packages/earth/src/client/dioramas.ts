@@ -435,6 +435,16 @@ export class EarthLandmarkScenes {
     this.searchedAt = Number.NEGATIVE_INFINITY;
   }
 
+  /**
+   * Let go of every scene, then of the scenery and the renderers' callback: a host may keep a
+   * disposed view, and through it this object.
+   */
+  dispose(): void {
+    this.reset();
+    this.stack = undefined;
+    this.setHidden = undefined;
+  }
+
   private release(id: string, entry: { placement: string; seenAt: number; hidden: boolean }): void {
     this.dioramas.remove(id);
     if (entry.hidden) this.setHidden?.(entry.placement, false);

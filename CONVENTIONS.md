@@ -122,9 +122,11 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   when it bails, and under `--no-bail` later packages scroll it away. The wrapper prefixes every
   line with its package and, when the run fails, prints each failed package's output again at the
   very end with a one-line summary, so a copied tail of the terminal holds the error. Each failed
-  package's whole output goes to `.artifacts/logs/<script>--<package>.log`. `pnpm lint` reprints
-  its failed steps the same way. Children of the wrapper write to a pipe, so vitest prints its
-  plain, non-interactive report.
+  package's whole output goes to `.artifacts/logs/<script>--<package>.log`. Even under
+  `--no-bail`, pnpm silently skips every package that depends on a failed one, so the summary
+  ends with the `--filter "...{./<package>}"` rerun that covers them after a fix. `pnpm lint`
+  reprints its failed steps the same way. Children of the wrapper write to a pipe, so vitest
+  prints its plain, non-interactive report.
   Golden tests also print a timestamp when each file/test starts and finishes. CI wraps the full
   build/test command with `scripts/run-golden-diagnostics.mjs`: memory, CPU/I/O pressure, disk,
   largest processes and cgroup OOM counters print every 15 seconds. Logs upload as

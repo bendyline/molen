@@ -64,9 +64,10 @@ describe('geographic structures', () => {
     expect(
       index.query([-123, 37, -122, 38]).filter((item) => item.id.startsWith('seattle.')),
     ).toEqual([]);
+    // 17 since 2026-12-02, when the Seattle Asian Art Museum passed review (draft to preview).
     expect(
       index.entries.filter((item) => item.status === 'preview' && item.id.startsWith('seattle.')),
-    ).toHaveLength(16);
+    ).toHaveLength(17);
     // The monorail's two stations pin its guideway, at absolute heights.
     for (const id of ['seattle.monorail-seattle-center', 'seattle.monorail-westlake']) {
       const station = index.entries.find((item) => item.id === id);

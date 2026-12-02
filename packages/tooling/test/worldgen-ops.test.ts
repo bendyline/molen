@@ -47,9 +47,10 @@ beforeAll(async () => {
     await writeFile(join(styleDir, path), bytes);
   }
   // This guard catches accidental binary inclusion without coupling the test to a catalog hash.
-  // Each placed structure adds a ~4.5 KB asset.json and each regional family 19 styles of about
-  // 11 KB (513 styles, 6 MB of indented JSON), so leave room for catalog growth.
-  expect(fixtureBytes).toBeLessThan(24 * 1024 * 1024);
+  // Each placed structure adds a ~4 KB asset.json and each regional family 19 styles of about
+  // 11 KB, so leave room for catalog growth: 30.4 MiB on 2026-12-02 (4,320 asset.json, 17.4 MiB;
+  // 875 styles, 9.1 MiB), up from 19.8 MiB on 11-17.
+  expect(fixtureBytes).toBeLessThan(48 * 1024 * 1024);
   expect(paths.some((path) => /\.(glb|gltf|bin|png|ktx2)$/i.test(path))).toBe(false);
   await writeFile(
     join(styleDir, 'molen-pack.source.json'),

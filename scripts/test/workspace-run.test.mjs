@@ -49,20 +49,27 @@ test('sorts prefixed lines by package and keeps the order packages failed in', (
   );
 });
 
-/** A workspace of three packages whose `build` passes, fails with an error, passes. */
-async function workspace() {
+const PASS = (name) => `console.log('${name} built');\n`;
+
+/**
+ * A workspace of three packages whose `build` passes, fails with an error, passes; with
+ * `dependent`, a fourth, d, depends on the failing b.
+ */
+async function workspace({ dependent = false } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'molen-workspace-run-'));
   const { packageManager } = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
   await writeFile(join(dir, 'package.json'), JSON.stringify({ private: true, packageManager }));
   await writeFile(join(dir, 'pnpm-workspace.yaml'), 'packages:\n  - p/*\n');
   const builds = {
-    a: "console.log('a built');\n",
+    a: PASS('a'),
     b: "console.log('b started');\nconsole.error('Error: b broke here');\nprocess.exit(1);\n",
-    c: "console.log('c built');\n",
+    c: PASS('c'),
+    ...(dependent ? { d: PASS('d') } : {}),
   };
   for (const [name, code] of Object.entries(builds)) {
     await mkdir(join(dir, 'p', name), { recursive: true });
     const pkg = { name, private: true, scripts: { build: 'node build.mjs' } };
+    if (name === 'd') pkg.dependencies = { b: 'workspace:*' };
     await writeFile(join(dir, 'p', name, 'package.json'), JSON.stringify(pkg));
     await writeFile(join(dir, 'p', name, 'build.mjs'), code);
   }
@@ -82,7 +89,7 @@ const HEADING =
   'p/b build failed. Its output again; all of it is in .artifacts/logs/build--p-b.log';
 
 test('prints the failed package again after everything pnpm printed, with --no-bail', async () => {
-  const dir = await workspace();
+  const dir = await workspace({ dependent: true });
   try {
     const { status, lines, stderr } = workspaceRun(
       dir,
@@ -91,13 +98,29 @@ test('prints the failed package again after everything pnpm printed, with --no-b
       'build',
     );
     assert.equal(status, 1, stderr);
-    assert.equal(lines.at(-1), 'build: 1 of the 3 packages that ran failed: p/b.');
+    // pnpm never starts d, which depends on b, and does not say so; the hint names the rerun.
+    assert.ok(!lines.some((line) => line.startsWith('p/d build')), lines.join('\n'));
+    assert.equal(lines.at(-2), 'build: 1 of the 3 packages that ran failed: p/b.');
+    const rerun = '--no-bail --filter "...{./p/b}" build';
+    assert.equal(
+      lines.at(-1),
+      `pnpm skipped the packages that depend on it; after a fix, this runs them too: node scripts/workspace-run.mjs ${rerun}`,
+    );
     const heading = lines.indexOf(HEADING);
     const streamed = lines.findLastIndex((line) => /^p\/\w build[$:]/.test(line));
     assert.ok(heading > streamed, lines.join('\n'));
     assert.ok(lines.slice(heading).includes('Error: b broke here'), lines.join('\n'));
     const log = await readFile(join(dir, '.artifacts/logs/build--p-b.log'), 'utf8');
     assert.match(log, /^\$ node build\.mjs\nb started\nError: b broke here\n/);
+    // Once b is fixed, the hinted filter runs b and the package that depends on it.
+    await writeFile(join(dir, 'p/b/build.mjs'), PASS('b'));
+    const fixed = workspaceRun(dir, '--no-bail', '--filter', '...{./p/b}', 'build');
+    assert.equal(fixed.status, 0, fixed.stderr);
+    assert.equal(fixed.lines.at(-1), 'build: 2 packages passed.');
+    assert.ok(
+      fixed.lines.some((line) => line.startsWith('p/d build')),
+      fixed.lines.join('\n'),
+    );
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

@@ -71,8 +71,10 @@ function withoutSafeway(source: PlacesContentDocs): PlacesContentDocs {
 describe('places content', () => {
   it('builds the default content from raw documents with the pinned hashes', () => {
     const places = createPlacesContent(docs);
+    // The same landmark catalog hash worldgen's content-parity test pins: 75 definitions since
+    // 2026-12-02 (14 park, market, sport, pool and farm props joined the 61).
     expect(places.landmarks.hash).toBe(
-      'sha256:09ccd62e8c561c8fb8c3e172d030fa6f0f6cf6e914c484d9e099963981c0b6c3',
+      'sha256:2ad2d54ee7549e5b45477409f0ad7689c8479b4c3955a26dda9a79ef9e428427',
     );
     expect(places.businesses.hash).toBe(
       'sha256:68e93df7a0e1b17030909c2b5d80cd91ea550639fc7cf81b89a8fe4e06d7a927',

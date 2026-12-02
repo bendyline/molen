@@ -4202,7 +4202,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     disposers.push(() => dioramaDirector.dispose());
     // Scenes that stand in for placed landmarks near the viewer (`StructurePlacement.scene`).
     const landmarkScenes = new EarthLandmarkScenes(dioramaDirector);
-    disposers.push(() => landmarkScenes.reset());
+    disposers.push(() => landmarkScenes.dispose());
     // Ghosts of overrides a host is about to set (override-preview.ts), on the same root.
     const overridePreviews = new EarthOverridePreviews({
       prepareObject: (object, signal, parent) => renderer.prepareObject(object, signal, parent),
