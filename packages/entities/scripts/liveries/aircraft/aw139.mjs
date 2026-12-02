@@ -47,7 +47,7 @@ function shellX(z, y) {
   const [, w, keel, crown, widest, up, down] = a.map((v, k) => v + (b[k] - v) * u);
   const t = y >= widest ? (y - widest) / (crown - widest) : (widest - y) / (widest - keel);
   const e = y >= widest ? up : down;
-  return w * Math.max(0, 1 - Math.min(1, t) ** e) ** (1 / e);
+  return w * Math.pow(Math.max(0, 1 - Math.pow(Math.min(1, t), e)), 1 / e);
 }
 // The builder's cheatline: its lower edge along these (z, y) points, 8.5 cm tall.
 const STRIPE = [

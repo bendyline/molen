@@ -664,7 +664,7 @@ function cockpit(root, m, shell, apertures) {
         }),
       sections = [2.26, 2.2, 2.14, 2.09, 2.055, 2.035].map((zz) => {
         const t = (zz - 2.035) / 0.225,
-          bottom = top - 0.04 - 0.22 * t ** 1.4;
+          bottom = top - 0.04 - 0.22 * Math.pow(t, 1.4);
         return [
           [half, bottom],
           ...arc(half - r, top - r, 0, Math.PI / 2),

@@ -244,7 +244,7 @@ export default function design({ kit: k, space }) {
       const c = spline(knots);
       const half = (z) => {
         const t = (z - z0) / (z1 - z0);
-        return (w / 2) * Math.min(1, 4 * t, 4 * (1 - t)) ** 0.7;
+        return (w / 2) * Math.pow(Math.min(1, 4 * t, 4 * (1 - t)), 0.7);
       };
       v.band(
         color,

@@ -1264,7 +1264,7 @@ function mig29Cockpit(root, m) {
     hd,
     Array.from({ length: 13 }, (_, i) => {
       const x = -0.25 + (i / 12) * 0.5;
-      return [x, 0.335 + 0.075 * Math.cos((x / 0.25) * (Math.PI / 2)) ** 0.6, -0.005];
+      return [x, 0.335 + 0.075 * Math.pow(Math.cos((x / 0.25) * (Math.PI / 2)), 0.6), -0.005];
     }),
     0.022,
     trim,

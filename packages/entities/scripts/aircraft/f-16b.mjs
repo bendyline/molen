@@ -1172,8 +1172,8 @@ function f16Cockpits(root, m) {
           c = Math.cos(t),
           s = Math.sin(t);
         return at(
-          770.5 + 187.5 * Math.sign(c) * Math.abs(c) ** 0.55,
-          64 + 147 * Math.sign(s) * Math.abs(s) ** 0.55,
+          770.5 + 187.5 * Math.sign(c) * Math.pow(Math.abs(c), 0.55),
+          64 + 147 * Math.sign(s) * Math.pow(Math.abs(s), 0.55),
           0.11,
         );
       });

@@ -128,8 +128,8 @@ export function contour(cx, cz, rx, rz, count = 16, power = 2.4) {
       c = Math.cos(t),
       s = Math.sin(t);
     return [
-      cx + rx * Math.sign(c) * Math.abs(c) ** (2 / power),
-      cz + rz * Math.sign(s) * Math.abs(s) ** (2 / power),
+      cx + rx * Math.sign(c) * Math.pow(Math.abs(c), 2 / power),
+      cz + rz * Math.sign(s) * Math.pow(Math.abs(s), 2 / power),
     ];
   });
 }

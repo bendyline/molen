@@ -151,7 +151,7 @@ export function windscreenHood(
       points: Array.from({ length: count }, (_, j) => {
         const x = half * Math.cos((j * Math.PI) / (count - 1)),
           u = Math.min(1, Math.abs(x) / half),
-          crown = sill + (top - sill) * (1 - u ** squareness) ** (1 / squareness),
+          crown = sill + (top - sill) * Math.pow(1 - Math.pow(u, squareness), 1 / squareness),
           inside = b + (t - b) * Math.sqrt(Math.max(0, 1 - (x / w) ** 2)) - clearance;
         return [x, Math.max(sill, Math.min(crown, inside))];
       }),

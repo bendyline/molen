@@ -62,7 +62,7 @@ function stripe(c, color, x, y, length, width, angle, bend = 0.3) {
   for (let i = 0; i <= n; i++) {
     const t = i / n,
       a = angle + bend * t,
-      w = width * (1 - t) ** 0.7 * 0.5;
+      w = width * Math.pow(1 - t, 0.7) * 0.5;
     left.push([px + Math.cos(a + Math.PI / 2) * w, py + Math.sin(a + Math.PI / 2) * w]);
     right.unshift([px - Math.cos(a + Math.PI / 2) * w, py - Math.sin(a + Math.PI / 2) * w]);
     px += (Math.cos(a) * length) / n;

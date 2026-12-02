@@ -526,7 +526,7 @@ function sharedSignals(derived) {
     Array.from({ length: count }, (_, i) => {
       const place = count - 1 - i;
       if (place === 0) return set(`${prefix}.0`, 'modulo', value, 10);
-      const shifted = set(`${prefix}.${place}.shifted`, 'divide', value, 10 ** place),
+      const shifted = set(`${prefix}.${place}.shifted`, 'divide', value, Math.pow(10, place)),
         upper = set(`${prefix}.${place}.place`, 'floor', shifted),
         digit = set(`${prefix}.${place}.digit`, 'modulo', upper, 10);
       if (zeros) return digit;

@@ -4,6 +4,7 @@ import { Box3, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { expect, it } from 'vitest';
 import { applyLivery } from '../../client/dist/index.mjs';
+import { applyLiveryRoles } from '../scripts/livery-roles.mjs';
 
 const root = new URL('../../../content/entities/', import.meta.url);
 const read = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
@@ -18,6 +19,8 @@ const loadModel = async (bytes) => {
   ).scene;
 };
 const catalog = (await read('source/liveries.json')).models;
+// Where a host's own artwork goes, merged into a type's livery by generate-models.mjs.
+const roles = (await read('liveries/livery-roles.json')).types;
 const project = await read('project.json');
 const painted = new Map();
 for (const path of project.types) {
@@ -44,7 +47,7 @@ it.each(
   components,
 }) => {
   const data = components.livery;
-  expect(data, id).toEqual(catalog[id]);
+  expect(data, id).toEqual(applyLiveryRoles(catalog[id], roles[id]));
   expect(liverySchema.safeParse(data).success, id).toBe(true);
   // Aircraft carry three to eight operator schemes; other vehicles two to four.
   const [fewest, most] = components.aircraft ? [3, 8] : [2, 4];

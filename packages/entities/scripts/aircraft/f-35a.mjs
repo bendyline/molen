@@ -98,7 +98,10 @@ function skin(kit, rings, material) {
 }
 const catmull = (a, b, c, d, t) =>
   0.5 *
-  (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3);
+  (2 * b +
+    (c - a) * t +
+    (2 * a - 5 * b + 4 * c - d) * t * t +
+    (3 * b - a - 3 * c + d) * Math.pow(t, 3));
 /** Points along control points, each segment split into `subdiv[i]` parts: straight, or on a
  * uniform Catmull-Rom spline through the controls. Any dimension. */
 function sampleCurve(controls, subdiv, spline = false) {

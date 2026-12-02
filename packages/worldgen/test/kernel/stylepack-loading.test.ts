@@ -49,7 +49,7 @@ describe('style pack document loading', () => {
     expect(peak).toBeGreaterThan(1);
     expect(peak).toBeLessThanOrEqual(16);
     expect([...reads.values()].every((count) => count === 1)).toBe(true);
-  });
+  }, 30_000); // ~5,200 documents since 2026-12-02: 3.6 s alone, over 5 s in a full run.
 
   it('reports the first failure in manifest order, not the first to finish', async () => {
     const root = (await readJson('stylepack.json')) as { styles: Record<string, string> };

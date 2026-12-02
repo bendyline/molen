@@ -219,8 +219,8 @@ function superellipse(halfAcross, halfUp, n, count = 24) {
       c = Math.cos(t),
       s = Math.sin(t);
     return [
-      halfAcross * Math.sign(c) * Math.abs(c) ** (2 / n),
-      halfUp * Math.sign(s) * Math.abs(s) ** (2 / n),
+      halfAcross * Math.sign(c) * Math.pow(Math.abs(c), 2 / n),
+      halfUp * Math.sign(s) * Math.pow(Math.abs(s), 2 / n),
     ];
   });
 }

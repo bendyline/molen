@@ -236,9 +236,9 @@ export default function design({ kit: k, space }) {
     const box = { aft: -13.65, fore: 1.0, low: 0.9, high: 7.7 };
     const v = sideCanvas(k, box);
     // The stripes' common climb: level under the cabin, rising up and back across the fin.
-    const rise = (z) => (z >= -4.5 ? 0 : 0.165 * (-4.5 - z) ** 1.62);
+    const rise = (z) => (z >= -4.5 ? 0 : 0.165 * Math.pow(-4.5 - z, 1.62));
     // Forward of z -1 the bands dip toward the keel under the wing.
-    const dip = (z) => (z <= -1 ? 0 : 0.9 * ((z + 1) / 2) ** 1.5);
+    const dip = (z) => (z <= -1 ? 0 : 0.9 * Math.pow((z + 1) / 2, 1.5));
     const at = (h) => (z) => h + rise(z) - dip(z);
     v.band(BN_LIME, at(1.72), () => 0.9, -13.65, 0.2, 60);
     v.band(BN_BLUE, at(1.9), at(1.84), -13.65, 1.0, 60);

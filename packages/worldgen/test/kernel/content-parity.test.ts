@@ -22,19 +22,21 @@ function digest(value: unknown): string {
 describe('worldgen content parity', () => {
   it('keeps the landmark catalog hash', () => {
     expect(LANDMARKS.hash).toBe(
-      'sha256:09ccd62e8c561c8fb8c3e172d030fa6f0f6cf6e914c484d9e099963981c0b6c3',
+      'sha256:2ad2d54ee7549e5b45477409f0ad7689c8479b4c3955a26dda9a79ef9e428427',
     );
   });
 
   it('keeps the landmark definitions, sign designs and interior catalog', () => {
-    expect(Object.keys(LANDMARKS.definitions)).toHaveLength(61);
+    expect(Object.keys(LANDMARKS.definitions)).toHaveLength(75);
     expect(Object.keys(LANDMARKS.signDesigns)).toHaveLength(53);
     expect({
       definitions: digest(LANDMARKS.definitions),
       signs: digest(LANDMARKS.signDesigns),
       interiors: digest(validateInteriorCatalog(INTERIORS)),
     }).toEqual({
-      definitions: '62be04f79480baad',
+      // 75 since 2026-12-02: 14 park, market, sport, pool and farm props joined the 61, which
+      // alone still give the earlier catalog hash, sha256:09ccd62e….
+      definitions: '5d9f9642d267bf44',
       signs: '9798f722883bfda5',
       interiors: '34ea2d69750909d9',
     });
